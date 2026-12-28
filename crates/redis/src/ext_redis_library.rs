@@ -7788,13 +7788,7 @@ pub unsafe extern "C" fn redis_acl_custom_reply(
     mut redis_sock: *mut RedisSock,
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
-    mut cb: Option<
-        unsafe extern "C" fn(
-            *mut RedisSock,
-            *mut zval,
-            ::core::ffi::c_long,
-        ) -> ::core::ffi::c_int,
-    >,
+    mut cb: php_zend_layout::OptExternFn3<*mut RedisSock, *mut zval, ::core::ffi::c_long, ::core::ffi::c_int>,
 ) -> ::core::ffi::c_int {
     let mut type_0: REDIS_REPLY_TYPE = 0 as REDIS_REPLY_TYPE;
     let mut res: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;

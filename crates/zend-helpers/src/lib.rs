@@ -2501,12 +2501,7 @@ extern "C" {
         base: *mut ::core::ffi::c_void,
         nmemb: size_t,
         siz: size_t,
-        cmp: Option<
-            unsafe extern "C" fn(
-                *const ::core::ffi::c_void,
-                *const ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-        >,
+        cmp: php_zend_layout::OptExternFn2<*const ::core::ffi::c_void, *const ::core::ffi::c_void, ::core::ffi::c_int>,
         swp: Option<
             unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void),
         >,
@@ -2518,12 +2513,7 @@ extern "C" {
                 *mut ::core::ffi::c_void,
                 size_t,
                 size_t,
-                Option<
-                    unsafe extern "C" fn(
-                        *const ::core::ffi::c_void,
-                        *const ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*const ::core::ffi::c_void, *const ::core::ffi::c_void, ::core::ffi::c_int>,
                 Option<
                     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void),
                 >,

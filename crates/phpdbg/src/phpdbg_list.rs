@@ -28,19 +28,8 @@ extern "C" {
         ...
     ) -> *mut zend_string;
     fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
-    static mut zend_compile_file: Option<
-        unsafe extern "C" fn(
-            *mut zend_file_handle,
-            ::core::ffi::c_int,
-        ) -> *mut zend_op_array,
-    >;
-    static mut zend_compile_string: Option<
-        unsafe extern "C" fn(
-            *mut zend_string,
-            *const ::core::ffi::c_char,
-            zend_compile_position,
-        ) -> *mut zend_op_array,
-    >;
+    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
+    static mut zend_compile_string: php_zend_layout::OptExternFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _erealloc(

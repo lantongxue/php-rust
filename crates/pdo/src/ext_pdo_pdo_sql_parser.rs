@@ -1207,7 +1207,7 @@ pub unsafe extern "C" fn pdo_parse_params(
     let mut placeholders: *mut placeholder = ::core::ptr::null_mut::<placeholder>();
     let mut placetail: *mut placeholder = ::core::ptr::null_mut::<placeholder>();
     let mut plc: *mut placeholder = ::core::ptr::null_mut::<placeholder>();
-    let mut scan: Option<unsafe extern "C" fn(*mut pdo_scanner_t) -> ::core::ffi::c_int> = None;
+    let mut scan: php_zend_layout::OptExternFn1<*mut pdo_scanner_t, ::core::ffi::c_int> = None;
     let mut custom_quote: custom_quote = custom_quote {
         pos: ::core::ptr::null::<::core::ffi::c_char>(),
         len: 0 as size_t,

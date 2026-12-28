@@ -1024,7 +1024,7 @@ unsafe extern "C" fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi
         zend_hash_apply(
             compiler_globals.auto_globals,
             ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int>,
+                php_zend_layout::OptExternFn1<*mut zval, ::core::ffi::c_int>,
                 apply_func_t,
             >(
                 Some(

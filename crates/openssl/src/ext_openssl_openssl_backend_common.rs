@@ -244,7 +244,7 @@ extern "C" {
     fn OPENSSL_sk_free(_: *mut OPENSSL_STACK);
     fn OPENSSL_sk_pop_free(
         st: *mut OPENSSL_STACK,
-        func: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     );
     fn OPENSSL_sk_push(
         st: *mut OPENSSL_STACK,
@@ -589,9 +589,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn OBJ_NAME_do_all_sorted(
         type_0: ::core::ffi::c_int,
-        fn_0: Option<
-            unsafe extern "C" fn(*const OBJ_NAME, *mut ::core::ffi::c_void) -> (),
-        >,
+        fn_0: php_zend_layout::OptExternFn2<*const OBJ_NAME, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,
     );
     fn OBJ_nid2ln(n: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
@@ -854,25 +852,10 @@ pub type X509V3_CONF_METHOD = X509V3_CONF_METHOD_st;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct X509V3_CONF_METHOD_st {
-    pub get_string: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> *mut ::core::ffi::c_char,
-    >,
-    pub get_section: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-        ) -> *mut stack_st_CONF_VALUE,
-    >,
-    pub free_string: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char) -> (),
-    >,
-    pub free_section: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut stack_st_CONF_VALUE) -> (),
-    >,
+    pub get_string: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_char>,
+    pub get_section: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, *mut stack_st_CONF_VALUE>,
+    pub free_string: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, ()>,
+    pub free_section: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut stack_st_CONF_VALUE, ()>,
 }
 pub type X509_REQ = X509_req_st;
 pub type X509V3_CTX = v3_ext_ctx;
@@ -885,31 +868,15 @@ pub type CONF_METHOD = conf_method_st;
 #[repr(C)]
 pub struct conf_method_st {
     pub name: *const ::core::ffi::c_char,
-    pub create: Option<unsafe extern "C" fn(*mut CONF_METHOD) -> *mut CONF>,
-    pub init: Option<unsafe extern "C" fn(*mut CONF) -> ::core::ffi::c_int>,
-    pub destroy: Option<unsafe extern "C" fn(*mut CONF) -> ::core::ffi::c_int>,
-    pub destroy_data: Option<unsafe extern "C" fn(*mut CONF) -> ::core::ffi::c_int>,
-    pub load_bio: Option<
-        unsafe extern "C" fn(
-            *mut CONF,
-            *mut BIO,
-            *mut ::core::ffi::c_long,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub dump: Option<unsafe extern "C" fn(*const CONF, *mut BIO) -> ::core::ffi::c_int>,
-    pub is_number: Option<
-        unsafe extern "C" fn(*const CONF, ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
-    pub to_int: Option<
-        unsafe extern "C" fn(*const CONF, ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
-    pub load: Option<
-        unsafe extern "C" fn(
-            *mut CONF,
-            *const ::core::ffi::c_char,
-            *mut ::core::ffi::c_long,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub create: php_zend_layout::OptExternFn1<*mut CONF_METHOD, *mut CONF>,
+    pub init: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
+    pub destroy: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
+    pub destroy_data: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
+    pub load_bio: php_zend_layout::OptExternFn3<*mut CONF, *mut BIO, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
+    pub dump: php_zend_layout::OptExternFn2<*const CONF, *mut BIO, ::core::ffi::c_int>,
+    pub is_number: php_zend_layout::OptExternFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub to_int: php_zend_layout::OptExternFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub load: php_zend_layout::OptExternFn3<*mut CONF, *const ::core::ffi::c_char, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
 }
 pub type CONF = conf_st;
 pub type ENGINE = engine_st;
@@ -971,7 +938,7 @@ pub struct X509_info_st {
     pub enc_data: *mut ::core::ffi::c_char,
 }
 pub type X509_INFO = X509_info_st;
-pub type sk_X509_INFO_freefunc = Option<unsafe extern "C" fn(*mut X509_INFO) -> ()>;
+pub type sk_X509_INFO_freefunc = php_zend_layout::OptExternFn1<*mut X509_INFO, ()>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct CONF_VALUE {

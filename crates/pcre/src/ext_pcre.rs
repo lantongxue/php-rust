@@ -332,10 +332,8 @@ extern "C" {
     fn php_pcre2_config(_: uint32_t, _: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     #[link_name = "pcre2_general_context_create_8"]
     fn php_pcre2_general_context_create(
-        _: Option<
-            unsafe extern "C" fn(size_t, *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void,
-        >,
-        _: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>,
+        _: php_zend_layout::OptExternFn2<size_t, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
+        _: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     ) -> *mut pcre2_general_context_8;
     #[link_name = "pcre2_jit_compile_8"]
@@ -674,7 +672,7 @@ pub type pcre2_code_8 = pcre2_real_code_8;
 pub type pcre2_match_data_8 = pcre2_real_match_data_8;
 pub type pcre2_jit_stack_8 = pcre2_real_jit_stack_8;
 pub type php_pcre2_jit_callback =
-    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut pcre2_jit_stack_8>;
+    php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut pcre2_jit_stack_8>;
 pub type pcre_cache_entry = _pcre_cache_entry;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -7493,14 +7491,14 @@ pub static mut pcre_module_entry: zend_module_entry = unsafe {
         globals_size: ::core::mem::size_of::<zend_pcre_globals>() as size_t,
         globals_ptr: &raw const pcre_globals as *mut zend_pcre_globals as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_pcre_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_pcre_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_pcre,
         )),
         globals_dtor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_pcre_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_pcre_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_dtor_pcre,
         )),
@@ -7614,7 +7612,7 @@ static mut frameless_function_infos_preg_match: [zend_frameless_function_info; 2
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
+                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_preg_match_2,
@@ -7631,7 +7629,7 @@ static mut frameless_function_infos_preg_replace: [zend_frameless_function_info;
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval, *mut zval) -> ()>,
+                php_zend_layout::OptExternFn4<*mut zval, *mut zval, *mut zval, *mut zval, ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_preg_replace_3

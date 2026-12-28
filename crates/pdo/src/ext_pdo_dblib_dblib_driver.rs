@@ -1643,16 +1643,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
         }
         dberrhandle(
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut DBPROCESS,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_char,
-                        *mut ::core::ffi::c_char,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn6<*mut DBPROCESS, ::core::ffi::c_int, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int>,
                 EHANDLEFUNC,
             >(
                 Some(
@@ -1663,18 +1654,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
         );
         dbmsghandle(
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut DBPROCESS,
-                        DBINT,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_char,
-                        *mut ::core::ffi::c_char,
-                        *mut ::core::ffi::c_char,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn8<*mut DBPROCESS, DBINT, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
                 MHANDLEFUNC,
             >(
                 Some(

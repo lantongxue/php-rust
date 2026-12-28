@@ -19,9 +19,7 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    static mut zend_interrupt_function: Option<
-        unsafe extern "C" fn(*mut zend_execute_data) -> (),
-    >;
+    static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_is_callable_ex(
@@ -251,9 +249,7 @@ extern "C" {
         mask_all: ::core::ffi::c_int,
     ) -> Option<Sigfunc>;
     fn php_add_tick_function(
-        func: Option<
-            unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> (),
-        >,
+        func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,
     );
     fn zend_exception_set_previous(
@@ -1174,8 +1170,8 @@ pub static mut pcntl_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const pcntl_globals as *mut zend_pcntl_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_pcntl_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_pcntl_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_pcntl
@@ -1191,9 +1187,7 @@ pub static mut pcntl_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut orig_interrupt_function: Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> (),
-> = None;
+static mut orig_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> = None;
 pub unsafe extern "C" fn zm_globals_ctor_pcntl(
     mut pcntl_globals_0: *mut zend_pcntl_globals,
 ) {

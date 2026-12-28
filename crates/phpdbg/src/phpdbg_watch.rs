@@ -184,9 +184,7 @@ extern "C" {
     fn pthread_create(
         __newthread: *mut pthread_t,
         __attr: *const pthread_attr_t,
-        __start_routine: Option<
-            unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void,
-        >,
+        __start_routine: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
         __arg: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn pthread_setcanceltype(
@@ -919,12 +917,7 @@ pub struct phpdbg_watch_ht_info {
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct phpdbg_watch_parse_struct {
-    pub callback: Option<
-        unsafe extern "C" fn(
-            *mut zval,
-            *mut *mut phpdbg_watch_element,
-        ) -> phpdbg_watch_add_result,
-    >,
+    pub callback: php_zend_layout::OptExternFn2<*mut zval, *mut *mut phpdbg_watch_element, phpdbg_watch_add_result>,
     pub str_0: *mut zend_string,
 }
 pub type C2RustUnnamed_38 = php_zend_layout::C2rustunnamed38V3<C2RustUnnamed_39, __u64>;
@@ -4470,17 +4463,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_parse_input(
         parent,
         i,
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut HashTable,
-                    *mut zval,
-                    *mut phpdbg_watch_parse_struct,
-                ) -> ::core::ffi::c_int,
-            >,
+            php_zend_layout::OptExternFn7<*mut ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char, size_t, *mut HashTable, *mut zval, *mut phpdbg_watch_parse_struct, ::core::ffi::c_int>,
             phpdbg_parse_var_with_arg_func,
         >(
             Some(
@@ -4545,12 +4528,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_step(
 unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
     mut input: *mut ::core::ffi::c_char,
     mut len: size_t,
-    mut callback: Option<
-        unsafe extern "C" fn(
-            *mut zval,
-            *mut *mut phpdbg_watch_element,
-        ) -> phpdbg_watch_add_result,
-    >,
+    mut callback: php_zend_layout::OptExternFn2<*mut zval, *mut *mut phpdbg_watch_element, phpdbg_watch_add_result>,
 ) -> ::core::ffi::c_int {
     let mut scope: *mut zend_class_entry = zend_get_executed_scope();
     let mut info: phpdbg_watch_parse_struct = phpdbg_watch_parse_struct {
@@ -4608,17 +4586,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
         (*executor_globals.current_execute_data).symbol_table as *mut HashTable,
         0 as size_t,
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut HashTable,
-                    *mut zval,
-                    *mut phpdbg_watch_parse_struct,
-                ) -> ::core::ffi::c_int,
-            >,
+            php_zend_layout::OptExternFn7<*mut ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char, size_t, *mut HashTable, *mut zval, *mut phpdbg_watch_parse_struct, ::core::ffi::c_int>,
             phpdbg_parse_var_with_arg_func,
         >(
             Some(
@@ -4627,17 +4595,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
             ),
         ),
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut HashTable,
-                    *mut zval,
-                    *mut phpdbg_watch_parse_struct,
-                ) -> ::core::ffi::c_int,
-            >,
+            php_zend_layout::OptExternFn7<*mut ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char, size_t, *mut HashTable, *mut zval, *mut phpdbg_watch_parse_struct, ::core::ffi::c_int>,
             phpdbg_parse_var_with_arg_func,
         >(
             Some(

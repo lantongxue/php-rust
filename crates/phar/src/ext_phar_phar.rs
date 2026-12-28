@@ -76,18 +76,9 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_stream_open_function: Option<
-        unsafe extern "C" fn(*mut zend_file_handle) -> zend_result,
-    >;
-    static mut zend_resolve_path: Option<
-        unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
-    >;
-    static mut zend_compile_file: Option<
-        unsafe extern "C" fn(
-            *mut zend_file_handle,
-            ::core::ffi::c_int,
-        ) -> *mut zend_op_array,
-    >;
+    static mut zend_stream_open_function: php_zend_layout::OptExternFn1<*mut zend_file_handle, zend_result>;
+    static mut zend_resolve_path: php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>;
+    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
     fn zend_register_ini_entries_ex(
         ini_entry: *const zend_ini_entry_def,
@@ -1424,9 +1415,7 @@ pub static mut phar_globals: zend_phar_globals = _zend_phar_globals {
         pDestructor: None,
     },
 };
-static mut phar_save_resolve_path: Option<
-    unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
-> = None;
+static mut phar_save_resolve_path: php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string> = None;
 unsafe extern "C" fn phar_set_writeable_bit(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
@@ -7889,9 +7878,7 @@ unsafe extern "C" fn phar_zend_stream_fsizer(
     return (*(handle as *mut phar_archive_data)).halt_offset.wrapping_add(32 as size_t);
 }
 #[no_mangle]
-pub static mut phar_orig_compile_file: Option<
-    unsafe extern "C" fn(*mut zend_file_handle, ::core::ffi::c_int) -> *mut zend_op_array,
-> = None;
+pub static mut phar_orig_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
 pub unsafe extern "C" fn phar_resolve_path(
     mut filename: *mut zend_string,
 ) -> *mut zend_string {
@@ -8987,8 +8974,8 @@ pub static mut phar_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const phar_globals as *mut zend_phar_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_phar_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_phar_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_phar
@@ -8996,8 +8983,8 @@ pub static mut phar_module_entry: zend_module_entry = unsafe {
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_phar_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_phar_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_phar

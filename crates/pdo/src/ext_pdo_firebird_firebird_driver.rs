@@ -740,9 +740,7 @@ pub type ISC_SCHAR = ::core::ffi::c_char;
 pub type isc_db_handle = FB_API_HANDLE;
 pub type isc_stmt_handle = FB_API_HANDLE;
 pub type isc_tr_handle = FB_API_HANDLE;
-pub type ISC_VERSION_CALLBACK = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char) -> (),
->;
+pub type ISC_VERSION_CALLBACK = php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ()>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct XSQLVAR {

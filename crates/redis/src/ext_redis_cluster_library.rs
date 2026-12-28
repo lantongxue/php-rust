@@ -850,14 +850,7 @@ pub type CLUSTER_REDIR_TYPE = ::core::ffi::c_uint;
 pub const REDIR_ASK: CLUSTER_REDIR_TYPE = 2;
 pub const REDIR_MOVED: CLUSTER_REDIR_TYPE = 1;
 pub const REDIR_NONE: CLUSTER_REDIR_TYPE = 0;
-pub type mbulk_cb = Option<
-    unsafe extern "C" fn(
-        *mut RedisSock,
-        *mut zval,
-        ::core::ffi::c_longlong,
-        RedisCmdCtx,
-    ) -> ::core::ffi::c_int,
->;
+pub type mbulk_cb = php_zend_layout::OptExternFn4<*mut RedisSock, *mut zval, ::core::ffi::c_longlong, RedisCmdCtx, ::core::ffi::c_int>;
 pub type redisSlotRange = php_zend_layout::Redisslotrange;
 pub type redisCachedHost = php_zend_layout::Rediscachedhost<zend_string>;
 pub type redisCachedMaster = php_zend_layout::Rediscachedmaster<redisCachedHost, redisSlotRange>;
@@ -7200,13 +7193,7 @@ unsafe extern "C" fn cluster_acl_custom_resp(
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
-    mut cb: Option<
-        unsafe extern "C" fn(
-            *mut RedisSock,
-            *mut zval,
-            ::core::ffi::c_long,
-        ) -> ::core::ffi::c_int,
-    >,
+    mut cb: php_zend_layout::OptExternFn3<*mut RedisSock, *mut zval, ::core::ffi::c_long, ::core::ffi::c_int>,
 ) {
     let mut z_ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },

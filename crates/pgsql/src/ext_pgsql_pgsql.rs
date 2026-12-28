@@ -1816,8 +1816,8 @@ pub static mut pgsql_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const pgsql_globals as *mut zend_pgsql_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_pgsql_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_pgsql_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_pgsql
@@ -2712,7 +2712,7 @@ pub unsafe extern "C" fn zm_deactivate_pgsql(
     zend_hash_apply(
         &raw mut executor_globals.persistent_list,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int>,
+            php_zend_layout::OptExternFn1<*mut zval, ::core::ffi::c_int>,
             apply_func_t,
         >(
             Some(

@@ -72,12 +72,7 @@ extern "C" {
         ...
     ) -> *mut zend_string;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    static mut zend_compile_file: Option<
-        unsafe extern "C" fn(
-            *mut zend_file_handle,
-            ::core::ffi::c_int,
-        ) -> *mut zend_op_array,
-    >;
+    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn destroy_op_array(op_array: *mut zend_op_array);
     fn zend_parse_parameters(
         num_args: uint32_t,
@@ -1066,12 +1061,7 @@ pub struct _phar_t {
     pub fp: *mut php_stream,
     pub count: ::core::ffi::c_int,
 }
-pub type spl_iterator_apply_func_t = Option<
-    unsafe extern "C" fn(
-        *mut zend_object_iterator,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type spl_iterator_apply_func_t = php_zend_layout::OptExternFn2<*mut zend_object_iterator, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5145,12 +5135,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
                 &raw mut iteriter
             }),
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zend_object_iterator,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut zend_object_iterator, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
                 spl_iterator_apply_func_t,
             >(
                 Some(
@@ -5282,12 +5267,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromIterator(
         == spl_iterator_apply(
             obj,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zend_object_iterator,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut zend_object_iterator, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
                 spl_iterator_apply_func_t,
             >(
                 Some(

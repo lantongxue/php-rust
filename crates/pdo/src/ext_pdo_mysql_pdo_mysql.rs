@@ -1177,7 +1177,7 @@ pub struct st_mysqlnd_memory_pool {
     pub arena: *mut zend_arena,
     pub checkpoint: *mut ::core::ffi::c_void,
     pub get_chunk:
-        Option<unsafe extern "C" fn(*mut MYSQLND_MEMORY_POOL, size_t) -> *mut ::core::ffi::c_void>,
+        php_zend_layout::OptExternFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
 }
 pub type MYSQLND_RES_UNBUFFERED = st_mysqlnd_unbuffered_result;
 #[derive(Copy, Clone)]
@@ -1860,8 +1860,8 @@ pub static mut pdo_mysql_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const pdo_mysql_globals as *mut zend_pdo_mysql_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_pdo_mysql_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_pdo_mysql_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_pdo_mysql,
         )),

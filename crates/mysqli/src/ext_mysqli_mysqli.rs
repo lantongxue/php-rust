@@ -206,7 +206,7 @@ extern "C" {
     fn zend_ptr_stack_destroy(stack: *mut zend_ptr_stack);
     fn zend_ptr_stack_clean(
         stack: *mut zend_ptr_stack,
-        func: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         free_elements: bool,
     );
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
@@ -1303,7 +1303,7 @@ pub struct st_mysqlnd_memory_pool {
     pub arena: *mut zend_arena,
     pub checkpoint: *mut ::core::ffi::c_void,
     pub get_chunk:
-        Option<unsafe extern "C" fn(*mut MYSQLND_MEMORY_POOL, size_t) -> *mut ::core::ffi::c_void>,
+        php_zend_layout::OptExternFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
 }
 pub type MYSQLND_RES_UNBUFFERED = st_mysqlnd_unbuffered_result;
 #[derive(Copy, Clone)]
@@ -1532,11 +1532,11 @@ pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attr
 pub const CURSOR_TYPE_READ_ONLY: myslqnd_cursor_type = 1;
 pub const CURSOR_TYPE_NO_CURSOR: myslqnd_cursor_type = 0;
 pub type mysqli_write_t =
-    Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval) -> zend_result>;
+    php_zend_layout::OptExternFn2<*mut mysqli_object, *mut zval, zend_result>;
 pub type mysqli_property_entry = _mysqli_property_entry;
 pub type _mysqli_property_entry = php_zend_layout::MysqliPropertyEntry<zval, mysqli_object, zend_result>;
 pub type mysqli_read_t =
-    Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result>;
+    php_zend_layout::OptExternFn3<*mut mysqli_object, *mut zval, bool, zend_result>;
 pub type mysqli_prop_handler = _mysqli_prop_handler;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2883,8 +2883,8 @@ pub static mut mysqli_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const mysqli_globals as *mut zend_mysqli_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_mysqli_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_mysqli_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_mysqli,
         )),

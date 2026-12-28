@@ -491,13 +491,9 @@ pub type rl_completion_func_t = php_zend_layout::RlCompletionFuncT;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct cli_shell_callbacks_t {
-    pub cli_shell_write: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
-    >,
-    pub cli_shell_ub_write: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
-    >,
-    pub cli_shell_run: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
+    pub cli_shell_write: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t>,
+    pub cli_shell_ub_write: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t>,
+    pub cli_shell_run: php_zend_layout::OptExternFn0<::core::ffi::c_int>,
 }
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1754,12 +1750,10 @@ pub unsafe extern "C" fn zm_startup_cli_readline(
     // from the per-request MINIT (harness Once, round-20 pattern);
     // the dlsym shell callback installation below stays.
     cb = ::core::ptr::null_mut::<cli_shell_callbacks_t>();
-    let mut get_callbacks: Option<
-        unsafe extern "C" fn() -> *mut cli_shell_callbacks_t,
-    > = None;
+    let mut get_callbacks: php_zend_layout::OptExternFn0<*mut cli_shell_callbacks_t> = None;
     get_callbacks = ::core::mem::transmute::<
         *mut ::core::ffi::c_void,
-        Option<unsafe extern "C" fn() -> *mut cli_shell_callbacks_t>,
+        php_zend_layout::OptExternFn0<*mut cli_shell_callbacks_t>,
     >(
         dlsym(
             RTLD_DEFAULT,
@@ -1794,12 +1788,10 @@ pub unsafe extern "C" fn zm_shutdown_cli_readline(
     >();
     zend_unregister_ini_entries_ex(module_number, type_0);
     cb = ::core::ptr::null_mut::<cli_shell_callbacks_t>();
-    let mut get_callbacks: Option<
-        unsafe extern "C" fn() -> *mut cli_shell_callbacks_t,
-    > = None;
+    let mut get_callbacks: php_zend_layout::OptExternFn0<*mut cli_shell_callbacks_t> = None;
     get_callbacks = ::core::mem::transmute::<
         *mut ::core::ffi::c_void,
-        Option<unsafe extern "C" fn() -> *mut cli_shell_callbacks_t>,
+        php_zend_layout::OptExternFn0<*mut cli_shell_callbacks_t>,
     >(
         dlsym(
             RTLD_DEFAULT,

@@ -139,25 +139,15 @@ extern "C" {
     fn zend_mm_get_heap() -> *mut zend_mm_heap;
     fn zend_mm_set_custom_handlers(
         heap: *mut zend_mm_heap,
-        _malloc: Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-        _free: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-        _realloc: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
-        >,
+        _malloc: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
+        _free: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        _realloc: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
     fn zend_mm_get_custom_handlers(
         heap: *mut zend_mm_heap,
-        _malloc: *mut Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-        _free: *mut Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-        _realloc: *mut Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
-        >,
+        _malloc: *mut php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
+        _free: *mut php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        _realloc: *mut php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
     fn write(
         __fd: ::core::ffi::c_int,
@@ -209,7 +199,7 @@ extern "C" {
     fn zend_signal_startup();
     fn zend_signal(
         signo: ::core::ffi::c_int,
-        handler: Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>,
+        handler: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
     );
     fn zend_sigaction(
         signo: ::core::ffi::c_int,
@@ -225,9 +215,7 @@ extern "C" {
     fn siglongjmp(__env: *mut __jmp_buf_tag, __val: ::core::ffi::c_int) -> !;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_ex: Option<
-        unsafe extern "C" fn(*mut zend_execute_data) -> (),
-    >;
+    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_lineno() -> uint32_t;
     fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
@@ -280,9 +268,7 @@ extern "C" {
     fn sapi_startup(sf: *mut sapi_module_struct);
     fn sapi_shutdown();
     fn sapi_deactivate();
-    static mut php_import_environment_variables: Option<
-        unsafe extern "C" fn(*mut zval) -> (),
-    >;
+    static mut php_import_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()>;
     fn php_register_variable(
         var: *const ::core::ffi::c_char,
         val: *const ::core::ffi::c_char,
@@ -3651,14 +3637,9 @@ unsafe fn main_0(
     >();
     let mut show_help: bool = false;
     let mut show_version: bool = false;
-    let mut _malloc: Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void> = None;
-    let mut _free: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()> = None;
-    let mut _realloc: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            size_t,
-        ) -> *mut ::core::ffi::c_void,
-    > = None;
+    let mut _malloc: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void> = None;
+    let mut _free: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()> = None;
+    let mut _realloc: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void> = None;
     let mut wrapper: php_stream_wrapper = _php_stream_wrapper {
         wops: ::core::ptr::null::<php_stream_wrapper_ops>(),
         abstract_0: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3961,7 +3942,7 @@ unsafe fn main_0(
                     SIGHUP,
                     ::core::mem::transmute::<
                         Option<unsafe extern "C" fn(::core::ffi::c_int) -> !>,
-                        Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>,
+                        php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
                     >(
                         Some(
                             phpdbg_sighup_handler

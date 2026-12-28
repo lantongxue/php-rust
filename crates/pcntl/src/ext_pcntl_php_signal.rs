@@ -58,13 +58,7 @@ pub unsafe extern "C" fn php_signal4(
         sa_restorer: None,
     };
     act.__sigaction_handler.sa_sigaction = func
-        as Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *mut siginfo_t,
-                *mut ::core::ffi::c_void,
-            ) -> (),
-        >;
+        as php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>;
     if php_zend_type_core::value_is_nonzero(mask_all) {
         sigfillset(&raw mut act.sa_mask);
     } else {

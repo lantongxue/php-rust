@@ -13152,7 +13152,7 @@ unsafe extern "C" fn coerce_hash_field(
 }
 unsafe extern "C" fn build_hash_context_ht(
     mut htsrc: *mut HashTable,
-    mut cb: Option<unsafe extern "C" fn(*const zval) -> zend_bool>,
+    mut cb: php_zend_layout::OptExternFn1<*const zval, zend_bool>,
 ) -> *mut HashTable {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();

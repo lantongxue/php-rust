@@ -137,10 +137,8 @@ extern "C" {
     ) -> *mut zval;
     fn php_session_register_serializer(
         name: *const ::core::ffi::c_char,
-        encode: Option<unsafe extern "C" fn() -> *mut zend_string>,
-        decode: Option<
-            unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> zend_result,
-        >,
+        encode: php_zend_layout::OptExternFn0<*mut zend_string>,
+        decode: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, zend_result>,
     ) -> zend_result;
     static mut ps_globals: zend_ps_globals;
     fn msgpack_serialize_var_init(var_hash: *mut msgpack_serialize_data_t);

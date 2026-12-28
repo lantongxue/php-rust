@@ -8,9 +8,7 @@ pub type uint64_t = __uint64_t;
 pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
 pub type RedisBackoff = php_zend_layout::Redisbackoff;
-pub type redis_backoff_algorithm = Option<
-    unsafe extern "C" fn(*mut RedisBackoff, ::core::ffi::c_uint) -> zend_ulong,
->;
+pub type redis_backoff_algorithm = php_zend_layout::OptExternFn2<*mut RedisBackoff, ::core::ffi::c_uint, zend_ulong>;
 unsafe extern "C" fn random_range(
     mut min: zend_ulong,
     mut max: zend_ulong,

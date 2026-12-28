@@ -365,12 +365,7 @@ extern "C" {
     fn EVP_CIPHER_get0_name(cipher: *const EVP_CIPHER) -> *const ::core::ffi::c_char;
     fn EVP_CIPHER_names_do_all(
         cipher: *const EVP_CIPHER,
-        fn_0: Option<
-            unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                *mut ::core::ffi::c_void,
-            ) -> (),
-        >,
+        fn_0: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, *mut ::core::ffi::c_void, ()>,
         data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn EVP_CIPHER_fetch(
@@ -387,9 +382,7 @@ extern "C" {
     fn EVP_MD_free(md: *mut EVP_MD);
     fn EVP_CIPHER_do_all_provided(
         libctx: *mut OSSL_LIB_CTX,
-        fn_0: Option<
-            unsafe extern "C" fn(*mut EVP_CIPHER, *mut ::core::ffi::c_void) -> (),
-        >,
+        fn_0: php_zend_layout::OptExternFn2<*mut EVP_CIPHER, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,
     );
     fn EVP_PKEY_type(type_0: ::core::ffi::c_int) -> ::core::ffi::c_int;
@@ -687,31 +680,15 @@ pub type CONF_METHOD = conf_method_st;
 #[repr(C)]
 pub struct conf_method_st {
     pub name: *const ::core::ffi::c_char,
-    pub create: Option<unsafe extern "C" fn(*mut CONF_METHOD) -> *mut CONF>,
-    pub init: Option<unsafe extern "C" fn(*mut CONF) -> ::core::ffi::c_int>,
-    pub destroy: Option<unsafe extern "C" fn(*mut CONF) -> ::core::ffi::c_int>,
-    pub destroy_data: Option<unsafe extern "C" fn(*mut CONF) -> ::core::ffi::c_int>,
-    pub load_bio: Option<
-        unsafe extern "C" fn(
-            *mut CONF,
-            *mut BIO,
-            *mut ::core::ffi::c_long,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub dump: Option<unsafe extern "C" fn(*const CONF, *mut BIO) -> ::core::ffi::c_int>,
-    pub is_number: Option<
-        unsafe extern "C" fn(*const CONF, ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
-    pub to_int: Option<
-        unsafe extern "C" fn(*const CONF, ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
-    pub load: Option<
-        unsafe extern "C" fn(
-            *mut CONF,
-            *const ::core::ffi::c_char,
-            *mut ::core::ffi::c_long,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub create: php_zend_layout::OptExternFn1<*mut CONF_METHOD, *mut CONF>,
+    pub init: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
+    pub destroy: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
+    pub destroy_data: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
+    pub load_bio: php_zend_layout::OptExternFn3<*mut CONF, *mut BIO, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
+    pub dump: php_zend_layout::OptExternFn2<*const CONF, *mut BIO, ::core::ffi::c_int>,
+    pub is_number: php_zend_layout::OptExternFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub to_int: php_zend_layout::OptExternFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub load: php_zend_layout::OptExternFn3<*mut CONF, *const ::core::ffi::c_char, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
 }
 pub type CONF = conf_st;
 pub type OPENSSL_INIT_SETTINGS = ossl_init_settings_st;
@@ -2871,13 +2848,7 @@ pub unsafe extern "C" fn php_openssl_pem_read_asn1_bio_x509(
     }
     if PEM_ASN1_read_bio(
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut *mut X509,
-                        *mut *const ::core::ffi::c_uchar,
-                        ::core::ffi::c_long,
-                    ) -> *mut X509,
-                >,
+                php_zend_layout::OptExternFn3<*mut *mut X509, *mut *const ::core::ffi::c_uchar, ::core::ffi::c_long, *mut X509>,
                 Option<d2i_of_void>,
             >(
                 Some(

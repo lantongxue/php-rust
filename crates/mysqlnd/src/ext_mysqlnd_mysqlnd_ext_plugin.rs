@@ -466,7 +466,7 @@ pub struct st_mysqlnd_memory_pool {
     pub arena: *mut zend_arena,
     pub checkpoint: *mut ::core::ffi::c_void,
     pub get_chunk:
-        Option<unsafe extern "C" fn(*mut MYSQLND_MEMORY_POOL, size_t) -> *mut ::core::ffi::c_void>,
+        php_zend_layout::OptExternFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
 }
 pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
 pub type st_mysqlnd_row_buffer = php_zend_layout::StMysqlndRowBuffer;
@@ -964,57 +964,15 @@ pub type func_mysqlnd_object_factory__get_connection = php_zend_layout::FuncMysq
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_mysqlnd_plugin__plugin_area_getters {
-    pub get_connection_area: Option<
-        unsafe extern "C" fn(*const MYSQLND, ::core::ffi::c_uint) -> *mut *mut ::core::ffi::c_void,
-    >,
-    pub get_connection_data_area: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_CONN_DATA,
-            ::core::ffi::c_uint,
-        ) -> *mut *mut ::core::ffi::c_void,
-    >,
-    pub get_result_area: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_RES,
-            ::core::ffi::c_uint,
-        ) -> *mut *mut ::core::ffi::c_void,
-    >,
-    pub get_unbuffered_area: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_RES_UNBUFFERED,
-            ::core::ffi::c_uint,
-        ) -> *mut *mut ::core::ffi::c_void,
-    >,
-    pub get_result_buffered_aread: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_RES_BUFFERED,
-            ::core::ffi::c_uint,
-        ) -> *mut *mut ::core::ffi::c_void,
-    >,
-    pub get_stmt_area: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_STMT,
-            ::core::ffi::c_uint,
-        ) -> *mut *mut ::core::ffi::c_void,
-    >,
-    pub get_protocol_decoder_area: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
-            ::core::ffi::c_uint,
-        ) -> *mut *mut ::core::ffi::c_void,
-    >,
-    pub get_pfc_area: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_PFC,
-            ::core::ffi::c_uint,
-        ) -> *mut *mut ::core::ffi::c_void,
-    >,
-    pub get_vio_area: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_VIO,
-            ::core::ffi::c_uint,
-        ) -> *mut *mut ::core::ffi::c_void,
-    >,
+    pub get_connection_area: php_zend_layout::OptExternFn2<*const MYSQLND, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_connection_data_area: php_zend_layout::OptExternFn2<*const MYSQLND_CONN_DATA, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_result_area: php_zend_layout::OptExternFn2<*const MYSQLND_RES, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_unbuffered_area: php_zend_layout::OptExternFn2<*const MYSQLND_RES_UNBUFFERED, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_result_buffered_aread: php_zend_layout::OptExternFn2<*const MYSQLND_RES_BUFFERED, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_stmt_area: php_zend_layout::OptExternFn2<*const MYSQLND_STMT, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_protocol_decoder_area: php_zend_layout::OptExternFn2<*const MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_pfc_area: php_zend_layout::OptExternFn2<*const MYSQLND_PFC, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_vio_area: php_zend_layout::OptExternFn2<*const MYSQLND_VIO, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
 }
 pub type st_mysqlnd_plugin_methods_xetters = php_zend_layout::StMysqlndPluginMethodsXetters<st_mnd_object_factory_xetters, st_mnd_connection_xetters, st_mnd_connection_data_xetters, st_mnd_result_xetters, st_mnd_unbuffered_result_xetters, st_mnd_buffered_result_xetters, st_mnd_stmt_xetters, st_mnd_protocol_xetters, st_mnd_pfc_xetters, st_mnd_vio_xetters, st_mnd_error_info_xetters, st_mnd_command_xetters>;
 pub type st_mnd_command_xetters = php_zend_layout::StMndCommandXetters<st_mysqlnd_command_methods>;

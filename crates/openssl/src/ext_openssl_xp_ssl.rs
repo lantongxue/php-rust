@@ -326,7 +326,7 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn OPENSSL_sk_pop_free(
         st: *mut OPENSSL_STACK,
-        func: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     );
     fn php_socket_strerror(
         err: ::core::ffi::c_long,
@@ -509,7 +509,7 @@ extern "C" {
     fn SSL_CTX_callback_ctrl(
         _: *mut SSL_CTX,
         _: ::core::ffi::c_int,
-        _: Option<unsafe extern "C" fn() -> ()>,
+        _: php_zend_layout::OptExternFn0<()>,
     ) -> ::core::ffi::c_long;
     fn SSL_get_error(s: *const SSL, ret_code: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn TLS_server_method() -> *const SSL_METHOD;
@@ -529,13 +529,7 @@ extern "C" {
     fn SSL_set_SSL_CTX(ssl: *mut SSL, ctx: *mut SSL_CTX) -> *mut SSL_CTX;
     fn SSL_set_info_callback(
         ssl: *mut SSL,
-        cb: Option<
-            unsafe extern "C" fn(
-                *const SSL,
-                ::core::ffi::c_int,
-                ::core::ffi::c_int,
-            ) -> (),
-        >,
+        cb: php_zend_layout::OptExternFn3<*const SSL, ::core::ffi::c_int, ::core::ffi::c_int, ()>,
     );
     fn SSL_get_verify_result(ssl: *const SSL) -> ::core::ffi::c_long;
     fn SSL_set_ex_data(
@@ -1022,16 +1016,7 @@ pub struct otherName_st {
 pub type sk_GENERAL_NAME_freefunc = php_zend_layout::SkGENERALNAMEFreefunc<GENERAL_NAME>;
 pub type SSL_verify_cb = php_zend_layout::SSLVerifyCb<X509_STORE_CTX>;
 pub type SSL_METHOD = ssl_method_st;
-pub type SSL_CTX_alpn_select_cb_func = Option<
-    unsafe extern "C" fn(
-        *mut SSL,
-        *mut *const ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_uchar,
-        *const ::core::ffi::c_uchar,
-        ::core::ffi::c_uint,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type SSL_CTX_alpn_select_cb_func = php_zend_layout::OptExternFn6<*mut SSL, *mut *const ::core::ffi::c_uchar, *mut ::core::ffi::c_uchar, *const ::core::ffi::c_uchar, ::core::ffi::c_uint, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
 pub type SSL_CIPHER = ssl_cipher_st;
 pub const SSL_R_NO_SHARED_CIPHER: ::core::ffi::c_int = 193;
 pub const TLS1_VERSION: ::core::ffi::c_int = 0x301 as ::core::ffi::c_int;
@@ -3551,14 +3536,8 @@ unsafe extern "C" fn php_openssl_enable_server_sni(
         (*sslsock).ctx,
         SSL_CTRL_SET_TLSEXT_SERVERNAME_CB,
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut SSL,
-                    *mut ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
-            >,
-            Option<unsafe extern "C" fn() -> ()>,
+            php_zend_layout::OptExternFn3<*mut SSL, *mut ::core::ffi::c_int, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+            php_zend_layout::OptExternFn0<()>,
         >(
             Some(
                 php_openssl_server_sni_callback

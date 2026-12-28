@@ -1285,17 +1285,7 @@ pub unsafe extern "C" fn phpdbg_parse_variable(
         parent,
         i,
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut HashTable,
-                    *mut zval,
-                    phpdbg_parse_var_func,
-                ) -> ::core::ffi::c_int,
-            >,
+            php_zend_layout::OptExternFn7<*mut ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char, size_t, *mut HashTable, *mut zval, phpdbg_parse_var_func, ::core::ffi::c_int>,
             phpdbg_parse_var_with_arg_func,
         >(
             Some(

@@ -792,7 +792,7 @@ pub struct st_mysqlnd_memory_pool {
     pub arena: *mut zend_arena,
     pub checkpoint: *mut ::core::ffi::c_void,
     pub get_chunk:
-        Option<unsafe extern "C" fn(*mut MYSQLND_MEMORY_POOL, size_t) -> *mut ::core::ffi::c_void>,
+        php_zend_layout::OptExternFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
 }
 pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
 pub type st_mysqlnd_row_buffer = php_zend_layout::StMysqlndRowBuffer;
@@ -1577,7 +1577,7 @@ pub unsafe extern "C" fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, 
         &raw mut (*info).error_list,
         ::core::mem::size_of::<MYSQLND_ERROR_LIST_ELEMENT>() as size_t,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
             llist_dtor_func_t,
         >(Some(
             mysqlnd_error_list_pdtor,

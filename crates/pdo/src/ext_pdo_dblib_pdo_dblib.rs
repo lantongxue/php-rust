@@ -764,8 +764,8 @@ pub static mut pdo_dblib_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const dblib_globals as *mut zend_dblib_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_dblib_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_dblib_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_dblib
@@ -999,16 +999,7 @@ pub unsafe extern "C" fn zm_startup_pdo_dblib(
     }
     dberrhandle(
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut DBPROCESS,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_char,
-                    *mut ::core::ffi::c_char,
-                ) -> ::core::ffi::c_int,
-            >,
+            php_zend_layout::OptExternFn6<*mut DBPROCESS, ::core::ffi::c_int, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int>,
             EHANDLEFUNC,
         >(
             Some(
@@ -1019,18 +1010,7 @@ pub unsafe extern "C" fn zm_startup_pdo_dblib(
     );
     dbmsghandle(
         ::core::mem::transmute::<
-            Option<
-                unsafe extern "C" fn(
-                    *mut DBPROCESS,
-                    DBINT,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_char,
-                    *mut ::core::ffi::c_char,
-                    *mut ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
-            >,
+            php_zend_layout::OptExternFn8<*mut DBPROCESS, DBINT, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
             MHANDLEFUNC,
         >(
             Some(

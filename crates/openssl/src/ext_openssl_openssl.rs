@@ -429,7 +429,7 @@ extern "C" {
     fn OPENSSL_sk_free(_: *mut OPENSSL_STACK);
     fn OPENSSL_sk_pop_free(
         st: *mut OPENSSL_STACK,
-        func: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     );
     fn OPENSSL_sk_push(
         st: *mut OPENSSL_STACK,
@@ -1673,7 +1673,7 @@ pub type EVP_PKEY_CTX = evp_pkey_ctx_st;
 pub type ENGINE = engine_st;
 pub type OPENSSL_sk_freefunc = php_zend_layout::OPENSSLSkFreefunc;
 pub type X509_CRL = X509_crl_st;
-pub type sk_X509_CRL_freefunc = Option<unsafe extern "C" fn(*mut X509_CRL) -> ()>;
+pub type sk_X509_CRL_freefunc = php_zend_layout::OptExternFn1<*mut X509_CRL, ()>;
 pub type OPENSSL_STACK = stack_st;
 pub type sk_X509_freefunc = php_zend_layout::SkX509Freefunc<X509>;
 pub type CMS_ContentInfo = CMS_ContentInfo_st;
@@ -1784,31 +1784,15 @@ pub type CONF_METHOD = conf_method_st;
 #[repr(C)]
 pub struct conf_method_st {
     pub name: *const ::core::ffi::c_char,
-    pub create: Option<unsafe extern "C" fn(*mut CONF_METHOD) -> *mut CONF>,
-    pub init: Option<unsafe extern "C" fn(*mut CONF) -> ::core::ffi::c_int>,
-    pub destroy: Option<unsafe extern "C" fn(*mut CONF) -> ::core::ffi::c_int>,
-    pub destroy_data: Option<unsafe extern "C" fn(*mut CONF) -> ::core::ffi::c_int>,
-    pub load_bio: Option<
-        unsafe extern "C" fn(
-            *mut CONF,
-            *mut BIO,
-            *mut ::core::ffi::c_long,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub dump: Option<unsafe extern "C" fn(*const CONF, *mut BIO) -> ::core::ffi::c_int>,
-    pub is_number: Option<
-        unsafe extern "C" fn(*const CONF, ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
-    pub to_int: Option<
-        unsafe extern "C" fn(*const CONF, ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
-    pub load: Option<
-        unsafe extern "C" fn(
-            *mut CONF,
-            *const ::core::ffi::c_char,
-            *mut ::core::ffi::c_long,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub create: php_zend_layout::OptExternFn1<*mut CONF_METHOD, *mut CONF>,
+    pub init: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
+    pub destroy: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
+    pub destroy_data: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
+    pub load_bio: php_zend_layout::OptExternFn3<*mut CONF, *mut BIO, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
+    pub dump: php_zend_layout::OptExternFn2<*const CONF, *mut BIO, ::core::ffi::c_int>,
+    pub is_number: php_zend_layout::OptExternFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub to_int: php_zend_layout::OptExternFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub load: php_zend_layout::OptExternFn3<*mut CONF, *const ::core::ffi::c_char, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
 }
 pub type pem_password_cb = php_zend_layout::PemPasswordCb;
 pub type X509_NAME = X509_name_st;
@@ -1829,25 +1813,10 @@ pub type X509V3_CONF_METHOD = X509V3_CONF_METHOD_st;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct X509V3_CONF_METHOD_st {
-    pub get_string: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> *mut ::core::ffi::c_char,
-    >,
-    pub get_section: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-        ) -> *mut stack_st_CONF_VALUE,
-    >,
-    pub free_string: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char) -> (),
-    >,
-    pub free_section: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut stack_st_CONF_VALUE) -> (),
-    >,
+    pub get_string: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_char>,
+    pub get_section: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, *mut stack_st_CONF_VALUE>,
+    pub free_string: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, ()>,
+    pub free_section: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut stack_st_CONF_VALUE, ()>,
 }
 pub type ASN1_TIME = asn1_string_st;
 pub type PKCS12 = PKCS12_st;
@@ -1860,13 +1829,7 @@ pub struct x509_purpose_st {
     pub purpose: ::core::ffi::c_int,
     pub trust: ::core::ffi::c_int,
     pub flags: ::core::ffi::c_int,
-    pub check_purpose: Option<
-        unsafe extern "C" fn(
-            *const x509_purpose_st,
-            *const X509,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
+    pub check_purpose: php_zend_layout::OptExternFn3<*const x509_purpose_st, *const X509, ::core::ffi::c_int, ::core::ffi::c_int>,
     pub name: *mut ::core::ffi::c_char,
     pub sname: *mut ::core::ffi::c_char,
     pub usr_data: *mut ::core::ffi::c_void,
@@ -2348,8 +2311,8 @@ pub static mut openssl_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const openssl_globals as *mut zend_openssl_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_openssl_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_openssl_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_openssl
@@ -2357,8 +2320,8 @@ pub static mut openssl_module_entry: zend_module_entry = unsafe {
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_openssl_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_openssl_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_openssl
