@@ -34,6 +34,13 @@ pub fn signature_image_type(data: &[u8]) -> i32 {
     }
 }
 
+/// imagetypes() supported-format bitmask: GIF|JPG|PNG|
+/// WBMP|XPM|WEBP|BMP|TGA (PHP_IMG_* 1/2/4/8/16/32/64/128),
+/// the full set this build registers.
+pub fn supported_image_types() -> i32 {
+    1 | 2 | 4 | 8 | 16 | 32 | 64 | 128
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -56,5 +63,6 @@ mod tests {
         assert_eq!(signature_image_type(b"RIFF\x24\0\0\0WAVE"), -2);
         assert_eq!(signature_image_type(b"\0wbmpdata123"), -2);
         assert_eq!(signature_image_type(b""), -1);
+        assert_eq!(supported_image_types(), 255);
     }
 }

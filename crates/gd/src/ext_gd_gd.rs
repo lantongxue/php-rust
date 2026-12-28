@@ -6689,15 +6689,7 @@ pub unsafe extern "C" fn zif_imagetypes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    ret = PHP_IMG_GIF;
-    ret |= PHP_IMG_JPG;
-    ret |= PHP_IMG_PNG;
-    ret |= PHP_IMG_WBMP;
-    ret |= PHP_IMG_XPM;
-    ret |= PHP_IMG_WEBP;
-    ret |= PHP_IMG_BMP;
-    ret |= PHP_IMG_TGA;
+    let ret: ::core::ffi::c_int = crate::gd_core::supported_image_types();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
