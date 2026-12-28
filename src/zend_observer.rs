@@ -326,10 +326,8 @@ pub type zend_observer_error_cb = Option<
 pub type zend_observer_class_linked_cb = php_zend_layout::ZendObserverClassLinkedCb<zend_class_entry, zend_string>;
 pub type zend_observer_function_declared_cb = php_zend_layout::ZendObserverFunctionDeclaredCb<zend_op_array, zend_string>;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 pub const ZEND_ACC_CALL_VIA_TRAMPOLINE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int;
 pub const ZEND_ACC_GENERATOR: ::core::ffi::c_int =

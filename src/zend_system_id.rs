@@ -275,10 +275,8 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
 pub type zend_ini_parser_cb_t = php_zend_layout::ZendIniParserCbT<zval>;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 #[no_mangle]
 pub static mut zend_system_id: [::core::ffi::c_char; 32] = [0; 32];
 static mut context: PHP_MD5_CTX = PHP_MD5_CTX {

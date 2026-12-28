@@ -396,15 +396,10 @@ pub type _zend_syntax_highlighter_ini = php_zend_layout::ZendSyntaxHighlighterIn
 pub type zend_syntax_highlighter_ini = _zend_syntax_highlighter_ini;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_sub(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zval_get_type;
+
+use php_zend_helpers::zend_gc_delref;
+
 #[inline(always)]
 unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
     return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);

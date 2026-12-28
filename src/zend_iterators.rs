@@ -179,11 +179,8 @@ pub type zend_object_clone_obj_t = php_zend_layout::ZendObjectCloneObjT<zend_obj
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_sub(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_delref;
+
 static mut zend_iterator_class_entry: zend_class_entry = _zend_class_entry {
     type_0: 0,
     name: ::core::ptr::null::<zend_string>() as *mut zend_string,

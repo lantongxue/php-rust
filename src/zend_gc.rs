@@ -384,10 +384,8 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const Z_TYPE_INFO_EXTRA_SHIFT: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const GC_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
@@ -399,10 +397,8 @@ pub const GC_INFO_SHIFT: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 unsafe extern "C" fn zval_gc_type(mut gc_type_info: uint32_t) -> uint8_t {
     return (gc_type_info & GC_TYPE_MASK as uint32_t) as uint8_t;
 }
-#[inline(always)]
-unsafe extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
-    return gc_type_info >> GC_FLAGS_SHIFT & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as uint32_t;
-}
+use php_zend_helpers::zval_gc_flags;
+
 #[inline(always)]
 unsafe extern "C" fn zval_gc_info(mut gc_type_info: uint32_t) -> uint32_t {
     return gc_type_info >> GC_INFO_SHIFT;
@@ -425,11 +421,8 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
     (*p).refcount = (*p).refcount.wrapping_add(1);
     return (*p).refcount;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_sub(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_delref;
+
 pub const ZEND_LIVE_TMPVAR: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_LIVE_LOOP: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_LIVE_MASK: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
