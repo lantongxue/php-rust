@@ -238,33 +238,11 @@ pub struct _zend_mm_handlers {
     pub chunk_truncate: zend_mm_chunk_truncate_t,
     pub chunk_extend: zend_mm_chunk_extend_t,
 }
-pub type zend_mm_chunk_extend_t = Option<
-    unsafe extern "C" fn(
-        *mut zend_mm_storage,
-        *mut ::core::ffi::c_void,
-        size_t,
-        size_t,
-    ) -> bool,
->;
+pub type zend_mm_chunk_extend_t = php_zend_layout::ZendMmChunkExtendT<zend_mm_storage>;
 pub type zend_mm_storage = _zend_mm_storage;
-pub type zend_mm_chunk_truncate_t = Option<
-    unsafe extern "C" fn(
-        *mut zend_mm_storage,
-        *mut ::core::ffi::c_void,
-        size_t,
-        size_t,
-    ) -> bool,
->;
-pub type zend_mm_chunk_free_t = Option<
-    unsafe extern "C" fn(*mut zend_mm_storage, *mut ::core::ffi::c_void, size_t) -> (),
->;
-pub type zend_mm_chunk_alloc_t = Option<
-    unsafe extern "C" fn(
-        *mut zend_mm_storage,
-        size_t,
-        size_t,
-    ) -> *mut ::core::ffi::c_void,
->;
+pub type zend_mm_chunk_truncate_t = php_zend_layout::ZendMmChunkTruncateT<zend_mm_storage>;
+pub type zend_mm_chunk_free_t = php_zend_layout::ZendMmChunkFreeT<zend_mm_storage>;
+pub type zend_mm_chunk_alloc_t = php_zend_layout::ZendMmChunkAllocT<zend_mm_storage>;
 pub type __sigval_t = sigval;
 pub type sigval = php_zend_layout::Sigval;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;

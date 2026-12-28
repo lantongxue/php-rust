@@ -277,15 +277,9 @@ pub const PHP_EVENT_OPT_LOCAL_PK: C2RustUnnamed_15 = 2;
 pub const PHP_EVENT_OPT_LOCAL_CERT: C2RustUnnamed_15 = 1;
 pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
 pub type php_event_ssl_context_t = _php_event_ssl_context_t;
-pub type php_event_prop_read_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval) -> *mut zval,
->;
-pub type php_event_prop_write_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval) -> ::core::ffi::c_int,
->;
-pub type php_event_prop_get_ptr_ptr_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut zval,
->;
+pub type php_event_prop_read_t = php_zend_layout::PhpEventPropReadT<zval>;
+pub type php_event_prop_write_t = php_zend_layout::PhpEventPropWriteT<zval>;
+pub type php_event_prop_get_ptr_ptr_t = php_zend_layout::PhpEventPropGetPtrPtrT<zval>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _php_event_property_entry_t {

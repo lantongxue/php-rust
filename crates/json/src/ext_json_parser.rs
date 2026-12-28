@@ -298,29 +298,15 @@ pub struct _php_json_parser_methods {
     pub object_start: php_json_parser_func_object_start_t,
     pub object_end: php_json_parser_func_object_end_t,
 }
-pub type php_json_parser_func_object_end_t =
-    Option<unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int>;
+pub type php_json_parser_func_object_end_t = php_zend_layout::PhpJsonParserFuncObjectEndT<php_json_parser, zval>;
 pub type php_json_parser = _php_json_parser;
-pub type php_json_parser_func_object_start_t =
-    Option<unsafe extern "C" fn(*mut php_json_parser) -> ::core::ffi::c_int>;
-pub type php_json_parser_func_object_update_t = Option<
-    unsafe extern "C" fn(
-        *mut php_json_parser,
-        *mut zval,
-        *mut zend_string,
-        *mut zval,
-    ) -> ::core::ffi::c_int,
->;
-pub type php_json_parser_func_object_create_t =
-    Option<unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int>;
-pub type php_json_parser_func_array_end_t =
-    Option<unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int>;
-pub type php_json_parser_func_array_start_t =
-    Option<unsafe extern "C" fn(*mut php_json_parser) -> ::core::ffi::c_int>;
-pub type php_json_parser_func_array_append_t =
-    Option<unsafe extern "C" fn(*mut php_json_parser, *mut zval, *mut zval) -> ::core::ffi::c_int>;
-pub type php_json_parser_func_array_create_t =
-    Option<unsafe extern "C" fn(*mut php_json_parser, *mut zval) -> ::core::ffi::c_int>;
+pub type php_json_parser_func_object_start_t = php_zend_layout::PhpJsonParserFuncObjectStartT<php_json_parser>;
+pub type php_json_parser_func_object_update_t = php_zend_layout::PhpJsonParserFuncObjectUpdateT<php_json_parser, zval, zend_string>;
+pub type php_json_parser_func_object_create_t = php_zend_layout::PhpJsonParserFuncObjectCreateT<php_json_parser, zval>;
+pub type php_json_parser_func_array_end_t = php_zend_layout::PhpJsonParserFuncArrayEndT<php_json_parser, zval>;
+pub type php_json_parser_func_array_start_t = php_zend_layout::PhpJsonParserFuncArrayStartT<php_json_parser>;
+pub type php_json_parser_func_array_append_t = php_zend_layout::PhpJsonParserFuncArrayAppendT<php_json_parser, zval>;
+pub type php_json_parser_func_array_create_t = php_zend_layout::PhpJsonParserFuncArrayCreateT<php_json_parser, zval>;
 pub type yy_state_t = yytype_int8;
 pub type yytype_int8 = ::core::ffi::c_schar;
 #[derive(Copy, Clone)]

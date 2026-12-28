@@ -805,7 +805,7 @@ pub const PDO_SQLITE_TRANSACTION_MODE_IMMEDIATE: pdo_sqlite_transaction_mode = 1
 pub const PDO_SQLITE_TRANSACTION_MODE_DEFERRED: pdo_sqlite_transaction_mode = 0;
 pub type sqlite_int64 = ::core::ffi::c_longlong;
 pub type sqlite3_int64 = sqlite_int64;
-pub type sqlite3_destructor_type = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type sqlite3_destructor_type = php_zend_layout::Sqlite3DestructorType;
 pub type pdo_sqlite_error_info = php_zend_layout::PdoSqliteErrorInfo;
 pub type pdo_sqlite_func = php_zend_layout::PdoSqliteFunc<zend_string, zend_fcall_info_cache>;
 pub type pdo_sqlite_collation = php_zend_layout::PdoSqliteCollation<zend_string, zend_fcall_info_cache>;
@@ -845,13 +845,7 @@ impl pdo_sqlite_stmt {
         self.pre_fetched_done_stepping = bits.to_le_bytes();
     }
 }
-pub type pdo_sqlite_create_collation_callback = unsafe extern "C" fn(
-    *mut ::core::ffi::c_void,
-    ::core::ffi::c_int,
-    *const ::core::ffi::c_void,
-    ::core::ffi::c_int,
-    *const ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
+pub type pdo_sqlite_create_collation_callback = php_zend_layout::PdoSqliteCreateCollationCallback;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct aggregate_context {

@@ -339,15 +339,8 @@ pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashT
 pub type zend_constant = _zend_constant;
 pub type zend_function_entry = php_zend_layout::NominalFunctionEntry;
 pub type rl_vcpfunc_t = unsafe extern "C" fn(*mut ::core::ffi::c_char) -> ();
-pub type rl_completion_func_t = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-) -> *mut *mut ::core::ffi::c_char;
-pub type rl_compentry_func_t = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    ::core::ffi::c_int,
-) -> *mut ::core::ffi::c_char;
+pub type rl_completion_func_t = php_zend_layout::RlCompletionFuncT;
+pub type rl_compentry_func_t = php_zend_layout::RlCompentryFuncT;
 pub type HIST_ENTRY = _hist_entry;
 #[derive(Copy, Clone)]
 #[repr(C)]

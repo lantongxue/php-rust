@@ -934,14 +934,7 @@ pub struct _ProfileInfo {
     pub signature: size_t,
 }
 pub type Ascii85Info = _Ascii85Info;
-pub type MagickProgressMonitor = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        MagickOffsetType,
-        MagickSizeType,
-        *mut ::core::ffi::c_void,
-    ) -> MagickBooleanType,
->;
+pub type MagickProgressMonitor = php_zend_layout::MagickProgressMonitor<MagickOffsetType, MagickSizeType, MagickBooleanType>;
 pub type TimerInfo = _TimerInfo;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1292,9 +1285,7 @@ pub const DitherVirtualPixelMethod: VirtualPixelMethod = 3;
 pub const ConstantVirtualPixelMethod: VirtualPixelMethod = 2;
 pub const BackgroundVirtualPixelMethod: VirtualPixelMethod = 1;
 pub const UndefinedVirtualPixelMethod: VirtualPixelMethod = 0;
-pub type StreamHandler = Option<
-    unsafe extern "C" fn(*const Image, *const ::core::ffi::c_void, size_t) -> size_t,
->;
+pub type StreamHandler = php_zend_layout::StreamHandler<Image>;
 pub type PreviewType = ::core::ffi::c_uint;
 pub const JPEGPreview: PreviewType = 29;
 pub const CharcoalDrawingPreview: PreviewType = 28;

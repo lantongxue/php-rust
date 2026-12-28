@@ -1067,12 +1067,8 @@ pub const XML_SAVE_NO_DECL: C2RustUnnamed_16 = 2;
 pub const XML_SAVE_FORMAT: C2RustUnnamed_16 = 1;
 pub type xmlRelaxNG = _xmlRelaxNG;
 pub type xmlRelaxNGPtr = *mut xmlRelaxNG;
-pub type xmlRelaxNGValidityErrorFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
-pub type xmlRelaxNGValidityWarningFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
+pub type xmlRelaxNGValidityErrorFunc = php_zend_layout::XmlRelaxNGValidityErrorFunc;
+pub type xmlRelaxNGValidityWarningFunc = php_zend_layout::XmlRelaxNGValidityWarningFunc;
 pub type xmlRelaxNGParserCtxt = _xmlRelaxNGParserCtxt;
 pub type xmlRelaxNGParserCtxtPtr = *mut xmlRelaxNGParserCtxt;
 pub type xmlRelaxNGValidCtxt = _xmlRelaxNGValidCtxt;

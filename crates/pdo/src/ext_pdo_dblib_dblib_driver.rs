@@ -642,28 +642,8 @@ pub type DBINT = int32_t;
 pub type LOGINREC = tds_dblib_loginrec;
 pub type BYTE = ::core::ffi::c_uchar;
 pub type DBPROCESS = tds_dblib_dbprocess;
-pub type EHANDLEFUNC = Option<
-    unsafe extern "C" fn(
-        *mut DBPROCESS,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_char,
-        *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int,
->;
-pub type MHANDLEFUNC = Option<
-    unsafe extern "C" fn(
-        *mut DBPROCESS,
-        DBINT,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_char,
-        *mut ::core::ffi::c_char,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type EHANDLEFUNC = php_zend_layout::EHANDLEFUNC<DBPROCESS>;
+pub type MHANDLEFUNC = php_zend_layout::MHANDLEFUNC<DBPROCESS, DBINT>;
 pub type pdo_dblib_err = php_zend_layout::PdoDblibErr;
 pub type zend_dblib_globals = _zend_dblib_globals;
 #[derive(Copy, Clone)]

@@ -291,8 +291,7 @@ pub type _zend_blacklist_entry = php_zend_layout::ZendBlacklistEntry;
 pub type zend_blacklist_entry = _zend_blacklist_entry;
 pub type _zend_blacklist = php_zend_layout::ZendBlacklist<zend_blacklist_entry, zend_regexp_list>;
 pub type zend_blacklist = _zend_blacklist;
-pub type blacklist_apply_func_arg_t =
-    Option<unsafe extern "C" fn(*mut zend_blacklist_entry, *mut zval) -> ::core::ffi::c_int>;
+pub type blacklist_apply_func_arg_t = php_zend_layout::BlacklistApplyFuncArgT<zend_blacklist_entry, zval>;
 pub type PCRE2_UCHAR8 = uint8_t;
 pub type zend_pcre_globals = _zend_pcre_globals;
 pub type _zend_pcre_globals = php_zend_layout::ZendPcreGlobals<zval, HashTable, php_pcre_error_code, pcre2_general_context_8>;

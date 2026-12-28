@@ -314,9 +314,7 @@ pub struct php_image_handler {
     pub identify: php_image_identify,
     pub get_info: php_image_get_info,
 }
-pub type php_image_get_info = Option<
-    unsafe extern "C" fn(*mut php_stream) -> *mut php_gfxinfo,
->;
+pub type php_image_get_info = php_zend_layout::PhpImageGetInfo<php_stream, php_gfxinfo>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_gfxinfo {
@@ -327,9 +325,7 @@ pub struct php_gfxinfo {
     pub bits: ::core::ffi::c_uint,
     pub channels: ::core::ffi::c_uint,
 }
-pub type php_image_identify = Option<
-    unsafe extern "C" fn(*mut php_stream) -> zend_result,
->;
+pub type php_image_identify = php_zend_layout::PhpImageIdentify<php_stream>;
 pub type xmlTextReaderPtr = *mut xmlTextReader;
 pub type xmlTextReader = _xmlTextReader;
 pub const XML_PARSE_NONET: C2RustUnnamed_15 = 2048;

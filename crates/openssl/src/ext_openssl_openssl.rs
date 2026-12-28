@@ -1556,14 +1556,7 @@ pub struct php_openssl_errors {
     pub top: ::core::ffi::c_int,
     pub bottom: ::core::ffi::c_int,
 }
-pub type CRYPTO_EX_free = unsafe extern "C" fn(
-    *mut ::core::ffi::c_void,
-    *mut ::core::ffi::c_void,
-    *mut CRYPTO_EX_DATA,
-    ::core::ffi::c_int,
-    ::core::ffi::c_long,
-    *mut ::core::ffi::c_void,
-) -> ();
+pub type CRYPTO_EX_free = php_zend_layout::CRYPTOEXFree<CRYPTO_EX_DATA>;
 pub type CRYPTO_EX_DATA = crypto_ex_data_st;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1571,22 +1564,8 @@ pub struct crypto_ex_data_st {
     pub ctx: *mut OSSL_LIB_CTX,
     pub sk: *mut stack_st_void,
 }
-pub type CRYPTO_EX_dup = unsafe extern "C" fn(
-    *mut CRYPTO_EX_DATA,
-    *const CRYPTO_EX_DATA,
-    *mut *mut ::core::ffi::c_void,
-    ::core::ffi::c_int,
-    ::core::ffi::c_long,
-    *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
-pub type CRYPTO_EX_new = unsafe extern "C" fn(
-    *mut ::core::ffi::c_void,
-    *mut ::core::ffi::c_void,
-    *mut CRYPTO_EX_DATA,
-    ::core::ffi::c_int,
-    ::core::ffi::c_long,
-    *mut ::core::ffi::c_void,
-) -> ();
+pub type CRYPTO_EX_dup = php_zend_layout::CRYPTOEXDup<CRYPTO_EX_DATA>;
+pub type CRYPTO_EX_new = php_zend_layout::CRYPTOEXNew<CRYPTO_EX_DATA>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
@@ -1692,13 +1671,11 @@ pub type EVP_CIPHER = evp_cipher_st;
 pub type EVP_CIPHER_CTX = evp_cipher_ctx_st;
 pub type EVP_PKEY_CTX = evp_pkey_ctx_st;
 pub type ENGINE = engine_st;
-pub type OPENSSL_sk_freefunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type OPENSSL_sk_freefunc = php_zend_layout::OPENSSLSkFreefunc;
 pub type X509_CRL = X509_crl_st;
 pub type sk_X509_CRL_freefunc = Option<unsafe extern "C" fn(*mut X509_CRL) -> ()>;
 pub type OPENSSL_STACK = stack_st;
-pub type sk_X509_freefunc = Option<unsafe extern "C" fn(*mut X509) -> ()>;
+pub type sk_X509_freefunc = php_zend_layout::SkX509Freefunc<X509>;
 pub type CMS_ContentInfo = CMS_ContentInfo_st;
 pub const PHP_OPENSSL_CIPHER_DEFAULT: php_openssl_cipher_type = 5;
 pub type X509_STORE = x509_store_st;
@@ -1913,64 +1890,17 @@ pub struct v3_ext_method {
     pub r2i: X509V3_EXT_R2I,
     pub usr_data: *mut ::core::ffi::c_void,
 }
-pub type X509V3_EXT_R2I = Option<
-    unsafe extern "C" fn(
-        *const v3_ext_method,
-        *mut v3_ext_ctx,
-        *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_void,
->;
-pub type X509V3_EXT_I2R = Option<
-    unsafe extern "C" fn(
-        *const v3_ext_method,
-        *mut ::core::ffi::c_void,
-        *mut BIO,
-        ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
-pub type X509V3_EXT_V2I = Option<
-    unsafe extern "C" fn(
-        *const v3_ext_method,
-        *mut v3_ext_ctx,
-        *mut stack_st_CONF_VALUE,
-    ) -> *mut ::core::ffi::c_void,
->;
-pub type X509V3_EXT_I2V = Option<
-    unsafe extern "C" fn(
-        *const v3_ext_method,
-        *mut ::core::ffi::c_void,
-        *mut stack_st_CONF_VALUE,
-    ) -> *mut stack_st_CONF_VALUE,
->;
-pub type X509V3_EXT_S2I = Option<
-    unsafe extern "C" fn(
-        *const v3_ext_method,
-        *mut v3_ext_ctx,
-        *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_void,
->;
-pub type X509V3_EXT_I2S = Option<
-    unsafe extern "C" fn(
-        *const v3_ext_method,
-        *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_char,
->;
-pub type X509V3_EXT_I2D = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *mut *mut ::core::ffi::c_uchar,
-    ) -> ::core::ffi::c_int,
->;
-pub type X509V3_EXT_D2I = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut *const ::core::ffi::c_uchar,
-        ::core::ffi::c_long,
-    ) -> *mut ::core::ffi::c_void,
->;
-pub type X509V3_EXT_FREE = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-pub type X509V3_EXT_NEW = Option<unsafe extern "C" fn() -> *mut ::core::ffi::c_void>;
-pub type ASN1_ITEM_EXP = unsafe extern "C" fn() -> *const ASN1_ITEM;
+pub type X509V3_EXT_R2I = php_zend_layout::X509V3EXTR2I<v3_ext_method, v3_ext_ctx>;
+pub type X509V3_EXT_I2R = php_zend_layout::X509V3EXTI2R<v3_ext_method, BIO>;
+pub type X509V3_EXT_V2I = php_zend_layout::X509V3EXTV2I<v3_ext_method, v3_ext_ctx, stack_st_CONF_VALUE>;
+pub type X509V3_EXT_I2V = php_zend_layout::X509V3EXTI2V<v3_ext_method, stack_st_CONF_VALUE>;
+pub type X509V3_EXT_S2I = php_zend_layout::X509V3EXTS2I<v3_ext_method, v3_ext_ctx>;
+pub type X509V3_EXT_I2S = php_zend_layout::X509V3EXTI2S<v3_ext_method>;
+pub type X509V3_EXT_I2D = php_zend_layout::X509V3EXTI2D;
+pub type X509V3_EXT_D2I = php_zend_layout::X509V3EXTD2I;
+pub type X509V3_EXT_FREE = php_zend_layout::X509V3EXTFREE;
+pub type X509V3_EXT_NEW = php_zend_layout::X509V3EXTNEW;
+pub type ASN1_ITEM_EXP = php_zend_layout::ASN1ITEMEXP<ASN1_ITEM>;
 pub type ASN1_ITEM = ASN1_ITEM_st;
 pub type BIGNUM = bignum_st;
 pub type SSL = ssl_st;

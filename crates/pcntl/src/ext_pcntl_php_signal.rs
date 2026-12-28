@@ -29,11 +29,7 @@ pub type C2RustUnnamed_8 = php_zend_layout::C2rustunnamed8<__pid_t, __uid_t>;
 pub type __sighandler_t = php_zend_layout::SighandlerT;
 pub type sigaction = php_zend_layout::Sigaction<C2RustUnnamed_9, __sigset_t>;
 pub type C2RustUnnamed_9 = php_zend_layout::C2rustunnamed9<__sighandler_t, siginfo_t>;
-pub type Sigfunc = unsafe extern "C" fn(
-    ::core::ffi::c_int,
-    *mut siginfo_t,
-    *mut ::core::ffi::c_void,
-) -> ();
+pub type Sigfunc = php_zend_layout::Sigfunc<siginfo_t>;
 pub const SA_SIGINFO: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const SA_ONSTACK: ::core::ffi::c_int = 0x8000000 as ::core::ffi::c_int;
 pub const SA_RESTART: ::core::ffi::c_int = 0x10000000 as ::core::ffi::c_int;

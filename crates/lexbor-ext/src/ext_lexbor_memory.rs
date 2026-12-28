@@ -9,18 +9,10 @@ extern "C" {
 }
 pub type size_t = usize;
 pub type lxb_status_t = ::core::ffi::c_uint;
-pub type lexbor_memory_malloc_f = Option<
-    unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
->;
-pub type lexbor_memory_realloc_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *mut ::core::ffi::c_void,
->;
-pub type lexbor_memory_calloc_f = Option<
-    unsafe extern "C" fn(size_t, size_t) -> *mut ::core::ffi::c_void,
->;
-pub type lexbor_memory_free_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type lexbor_memory_malloc_f = php_zend_layout::LexborMemoryMallocF;
+pub type lexbor_memory_realloc_f = php_zend_layout::LexborMemoryReallocF;
+pub type lexbor_memory_calloc_f = php_zend_layout::LexborMemoryCallocF;
+pub type lexbor_memory_free_f = php_zend_layout::LexborMemoryFreeF;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
 pub const LXB_STATUS_ERROR_OBJECT_IS_NULL: C2RustUnnamed = 3;
 pub type C2RustUnnamed = ::core::ffi::c_uint;

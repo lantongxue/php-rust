@@ -1106,13 +1106,7 @@ pub type xmlDtdPtr = *mut xmlDtd;
 pub type xmlHashDeallocator = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> (),
 >;
-pub type xmlHashScanner = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-    ) -> (),
->;
+pub type xmlHashScanner = php_zend_layout::XmlHashScanner<xmlChar>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const XML_BUF_OVERFLOW: C2RustUnnamed_15 = 7000;
 pub const XML_I18N_NO_OUTPUT: C2RustUnnamed_15 = 6004;

@@ -483,15 +483,7 @@ pub const FCGI_UNKNOWN_ROLE: _fcgi_protocol_status = 3;
 pub const FCGI_OVERLOADED: _fcgi_protocol_status = 2;
 pub const FCGI_CANT_MPX_CONN: _fcgi_protocol_status = 1;
 pub const FCGI_REQUEST_COMPLETE: _fcgi_protocol_status = 0;
-pub type fcgi_apply_func = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        ::core::ffi::c_uint,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_uint,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type fcgi_apply_func = php_zend_layout::FcgiApplyFunc;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _fcgi_request {

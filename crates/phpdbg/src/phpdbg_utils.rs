@@ -683,27 +683,8 @@ pub struct winsize {
     pub ws_xpixel: ::core::ffi::c_ushort,
     pub ws_ypixel: ::core::ffi::c_ushort,
 }
-pub type phpdbg_parse_var_func = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_char,
-        size_t,
-        *mut ::core::ffi::c_char,
-        size_t,
-        *mut HashTable,
-        *mut zval,
-    ) -> ::core::ffi::c_int,
->;
-pub type phpdbg_parse_var_with_arg_func = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_char,
-        size_t,
-        *mut ::core::ffi::c_char,
-        size_t,
-        *mut HashTable,
-        *mut zval,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type phpdbg_parse_var_func = php_zend_layout::PhpdbgParseVarFunc<HashTable, zval>;
+pub type phpdbg_parse_var_with_arg_func = php_zend_layout::PhpdbgParseVarWithArgFunc<HashTable, zval>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2;

@@ -486,15 +486,8 @@ pub type zend_executor_globals = _zend_executor_globals;
 pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
-pub type rl_compentry_func_t = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    ::core::ffi::c_int,
-) -> *mut ::core::ffi::c_char;
-pub type rl_completion_func_t = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-) -> *mut *mut ::core::ffi::c_char;
+pub type rl_compentry_func_t = php_zend_layout::RlCompentryFuncT;
+pub type rl_completion_func_t = php_zend_layout::RlCompletionFuncT;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct cli_shell_callbacks_t {

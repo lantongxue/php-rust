@@ -1169,30 +1169,9 @@ pub struct crypto_ex_data_st {
     pub sk: *mut stack_st_void,
 }
 pub type CRYPTO_EX_DATA = crypto_ex_data_st;
-pub type CRYPTO_EX_new = unsafe extern "C" fn(
-    *mut ::core::ffi::c_void,
-    *mut ::core::ffi::c_void,
-    *mut CRYPTO_EX_DATA,
-    ::core::ffi::c_int,
-    ::core::ffi::c_long,
-    *mut ::core::ffi::c_void,
-) -> ();
-pub type CRYPTO_EX_free = unsafe extern "C" fn(
-    *mut ::core::ffi::c_void,
-    *mut ::core::ffi::c_void,
-    *mut CRYPTO_EX_DATA,
-    ::core::ffi::c_int,
-    ::core::ffi::c_long,
-    *mut ::core::ffi::c_void,
-) -> ();
-pub type CRYPTO_EX_dup = unsafe extern "C" fn(
-    *mut CRYPTO_EX_DATA,
-    *const CRYPTO_EX_DATA,
-    *mut *mut ::core::ffi::c_void,
-    ::core::ffi::c_int,
-    ::core::ffi::c_long,
-    *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
+pub type CRYPTO_EX_new = php_zend_layout::CRYPTOEXNew<CRYPTO_EX_DATA>;
+pub type CRYPTO_EX_free = php_zend_layout::CRYPTOEXFree<CRYPTO_EX_DATA>;
+pub type CRYPTO_EX_dup = php_zend_layout::CRYPTOEXDup<CRYPTO_EX_DATA>;
 pub const PHP_EVENT_OPT_VERIFY_CLIENT_ONCE: C2RustUnnamed_17 = 17;
 pub const PHP_EVENT_OPT_REQUIRE_CLIENT_CERT: C2RustUnnamed_17 = 16;
 pub const PHP_EVENT_OPT_CIPHER_SERVER_PREFERENCE: C2RustUnnamed_17 = 15;
@@ -1218,9 +1197,7 @@ pub const PHP_EVENT_TLS_SERVER_METHOD: C2RustUnnamed_18 = 8;
 pub const PHP_EVENT_TLS_CLIENT_METHOD: C2RustUnnamed_18 = 4;
 pub const PHP_EVENT_REQ_HEADER_OUTPUT: C2RustUnnamed_16 = 2;
 pub const PHP_EVENT_REQ_HEADER_INPUT: C2RustUnnamed_16 = 1;
-pub type php_event_prop_get_ptr_ptr_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut zval,
->;
+pub type php_event_prop_get_ptr_ptr_t = php_zend_layout::PhpEventPropGetPtrPtrT<zval>;
 pub type php_event_property_entry_t = _php_event_property_entry_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1231,12 +1208,8 @@ pub struct _php_event_property_entry_t {
     pub write_func: php_event_prop_write_t,
     pub get_ptr_ptr_func: php_event_prop_get_ptr_ptr_t,
 }
-pub type php_event_prop_write_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval) -> ::core::ffi::c_int,
->;
-pub type php_event_prop_read_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval) -> *mut zval,
->;
+pub type php_event_prop_write_t = php_zend_layout::PhpEventPropWriteT<zval>;
+pub type php_event_prop_read_t = php_zend_layout::PhpEventPropReadT<zval>;
 pub type php_event_prop_handler_t = _php_event_prop_handler_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

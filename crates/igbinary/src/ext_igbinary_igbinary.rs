@@ -630,14 +630,7 @@ pub type php_ps_globals = _php_ps_globals;
 pub type zend_ps_globals = php_ps_globals;
 pub type apc_serialize_t = php_zend_layout::ApcSerializeT<zval>;
 pub type apc_unserialize_t = php_zend_layout::ApcUnserializeT<zval>;
-pub type apc_register_serializer_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        apc_serialize_t,
-        apc_unserialize_t,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type apc_register_serializer_t = php_zend_layout::ApcRegisterSerializerT<apc_serialize_t, apc_unserialize_t>;
 pub type zend_igbinary_globals = _zend_igbinary_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]

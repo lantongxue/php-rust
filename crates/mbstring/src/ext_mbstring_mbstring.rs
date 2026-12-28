@@ -1115,30 +1115,12 @@ pub type pcre2_code_8 = pcre2_real_code_8;
 pub struct __loadu_si256 {
     pub __v: __m256i_u,
 }
-pub type php_rfc1867_basename_t = Option<
-    unsafe extern "C" fn(
-        *const zend_encoding,
-        *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char,
->;
-pub type php_rfc1867_getword_conf_t = Option<
-    unsafe extern "C" fn(
-        *const zend_encoding,
-        *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char,
->;
-pub type php_rfc1867_getword_t = Option<
-    unsafe extern "C" fn(
-        *const zend_encoding,
-        *mut *mut ::core::ffi::c_char,
-        ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char,
->;
-pub type php_rfc1867_set_input_encoding_t =
-    Option<unsafe extern "C" fn(*const zend_encoding) -> ()>;
-pub type php_rfc1867_get_detect_order_t =
-    Option<unsafe extern "C" fn(*mut *mut *const zend_encoding, *mut size_t) -> ()>;
-pub type php_rfc1867_encoding_translation_t = Option<unsafe extern "C" fn() -> ::core::ffi::c_int>;
+pub type php_rfc1867_basename_t = php_zend_layout::PhpRfc1867BasenameT<zend_encoding>;
+pub type php_rfc1867_getword_conf_t = php_zend_layout::PhpRfc1867GetwordConfT<zend_encoding>;
+pub type php_rfc1867_getword_t = php_zend_layout::PhpRfc1867GetwordT<zend_encoding>;
+pub type php_rfc1867_set_input_encoding_t = php_zend_layout::PhpRfc1867SetInputEncodingT<zend_encoding>;
+pub type php_rfc1867_get_detect_order_t = php_zend_layout::PhpRfc1867GetDetectOrderT<zend_encoding>;
+pub type php_rfc1867_encoding_translation_t = php_zend_layout::PhpRfc1867EncodingTranslationT;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct candidate {

@@ -701,8 +701,7 @@ pub type _zend_blacklist_entry = php_zend_layout::ZendBlacklistEntry;
 pub type zend_blacklist_entry = _zend_blacklist_entry;
 pub type _zend_blacklist = php_zend_layout::ZendBlacklist<zend_blacklist_entry, zend_regexp_list>;
 pub type zend_blacklist = _zend_blacklist;
-pub type blacklist_apply_func_arg_t =
-    Option<unsafe extern "C" fn(*mut zend_blacklist_entry, *mut zval) -> ::core::ffi::c_int>;
+pub type blacklist_apply_func_arg_t = php_zend_layout::BlacklistApplyFuncArgT<zend_blacklist_entry, zval>;
 pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type _sapi_post_entry = php_zend_layout::SapiPostEntry;

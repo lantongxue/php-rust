@@ -1135,9 +1135,7 @@ pub type zend_ini_parser_cb_t = php_zend_layout::ZendIniParserCbT<zval>;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
 pub type zend_function_entry = php_zend_layout::NominalFunctionEntry;
-pub type collator_compare_func_t = Option<
-    unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ::core::ffi::c_int,
->;
+pub type collator_compare_func_t = php_zend_layout::CollatorCompareFuncT<zval>;
 pub type UErrorCode = ::core::ffi::c_int;
 pub const U_ERROR_LIMIT: UErrorCode = 66818;
 pub const U_PLUGIN_ERROR_LIMIT: UErrorCode = 66818;

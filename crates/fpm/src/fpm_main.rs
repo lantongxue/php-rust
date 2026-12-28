@@ -664,12 +664,7 @@ pub type zend_oom_info = _zend_oom_info;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
-pub type llist_compare_func_t = Option<
-    unsafe extern "C" fn(
-        *mut *const zend_llist_element,
-        *mut *const zend_llist_element,
-    ) -> ::core::ffi::c_int,
->;
+pub type llist_compare_func_t = php_zend_layout::LlistCompareFuncT<zend_llist_element>;
 pub type llist_apply_func_t = php_zend_layout::LlistApplyFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
@@ -857,15 +852,7 @@ pub const FCGI_END_REQUEST: _fcgi_request_type = 3;
 pub const FCGI_ABORT_REQUEST: _fcgi_request_type = 2;
 pub const FCGI_BEGIN_REQUEST: _fcgi_request_type = 1;
 pub type fcgi_request_type = _fcgi_request_type;
-pub type fcgi_apply_func = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        ::core::ffi::c_uint,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_uint,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type fcgi_apply_func = php_zend_layout::FcgiApplyFunc;
 pub type fcgi_request = _fcgi_request;
 pub type fpm_init_return_status = ::core::ffi::c_uint;
 pub const FPM_INIT_EXIT_OK: fpm_init_return_status = 2;

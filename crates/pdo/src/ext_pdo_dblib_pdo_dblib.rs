@@ -578,31 +578,11 @@ pub struct _zend_dblib_globals {
     pub sqlstate: [::core::ffi::c_char; 6],
 }
 pub type pdo_dblib_err = php_zend_layout::PdoDblibErr;
-pub type MHANDLEFUNC = Option<
-    unsafe extern "C" fn(
-        *mut DBPROCESS,
-        DBINT,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_char,
-        *mut ::core::ffi::c_char,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type MHANDLEFUNC = php_zend_layout::MHANDLEFUNC<DBPROCESS, DBINT>;
 pub type DBINT = int32_t;
 pub type DBPROCESS = tds_dblib_dbprocess;
 pub type BYTE = ::core::ffi::c_uchar;
-pub type EHANDLEFUNC = Option<
-    unsafe extern "C" fn(
-        *mut DBPROCESS,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_char,
-        *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int,
->;
+pub type EHANDLEFUNC = php_zend_layout::EHANDLEFUNC<DBPROCESS>;
 pub const PDO_DBLIB_ATTR_DATETIME_CONVERT: C2RustUnnamed_18 = 1006;
 pub const PDO_DBLIB_ATTR_SKIP_EMPTY_ROWSETS: C2RustUnnamed_18 = 1005;
 pub const PDO_DBLIB_ATTR_TDS_VERSION: C2RustUnnamed_18 = 1004;

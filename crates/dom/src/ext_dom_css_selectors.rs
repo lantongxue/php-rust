@@ -322,13 +322,7 @@ pub const LXB_SELECTORS_OPT_MATCH_ROOT: lxb_selectors_opt_t = 2;
 pub const LXB_SELECTORS_OPT_DEFAULT: lxb_selectors_opt_t = 0;
 pub type lxb_css_selector_specificity_t = uint32_t;
 pub const LXB_STATUS_STOP: C2RustUnnamed_18 = 19;
-pub type lxb_selectors_cb_f = Option<
-    unsafe extern "C" fn(
-        *const xmlNode,
-        lxb_css_selector_specificity_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lxb_selectors_cb_f = php_zend_layout::LxbSelectorsCbF<xmlNode, lxb_css_selector_specificity_t, lxb_status_t>;
 pub type lxb_css_selector_list_t = lxb_css_selector_list;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -450,12 +444,7 @@ pub struct lxb_selectors_adapted_id {
     pub name: *const xmlChar,
     pub attr_case_insensitive: bool,
 }
-pub type lxb_selectors_state_cb_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_selectors_t,
-        *mut lxb_selectors_entry_t,
-    ) -> *mut lxb_selectors_entry_t,
->;
+pub type lxb_selectors_state_cb_f = php_zend_layout::LxbSelectorsStateCbF<lxb_selectors_t, lxb_selectors_entry_t>;
 pub type lxb_css_parser_t = lxb_css_parser;
 #[derive(Copy, Clone)]
 #[repr(C)]

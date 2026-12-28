@@ -465,15 +465,7 @@ pub type _php_output_buffer = php_zend_layout::PhpOutputBufferV3;
 pub type php_output_buffer = _php_output_buffer;
 pub type _php_output_context = php_zend_layout::PhpOutputContext<php_output_buffer>;
 pub type php_output_context = _php_output_context;
-pub type php_output_handler_func_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_char,
-        size_t,
-        *mut *mut ::core::ffi::c_char,
-        *mut size_t,
-        ::core::ffi::c_int,
-    ) -> (),
->;
+pub type php_output_handler_func_t = php_zend_layout::PhpOutputHandlerFuncT;
 pub type php_output_handler_context_func_t = Option<
     unsafe extern "C" fn(*mut *mut ::core::ffi::c_void, *mut php_output_context) -> zend_result,
 >;

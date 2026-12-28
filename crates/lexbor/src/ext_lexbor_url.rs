@@ -174,13 +174,7 @@ pub type uint64_t = __uint64_t;
 pub type lxb_codepoint_t = uint32_t;
 pub type lxb_char_t = ::core::ffi::c_uchar;
 pub type lxb_status_t = ::core::ffi::c_uint;
-pub type lexbor_callback_f = Option<
-    unsafe extern "C" fn(
-        *const lxb_char_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lexbor_callback_f = php_zend_layout::LexborCallbackF<lxb_char_t, lxb_status_t>;
 pub type C2RustUnnamed = ::core::ffi::c_uint;
 pub const LXB_STATUS_WARNING: C2RustUnnamed = 20;
 pub const LXB_STATUS_STOP: C2RustUnnamed = 19;

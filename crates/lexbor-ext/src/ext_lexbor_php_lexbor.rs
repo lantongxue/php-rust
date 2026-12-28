@@ -218,18 +218,10 @@ pub type zend_object_clone_obj_t = php_zend_layout::NominalObjectCloneObj;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type lxb_status_t = ::core::ffi::c_uint;
-pub type lexbor_memory_malloc_f = Option<
-    unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
->;
-pub type lexbor_memory_realloc_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *mut ::core::ffi::c_void,
->;
-pub type lexbor_memory_calloc_f = Option<
-    unsafe extern "C" fn(size_t, size_t) -> *mut ::core::ffi::c_void,
->;
-pub type lexbor_memory_free_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type lexbor_memory_malloc_f = php_zend_layout::LexborMemoryMallocF;
+pub type lexbor_memory_realloc_f = php_zend_layout::LexborMemoryReallocF;
+pub type lexbor_memory_calloc_f = php_zend_layout::LexborMemoryCallocF;
+pub type lexbor_memory_free_f = php_zend_layout::LexborMemoryFreeF;
 pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 unsafe extern "C" fn php_lexbor_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {

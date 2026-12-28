@@ -895,9 +895,7 @@ pub type php_netstream_data_t = _php_netstream_data_t;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub type php_uri_internal = php_zend_layout::PhpUriInternal<php_uri_parser>;
 pub type OPENSSL_STACK = stack_st;
-pub type OPENSSL_sk_freefunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type OPENSSL_sk_freefunc = php_zend_layout::OPENSSLSkFreefunc;
 pub type asn1_string_st = php_zend_layout::Asn1StringSt;
 pub type ASN1_INTEGER = asn1_string_st;
 pub type ASN1_ENUMERATED = asn1_string_st;
@@ -1021,12 +1019,8 @@ pub struct otherName_st {
     pub type_id: *mut ASN1_OBJECT,
     pub value: *mut ASN1_TYPE,
 }
-pub type sk_GENERAL_NAME_freefunc = Option<
-    unsafe extern "C" fn(*mut GENERAL_NAME) -> (),
->;
-pub type SSL_verify_cb = Option<
-    unsafe extern "C" fn(::core::ffi::c_int, *mut X509_STORE_CTX) -> ::core::ffi::c_int,
->;
+pub type sk_GENERAL_NAME_freefunc = php_zend_layout::SkGENERALNAMEFreefunc<GENERAL_NAME>;
+pub type SSL_verify_cb = php_zend_layout::SSLVerifyCb<X509_STORE_CTX>;
 pub type SSL_METHOD = ssl_method_st;
 pub type SSL_CTX_alpn_select_cb_func = Option<
     unsafe extern "C" fn(

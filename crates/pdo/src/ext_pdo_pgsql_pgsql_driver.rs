@@ -1012,9 +1012,7 @@ pub struct pgNotify {
     pub next: *mut pgNotify,
 }
 pub type PGnotify = pgNotify;
-pub type PQnoticeProcessor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char) -> (),
->;
+pub type PQnoticeProcessor = php_zend_layout::PQnoticeProcessor;
 pub type pdo_pgsql_error_info = php_zend_layout::PdoPgsqlErrorInfo;
 pub type pdo_pgsql_stmt = php_zend_layout::PdoPgsqlStmtV2<zend_string, pdo_pgsql_db_handle, PGresult, pdo_pgsql_column, Oid>;
 pub type pdo_pgsql_column = php_zend_layout::PdoPgsqlColumn<Oid>;

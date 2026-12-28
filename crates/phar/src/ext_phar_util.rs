@@ -577,13 +577,9 @@ pub const SPL_FS_DIR: SPL_FS_OBJ_TYPE = 1;
 pub const SPL_FS_INFO: SPL_FS_OBJ_TYPE = 0;
 pub type spl_other_handler = _spl_other_handler;
 pub type _spl_other_handler = php_zend_layout::SplOtherHandler<spl_foreign_dtor_t, spl_foreign_clone_t>;
-pub type spl_foreign_clone_t = Option<
-    unsafe extern "C" fn(*mut spl_filesystem_object, *mut spl_filesystem_object) -> (),
->;
+pub type spl_foreign_clone_t = php_zend_layout::SplForeignCloneT<spl_filesystem_object>;
 pub type spl_filesystem_object = _spl_filesystem_object;
-pub type spl_foreign_dtor_t = Option<
-    unsafe extern "C" fn(*mut spl_filesystem_object) -> (),
->;
+pub type spl_foreign_dtor_t = php_zend_layout::SplForeignDtorT<spl_filesystem_object>;
 pub type _phar_entry_fp = php_zend_layout::PharEntryFp<php_stream, phar_entry_fp_info>;
 pub type phar_entry_fp_info = _phar_entry_fp_info;
 pub type _phar_entry_fp_info = php_zend_layout::PharEntryFpInfo<phar_fp_type>;

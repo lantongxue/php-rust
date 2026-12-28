@@ -893,11 +893,7 @@ pub const Z_EXPECTED_BOOL: _zend_expected_type = 2;
 pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
-pub type Sigfunc = unsafe extern "C" fn(
-    ::core::ffi::c_int,
-    *mut siginfo_t,
-    *mut ::core::ffi::c_void,
-) -> ();
+pub type Sigfunc = php_zend_layout::Sigfunc<siginfo_t>;
 pub type idtype_t = ::core::ffi::c_uint;
 pub const P_PIDFD: idtype_t = 3;
 pub const P_PGID: idtype_t = 2;

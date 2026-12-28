@@ -240,9 +240,7 @@ pub type zend_object_clone_obj_t = php_zend_layout::NominalObjectCloneObj;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
-pub type collator_compare_func_t = Option<
-    unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ::core::ffi::c_int,
->;
+pub type collator_compare_func_t = php_zend_layout::CollatorCompareFuncT<zval>;
 pub type UChar = uint16_t;
 pub type UErrorCode = ::core::ffi::c_int;
 pub const U_ERROR_LIMIT: UErrorCode = 66818;

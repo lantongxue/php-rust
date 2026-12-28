@@ -937,22 +937,8 @@ pub const LEXBOR_LIBXML2_BRIDGE_STATUS_OVERFLOW: lexbor_libxml2_bridge_status = 
 pub const LEXBOR_LIBXML2_BRIDGE_STATUS_FATAL_PARSE: lexbor_libxml2_bridge_status = 2;
 pub const LEXBOR_LIBXML2_BRIDGE_STATUS_CANNOT_INIT: lexbor_libxml2_bridge_status = 1;
 pub const LEXBOR_LIBXML2_BRIDGE_STATUS_OK: lexbor_libxml2_bridge_status = 0;
-pub type lexbor_libxml2_bridge_tokenizer_error_reporter = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut lxb_html_tokenizer_error_t,
-        size_t,
-    ) -> (),
->;
-pub type lexbor_libxml2_bridge_tree_error_reporter = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut lxb_html_tree_error_t,
-        size_t,
-        size_t,
-        size_t,
-    ) -> (),
->;
+pub type lexbor_libxml2_bridge_tokenizer_error_reporter = php_zend_layout::LexborLibxml2BridgeTokenizerErrorReporter<lxb_html_tokenizer_error_t>;
+pub type lexbor_libxml2_bridge_tree_error_reporter = php_zend_layout::LexborLibxml2BridgeTreeErrorReporter<lxb_html_tree_error_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lexbor_libxml2_bridge_extracted_observations {

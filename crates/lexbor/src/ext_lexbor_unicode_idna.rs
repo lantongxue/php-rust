@@ -100,13 +100,7 @@ pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
 pub type lexbor_serialize_cb_f = php_zend_layout::LexborSerializeCbF<lxb_char_t, lxb_status_t>;
-pub type lexbor_serialize_cb_cp_f = Option<
-    unsafe extern "C" fn(
-        *const lxb_codepoint_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lexbor_serialize_cb_cp_f = php_zend_layout::LexborSerializeCbCpF<lxb_codepoint_t, lxb_status_t>;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub type lxb_unicode_quick_type_t = uint8_t;
 pub type C2RustUnnamed_0 = ::core::ffi::c_uint;
@@ -184,14 +178,7 @@ pub struct lxb_unicode_idna_ascii_ctx_t {
     pub flags: lxb_unicode_idna_flag_t,
 }
 pub const LXB_ENCODING_DECODE_MAX_CODEPOINT: C2RustUnnamed_2 = 1114111;
-pub type lxb_punycode_encode_cb_f = Option<
-    unsafe extern "C" fn(
-        *const lxb_char_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-        bool,
-    ) -> lxb_status_t,
->;
+pub type lxb_punycode_encode_cb_f = php_zend_layout::LxbPunycodeEncodeCbF<lxb_char_t, lxb_status_t>;
 pub type lxb_encoding_encode_t = php_lexbor_layout::LxbEncodingEncode<lxb_encoding_data_t, lxb_char_t>;
 pub type lxb_encoding_data_t = lxb_encoding_data;
 #[derive(Copy, Clone)]

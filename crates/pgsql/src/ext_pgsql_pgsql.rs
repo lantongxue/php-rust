@@ -1278,9 +1278,7 @@ pub const PQTRANS_UNKNOWN: PGTransactionStatusType = 4;
 pub const PQTRANS_INERROR: PGTransactionStatusType = 3;
 pub const PQTRANS_INTRANS: PGTransactionStatusType = 2;
 pub const PQTRANS_ACTIVE: PGTransactionStatusType = 1;
-pub type PQnoticeProcessor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char) -> (),
->;
+pub type PQnoticeProcessor = php_zend_layout::PQnoticeProcessor;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct pgsql_link_handle {

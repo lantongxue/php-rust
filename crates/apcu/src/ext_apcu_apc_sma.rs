@@ -126,13 +126,7 @@ pub struct sma_header_t {
 }
 pub type apc_mutex_t = pthread_mutex_t;
 pub type apc_sma_malloc_init_f = php_zend_layout::ApcSmaMallocInitF;
-pub type apc_sma_move_f = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_void,
-    ) -> zend_bool,
->;
+pub type apc_sma_move_f = php_zend_layout::ApcSmaMoveF<zend_bool>;
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 pub const MINBLOCKSIZE: size_t = ((1 as size_t)

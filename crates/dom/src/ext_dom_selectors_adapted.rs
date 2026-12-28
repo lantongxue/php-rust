@@ -537,19 +537,8 @@ pub struct lxb_selectors_adapted_id {
     pub name: *const xmlChar,
     pub attr_case_insensitive: bool,
 }
-pub type lxb_selectors_cb_f = Option<
-    unsafe extern "C" fn(
-        *const xmlNode,
-        lxb_css_selector_specificity_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
-pub type lxb_selectors_state_cb_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_selectors_t,
-        *mut lxb_selectors_entry_t,
-    ) -> *mut lxb_selectors_entry_t,
->;
+pub type lxb_selectors_cb_f = php_zend_layout::LxbSelectorsCbF<xmlNode, lxb_css_selector_specificity_t, lxb_status_t>;
+pub type lxb_selectors_state_cb_f = php_zend_layout::LxbSelectorsStateCbF<lxb_selectors_t, lxb_selectors_entry_t>;
 pub type lxb_selectors_t = lxb_selectors;
 #[derive(Copy, Clone)]
 #[repr(C)]

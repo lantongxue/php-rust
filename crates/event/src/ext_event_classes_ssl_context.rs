@@ -307,9 +307,7 @@ pub type SSL = ssl_st;
 pub type SSL_CTX = ssl_ctx_st;
 pub type pem_password_cb = php_zend_layout::PemPasswordCb;
 pub type SSL_METHOD = ssl_method_st;
-pub type SSL_verify_cb = Option<
-    unsafe extern "C" fn(::core::ffi::c_int, *mut X509_STORE_CTX) -> ::core::ffi::c_int,
->;
+pub type SSL_verify_cb = php_zend_layout::SSLVerifyCb<X509_STORE_CTX>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const PHP_EVENT_OPT_VERIFY_CLIENT_ONCE: C2RustUnnamed_15 = 17;
 pub const PHP_EVENT_OPT_REQUIRE_CLIENT_CERT: C2RustUnnamed_15 = 16;

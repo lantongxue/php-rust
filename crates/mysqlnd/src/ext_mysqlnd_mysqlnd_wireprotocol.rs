@@ -1264,14 +1264,7 @@ pub type st_mysqlnd_debug_methods = php_zend_layout::StMysqlndDebugMethods<MYSQL
 pub type MYSQLND_DEBUG = st_mysqlnd_debug;
 pub type _zend_mysqlnd_globals = php_zend_layout::ZendMysqlndGlobals<MYSQLND_DEBUG>;
 pub type zend_mysqlnd_globals = _zend_mysqlnd_globals;
-pub type ps_field_fetch_func = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *const MYSQLND_FIELD,
-        ::core::ffi::c_uint,
-        *mut *const zend_uchar,
-    ) -> (),
->;
+pub type ps_field_fetch_func = php_zend_layout::PsFieldFetchFunc<zval, MYSQLND_FIELD>;
 pub type st_mysqlnd_perm_bind = php_zend_layout::StMysqlndPermBind<ps_field_fetch_func>;
 pub type MYSQLND_PACKET_EOF = st_mysqlnd_packet_eof;
 pub type MYSQLND_PACKET_OK = st_mysqlnd_packet_ok;

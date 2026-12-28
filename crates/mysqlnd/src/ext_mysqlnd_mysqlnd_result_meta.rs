@@ -979,14 +979,7 @@ pub type func_mysqlnd_object_factory__get_pfc = php_zend_layout::FuncMysqlndObje
 pub type func_mysqlnd_object_factory__get_prepared_statement = php_zend_layout::FuncMysqlndObjectFactoryGetPreparedStatement<MYSQLND_CONN_DATA, MYSQLND_STMT>;
 pub type func_mysqlnd_object_factory__clone_connection_object = php_zend_layout::FuncMysqlndObjectFactoryCloneConnectionObject<MYSQLND>;
 pub type func_mysqlnd_object_factory__get_connection = php_zend_layout::FuncMysqlndObjectFactoryGetConnection<st_mysqlnd_object_factory_methods, MYSQLND>;
-pub type ps_field_fetch_func = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *const MYSQLND_FIELD,
-        ::core::ffi::c_uint,
-        *mut *const zend_uchar,
-    ) -> (),
->;
+pub type ps_field_fetch_func = php_zend_layout::PsFieldFetchFunc<zval, MYSQLND_FIELD>;
 pub type st_mysqlnd_perm_bind = php_zend_layout::StMysqlndPermBind<ps_field_fetch_func>;
 pub type MYSQLND_PACKET_RES_FIELD = st_mysqlnd_packet_res_field;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

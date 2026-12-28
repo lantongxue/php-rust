@@ -844,17 +844,7 @@ pub type phpdbg_frame_t = php_zend_layout::PhpdbgFrame<zend_execute_data, zend_g
 pub type phpdbg_lexer_data = php_zend_layout::PhpdbgLexerData;
 pub type _phpdbg_color_t = php_zend_layout::PhpdbgColor;
 pub type phpdbg_color_t = _phpdbg_color_t;
-pub type phpdbg_parse_var_with_arg_func = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_char,
-        size_t,
-        *mut ::core::ffi::c_char,
-        size_t,
-        *mut HashTable,
-        *mut zval,
-        *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type phpdbg_parse_var_with_arg_func = php_zend_layout::PhpdbgParseVarWithArgFunc<HashTable, zval>;
 pub type phpdbg_btree_result = php_zend_layout::PhpdbgBtreeResult;
 pub type _phpdbg_btree_branch = php_zend_layout::PhpdbgBtreeBranch<phpdbg_btree_result>;
 pub type phpdbg_btree_branch = _phpdbg_btree_branch;

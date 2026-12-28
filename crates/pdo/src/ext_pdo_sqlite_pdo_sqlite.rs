@@ -859,13 +859,7 @@ pub struct php_stream_pdosqlite3_data {
 }
 pub type sqlite3_int64 = sqlite_int64;
 pub type sqlite_int64 = ::core::ffi::c_longlong;
-pub type pdo_sqlite_create_collation_callback = unsafe extern "C" fn(
-    *mut ::core::ffi::c_void,
-    ::core::ffi::c_int,
-    *const ::core::ffi::c_void,
-    ::core::ffi::c_int,
-    *const ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
+pub type pdo_sqlite_create_collation_callback = php_zend_layout::PdoSqliteCreateCollationCallback;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const SEEK_SET: ::core::ffi::c_int = 0;
 pub const SEEK_CUR: ::core::ffi::c_int = 1;

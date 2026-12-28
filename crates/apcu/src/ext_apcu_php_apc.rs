@@ -588,13 +588,7 @@ pub type apc_cache_header_t = _apc_cache_header_t;
 pub type _apc_cache_header_t = php_zend_layout::ApcCacheHeader<apc_lock_t, time_t, apc_cache_slam_key_t, uintptr_t>;
 pub type apc_cache_slam_key_t = php_zend_layout::ApcCacheSlamKey<time_t, pid_t>;
 pub type apc_cache_t = _apc_cache_t;
-pub type apc_cache_atomic_updater_t = Option<
-    unsafe extern "C" fn(
-        *mut apc_cache_t,
-        *mut zend_long,
-        *mut ::core::ffi::c_void,
-    ) -> zend_bool,
->;
+pub type apc_cache_atomic_updater_t = php_zend_layout::ApcCacheAtomicUpdaterT<apc_cache_t, zend_bool>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_inc_updater_args {

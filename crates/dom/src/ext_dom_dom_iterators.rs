@@ -292,13 +292,7 @@ pub type xmlDictPtr = *mut xmlDict;
 pub type xmlDict = _xmlDict;
 pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
-pub type xmlHashScanner = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-    ) -> (),
->;
+pub type xmlHashScanner = php_zend_layout::XmlHashScanner<xmlChar>;
 pub type xmlMallocFunc = php_zend_layout::XmlMallocFunc;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type libxml_doc_props = _libxml_doc_props;
