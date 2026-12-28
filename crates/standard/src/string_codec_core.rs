@@ -1281,6 +1281,18 @@ pub fn write_padded_string(
     fill_string_pattern(right_pad, pattern);
     nul.write(0);
 }
+/// str_pad pad-type validation and left-pad split:
+/// STR_PAD_LEFT=0 takes all, STR_PAD_BOTH=2 takes half
+/// (floor), STR_PAD_RIGHT=1 takes none; other types None
+/// (adapter raises the ValueError).
+pub fn pad_left_count(pad_type: i64, num_pad_chars: usize) -> Option<usize> {
+    match pad_type {
+        0 => Some(num_pad_chars),
+        1 => Some(0),
+        2 => Some(num_pad_chars / 2),
+        _ => None,
+    }
+}
 pub fn word_count_bounds(bytes: &[u8], mask: &[u8; 256]) -> (usize, usize) {
     let start = usize::from(bytes.first().is_some_and(|&byte| {
         matches!(byte, b'\'' | b'-') && mask[usize::from(byte)] == 0
@@ -2069,4 +2081,14 @@ mod tests {
         assert_eq!(binary_strncmp_limit(b"", b"a", 1), -1);
         assert_eq!(binary_strncmp_limit(b"a", b"", 1), 1);
     }
+    #[test]
+    fn pad_left_count_cases() {
+        assert_eq!(pad_left_count(0, 5), Some(5));
+        assert_eq!(pad_left_count(1, 5), Some(0));
+        assert_eq!(pad_left_count(2, 5), Some(2));
+        assert_eq!(pad_left_count(2, 4), Some(2));
+        assert_eq!(pad_left_count(3, 5), None);
+        assert_eq!(pad_left_count(-1, 5), None);
+    }
+
 }

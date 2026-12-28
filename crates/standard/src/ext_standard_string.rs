@@ -14390,7 +14390,7 @@ pub unsafe extern "C" fn zif_str_pad(
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
     }
-    if pad_type_val < PHP_STR_PAD_LEFT as zend_long || pad_type_val > PHP_STR_PAD_BOTH as zend_long
+    if crate::string_codec_core::pad_left_count(pad_type_val, 0).is_none()
     {
         zend_argument_value_error(
             4 as uint32_t,
@@ -14410,11 +14410,7 @@ pub unsafe extern "C" fn zif_str_pad(
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return;
     }
-    let left = match pad_type_val {
-        0 => num_pad_chars,
-        2 => num_pad_chars / 2,
-        _ => 0,
-    };
+    let left = crate::string_codec_core::pad_left_count(pad_type_val, num_pad_chars).unwrap_or(0);
     // SAFETY: Zend keeps the parsed input and padding bytes alive. The new
     // string is disjoint and has len uninitialized bytes plus a terminator.
     let input = ::core::slice::from_raw_parts((&raw const (*input).val).cast::<u8>(), (*input).len);
