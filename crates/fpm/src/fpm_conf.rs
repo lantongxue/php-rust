@@ -1186,62 +1186,12 @@ unsafe extern "C" fn fpm_conf_set_boolean(
     mut offset: intptr_t,
 ) -> *mut ::core::ffi::c_char {
     let mut val: *mut zend_string = (*value).value.str_0 as *mut zend_string;
-    let mut value_y: bool = zend_string_equals_cstr(
-        val,
-        b"1\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    ) as ::core::ffi::c_int != 0
-        || zend_string_equals_cstr(
-            val,
-            b"yes\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int != 0
-        || zend_string_equals_cstr(
-            val,
-            b"true\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int != 0
-        || zend_string_equals_cstr(
-            val,
-            b"on\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int != 0;
-    let mut value_n: bool = php_zend_type_core::value_is_nonzero(value_y as ::core::ffi::c_int)
-        || php_zend_type_core::value_is_zero((*val).len)
-        || zend_string_equals_cstr(
-            val,
-            b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int != 0
-        || zend_string_equals_cstr(
-            val,
-            b"no\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int != 0
-        || zend_string_equals_cstr(
-            val,
-            b"none\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int != 0
-        || zend_string_equals_cstr(
-            val,
-            b"false\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int != 0
-        || zend_string_equals_cstr(
-            val,
-            b"off\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int != 0;
+    let parsed: Option<bool> = crate::fpm_core::parse_boolean(::core::slice::from_raw_parts(
+        &raw const (*val).val as *const u8,
+        (*val).len,
+    ));
+    let mut value_y: bool = parsed == Some(true);
+    let mut value_n: bool = parsed.is_some();
     if !value_y && !value_n {
         return b"invalid boolean value\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char;
