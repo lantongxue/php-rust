@@ -619,20 +619,12 @@ pub const ZEND_PROPERTY_HOOK_GET: zend_property_hook_kind = 0;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
-pub type zend_ini_parser_cb_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut zval,
-        *mut zval,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type zend_ini_parser_cb_t = php_zend_layout::ZendIniParserCbT<zval>;
 pub type zend_llist = _zend_llist;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist_element = _zend_llist_element;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
-pub type llist_dtor_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub const ZEND_STR_PARENT: _zend_known_string_id = 65;
 pub const ZEND_STR_SELF: _zend_known_string_id = 64;
 pub type _zend_oom_state = ::core::ffi::c_uint;
@@ -953,11 +945,11 @@ pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
 pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
-pub type zend_stream_fsizer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t>;
+pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
 pub type zend_stream_reader_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t) -> ssize_t,
 >;
-pub type zend_stream_closer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
 pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_16, zend_string>;
@@ -1074,8 +1066,8 @@ pub const ZEND_FIBER_STATUS_SUSPENDED: zend_fiber_status = 2;
 pub const ZEND_FIBER_STATUS_RUNNING: zend_fiber_status = 1;
 pub const ZEND_FIBER_STATUS_INIT: zend_fiber_status = 0;
 pub type zend_fiber_stack = _zend_fiber_stack;
-pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
-pub type zend_fiber_coroutine = Option<unsafe extern "C" fn(*mut zend_fiber_transfer) -> ()>;
+pub type zend_fiber_clean = php_zend_layout::ZendFiberClean<zend_fiber_context>;
+pub type zend_fiber_coroutine = php_zend_layout::ZendFiberCoroutine<zend_fiber_transfer>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
 pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_lazy_objects_store = _zend_lazy_objects_store;

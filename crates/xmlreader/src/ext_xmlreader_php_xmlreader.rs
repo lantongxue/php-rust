@@ -757,10 +757,8 @@ pub const ZEND_FIBER_STATUS_SUSPENDED: zend_fiber_status = 2;
 pub const ZEND_FIBER_STATUS_RUNNING: zend_fiber_status = 1;
 pub const ZEND_FIBER_STATUS_INIT: zend_fiber_status = 0;
 pub type zend_fiber_stack = _zend_fiber_stack;
-pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
-pub type zend_fiber_coroutine = Option<
-    unsafe extern "C" fn(*mut zend_fiber_transfer) -> (),
->;
+pub type zend_fiber_clean = php_zend_layout::ZendFiberClean<zend_fiber_context>;
+pub type zend_fiber_coroutine = php_zend_layout::ZendFiberCoroutine<zend_fiber_transfer>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
 pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_objects_store = _zend_objects_store;
@@ -815,18 +813,7 @@ pub type php_stream_context = _php_stream_context;
 pub type _php_stream_context = php_zend_layout::PhpStreamContext<zval, zend_resource, ssize_t>;
 pub type php_stream_notifier = _php_stream_notifier;
 pub type _php_stream_notifier = php_zend_layout::PhpStreamNotifier<zval, zend_resource, ssize_t>;
-pub type php_stream_notification_func = Option<
-    unsafe extern "C" fn(
-        *mut php_stream_context,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-        size_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type php_stream_notification_func = php_zend_layout::PhpStreamNotificationFunc<php_stream_context>;
 pub type php_stream = _php_stream;
 pub type php_stream_statbuf = _php_stream_statbuf;
 pub type _php_stream_statbuf = php_zend_layout::PhpStreamStatbuf;
@@ -999,7 +986,7 @@ pub type php_libxml_node_object = _php_libxml_node_object;
 pub type _php_libxml_node_object = php_zend_layout::PhpLibxmlNodeObject<php_libxml_node_ptr, php_libxml_ref_obj, zend_object>;
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
 pub type _php_libxml_node_ptr = php_zend_layout::PhpLibxmlNodePtr<xmlNodePtr>;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type xmlCharEncoding = ::core::ffi::c_int;
 pub const XML_CHAR_ENCODING_ASCII: xmlCharEncoding = 22;
 pub const XML_CHAR_ENCODING_EUC_JP: xmlCharEncoding = 21;

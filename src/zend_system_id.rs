@@ -243,19 +243,9 @@ pub type llist_dtor_func_t = Option<
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_ast_process_t = Option<unsafe extern "C" fn(*mut zend_ast) -> ()>;
-pub type zend_stream_fsizer_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t,
->;
-pub type zend_stream_reader_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_char,
-        size_t,
-    ) -> ssize_t,
->;
-pub type zend_stream_closer_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
+pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;
+pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
 pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_15, zend_string>;
@@ -268,9 +258,7 @@ pub type _zend_declarables = php_zend_layout::ZendDeclarables;
 pub type zend_declarables = _zend_declarables;
 pub type _zend_file_context = php_zend_layout::ZendFileContext<zend_string, HashTable>;
 pub type zend_file_context = _zend_file_context;
-pub type user_opcode_handler_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
->;
+pub type user_opcode_handler_t = php_zend_layout::UserOpcodeHandlerT<zend_execute_data>;
 pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
@@ -286,15 +274,7 @@ pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
-pub type zend_ini_parser_cb_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut zval,
-        *mut zval,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type zend_ini_parser_cb_t = php_zend_layout::ZendIniParserCbT<zval>;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 #[inline(always)]

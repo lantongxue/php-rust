@@ -352,9 +352,7 @@ pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
-pub type llist_dtor_func_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
@@ -373,9 +371,7 @@ pub type _zend_declarables = php_zend_layout::ZendDeclarables;
 pub type zend_declarables = _zend_declarables;
 pub type _zend_file_context = php_zend_layout::ZendFileContext<zend_string, HashTable>;
 pub type zend_file_context = _zend_file_context;
-pub type user_opcode_handler_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
->;
+pub type user_opcode_handler_t = php_zend_layout::UserOpcodeHandlerT<zend_execute_data>;
 pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
@@ -394,15 +390,7 @@ pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
-pub type zend_ini_parser_cb_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut zval,
-        *mut zval,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type zend_ini_parser_cb_t = php_zend_layout::ZendIniParserCbT<zval>;
 pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zend_array, HashTable, _zend_execute_data, zend_class_entry, zend_object, zend_op, _zend_module_entry, zend_ini_entry, zend_string, zend_error_info, zend_fiber_context, zend_fiber, zend_function, zend_strtod_bigint>;
 pub type zend_call_stack = _zend_call_stack;
 pub type _zend_call_stack = php_zend_layout::ZendCallStack;
@@ -417,27 +405,16 @@ pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTa
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type zend_bool = bool;
-pub type xdebug_llist_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
 pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
 pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;
 pub type xdebug_llist = _xdebug_llist;
-pub type xdebug_hash_dtor_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
-pub type xdebug_hash_apply_sorter_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type xdebug_hash_dtor_t = php_zend_layout::XdebugHashDtorT;
+pub type xdebug_hash_apply_sorter_t = php_zend_layout::XdebugHashApplySorterT;
 pub type _xdebug_hash = php_zend_layout::XdebugHash<xdebug_llist>;
 pub type xdebug_hash = _xdebug_hash;
-pub type xdebug_vector_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_vector_dtor = php_zend_layout::XdebugVectorDtor;
 pub type _xdebug_vector = php_zend_layout::XdebugVector;
 pub type xdebug_vector = _xdebug_vector;
 pub type _xdebug_nanotime_context = php_zend_layout::XdebugNanotimeContext;

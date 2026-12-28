@@ -409,8 +409,8 @@ pub struct _zend_fiber_stack {
     pub pointer: *mut ::core::ffi::c_void,
     pub size: size_t,
 }
-pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
-pub type zend_fiber_coroutine = Option<unsafe extern "C" fn(*mut zend_fiber_transfer) -> ()>;
+pub type zend_fiber_clean = php_zend_layout::ZendFiberClean<zend_fiber_context>;
+pub type zend_fiber_coroutine = php_zend_layout::ZendFiberCoroutine<zend_fiber_transfer>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
 pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_objects_store = _zend_objects_store;

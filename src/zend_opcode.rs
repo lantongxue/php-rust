@@ -341,7 +341,7 @@ pub struct zend_property_info_list {
 }
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
-pub type llist_dtor_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type llist_apply_with_arg_func_t =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>;
 pub type _zend_llist = php_zend_layout::ZendLlist;

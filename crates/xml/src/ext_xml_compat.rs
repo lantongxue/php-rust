@@ -450,7 +450,7 @@ pub type xmlParserCtxt = _xmlParserCtxt;
 pub type xmlParserCtxtPtr = *mut xmlParserCtxt;
 pub type xmlSAXHandler = _xmlSAXHandler;
 pub type xmlSAXHandlerPtr = *mut xmlSAXHandler;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type xmlMallocFunc = Option<
     unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
 >;
