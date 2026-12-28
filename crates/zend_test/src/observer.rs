@@ -457,7 +457,7 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::zend_hash_exists;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_release(mut array: *mut zend_array) {
+unsafe fn zend_hash_release(mut array: *mut zend_array) {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_hash_destroy(array as *mut HashTable);
@@ -479,7 +479,7 @@ use php_zend_helpers::zend_print_long_to_buf;
 
 pub const ZEND_USER_OPCODE_DISPATCH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_fiber_from_context(
+unsafe fn zend_fiber_from_context(
     mut context: *mut zend_fiber_context,
 ) -> *mut zend_fiber {
     return (context as *mut ::core::ffi::c_char)
@@ -499,7 +499,7 @@ unsafe extern "C" fn observer_show_opcode_in_user_handler(
     }
     return ZEND_USER_OPCODE_DISPATCH;
 }
-unsafe extern "C" fn observer_set_user_opcode_handler(
+unsafe fn observer_set_user_opcode_handler(
     mut opcode_names: *const ::core::ffi::c_char,
     mut handler: user_opcode_handler_t,
 ) {
@@ -597,7 +597,7 @@ unsafe extern "C" fn observer_begin(mut execute_data: *mut zend_execute_data) {
     zend_test_globals.observer_nesting_depth += 1;
     observer_show_opcode(execute_data);
 }
-unsafe extern "C" fn get_retval_info(mut retval: *mut zval, mut buf: *mut smart_str) {
+unsafe fn get_retval_info(mut retval: *mut zval, mut buf: *mut smart_str) {
     if php_zend_type_core::value_is_zero(zend_test_globals.observer_show_return_type)
         && php_zend_type_core::value_is_zero(zend_test_globals.observer_show_return_value)
     {
@@ -729,7 +729,7 @@ unsafe extern "C" fn zend_test_interrupt_function(
         );
     }
 }
-unsafe extern "C" fn observer_show_init(mut fbc: *mut zend_function) {
+unsafe fn observer_show_init(mut fbc: *mut zend_function) {
     if php_zend_type_core::ptr_is_present((*fbc).common.function_name.is_null()) {
         if php_zend_type_core::ptr_is_present((*fbc).common.scope.is_null()) {
             php_printf(

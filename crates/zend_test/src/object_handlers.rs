@@ -427,7 +427,7 @@ use php_zend_helpers::zend_parse_arg_long;
 use php_zend_helpers::zend_parse_arg_double;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_number(
+unsafe fn zend_parse_arg_number(
     mut arg: *mut zval,
     mut dest: *mut *mut zval,
     mut check_null: bool,
@@ -527,7 +527,7 @@ static mut class_VmInterruptComparable_methods: [zend_function_entry; 2] = [_zen
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn register_class_DoOperationNoCast() -> *mut zend_class_entry {
+unsafe fn register_class_DoOperationNoCast() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -711,7 +711,7 @@ unsafe extern "C" fn register_class_DoOperationNoCast() -> *mut zend_class_entry
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_LongCastableNoOperations() -> *mut zend_class_entry {
+unsafe fn register_class_LongCastableNoOperations() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -895,7 +895,7 @@ unsafe extern "C" fn register_class_LongCastableNoOperations() -> *mut zend_clas
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_FloatCastableNoOperations() -> *mut zend_class_entry {
+unsafe fn register_class_FloatCastableNoOperations() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1081,7 +1081,7 @@ unsafe extern "C" fn register_class_FloatCastableNoOperations() -> *mut zend_cla
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_NumericCastableNoOperations() -> *mut zend_class_entry {
+unsafe fn register_class_NumericCastableNoOperations() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1268,7 +1268,7 @@ unsafe extern "C" fn register_class_NumericCastableNoOperations() -> *mut zend_c
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_VmInterruptComparable() -> *mut zend_class_entry {
+unsafe fn register_class_VmInterruptComparable() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1452,7 +1452,7 @@ unsafe extern "C" fn register_class_VmInterruptComparable() -> *mut zend_class_e
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_DimensionHandlersNoArrayAccess() -> *mut zend_class_entry {
+unsafe fn register_class_DimensionHandlersNoArrayAccess() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1861,7 +1861,7 @@ static mut donc_object_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn donc_object_create_ex(
+unsafe fn donc_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
@@ -1880,12 +1880,12 @@ unsafe extern "C" fn donc_object_create(
     return donc_object_create_ex(ce, 0 as zend_long);
 }
 #[inline]
-unsafe extern "C" fn donc_create(mut target: *mut zval, mut l: zend_long) {
+unsafe fn donc_create(mut target: *mut zval, mut l: zend_long) {
     let mut __z: *mut zval = target;
     (*__z).value.obj = donc_object_create_ex(donc_ce, l) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-unsafe extern "C" fn donc_add(
+unsafe fn donc_add(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -1916,7 +1916,7 @@ unsafe extern "C" fn donc_add(
     }
     donc_create(result, val_1 + val_2);
 }
-unsafe extern "C" fn donc_mul(
+unsafe fn donc_mul(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -2109,7 +2109,7 @@ static mut long_castable_no_operation_object_handlers: zend_object_handlers = _z
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn long_castable_no_operation_object_create_ex(
+unsafe fn long_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
@@ -2258,7 +2258,7 @@ static mut float_castable_no_operation_object_handlers: zend_object_handlers = _
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn float_castable_no_operation_object_create_ex(
+unsafe fn float_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut d: ::core::ffi::c_double,
 ) -> *mut zend_object {
@@ -2407,7 +2407,7 @@ static mut numeric_castable_no_operation_object_handlers: zend_object_handlers =
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn numeric_castable_no_operation_object_create_ex(
+unsafe fn numeric_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut n: *const zval,
 ) -> *mut zend_object {
@@ -2575,7 +2575,7 @@ static mut vm_interrupt_comparable_object_handlers: zend_object_handlers = _zend
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn vm_interrupt_comparable_object_create_ex(
+unsafe fn vm_interrupt_comparable_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
@@ -2748,7 +2748,7 @@ unsafe extern "C" fn dimension_handlers_no_ArrayAccess_object_create(
     (*object).handlers = &raw mut dimension_handlers_no_ArrayAccess_object_handlers;
     return object;
 }
-unsafe extern "C" fn dimension_common_helper(
+unsafe fn dimension_common_helper(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut prop_access_type: ::core::ffi::c_int,

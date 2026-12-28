@@ -346,7 +346,7 @@ pub const PHP_STREAM_OPTION_META_DATA_API: ::core::ffi::c_int = 11;
 pub const PHP_STREAM_OPTION_RETURN_NOTIMPL: ::core::ffi::c_int = -(2
     as ::core::ffi::c_int);
 pub const REPORT_ERRORS: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
-unsafe extern "C" fn php_gziop_report_errors(
+unsafe fn php_gziop_report_errors(
     mut stream: *mut php_stream,
     mut count: size_t,
     mut verb: *const ::core::ffi::c_char,

@@ -1336,7 +1336,7 @@ pub const MODULE_TEMPORARY: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_register_class_alias(
+unsafe fn zend_register_class_alias(
     mut name: *const ::core::ffi::c_char,
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
@@ -1370,7 +1370,7 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
     closure: ::core::ptr::null_mut::<zend_object>(),
 };
 #[inline(always)]
-unsafe extern "C" fn zend_forbid_dynamic_call() -> zend_result {
+unsafe fn zend_forbid_dynamic_call() -> zend_result {
     let mut ex: *mut zend_execute_data = executor_globals.current_execute_data
         as *mut zend_execute_data;
     if php_zend_type_core::flags_any_set((*ex).This.u1.type_info, ZEND_CALL_DYNAMIC as uint32_t) {
@@ -1405,7 +1405,7 @@ use php_zend_helpers::zend_parse_arg_long_ex;
 use php_zend_helpers::zend_parse_arg_long;
 
 #[inline(always)]
-unsafe extern "C" fn zend_parse_arg_number_or_str(
+unsafe fn zend_parse_arg_number_or_str(
     mut arg: *mut zval,
     mut dest: *mut *mut zval,
     mut check_null: bool,
@@ -1474,7 +1474,7 @@ use php_zend_helpers::zend_arena_destroy;
 use php_zend_helpers::zend_call_stack_overflowed;
 
 #[inline]
-unsafe extern "C" fn zend_call_stack_limit(
+unsafe fn zend_call_stack_limit(
     mut base: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut reserved_size: size_t,
@@ -5810,7 +5810,7 @@ unsafe extern "C" fn zif_zend_test_raise_and_throw(
         0 as zend_long,
     );
 }
-unsafe extern "C" fn has_opline(mut execute_data: *mut zend_execute_data) -> bool {
+unsafe fn has_opline(mut execute_data: *mut zend_execute_data) -> bool {
     return php_zend_type_core::ptr_is_present(execute_data.is_null()) && php_zend_type_core::ptr_is_present((*execute_data).func.is_null())
         && (*(*execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
         && php_zend_type_core::ptr_is_present((*execute_data).opline.is_null());
@@ -5835,7 +5835,7 @@ pub unsafe extern "C" fn zend_test_custom_realloc(
     has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
     return _zend_mm_realloc(zend_test_globals.zend_orig_heap, ptr, len);
 }
-unsafe extern "C" fn zend_test_reset_heap(
+unsafe fn zend_test_reset_heap(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
     if php_zend_type_core::ptr_is_present((*zend_test_globals_0).zend_test_heap.is_null()) {
@@ -6375,7 +6375,7 @@ unsafe extern "C" fn zif_zend_test_log_err_debug(
 }
 static mut zend_test_post_stream: *mut php_stream = ::core::ptr::null::<php_stream>()
     as *mut php_stream;
-unsafe extern "C" fn zend_test_reset_track_vars(
+unsafe fn zend_test_reset_track_vars(
     mut track_vars: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -6397,7 +6397,7 @@ unsafe extern "C" fn zend_test_reset_track_vars(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-unsafe extern "C" fn zend_test_publish_track_vars(
+unsafe fn zend_test_publish_track_vars(
     mut track_vars: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -8336,7 +8336,7 @@ unsafe extern "C" fn zim__ZendTestClass_takesUnionType(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-unsafe extern "C" fn create_test_dnf_type() -> zend_type {
+unsafe fn create_test_dnf_type() -> zend_type {
     let mut class_Iterator: *mut zend_string = zend_string_init_interned
         .expect(
             "non-null function pointer",
@@ -8417,7 +8417,7 @@ unsafe extern "C" fn create_test_dnf_type() -> zend_type {
             | 0 as uint32_t,
     };
 }
-unsafe extern "C" fn register_ZendTestClass_dnf_property(mut ce: *mut zend_class_entry) {
+unsafe fn register_ZendTestClass_dnf_property(mut ce: *mut zend_class_entry) {
     let mut prop_name: *mut zend_string = zend_string_init_interned
         .expect(
             "non-null function pointer",
@@ -8594,7 +8594,7 @@ static mut dynamic_function_entries: [zend_function_entry; 2] = {
         },
     ]
 };
-unsafe extern "C" fn register_dynamic_function_entries(
+unsafe fn register_dynamic_function_entries(
     mut module_type: ::core::ffi::c_int,
 ) {
     arginfo_zend_test_internal_dnf_arguments[0 as ::core::ffi::c_int as usize].type_0 = create_test_dnf_type();
@@ -9379,7 +9379,7 @@ use php_zend_helpers::zend_add_function_attribute;
 use php_zend_helpers::zend_add_parameter_attribute;
 
 #[inline(always)]
-unsafe extern "C" fn zend_add_property_attribute(
+unsafe fn zend_add_property_attribute(
     mut ce: *mut zend_class_entry,
     mut info: *mut zend_property_info,
     mut name: *mut zend_string,
@@ -9406,7 +9406,7 @@ use php_zend_helpers::zend_add_global_constant_attribute;
 pub const TRACK_VARS_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRACK_VARS_FILES: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_weakrefs_hash_destroy(mut ht: *mut HashTable) {
+unsafe fn zend_weakrefs_hash_destroy(mut ht: *mut HashTable) {
     zend_weakrefs_hash_clean(ht);
     zend_hash_destroy(ht);
 }
@@ -10036,7 +10036,7 @@ static mut class_ZendTestNS2_ZendSubNS_Foo_methods: [zend_function_entry; 2] = [
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"ZEND_TEST_DEPRECATED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
@@ -10410,7 +10410,7 @@ unsafe extern "C" fn register_test_symbols(mut module_number: ::core::ffi::c_int
     *fresh6 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
-unsafe extern "C" fn register_class__ZendTestInterface() -> *mut zend_class_entry {
+unsafe fn register_class__ZendTestInterface() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -10599,7 +10599,7 @@ unsafe extern "C" fn register_class__ZendTestInterface() -> *mut zend_class_entr
     zend_string_release(const_DUMMY_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class__ZendTestClass(
+unsafe fn register_class__ZendTestClass(
     mut class_entry__ZendTestInterface: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -11258,7 +11258,7 @@ unsafe extern "C" fn register_class__ZendTestClass(
         as *mut zend_string;
     return class_entry;
 }
-unsafe extern "C" fn register_class__ZendTestMagicCall() -> *mut zend_class_entry {
+unsafe fn register_class__ZendTestMagicCall() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -11418,7 +11418,7 @@ unsafe extern "C" fn register_class__ZendTestMagicCall() -> *mut zend_class_entr
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class__ZendTestMagicCallForward() -> *mut zend_class_entry {
+unsafe fn register_class__ZendTestMagicCallForward() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -11580,7 +11580,7 @@ unsafe extern "C" fn register_class__ZendTestMagicCallForward() -> *mut zend_cla
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class__ZendTestChildClass(
+unsafe fn register_class__ZendTestChildClass(
     mut class_entry__ZendTestClass: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -11742,7 +11742,7 @@ unsafe extern "C" fn register_class__ZendTestChildClass(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestGenStubFlagCompatibilityTest() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestGenStubFlagCompatibilityTest() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -11905,7 +11905,7 @@ unsafe extern "C" fn register_class_ZendTestGenStubFlagCompatibilityTest() -> *m
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
+unsafe fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -12226,7 +12226,7 @@ unsafe extern "C" fn register_class_ZendAttributeTest() -> *mut zend_class_entry
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class__ZendTestTrait() -> *mut zend_class_entry {
+unsafe fn register_class__ZendTestTrait() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -12476,7 +12476,7 @@ unsafe extern "C" fn register_class__ZendTestTrait() -> *mut zend_class_entry {
     zend_string_release(property_classUnionProp_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestAttribute() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestAttribute() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -12659,7 +12659,7 @@ unsafe extern "C" fn register_class_ZendTestAttribute() -> *mut zend_class_entry
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestAttributeWithArguments() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestAttributeWithArguments() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -12879,7 +12879,7 @@ unsafe extern "C" fn register_class_ZendTestAttributeWithArguments() -> *mut zen
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestRepeatableAttribute() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestRepeatableAttribute() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -13065,7 +13065,7 @@ unsafe extern "C" fn register_class_ZendTestRepeatableAttribute() -> *mut zend_c
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestParameterAttribute() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestParameterAttribute() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -13275,7 +13275,7 @@ unsafe extern "C" fn register_class_ZendTestParameterAttribute() -> *mut zend_cl
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestPropertyAttribute() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestPropertyAttribute() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -13503,7 +13503,7 @@ unsafe extern "C" fn register_class_ZendTestPropertyAttribute() -> *mut zend_cla
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestClassWithMethodWithParameterAttribute() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestClassWithMethodWithParameterAttribute() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -13749,7 +13749,7 @@ unsafe extern "C" fn register_class_ZendTestClassWithMethodWithParameterAttribut
     }) as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestChildClassWithMethodWithParameterAttribute(
+unsafe fn register_class_ZendTestChildClassWithMethodWithParameterAttribute(
     mut class_entry_ZendTestClassWithMethodWithParameterAttribute: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -13956,7 +13956,7 @@ unsafe extern "C" fn register_class_ZendTestChildClassWithMethodWithParameterAtt
     }) as uint32_t;
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestClassWithPropertyAttribute() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestClassWithPropertyAttribute() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -14161,7 +14161,7 @@ unsafe extern "C" fn register_class_ZendTestClassWithPropertyAttribute() -> *mut
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestForbidDynamicCall() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestForbidDynamicCall() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -14323,7 +14323,7 @@ unsafe extern "C" fn register_class_ZendTestForbidDynamicCall() -> *mut zend_cla
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestUnitEnum() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestUnitEnum() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"ZendTestUnitEnum\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,
@@ -14341,7 +14341,7 @@ unsafe extern "C" fn register_class_ZendTestUnitEnum() -> *mut zend_class_entry 
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestStringEnum() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestStringEnum() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"ZendTestStringEnum\0" as *const u8 as *const ::core::ffi::c_char,
         IS_STRING as uint8_t,
@@ -14445,7 +14445,7 @@ unsafe extern "C" fn register_class_ZendTestStringEnum() -> *mut zend_class_entr
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestIntEnum() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestIntEnum() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"ZendTestIntEnum\0" as *const u8 as *const ::core::ffi::c_char,
         IS_LONG as uint8_t,
@@ -14492,7 +14492,7 @@ unsafe extern "C" fn register_class_ZendTestIntEnum() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestEnumWithInterface(
+unsafe fn register_class_ZendTestEnumWithInterface(
     mut class_entry__ZendTestInterface: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
@@ -14517,7 +14517,7 @@ unsafe extern "C" fn register_class_ZendTestEnumWithInterface(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestNS_Foo() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestNS_Foo() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -14677,7 +14677,7 @@ unsafe extern "C" fn register_class_ZendTestNS_Foo() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestNS_Bar() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestNS_Bar() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -14832,7 +14832,7 @@ unsafe extern "C" fn register_class_ZendTestNS_Bar() -> *mut zend_class_entry {
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestNS_UnlikelyCompileError() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestNS_UnlikelyCompileError() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -14995,7 +14995,7 @@ unsafe extern "C" fn register_class_ZendTestNS_UnlikelyCompileError() -> *mut ze
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestNS_NotUnlikelyCompileError() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestNS_NotUnlikelyCompileError() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -15159,7 +15159,7 @@ unsafe extern "C" fn register_class_ZendTestNS_NotUnlikelyCompileError() -> *mut
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestNS2_Foo() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestNS2_Foo() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -15489,7 +15489,7 @@ unsafe extern "C" fn register_class_ZendTestNS2_Foo() -> *mut zend_class_entry {
     zend_string_release(property_unionProp_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_ZendTestNS2_ZendSubNS_Foo() -> *mut zend_class_entry {
+unsafe fn register_class_ZendTestNS2_ZendSubNS_Foo() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

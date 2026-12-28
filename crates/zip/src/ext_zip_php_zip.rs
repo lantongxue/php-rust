@@ -1321,7 +1321,7 @@ static mut le_zip_dir: ::core::ffi::c_int = 0;
 pub const le_zip_dir_name: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"Zip Directory\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut le_zip_entry: ::core::ffi::c_int = 0;
 pub const le_zip_entry_name: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Zip Entry\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn php_zip_set_file_comment(
+unsafe fn php_zip_set_file_comment(
     mut za: *mut zip,
     mut index: zip_uint64_t,
     mut comment: *const ::core::ffi::c_char,
@@ -1360,7 +1360,7 @@ unsafe extern "C" fn php_zip_set_file_comment(
         0 as zip_flags_t,
     ) == 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_zip_make_relative_path(
+unsafe fn php_zip_make_relative_path(
     mut path: *mut ::core::ffi::c_char,
     mut path_len: size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -1399,7 +1399,7 @@ unsafe extern "C" fn php_zip_make_relative_path(
     }
     return path_begin;
 }
-unsafe extern "C" fn php_zip_file_error(
+unsafe fn php_zip_file_error(
     mut zf: *mut zip_file,
     mut message: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -1409,7 +1409,7 @@ unsafe extern "C" fn php_zip_file_error(
     }
     return zip_error_code_zip(err);
 }
-unsafe extern "C" fn php_zip_extract_file(
+unsafe fn php_zip_extract_file(
     mut za: *mut zip,
     mut dest: *mut ::core::ffi::c_char,
     mut file: *const ::core::ffi::c_char,
@@ -1790,7 +1790,7 @@ unsafe extern "C" fn php_zip_extract_file(
         return 1 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn php_zip_add_file(
+unsafe fn php_zip_add_file(
     mut obj: *mut ze_zip_object,
     mut filename: *const ::core::ffi::c_char,
     mut filename_len: size_t,
@@ -1908,7 +1908,7 @@ unsafe extern "C" fn php_zip_add_file(
     zip_error_clear(za as *mut zip_t);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_zip_parse_options(
+unsafe fn php_zip_parse_options(
     mut options: *mut HashTable,
     mut opts: *mut zip_options,
 ) -> ::core::ffi::c_int {
@@ -2153,7 +2153,7 @@ unsafe extern "C" fn php_zipobj_get_zip_comment(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn php_zipobj_closing(mut obj: *mut ze_zip_object) -> bool {
+unsafe fn php_zipobj_closing(mut obj: *mut ze_zip_object) -> bool {
     if php_zend_type_core::ptr_is_present((*obj).archive.is_null()) && php_zend_type_core::value_is_nonzero((*(*obj).archive).close as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2554,7 +2554,7 @@ static mut zip_prop_handlers: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-unsafe extern "C" fn php_zip_register_prop_handler(
+unsafe fn php_zip_register_prop_handler(
     mut prop_handler: *mut HashTable,
     mut name: *mut ::core::ffi::c_char,
     mut read_int_func: zip_read_int_t,
@@ -2582,7 +2582,7 @@ unsafe extern "C" fn php_zip_register_prop_handler(
     );
     zend_string_release_ex(str as *mut zend_string, true);
 }
-unsafe extern "C" fn php_zip_property_reader(
+unsafe fn php_zip_property_reader(
     mut obj: *mut ze_zip_object,
     mut hnd: *mut zip_prop_handler,
     mut rv: *mut zval,
@@ -2827,7 +2827,7 @@ unsafe extern "C" fn php_zip_cancel_callback_free(mut ptr: *mut ::core::ffi::c_v
         zend_fcc_dtor(&raw mut (*archive).cancel_callback);
     }
 }
-unsafe extern "C" fn php_zip_archive_create(mut za: *mut zip) -> *mut php_zip_archive {
+unsafe fn php_zip_archive_create(mut za: *mut zip) -> *mut php_zip_archive {
     let mut archive: *mut php_zip_archive = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_zip_archive>() as size_t,
@@ -2872,7 +2872,7 @@ pub unsafe extern "C" fn php_zip_archive_release(mut archive: *mut php_zip_archi
     }
     _efree(archive as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn php_zip_object_detach_archive(
+unsafe fn php_zip_object_detach_archive(
     mut ze_obj: *mut ze_zip_object,
     mut released_za: *mut zip,
 ) {
@@ -3413,7 +3413,7 @@ pub unsafe extern "C" fn zif_zip_entry_read(
         return;
     };
 }
-unsafe extern "C" fn php_zip_entry_get_info(
+unsafe fn php_zip_entry_get_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut opt: ::core::ffi::c_int,
@@ -4047,7 +4047,7 @@ pub unsafe extern "C" fn zim_ZipArchive_addEmptyDir(
         _efree(s as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn php_zip_add_from_pattern(
+unsafe fn php_zip_add_from_pattern(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -6906,7 +6906,7 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_zip_get_from(
+unsafe fn php_zip_get_from(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -7103,7 +7103,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getFromIndex(
 ) {
     php_zip_get_from(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_zip_get_stream(
+unsafe fn php_zip_get_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -7762,7 +7762,7 @@ pub const ZIP_FL_OPEN_FILE_NOW: ::core::ffi::c_uint = (1 as ::core::ffi::c_uint)
     << 30 as ::core::ffi::c_int;
 pub const PHP_ZIP_VERSION: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"1.22.8\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe extern "C" fn php_zip_fetch_object(
+unsafe fn php_zip_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut ze_zip_object {
     return (obj as *mut ::core::ffi::c_char)
@@ -8226,7 +8226,7 @@ static mut class_ZipArchive_methods: [zend_function_entry; 53] = [_zend_function
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 53];
-unsafe extern "C" fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
     let mut attribute_Deprecated_func_zip_open_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
             compiler_globals.function_table,
@@ -8716,7 +8716,7 @@ unsafe extern "C" fn register_php_zip_symbols(mut module_number: ::core::ffi::c_
     *fresh17 = *zend_known_strings
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
 }
-unsafe extern "C" fn register_class_ZipArchive(
+unsafe fn register_class_ZipArchive(
     mut class_entry_Countable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
