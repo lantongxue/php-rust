@@ -249,10 +249,8 @@ pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random
 pub type php_random_algo = _php_random_algo;
 pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<php_random_algo>;
 pub type php_random_algo_with_state = _php_random_algo_with_state;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 #[inline(always)]
 unsafe extern "C" fn zend_call_known_instance_method(
     mut fn_0: *mut zend_function,
