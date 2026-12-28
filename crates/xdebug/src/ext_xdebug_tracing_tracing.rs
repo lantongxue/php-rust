@@ -850,7 +850,7 @@ pub unsafe extern "C" fn zif_xdebug_get_tracefile_name(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn get_assign_operation(
+extern "C" fn get_assign_operation(
     mut extended_value: uint32_t,
 ) -> *const ::core::ffi::c_char {
     match extended_value {

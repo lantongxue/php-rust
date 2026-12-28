@@ -1470,7 +1470,7 @@ pub unsafe extern "C" fn php_XML_GetCurrentByteCount(
     return php_XML_GetCurrentByteIndex(parser) as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_ExpatVersion() -> *const XML_Char {
+pub extern "C" fn php_XML_ExpatVersion() -> *const XML_Char {
     return b"1.0\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char;
 }
 #[no_mangle]

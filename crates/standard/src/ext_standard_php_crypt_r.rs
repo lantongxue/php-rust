@@ -200,9 +200,9 @@ pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 #[no_mangle]
-pub unsafe extern "C" fn php_init_crypt_r() {}
+pub extern "C" fn php_init_crypt_r() {}
 #[no_mangle]
-pub unsafe extern "C" fn php_shutdown_crypt_r() {}
+pub extern "C" fn php_shutdown_crypt_r() {}
 #[no_mangle]
 pub unsafe extern "C" fn _crypt_extended_init_r() {
     static mut initialized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

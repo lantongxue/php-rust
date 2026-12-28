@@ -2349,7 +2349,7 @@ pub static mut xdebug_var_nolimit_options: xdebug_var_export_options = xdebug_va
     no_decoration: 0 as ::core::ffi::c_int,
 };
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_var_get_nolimit_options() -> *mut xdebug_var_export_options {
+pub extern "C" fn xdebug_var_get_nolimit_options() -> *mut xdebug_var_export_options {
     return &raw mut xdebug_var_nolimit_options;
 }
 #[no_mangle]

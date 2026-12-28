@@ -1013,7 +1013,7 @@ pub unsafe extern "C" fn xdebug_lib_start_upon_error() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_lib_mode_from_value(
+pub extern "C" fn xdebug_lib_mode_from_value(
     mut mode: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     match mode {

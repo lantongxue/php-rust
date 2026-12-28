@@ -321,7 +321,7 @@ use php_zend_helpers::zend_parse_arg_str;
 use php_zend_helpers::zend_parse_arg_string;
 
 #[no_mangle]
-pub unsafe extern "C" fn zm_startup_syslog(
+pub extern "C" fn zm_startup_syslog(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

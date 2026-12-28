@@ -662,7 +662,7 @@ unsafe extern "C" fn rust_gzip_write(
 }
 
 #[cfg(unix)]
-unsafe extern "C" fn rust_gzip_flush(_: *mut php_stream) -> ::core::ffi::c_int {
+extern "C" fn rust_gzip_flush(_: *mut php_stream) -> ::core::ffi::c_int {
     -2 // Z_STREAM_ERROR: flush is not supported by read-only zlib files.
 }
 

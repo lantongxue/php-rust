@@ -1239,7 +1239,7 @@ use php_zend_helpers::zend_string_release_ex;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_cap(
+extern "C" fn zend_dval_to_lval_cap(
     mut d: ::core::ffi::c_double,
     mut s: *const zend_string,
 ) -> zend_long {

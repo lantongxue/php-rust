@@ -1380,7 +1380,7 @@ pub unsafe extern "C" fn zm_shutdown_password(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_password_algo_default() -> *const php_password_algo {
+pub extern "C" fn php_password_algo_default() -> *const php_password_algo {
     return &raw const php_password_algo_bcrypt;
 }
 #[no_mangle]

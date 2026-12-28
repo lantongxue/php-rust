@@ -11159,7 +11159,7 @@ pub unsafe extern "C" fn php_addslashes(mut str: *mut zend_string) -> *mut zend_
     return php_addslashes_ptr.expect("non-null function pointer")(str);
 }
 #[inline(always)]
-unsafe fn zend_cpu_supports_sse42() -> ::core::ffi::c_int {
+fn zend_cpu_supports_sse42() -> ::core::ffi::c_int {
     // Hand-written (round 7): c2rust cannot translate
     // `__builtin_cpu_init` / `__builtin_cpu_supports` in
     // Zend/zend_cpuinfo.h. Equivalent check: CPUID.1:ECX bit 20 is

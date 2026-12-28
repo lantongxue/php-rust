@@ -1676,13 +1676,13 @@ unsafe extern "C" fn xml_set_handler(
     }
 }
 #[inline]
-unsafe extern "C" fn xml_encode_iso_8859_1(
+extern "C" fn xml_encode_iso_8859_1(
     mut c: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_ushort {
     return c as ::core::ffi::c_ushort;
 }
 #[inline]
-unsafe extern "C" fn xml_decode_iso_8859_1(
+extern "C" fn xml_decode_iso_8859_1(
     mut c: ::core::ffi::c_ushort,
 ) -> ::core::ffi::c_char {
     return (if c as ::core::ffi::c_int > 0xff as ::core::ffi::c_int {
@@ -1692,13 +1692,13 @@ unsafe extern "C" fn xml_decode_iso_8859_1(
     }) as ::core::ffi::c_char;
 }
 #[inline]
-unsafe extern "C" fn xml_encode_us_ascii(
+extern "C" fn xml_encode_us_ascii(
     mut c: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_ushort {
     return c as ::core::ffi::c_ushort;
 }
 #[inline]
-unsafe extern "C" fn xml_decode_us_ascii(
+extern "C" fn xml_decode_us_ascii(
     mut c: ::core::ffi::c_ushort,
 ) -> ::core::ffi::c_char {
     return (if c as ::core::ffi::c_int > 0x7f as ::core::ffi::c_int {

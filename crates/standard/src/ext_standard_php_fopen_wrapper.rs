@@ -500,7 +500,7 @@ unsafe extern "C" fn php_stream_output_read(
     (*stream).set_eof(1 as uint16_t as uint16_t);
     return -(1 as ::core::ffi::c_int) as ssize_t;
 }
-unsafe extern "C" fn php_stream_output_close(
+extern "C" fn php_stream_output_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -528,7 +528,7 @@ static mut php_stream_output_ops: php_stream_ops = {
         set_option: None,
     }
 };
-unsafe extern "C" fn php_stream_input_write(
+extern "C" fn php_stream_input_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -572,7 +572,7 @@ unsafe extern "C" fn php_stream_input_close(
     (*stream).abstract_0 = NULL;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_stream_input_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+extern "C" fn php_stream_input_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return -(1 as ::core::ffi::c_int);
 }
 unsafe extern "C" fn php_stream_input_seek(

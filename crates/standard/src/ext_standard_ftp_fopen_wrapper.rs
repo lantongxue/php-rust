@@ -620,7 +620,7 @@ unsafe extern "C" fn get_ftp_result(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_stream_ftp_stream_stat(
+extern "C" fn php_stream_ftp_stream_stat(
     mut wrapper: *mut php_stream_wrapper,
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,

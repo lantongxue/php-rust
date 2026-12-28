@@ -29,7 +29,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const _PASSWORD_EFMT1: ::core::ffi::c_int = '_' as i32;
 #[no_mangle]
-pub unsafe extern "C" fn _crypt_extended_init() {
+pub extern "C" fn _crypt_extended_init() {
     // The DES tables are consts in the forbid(unsafe_code)
     // crypt_core now; nothing to initialise.
 }

@@ -1597,7 +1597,7 @@ unsafe extern "C" fn php_conv_base64_decode_ctor(mut inst: *mut php_conv_base64_
     (*inst).ustat = 0 as ::core::ffi::c_uint;
     (*inst).eos = 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_conv_base64_decode_dtor(mut inst: *mut php_conv_base64_decode) {}
+extern "C" fn php_conv_base64_decode_dtor(mut inst: *mut php_conv_base64_decode) {}
 unsafe extern "C" fn php_conv_base64_decode_convert(
     mut inst: *mut php_conv_base64_decode,
     mut in_pp: *mut *const ::core::ffi::c_char,

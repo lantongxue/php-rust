@@ -488,7 +488,7 @@ unsafe extern "C" fn php_zip_ops_read(
     }
     return n;
 }
-unsafe extern "C" fn php_zip_ops_write(
+extern "C" fn php_zip_ops_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -522,7 +522,7 @@ unsafe extern "C" fn php_zip_ops_close(
     (*stream).abstract_0 = NULL;
     return EOF;
 }
-unsafe extern "C" fn php_zip_ops_flush(
+extern "C" fn php_zip_ops_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {

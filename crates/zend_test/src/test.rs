@@ -9060,7 +9060,7 @@ pub static mut zend_test_module_entry: zend_module_entry = unsafe {
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn get_module() -> *mut zend_module_entry {
+pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut zend_test_module_entry;
 }
 #[no_mangle]
@@ -9074,7 +9074,7 @@ pub unsafe extern "C" fn bug78270(
     return r;
 }
 #[no_mangle]
-pub unsafe extern "C" fn bug79096() -> bug79096 {
+pub extern "C" fn bug79096() -> bug79096 {
     let mut b: bug79096 = bug79096 { a: 0, b: 0 };
     b.a = 1 as uint64_t;
     b.b = 1 as uint64_t;
@@ -9095,7 +9095,7 @@ pub unsafe extern "C" fn bug79177() {
     bug79177_cb.expect("non-null function pointer")();
 }
 #[no_mangle]
-pub unsafe extern "C" fn ffi_bug80847(mut s: bug80847_02) -> bug80847_02 {
+pub extern "C" fn ffi_bug80847(mut s: bug80847_02) -> bug80847_02 {
     s.a.b = s.a.b.wrapping_add(10 as uint64_t);
     s.a.c -= 10.0f64;
     return s;
@@ -9149,27 +9149,27 @@ pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
 #[no_mangle]
 pub static mut gh11934b_ffi_var_test_cdata: ::core::ffi::c_int = 0;
 #[no_mangle]
-pub unsafe extern "C" fn bug_gh16013_return_char() -> ::core::ffi::c_char {
+pub extern "C" fn bug_gh16013_return_char() -> ::core::ffi::c_char {
     return 'A' as i32 as ::core::ffi::c_char;
 }
 #[no_mangle]
-pub unsafe extern "C" fn bug_gh16013_return_bool() -> bool {
+pub extern "C" fn bug_gh16013_return_bool() -> bool {
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn bug_gh16013_return_short() -> ::core::ffi::c_short {
+pub extern "C" fn bug_gh16013_return_short() -> ::core::ffi::c_short {
     return 12345 as ::core::ffi::c_short;
 }
 #[no_mangle]
-pub unsafe extern "C" fn bug_gh16013_return_int() -> ::core::ffi::c_int {
+pub extern "C" fn bug_gh16013_return_int() -> ::core::ffi::c_int {
     return 123456789 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn bug_gh16013_return_enum() -> bug_gh16013_enum {
+pub extern "C" fn bug_gh16013_return_enum() -> bug_gh16013_enum {
     return BUG_GH16013_B;
 }
 #[no_mangle]
-pub unsafe extern "C" fn bug_gh16013_return_struct() -> bug_gh16013_int_struct {
+pub extern "C" fn bug_gh16013_return_struct() -> bug_gh16013_int_struct {
     let mut ret: bug_gh16013_int_struct = bug_gh16013_int_struct { field: 0 };
     ret.field = 123456789 as ::core::ffi::c_int;
     return ret;

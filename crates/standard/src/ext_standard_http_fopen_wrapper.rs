@@ -3166,7 +3166,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_http(
     }
     return stream;
 }
-unsafe extern "C" fn php_stream_http_stream_stat(
+extern "C" fn php_stream_http_stream_stat(
     mut wrapper: *mut php_stream_wrapper,
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,

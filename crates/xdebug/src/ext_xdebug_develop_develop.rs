@@ -476,7 +476,7 @@ pub unsafe extern "C" fn xdebug_develop_minit(
     xdebug_develop_overloaded_functions_setup();
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_develop_mshutdown() {}
+pub extern "C" fn xdebug_develop_mshutdown() {}
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_develop_rinit() {
     let mut i: ::core::ffi::c_int = 0;

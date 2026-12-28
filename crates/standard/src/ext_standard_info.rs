@@ -898,7 +898,7 @@ pub unsafe extern "C" fn php_info_print_style() {
     php_info_printf(b"</style>\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
 #[inline]
-unsafe extern "C" fn php_is_valid_uname_mode(mut mode: ::core::ffi::c_char) -> bool {
+extern "C" fn php_is_valid_uname_mode(mut mode: ::core::ffi::c_char) -> bool {
     return mode as ::core::ffi::c_int == 'a' as i32
         || mode as ::core::ffi::c_int == 'm' as i32
         || mode as ::core::ffi::c_int == 'n' as i32

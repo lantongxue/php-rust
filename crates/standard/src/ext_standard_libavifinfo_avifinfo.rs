@@ -125,7 +125,7 @@ pub struct AvifInfoInternalTile {
 pub const UINT8_MAX: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
 pub const AVIFINFO_MAX_NUM_READ_BYTES: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-unsafe extern "C" fn AvifInfoInternalConvertStatus(
+extern "C" fn AvifInfoInternalConvertStatus(
     mut s: AvifInfoInternalStatus,
 ) -> AvifInfoStatus {
     return (if s as ::core::ffi::c_uint == kFound as ::core::ffi::c_int as ::core::ffi::c_uint {

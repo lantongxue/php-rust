@@ -1416,7 +1416,7 @@ unsafe extern "C" fn map_to_unicode(
         .uni_cp[(code & 0x3f as ::core::ffi::c_uint) as usize] as ::core::ffi::c_uint;
 }
 #[inline]
-unsafe extern "C" fn unicode_cp_is_allowed(
+extern "C" fn unicode_cp_is_allowed(
     mut uni_cp: ::core::ffi::c_uint,
     mut document_type: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1460,7 +1460,7 @@ unsafe extern "C" fn unicode_cp_is_allowed(
     };
 }
 #[inline]
-unsafe extern "C" fn numeric_entity_is_allowed(
+extern "C" fn numeric_entity_is_allowed(
     mut uni_cp: ::core::ffi::c_uint,
     mut document_type: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1846,7 +1846,7 @@ unsafe extern "C" fn traverse_for_entities(
     (*output).len = output_ptr.offset_from(&raw mut (*output).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn unescape_inverse_map(
+extern "C" fn unescape_inverse_map(
     mut all: ::core::ffi::c_int,
     mut flags: ::core::ffi::c_int,
 ) -> *const entity_ht {
@@ -1864,7 +1864,7 @@ unsafe extern "C" fn unescape_inverse_map(
         }
     };
 }
-unsafe extern "C" fn determine_entity_table(
+extern "C" fn determine_entity_table(
     mut all: ::core::ffi::c_int,
     mut doctype: ::core::ffi::c_int,
 ) -> entity_table_opt {

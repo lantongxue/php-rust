@@ -552,7 +552,7 @@ unsafe extern "C" fn observer_show_opcode(mut execute_data: *mut zend_execute_da
     );
 }
 #[inline]
-unsafe extern "C" fn assert_observer_opline(mut execute_data: *mut zend_execute_data) {}
+extern "C" fn assert_observer_opline(mut execute_data: *mut zend_execute_data) {}
 unsafe extern "C" fn observer_begin(mut execute_data: *mut zend_execute_data) {
     assert_observer_opline(execute_data);
     if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_begin)

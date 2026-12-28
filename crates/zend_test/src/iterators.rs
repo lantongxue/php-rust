@@ -467,7 +467,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
 static mut traversable_test_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-unsafe extern "C" fn test_traversable_it_fetch(
+extern "C" fn test_traversable_it_fetch(
     mut iter: *mut zend_object_iterator,
 ) -> *mut test_traversable_it {
     return iter as *mut test_traversable_it;

@@ -2237,7 +2237,7 @@ unsafe extern "C" fn xdebug_execute_end(
         xdebug_execute_internal_end(execute_data, retval);
     }
 }
-unsafe extern "C" fn xdebug_observer_init(
+extern "C" fn xdebug_observer_init(
     mut execute_data: *mut zend_execute_data,
 ) -> zend_observer_fcall_handlers {
     return _zend_observer_fcall_handlers {

@@ -89,7 +89,7 @@ unsafe extern "C" fn xdebug_hash_str(
     }
     return h;
 }
-unsafe extern "C" fn xdebug_hash_num(
+extern "C" fn xdebug_hash_num(
     mut key: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_ulong {
     key = key.wrapping_add(!(key << 15 as ::core::ffi::c_int));

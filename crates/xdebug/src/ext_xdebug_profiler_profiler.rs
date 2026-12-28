@@ -592,9 +592,9 @@ pub unsafe extern "C" fn xdebug_init_profiler_globals(
     (*xg).active = false;
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_minit() {}
+pub extern "C" fn xdebug_profiler_minit() {}
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_mshutdown() {}
+pub extern "C" fn xdebug_profiler_mshutdown() {}
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_rinit() {
     xdebug_file_init(&raw mut xdebug_globals.globals.profiler.profile_file);
