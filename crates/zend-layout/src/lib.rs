@@ -22422,11 +22422,42 @@ pub struct NominalHandlers {
     pub get_properties_for: NominalObjectGetPropertiesFor,
 }
 
+/// VM variant of the nominal cluster (round 108): the
+/// executor TU keeps opcode handlers as real function
+/// pointers instead of the c_void handler field used by
+/// every other TU, so its op/execute_data get VM nominal
+/// forms with identical layout.
+pub type NominalVmOpcodeHandler = Option<
+    unsafe extern "C" fn(
+        *mut NominalVmExecuteData,
+        *const NominalVmOp,
+    ) -> *const NominalVmOp,
+>;
+/// zend_op, VM nominal form (fn-pointer handler).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalVmOp {
+    pub handler: NominalVmOpcodeHandler,
+    pub op1: ZnodeOp,
+    pub op2: ZnodeOp,
+    pub result: ZnodeOp,
+    pub extended_value: u32,
+    pub lineno: u32,
+    pub opcode: u8,
+    pub op1_type: u8,
+    pub op2_type: u8,
+    pub result_type: u8,
+}
+pub type NominalVmExecuteData =
+    ZendExecuteData<NominalVmOp, NominalZval, NominalFunction, NominalArray>;
+
 const _: () = {
     assert!(core::mem::size_of::<NominalZval>() == 16);
     assert!(core::mem::size_of::<NominalArray>() == 56);
     assert!(core::mem::size_of::<NominalObject>() == 56);
     assert!(core::mem::size_of::<NominalHandlers>() == 208);
+    assert!(core::mem::size_of::<NominalVmOp>() == core::mem::size_of::<NominalOp>());
+    assert!(core::mem::offset_of!(NominalVmOp, opcode) == 28);
     assert!(core::mem::offset_of!(NominalHandlers, free_obj) == 8);
     assert!(core::mem::size_of::<NominalClassEntry>() == 520);
     assert!(core::mem::offset_of!(NominalClassEntry, function_table) == 64);
