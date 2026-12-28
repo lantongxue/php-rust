@@ -12568,7 +12568,9 @@ pub const SPEC_RULE_OBSERVER: ::core::ffi::c_int = 0x2000000 as ::core::ffi::c_i
 static mut zend_spec_handlers: *const uint32_t = ::core::ptr::null::<uint32_t>();
 static mut zend_opcode_handlers: *const zend_vm_opcode_handler_t =
     ::core::ptr::null::<zend_vm_opcode_handler_t>();
-static mut zend_handlers_count: ::core::ffi::c_int = 0;
+static zend_handlers_count: ::core::ffi::c_int = (::core::mem::size_of::<[zend_vm_opcode_handler_func_t; 3494]>() as usize)
+        .wrapping_div(::core::mem::size_of::<zend_vm_opcode_handler_func_t>() as usize)
+        as ::core::ffi::c_int;
 pub const ZEND_VM_ENTER_BIT: uintptr_t = 1 as ::core::ffi::c_int as uintptr_t;
 pub const ZEND_VM_ENTER_CHECK_BIT: uintptr_t = 2 as ::core::ffi::c_int as uintptr_t;
 #[inline(never)]
@@ -176971,9 +176973,6 @@ pub unsafe extern "C" fn zend_vm_init() {
     };
     static mut handlers: *const zend_vm_opcode_handler_t =
         { &raw const funcs as *const zend_vm_opcode_handler_t };
-    zend_handlers_count = (::core::mem::size_of::<[zend_vm_opcode_handler_func_t; 3494]>() as usize)
-        .wrapping_div(::core::mem::size_of::<zend_vm_opcode_handler_func_t>() as usize)
-        as ::core::ffi::c_int;
     static mut specs: [uint32_t; 256] = [
         0 as ::core::ffi::c_int as uint32_t,
         (1 as ::core::ffi::c_int | SPEC_RULE_OP1 | SPEC_RULE_OP2) as uint32_t,

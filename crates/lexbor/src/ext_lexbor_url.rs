@@ -1940,7 +1940,9 @@ static lxb_url_scheme_res: php_zend_helpers::SyncStatic<[lxb_url_scheme_data_t; 
             type_0: LXB_URL_SCHEMEL_TYPE_FILE,
         },
     ]);
-static mut lxb_url_scheme_length: size_t = 0;
+static lxb_url_scheme_length: size_t = (::core::mem::size_of::<[lxb_url_scheme_data_t; 8]>()
+        as size_t)
+        .wrapping_div(::core::mem::size_of::<lxb_url_scheme_data_t>() as size_t);
 #[no_mangle]
 pub unsafe extern "C" fn lxb_url_parser_create() -> *mut lxb_url_parser_t {
     return lexbor_calloc(
@@ -8653,9 +8655,6 @@ pub const LEXBOR_MEM_ALIGN_STEP: ::core::ffi::c_ulong =
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {
-    lxb_url_scheme_length = (::core::mem::size_of::<[lxb_url_scheme_data_t; 8]>()
-        as size_t)
-        .wrapping_div(::core::mem::size_of::<lxb_url_scheme_data_t>() as size_t);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

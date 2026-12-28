@@ -330,7 +330,13 @@ pub struct lxb_css_str_ctx_t {
     pub str_0: *mut lexbor_str_t,
     pub mraw: *mut lexbor_mraw_t,
 }
-static mut size_mem: size_t = 0;
+static size_mem: size_t = if ::core::mem::size_of::<lxb_css_selector_t>() as usize
+        > ::core::mem::size_of::<lxb_css_selector_list_t>() as usize
+    {
+        ::core::mem::size_of::<lxb_css_selector_t>() as size_t
+    } else {
+        ::core::mem::size_of::<lxb_css_selector_list_t>() as size_t
+    };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -602,13 +608,6 @@ unsafe extern "C" fn lxb_css_str_cb(
     }) as lxb_status_t;
 }
 unsafe extern "C" fn run_static_initializers() {
-    size_mem = if ::core::mem::size_of::<lxb_css_selector_t>() as usize
-        > ::core::mem::size_of::<lxb_css_selector_list_t>() as usize
-    {
-        ::core::mem::size_of::<lxb_css_selector_t>() as size_t
-    } else {
-        ::core::mem::size_of::<lxb_css_selector_list_t>() as size_t
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

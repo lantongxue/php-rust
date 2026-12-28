@@ -514,9 +514,10 @@ pub struct cond_tbl_s {
 }
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V17<magic_set, magic_entry>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V13<magic>;
-static mut apprentice_len: size_t = 0;
-static mut apprentice_nm: size_t = 0;
-static mut apprentice_m: size_t = 0;
+static apprentice_len: size_t = (::core::mem::size_of::<magic>() as size_t).wrapping_mul(ALLOC_CHUNK);
+static apprentice_nm: size_t = (::core::mem::size_of::<uint32_t>() as size_t)
+        .wrapping_mul(MAGIC_SETS as size_t);
+static apprentice_m: size_t = ::core::mem::size_of::<magic>() as size_t;
 pub const UINT64_MAX: ::core::ffi::c_ulong = 18446744073709551615
     as ::core::ffi::c_ulong;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
@@ -6582,7 +6583,6 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe extern "C" fn run_static_initializers() {
-    apprentice_len = (::core::mem::size_of::<magic>() as size_t).wrapping_mul(ALLOC_CHUNK);
     bang = [
         C2RustUnnamed_19 {
             name: b"mime\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6626,9 +6626,6 @@ unsafe extern "C" fn run_static_initializers() {
             fun: None,
         },
     ];
-    apprentice_nm = (::core::mem::size_of::<uint32_t>() as size_t)
-        .wrapping_mul(MAGIC_SETS as size_t);
-    apprentice_m = ::core::mem::size_of::<magic>() as size_t;
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

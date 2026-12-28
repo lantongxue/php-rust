@@ -564,8 +564,12 @@ pub const HIERARCHY_REQUEST_ERR: dom_exception_code = 3;
 pub const DOMSTRING_SIZE_ERR: dom_exception_code = 2;
 pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
-static mut checkbox_length: size_t = 0;
-static mut radio_length: size_t = 0;
+static checkbox_length: size_t = (::core::mem::size_of::<[lxb_char_t; 9]>() as size_t)
+        .wrapping_div(::core::mem::size_of::<lxb_char_t>() as size_t)
+        .wrapping_sub(1 as size_t);
+static radio_length: size_t = (::core::mem::size_of::<[lxb_char_t; 6]>() as size_t)
+        .wrapping_div(::core::mem::size_of::<lxb_char_t>() as size_t)
+        .wrapping_sub(1 as size_t);
 unsafe fn dom_lxb_str_wrapper_release(mut wrapper: *mut dom_lxb_str_wrapper) {
     if (*wrapper).should_free {
         xmlFree
@@ -3020,12 +3024,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {
-    checkbox_length = (::core::mem::size_of::<[lxb_char_t; 9]>() as size_t)
-        .wrapping_div(::core::mem::size_of::<lxb_char_t>() as size_t)
-        .wrapping_sub(1 as size_t);
-    radio_length = (::core::mem::size_of::<[lxb_char_t; 6]>() as size_t)
-        .wrapping_div(::core::mem::size_of::<lxb_char_t>() as size_t)
-        .wrapping_sub(1 as size_t);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

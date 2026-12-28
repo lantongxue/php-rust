@@ -2433,7 +2433,8 @@ pub static mut defaultEncoding: [encode; 74] = {
     ]
 };
 #[no_mangle]
-pub static mut numDefaultEncodings: ::core::ffi::c_int = 0;
+pub static numDefaultEncodings: ::core::ffi::c_int = (::core::mem::size_of::<[encode; 74]>() as usize)
+        .wrapping_div(::core::mem::size_of::<encode>() as usize) as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn whiteSpace_replace(mut str: *mut xmlChar) {
     while *str as ::core::ffi::c_int != '\0' as i32 {
@@ -10557,8 +10558,6 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {
-    numDefaultEncodings = (::core::mem::size_of::<[encode; 74]>() as usize)
-        .wrapping_div(::core::mem::size_of::<encode>() as usize) as ::core::ffi::c_int;
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
