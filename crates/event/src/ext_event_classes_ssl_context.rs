@@ -349,10 +349,8 @@ use php_zend_helpers::zval_get_type;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 pub const X509_FILETYPE_PEM: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SSL_FILETYPE_PEM: ::core::ffi::c_int = X509_FILETYPE_PEM;
 pub const SSL_OP_TLSEXT_PADDING: uint64_t = (1 as ::core::ffi::c_int as uint64_t)

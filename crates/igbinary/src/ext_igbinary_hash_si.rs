@@ -47,11 +47,8 @@ use php_zend_helpers::zval_gc_flags;
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 6 as ::core::ffi::c_int;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
 #[no_mangle]
@@ -184,20 +181,8 @@ unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
     }
     return 1 as uint32_t;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if zval_gc_flags((*s).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
-            {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
+use php_zend_helpers::zend_string_release;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_equal_content(
     mut s1: *const zend_string,

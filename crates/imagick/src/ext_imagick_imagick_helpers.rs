@@ -1136,15 +1136,10 @@ pub const IS_TYPE_COLLECTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const IS_ARRAY_EX: ::core::ffi::c_int = IS_ARRAY
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
-#[inline(always)]
-unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_addref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zend_gc_addref;
+
+use php_zend_helpers::zval_addref_p;
+
 pub const empty_fcall_info: zend_fcall_info = _zend_fcall_info {
     size: 0 as size_t,
     function_name: _zval_struct {
@@ -1167,10 +1162,8 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
 };
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn zval_copy_ctor(mut zvalue: *mut zval) {
     if zval_get_type(zvalue) as ::core::ffi::c_int == IS_ARRAY {

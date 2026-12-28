@@ -385,10 +385,8 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int =
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_delref_p;
+
 #[inline(always)]
 unsafe extern "C" fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool {
     let mut ht: *mut zend_array = if false {
@@ -410,18 +408,8 @@ unsafe extern "C" fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool 
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     return true_0 != 0;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if persistent {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            }
-        }
-    }
-}
+use php_zend_helpers::zend_string_release_ex;
+
 #[inline(always)]
 unsafe extern "C" fn _zend_handle_numeric_str(
     mut key: *const ::core::ffi::c_char,

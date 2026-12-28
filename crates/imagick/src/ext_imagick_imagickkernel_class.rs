@@ -375,10 +375,8 @@ unsafe extern "C" fn add_next_index_zval(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 pub const QuantumRange: Quantum = 65535 as ::core::ffi::c_int as Quantum;
 pub const MagickEpsilon: ::core::ffi::c_double = 1.0e-12f64;
 #[inline]

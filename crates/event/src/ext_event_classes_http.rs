@@ -333,11 +333,8 @@ use php_zend_helpers::zval_gc_flags;
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 6 as ::core::ffi::c_int;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
 pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache {
@@ -347,20 +344,8 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
     object: ::core::ptr::null_mut::<zend_object>(),
     closure: ::core::ptr::null_mut::<zend_object>(),
 };
-#[inline(always)]
-unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
-            if zval_gc_flags((*s).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
-            {
-                free(s as *mut ::core::ffi::c_void);
-            } else {
-                _efree(s as *mut ::core::ffi::c_void);
-            };
-        }
-    }
-}
+use php_zend_helpers::zend_string_release;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_init_callback(mut cb: *mut php_event_callback_t) {
     (*cb).func_name.u1.type_info = IS_UNDEF as uint32_t;

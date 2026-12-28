@@ -346,17 +346,12 @@ pub const IS_OBJ_LAZY_UNINITIALIZED: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
 pub const IS_OBJ_LAZY_PROXY: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 30 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
-    (*p).refcount = (*p).refcount.wrapping_add(1);
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_addref;
+
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_delref(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_delref_p;
+
 pub const ZEND_ACC_VIRTUAL: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
 pub const ZEND_ACC_ENUM: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 28 as ::core::ffi::c_int;
@@ -368,10 +363,8 @@ unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
 }
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_t {
-    return (*ht).nNumOfElements;
-}
+use php_zend_helpers::zend_hash_num_elements;
+
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
@@ -380,20 +373,8 @@ unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
         }
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_ptr(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_str_find(ht, str, len);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_str_find_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut expected_idx: zend_ulong = 0 as zend_ulong;
