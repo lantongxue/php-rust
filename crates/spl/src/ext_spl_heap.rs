@@ -3162,7 +3162,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
         return;
     }
 }
-static mut spl_heap_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut spl_heap_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(spl_heap_it_dtor),
         valid: Some(
@@ -3184,7 +3184,7 @@ static mut spl_heap_it_funcs: zend_object_iterator_funcs = unsafe {
         get_gc: None,
     }
 };
-static mut spl_pqueue_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut spl_pqueue_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(spl_heap_it_dtor),
         valid: Some(

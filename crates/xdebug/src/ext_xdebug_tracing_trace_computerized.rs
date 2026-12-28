@@ -813,7 +813,7 @@ pub unsafe extern "C" fn xdebug_trace_computerized_assignment(
     free(str.d as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
-pub static mut xdebug_trace_handler_computerized: xdebug_trace_handler_t = unsafe {
+pub static mut xdebug_trace_handler_computerized: xdebug_trace_handler_t = {
     xdebug_trace_handler_t {
         init: Some(
             xdebug_trace_computerized_init

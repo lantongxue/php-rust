@@ -941,7 +941,7 @@ pub const DBGP_VERSION: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"1.0
 pub const XDEBUG_DBGP_POST_MORTEM: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut xdebug_handler_dbgp: xdebug_remote_handler = unsafe {
+pub static mut xdebug_handler_dbgp: xdebug_remote_handler = {
     _xdebug_remote_handler {
         remote_init: Some(
             xdebug_dbgp_init
@@ -1205,7 +1205,7 @@ pub static mut xdebug_breakpoint_types: [xdebug_breakpoint_entry; 6] = [
     },
 ];
 pub const XDEBUG_DBGP_SCAN_RANGE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
+static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = {
     [
         xdebug_dbgp_cmd {
             name: b"breakpoint_get\0" as *const u8 as *const ::core::ffi::c_char,

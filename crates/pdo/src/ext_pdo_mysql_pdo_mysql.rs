@@ -1570,7 +1570,7 @@ unsafe extern "C" fn pdo_mysql_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut 
     }
     return ::core::ptr::null_mut::<MYSQLND>();
 }
-static mut pdo_mysql_reverse_api: MYSQLND_REVERSE_API = unsafe {
+static mut pdo_mysql_reverse_api: MYSQLND_REVERSE_API = {
     st_mysqlnd_reverse_api {
         module: &raw const pdo_mysql_module_entry as *mut zend_module_entry,
         conversion_cb: Some(

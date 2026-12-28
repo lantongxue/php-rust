@@ -565,7 +565,7 @@ unsafe extern "C" fn error_message_from_code(
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
-static mut ctrl_commands: [xdebug_ctrl_cmd; 3] = unsafe {
+static mut ctrl_commands: [xdebug_ctrl_cmd; 3] = {
     [
         xdebug_ctrl_cmd {
             name: b"ps\0" as *const u8 as *const ::core::ffi::c_char,

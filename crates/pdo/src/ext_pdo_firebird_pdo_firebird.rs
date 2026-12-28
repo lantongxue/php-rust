@@ -657,7 +657,7 @@ static mut pdo_firebird_deps: [zend_module_dep; 2] = [
     },
 ];
 #[no_mangle]
-pub static mut pdo_firebird_module_entry: zend_module_entry = unsafe {
+pub static mut pdo_firebird_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

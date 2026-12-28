@@ -6227,7 +6227,7 @@ unsafe extern "C" fn pdo_stmt_iter_move_forwards(mut iter: *mut zend_object_iter
     }
     (*I).key = (*I).key.wrapping_add(1);
 }
-static mut pdo_stmt_iter_funcs: zend_object_iterator_funcs = unsafe {
+static mut pdo_stmt_iter_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(pdo_stmt_iter_dtor),
         valid: Some(

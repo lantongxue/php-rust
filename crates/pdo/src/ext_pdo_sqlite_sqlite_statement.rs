@@ -1567,7 +1567,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_set_attribute(
     };
 }
 #[no_mangle]
-pub static mut sqlite_stmt_methods: pdo_stmt_methods = unsafe {
+pub static mut sqlite_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
             pdo_sqlite_stmt_dtor,

@@ -2459,7 +2459,7 @@ unsafe extern "C" fn pdo_mysql_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
         & 1 as ::core::ffi::c_uint
         != 0 as ::core::ffi::c_uint;
 }
-static mut mysql_methods: pdo_dbh_methods = unsafe {
+static mut mysql_methods: pdo_dbh_methods = {
     pdo_dbh_methods {
         closer: Some(mysql_handle_closer),
         preparer: Some(

@@ -2508,7 +2508,7 @@ unsafe extern "C" fn pdo_sqlite_get_gc(
         collation = (*collation).next;
     }
 }
-static mut sqlite_methods: pdo_dbh_methods = unsafe {
+static mut sqlite_methods: pdo_dbh_methods = {
     pdo_dbh_methods {
         closer: Some(sqlite_handle_closer),
         preparer: Some(

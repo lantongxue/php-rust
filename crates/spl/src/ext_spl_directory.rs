@@ -4371,7 +4371,7 @@ pub unsafe extern "C" fn zim_GlobIterator_count(
         );
     };
 }
-static mut spl_filesystem_dir_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut spl_filesystem_dir_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(
             spl_filesystem_dir_it_dtor,
@@ -4615,7 +4615,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_rewind(mut iter: *mut zend_object_it
         (*iterator).current.u1.type_info = IS_UNDEF as uint32_t;
     }
 }
-static mut spl_filesystem_tree_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut spl_filesystem_tree_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(
             spl_filesystem_tree_it_dtor,

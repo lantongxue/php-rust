@@ -2958,7 +2958,7 @@ unsafe extern "C" fn pdo_firebird_in_manually_transaction(
         as *mut pdo_firebird_db_handle;
     return (*H).in_manually_txn;
 }
-static mut firebird_methods: pdo_dbh_methods = unsafe {
+static mut firebird_methods: pdo_dbh_methods = {
     pdo_dbh_methods {
         closer: Some(
             firebird_handle_closer,

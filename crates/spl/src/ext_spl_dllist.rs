@@ -2558,7 +2558,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___debugInfo(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-static mut spl_dllist_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut spl_dllist_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(spl_dllist_it_dtor),
         valid: Some(

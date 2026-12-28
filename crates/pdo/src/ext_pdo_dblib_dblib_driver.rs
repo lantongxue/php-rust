@@ -1375,7 +1375,7 @@ unsafe extern "C" fn dblib_get_attribute(
     }
     return 1 as ::core::ffi::c_int;
 }
-static mut dblib_methods: pdo_dbh_methods = unsafe {
+static mut dblib_methods: pdo_dbh_methods = {
     pdo_dbh_methods {
         closer: Some(dblib_handle_closer),
         preparer: Some(

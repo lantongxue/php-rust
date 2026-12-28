@@ -1679,7 +1679,7 @@ unsafe extern "C" fn spl_recursive_it_rewind(mut iter: *mut zend_object_iterator
         &raw mut (*iter).data,
     );
 }
-static mut spl_recursive_it_iterator_funcs: zend_object_iterator_funcs = unsafe {
+static mut spl_recursive_it_iterator_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(spl_recursive_it_dtor),
         valid: Some(

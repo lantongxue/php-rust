@@ -520,7 +520,7 @@ pub unsafe extern "C" fn xdebug_trace_html_function_entry(
     free(str.d as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
-pub static mut xdebug_trace_handler_html: xdebug_trace_handler_t = unsafe {
+pub static mut xdebug_trace_handler_html: xdebug_trace_handler_t = {
     xdebug_trace_handler_t {
         init: Some(
             xdebug_trace_html_init

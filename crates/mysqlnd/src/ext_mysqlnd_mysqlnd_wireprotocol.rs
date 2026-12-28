@@ -6378,7 +6378,7 @@ unsafe extern "C" fn php_mysqlnd_cached_sha2_result_read(
     );
     return FAIL;
 }
-static mut packet_methods: [mysqlnd_packet_methods; 16] = unsafe {
+static mut packet_methods: [mysqlnd_packet_methods; 16] = {
     [
         st_mysqlnd_packet_methods {
             read_from_net: Some(
@@ -7237,7 +7237,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_protocol_send_command_handle_response_pub(
 }
 #[no_mangle]
 pub static mut mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods:
-    st_mysqlnd_protocol_payload_decoder_factory_methods = unsafe {
+    st_mysqlnd_protocol_payload_decoder_factory_methods = {
     st_mysqlnd_protocol_payload_decoder_factory_methods {
         init_greet_packet: Some(
             mysqlnd_mysqlnd_protocol_init_greet_packet_pub

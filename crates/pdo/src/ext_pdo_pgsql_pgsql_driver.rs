@@ -1652,7 +1652,7 @@ unsafe extern "C" fn pgsql_lob_seek(
     };
 }
 #[no_mangle]
-pub static mut pdo_pgsql_lob_stream_ops: php_stream_ops = unsafe {
+pub static mut pdo_pgsql_lob_stream_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             pgsql_lob_write
@@ -4472,7 +4472,7 @@ unsafe extern "C" fn pdo_pgsql_get_gc(
         zend_get_gc_buffer_add_fcc(gc_buffer, (*H).notice_callback);
     }
 }
-static mut pgsql_methods: pdo_dbh_methods = unsafe {
+static mut pgsql_methods: pdo_dbh_methods = {
     pdo_dbh_methods {
         closer: Some(pgsql_handle_closer),
         preparer: Some(

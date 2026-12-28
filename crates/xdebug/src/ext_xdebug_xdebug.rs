@@ -822,7 +822,7 @@ pub static mut zend_xdebug_initialised: ::core::ffi::c_int = 0 as ::core::ffi::c
 #[no_mangle]
 pub static mut xdebug_global_mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut xdebug_module_entry: zend_module_entry = unsafe {
+pub static mut xdebug_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -2371,7 +2371,7 @@ pub static mut extension_version_info: zend_extension_version_info = _zend_exten
         as *mut ::core::ffi::c_char,
 };
 #[no_mangle]
-pub static mut zend_extension_entry: zend_extension = unsafe {
+pub static mut zend_extension_entry: zend_extension = {
     _zend_extension {
         name: XDEBUG_NAME.as_ptr() as *mut ::core::ffi::c_char,
         version: XDEBUG_VERSION.as_ptr() as *mut ::core::ffi::c_char,

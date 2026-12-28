@@ -2548,7 +2548,7 @@ unsafe extern "C" fn spl_fixedarray_it_move_forward(mut iter: *mut zend_object_i
     let ref mut fresh6 = (*(iter as *mut spl_fixedarray_it)).current;
     *fresh6 += 1;
 }
-static mut spl_fixedarray_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut spl_fixedarray_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(spl_fixedarray_it_dtor),
         valid: Some(

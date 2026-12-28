@@ -1530,7 +1530,7 @@ unsafe extern "C" fn odbc_handle_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend
     }
     return SUCCESS;
 }
-static mut odbc_methods: pdo_dbh_methods = unsafe {
+static mut odbc_methods: pdo_dbh_methods = {
     pdo_dbh_methods {
         closer: Some(odbc_handle_closer),
         preparer: Some(

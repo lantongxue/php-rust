@@ -3836,7 +3836,7 @@ unsafe extern "C" fn spl_array_it_get_gc(
     *table = &raw mut (*iter).data as *mut zval;
     return ::core::ptr::null_mut::<HashTable>();
 }
-static mut spl_array_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut spl_array_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(spl_array_it_dtor),
         valid: Some(
