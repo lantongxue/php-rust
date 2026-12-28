@@ -599,13 +599,7 @@ use php_zend_helpers::zend_string_dup;
 
 use php_zend_helpers::zend_string_release;
 
-#[inline]
-unsafe extern "C" fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
-    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
-        return apc_lock_rlock(&raw mut (*(*cache).header).lock);
-    }
-    return true;
-}
+use crate::ext_apcu_apc_cache::apc_cache_rlock as apc_cache_rlock;
 #[inline]
 unsafe extern "C" fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
     if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {

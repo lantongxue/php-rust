@@ -2852,14 +2852,7 @@ unsafe fn php_libxml_streams_IO_open_write_wrapper(
         false_0 != 0,
     );
 }
-unsafe extern "C" fn php_libxml_streams_IO_read(
-    mut context: *mut ::core::ffi::c_void,
-    mut buffer: *mut ::core::ffi::c_char,
-    mut len: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    return _php_stream_read(context as *mut php_stream, buffer, len as size_t)
-        as ::core::ffi::c_int;
-}
+use crate::ext_libxml_image_svg::php_libxml_svg_stream_read as php_libxml_streams_IO_read;
 unsafe extern "C" fn php_libxml_streams_IO_write(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,

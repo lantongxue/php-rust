@@ -5740,58 +5740,9 @@ unsafe fn byteswap(mut magic: *mut magic, mut nmagic: uint32_t) {
         i = i.wrapping_add(1);
     }
 }
-unsafe fn swap2(mut sv: uint16_t) -> uint16_t {
-    let mut rv: uint16_t = 0;
-    let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
-        as uintptr_t as *mut uint8_t;
-    let mut d: *mut uint8_t = &raw mut rv as uintptr_t as *mut ::core::ffi::c_void
-        as uintptr_t as *mut uint8_t;
-    *d.offset(0 as ::core::ffi::c_int as isize) = *s
-        .offset(1 as ::core::ffi::c_int as isize);
-    *d.offset(1 as ::core::ffi::c_int as isize) = *s
-        .offset(0 as ::core::ffi::c_int as isize);
-    return rv;
-}
-unsafe extern "C" fn swap4(mut sv: uint32_t) -> uint32_t {
-    let mut rv: uint32_t = 0;
-    let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
-        as uintptr_t as *mut uint8_t;
-    let mut d: *mut uint8_t = &raw mut rv as uintptr_t as *mut ::core::ffi::c_void
-        as uintptr_t as *mut uint8_t;
-    *d.offset(0 as ::core::ffi::c_int as isize) = *s
-        .offset(3 as ::core::ffi::c_int as isize);
-    *d.offset(1 as ::core::ffi::c_int as isize) = *s
-        .offset(2 as ::core::ffi::c_int as isize);
-    *d.offset(2 as ::core::ffi::c_int as isize) = *s
-        .offset(1 as ::core::ffi::c_int as isize);
-    *d.offset(3 as ::core::ffi::c_int as isize) = *s
-        .offset(0 as ::core::ffi::c_int as isize);
-    return rv;
-}
-unsafe fn swap8(mut sv: uint64_t) -> uint64_t {
-    let mut rv: uint64_t = 0;
-    let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
-        as uintptr_t as *mut uint8_t;
-    let mut d: *mut uint8_t = &raw mut rv as uintptr_t as *mut ::core::ffi::c_void
-        as uintptr_t as *mut uint8_t;
-    *d.offset(0 as ::core::ffi::c_int as isize) = *s
-        .offset(7 as ::core::ffi::c_int as isize);
-    *d.offset(1 as ::core::ffi::c_int as isize) = *s
-        .offset(6 as ::core::ffi::c_int as isize);
-    *d.offset(2 as ::core::ffi::c_int as isize) = *s
-        .offset(5 as ::core::ffi::c_int as isize);
-    *d.offset(3 as ::core::ffi::c_int as isize) = *s
-        .offset(4 as ::core::ffi::c_int as isize);
-    *d.offset(4 as ::core::ffi::c_int as isize) = *s
-        .offset(3 as ::core::ffi::c_int as isize);
-    *d.offset(5 as ::core::ffi::c_int as isize) = *s
-        .offset(2 as ::core::ffi::c_int as isize);
-    *d.offset(6 as ::core::ffi::c_int as isize) = *s
-        .offset(1 as ::core::ffi::c_int as isize);
-    *d.offset(7 as ::core::ffi::c_int as isize) = *s
-        .offset(0 as ::core::ffi::c_int as isize);
-    return rv;
-}
+use crate::ext_fileinfo_libmagic_cdf::_cdf_tole2 as swap2;
+use crate::ext_fileinfo_libmagic_cdf::_cdf_tole4 as swap4;
+use crate::ext_fileinfo_libmagic_cdf::_cdf_tole8 as swap8;
 #[no_mangle]
 pub unsafe extern "C" fn file_varint2uintmax_t(
     mut us: *const ::core::ffi::c_uchar,

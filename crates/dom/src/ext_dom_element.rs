@@ -6024,7 +6024,7 @@ pub unsafe extern "C" fn zim_Dom_Element_rename(
 pub const DOM_XHTML_NS_URI: [::core::ffi::c_char; 29] = { const __S: &[u8; 29] = b"http://www.w3.org/1999/xhtml\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-unsafe extern "C" fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
+pub(crate) unsafe extern "C" fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_attr_class_entry
     } else {
@@ -6033,28 +6033,10 @@ unsafe extern "C" fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry 
 }
 use php_dom_helpers::dom_minimum_modification_nr_since_parsing;
 
-#[inline(always)]
-unsafe extern "C" fn dom_mark_document_cache_as_modified_since_parsing(
-    mut doc_ptr: *mut php_libxml_ref_obj,
-) {
-    if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
-        (*doc_ptr).cache_tag.modification_nr = if dom_minimum_modification_nr_since_parsing(
-                doc_ptr,
-            )
-            .wrapping_add(1 as size_t) > (*doc_ptr).cache_tag.modification_nr
-        {
-            dom_minimum_modification_nr_since_parsing(doc_ptr).wrapping_add(1 as size_t)
-        } else {
-            (*doc_ptr).cache_tag.modification_nr
-        };
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn dom_mark_ids_modified(mut doc_ptr: *mut php_libxml_ref_obj) {
-    dom_mark_document_cache_as_modified_since_parsing(doc_ptr);
-}
+use crate::ext_dom_attr::dom_mark_document_cache_as_modified_since_parsing as dom_mark_document_cache_as_modified_since_parsing;
+use crate::ext_dom_attr::dom_mark_ids_modified as dom_mark_ids_modified;
 #[inline]
-unsafe extern "C" fn php_dom_token_list_from_obj(
+pub(crate) unsafe extern "C" fn php_dom_token_list_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut dom_token_list_object {
     return (obj as *mut ::core::ffi::c_char)

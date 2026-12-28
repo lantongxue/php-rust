@@ -1315,7 +1315,7 @@ pub unsafe extern "C" fn dom_html5_serialize_outer(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn dom_local_name_compare_ex(
+pub(crate) unsafe extern "C" fn dom_local_name_compare_ex(
     mut node: *const xmlNode,
     mut tag: *const ::core::ffi::c_char,
     mut tag_length: size_t,

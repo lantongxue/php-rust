@@ -10417,7 +10417,7 @@ unsafe fn apc_cache_wunlock(mut cache: *mut apc_cache_t) {
     }
 }
 #[inline]
-unsafe extern "C" fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
+pub(crate) unsafe extern "C" fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
     if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         return apc_lock_rlock(&raw mut (*(*cache).header).lock);
     }

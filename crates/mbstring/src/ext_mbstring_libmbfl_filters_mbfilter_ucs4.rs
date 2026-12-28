@@ -153,7 +153,7 @@ pub type mbfl_convert_filter = _mbfl_convert_filter;
 use php_zend_helpers::mb_convert_buf_ensure;
 
 #[inline]
-unsafe extern "C" fn mb_convert_buf_add4(
+pub(crate) unsafe extern "C" fn mb_convert_buf_add4(
     mut out: *mut ::core::ffi::c_uchar,
     mut c1: ::core::ffi::c_char,
     mut c2: ::core::ffi::c_char,
@@ -633,7 +633,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_ucs4le(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar_flush(
+pub(crate) unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     if (*filter).status & 0xf as ::core::ffi::c_int != 0 {

@@ -352,16 +352,7 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn php_dom_get_content_or_empty(
-    mut node: *const xmlNode,
-) -> *const xmlChar {
-    return if php_zend_type_core::ptr_is_present((*node).content.is_null()) {
-        (*node).content
-    } else {
-        b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar
-    };
-}
+use crate::ext_dom_text::php_dom_get_content_or_empty as php_dom_get_content_or_empty;
 use php_dom_helpers::php_dom_obj_from_obj;
 
 use php_dom_helpers::php_dom_follow_spec_doc_ref;

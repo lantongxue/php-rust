@@ -2390,39 +2390,8 @@ pub const STREAM_SOCKOP_IPV6_V6ONLY_ENABLED: ::core::ffi::c_int =
 pub const STREAM_SOCKOP_TCP_NODELAY: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
-#[inline]
-unsafe extern "C" fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(timeouttv.is_null())
-        && php_zend_type_core::value_is_nonnegative((*timeouttv).tv_sec)
-        && (*timeouttv).tv_sec
-            <= ((INT_MAX - 1000 as ::core::ffi::c_int) / 1000 as ::core::ffi::c_int) as __time_t
-    {
-        return ((*timeouttv).tv_sec as __suseconds_t * 1000 as __suseconds_t
-            + (*timeouttv).tv_usec / 1000 as __suseconds_t) as ::core::ffi::c_int;
-    }
-    return -(1 as ::core::ffi::c_int);
-}
-#[inline]
-unsafe extern "C" fn php_pollfd_for(
-    mut fd: php_socket_t,
-    mut events: ::core::ffi::c_int,
-    mut timeouttv: *mut timeval,
-) -> ::core::ffi::c_int {
-    let mut p: php_pollfd = pollfd {
-        fd: 0,
-        events: 0,
-        revents: 0,
-    };
-    let mut n: ::core::ffi::c_int = 0;
-    p.fd = fd as ::core::ffi::c_int;
-    p.events = events as ::core::ffi::c_short;
-    p.revents = 0 as ::core::ffi::c_short;
-    n = poll(&raw mut p, 1 as nfds_t, php_tvtoto(timeouttv));
-    if n > 0 as ::core::ffi::c_int {
-        return p.revents as ::core::ffi::c_int;
-    }
-    return n;
-}
+use crate::main_network::php_tvtoto as php_tvtoto;
+use crate::main_network::php_pollfd_for as php_pollfd_for;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

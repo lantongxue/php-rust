@@ -850,14 +850,7 @@ use php_zend_helpers::smart_str_appendc;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-#[inline(always)]
-unsafe extern "C" fn dom_get_nodelist_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_nodelist_class_entry
-    } else {
-        dom_nodelist_class_entry
-    };
-}
+use crate::ext_dom_node::dom_get_nodelist_ce as dom_get_nodelist_ce;
 pub const PHP_DOM_XPATH_QUERY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_DOM_XPATH_EVALUATE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 unsafe fn dom_xpath_intern_from_entry(

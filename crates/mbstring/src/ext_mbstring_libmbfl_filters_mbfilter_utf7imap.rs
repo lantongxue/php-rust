@@ -545,7 +545,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_utf7imap_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_utf7imap_wchar_flush(
+pub(crate) unsafe extern "C" fn mbfl_filt_conv_utf7imap_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero((*filter).status) {

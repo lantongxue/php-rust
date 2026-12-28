@@ -538,16 +538,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 use php_lexbor_helpers::lexbor_hash_entry_str;
 
-#[inline]
-unsafe extern "C" fn lxb_dom_document_create_interface(
-    mut document: *mut lxb_dom_document_t,
-    mut tag_id: lxb_tag_id_t,
-    mut ns: lxb_ns_id_t,
-) -> *mut ::core::ffi::c_void {
-    return (*document)
-        .create_interface
-        .expect("non-null function pointer")(document, tag_id, ns);
-}
+use crate::ext_lexbor_dom_interfaces_document::lxb_dom_document_create_interface as lxb_dom_document_create_interface;
 use php_lexbor_helpers::lxb_dom_document_destroy_interface;
 
 use php_lexbor_helpers::lxb_dom_document_owner;

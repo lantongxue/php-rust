@@ -461,7 +461,7 @@ extern "C" fn lxb_css_blank_at_rule_begin(
 ) -> *const lxb_css_syntax_cb_at_rule_t {
     return &raw const lxb_css_blank_at_rule;
 }
-unsafe extern "C" fn lxb_css_blank_at_rule_prelude(
+pub(crate) unsafe extern "C" fn lxb_css_blank_at_rule_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,

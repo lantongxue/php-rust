@@ -2059,17 +2059,7 @@ use php_zend_helpers::smart_str_appendc;
 
 use php_zend_helpers::smart_string_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn smart_string_appendc_ex(
-    mut dest: *mut smart_string,
-    mut ch: ::core::ffi::c_char,
-    mut persistent: bool,
-) {
-    (*dest).len = smart_string_alloc(dest, 1 as size_t, persistent);
-    *(*dest)
-        .c
-        .offset((*dest).len.wrapping_sub(1 as size_t) as isize) = ch;
-}
+use crate::main_php_syslog::smart_string_appendc_ex as smart_string_appendc_ex;
 use php_zend_helpers::smart_string_appendl_ex;
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

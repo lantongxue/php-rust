@@ -390,7 +390,7 @@ use php_zend_helpers::zend_string_frealloc;
 use php_zend_helpers::zend_string_realloc;
 
 #[inline(always)]
-unsafe extern "C" fn php_dom_get_content_or_empty(
+pub(crate) unsafe extern "C" fn php_dom_get_content_or_empty(
     mut node: *const xmlNode,
 ) -> *const xmlChar {
     return if php_zend_type_core::ptr_is_present((*node).content.is_null()) {

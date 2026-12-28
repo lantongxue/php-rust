@@ -394,7 +394,7 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 static mut svg_image_type_id: ::core::ffi::c_int = 0;
-unsafe extern "C" fn php_libxml_svg_stream_read(
+pub(crate) unsafe extern "C" fn php_libxml_svg_stream_read(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,

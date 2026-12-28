@@ -526,20 +526,7 @@ use php_zend_helpers::zend_call_stack_overflowed;
 
 pub const DOM_XML_NS_URI: [::core::ffi::c_char; 37] = { const __S: &[u8; 37] = b"http://www.w3.org/XML/1998/namespace\0"; let mut __a = [0 as ::core::ffi::c_char; 37]; let mut __i = 0usize; while __i < 37 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[inline(always)]
-unsafe extern "C" fn dom_local_name_compare_ex(
-    mut node: *const xmlNode,
-    mut tag: *const ::core::ffi::c_char,
-    mut tag_length: size_t,
-    mut name_length: size_t,
-) -> bool {
-    return name_length == tag_length
-        && memcmp(
-            (*node).name as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-            tag as *const ::core::ffi::c_void,
-            name_length.wrapping_add(1 as size_t),
-        ) == 0 as ::core::ffi::c_int;
-}
+use crate::ext_dom_html5_serializer::dom_local_name_compare_ex as dom_local_name_compare_ex;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -2827,10 +2814,7 @@ unsafe fn dom_xml_serializing_a_document_node(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[inline(always)]
-unsafe fn dom_xml_serialize_check_stack_limit() -> bool {
-    return zend_call_stack_overflowed(executor_globals.stack_limit);
-}
+use crate::ext_dom_node::php_dom_node_is_equal_node_check_stack_limit as dom_xml_serialize_check_stack_limit;
 unsafe fn dom_xml_serialization_algorithm(
     mut ctx: *mut dom_xml_serialize_ctx,
     mut namespace_prefix_map: *mut dom_xml_ns_prefix_map,

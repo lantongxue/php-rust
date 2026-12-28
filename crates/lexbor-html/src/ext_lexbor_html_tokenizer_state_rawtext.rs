@@ -390,7 +390,7 @@ pub const LEXBOR_STR_RES_SLIP: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_html_token_clean;
 
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_temp_realloc(
+pub(crate) unsafe extern "C" fn lxb_html_tokenizer_temp_realloc(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut size: size_t,
 ) -> lxb_status_t {
@@ -412,7 +412,7 @@ unsafe extern "C" fn lxb_html_tokenizer_temp_realloc(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_temp_append_data(
+pub(crate) unsafe extern "C" fn lxb_html_tokenizer_temp_append_data(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
 ) -> lxb_status_t {
@@ -432,7 +432,7 @@ unsafe extern "C" fn lxb_html_tokenizer_temp_append_data(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_temp_append(
+pub(crate) unsafe extern "C" fn lxb_html_tokenizer_temp_append(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut size: size_t,

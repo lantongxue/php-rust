@@ -337,11 +337,7 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
 };
 use php_zend_helpers::zend_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn php_event_init_callback(mut cb: *mut php_event_callback_t) {
-    (*cb).func_name.u1.type_info = IS_UNDEF as uint32_t;
-    (*cb).fci_cache = empty_fcall_info_cache;
-}
+use crate::ext_event_classes_buffer_event::php_event_init_callback as php_event_init_callback;
 use php_zend_helpers::php_event_free_callback;
 
 use php_zend_helpers::php_event_copy_callback;
@@ -351,7 +347,7 @@ use php_zend_helpers::php_event_replace_callback;
 use php_zend_helpers::php_event_base_fetch_object;
 
 #[inline(always)]
-unsafe extern "C" fn php_event_http_fetch_object(
+pub(crate) unsafe extern "C" fn php_event_http_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_http_t {
     return if !obj.is_null() {

@@ -405,7 +405,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
+pub(crate) unsafe extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut data: *const lxb_char_t,
     mut size: size_t,
@@ -414,23 +414,9 @@ unsafe extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
     (*tkz).in_p = data;
     (*tkz).in_end = data.offset(size as isize);
 }
+use crate::ext_lexbor_css_declaration::lxb_css_rule_create as lxb_css_rule_create;
 #[inline]
-unsafe extern "C" fn lxb_css_rule_create(
-    mut memory: *mut lxb_css_memory_t,
-    mut size: size_t,
-    mut type_0: lxb_css_rule_type_t,
-) -> *mut lxb_css_rule_t {
-    let mut rule: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
-    rule = lexbor_mraw_calloc((*memory).tree, size) as *mut lxb_css_rule_t;
-    if php_zend_type_core::ptr_is_absent(rule.is_null()) {
-        return ::core::ptr::null_mut::<lxb_css_rule_t>();
-    }
-    (*rule).type_0 = type_0;
-    (*rule).memory = memory;
-    return rule;
-}
-#[inline]
-unsafe extern "C" fn lxb_css_rule_list_create(
+pub(crate) unsafe extern "C" fn lxb_css_rule_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_list_t {
     return lxb_css_rule_create(
@@ -440,7 +426,7 @@ unsafe extern "C" fn lxb_css_rule_list_create(
     ) as *mut lxb_css_rule_list_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_declaration_list_create(
+pub(crate) unsafe extern "C" fn lxb_css_rule_declaration_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_declaration_list_t {
     return lxb_css_rule_create(
@@ -450,14 +436,14 @@ unsafe extern "C" fn lxb_css_rule_declaration_list_create(
     ) as *mut lxb_css_rule_declaration_list_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_is_running(
+pub(crate) unsafe extern "C" fn lxb_css_parser_is_running(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     return (*parser).stage as ::core::ffi::c_uint
         == LXB_CSS_PARSER_RUN as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_buffer_set(
+pub(crate) unsafe extern "C" fn lxb_css_parser_buffer_set(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,

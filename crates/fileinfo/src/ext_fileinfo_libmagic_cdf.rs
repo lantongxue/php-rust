@@ -347,7 +347,7 @@ unsafe fn cdf_calloc(
     memset(data, 0 as ::core::ffi::c_int, n.wrapping_mul(u));
     return data;
 }
-unsafe fn _cdf_tole2(mut sv: uint16_t) -> uint16_t {
+pub(crate) unsafe fn _cdf_tole2(mut sv: uint16_t) -> uint16_t {
     let mut rv: uint16_t = 0;
     let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
         as uintptr_t as *mut uint8_t;
@@ -359,7 +359,7 @@ unsafe fn _cdf_tole2(mut sv: uint16_t) -> uint16_t {
         .offset(0 as ::core::ffi::c_int as isize);
     return rv;
 }
-unsafe fn _cdf_tole4(mut sv: uint32_t) -> uint32_t {
+pub(crate) unsafe fn _cdf_tole4(mut sv: uint32_t) -> uint32_t {
     let mut rv: uint32_t = 0;
     let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
         as uintptr_t as *mut uint8_t;
@@ -375,7 +375,7 @@ unsafe fn _cdf_tole4(mut sv: uint32_t) -> uint32_t {
         .offset(0 as ::core::ffi::c_int as isize);
     return rv;
 }
-unsafe fn _cdf_tole8(mut sv: uint64_t) -> uint64_t {
+pub(crate) unsafe fn _cdf_tole8(mut sv: uint64_t) -> uint64_t {
     let mut rv: uint64_t = 0;
     let mut s: *mut uint8_t = &raw mut sv as uintptr_t as *mut ::core::ffi::c_void
         as uintptr_t as *mut uint8_t;

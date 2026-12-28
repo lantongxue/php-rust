@@ -152,28 +152,7 @@ pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 use php_zend_helpers::mb_convert_buf_ensure;
 
-#[inline]
-unsafe extern "C" fn mb_convert_buf_add4(
-    mut out: *mut ::core::ffi::c_uchar,
-    mut c1: ::core::ffi::c_char,
-    mut c2: ::core::ffi::c_char,
-    mut c3: ::core::ffi::c_char,
-    mut c4: ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_uchar {
-    let fresh0 = out;
-    out = out.offset(1);
-    *fresh0 = c1 as ::core::ffi::c_uchar;
-    let fresh1 = out;
-    out = out.offset(1);
-    *fresh1 = c2 as ::core::ffi::c_uchar;
-    let fresh2 = out;
-    out = out.offset(1);
-    *fresh2 = c3 as ::core::ffi::c_uchar;
-    let fresh3 = out;
-    out = out.offset(1);
-    *fresh3 = c4 as ::core::ffi::c_uchar;
-    return out;
-}
+use crate::ext_mbstring_libmbfl_filters_mbfilter_ucs4::mb_convert_buf_add4 as mb_convert_buf_add4;
 static mut mbfl_encoding_utf32_aliases: [*const ::core::ffi::c_char; 2] = [
     b"utf32\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),

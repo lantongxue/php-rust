@@ -73,7 +73,7 @@ pub unsafe extern "C" fn fpm_cleanups_run(mut type_0: ::core::ffi::c_int) {
     fpm_array_free(&raw mut cleanups);
 }
 #[inline]
-unsafe extern "C" fn fpm_array_item(
+pub(crate) unsafe extern "C" fn fpm_array_item(
     mut a: *mut fpm_array_s,
     mut n: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_void {
@@ -91,7 +91,7 @@ unsafe fn fpm_array_item_last(
     return fpm_array_item(a, (*a).used.wrapping_sub(1 as size_t) as ::core::ffi::c_uint);
 }
 #[inline]
-unsafe extern "C" fn fpm_array_push(
+pub(crate) unsafe extern "C" fn fpm_array_push(
     mut a: *mut fpm_array_s,
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
@@ -119,7 +119,7 @@ unsafe extern "C" fn fpm_array_push(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn fpm_array_free(mut a: *mut fpm_array_s) {
+pub(crate) unsafe extern "C" fn fpm_array_free(mut a: *mut fpm_array_s) {
     free((*a).data);
     (*a).data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     (*a).sz = 0 as size_t;

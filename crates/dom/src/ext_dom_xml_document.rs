@@ -933,15 +933,7 @@ pub unsafe extern "C" fn zim_Dom_XMLDocument_createFromFile(
 ) {
     load_from_helper(execute_data, return_value, DOM_LOAD_FILE as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_new_dom_write_smart_str(
-    mut context: *mut ::core::ffi::c_void,
-    mut buffer: *const ::core::ffi::c_char,
-    mut len: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    let mut str: *mut smart_str = context as *mut smart_str;
-    smart_str_appendl(str, buffer, len as size_t);
-    return len;
-}
+use crate::ext_dom_inner_outer_html_mixin::dom_write_smart_str as php_new_dom_write_smart_str;
 unsafe fn get_private_data_from_node(
     mut node: xmlNodePtr,
 ) -> *mut php_dom_private_data {

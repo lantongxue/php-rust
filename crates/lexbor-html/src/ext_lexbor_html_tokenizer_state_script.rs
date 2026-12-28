@@ -394,67 +394,9 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LEXBOR_STR_RES_SLIP: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_html_token_clean;
 
-#[inline]
-unsafe extern "C" fn lxb_html_tokenizer_temp_realloc(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut size: size_t,
-) -> lxb_status_t {
-    let mut length: size_t = (*tkz).pos.offset_from((*tkz).start) as ::core::ffi::c_long
-        as size_t;
-    let mut new_size: size_t = ((*tkz).end.offset_from((*tkz).start)
-        as ::core::ffi::c_long as size_t)
-        .wrapping_add(size)
-        .wrapping_add(4096 as size_t);
-    (*tkz).start = lexbor_realloc((*tkz).start as *mut ::core::ffi::c_void, new_size)
-        as *mut lxb_char_t;
-    if php_zend_type_core::ptr_is_absent((*tkz).start.is_null()) {
-        (*tkz).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
-            as lxb_status_t;
-        return (*tkz).status;
-    }
-    (*tkz).pos = (*tkz).start.offset(length as isize);
-    (*tkz).end = (*tkz).start.offset(new_size as isize);
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
-#[inline]
-unsafe extern "C" fn lxb_html_tokenizer_temp_append_data(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut data: *const lxb_char_t,
-) -> lxb_status_t {
-    let mut size: size_t = data.offset_from((*tkz).begin) as ::core::ffi::c_long
-        as size_t;
-    if (*tkz).pos.offset(size as isize) > (*tkz).end as *mut lxb_char_t {
-        if lxb_html_tokenizer_temp_realloc(tkz, size) != 0 {
-            return (*tkz).status;
-        }
-    }
-    (*tkz).pos = (memcpy(
-        (*tkz).pos as *mut ::core::ffi::c_void,
-        (*tkz).begin as *const ::core::ffi::c_void,
-        size,
-    ) as *mut lxb_char_t)
-        .offset(size as isize);
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
-#[inline]
-unsafe extern "C" fn lxb_html_tokenizer_temp_append(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut data: *const lxb_char_t,
-    mut size: size_t,
-) -> lxb_status_t {
-    if (*tkz).pos.offset(size as isize) > (*tkz).end as *mut lxb_char_t {
-        if lxb_html_tokenizer_temp_realloc(tkz, size) != 0 {
-            return (*tkz).status;
-        }
-    }
-    (*tkz).pos = (memcpy(
-        (*tkz).pos as *mut ::core::ffi::c_void,
-        data as *const ::core::ffi::c_void,
-        size,
-    ) as *mut lxb_char_t)
-        .offset(size as isize);
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+use crate::ext_lexbor_html_tokenizer_state_rawtext::lxb_html_tokenizer_temp_realloc as lxb_html_tokenizer_temp_realloc;
+use crate::ext_lexbor_html_tokenizer_state_rawtext::lxb_html_tokenizer_temp_append_data as lxb_html_tokenizer_temp_append_data;
+use crate::ext_lexbor_html_tokenizer_state_rawtext::lxb_html_tokenizer_temp_append as lxb_html_tokenizer_temp_append;
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_state_script_data_before(
     mut tkz: *mut lxb_html_tokenizer_t,

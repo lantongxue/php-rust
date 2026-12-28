@@ -568,7 +568,7 @@ pub unsafe extern "C" fn lxb_html_token_create_eof_noi(
 ) -> *mut lxb_html_token_t {
     return lxb_html_token_create_eof(dobj);
 }
-unsafe extern "C" fn run_static_initializers() {
+pub(crate) unsafe extern "C" fn run_static_initializers() {
     rep_len = (::core::mem::size_of::<[lxb_char_t; 4]>() as usize)
         .wrapping_sub(1 as usize) as ::core::ffi::c_uint;
 }

@@ -8034,7 +8034,7 @@ static mut timelib_month_lookup: [timelib_lookup_table; 38] = [
         value: 0 as ::core::ffi::c_int,
     },
 ];
-unsafe extern "C" fn alloc_error_message(
+pub(crate) unsafe extern "C" fn alloc_error_message(
     mut messages: *mut *mut timelib_error_message,
     mut count: *mut ::core::ffi::c_int,
 ) -> *mut timelib_error_message {
@@ -8068,7 +8068,7 @@ unsafe extern "C" fn alloc_error_message(
     return (*messages).offset(fresh0 as isize);
 }
 
-unsafe extern "C" fn add_warning(
+pub(crate) unsafe extern "C" fn add_warning(
     mut s: *mut Scanner,
     mut error_code: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
@@ -8100,7 +8100,7 @@ unsafe extern "C" fn add_warning(
     }) as ::core::ffi::c_char;
     (*message).message = _estrdup(error);
 }
-unsafe extern "C" fn add_error(
+pub(crate) unsafe extern "C" fn add_error(
     mut s: *mut Scanner,
     mut error_code: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
@@ -8303,7 +8303,7 @@ unsafe fn timelib_meridian_with_check(
     }
     return retval;
 }
-unsafe extern "C" fn timelib_get_nr_ex(
+pub(crate) unsafe extern "C" fn timelib_get_nr_ex(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
     mut scanned_length: *mut ::core::ffi::c_int,
@@ -8372,7 +8372,7 @@ unsafe extern "C" fn timelib_get_nr_ex(
     return tmp_nr;
 }
 
-unsafe extern "C" fn timelib_get_nr(
+pub(crate) unsafe extern "C" fn timelib_get_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
 ) -> timelib_sll {
@@ -8383,7 +8383,7 @@ unsafe extern "C" fn timelib_get_nr(
     );
 }
 
-unsafe extern "C" fn timelib_skip_day_suffix(mut ptr: *mut *const ::core::ffi::c_char) {
+pub(crate) unsafe extern "C" fn timelib_skip_day_suffix(mut ptr: *mut *const ::core::ffi::c_char) {
     let mut current_block_1: u64;
     if *(*__ctype_b_loc())
         .offset(**ptr as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
@@ -8432,7 +8432,7 @@ unsafe extern "C" fn timelib_skip_day_suffix(mut ptr: *mut *const ::core::ffi::c
         _ => {}
     };
 }
-unsafe extern "C" fn timelib_get_signed_nr(
+pub(crate) unsafe extern "C" fn timelib_get_signed_nr(
     mut s: *mut Scanner,
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
@@ -8556,7 +8556,7 @@ unsafe extern "C" fn timelib_get_signed_nr(
     return tmp_nr as timelib_ull;
 }
 
-unsafe extern "C" fn timelib_lookup_month(
+pub(crate) unsafe extern "C" fn timelib_lookup_month(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> timelib_long {
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -8606,7 +8606,7 @@ unsafe extern "C" fn timelib_lookup_month(
     return value;
 }
 
-unsafe extern "C" fn timelib_eat_spaces(mut ptr: *mut *const ::core::ffi::c_char) {
+pub(crate) unsafe extern "C" fn timelib_eat_spaces(mut ptr: *mut *const ::core::ffi::c_char) {
     let mut current_block_2: u64;
     loop {
         if **ptr as ::core::ffi::c_int == ' ' as i32
@@ -8665,7 +8665,7 @@ unsafe fn timelib_eat_until_separator(
         *ptr = (*ptr).offset(1);
     }
 }
-unsafe extern "C" fn timelib_lookup_relunit(
+pub(crate) unsafe extern "C" fn timelib_lookup_relunit(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> *const timelib_relunit {
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -8722,7 +8722,7 @@ unsafe extern "C" fn timelib_lookup_relunit(
     return value;
 }
 
-unsafe extern "C" fn abbr_search(
+pub(crate) unsafe extern "C" fn abbr_search(
     mut word: *const ::core::ffi::c_char,
     mut gmtoffset: timelib_long,
     mut isdst: ::core::ffi::c_int,

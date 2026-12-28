@@ -258,7 +258,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_any_7bit(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mb_7bit_to_wchar(
+pub(crate) unsafe extern "C" fn mb_7bit_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,

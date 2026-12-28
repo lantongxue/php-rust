@@ -3919,7 +3919,7 @@ unsafe fn php_dom_is_equal_attr(
         ) as ::core::ffi::c_int != 0;
 }
 #[inline(always)]
-unsafe fn php_dom_node_is_equal_node_check_stack_limit() -> bool {
+pub(crate) unsafe fn php_dom_node_is_equal_node_check_stack_limit() -> bool {
     return zend_call_stack_overflowed(executor_globals.stack_limit);
 }
 unsafe fn php_dom_node_is_equal_node(
@@ -6061,7 +6061,7 @@ unsafe fn dom_get_namednodemap_ce(mut modern: bool) -> *mut zend_class_entry {
     };
 }
 #[inline(always)]
-unsafe extern "C" fn dom_get_nodelist_ce(mut modern: bool) -> *mut zend_class_entry {
+pub(crate) unsafe extern "C" fn dom_get_nodelist_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_nodelist_class_entry
     } else {

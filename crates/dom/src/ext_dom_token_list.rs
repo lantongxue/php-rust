@@ -626,22 +626,10 @@ use php_zend_helpers::zend_dval_to_lval_safe;
 
 use php_dom_helpers::php_libxml_invalidate_cache_tag;
 
-#[inline(always)]
-unsafe extern "C" fn php_libxml_is_cache_tag_stale(
-    mut object_tag: *const php_libxml_cache_tag,
-    mut cache_tag: *const php_libxml_cache_tag,
-) -> bool {
-    return (*cache_tag).modification_nr != (*object_tag).modification_nr;
-}
+use crate::ext_dom_obj_map::php_libxml_is_cache_tag_stale as php_libxml_is_cache_tag_stale;
 use php_dom_helpers::php_libxml_invalidate_node_list_cache;
 
-#[inline]
-unsafe extern "C" fn php_dom_token_list_from_obj(
-    mut obj: *mut zend_object,
-) -> *mut dom_token_list_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(96 as ::core::ffi::c_ulong as isize)) as *mut dom_token_list_object;
-}
+use crate::ext_dom_element::php_dom_token_list_from_obj as php_dom_token_list_from_obj;
 #[inline]
 unsafe fn php_dom_token_list_from_dom_obj(
     mut obj: *mut dom_object,

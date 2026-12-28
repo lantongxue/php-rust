@@ -181,22 +181,7 @@ pub const ZLOG_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZLOG_SYSLOG: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 pub const FPM_EV_READ: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn fd_set_blocked(
-    mut fd: ::core::ffi::c_int,
-    mut blocked: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    let mut flags: ::core::ffi::c_int = fcntl(fd, F_GETFL);
-    if flags < 0 as ::core::ffi::c_int {
-        return -(1 as ::core::ffi::c_int);
-    }
-    if php_zend_type_core::value_is_nonzero(blocked) {
-        flags &= !O_NONBLOCK;
-    } else {
-        flags |= O_NONBLOCK;
-    }
-    return fcntl(fd, F_SETFL, flags);
-}
+use crate::fpm_signals::fd_set_blocked as fd_set_blocked;
 static mut fd_stderr_original: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut fd_stdout: [::core::ffi::c_int; 2] = [0; 2];
 static mut fd_stderr: [::core::ffi::c_int; 2] = [0; 2];

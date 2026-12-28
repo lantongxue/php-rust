@@ -514,21 +514,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lxb_css_rule_create(
-    mut memory: *mut lxb_css_memory_t,
-    mut size: size_t,
-    mut type_0: lxb_css_rule_type_t,
-) -> *mut lxb_css_rule_t {
-    let mut rule: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
-    rule = lexbor_mraw_calloc((*memory).tree, size) as *mut lxb_css_rule_t;
-    if php_zend_type_core::ptr_is_absent(rule.is_null()) {
-        return ::core::ptr::null_mut::<lxb_css_rule_t>();
-    }
-    (*rule).type_0 = type_0;
-    (*rule).memory = memory;
-    return rule;
-}
+use crate::ext_lexbor_css_declaration::lxb_css_rule_create as lxb_css_rule_create;
 #[inline]
 unsafe fn lxb_css_rule_at_create(
     mut memory: *mut lxb_css_memory_t,

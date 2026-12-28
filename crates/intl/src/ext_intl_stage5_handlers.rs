@@ -1366,9 +1366,7 @@ pub unsafe extern "C" fn zoi_with_current_get_gc(
     ::core::ptr::null_mut()
 }
 
-pub unsafe fn iterator_fetch_no_check(object: *mut zval) -> *mut intl_object_layout {
-    (obj_of_zval(object) as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout
-}
+pub use crate::ext_intl_stage5_calendar::cal_fetch_no_reset as iterator_fetch_no_check;
 
 unsafe extern "C" fn string_enum_move_forward(iter: *mut zend_object_iterator_layout) {
     let zoi = iter as *mut zoi_with_current_layout;

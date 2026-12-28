@@ -335,7 +335,7 @@ unsafe fn lxb_encoding_decode_replace_set(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_encode_init_single(
+pub(crate) unsafe extern "C" fn lxb_encoding_encode_init_single(
     mut encode: *mut lxb_encoding_encode_t,
     mut encoding_data: *const lxb_encoding_data_t,
 ) -> lxb_status_t {

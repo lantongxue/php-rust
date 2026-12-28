@@ -10597,14 +10597,7 @@ unsafe fn dom_get_documenttype_ce(mut modern: bool) -> *mut zend_class_entry {
         dom_documenttype_class_entry
     };
 }
-#[inline(always)]
-unsafe extern "C" fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_attr_class_entry
-    } else {
-        dom_attr_class_entry
-    };
-}
+use crate::ext_dom_element::dom_get_attr_ce as dom_get_attr_ce;
 #[inline(always)]
 unsafe fn dom_get_entity_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {

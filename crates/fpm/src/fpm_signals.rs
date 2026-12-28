@@ -114,7 +114,7 @@ pub const F_GETFL: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const F_SETFL: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const FD_CLOEXEC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn fd_set_blocked(
+pub(crate) unsafe extern "C" fn fd_set_blocked(
     mut fd: ::core::ffi::c_int,
     mut blocked: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
