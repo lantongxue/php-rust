@@ -8,6 +8,7 @@
 //! modules so existing paths keep working and main-line merges
 //! stay small.
 
+pub mod bcmath_core;
 pub mod ext_bcmath_bcmath;
 pub mod ext_bcmath_libbcmath_src_add;
 pub mod ext_bcmath_libbcmath_src_compare;

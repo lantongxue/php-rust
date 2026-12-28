@@ -72,7 +72,7 @@ pub unsafe extern "C" fn bc_copy_and_toggle_bcd(
         dest = dest.offset(::core::mem::size_of::<size_t>() as usize as isize);
     }
     while source < source_end {
-        *dest = (*source as ::core::ffi::c_int ^ '0' as i32) as ::core::ffi::c_char;
+        *dest = crate::bcmath_core::toggle_bcd_byte(*source as u8) as ::core::ffi::c_char;
         dest = dest.offset(1);
         source = source.offset(1);
     }
@@ -82,23 +82,13 @@ pub unsafe extern "C" fn bc_copy_and_toggle_bcd(
 pub unsafe extern "C" fn bc_parse_chunk_chars(
     mut str: *const ::core::ffi::c_char,
 ) -> BC_VECTOR {
-    let mut tmp: BC_VECTOR = 0;
+    let mut bytes: [u8; 8] = [0; 8];
     memcpy(
-        &raw mut tmp as *mut ::core::ffi::c_void,
+        bytes.as_mut_ptr() as *mut ::core::ffi::c_void,
         str as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<BC_VECTOR>() as size_t,
+        8 as size_t,
     );
-    let mut lower_digits: BC_VECTOR = (tmp & 0xf000f000f000f00 as BC_VECTOR)
-        >> 8 as ::core::ffi::c_int;
-    let mut upper_digits: BC_VECTOR = (tmp & 0xf000f000f000f as BC_VECTOR)
-        .wrapping_mul(10 as BC_VECTOR);
-    tmp = lower_digits.wrapping_add(upper_digits);
-    lower_digits = (tmp & 0xff000000ff0000 as BC_VECTOR) >> 16 as ::core::ffi::c_int;
-    upper_digits = (tmp & 0xff000000ff as BC_VECTOR).wrapping_mul(100 as BC_VECTOR);
-    tmp = lower_digits.wrapping_add(upper_digits);
-    lower_digits = (tmp & 0xffff00000000 as BC_VECTOR) >> 32 as ::core::ffi::c_int;
-    upper_digits = (tmp & 0xffff as BC_VECTOR).wrapping_mul(10000 as BC_VECTOR);
-    return lower_digits.wrapping_add(upper_digits);
+    return crate::bcmath_core::parse_chunk_chars(bytes);
 }
 static LUT: [::core::ffi::c_uchar; 100] = [
     (0 as ::core::ffi::c_int | (0 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
@@ -315,14 +305,10 @@ pub unsafe extern "C" fn bc_write_bcd_representation(
     mut value: uint32_t,
     mut str: *mut ::core::ffi::c_char,
 ) {
-    let mut upper: uint32_t = value.wrapping_div(100 as uint32_t);
-    let mut lower: uint32_t = value.wrapping_rem(100 as uint32_t);
-    let mut digits: uint32_t = ((bc_expand_lut(LUT[lower as usize])
-        as ::core::ffi::c_int) << 16 as ::core::ffi::c_int
-        | bc_expand_lut(LUT[upper as usize]) as ::core::ffi::c_int) as uint32_t;
+    let bytes = crate::bcmath_core::write_bcd_representation(value);
     memcpy(
         str as *mut ::core::ffi::c_void,
-        &raw mut digits as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<uint32_t>() as size_t,
+        bytes.as_ptr() as *const ::core::ffi::c_void,
+        4 as size_t,
     );
 }
