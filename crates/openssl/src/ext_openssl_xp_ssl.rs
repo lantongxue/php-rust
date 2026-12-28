@@ -1215,10 +1215,7 @@ pub const ERR_REASON_MASK: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 extern "C" fn ERR_GET_REASON(
     mut errcode: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::flags_any_set(errcode, ERR_SYSTEM_FLAG as ::core::ffi::c_ulong) {
-        return (errcode & ERR_SYSTEM_MASK as ::core::ffi::c_ulong) as ::core::ffi::c_int;
-    }
-    return (errcode & ERR_REASON_MASK as ::core::ffi::c_ulong) as ::core::ffi::c_int;
+    return crate::openssl_core::err_get_reason(errcode, ERR_SYSTEM_FLAG as ::core::ffi::c_ulong, ERR_SYSTEM_MASK as ::core::ffi::c_ulong);
 }
 #[inline]
 extern "C" fn ossl_check_const_X509_sk_type(

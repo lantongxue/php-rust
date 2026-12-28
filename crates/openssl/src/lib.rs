@@ -8,6 +8,7 @@
 //! modules so existing paths keep working and main-line merges
 //! stay small.
 
+pub mod openssl_core;
 pub mod ext_openssl_openssl;
 pub mod ext_openssl_openssl_backend_common;
 pub mod ext_openssl_openssl_backend_v1;

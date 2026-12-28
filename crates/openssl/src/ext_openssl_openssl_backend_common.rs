@@ -3754,32 +3754,12 @@ pub unsafe extern "C" fn php_openssl_pkey_derive(
 extern "C" fn php_openssl_get_evp_pkey_type(
     mut key_type: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    match key_type {
-        0 => return EVP_PKEY_RSA,
-        1 => return EVP_PKEY_DSA,
-        2 => return EVP_PKEY_DH,
-        3 => return EVP_PKEY_EC,
-        4 => return EVP_PKEY_X25519,
-        5 => return EVP_PKEY_ED25519,
-        6 => return EVP_PKEY_X448,
-        7 => return EVP_PKEY_ED448,
-        _ => return -(1 as ::core::ffi::c_int),
-    };
+    return crate::openssl_core::evp_pkey_type(key_type, [EVP_PKEY_RSA, EVP_PKEY_DSA, EVP_PKEY_DH, EVP_PKEY_EC, EVP_PKEY_X25519, EVP_PKEY_ED25519, EVP_PKEY_X448, EVP_PKEY_ED448]);
 }
 extern "C" fn php_openssl_get_evp_pkey_name(
     mut key_type: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
-    match key_type {
-        0 => return b"RSA\0" as *const u8 as *const ::core::ffi::c_char,
-        1 => return b"DSA\0" as *const u8 as *const ::core::ffi::c_char,
-        2 => return b"DH\0" as *const u8 as *const ::core::ffi::c_char,
-        3 => return b"EC\0" as *const u8 as *const ::core::ffi::c_char,
-        4 => return b"X25519\0" as *const u8 as *const ::core::ffi::c_char,
-        5 => return b"ED25519\0" as *const u8 as *const ::core::ffi::c_char,
-        6 => return b"X448\0" as *const u8 as *const ::core::ffi::c_char,
-        7 => return b"ED448\0" as *const u8 as *const ::core::ffi::c_char,
-        _ => return b"\0" as *const u8 as *const ::core::ffi::c_char,
-    };
+    return crate::openssl_core::evp_pkey_name(key_type).as_ptr() as *const ::core::ffi::c_char;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_generate_private_key(
