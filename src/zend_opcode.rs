@@ -619,29 +619,8 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
         }
     }
 }
-#[inline(always)]
-unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
-    if ((*ref_0).gc.u.type_info
-        == (10 as ::core::ffi::c_int
-            | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as uint32_t)
-    {
-        let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
-        {
-            return;
-        }
-        ref_0 = (*zv).value.counted;
-    }
-    if ((*ref_0).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(ref_0);
-    }
-}
+use php_zend_helpers::gc_check_possible_root;
+
 unsafe extern "C" fn zend_extension_op_array_ctor_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
