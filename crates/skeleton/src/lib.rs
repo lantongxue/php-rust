@@ -398,7 +398,7 @@ pub unsafe extern "C" fn zif_test2(
     }) as uint32_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zm_activate_skeleton(
+pub extern "C" fn zm_activate_skeleton(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -415,7 +415,7 @@ pub unsafe extern "C" fn zm_info_skeleton(mut zend_module: *mut zend_module_entr
     php_info_print_table_end();
 }
 #[no_mangle]
-pub static mut skeleton_module_entry: zend_module_entry = unsafe {
+pub static mut skeleton_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -449,7 +449,7 @@ pub static mut skeleton_module_entry: zend_module_entry = unsafe {
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn get_module() -> *mut zend_module_entry {
+pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut skeleton_module_entry;
 }
 static mut arginfo_test1: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {

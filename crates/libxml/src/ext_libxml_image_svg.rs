@@ -591,7 +591,7 @@ pub unsafe extern "C" fn php_libxml_svg_image_get_info(
     let mut status: zend_result = php_libxml_svg_image_handle(stream, &raw mut result);
     return result;
 }
-static mut svg_image_handler: php_image_handler = unsafe {
+static mut svg_image_handler: php_image_handler = {
     php_image_handler {
         mime_type: b"image/svg+xml\0" as *const u8 as *const ::core::ffi::c_char,
         extension: b".svg\0" as *const u8 as *const ::core::ffi::c_char,

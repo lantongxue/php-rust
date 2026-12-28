@@ -1371,7 +1371,7 @@ static mut tidy_object_handlers_node: zend_object_handlers = _zend_object_handle
     get_properties_for: None,
 };
 #[no_mangle]
-pub static mut tidy_module_entry: zend_module_entry = unsafe {
+pub static mut tidy_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

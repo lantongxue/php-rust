@@ -5456,7 +5456,7 @@ unsafe extern "C" fn php_iconv_stream_filter_cleanup(
         _efree((*filter).abstract_0.value.ptr);
     };
 }
-static mut php_iconv_stream_filter_ops: php_stream_filter_ops = unsafe {
+static mut php_iconv_stream_filter_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             php_iconv_stream_filter_do_filter
@@ -5666,7 +5666,7 @@ unsafe extern "C" fn php_iconv_stream_filter_factory_create(
     );
 }
 unsafe extern "C" fn php_iconv_stream_filter_register_factory() -> php_iconv_err_t {
-    static mut filter_factory: php_stream_filter_factory = unsafe {
+    static mut filter_factory: php_stream_filter_factory = {
         _php_stream_filter_factory {
             create_filter: Some(
                 php_iconv_stream_filter_factory_create

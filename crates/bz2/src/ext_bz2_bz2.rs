@@ -773,7 +773,7 @@ pub const PHP_BZ_ERRNO: ::core::ffi::c_int = 0;
 pub const PHP_BZ_ERRSTR: ::core::ffi::c_int = 1;
 pub const PHP_BZ_ERRBOTH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut bz2_module_entry: zend_module_entry = unsafe {
+pub static mut bz2_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -927,7 +927,7 @@ unsafe extern "C" fn php_bz2iop_flush(
     return BZ2_bzflush((*self_0).bz_file);
 }
 #[no_mangle]
-pub static mut php_stream_bz2io_ops: php_stream_ops = unsafe {
+pub static mut php_stream_bz2io_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_bz2iop_write
@@ -1194,7 +1194,7 @@ pub unsafe extern "C" fn _php_stream_bz2open(
     }
     return ::core::ptr::null_mut::<php_stream>();
 }
-static mut bzip2_stream_wops: php_stream_wrapper_ops = unsafe {
+static mut bzip2_stream_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             _php_stream_bz2open
@@ -1212,7 +1212,7 @@ static mut bzip2_stream_wops: php_stream_wrapper_ops = unsafe {
         stream_metadata: None,
     }
 };
-pub static mut php_stream_bzip2_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_stream_bzip2_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const bzip2_stream_wops,
         abstract_0: NULL_0,

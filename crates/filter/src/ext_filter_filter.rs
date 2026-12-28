@@ -919,7 +919,7 @@ pub static mut filter_globals: zend_filter_globals = _zend_filter_globals {
     default_filter: 0,
     default_filter_flags: 0,
 };
-static mut filter_list: [filter_list_entry; 21] = unsafe {
+static mut filter_list: [filter_list_entry; 21] = {
     [
         filter_list_entry {
             name: b"int\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1100,7 +1100,7 @@ pub static mut php_filter_failed_exception_ce: *mut zend_class_entry = ::core::p
     zend_class_entry,
 >() as *mut zend_class_entry;
 #[no_mangle]
-pub static mut filter_module_entry: zend_module_entry = unsafe {
+pub static mut filter_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

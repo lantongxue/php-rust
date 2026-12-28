@@ -1826,7 +1826,7 @@ pub unsafe extern "C" fn php_json_parser_error_code(
 ) -> php_json_error_code {
     return (*parser).scanner.errcode;
 }
-static mut default_parser_methods: php_json_parser_methods = unsafe {
+static mut default_parser_methods: php_json_parser_methods = {
     _php_json_parser_methods {
         array_create: Some(
             php_json_parser_array_create
@@ -1850,7 +1850,7 @@ static mut default_parser_methods: php_json_parser_methods = unsafe {
         object_end: None,
     }
 };
-static mut validate_parser_methods: php_json_parser_methods = unsafe {
+static mut validate_parser_methods: php_json_parser_methods = {
     _php_json_parser_methods {
         array_create: Some(
             php_json_parser_array_create_validate as _,

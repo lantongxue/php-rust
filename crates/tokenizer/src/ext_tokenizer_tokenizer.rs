@@ -915,7 +915,7 @@ use php_zend_helpers::zend_arena_destroy;
 static mut php_token_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
 #[no_mangle]
-pub static mut tokenizer_module_entry: zend_module_entry = unsafe {
+pub static mut tokenizer_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

@@ -3051,7 +3051,7 @@ unsafe extern "C" fn php_sqlite3_stream_stat(
     (*ssb).sb.st_size = (*sqlite3_stream).size as __off_t;
     return 0 as ::core::ffi::c_int;
 }
-static mut php_stream_sqlite3_ops: php_stream_ops = unsafe {
+static mut php_stream_sqlite3_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_sqlite3_stream_write

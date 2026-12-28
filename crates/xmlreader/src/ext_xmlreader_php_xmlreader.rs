@@ -1682,7 +1682,7 @@ static mut xmlreader_deps: [zend_module_dep; 3] = [
     },
 ];
 #[no_mangle]
-pub static mut xmlreader_module_entry: zend_module_entry = unsafe {
+pub static mut xmlreader_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -3387,7 +3387,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
         None,
         true,
     );
-    static mut hnd: xmlreader_prop_handler = unsafe {
+    static mut hnd: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderAttributeCount
@@ -3404,7 +3404,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd,
     );
-    static mut hnd_0: xmlreader_prop_handler = unsafe {
+    static mut hnd_0: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
@@ -3421,7 +3421,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_0,
     );
-    static mut hnd_1: xmlreader_prop_handler = unsafe {
+    static mut hnd_1: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderDepth
@@ -3438,7 +3438,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_1,
     );
-    static mut hnd_2: xmlreader_prop_handler = unsafe {
+    static mut hnd_2: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderHasAttributes
@@ -3455,7 +3455,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_2,
     );
-    static mut hnd_3: xmlreader_prop_handler = unsafe {
+    static mut hnd_3: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderHasValue
@@ -3472,7 +3472,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_3,
     );
-    static mut hnd_4: xmlreader_prop_handler = unsafe {
+    static mut hnd_4: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderIsDefault
@@ -3489,7 +3489,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_4,
     );
-    static mut hnd_5: xmlreader_prop_handler = unsafe {
+    static mut hnd_5: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderIsEmptyElement
@@ -3506,7 +3506,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_5,
     );
-    static mut hnd_6: xmlreader_prop_handler = unsafe {
+    static mut hnd_6: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
@@ -3523,7 +3523,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_6,
     );
-    static mut hnd_7: xmlreader_prop_handler = unsafe {
+    static mut hnd_7: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
@@ -3540,7 +3540,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_7,
     );
-    static mut hnd_8: xmlreader_prop_handler = unsafe {
+    static mut hnd_8: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
@@ -3557,7 +3557,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_8,
     );
-    static mut hnd_9: xmlreader_prop_handler = unsafe {
+    static mut hnd_9: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderNodeType
@@ -3574,7 +3574,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_9,
     );
-    static mut hnd_10: xmlreader_prop_handler = unsafe {
+    static mut hnd_10: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
@@ -3591,7 +3591,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_10,
     );
-    static mut hnd_11: xmlreader_prop_handler = unsafe {
+    static mut hnd_11: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
@@ -3608,7 +3608,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             .wrapping_sub(1 as size_t),
         &raw const hnd_11,
     );
-    static mut hnd_12: xmlreader_prop_handler = unsafe {
+    static mut hnd_12: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(

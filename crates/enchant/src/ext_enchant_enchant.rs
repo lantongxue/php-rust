@@ -711,7 +711,7 @@ unsafe extern "C" fn enchant_dict_create_object(
     return &raw mut (*intern).std;
 }
 #[no_mangle]
-pub static mut enchant_module_entry: zend_module_entry = unsafe {
+pub static mut enchant_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

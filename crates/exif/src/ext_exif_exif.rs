@@ -5049,7 +5049,7 @@ static mut tag_table_VND_RICOH: [tag_info_type; 7] = [
     },
 ];
 pub const REQUIRES_CUSTOM_PARSING: *mut ::core::ffi::c_void = NULL_0;
-static mut maker_note_array: [maker_note_type; 21] = unsafe {
+static mut maker_note_array: [maker_note_type; 21] = {
     [
         maker_note_type {
             tag_table: &raw const tag_table_VND_CANON as tag_table_type,

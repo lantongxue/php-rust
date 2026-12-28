@@ -1009,7 +1009,7 @@ pub static mut dl_test_module_entry: zend_module_entry = unsafe {
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn get_module() -> *mut zend_module_entry {
+pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut dl_test_module_entry;
 }
 pub const PHP_DL_TEST_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;

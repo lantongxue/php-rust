@@ -283,7 +283,7 @@ pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 #[no_mangle]
-pub static mut ctype_module_entry: zend_module_entry = unsafe {
+pub static mut ctype_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

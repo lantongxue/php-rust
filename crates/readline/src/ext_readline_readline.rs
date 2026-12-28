@@ -436,7 +436,7 @@ static mut php_readline_custom_readline_name: *mut ::core::ffi::c_char = ::core:
     ::core::ffi::c_char,
 >() as *mut ::core::ffi::c_char;
 #[no_mangle]
-pub static mut readline_module_entry: zend_module_entry = unsafe {
+pub static mut readline_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

@@ -657,7 +657,7 @@ unsafe extern "C" fn php_bz2_decompress_dtor(mut thisfilter: *mut php_stream_fil
         };
     }
 }
-static mut php_bz2_decompress_ops: php_stream_filter_ops = unsafe {
+static mut php_bz2_decompress_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             php_bz2_decompress_filter
@@ -813,7 +813,7 @@ unsafe extern "C" fn php_bz2_compress_dtor(mut thisfilter: *mut php_stream_filte
         };
     }
 }
-static mut php_bz2_compress_ops: php_stream_filter_ops = unsafe {
+static mut php_bz2_compress_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             php_bz2_compress_filter
@@ -1164,7 +1164,7 @@ unsafe extern "C" fn php_bz2_filter_create(
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
 }
 #[no_mangle]
-pub static mut php_bz2_filter_factory: php_stream_filter_factory = unsafe {
+pub static mut php_bz2_filter_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             php_bz2_filter_create

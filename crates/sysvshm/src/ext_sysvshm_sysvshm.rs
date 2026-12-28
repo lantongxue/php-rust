@@ -487,7 +487,7 @@ unsafe extern "C" fn sysvshm_free_obj(mut object: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*sysvshm).std);
 }
 #[no_mangle]
-pub static mut sysvshm_module_entry: zend_module_entry = unsafe {
+pub static mut sysvshm_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

@@ -2241,7 +2241,7 @@ pub static mut libxml_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut php_libxml_default_document_handlers: php_libxml_document_handlers = unsafe {
+static mut php_libxml_default_document_handlers: php_libxml_document_handlers = {
     php_libxml_document_handlers {
         dump_node_to_str: Some(
             php_libxml_default_dump_node_to_str

@@ -5188,7 +5188,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement___construct(
         NULL_0,
     );
 }
-static mut php_sxe_iterator_funcs: zend_object_iterator_funcs = unsafe {
+static mut php_sxe_iterator_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(
             php_sxe_iterator_dtor
@@ -5657,7 +5657,7 @@ static mut simplexml_deps: [zend_module_dep; 3] = [
     },
 ];
 #[no_mangle]
-pub static mut simplexml_module_entry: zend_module_entry = unsafe {
+pub static mut simplexml_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

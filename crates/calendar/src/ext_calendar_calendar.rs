@@ -393,7 +393,7 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-static mut cal_conversion_table: [CalendarEntry; 4] = unsafe {
+static mut cal_conversion_table: [CalendarEntry; 4] = {
     [
         CalendarEntry {
             name: b"Gregorian\0" as *const u8 as *const ::core::ffi::c_char,
@@ -445,7 +445,7 @@ pub const CAL_JEWISH_ADD_ALAFIM_GERESH: ::core::ffi::c_int = 0x2 as ::core::ffi:
 pub const CAL_JEWISH_ADD_ALAFIM: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const CAL_JEWISH_ADD_GERESHAYIM: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut calendar_module_entry: zend_module_entry = unsafe {
+pub static mut calendar_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
