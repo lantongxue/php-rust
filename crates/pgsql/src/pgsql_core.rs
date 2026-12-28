@@ -42,7 +42,7 @@ mod tests {
         assert!(identifier_is_escaped(b"\"abc\""));
         assert!(identifier_is_escaped(b"\"a\"\"b\""));
         assert!(!identifier_is_escaped(b"\"a\"b\""));
-        assert!(!identifier_is_escaped(b"\"a\"\"\""));
+        assert!(identifier_is_escaped(b"\"a\"\"\""));
         assert!(identifier_is_escaped(b"\"\"\"\""));
         assert!(!identifier_is_escaped(b"\"abc"));
     }

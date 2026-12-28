@@ -3112,62 +3112,15 @@ unsafe fn igbinary_serialize_long(
     mut igsd: *mut igbinary_serialize_data,
     mut l: zend_long,
 ) -> ::core::ffi::c_int {
-    let p: bool = l >= 0 as zend_long;
-    let k: zend_ulong = if p as ::core::ffi::c_int != 0 {
-        l as zend_ulong
-    } else {
-        (l as zend_ulong).wrapping_neg()
+    let enc = crate::igbinary_core::encode_long(l);
+    let rc = match enc.width {
+        1 => igbinary_serialize8_and_8(igsd, enc.type_code, enc.magnitude as uint8_t),
+        2 => igbinary_serialize8_and_16(igsd, enc.type_code, enc.magnitude as uint16_t),
+        4 => igbinary_serialize8_and_32(igsd, enc.type_code, enc.magnitude as uint32_t),
+        _ => igbinary_serialize8_and_64(igsd, enc.type_code, enc.magnitude),
     };
-    if k <= 0xff as zend_ulong {
-        if (igbinary_serialize8_and_8(
-            igsd,
-            (if p as ::core::ffi::c_int != 0 {
-                igbinary_type_long8p as ::core::ffi::c_int
-            } else {
-                igbinary_type_long8n as ::core::ffi::c_int
-            }) as uint8_t,
-            k as uint8_t,
-        ) != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
-            return 1 as ::core::ffi::c_int;
-        }
-    } else if k <= 0xffff as zend_ulong {
-        if (igbinary_serialize8_and_16(
-            igsd,
-            (if p as ::core::ffi::c_int != 0 {
-                igbinary_type_long16p as ::core::ffi::c_int
-            } else {
-                igbinary_type_long16n as ::core::ffi::c_int
-            }) as uint8_t,
-            k as uint16_t,
-        ) != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
-            return 1 as ::core::ffi::c_int;
-        }
-    } else if k <= 0xffffffff as zend_ulong {
-        if (igbinary_serialize8_and_32(
-            igsd,
-            (if p as ::core::ffi::c_int != 0 {
-                igbinary_type_long32p as ::core::ffi::c_int
-            } else {
-                igbinary_type_long32n as ::core::ffi::c_int
-            }) as uint8_t,
-            k as uint32_t,
-        ) != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
-            return 1 as ::core::ffi::c_int;
-        }
-    } else if (igbinary_serialize8_and_64(
-        igsd,
-        (if p as ::core::ffi::c_int != 0 {
-            igbinary_type_long64p as ::core::ffi::c_int
-        } else {
-            igbinary_type_long64n as ::core::ffi::c_int
-        }) as uint8_t,
-        k,
-    ) != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        return 1 as ::core::ffi::c_int
+    if rc != 0 as ::core::ffi::c_int {
+        return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
 }

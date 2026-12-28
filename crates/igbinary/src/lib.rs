@@ -6,5 +6,6 @@
         non_upper_case_globals, unused_assignments, unused_mut,
         unused_imports, unused_variables, clippy::all)]
 pub mod ext_igbinary_igbinary;
+pub mod igbinary_core;
 pub mod ext_igbinary_hash_si;
 pub mod ext_igbinary_hash_si_ptr;
