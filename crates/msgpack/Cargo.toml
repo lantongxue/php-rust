@@ -10,5 +10,6 @@ name = "php_c2rust_msgpack"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-helpers = { path = "../zend-helpers" } # pure-Rust line round 111
 php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 72
 libc = "0.2"
