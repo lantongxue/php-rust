@@ -5981,22 +5981,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_valid_utf_8_single_reverse(
 pub extern "C" fn lxb_encoding_decode_utf_8_length(
     mut data: lxb_char_t,
 ) -> uint8_t {
-    if (data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
-        return 1 as uint8_t
-    } else if data as ::core::ffi::c_int & 0xe0 as ::core::ffi::c_int
-        == 0xc0 as ::core::ffi::c_int
-    {
-        return 2 as uint8_t
-    } else if data as ::core::ffi::c_int & 0xf0 as ::core::ffi::c_int
-        == 0xe0 as ::core::ffi::c_int
-    {
-        return 3 as uint8_t
-    } else if data as ::core::ffi::c_int & 0xf8 as ::core::ffi::c_int
-        == 0xf0 as ::core::ffi::c_int
-    {
-        return 4 as uint8_t
-    }
-    return 0 as uint8_t;
+    return crate::lexbor_core::decode_utf8_length(data);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_decode_gb18030_single(

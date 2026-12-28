@@ -4196,16 +4196,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_utf_8_single(
 pub extern "C" fn lxb_encoding_encode_utf_8_length(
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
-    if cp < 0x80 as lxb_codepoint_t {
-        return 1 as int8_t
-    } else if cp < 0x800 as lxb_codepoint_t {
-        return 2 as int8_t
-    } else if cp < 0x10000 as lxb_codepoint_t {
-        return 3 as int8_t
-    } else if cp < 0x110000 as lxb_codepoint_t {
-        return 4 as int8_t
-    }
-    return 0 as int8_t;
+    return crate::lexbor_core::encode_utf8_length(cp);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_encode_gb18030_single(

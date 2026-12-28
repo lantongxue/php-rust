@@ -1,5 +1,6 @@
 #![allow(dead_code, non_camel_case_types, non_snake_case, non_upper_case_globals, unused_assignments, unused_mut)]
 
+pub mod lexbor_core;
 pub mod ext_lexbor_encoding;
 pub mod ext_lexbor_encoding_decode;
 pub mod ext_lexbor_encoding_encode;

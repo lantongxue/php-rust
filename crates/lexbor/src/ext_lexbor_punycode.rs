@@ -224,60 +224,17 @@ unsafe fn lxb_punycode_decode_realloc(
     return tmp.offset(cur_size as isize);
 }
 extern "C" fn lxb_punycode_encode_digit(mut d: size_t) -> ::core::ffi::c_char {
-    return d
-        .wrapping_add(22 as size_t)
-        .wrapping_add(
-            (75 as ::core::ffi::c_int * (d < 26 as size_t) as ::core::ffi::c_int)
-                as size_t,
-        ) as ::core::ffi::c_char;
+    return crate::lexbor_core::punycode_encode_digit(d);
 }
 extern "C" fn lxb_punycode_decode_digit(mut cp: lxb_codepoint_t) -> size_t {
-    return (if cp.wrapping_sub(48 as lxb_codepoint_t) < 10 as lxb_codepoint_t {
-        cp.wrapping_sub(22 as lxb_codepoint_t)
-    } else if cp.wrapping_sub(65 as lxb_codepoint_t) < 26 as lxb_codepoint_t {
-        cp.wrapping_sub(65 as lxb_codepoint_t)
-    } else if cp.wrapping_sub(97 as lxb_codepoint_t) < 26 as lxb_codepoint_t {
-        cp.wrapping_sub(97 as lxb_codepoint_t)
-    } else {
-        LXB_PUNYCODE_BASE as ::core::ffi::c_int as lxb_codepoint_t
-    }) as size_t;
+    return crate::lexbor_core::punycode_decode_digit(cp);
 }
 extern "C" fn lxb_punycode_adapt(
     mut delta: size_t,
     mut numpoints: size_t,
     mut firsttime: bool,
 ) -> size_t {
-    let mut k: size_t = 0;
-    delta = if php_zend_type_core::value_is_nonzero(firsttime as ::core::ffi::c_int) {
-        delta.wrapping_div(LXB_PUNYCODE_DAMP as ::core::ffi::c_int as size_t)
-    } else {
-        delta >> 1 as ::core::ffi::c_int
-    };
-    delta = delta.wrapping_add(delta.wrapping_div(numpoints));
-    k = 0 as size_t;
-    while delta
-        > ((LXB_PUNYCODE_BASE as ::core::ffi::c_int
-            - LXB_PUNYCODE_TMIN as ::core::ffi::c_int)
-            * LXB_PUNYCODE_TMAX as ::core::ffi::c_int / 2 as ::core::ffi::c_int)
-            as size_t
-    {
-        delta = delta
-            .wrapping_div(
-                (LXB_PUNYCODE_BASE as ::core::ffi::c_int
-                    - LXB_PUNYCODE_TMIN as ::core::ffi::c_int) as size_t,
-            );
-        k = k.wrapping_add(LXB_PUNYCODE_BASE as ::core::ffi::c_int as size_t);
-    }
-    return k
-        .wrapping_add(
-            ((LXB_PUNYCODE_BASE as ::core::ffi::c_int
-                - LXB_PUNYCODE_TMIN as ::core::ffi::c_int + 1 as ::core::ffi::c_int)
-                as size_t)
-                .wrapping_mul(delta)
-                .wrapping_div(
-                    delta.wrapping_add(LXB_PUNYCODE_SKEW as ::core::ffi::c_int as size_t),
-                ),
-        );
+    return crate::lexbor_core::punycode_adapt(delta, numpoints, firsttime);
 }
 unsafe fn lxb_punycode_encode_body(
     mut cps: *const lxb_codepoint_t,
