@@ -55,8 +55,8 @@ unsafe fn lexbor_mem_current_size(mut mem: *mut lexbor_mem_t) -> size_t {
     return (*(*mem).chunk).size;
 }
 #[inline]
-unsafe fn lexbor_mem_chunk_length(mut mem: *mut lexbor_mem_t) -> size_t {
-    return (*mem).chunk_length;
+fn lexbor_mem_chunk_length(mem: &lexbor_mem_t) -> size_t {
+    return mem.chunk_length;
 }
 use php_lexbor_helpers::lexbor_mem_align;
 
@@ -256,7 +256,7 @@ pub unsafe extern "C" fn lexbor_mem_current_size_noi(
 pub unsafe extern "C" fn lexbor_mem_chunk_length_noi(
     mut mem: *mut lexbor_mem_t,
 ) -> size_t {
-    return lexbor_mem_chunk_length(mem);
+    return lexbor_mem_chunk_length(&*(mem));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_align_noi(mut size: size_t) -> size_t {

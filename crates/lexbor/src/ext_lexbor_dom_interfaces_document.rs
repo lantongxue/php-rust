@@ -480,23 +480,16 @@ pub(crate) unsafe extern "C" fn lxb_dom_document_destroy_text(
     return lexbor_mraw_free((*document).text, text as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe fn lxb_dom_document_element(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_element_t {
-    return (*document).element;
+fn lxb_dom_document_element(document: &lxb_dom_document_t) -> *mut lxb_dom_element_t {
+    return document.element;
 }
 #[inline]
-unsafe fn lxb_dom_document_scripting(
-    mut document: *mut lxb_dom_document_t,
-) -> bool {
-    return (*document).scripting;
+fn lxb_dom_document_scripting(document: &lxb_dom_document_t) -> bool {
+    return document.scripting;
 }
 #[inline]
-unsafe fn lxb_dom_document_scripting_set(
-    mut document: *mut lxb_dom_document_t,
-    mut scripting: bool,
-) {
-    (*document).scripting = scripting;
+fn lxb_dom_document_scripting_set(document: &mut lxb_dom_document_t, mut scripting: bool) {
+    document.scripting = scripting;
 }
 static mut lxb_dom_document_node_cbs: lxb_dom_document_node_cb_t = lxb_dom_document_node_cb_t {
     insert: None,
@@ -1055,18 +1048,18 @@ pub unsafe extern "C" fn lxb_dom_document_destroy_text_noi(
 pub unsafe extern "C" fn lxb_dom_document_element_noi(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_element_t {
-    return lxb_dom_document_element(document);
+    return lxb_dom_document_element(&*(document));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_scripting_noi(
     mut document: *mut lxb_dom_document_t,
 ) -> bool {
-    return lxb_dom_document_scripting(document);
+    return lxb_dom_document_scripting(&*(document));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_scripting_set_noi(
     mut document: *mut lxb_dom_document_t,
     mut scripting: bool,
 ) {
-    lxb_dom_document_scripting_set(document, scripting);
+    lxb_dom_document_scripting_set(&mut *(document), scripting);
 }

@@ -329,10 +329,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_css_syntax_tokenizer_status(
-    mut tkz: *mut lxb_css_syntax_tokenizer_t,
-) -> lxb_status_t {
-    return (*tkz).status;
+fn lxb_css_syntax_tokenizer_status(tkz: &lxb_css_syntax_tokenizer_t) -> lxb_status_t {
+    return tkz.status;
 }
 static mut lxb_css_syntax_state_res_map: [lxb_css_syntax_tokenizer_state_f; 256] = {
     [
@@ -1708,7 +1706,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
 pub unsafe extern "C" fn lxb_css_syntax_tokenizer_status_noi(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
-    return lxb_css_syntax_tokenizer_status(tkz);
+    return lxb_css_syntax_tokenizer_status(&*(tkz));
 }
 unsafe extern "C" fn run_static_initializers() {
     length = (::core::mem::size_of::<[lxb_char_t; 10]>() as size_t)

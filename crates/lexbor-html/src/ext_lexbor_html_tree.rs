@@ -775,18 +775,12 @@ unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_set(
     (*tkz).callback_token_ctx = ctx;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_state_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut state: lxb_html_tokenizer_state_f,
-) {
-    (*tkz).state = state;
+fn lxb_html_tokenizer_state_set(tkz: &mut lxb_html_tokenizer_t, mut state: lxb_html_tokenizer_state_f) {
+    tkz.state = state;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_tmp_tag_id_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut tag_id: lxb_tag_id_t,
-) {
-    (*tkz).tmp_tag_id = tag_id;
+fn lxb_html_tokenizer_tmp_tag_id_set(tkz: &mut lxb_html_tokenizer_t, mut tag_id: lxb_tag_id_t) {
+    tkz.tmp_tag_id = tag_id;
 }
 #[inline]
 unsafe extern "C" fn lxb_html_tree_create_node(
@@ -2162,9 +2156,9 @@ pub unsafe extern "C" fn lxb_html_tree_generic_rawtext_parsing(
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_element_t>();
     }
-    lxb_html_tokenizer_tmp_tag_id_set((*tree).tkz_ref, (*token).tag_id);
+    lxb_html_tokenizer_tmp_tag_id_set(&mut *((*tree).tkz_ref), (*token).tag_id);
     lxb_html_tokenizer_state_set(
-        (*tree).tkz_ref,
+        &mut *((*tree).tkz_ref),
         Some(
             lxb_html_tokenizer_state_rawtext_before
                ,
@@ -2189,9 +2183,9 @@ pub unsafe extern "C" fn lxb_html_tree_generic_rcdata_parsing(
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_element_t>();
     }
-    lxb_html_tokenizer_tmp_tag_id_set((*tree).tkz_ref, (*token).tag_id);
+    lxb_html_tokenizer_tmp_tag_id_set(&mut *((*tree).tkz_ref), (*token).tag_id);
     lxb_html_tokenizer_state_set(
-        (*tree).tkz_ref,
+        &mut *((*tree).tkz_ref),
         Some(
             lxb_html_tokenizer_state_rcdata_before
                ,

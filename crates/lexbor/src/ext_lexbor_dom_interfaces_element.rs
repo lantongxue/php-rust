@@ -588,40 +588,28 @@ unsafe fn lxb_dom_element_custom_is_defined(
                 as ::core::ffi::c_uint != 0;
 }
 #[inline]
-unsafe fn lxb_dom_element_first_attribute(
-    mut element: *mut lxb_dom_element_t,
-) -> *mut lxb_dom_attr_t {
-    return (*element).first_attr;
+fn lxb_dom_element_first_attribute(element: &lxb_dom_element_t) -> *mut lxb_dom_attr_t {
+    return element.first_attr;
 }
 #[inline]
-unsafe fn lxb_dom_element_next_attribute(
-    mut attr: *mut lxb_dom_attr_t,
-) -> *mut lxb_dom_attr_t {
-    return (*attr).next;
+fn lxb_dom_element_next_attribute(attr: &lxb_dom_attr_t) -> *mut lxb_dom_attr_t {
+    return attr.next;
 }
 #[inline]
-unsafe fn lxb_dom_element_prev_attribute(
-    mut attr: *mut lxb_dom_attr_t,
-) -> *mut lxb_dom_attr_t {
-    return (*attr).prev;
+fn lxb_dom_element_prev_attribute(attr: &lxb_dom_attr_t) -> *mut lxb_dom_attr_t {
+    return attr.prev;
 }
 #[inline]
-unsafe fn lxb_dom_element_last_attribute(
-    mut element: *mut lxb_dom_element_t,
-) -> *mut lxb_dom_attr_t {
-    return (*element).last_attr;
+fn lxb_dom_element_last_attribute(element: &lxb_dom_element_t) -> *mut lxb_dom_attr_t {
+    return element.last_attr;
 }
 #[inline]
-unsafe fn lxb_dom_element_id_attribute(
-    mut element: *mut lxb_dom_element_t,
-) -> *mut lxb_dom_attr_t {
-    return (*element).attr_id;
+fn lxb_dom_element_id_attribute(element: &lxb_dom_element_t) -> *mut lxb_dom_attr_t {
+    return element.attr_id;
 }
 #[inline]
-unsafe fn lxb_dom_element_class_attribute(
-    mut element: *mut lxb_dom_element_t,
-) -> *mut lxb_dom_attr_t {
-    return (*element).attr_class;
+fn lxb_dom_element_class_attribute(element: &lxb_dom_element_t) -> *mut lxb_dom_attr_t {
+    return element.attr_class;
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_interface_create(
@@ -1412,35 +1400,35 @@ pub unsafe extern "C" fn lxb_dom_element_custom_is_defined_noi(
 pub unsafe extern "C" fn lxb_dom_element_first_attribute_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
-    return lxb_dom_element_first_attribute(element);
+    return lxb_dom_element_first_attribute(&*(element));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_next_attribute_noi(
     mut attr: *mut lxb_dom_attr_t,
 ) -> *mut lxb_dom_attr_t {
-    return lxb_dom_element_next_attribute(attr);
+    return lxb_dom_element_next_attribute(&*(attr));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_prev_attribute_noi(
     mut attr: *mut lxb_dom_attr_t,
 ) -> *mut lxb_dom_attr_t {
-    return lxb_dom_element_prev_attribute(attr);
+    return lxb_dom_element_prev_attribute(&*(attr));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_last_attribute_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
-    return lxb_dom_element_last_attribute(element);
+    return lxb_dom_element_last_attribute(&*(element));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_id_attribute_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
-    return lxb_dom_element_id_attribute(element);
+    return lxb_dom_element_id_attribute(&*(element));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_class_attribute_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
-    return lxb_dom_element_class_attribute(element);
+    return lxb_dom_element_class_attribute(&*(element));
 }

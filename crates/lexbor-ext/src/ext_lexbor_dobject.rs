@@ -83,10 +83,8 @@ extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
 use php_lexbor_helpers::lexbor_array_length;
 
 #[inline]
-unsafe fn lexbor_dobject_allocated(
-    mut dobject: *mut lexbor_dobject_t,
-) -> size_t {
-    return (*dobject).allocated;
+fn lexbor_dobject_allocated(dobject: &lexbor_dobject_t) -> size_t {
+    return dobject.allocated;
 }
 #[inline]
 unsafe fn lexbor_dobject_cache_length(
@@ -227,7 +225,7 @@ pub unsafe extern "C" fn lexbor_dobject_by_absolute_position(
 pub unsafe extern "C" fn lexbor_dobject_allocated_noi(
     mut dobject: *mut lexbor_dobject_t,
 ) -> size_t {
-    return lexbor_dobject_allocated(dobject);
+    return lexbor_dobject_allocated(&*(dobject));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_cache_length_noi(

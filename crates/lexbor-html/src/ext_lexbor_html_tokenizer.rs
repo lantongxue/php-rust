@@ -540,17 +540,12 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_html_token_clean;
 
 #[inline]
-unsafe fn lxb_html_tokenizer_status_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut status: lxb_status_t,
-) {
-    (*tkz).status = status;
+fn lxb_html_tokenizer_status_set(tkz: &mut lxb_html_tokenizer_t, mut status: lxb_status_t) {
+    tkz.status = status;
 }
 #[inline]
-unsafe fn lxb_html_tokenizer_tags(
-    mut tkz: *mut lxb_html_tokenizer_t,
-) -> *mut lexbor_hash_t {
-    return (*tkz).tags;
+fn lxb_html_tokenizer_tags(tkz: &lxb_html_tokenizer_t) -> *mut lexbor_hash_t {
+    return tkz.tags;
 }
 #[inline]
 unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_set(
@@ -562,43 +557,28 @@ unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_set(
     (*tkz).callback_token_ctx = ctx;
 }
 #[inline]
-unsafe fn lxb_html_tokenizer_callback_token_done_ctx(
-    mut tkz: *mut lxb_html_tokenizer_t,
-) -> *mut ::core::ffi::c_void {
-    return (*tkz).callback_token_ctx;
+fn lxb_html_tokenizer_callback_token_done_ctx(tkz: &lxb_html_tokenizer_t) -> *mut ::core::ffi::c_void {
+    return tkz.callback_token_ctx;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_state_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut state: lxb_html_tokenizer_state_f,
-) {
-    (*tkz).state = state;
+fn lxb_html_tokenizer_state_set(tkz: &mut lxb_html_tokenizer_t, mut state: lxb_html_tokenizer_state_f) {
+    tkz.state = state;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_tmp_tag_id_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut tag_id: lxb_tag_id_t,
-) {
-    (*tkz).tmp_tag_id = tag_id;
+fn lxb_html_tokenizer_tmp_tag_id_set(tkz: &mut lxb_html_tokenizer_t, mut tag_id: lxb_tag_id_t) {
+    tkz.tmp_tag_id = tag_id;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_tree(
-    mut tkz: *mut lxb_html_tokenizer_t,
-) -> *mut lxb_html_tree_t {
-    return (*tkz).tree;
+fn lxb_html_tokenizer_tree(tkz: &lxb_html_tokenizer_t) -> *mut lxb_html_tree_t {
+    return tkz.tree;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_tree_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut tree: *mut lxb_html_tree_t,
-) {
-    (*tkz).tree = tree;
+fn lxb_html_tokenizer_tree_set(tkz: &mut lxb_html_tokenizer_t, mut tree: *mut lxb_html_tree_t) {
+    tkz.tree = tree;
 }
 #[inline]
-unsafe fn lxb_html_tokenizer_mraw(
-    mut tkz: *mut lxb_html_tokenizer_t,
-) -> *mut lexbor_mraw_t {
-    return (*tkz).mraw;
+fn lxb_html_tokenizer_mraw(tkz: &lxb_html_tokenizer_t) -> *mut lexbor_mraw_t {
+    return tkz.mraw;
 }
 #[inline]
 unsafe fn lxb_html_tokenizer_input_validation_set(
@@ -1624,7 +1604,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_status_set_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut status: lxb_status_t,
 ) {
-    lxb_html_tokenizer_status_set(tkz, status);
+    lxb_html_tokenizer_status_set(&mut *(tkz), status);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_set_noi(
@@ -1638,34 +1618,34 @@ pub unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_set_noi(
 pub unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_ctx_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut ::core::ffi::c_void {
-    return lxb_html_tokenizer_callback_token_done_ctx(tkz);
+    return lxb_html_tokenizer_callback_token_done_ctx(&*(tkz));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_state_set_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut state: lxb_html_tokenizer_state_f,
 ) {
-    lxb_html_tokenizer_state_set(tkz, state);
+    lxb_html_tokenizer_state_set(&mut *(tkz), state);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_tmp_tag_id_set_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut tag_id: lxb_tag_id_t,
 ) {
-    lxb_html_tokenizer_tmp_tag_id_set(tkz, tag_id);
+    lxb_html_tokenizer_tmp_tag_id_set(&mut *(tkz), tag_id);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_tree_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut lxb_html_tree_t {
-    return lxb_html_tokenizer_tree(tkz);
+    return lxb_html_tokenizer_tree(&*(tkz));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_tree_set_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut tree: *mut lxb_html_tree_t,
 ) {
-    lxb_html_tokenizer_tree_set(tkz, tree);
+    lxb_html_tokenizer_tree_set(&mut *(tkz), tree);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_input_validation_set_noi(
@@ -1678,13 +1658,13 @@ pub unsafe extern "C" fn lxb_html_tokenizer_input_validation_set_noi(
 pub unsafe extern "C" fn lxb_html_tokenizer_mraw_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut lexbor_mraw_t {
-    return lxb_html_tokenizer_mraw(tkz);
+    return lxb_html_tokenizer_mraw(&*(tkz));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_tags_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> *mut lexbor_hash_t {
-    return lxb_html_tokenizer_tags(tkz);
+    return lxb_html_tokenizer_tags(&*(tkz));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_keep_duplicate_set_noi(

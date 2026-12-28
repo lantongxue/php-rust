@@ -400,10 +400,8 @@ unsafe fn lxb_css_syntax_token_type_name(
     return lxb_css_syntax_token_type_name_by_id((*token).type_0);
 }
 #[inline]
-unsafe fn lxb_css_syntax_token_type(
-    mut token: *const lxb_css_syntax_token_t,
-) -> lxb_css_syntax_token_type_t {
-    return (*token).type_0;
+fn lxb_css_syntax_token_type(token: &lxb_css_syntax_token_t) -> lxb_css_syntax_token_type_t {
+    return token.type_0;
 }
 static mut lxb_css_syntax_token_res_name_shs_map: [lexbor_shs_entry_t; 136] = {
     [
@@ -2203,5 +2201,5 @@ pub unsafe extern "C" fn lxb_css_syntax_token_type_name_noi(
 pub unsafe extern "C" fn lxb_css_syntax_token_type_noi(
     mut token: *mut lxb_css_syntax_token_t,
 ) -> lxb_css_syntax_token_type_t {
-    return lxb_css_syntax_token_type(token);
+    return lxb_css_syntax_token_type(&*(token));
 }

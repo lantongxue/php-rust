@@ -699,18 +699,12 @@ use php_lexbor_helpers::lexbor_array_get;
 use php_lexbor_helpers::lexbor_array_obj_length;
 
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_state_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut state: lxb_html_tokenizer_state_f,
-) {
-    (*tkz).state = state;
+fn lxb_html_tokenizer_state_set(tkz: &mut lxb_html_tokenizer_t, mut state: lxb_html_tokenizer_state_f) {
+    tkz.state = state;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_tmp_tag_id_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut tag_id: lxb_tag_id_t,
-) {
-    (*tkz).tmp_tag_id = tag_id;
+fn lxb_html_tokenizer_tmp_tag_id_set(tkz: &mut lxb_html_tokenizer_t, mut tag_id: lxb_tag_id_t) {
+    tkz.tmp_tag_id = tag_id;
 }
 use php_lexbor_helpers::lxb_html_tag_is_void;
 
@@ -1480,7 +1474,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_plaintext(
         return lxb_html_tree_process_abort(tree);
     }
     lxb_html_tokenizer_state_set(
-        (*tree).tkz_ref,
+        &mut *((*tree).tkz_ref),
         Some(
             lxb_html_tokenizer_state_plaintext_before
                ,
@@ -2192,11 +2186,11 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_textarea(
         return lxb_html_tree_process_abort(tree);
     }
     lxb_html_tokenizer_tmp_tag_id_set(
-        (*tree).tkz_ref,
+        &mut *((*tree).tkz_ref),
         LXB_TAG_TEXTAREA as ::core::ffi::c_int as lxb_tag_id_t,
     );
     lxb_html_tokenizer_state_set(
-        (*tree).tkz_ref,
+        &mut *((*tree).tkz_ref),
         Some(
             lxb_html_tokenizer_state_rcdata_before
                ,

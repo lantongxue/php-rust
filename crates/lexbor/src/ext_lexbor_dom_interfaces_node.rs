@@ -620,40 +620,28 @@ unsafe fn lxb_dom_node_tag_id(mut node: *mut lxb_dom_node_t) -> lxb_tag_id_t {
     return (*node).local_name as lxb_tag_id_t;
 }
 #[inline]
-unsafe fn lxb_dom_node_next(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return (*node).next;
+fn lxb_dom_node_next(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
+    return node.next;
 }
 #[inline]
-unsafe fn lxb_dom_node_prev(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return (*node).prev;
+fn lxb_dom_node_prev(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
+    return node.prev;
 }
 #[inline]
-unsafe fn lxb_dom_node_parent(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return (*node).parent;
+fn lxb_dom_node_parent(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
+    return node.parent;
 }
 #[inline]
-unsafe fn lxb_dom_node_first_child(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return (*node).first_child;
+fn lxb_dom_node_first_child(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
+    return node.first_child;
 }
 #[inline]
-unsafe fn lxb_dom_node_last_child(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return (*node).last_child;
+fn lxb_dom_node_last_child(node: &lxb_dom_node_t) -> *mut lxb_dom_node_t {
+    return node.last_child;
 }
 #[inline]
-unsafe fn lxb_dom_node_type(
-    mut node: *mut lxb_dom_node_t,
-) -> lxb_dom_node_type_t {
-    return (*node).type_0;
+fn lxb_dom_node_type(node: &lxb_dom_node_t) -> lxb_dom_node_type_t {
+    return node.type_0;
 }
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
@@ -2489,35 +2477,35 @@ pub unsafe extern "C" fn lxb_dom_node_tag_id_noi(
 pub unsafe extern "C" fn lxb_dom_node_next_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_next(node);
+    return lxb_dom_node_next(&*(node));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_prev_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_prev(node);
+    return lxb_dom_node_prev(&*(node));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_parent_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_parent(node);
+    return lxb_dom_node_parent(&*(node));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_first_child_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_first_child(node);
+    return lxb_dom_node_first_child(&*(node));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_last_child_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_last_child(node);
+    return lxb_dom_node_last_child(&*(node));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_type_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_dom_node_type_t {
-    return lxb_dom_node_type(node);
+    return lxb_dom_node_type(&*(node));
 }

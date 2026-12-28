@@ -61,16 +61,12 @@ use php_lexbor_helpers::lexbor_array_obj_get;
 use php_lexbor_helpers::lexbor_array_obj_length;
 
 #[inline]
-unsafe fn lexbor_array_obj_size(
-    mut array: *mut lexbor_array_obj_t,
-) -> size_t {
-    return (*array).size;
+fn lexbor_array_obj_size(array: &lexbor_array_obj_t) -> size_t {
+    return array.size;
 }
 #[inline]
-unsafe fn lexbor_array_obj_struct_size(
-    mut array: *mut lexbor_array_obj_t,
-) -> size_t {
-    return (*array).struct_size;
+fn lexbor_array_obj_struct_size(array: &lexbor_array_obj_t) -> size_t {
+    return array.struct_size;
 }
 #[inline]
 unsafe fn lexbor_array_obj_last(
@@ -284,13 +280,13 @@ pub unsafe extern "C" fn lexbor_array_obj_length_noi(
 pub unsafe extern "C" fn lexbor_array_obj_size_noi(
     mut array: *mut lexbor_array_obj_t,
 ) -> size_t {
-    return lexbor_array_obj_size(array);
+    return lexbor_array_obj_size(&*(array));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_struct_size_noi(
     mut array: *mut lexbor_array_obj_t,
 ) -> size_t {
-    return lexbor_array_obj_struct_size(array);
+    return lexbor_array_obj_struct_size(&*(array));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_last_noi(

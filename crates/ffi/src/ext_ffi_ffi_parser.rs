@@ -468,8 +468,8 @@ pub const ZEND_FFI_ATTR_INCOMPLETE_ARRAY: ::core::ffi::c_int = (1 as ::core::ffi
 pub const ZEND_FFI_ATTR_VLA: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_ffi_val_error(mut val: *mut zend_ffi_val) {
-    (*val).kind = ZEND_FFI_VAL_ERROR;
+fn zend_ffi_val_error(val: &mut zend_ffi_val) {
+    val.kind = ZEND_FFI_VAL_ERROR;
 }
 pub const YY_EOF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const YY___EXTENSION__: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -12441,7 +12441,7 @@ unsafe extern "C" fn parse_unary_expression(
                         sym = get_sym();
                     }
                 }
-                zend_ffi_val_error(val);
+                zend_ffi_val_error(&mut *(val));
             }
         }
         YY_OCTNUMBER => {
@@ -12476,22 +12476,22 @@ unsafe extern "C" fn parse_unary_expression(
         YY__PLUS_PLUS => {
             sym = get_sym();
             sym = parse_unary_expression(sym, val);
-            zend_ffi_val_error(val);
+            zend_ffi_val_error(&mut *(val));
         }
         YY__MINUS_MINUS => {
             sym = get_sym();
             sym = parse_unary_expression(sym, val);
-            zend_ffi_val_error(val);
+            zend_ffi_val_error(&mut *(val));
         }
         YY__AND => {
             sym = get_sym();
             sym = parse_cast_expression(sym, val);
-            zend_ffi_val_error(val);
+            zend_ffi_val_error(&mut *(val));
         }
         YY__STAR => {
             sym = get_sym();
             sym = parse_cast_expression(sym, val);
-            zend_ffi_val_error(val);
+            zend_ffi_val_error(&mut *(val));
         }
         YY__PLUS => {
             sym = get_sym();

@@ -1318,8 +1318,8 @@ use php_zend_helpers::zend_hash_str_exists;
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_next_free_element(mut ht: *const HashTable) -> zend_long {
-    return (*ht).nNextFreeElement;
+fn zend_hash_next_free_element(ht: &HashTable) -> zend_long {
+    return ht.nNextFreeElement;
 }
 use php_zend_helpers::zend_hash_add_ptr;
 
@@ -4497,7 +4497,7 @@ pub unsafe extern "C" fn persistent_compile_file(
     }
     if php_zend_type_core::ptr_is_absent(persistent_script.is_null()) {
         let mut old_const_num: uint32_t =
-            zend_hash_next_free_element(executor_globals.zend_constants) as uint32_t;
+            zend_hash_next_free_element(&*(executor_globals.zend_constants)) as uint32_t;
         let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
         (*accel_shared_globals).misses = (*accel_shared_globals).misses.wrapping_add(1);
         if php_zend_type_core::value_is_nonzero((*smm_shared_globals).memory_exhausted as ::core::ffi::c_int)
@@ -4559,7 +4559,7 @@ pub unsafe extern "C" fn persistent_compile_file(
         }
         if from_shared_memory {
             let mut new_const_num: uint32_t =
-                zend_hash_next_free_element(executor_globals.zend_constants) as uint32_t;
+                zend_hash_next_free_element(&*(executor_globals.zend_constants)) as uint32_t;
             while new_const_num > old_const_num {
                 new_const_num = new_const_num.wrapping_sub(1);
                 zend_hash_index_del(executor_globals.zend_constants, new_const_num as zend_ulong);

@@ -820,10 +820,8 @@ unsafe extern "C" fn lxb_css_parser_state_set(
     (*(*parser).rules).state = state;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_current_rule(
-    mut parser: *mut lxb_css_parser_t,
-) -> *mut lxb_css_syntax_rule_t {
-    return (*parser).rules;
+fn lxb_css_parser_current_rule(parser: &lxb_css_parser_t) -> *mut lxb_css_syntax_rule_t {
+    return parser.rules;
 }
 #[inline]
 unsafe extern "C" fn lxb_css_parser_set_context(
@@ -1452,7 +1450,7 @@ unsafe extern "C" fn lxb_css_state_declarations_bad(
         if php_zend_type_core::ptr_is_absent(declar.is_null()) {
             return lxb_css_parser_memory_fail(parser);
         }
-        let ref mut fresh1 = (*lxb_css_parser_current_rule(parser)).context;
+        let ref mut fresh1 = (*lxb_css_parser_current_rule(&*(parser))).context;
         *fresh1 = declar as *mut ::core::ffi::c_void;
         (*declar).type_0 = LXB_CSS_PROPERTY__UNDEF as ::core::ffi::c_int as uintptr_t;
     }

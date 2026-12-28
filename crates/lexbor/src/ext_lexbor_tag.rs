@@ -273,10 +273,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lexbor_hash_mraw(
-    mut hash: *const lexbor_hash_t,
-) -> *mut lexbor_mraw_t {
-    return (*hash).mraw;
+fn lexbor_hash_mraw(hash: &lexbor_hash_t) -> *mut lexbor_mraw_t {
+    return hash.mraw;
 }
 use php_lexbor_helpers::lexbor_hash_entry_str;
 
@@ -312,7 +310,7 @@ unsafe fn lxb_tag_id_by_name(
 }
 #[inline]
 unsafe fn lxb_tag_mraw(mut hash: *mut lexbor_hash_t) -> *mut lexbor_mraw_t {
-    return lexbor_hash_mraw(hash);
+    return lexbor_hash_mraw(&*(hash));
 }
 static mut lxb_tag_res_data_default: [lxb_tag_data_t; 198] = unsafe {
     [

@@ -68,21 +68,18 @@ pub const SIZE_MAX: size_t = size_t::MAX;
 use php_lexbor_helpers::lexbor_mraw_data_size;
 
 #[inline]
-unsafe fn lexbor_str_data(mut str: *mut lexbor_str_t) -> *mut lxb_char_t {
-    return (*str).data;
+fn lexbor_str_data(str: &lexbor_str_t) -> *mut lxb_char_t {
+    return str.data;
 }
 #[inline]
-unsafe fn lexbor_str_length(mut str: *mut lexbor_str_t) -> size_t {
-    return (*str).length;
+fn lexbor_str_length(str: &lexbor_str_t) -> size_t {
+    return str.length;
 }
 use php_lexbor_helpers::lexbor_str_size;
 
 #[inline]
-unsafe fn lexbor_str_data_set(
-    mut str: *mut lexbor_str_t,
-    mut data: *mut lxb_char_t,
-) {
-    (*str).data = data;
+fn lexbor_str_data_set(str: &mut lexbor_str_t, mut data: *mut lxb_char_t) {
+    str.data = data;
 }
 #[inline]
 unsafe fn lexbor_str_length_set(
@@ -3460,11 +3457,11 @@ pub unsafe extern "C" fn lexbor_str_data_find_uppercase(
 pub unsafe extern "C" fn lexbor_str_data_noi(
     mut str: *mut lexbor_str_t,
 ) -> *mut lxb_char_t {
-    return lexbor_str_data(str);
+    return lexbor_str_data(&*(str));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_str_length_noi(mut str: *mut lexbor_str_t) -> size_t {
-    return lexbor_str_length(str);
+    return lexbor_str_length(&*(str));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_str_size_noi(mut str: *mut lexbor_str_t) -> size_t {
@@ -3475,7 +3472,7 @@ pub unsafe extern "C" fn lexbor_str_data_set_noi(
     mut str: *mut lexbor_str_t,
     mut data: *mut lxb_char_t,
 ) {
-    lexbor_str_data_set(str, data);
+    lexbor_str_data_set(&mut *(str), data);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_str_length_set_noi(

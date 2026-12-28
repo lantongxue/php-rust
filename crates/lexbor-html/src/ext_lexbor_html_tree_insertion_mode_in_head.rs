@@ -563,18 +563,12 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_state_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut state: lxb_html_tokenizer_state_f,
-) {
-    (*tkz).state = state;
+fn lxb_html_tokenizer_state_set(tkz: &mut lxb_html_tokenizer_t, mut state: lxb_html_tokenizer_state_f) {
+    tkz.state = state;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_tmp_tag_id_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut tag_id: lxb_tag_id_t,
-) {
-    (*tkz).tmp_tag_id = tag_id;
+fn lxb_html_tokenizer_tmp_tag_id_set(tkz: &mut lxb_html_tokenizer_t, mut tag_id: lxb_tag_id_t) {
+    tkz.tmp_tag_id = tag_id;
 }
 use php_lexbor_helpers::lxb_html_tag_is_void;
 
@@ -915,9 +909,9 @@ unsafe fn lxb_html_tree_insertion_mode_in_head_script(
         return lxb_html_tree_process_abort(tree);
     }
     lxb_html_tree_insert_node(ap_node, element as *mut lxb_dom_node_t, ipos);
-    lxb_html_tokenizer_tmp_tag_id_set((*tree).tkz_ref, (*token).tag_id);
+    lxb_html_tokenizer_tmp_tag_id_set(&mut *((*tree).tkz_ref), (*token).tag_id);
     lxb_html_tokenizer_state_set(
-        (*tree).tkz_ref,
+        &mut *((*tree).tkz_ref),
         Some(
             lxb_html_tokenizer_state_script_data_before
                ,

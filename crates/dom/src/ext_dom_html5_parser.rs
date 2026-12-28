@@ -1111,16 +1111,12 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 #[inline]
-unsafe fn lxb_html_parser_tokenizer(
-    mut parser: *mut lxb_html_parser_t,
-) -> *mut lxb_html_tokenizer_t {
-    return (*parser).tkz;
+fn lxb_html_parser_tokenizer(parser: &lxb_html_parser_t) -> *mut lxb_html_tokenizer_t {
+    return parser.tkz;
 }
 #[inline]
-unsafe fn lxb_html_parser_tree(
-    mut parser: *mut lxb_html_parser_t,
-) -> *mut lxb_html_tree_t {
-    return (*parser).tree;
+fn lxb_html_parser_tree(parser: &lxb_html_parser_t) -> *mut lxb_html_tree_t {
+    return parser.tree;
 }
 pub const LXML_INTERNED_STRINGS_SIZE: usize = (::core::mem::size_of::<
     *mut ::core::ffi::c_void,
@@ -1745,7 +1741,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
     let mut error: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
-    let mut parse_errors: *mut lexbor_array_obj_t = (*lxb_html_parser_tokenizer(parser))
+    let mut parse_errors: *mut lexbor_array_obj_t = (*lxb_html_parser_tokenizer(&*(parser)))
         .parse_errors;
     let mut index: size_t = *error_index_offset_tokenizer;
     loop {
@@ -1771,7 +1767,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
         index = index.wrapping_add(1);
     }
     *error_index_offset_tokenizer = index;
-    parse_errors = (*lxb_html_parser_tree(parser)).parse_errors;
+    parse_errors = (*lxb_html_parser_tree(&*(parser))).parse_errors;
     index = *error_index_offset_tree;
     loop {
         error = lexbor_array_obj_get(parse_errors, index);

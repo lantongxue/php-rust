@@ -502,16 +502,12 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lxb_html_document_head_element(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lxb_html_head_element_t {
-    return (*document).head;
+fn lxb_html_document_head_element(document: &lxb_html_document_t) -> *mut lxb_html_head_element_t {
+    return document.head;
 }
 #[inline]
-unsafe fn lxb_html_document_body_element(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lxb_html_body_element_t {
-    return (*document).body;
+fn lxb_html_document_body_element(document: &lxb_html_document_t) -> *mut lxb_html_body_element_t {
+    return document.body;
 }
 #[inline]
 unsafe extern "C" fn lxb_html_document_original_ref(
@@ -545,17 +541,12 @@ unsafe fn lxb_html_document_mraw_text(
     return (*(document as *mut lxb_dom_document_t)).text;
 }
 #[inline]
-unsafe fn lxb_html_document_opt_set(
-    mut document: *mut lxb_html_document_t,
-    mut opt: lxb_html_document_opt_t,
-) {
-    (*document).opt = opt;
+fn lxb_html_document_opt_set(document: &mut lxb_html_document_t, mut opt: lxb_html_document_opt_t) {
+    document.opt = opt;
 }
 #[inline]
-unsafe fn lxb_html_document_opt(
-    mut document: *mut lxb_html_document_t,
-) -> lxb_html_document_opt_t {
-    return (*document).opt;
+fn lxb_html_document_opt(document: &lxb_html_document_t) -> lxb_html_document_opt_t {
+    return document.opt;
 }
 #[inline]
 unsafe fn lxb_html_document_create_struct(
@@ -999,13 +990,13 @@ pub unsafe extern "C" fn lxb_html_document_import_node(
 pub unsafe extern "C" fn lxb_html_document_head_element_noi(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_head_element_t {
-    return lxb_html_document_head_element(document);
+    return lxb_html_document_head_element(&*(document));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_body_element_noi(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_body_element_t {
-    return lxb_html_document_body_element(document);
+    return lxb_html_document_body_element(&*(document));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_original_ref_noi(
@@ -1036,13 +1027,13 @@ pub unsafe extern "C" fn lxb_html_document_opt_set_noi(
     mut document: *mut lxb_html_document_t,
     mut opt: lxb_html_document_opt_t,
 ) {
-    lxb_html_document_opt_set(document, opt);
+    lxb_html_document_opt_set(&mut *(document), opt);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_opt_noi(
     mut document: *mut lxb_html_document_t,
 ) -> lxb_html_document_opt_t {
-    return lxb_html_document_opt(document);
+    return lxb_html_document_opt(&*(document));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_create_struct_noi(

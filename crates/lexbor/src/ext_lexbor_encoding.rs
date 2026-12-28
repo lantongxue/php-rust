@@ -167,10 +167,8 @@ unsafe fn lxb_encoding_encode_finish(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_buf(
-    mut encode: *mut lxb_encoding_encode_t,
-) -> *mut lxb_char_t {
-    return (*encode).buffer_out;
+fn lxb_encoding_encode_buf(encode: &lxb_encoding_encode_t) -> *mut lxb_char_t {
+    return encode.buffer_out;
 }
 #[inline]
 unsafe fn lxb_encoding_encode_buf_set(
@@ -183,17 +181,12 @@ unsafe fn lxb_encoding_encode_buf_set(
     (*encode).buffer_used = 0 as size_t;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_buf_used_set(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut buffer_used: size_t,
-) {
-    (*encode).buffer_used = buffer_used;
+fn lxb_encoding_encode_buf_used_set(encode: &mut lxb_encoding_encode_t, mut buffer_used: size_t) {
+    encode.buffer_used = buffer_used;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_buf_used(
-    mut encode: *mut lxb_encoding_encode_t,
-) -> size_t {
-    return (*encode).buffer_used;
+fn lxb_encoding_encode_buf_used(encode: &lxb_encoding_encode_t) -> size_t {
+    return encode.buffer_used;
 }
 #[inline]
 unsafe fn lxb_encoding_encode_replace_set(
@@ -293,10 +286,8 @@ unsafe fn lxb_encoding_decode_finish(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_buf(
-    mut decode: *mut lxb_encoding_decode_t,
-) -> *mut lxb_codepoint_t {
-    return (*decode).buffer_out;
+fn lxb_encoding_decode_buf(decode: &lxb_encoding_decode_t) -> *mut lxb_codepoint_t {
+    return decode.buffer_out;
 }
 #[inline]
 unsafe fn lxb_encoding_decode_buf_set(
@@ -309,17 +300,12 @@ unsafe fn lxb_encoding_decode_buf_set(
     (*decode).buffer_used = 0 as size_t;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_buf_used_set(
-    mut decode: *mut lxb_encoding_decode_t,
-    mut buffer_used: size_t,
-) {
-    (*decode).buffer_used = buffer_used;
+fn lxb_encoding_decode_buf_used_set(decode: &mut lxb_encoding_decode_t, mut buffer_used: size_t) {
+    decode.buffer_used = buffer_used;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_buf_used(
-    mut decode: *mut lxb_encoding_decode_t,
-) -> size_t {
-    return (*decode).buffer_used;
+fn lxb_encoding_decode_buf_used(decode: &lxb_encoding_decode_t) -> size_t {
+    return decode.buffer_used;
 }
 #[inline]
 unsafe fn lxb_encoding_decode_replace_set(
@@ -415,10 +401,8 @@ unsafe fn lxb_encoding_data_call_decode(
     return (*encoding_data).decode.expect("non-null function pointer")(ctx, data, end);
 }
 #[inline]
-unsafe fn lxb_encoding_data_encoding(
-    mut data: *mut lxb_encoding_data_t,
-) -> lxb_encoding_t {
-    return (*data).encoding;
+fn lxb_encoding_data_encoding(data: &lxb_encoding_data_t) -> lxb_encoding_t {
+    return data.encoding;
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_data_by_pre_name(
@@ -679,7 +663,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_finish_noi(
 pub unsafe extern "C" fn lxb_encoding_encode_buf_noi(
     mut encode: *mut lxb_encoding_encode_t,
 ) -> *mut lxb_char_t {
-    return lxb_encoding_encode_buf(encode);
+    return lxb_encoding_encode_buf(&*(encode));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_encode_buf_set_noi(
@@ -694,13 +678,13 @@ pub unsafe extern "C" fn lxb_encoding_encode_buf_used_set_noi(
     mut encode: *mut lxb_encoding_encode_t,
     mut buffer_used: size_t,
 ) {
-    lxb_encoding_encode_buf_used_set(encode, buffer_used);
+    lxb_encoding_encode_buf_used_set(&mut *(encode), buffer_used);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_encode_buf_used_noi(
     mut encode: *mut lxb_encoding_encode_t,
 ) -> size_t {
-    return lxb_encoding_encode_buf_used(encode);
+    return lxb_encoding_encode_buf_used(&*(encode));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_encode_replace_set_noi(
@@ -737,7 +721,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_finish_noi(
 pub unsafe extern "C" fn lxb_encoding_decode_buf_noi(
     mut decode: *mut lxb_encoding_decode_t,
 ) -> *mut lxb_codepoint_t {
-    return lxb_encoding_decode_buf(decode);
+    return lxb_encoding_decode_buf(&*(decode));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_decode_buf_set_noi(
@@ -752,13 +736,13 @@ pub unsafe extern "C" fn lxb_encoding_decode_buf_used_set_noi(
     mut decode: *mut lxb_encoding_decode_t,
     mut buffer_used: size_t,
 ) {
-    lxb_encoding_decode_buf_used_set(decode, buffer_used);
+    lxb_encoding_decode_buf_used_set(&mut *(decode), buffer_used);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_decode_buf_used_noi(
     mut decode: *mut lxb_encoding_decode_t,
 ) -> size_t {
-    return lxb_encoding_decode_buf_used(decode);
+    return lxb_encoding_decode_buf_used(&*(decode));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_decode_replace_set_noi(
@@ -851,7 +835,7 @@ pub unsafe extern "C" fn lxb_encoding_data_call_decode_noi(
 pub unsafe extern "C" fn lxb_encoding_data_encoding_noi(
     mut data: *mut lxb_encoding_data_t,
 ) -> lxb_encoding_t {
-    return lxb_encoding_data_encoding(data);
+    return lxb_encoding_data_encoding(&*(data));
 }
 #[no_mangle]
 pub extern "C" fn lxb_encoding_encode_t_sizeof() -> size_t {

@@ -668,8 +668,8 @@ unsafe fn lxb_css_selectors_parse_process(
     }
     return (*(*parser).selectors).list;
 }
-unsafe fn lxb_css_selectors_parse_finish(mut parser: *mut lxb_css_parser_t) {
-    (*parser).stage = LXB_CSS_PARSER_END;
+fn lxb_css_selectors_parse_finish(parser: &mut lxb_css_parser_t) {
+    parser.stage = LXB_CSS_PARSER_END;
 }
 unsafe fn lxb_css_selectors_parse_list(
     mut parser: *mut lxb_css_parser_t,
@@ -715,7 +715,7 @@ unsafe fn lxb_css_selectors_parse_list(
         list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     } else {
         list = lxb_css_selectors_parse_process(parser, components, data, length);
-        lxb_css_selectors_parse_finish(parser);
+        lxb_css_selectors_parse_finish(&mut *(parser));
     }
     if php_zend_type_core::ptr_is_absent(list.is_null()) && php_zend_type_core::value_is_nonzero(my_mem as ::core::ffi::c_int) {
         (*parser).memory = lxb_css_memory_destroy((*parser).memory, true_0 != 0);

@@ -1314,8 +1314,8 @@ unsafe fn spl_ptr_heap_destroy(mut heap: *mut spl_ptr_heap) {
     _efree((*heap).elements);
     _efree(heap as *mut ::core::ffi::c_void);
 }
-unsafe fn spl_ptr_heap_count(mut heap: *mut spl_ptr_heap) -> size_t {
-    return (*heap).count;
+fn spl_ptr_heap_count(heap: &spl_ptr_heap) -> size_t {
+    return heap.count;
 }
 unsafe extern "C" fn spl_heap_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut spl_heap_object = spl_heap_from_obj(object);
@@ -1460,7 +1460,7 @@ unsafe extern "C" fn spl_heap_object_count_elements(
         *count = 0 as zend_long;
         return FAILURE;
     }
-    *count = spl_ptr_heap_count((*intern).heap) as zend_long;
+    *count = spl_ptr_heap_count(&*((*intern).heap)) as zend_long;
     return SUCCESS;
 }
 unsafe fn spl_heap_object_get_debug_info(
@@ -1602,7 +1602,7 @@ pub unsafe extern "C" fn zim_SplHeap_count(
     {
         return;
     }
-    count = spl_ptr_heap_count((*intern).heap) as zend_long;
+    count = spl_ptr_heap_count(&*((*intern).heap)) as zend_long;
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
@@ -1626,7 +1626,7 @@ pub unsafe extern "C" fn zim_SplHeap_isEmpty(
     {
         return;
     }
-    (*return_value).u1.type_info = (if spl_ptr_heap_count((*intern).heap) == 0 as size_t {
+    (*return_value).u1.type_info = (if spl_ptr_heap_count(&*((*intern).heap)) == 0 as size_t {
         IS_TRUE
     } else {
         IS_FALSE

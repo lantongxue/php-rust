@@ -755,7 +755,7 @@ unsafe fn dom_parse_selector(
     {
         return ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     }
-    lxb_selectors_opt_set(selectors, dom_quirks_opt(options, intern));
+    lxb_selectors_opt_set(&mut *(selectors), dom_quirks_opt(options, intern));
     let mut list: *mut lxb_css_selector_list_t = lxb_css_selectors_parse(
         parser,
         &raw const (*selectors_str).val as *const ::core::ffi::c_char
@@ -1203,11 +1203,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[inline]
-unsafe fn lxb_selectors_opt_set(
-    mut selectors: *mut lxb_selectors_t,
-    mut opt: lxb_selectors_opt_t,
-) {
-    (*selectors).options = opt;
+fn lxb_selectors_opt_set(selectors: &mut lxb_selectors_t, mut opt: lxb_selectors_opt_t) {
+    selectors.options = opt;
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
