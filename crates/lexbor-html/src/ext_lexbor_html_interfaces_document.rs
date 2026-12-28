@@ -485,12 +485,7 @@ pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>
 pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_title_element = php_lexbor_layout::LxbHtmlTitleElement<lxb_html_element_t, lexbor_str_t>;
 pub type lxb_html_title_element_t = lxb_html_title_element;
-pub type lxb_dom_node_simple_walker_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_dom_node_t,
-        *mut ::core::ffi::c_void,
-    ) -> lexbor_action_t,
->;
+pub type lxb_dom_node_simple_walker_f = php_zend_layout::LxbDomNodeSimpleWalkerF<lxb_dom_node_t, lexbor_action_t>;
 pub type lxb_html_parser_t = php_lexbor_layout::LxbHtmlParser<lxb_html_tokenizer_t, lxb_html_tree_t, lxb_dom_node_t, lxb_html_parser_state_t, lxb_status_t>;
 pub type lxb_html_parser_state_t = ::core::ffi::c_uint;
 pub const LXB_HTML_PARSER_STATE_ERROR: lxb_html_parser_state_t = 4;

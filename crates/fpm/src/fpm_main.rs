@@ -670,9 +670,7 @@ pub type llist_compare_func_t = Option<
         *mut *const zend_llist_element,
     ) -> ::core::ffi::c_int,
 >;
-pub type llist_apply_func_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type llist_apply_func_t = php_zend_layout::LlistApplyFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_llist_position = *mut zend_llist_element;

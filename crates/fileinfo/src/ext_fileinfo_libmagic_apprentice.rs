@@ -258,12 +258,7 @@ pub type ssize_t = isize;
 pub type int32_t = __int32_t;
 pub type int64_t = __int64_t;
 pub type timespec = php_zend_layout::Timespec;
-pub type __compar_fn_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type __compar_fn_t = php_zend_layout::ComparFnT;
 pub type uint8_t = __uint8_t;
 pub type uint16_t = __uint16_t;
 pub type uint32_t = __uint32_t;

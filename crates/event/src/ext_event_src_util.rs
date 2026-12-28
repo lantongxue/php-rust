@@ -397,9 +397,7 @@ pub type php_socket_t = ::core::ffi::c_int;
 pub type php_sockaddr_storage = sockaddr_storage;
 pub type PHP_SOCKET = ::core::ffi::c_int;
 pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
-pub type php_event_break_loop_cleanup = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type php_event_break_loop_cleanup = php_zend_layout::PhpEventBreakLoopCleanup;
 #[inline]
 unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {
     return (__bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int

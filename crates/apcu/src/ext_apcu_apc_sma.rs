@@ -106,9 +106,7 @@ pub struct apc_sma_info_t {
     pub seg_size: size_t,
     pub list: *mut apc_sma_link_t,
 }
-pub type apc_sma_expunge_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> zend_bool,
->;
+pub type apc_sma_expunge_f = php_zend_layout::ApcSmaExpungeF<zend_bool>;
 pub type _apc_sma_t = php_zend_layout::ApcSma<apc_sma_expunge_f>;
 pub type apc_sma_t = _apc_sma_t;
 #[derive(Copy, Clone)]
@@ -127,9 +125,7 @@ pub struct sma_header_t {
     pub avail: size_t,
 }
 pub type apc_mutex_t = pthread_mutex_t;
-pub type apc_sma_malloc_init_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type apc_sma_malloc_init_f = php_zend_layout::ApcSmaMallocInitF;
 pub type apc_sma_move_f = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,

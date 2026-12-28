@@ -273,9 +273,7 @@ pub type php_event_base_t = _php_event_base_t;
 pub type _php_event_t = php_zend_layout::PhpEvent<zval, HashTable, zend_object, zend_resource, php_event_callback_t>;
 pub type php_event_t = _php_event_t;
 pub type php_event_event_t = php_event_t;
-pub type php_event_break_loop_cleanup = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type php_event_break_loop_cleanup = php_zend_layout::PhpEventBreakLoopCleanup;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

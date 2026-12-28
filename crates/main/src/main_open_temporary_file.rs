@@ -266,7 +266,7 @@ pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;
-pub type verify_path_func = Option<unsafe extern "C" fn(*const cwd_state) -> ::core::ffi::c_int>;
+pub type verify_path_func = php_zend_layout::VerifyPathFunc<cwd_state>;
 pub const P_tmpdir: [::core::ffi::c_char; 5] =
     unsafe { ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"/tmp\0") };
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

@@ -53,22 +53,11 @@ pub type lexbor_bst = php_lexbor_layout::LexborBst;
 pub type lexbor_bst_t = lexbor_bst;
 pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
 pub type lexbor_hash_search = php_lexbor_layout::LexborHashSearch<lexbor_hash_id_f, lexbor_hash_cmp_f>;
-pub type lexbor_hash_cmp_f = Option<
-    unsafe extern "C" fn(*const lxb_char_t, *const lxb_char_t, size_t) -> bool,
->;
-pub type lexbor_hash_id_f = Option<
-    unsafe extern "C" fn(*const lxb_char_t, size_t) -> uint32_t,
->;
+pub type lexbor_hash_cmp_f = php_zend_layout::LexborHashCmpF<lxb_char_t>;
+pub type lexbor_hash_id_f = php_zend_layout::LexborHashIdF<lxb_char_t>;
 pub type lexbor_hash_search_t = lexbor_hash_search;
 pub type lexbor_hash_insert = php_lexbor_layout::LexborHashInsert<lexbor_hash_id_f, lexbor_hash_cmp_f, lexbor_hash_copy_f>;
-pub type lexbor_hash_copy_f = Option<
-    unsafe extern "C" fn(
-        *mut lexbor_hash_t,
-        *mut lexbor_hash_entry_t,
-        *const lxb_char_t,
-        size_t,
-    ) -> lxb_status_t,
->;
+pub type lexbor_hash_copy_f = php_zend_layout::LexborHashCopyF<lexbor_hash_t, lexbor_hash_entry_t, lxb_char_t, lxb_status_t>;
 pub type lexbor_hash_entry_t = lexbor_hash_entry;
 pub type lexbor_hash_entry = php_lexbor_layout::LexborHashEntry;
 pub type C2RustUnnamed = php_zend_layout::C2rustunnamed<lxb_char_t>;

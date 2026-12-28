@@ -1968,9 +1968,7 @@ pub type libxml_doc_props = _libxml_doc_props;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type dom_object = _dom_object;
 pub type _dom_object = php_zend_layout::DomObject<php_libxml_ref_obj, HashTable, zend_object>;
-pub type php_libxml_export_node = Option<
-    unsafe extern "C" fn(*mut zval) -> *mut ::core::ffi::c_void,
->;
+pub type php_libxml_export_node = php_zend_layout::PhpLibxmlExportNode<zval>;
 pub const PHP_ERR: C2RustUnnamed_17 = 0;
 pub const VALIDATION_ERR: C2RustUnnamed_17 = 16;
 pub const NAMESPACE_ERR: C2RustUnnamed_17 = 14;

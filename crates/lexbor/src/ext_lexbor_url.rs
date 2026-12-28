@@ -316,21 +316,8 @@ pub struct lxb_unicode_normalizer {
     pub flush_cp: size_t,
 }
 pub type lxb_unicode_buffer_t = php_lexbor_layout::LxbUnicodeBuffer<lxb_codepoint_t>;
-pub type lxb_unicode_co_handler_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_unicode_buffer_t,
-        *mut lxb_unicode_buffer_t,
-        *mut lxb_unicode_buffer_t,
-    ) -> (),
->;
-pub type lxb_unicode_de_handler_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_unicode_normalizer_t,
-        lxb_codepoint_t,
-        *mut *mut lxb_unicode_buffer_t,
-        *mut *const lxb_unicode_buffer_t,
-    ) -> *mut lxb_unicode_buffer_t,
->;
+pub type lxb_unicode_co_handler_f = php_zend_layout::LxbUnicodeCoHandlerF<lxb_unicode_buffer_t>;
+pub type lxb_unicode_de_handler_f = php_zend_layout::LxbUnicodeDeHandlerF<lxb_unicode_normalizer_t, lxb_codepoint_t, lxb_unicode_buffer_t>;
 pub type lxb_unicode_normalizer_t = lxb_unicode_normalizer;
 pub type lxb_unicode_idna_flag_t = ::core::ffi::c_uint;
 pub const LXB_UNICODE_IDNA_FLAG_VERIFY_DNS_LENGTH: lxb_unicode_idna_flag_t = 64;

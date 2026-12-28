@@ -548,17 +548,7 @@ pub type sockaddr_in = php_zend_layout::SockaddrIn<sa_family_t, in_port_t, in_ad
 pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
 pub type in_addr_t = uint32_t;
 pub type __CONST_SOCKADDR_ARG = php_zend_layout::ConstSockaddrArg<sockaddr, sockaddr_at, sockaddr_ax25, sockaddr_dl, sockaddr_eon, sockaddr_in, sockaddr_in6, sockaddr_inarp, sockaddr_ipx, sockaddr_iso, sockaddr_ns, sockaddr_un, sockaddr_x25>;
-pub type php_stream_transport_factory_func = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut timeval,
-    *mut php_stream_context,
-) -> *mut php_stream;
+pub type php_stream_transport_factory_func = php_zend_layout::PhpStreamTransportFactoryFunc<timeval, php_stream_context, php_stream>;
 pub type php_stream_xport_send_recv_flags = ::core::ffi::c_uint;
 pub const STREAM_PEEK: php_stream_xport_send_recv_flags = 2;
 pub const STREAM_OOB: php_stream_xport_send_recv_flags = 1;

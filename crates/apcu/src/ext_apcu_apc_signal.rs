@@ -257,9 +257,7 @@ pub type zend_apcu_globals = _zend_apcu_globals;
 pub type _apc_cache_t = php_zend_layout::ApcCache<apc_cache_header_t, uintptr_t, apc_sma_t, apc_serializer_t>;
 pub type apc_sma_t = _apc_sma_t;
 pub type _apc_sma_t = php_zend_layout::ApcSma<apc_sma_expunge_f>;
-pub type apc_sma_expunge_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> zend_bool,
->;
+pub type apc_sma_expunge_f = php_zend_layout::ApcSmaExpungeF<zend_bool>;
 pub type apc_cache_header_t = _apc_cache_header_t;
 pub type _apc_cache_header_t = php_zend_layout::ApcCacheHeader<apc_lock_t, time_t, apc_cache_slam_key_t, uintptr_t>;
 pub type apc_cache_slam_key_t = php_zend_layout::ApcCacheSlamKey<time_t, pid_t>;

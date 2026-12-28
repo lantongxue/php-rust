@@ -395,12 +395,7 @@ pub type int64_t = __int64_t;
 pub type __sigset_t = php_zend_layout::Sigset;
 pub type timeval = php_zend_layout::Timeval;
 pub type timespec = php_zend_layout::Timespec;
-pub type __compar_fn_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type __compar_fn_t = php_zend_layout::ComparFnT;
 pub type uint8_t = __uint8_t;
 pub type uint16_t = __uint16_t;
 pub type uint32_t = __uint32_t;
@@ -770,17 +765,7 @@ pub const PHP_STREAM_MAP_MODE_SHARED_READONLY: php_stream_mmap_access_t = 2;
 pub const PHP_STREAM_MAP_MODE_READWRITE: php_stream_mmap_access_t = 1;
 pub const PHP_STREAM_MAP_MODE_READONLY: php_stream_mmap_access_t = 0;
 pub const PHP_STREAM_MMAP_SUPPORTED: C2RustUnnamed_17 = 0;
-pub type php_stream_transport_factory_func = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut timeval,
-    *mut php_stream_context,
-) -> *mut php_stream;
+pub type php_stream_transport_factory_func = php_zend_layout::PhpStreamTransportFactoryFunc<timeval, php_stream_context, php_stream>;
 pub type php_stream_transport_factory = Option<php_stream_transport_factory_func>;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub const PHP_STREAM_MMAP_UNMAP: C2RustUnnamed_17 = 2;

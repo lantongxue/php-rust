@@ -563,9 +563,7 @@ pub type xmlDoc = _xmlDoc;
 pub type xmlStructuredErrorFunc = php_zend_layout::XmlStructuredErrorFunc<xmlErrorPtr>;
 pub type xmlErrorPtr = *mut xmlError;
 pub type xmlNsPtr = *mut xmlNs;
-pub type xmlGenericErrorFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
+pub type xmlGenericErrorFunc = php_zend_layout::XmlGenericErrorFunc;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _xmlXPathContext {
@@ -612,16 +610,8 @@ pub struct _xmlXPathContext {
     pub opCount: ::core::ffi::c_ulong,
     pub depth: ::core::ffi::c_int,
 }
-pub type xmlXPathFuncLookupFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> xmlXPathFunction,
->;
-pub type xmlXPathFunction = Option<
-    unsafe extern "C" fn(xmlXPathParserContextPtr, ::core::ffi::c_int) -> (),
->;
+pub type xmlXPathFuncLookupFunc = php_zend_layout::XmlXPathFuncLookupFunc<xmlChar, xmlXPathFunction>;
+pub type xmlXPathFunction = php_zend_layout::XmlXPathFunction<xmlXPathParserContextPtr>;
 pub type xmlXPathParserContextPtr = *mut xmlXPathParserContext;
 pub type xmlXPathParserContext = _xmlXPathParserContext;
 pub type _xmlXPathParserContext = php_xml_layout::Xmlxpathparsercontext<xmlChar, xmlXPathContextPtr, xmlXPathObjectPtr, xmlXPathCompExprPtr, xmlNodePtr>;
@@ -646,28 +636,15 @@ pub const XPATH_NODESET: xmlXPathObjectType = 1;
 pub const XPATH_UNDEFINED: xmlXPathObjectType = 0;
 pub type xmlXPathContextPtr = *mut xmlXPathContext;
 pub type xmlXPathContext = _xmlXPathContext;
-pub type xmlXPathVariableLookupFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> xmlXPathObjectPtr,
->;
+pub type xmlXPathVariableLookupFunc = php_zend_layout::XmlXPathVariableLookupFunc<xmlChar, xmlXPathObjectPtr>;
 pub type xmlXPathAxisPtr = *mut xmlXPathAxis;
 pub type xmlXPathAxis = _xmlXPathAxis;
 pub type _xmlXPathAxis = php_xml_layout::Xmlxpathaxis<xmlChar, xmlXPathAxisFunc>;
-pub type xmlXPathAxisFunc = Option<
-    unsafe extern "C" fn(
-        xmlXPathParserContextPtr,
-        xmlXPathObjectPtr,
-    ) -> xmlXPathObjectPtr,
->;
+pub type xmlXPathAxisFunc = php_zend_layout::XmlXPathAxisFunc<xmlXPathParserContextPtr, xmlXPathObjectPtr>;
 pub type xmlXPathTypePtr = *mut xmlXPathType;
 pub type xmlXPathType = _xmlXPathType;
 pub type _xmlXPathType = php_xml_layout::Xmlxpathtype<xmlChar, xmlXPathConvertFunc>;
-pub type xmlXPathConvertFunc = Option<
-    unsafe extern "C" fn(xmlXPathObjectPtr, ::core::ffi::c_int) -> ::core::ffi::c_int,
->;
+pub type xmlXPathConvertFunc = php_zend_layout::XmlXPathConvertFunc<xmlXPathObjectPtr>;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type libxml_doc_props = _libxml_doc_props;
 pub type php_libxml_cache_tag = php_xml_layout::PhpLibxmlCacheTag;
@@ -698,21 +675,8 @@ pub const PHP_DOM_REG_FUNC_MODE_NONE: php_dom_register_functions_mode = 0;
 pub type php_dom_xpath_nodeset_evaluation_mode = ::core::ffi::c_uint;
 pub const PHP_DOM_XPATH_EVALUATE_NODESET_TO_NODESET: php_dom_xpath_nodeset_evaluation_mode = 1;
 pub const PHP_DOM_XPATH_EVALUATE_NODESET_TO_STRING: php_dom_xpath_nodeset_evaluation_mode = 0;
-pub type php_dom_xpath_callbacks_proxy_factory = Option<
-    unsafe extern "C" fn(
-        xmlNodePtr,
-        *mut zval,
-        *mut dom_object,
-        xmlXPathParserContextPtr,
-    ) -> (),
->;
-pub type php_dom_xpath_callbacks_register_func_ctx = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const zend_string,
-        *const zend_string,
-    ) -> (),
->;
+pub type php_dom_xpath_callbacks_proxy_factory = php_zend_layout::PhpDomXpathCallbacksProxyFactory<xmlNodePtr, zval, dom_object, xmlXPathParserContextPtr>;
+pub type php_dom_xpath_callbacks_register_func_ctx = php_zend_layout::PhpDomXpathCallbacksRegisterFuncCtx<zend_string>;
 pub type php_dom_xpath_callback_ns = php_zend_layout::PhpDomXpathCallbackNs<HashTable, php_dom_register_functions_mode>;
 pub type php_dom_xpath_callbacks = php_zend_layout::PhpDomXpathCallbacks<HashTable, php_dom_xpath_callback_ns>;
 pub type php_dom_xpath_callback_name_validation = ::core::ffi::c_uint;

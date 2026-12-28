@@ -477,20 +477,12 @@ pub type php_output_handler_func_t = Option<
 pub type php_output_handler_context_func_t = Option<
     unsafe extern "C" fn(*mut *mut ::core::ffi::c_void, *mut php_output_context) -> zend_result,
 >;
-pub type php_output_handler_conflict_check_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> zend_result>;
+pub type php_output_handler_conflict_check_t = php_zend_layout::PhpOutputHandlerConflictCheckT;
 pub type _php_output_handler = php_zend_layout::PhpOutputHandler<C2RustUnnamed_15, zend_string, php_output_buffer>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V12<php_output_handler_user_func_t, php_output_handler_context_func_t>;
 pub type php_output_handler_user_func_t = _php_output_handler_user_func_t;
 pub type _php_output_handler_user_func_t = php_zend_layout::PhpOutputHandlerUserFunc<zval, zend_fcall_info, zend_fcall_info_cache>;
-pub type php_output_handler_alias_ctor_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        size_t,
-        size_t,
-        ::core::ffi::c_int,
-    ) -> *mut _php_output_handler,
->;
+pub type php_output_handler_alias_ctor_t = php_zend_layout::PhpOutputHandlerAliasCtorT<_php_output_handler>;
 pub type php_output_handler = _php_output_handler;
 pub type _zend_output_globals = php_zend_layout::ZendOutputGlobals<zend_string, zend_stack, php_output_handler>;
 pub type zend_output_globals = _zend_output_globals;

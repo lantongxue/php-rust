@@ -343,12 +343,7 @@ pub type lxb_html_element_t = lxb_html_element;
 pub type lxb_html_select_element = php_lexbor_layout::LxbHtmlSelectElement<lxb_html_element_t>;
 pub type lxb_html_select_element_t = lxb_html_select_element;
 pub type lxb_html_selectedcontent_element_t = lxb_html_selectedcontent_element;
-pub type lxb_dom_node_simple_walker_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_dom_node_t,
-        *mut ::core::ffi::c_void,
-    ) -> lexbor_action_t,
->;
+pub type lxb_dom_node_simple_walker_f = php_zend_layout::LxbDomNodeSimpleWalkerF<lxb_dom_node_t, lexbor_action_t>;
 pub type C2RustUnnamed_2 = ::core::ffi::c_uint;
 pub const LXB_DOM_ATTR__LAST_ENTRY: C2RustUnnamed_2 = 37;
 pub const LXB_DOM_ATTR_WIDTH: C2RustUnnamed_2 = 36;

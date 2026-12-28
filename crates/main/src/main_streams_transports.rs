@@ -377,17 +377,7 @@ pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type sa_family_t = ::core::ffi::c_ushort;
 pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
-pub type php_stream_transport_factory_func = unsafe extern "C" fn(
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    size_t,
-    *const ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut timeval,
-    *mut php_stream_context,
-) -> *mut php_stream;
+pub type php_stream_transport_factory_func = php_zend_layout::PhpStreamTransportFactoryFunc<timeval, php_stream_context, php_stream>;
 pub type php_stream_transport_factory = Option<php_stream_transport_factory_func>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V36<zend_string, php_stream, sockaddr, socklen_t>;
 pub type php_stream_xport_param = _php_stream_xport_param;

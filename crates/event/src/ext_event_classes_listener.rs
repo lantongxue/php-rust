@@ -352,9 +352,7 @@ pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base
 pub type php_event_base_t = _php_event_base_t;
 pub type _php_event_listener_t = php_zend_layout::PhpEventListener<zval, HashTable, evconnlistener, zend_object, php_event_callback_t>;
 pub type php_event_listener_t = _php_event_listener_t;
-pub type php_event_break_loop_cleanup = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type php_event_break_loop_cleanup = php_zend_layout::PhpEventBreakLoopCleanup;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_event_listener_cb_cleanup {

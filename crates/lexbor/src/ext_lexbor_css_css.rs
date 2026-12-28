@@ -323,13 +323,7 @@ pub const LXB_CSS_SELECTOR_TYPE_ANY: lxb_css_selector_type_t = 1;
 pub const LXB_CSS_SELECTOR_TYPE__UNDEF: lxb_css_selector_type_t = 0;
 pub type lxb_css_syntax_tokenizer_t = lxb_css_syntax_tokenizer;
 pub type lxb_css_syntax_tokenizer = php_lexbor_layout::LxbCssSyntaxTokenizer<lexbor_dobject_t, lexbor_array_obj_t, lexbor_mraw_t, lxb_css_syntax_token_t, lxb_char_t, lxb_status_t>;
-pub type lxb_css_style_serialize_f = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        lexbor_serialize_cb_f,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lxb_css_style_serialize_f = php_zend_layout::LxbCssStyleSerializeF<lexbor_serialize_cb_f, lxb_status_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_str_ctx_t {

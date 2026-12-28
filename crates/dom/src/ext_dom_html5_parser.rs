@@ -398,9 +398,7 @@ pub struct _xmlID {
 pub type xmlID = _xmlID;
 pub type xmlIDPtr = *mut xmlID;
 pub type xmlValidCtxtPtr = *mut xmlValidCtxt;
-pub type xmlMallocFunc = Option<
-    unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
->;
+pub type xmlMallocFunc = php_zend_layout::XmlMallocFunc;
 pub type php_libxml_private_data_header = php_xml_layout::PhpLibxmlPrivateDataHeader<xmlNodePtr>;
 pub type php_libxml_quirks_mode = ::core::ffi::c_uint;
 pub const PHP_LIBXML_LIMITED_QUIRKS: php_libxml_quirks_mode = 2;

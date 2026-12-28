@@ -305,12 +305,7 @@ pub type X509 = x509_st;
 pub type X509_STORE_CTX = x509_store_ctx_st;
 pub type SSL = ssl_st;
 pub type SSL_CTX = ssl_ctx_st;
-pub type pem_password_cb = unsafe extern "C" fn(
-    *mut ::core::ffi::c_char,
-    ::core::ffi::c_int,
-    ::core::ffi::c_int,
-    *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int;
+pub type pem_password_cb = php_zend_layout::PemPasswordCb;
 pub type SSL_METHOD = ssl_method_st;
 pub type SSL_verify_cb = Option<
     unsafe extern "C" fn(::core::ffi::c_int, *mut X509_STORE_CTX) -> ::core::ffi::c_int,

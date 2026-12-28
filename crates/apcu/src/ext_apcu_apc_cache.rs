@@ -502,14 +502,10 @@ pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V4<php_unserialize_d
 pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V3<php_serialize_data>;
 pub type php_serialize_data_t = *mut php_serialize_data;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
-pub type apc_sma_expunge_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> zend_bool,
->;
+pub type apc_sma_expunge_f = php_zend_layout::ApcSmaExpungeF<zend_bool>;
 pub type _apc_sma_t = php_zend_layout::ApcSma<apc_sma_expunge_f>;
 pub type apc_sma_t = _apc_sma_t;
-pub type apc_sma_malloc_init_f = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type apc_sma_malloc_init_f = php_zend_layout::ApcSmaMallocInitF;
 pub type apc_sma_move_f = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,

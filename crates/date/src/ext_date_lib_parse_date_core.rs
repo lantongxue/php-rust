@@ -214,13 +214,7 @@ pub struct _timelib_format_config {
     pub prefix_char: ::core::ffi::c_char,
 }
 pub type timelib_format_config = _timelib_format_config;
-pub type timelib_tz_get_wrapper = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        *const timelib_tzdb,
-        *mut ::core::ffi::c_int,
-    ) -> *mut timelib_tzinfo,
->;
+pub type timelib_tz_get_wrapper = php_zend_layout::TimelibTzGetWrapper<timelib_tzdb, timelib_tzinfo>;
 pub type Scanner = _Scanner;
 pub type _Scanner = php_zend_layout::Scanner<uchar, timelib_error_container, timelib_time, timelib_tzdb>;
 pub type uchar = ::core::ffi::c_uchar;

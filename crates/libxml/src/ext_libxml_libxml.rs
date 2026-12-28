@@ -1848,9 +1848,7 @@ pub const XML_ERR_DOCUMENT_START: C2RustUnnamed_15 = 3;
 pub const XML_ERR_NO_MEMORY: C2RustUnnamed_15 = 2;
 pub const XML_ERR_INTERNAL_ERROR: C2RustUnnamed_15 = 1;
 pub const XML_ERR_OK: C2RustUnnamed_15 = 0;
-pub type xmlGenericErrorFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
->;
+pub type xmlGenericErrorFunc = php_zend_layout::XmlGenericErrorFunc;
 pub type xmlExternalEntityLoader = Option<
     unsafe extern "C" fn(
         *const ::core::ffi::c_char,
@@ -1884,9 +1882,7 @@ pub const XML_CHAR_ENCODING_UTF8: xmlCharEncoding = 1;
 pub const XML_CHAR_ENCODING_NONE: xmlCharEncoding = 0;
 pub const XML_CHAR_ENCODING_ERROR: xmlCharEncoding = -1;
 pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
-pub type xmlMallocFunc = Option<
-    unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
->;
+pub type xmlMallocFunc = php_zend_layout::XmlMallocFunc;
 pub type xmlParserInputBufferCreateFilenameFunc = Option<
     unsafe extern "C" fn(
         *const ::core::ffi::c_char,
@@ -1986,9 +1982,7 @@ pub type _php_libxml_node_ptr = php_zend_layout::PhpLibxmlNodePtr<xmlNodePtr>;
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
 pub type _php_libxml_node_object = php_zend_layout::PhpLibxmlNodeObject<php_libxml_node_ptr, php_libxml_ref_obj, zend_object>;
 pub type php_libxml_node_object = _php_libxml_node_object;
-pub type php_libxml_export_node = Option<
-    unsafe extern "C" fn(*mut zval) -> *mut ::core::ffi::c_void,
->;
+pub type php_libxml_export_node = php_zend_layout::PhpLibxmlExportNode<zval>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

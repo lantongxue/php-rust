@@ -101,13 +101,7 @@ pub type _timelib_tzdb_index_entry = php_zend_layout::TimelibTzdbIndexEntry;
 pub type timelib_tzdb_index_entry = _timelib_tzdb_index_entry;
 pub type _timelib_tzdb = php_zend_layout::TimelibTzdb<timelib_tzdb_index_entry>;
 pub type timelib_tzdb = _timelib_tzdb;
-pub type timelib_tz_get_wrapper = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        *const timelib_tzdb,
-        *mut ::core::ffi::c_int,
-    ) -> *mut timelib_tzinfo,
->;
+pub type timelib_tz_get_wrapper = php_zend_layout::TimelibTzGetWrapper<timelib_tzdb, timelib_tzinfo>;
 pub const _ISdigit: C2RustUnnamed_4 = 2048;
 pub type C2RustUnnamed_4 = ::core::ffi::c_uint;
 pub const _ISalnum: C2RustUnnamed_4 = 8;

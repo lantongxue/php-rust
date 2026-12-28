@@ -12,8 +12,7 @@ pub type zval = php_zend_layout::ZvalV2<zend_value>;
 // zend_type: { void *ptr; uint32_t type_mask; } padded to 16.
 pub type zend_type = php_zend_layout::ZendTypeV2;
 pub type zend_internal_arg_info = php_zend_layout::ZendInternalArgInfoV2<zend_type>;
-pub type zif_handler =
-    Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval)>;
+pub type zif_handler = php_zend_layout::ZifHandler<zend_execute_data, zval>;
 pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler, zend_internal_arg_info>;
 // zend_class_entry is 520 bytes; only the fields
 // INIT_CLASS_ENTRY / register_class_Normalizer touch are named,

@@ -539,12 +539,7 @@ pub const LXB_DOM_EXCEPTION_DOMSTRING_SIZE_ERR: lxb_dom_exception_code_t = 2;
 pub const LXB_DOM_EXCEPTION_INDEX_SIZE_ERR: lxb_dom_exception_code_t = 1;
 pub const LXB_DOM_EXCEPTION_ERR: lxb_dom_exception_code_t = 0;
 pub const LXB_DOM_EXCEPTION_OK: lxb_dom_exception_code_t = -1;
-pub type lxb_dom_node_simple_walker_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_dom_node_t,
-        *mut ::core::ffi::c_void,
-    ) -> lexbor_action_t,
->;
+pub type lxb_dom_node_simple_walker_f = php_zend_layout::LxbDomNodeSimpleWalkerF<lxb_dom_node_t, lexbor_action_t>;
 pub type lxb_ns_prefix_data_t = php_lexbor_layout::LxbNsPrefixData<lexbor_hash_entry_t, lxb_ns_prefix_id_t>;
 pub type lxb_ns_data_t = php_lexbor_layout::LxbNsData<lexbor_hash_entry_t, lxb_ns_id_t>;
 pub type lxb_tag_data_t = php_lexbor_layout::LxbTagData<lexbor_hash_entry_t, lxb_tag_id_t>;

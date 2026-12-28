@@ -45,7 +45,7 @@ pub const ZEND_ACC_USE_GUARDS: u32 = 1 << 30;
 
 pub type zend_type = php_zend_layout::ZendTypeV2;
 pub type zend_internal_arg_info = php_zend_layout::ZendInternalArgInfoV2<zend_type>;
-pub type zif_handler = Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval)>;
+pub type zif_handler = php_zend_layout::ZifHandler<zend_execute_data, zval>;
 pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler, zend_internal_arg_info>;
 pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 

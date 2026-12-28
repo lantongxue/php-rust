@@ -84,12 +84,7 @@ pub type __blkcnt_t = ::core::ffi::c_long;
 pub type __syscall_slong_t = ::core::ffi::c_long;
 pub type u_short = __u_short;
 pub type timespec = php_zend_layout::Timespec;
-pub type __compar_fn_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type __compar_fn_t = php_zend_layout::ComparFnT;
 pub type uint8_t = __uint8_t;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
