@@ -518,7 +518,7 @@ use php_zend_helpers::zend_char_has_nul_byte;
 use php_zend_helpers::zend_string_forget_hash_val;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
+unsafe fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_delref(&raw mut (*s).gc);
     }
@@ -840,7 +840,7 @@ pub unsafe extern "C" fn php_check_open_basedir_ex(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_fopen_and_set_opened_path(
+unsafe fn php_fopen_and_set_opened_path(
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut opened_path: *mut *mut zend_string,
@@ -1013,7 +1013,7 @@ pub unsafe extern "C" fn php_fopen_primary_script(
     core_globals.display_errors = orig_display_errors as uint8_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_string {
+unsafe fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_string {
     let mut realpath: *mut ::core::ffi::c_char =
         tsrm_realpath(path, ::core::ptr::null_mut::<::core::ffi::c_char>());
     if php_zend_type_core::ptr_is_absent(realpath.is_null()) {

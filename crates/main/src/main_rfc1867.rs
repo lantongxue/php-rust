@@ -676,11 +676,11 @@ use php_zend_helpers::zend_gc_addref;
 use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
-unsafe extern "C" fn zend_llist_get_first(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
+unsafe fn zend_llist_get_first(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
     return zend_llist_get_first_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
 }
 #[inline(always)]
-unsafe extern "C" fn zend_llist_get_next(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
+unsafe fn zend_llist_get_next(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
     return zend_llist_get_next_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
 }
 use php_zend_helpers::zend_string_falloc;
@@ -736,7 +736,7 @@ static mut php_rfc1867_basename: php_rfc1867_basename_t = None;
 pub static mut php_rfc1867_callback: php_zend_layout::OptExternFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result> = None;
 pub const MAX_SIZE_OF_INDEX: usize = ::core::mem::size_of::<[::core::ffi::c_char; 12]>();
 pub const MAX_SIZE_ANONNAME: ::core::ffi::c_int = 33 as ::core::ffi::c_int;
-unsafe extern "C" fn normalize_protected_variable(mut varname: *mut ::core::ffi::c_char) {
+unsafe fn normalize_protected_variable(mut varname: *mut ::core::ffi::c_char) {
     let mut s: *mut ::core::ffi::c_char = varname;
     let mut index: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut indexend: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -801,7 +801,7 @@ unsafe extern "C" fn normalize_protected_variable(mut varname: *mut ::core::ffi:
     }
     *s = '\0' as i32 as ::core::ffi::c_char;
 }
-unsafe extern "C" fn add_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
+unsafe fn add_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
     normalize_protected_variable(varname);
     zend_hash_str_add_empty_element(
         &raw mut core_globals.rfc1867_protected_variables,
@@ -811,7 +811,7 @@ unsafe extern "C" fn add_protected_variable(mut varname: *mut ::core::ffi::c_cha
     return (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
 }
-unsafe extern "C" fn is_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
+unsafe fn is_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
     normalize_protected_variable(varname);
     return zend_hash_str_exists(
         &raw mut core_globals.rfc1867_protected_variables,
@@ -819,7 +819,7 @@ unsafe extern "C" fn is_protected_variable(mut varname: *mut ::core::ffi::c_char
         strlen(varname),
     );
 }
-unsafe extern "C" fn safe_php_register_variable(
+unsafe fn safe_php_register_variable(
     mut var: *mut ::core::ffi::c_char,
     mut strval: *mut ::core::ffi::c_char,
     mut val_len: size_t,
@@ -832,7 +832,7 @@ unsafe extern "C" fn safe_php_register_variable(
     return (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
 }
-unsafe extern "C" fn safe_php_register_variable_ex(
+unsafe fn safe_php_register_variable_ex(
     mut var: *mut ::core::ffi::c_char,
     mut val: *mut zval,
     mut track_vars_array: *mut zval,
@@ -844,7 +844,7 @@ unsafe extern "C" fn safe_php_register_variable_ex(
     return (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
 }
-unsafe extern "C" fn register_http_post_files_variable(
+unsafe fn register_http_post_files_variable(
     mut strvar: *mut ::core::ffi::c_char,
     mut val: *mut ::core::ffi::c_char,
     mut http_post_files: *mut zval,
@@ -858,7 +858,7 @@ unsafe extern "C" fn register_http_post_files_variable(
         override_protection,
     );
 }
-unsafe extern "C" fn register_http_post_files_variable_ex(
+unsafe fn register_http_post_files_variable_ex(
     mut var: *mut ::core::ffi::c_char,
     mut val: *mut zval,
     mut http_post_files: *mut zval,
@@ -974,7 +974,7 @@ pub unsafe extern "C" fn destroy_uploaded_files_hash() {
     sapi_globals.rfc1867_uploaded_files = ::core::ptr::null_mut::<HashTable>();
 }
 pub const FILLUNIT: ::core::ffi::c_int = 1024 as ::core::ffi::c_int * 5 as ::core::ffi::c_int;
-unsafe extern "C" fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
+unsafe fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
     let mut bytes_to_read: ::core::ffi::c_int = 0;
     let mut total_read: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut actual_read: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1019,11 +1019,11 @@ unsafe extern "C" fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::f
     }
     return total_read;
 }
-unsafe extern "C" fn multipart_buffer_eof(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
+unsafe fn multipart_buffer_eof(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
     return ((*self_0).bytes_in_buffer == 0 as ::core::ffi::c_int
         && fill_buffer(self_0) < 1 as ::core::ffi::c_int) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn multipart_buffer_new(
+unsafe fn multipart_buffer_new(
     mut boundary: *mut ::core::ffi::c_char,
     mut boundary_len: ::core::ffi::c_int,
 ) -> *mut multipart_buffer {
@@ -1064,7 +1064,7 @@ unsafe extern "C" fn multipart_buffer_new(
     (*self_0).input_encoding = ::core::ptr::null::<zend_encoding>();
     return self_0;
 }
-unsafe extern "C" fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
+unsafe fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
     let mut line: *mut ::core::ffi::c_char = (*self_0).buf_begin;
     let mut ptr: *mut ::core::ffi::c_char = memchr(
         (*self_0).buf_begin as *const ::core::ffi::c_void,
@@ -1092,7 +1092,7 @@ unsafe extern "C" fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core
     }
     return line;
 }
-unsafe extern "C" fn get_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
+unsafe fn get_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
     let mut ptr: *mut ::core::ffi::c_char = next_line(self_0);
     if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         fill_buffer(self_0);
@@ -1108,7 +1108,7 @@ unsafe extern "C" fn php_free_hdr_entry(mut h: *mut mime_header_entry) {
         _efree((*h).value as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn find_boundary(
+unsafe fn find_boundary(
     mut self_0: *mut multipart_buffer,
     mut boundary: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -1124,7 +1124,7 @@ unsafe extern "C" fn find_boundary(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_mime_should_save_hdr(mut name: *const ::core::ffi::c_char) -> bool {
+unsafe fn php_mime_should_save_hdr(mut name: *const ::core::ffi::c_char) -> bool {
     return strcasecmp(
         name,
         b"Content-Disposition\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1134,7 +1134,7 @@ unsafe extern "C" fn php_mime_should_save_hdr(mut name: *const ::core::ffi::c_ch
             b"Content-Type\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0;
 }
-unsafe extern "C" fn multipart_buffer_headers(
+unsafe fn multipart_buffer_headers(
     mut self_0: *mut multipart_buffer,
     mut header: *mut zend_llist,
 ) -> ::core::ffi::c_int {
@@ -1248,7 +1248,7 @@ unsafe extern "C" fn multipart_buffer_headers(
         }
     };
 }
-unsafe extern "C" fn php_mime_get_hdr_value(
+unsafe fn php_mime_get_hdr_value(
     mut header: zend_llist,
     mut key: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -1314,7 +1314,7 @@ unsafe extern "C" fn php_ap_getword(
     *line = pos;
     return res;
 }
-unsafe extern "C" fn substring_conf(
+unsafe fn substring_conf(
     mut start: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut quote: ::core::ffi::c_char,
@@ -1474,7 +1474,7 @@ unsafe extern "C" fn php_ap_basename(
     }
     return path;
 }
-unsafe extern "C" fn php_ap_memstr(
+unsafe fn php_ap_memstr(
     mut haystack: *mut ::core::ffi::c_char,
     mut haystacklen: ::core::ffi::c_int,
     mut needle: *mut ::core::ffi::c_char,
@@ -1508,7 +1508,7 @@ unsafe extern "C" fn php_ap_memstr(
     }
     return ptr as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn multipart_buffer_read(
+unsafe fn multipart_buffer_read(
     mut self_0: *mut multipart_buffer,
     mut buf: *mut ::core::ffi::c_char,
     mut bytes: size_t,
@@ -1569,7 +1569,7 @@ unsafe extern "C" fn multipart_buffer_read(
     }
     return len;
 }
-unsafe extern "C" fn multipart_buffer_read_body(
+unsafe fn multipart_buffer_read_body(
     mut self_0: *mut multipart_buffer,
     mut len: *mut size_t,
 ) -> *mut ::core::ffi::c_char {

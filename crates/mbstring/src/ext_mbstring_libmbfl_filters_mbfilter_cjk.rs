@@ -251,7 +251,7 @@ static mut nflags_sb: [[::core::ffi::c_char; 2]; 10] = unsafe {
     ]
 };
 pub const DOCOMO_KEYPAD_HASH: ::core::ffi::c_int = 0x2964 as ::core::ffi::c_int;
-unsafe extern "C" fn mbfl_bisec_srch(
+unsafe fn mbfl_bisec_srch(
     mut w: ::core::ffi::c_int,
     mut tbl: *const ::core::ffi::c_ushort,
     mut n: ::core::ffi::c_int,
@@ -294,7 +294,7 @@ pub unsafe extern "C" fn mbfl_bisec_srch2(
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn mbfl_binary_search_paired_sorted_table(
+unsafe fn mbfl_binary_search_paired_sorted_table(
     mut w: uint32_t,
     mut tbl: *const [::core::ffi::c_ushort; 2],
     mut n: ::core::ffi::c_int,
@@ -2331,7 +2331,7 @@ unsafe extern "C" fn mbfl_filt_conv_2022jp_mobile_wchar_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfilter_unicode2sjis_emoji_kddi(
+unsafe fn mbfilter_unicode2sjis_emoji_kddi(
     mut c: ::core::ffi::c_int,
     mut s1: *mut ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -7177,7 +7177,7 @@ unsafe extern "C" fn mb_cp5022x_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
+unsafe fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
     let mut s: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     if w >= ucs_a1_jis_table_min as uint32_t && w < ucs_a1_jis_table_max as uint32_t {
         s = ucs_a1_jis_table[w.wrapping_sub(ucs_a1_jis_table_min as uint32_t) as usize]
@@ -12667,7 +12667,7 @@ unsafe extern "C" fn mb_sjismac_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn process_s_form(
+unsafe fn process_s_form(
     mut w: uint32_t,
     mut w2: uint32_t,
     mut s: *mut ::core::ffi::c_uint,
@@ -26834,7 +26834,7 @@ unsafe extern "C" fn mb_wchar_to_gb18030_2022(
     (*buf).limit = limit;
 }
 #[inline(always)]
-unsafe extern "C" fn step_through_gb18030_str(
+unsafe fn step_through_gb18030_str(
     mut p: *mut ::core::ffi::c_uchar,
     mut limit: *mut ::core::ffi::c_uchar,
 ) -> *mut ::core::ffi::c_uchar {

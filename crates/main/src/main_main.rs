@@ -1213,7 +1213,7 @@ use php_zend_helpers::zend_string_equals;
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
+unsafe fn zend_arena_destroy(mut arena: *mut zend_arena) {
     loop {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);
@@ -2016,7 +2016,7 @@ unsafe extern "C" fn OnSetLogFilter(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_binary_init() {
+unsafe fn php_binary_init() {
     let mut binary_location: *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<::core::ffi::c_char>();
     if php_zend_type_core::ptr_is_present(sapi_module.executable_location.is_null()) {
@@ -2209,7 +2209,7 @@ unsafe extern "C" fn OnUpdateTimeout(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_get_display_errors_mode(mut value: *mut zend_string) -> uint8_t {
+unsafe fn php_get_display_errors_mode(mut value: *mut zend_string) -> uint8_t {
     if php_zend_type_core::ptr_is_absent(value.is_null()) {
         return PHP_DISPLAY_ERRORS_STDOUT as uint8_t;
     }
@@ -2815,7 +2815,7 @@ pub unsafe extern "C" fn php_write(mut buf: *mut ::core::ffi::c_void, mut size: 
 // translated), which would write to the process's real stdout/stderr
 // instead of the harness's capturing zend_write. The hand-written
 // src/main_printf.rs provides both (via zend_vspprintf + zend_write).
-unsafe extern "C" fn escape_html(
+unsafe fn escape_html(
     mut buffer: *const ::core::ffi::c_char,
     mut buffer_len: size_t,
 ) -> *mut zend_string {
@@ -3160,7 +3160,7 @@ pub unsafe extern "C" fn php_error_docref2(
 pub unsafe extern "C" fn php_html_puts(mut str: *const ::core::ffi::c_char, mut size: size_t) {
     zend_html_puts(str, size);
 }
-unsafe extern "C" fn clear_last_error() {
+unsafe fn clear_last_error() {
     if php_zend_type_core::ptr_is_present(core_globals.last_error_message.is_null()) {
         zend_string_release(core_globals.last_error_message as *mut zend_string);
         core_globals.last_error_message = ::core::ptr::null_mut::<zend_string>();
@@ -3718,7 +3718,7 @@ unsafe extern "C" fn php_get_configuration_directive_for_zend(
 ) -> *mut zval {
     return cfg_get_entry_ex(name);
 }
-unsafe extern "C" fn php_free_request_globals() {
+unsafe fn php_free_request_globals() {
     clear_last_error();
     if php_zend_type_core::ptr_is_present(core_globals.php_sys_temp_dir.is_null()) {
         _efree(core_globals.php_sys_temp_dir as *mut ::core::ffi::c_void);
@@ -4131,7 +4131,7 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
 }
 #[no_mangle]
 pub extern "C" fn php_com_initialize() {}
-unsafe extern "C" fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
+unsafe fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
     if php_zend_type_core::ptr_is_present((*core_globals_0).php_binary.is_null()) {
         free((*core_globals_0).php_binary as *mut ::core::ffi::c_void);
     }

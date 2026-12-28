@@ -718,7 +718,7 @@ pub unsafe extern "C" fn php_stream_parse_fopen_modes(
     *open_flags = flags;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn do_fstat(
+unsafe fn do_fstat(
     mut d: *mut php_stdio_stream_data,
     mut force: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -739,7 +739,7 @@ unsafe extern "C" fn do_fstat(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn _php_stream_fopen_from_fd_int(
+unsafe fn _php_stream_fopen_from_fd_int(
     mut fd: ::core::ffi::c_int,
     mut mode: *const ::core::ffi::c_char,
     mut persistent_id: *const ::core::ffi::c_char,
@@ -836,7 +836,7 @@ unsafe extern "C" fn _php_stream_fopen_from_fd_int(
         mode,
     );
 }
-unsafe extern "C" fn _php_stream_fopen_from_file_int(
+unsafe fn _php_stream_fopen_from_file_int(
     mut file: *mut FILE,
     mut mode: *const ::core::ffi::c_char,
 ) -> *mut php_stream {
@@ -981,7 +981,7 @@ pub unsafe extern "C" fn _php_stream_fopen_tmpfile(
         ::core::ptr::null_mut::<*mut zend_string>(),
     );
 }
-unsafe extern "C" fn detect_is_seekable(mut self_0: *mut php_stdio_stream_data) {
+unsafe fn detect_is_seekable(mut self_0: *mut php_stdio_stream_data) {
     if (*self_0).fd >= 0 as ::core::ffi::c_int
         && do_fstat(self_0, 0 as ::core::ffi::c_int) == 0 as ::core::ffi::c_int
     {
@@ -1331,7 +1331,7 @@ unsafe extern "C" fn php_stdiop_flush(mut stream: *mut php_stream) -> ::core::ff
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_stdiop_sync(
+unsafe fn php_stdiop_sync(
     mut stream: *mut php_stream,
     mut dataonly: bool,
 ) -> ::core::ffi::c_int {

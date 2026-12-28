@@ -705,7 +705,7 @@ static mut php_output_handler_reverse_conflicts: HashTable = _zend_array {
     pDestructor: None,
 };
 #[inline]
-unsafe extern "C" fn php_output_init_globals(mut G: *mut zend_output_globals) {
+unsafe fn php_output_init_globals(mut G: *mut zend_output_globals) {
     memset(
         G as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -739,7 +739,7 @@ unsafe extern "C" fn php_output_stderr(
 pub static mut php_output_direct: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t> = {
     Some(php_output_stderr)
 };
-unsafe extern "C" fn php_output_header() {
+unsafe fn php_output_header() {
     if php_zend_type_core::value_is_zero(sapi_globals.headers_sent) {
         if php_zend_type_core::ptr_is_absent(output_globals.output_start_filename.is_null()) {
             if zend_is_compiling() {
@@ -1674,7 +1674,7 @@ pub unsafe extern "C" fn php_output_get_start_lineno() -> ::core::ffi::c_int {
     return output_globals.output_start_lineno;
 }
 #[inline]
-unsafe extern "C" fn php_output_lock_error(mut op: ::core::ffi::c_int) -> bool {
+unsafe fn php_output_lock_error(mut op: ::core::ffi::c_int) -> bool {
     if php_zend_type_core::value_is_nonzero(op) && php_zend_type_core::ptr_is_present(output_globals.active.is_null()) && php_zend_type_core::ptr_is_present(output_globals.running.is_null()) {
         php_output_deactivate();
         php_error_docref(
@@ -1688,7 +1688,7 @@ unsafe extern "C" fn php_output_lock_error(mut op: ::core::ffi::c_int) -> bool {
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn php_output_context_init(
+unsafe fn php_output_context_init(
     mut context: *mut php_output_context,
     mut op: ::core::ffi::c_int,
 ) {
@@ -1700,7 +1700,7 @@ unsafe extern "C" fn php_output_context_init(
     (*context).op = op;
 }
 #[inline]
-unsafe extern "C" fn php_output_context_reset(mut context: *mut php_output_context) {
+unsafe fn php_output_context_reset(mut context: *mut php_output_context) {
     let mut op: ::core::ffi::c_int = (*context).op;
     php_output_context_dtor(context);
     memset(
@@ -1711,7 +1711,7 @@ unsafe extern "C" fn php_output_context_reset(mut context: *mut php_output_conte
     (*context).op = op;
 }
 #[inline]
-unsafe extern "C" fn php_output_context_feed(
+unsafe fn php_output_context_feed(
     mut context: *mut php_output_context,
     mut data: *mut ::core::ffi::c_char,
     mut size: size_t,
@@ -1727,7 +1727,7 @@ unsafe extern "C" fn php_output_context_feed(
     (*context).in_0.size = size;
 }
 #[inline]
-unsafe extern "C" fn php_output_context_swap(mut context: *mut php_output_context) {
+unsafe fn php_output_context_swap(mut context: *mut php_output_context) {
     if php_zend_type_core::value_is_nonzero((*context).in_0.free() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*context).in_0.data.is_null()) {
         _efree((*context).in_0.data as *mut ::core::ffi::c_void);
     }
@@ -1741,7 +1741,7 @@ unsafe extern "C" fn php_output_context_swap(mut context: *mut php_output_contex
     (*context).out.size = 0 as size_t;
 }
 #[inline]
-unsafe extern "C" fn php_output_context_pass(mut context: *mut php_output_context) {
+unsafe fn php_output_context_pass(mut context: *mut php_output_context) {
     (*context).out.data = (*context).in_0.data;
     (*context).out.used = (*context).in_0.used;
     (*context).out.size = (*context).in_0.size;
@@ -1752,7 +1752,7 @@ unsafe extern "C" fn php_output_context_pass(mut context: *mut php_output_contex
     (*context).in_0.size = 0 as size_t;
 }
 #[inline]
-unsafe extern "C" fn php_output_context_dtor(mut context: *mut php_output_context) {
+unsafe fn php_output_context_dtor(mut context: *mut php_output_context) {
     if php_zend_type_core::value_is_nonzero((*context).in_0.free() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*context).in_0.data.is_null()) {
         _efree((*context).in_0.data as *mut ::core::ffi::c_void);
         (*context).in_0.data = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1763,7 +1763,7 @@ unsafe extern "C" fn php_output_context_dtor(mut context: *mut php_output_contex
     }
 }
 #[inline]
-unsafe extern "C" fn php_output_handler_init(
+unsafe fn php_output_handler_init(
     mut name: *mut zend_string,
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
@@ -1854,7 +1854,7 @@ unsafe extern "C" fn php_output_handler_init(
     return handler;
 }
 #[inline]
-unsafe extern "C" fn php_output_handler_append(
+unsafe fn php_output_handler_append(
     mut handler: *mut php_output_handler,
     mut buf: *const php_output_buffer,
 ) -> bool {
@@ -1916,7 +1916,7 @@ unsafe extern "C" fn php_output_handler_append(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn php_output_handler_op(
+unsafe fn php_output_handler_op(
     mut handler: *mut php_output_handler,
     mut context: *mut php_output_context,
 ) -> php_output_handler_status_t {
@@ -2115,7 +2115,7 @@ unsafe extern "C" fn php_output_handler_op(
     return status;
 }
 #[inline]
-unsafe extern "C" fn php_output_op(
+unsafe fn php_output_op(
     mut op: ::core::ffi::c_int,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -2260,7 +2260,7 @@ unsafe extern "C" fn php_output_stack_apply_status(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn php_output_handler_status(
+unsafe fn php_output_handler_status(
     mut handler: *mut php_output_handler,
     mut entry: *mut zval,
 ) -> *mut zval {
@@ -2313,7 +2313,7 @@ unsafe extern "C" fn php_output_handler_status(
     );
     return entry;
 }
-unsafe extern "C" fn php_output_stack_pop(mut flags: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn php_output_stack_pop(mut flags: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut context: php_output_context = _php_output_context {
         op: 0,
         in_0: _php_output_buffer {

@@ -334,7 +334,7 @@ extern "C" fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) -> bool {
             && c as ::core::ffi::c_int != 0x7f as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn collect_a_sequence_of_code_points(
+unsafe fn collect_a_sequence_of_code_points(
     mut position: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
     mut condition: php_zend_layout::OptExternFn1<::core::ffi::c_char, bool>,
@@ -348,7 +348,7 @@ unsafe extern "C" fn collect_a_sequence_of_code_points(
     }
     return position.offset_from(start) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn collect_an_http_quoted_string_with_extract_value(
+unsafe fn collect_an_http_quoted_string_with_extract_value(
     mut position: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
     mut position_out: *mut *const ::core::ffi::c_char,
@@ -422,7 +422,7 @@ extern "C" fn is_http_token(mut c: ::core::ffi::c_char) -> bool {
         || c as ::core::ffi::c_int == 0x7e as ::core::ffi::c_int
         || php_zend_type_core::value_is_nonzero(is_ascii_alpha_numeric(c) as ::core::ffi::c_int);
 }
-unsafe extern "C" fn is_empty_string_or_does_not_solely_contain_http_token_code_points(
+unsafe fn is_empty_string_or_does_not_solely_contain_http_token_code_points(
     mut start: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
@@ -438,7 +438,7 @@ unsafe extern "C" fn is_empty_string_or_does_not_solely_contain_http_token_code_
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn solely_contains_http_quoted_string_tokens(
+unsafe fn solely_contains_http_quoted_string_tokens(
     mut start: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {

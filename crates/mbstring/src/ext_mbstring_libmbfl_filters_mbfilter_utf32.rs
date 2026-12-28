@@ -369,7 +369,7 @@ pub static mut vtbl_wchar_utf32le: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe extern "C" fn emit_char_if_valid(
+unsafe fn emit_char_if_valid(
     mut n: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {

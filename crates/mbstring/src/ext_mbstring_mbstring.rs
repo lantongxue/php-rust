@@ -1270,7 +1270,7 @@ use php_zend_helpers::add_assoc_zval;
 use php_zend_helpers::zend_str_has_nul_byte;
 
 #[inline(always)]
-unsafe extern "C" fn ZVAL_FSTRINGL(
+unsafe fn ZVAL_FSTRINGL(
     mut z: *mut zval,
     mut s: *const ::core::ffi::c_char,
     mut l: size_t,
@@ -1373,7 +1373,7 @@ use php_zend_helpers::zend_memnstr;
 use php_zend_helpers::zend_memrchr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_memnrstr(
+unsafe fn zend_memnrstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
     mut needle_len: size_t,
@@ -1725,7 +1725,7 @@ unsafe extern "C" fn mb_convert_buf_add4(
     return out;
 }
 #[inline]
-unsafe extern "C" fn mb_convert_buf_appends(
+unsafe fn mb_convert_buf_appends(
     mut out: *mut ::core::ffi::c_uchar,
     mut s: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_uchar {
@@ -1739,7 +1739,7 @@ unsafe extern "C" fn mb_convert_buf_appends(
     return out;
 }
 #[inline]
-unsafe extern "C" fn mb_convert_buf_appendn(
+unsafe fn mb_convert_buf_appendn(
     mut out: *mut ::core::ffi::c_uchar,
     mut s: *const ::core::ffi::c_char,
     mut n: size_t,
@@ -1787,17 +1787,17 @@ unsafe extern "C" fn mb_convert_buf_result(
 }
 
 #[inline]
-unsafe extern "C" fn mb_convert_buf_free(mut buf: *mut mb_convert_buf) {
+unsafe fn mb_convert_buf_free(mut buf: *mut mb_convert_buf) {
     _efree((*buf).str_0 as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn mb_convert_buf_len(mut buf: *mut mb_convert_buf) -> size_t {
+unsafe fn mb_convert_buf_len(mut buf: *mut mb_convert_buf) -> size_t {
     return (*buf).out.offset_from(
         &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
     ) as ::core::ffi::c_long as size_t;
 }
 #[inline]
-unsafe extern "C" fn mb_convert_buf_reset(mut buf: *mut mb_convert_buf, mut len: size_t) {
+unsafe fn mb_convert_buf_reset(mut buf: *mut mb_convert_buf, mut len: size_t) {
     (*buf).out = (&raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char
         as *mut ::core::ffi::c_uchar)
         .offset(len as isize);
@@ -1996,7 +1996,7 @@ static mut mbstr_post_entries: [sapi_post_entry; 3] = [_sapi_post_entry {
     post_reader: None,
     post_handler: None,
 }; 3];
-unsafe extern "C" fn php_mb_get_encoding(
+unsafe fn php_mb_get_encoding(
     mut encoding_name: *mut zend_string,
     mut arg_num: uint32_t,
 ) -> *const mbfl_encoding {
@@ -2068,7 +2068,7 @@ unsafe extern "C" fn php_mb_get_encoding(
         return mbstring_globals.current_internal_encoding;
     };
 }
-unsafe extern "C" fn php_mb_get_encoding_or_pass(
+unsafe fn php_mb_get_encoding_or_pass(
     mut encoding_name: *const ::core::ffi::c_char,
     mut encoding_name_len: size_t,
 ) -> *const mbfl_encoding {
@@ -2083,7 +2083,7 @@ unsafe extern "C" fn php_mb_get_encoding_or_pass(
     }
     return mbfl_name2encoding_ex(encoding_name, encoding_name_len);
 }
-unsafe extern "C" fn count_commas(
+unsafe fn count_commas(
     mut p: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> size_t {
@@ -2102,7 +2102,7 @@ unsafe extern "C" fn count_commas(
     }
     return count;
 }
-unsafe extern "C" fn php_mb_parse_encoding_list(
+unsafe fn php_mb_parse_encoding_list(
     mut value: *const ::core::ffi::c_char,
     mut value_length: size_t,
     mut return_list: *mut *mut *const mbfl_encoding,
@@ -2236,7 +2236,7 @@ unsafe extern "C" fn php_mb_parse_encoding_list(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_mb_parse_encoding_array(
+unsafe fn php_mb_parse_encoding_array(
     mut target_hash: *mut HashTable,
     mut return_list: *mut *mut *const mbfl_encoding,
     mut return_size: *mut size_t,
@@ -2527,7 +2527,7 @@ static mut php_mb_zend_multibyte_functions: zend_multibyte_functions = {
         ),
     }
 };
-unsafe extern "C" fn _php_mb_compile_regex(
+unsafe fn _php_mb_compile_regex(
     mut pattern: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
     let mut retval: *mut pcre2_code_8 = ::core::ptr::null_mut::<pcre2_code_8>();
@@ -2559,7 +2559,7 @@ unsafe extern "C" fn _php_mb_compile_regex(
     }
     return retval as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn _php_mb_match_regex(
+unsafe fn _php_mb_match_regex(
     mut opaque: *mut ::core::ffi::c_void,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -2588,10 +2588,10 @@ unsafe extern "C" fn _php_mb_match_regex(
     php_pcre_free_match_data(match_data);
     return res;
 }
-unsafe extern "C" fn _php_mb_free_regex(mut opaque: *mut ::core::ffi::c_void) {
+unsafe fn _php_mb_free_regex(mut opaque: *mut ::core::ffi::c_void) {
     php_pcre2_code_free(opaque as *mut pcre2_code_8);
 }
-unsafe extern "C" fn php_mb_nls_get_default_detect_order_list(
+unsafe fn php_mb_nls_get_default_detect_order_list(
     mut lang: mbfl_no_language,
     mut plist: *mut *mut mbfl_no_encoding,
     mut plist_size: *mut size_t,
@@ -2618,7 +2618,7 @@ unsafe extern "C" fn php_mb_nls_get_default_detect_order_list(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_mb_rfc1867_substring_conf(
+unsafe fn php_mb_rfc1867_substring_conf(
     mut encoding: *const zend_encoding,
     mut start: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -2939,7 +2939,7 @@ unsafe extern "C" fn OnUpdate_mbstring_detect_order(
     mbstring_globals.detect_order_list_size = size;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn _php_mb_ini_mbstring_http_input_set(
+unsafe fn _php_mb_ini_mbstring_http_input_set(
     mut new_value: *const ::core::ffi::c_char,
     mut new_value_length: size_t,
 ) -> zend_result {
@@ -3017,7 +3017,7 @@ unsafe extern "C" fn OnUpdate_mbstring_http_input(
         (*new_value).len,
     ) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn _php_mb_ini_mbstring_http_output_set(
+unsafe fn _php_mb_ini_mbstring_http_output_set(
     mut new_value: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> zend_result {
@@ -3057,7 +3057,7 @@ unsafe extern "C" fn OnUpdate_mbstring_http_output(
         (*new_value).len,
     ) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn _php_mb_ini_mbstring_internal_encoding_set(
+unsafe fn _php_mb_ini_mbstring_internal_encoding_set(
     mut new_value: *const ::core::ffi::c_char,
     mut new_value_length: size_t,
 ) -> zend_result {
@@ -5114,7 +5114,7 @@ unsafe fn _mm_sum_epu8(v: __m128i) -> u32 {
 }
 
 #[cfg(target_arch = "x86_64")]
-unsafe extern "C" fn mb_fast_strlen_utf8(
+unsafe fn mb_fast_strlen_utf8(
     mut p: *mut ::core::ffi::c_uchar,
     mut len: size_t,
 ) -> size_t {
@@ -5160,7 +5160,7 @@ extern "C" fn mb_fast_strlen_utf8(p: *mut ::core::ffi::c_uchar, len: size_t) -> 
     let bytes = std::slice::from_raw_parts(p, len);
     bytes.iter().filter(|&&byte| byte & 0xc0 != 0x80).count()
 }
-unsafe extern "C" fn mb_get_strlen(
+unsafe fn mb_get_strlen(
     mut string: *mut zend_string,
     mut encoding: *const mbfl_encoding,
 ) -> size_t {
@@ -5306,7 +5306,7 @@ extern "C" fn php_mb_is_no_encoding_utf8(mut no_enc: mbfl_no_encoding) -> bool {
     return no_enc as ::core::ffi::c_int >= mbfl_no_encoding_utf8 as ::core::ffi::c_int
         && no_enc as ::core::ffi::c_int <= mbfl_no_encoding_utf8_sb as ::core::ffi::c_int;
 }
-unsafe extern "C" fn offset_to_pointer_utf8(
+unsafe fn offset_to_pointer_utf8(
     mut str: *mut ::core::ffi::c_uchar,
     mut end: *mut ::core::ffi::c_uchar,
     mut offset: ::core::ffi::c_long,
@@ -5347,7 +5347,7 @@ unsafe extern "C" fn offset_to_pointer_utf8(
         return pos_0;
     };
 }
-unsafe extern "C" fn pointer_to_offset_utf8(
+unsafe fn pointer_to_offset_utf8(
     mut start: *mut ::core::ffi::c_uchar,
     mut pos: *mut ::core::ffi::c_uchar,
 ) -> size_t {
@@ -5356,7 +5356,7 @@ unsafe extern "C" fn pointer_to_offset_utf8(
         pos.offset_from(start) as ::core::ffi::c_long as size_t,
     );
 }
-unsafe extern "C" fn mb_find_strpos(
+unsafe fn mb_find_strpos(
     mut haystack: *mut zend_string,
     mut needle: *mut zend_string,
     mut enc: *const mbfl_encoding,
@@ -5465,7 +5465,7 @@ unsafe extern "C" fn mb_find_strpos(
     }
     return result;
 }
-unsafe extern "C" fn handle_strpos_error(mut error: size_t) {
+unsafe fn handle_strpos_error(mut error: size_t) {
     match error {
         MBFL_ERROR_NOT_FOUND => {}
         MBFL_ERROR_ENCODING => {
@@ -6285,7 +6285,7 @@ pub unsafe extern "C" fn zif_mb_strripos(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-unsafe extern "C" fn mb_get_substr_slow(
+unsafe fn mb_get_substr_slow(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut in_len: size_t,
     mut from: size_t,
@@ -6341,7 +6341,7 @@ unsafe extern "C" fn mb_get_substr_slow(
     }
     return mb_convert_buf_result(&raw mut buf, enc);
 }
-unsafe extern "C" fn mb_get_substr(
+unsafe fn mb_get_substr(
     mut input: *mut zend_string,
     mut from: size_t,
     mut len: size_t,
@@ -6374,7 +6374,7 @@ pub const MB_STRSTR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MB_STRRCHR: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const MB_STRISTR: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const MB_STRRICHR: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-unsafe extern "C" fn php_mb_strstr_variants(
+unsafe fn php_mb_strstr_variants(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut variant: ::core::ffi::c_uint,
@@ -7461,7 +7461,7 @@ pub unsafe extern "C" fn zif_mb_strcut(
     );
     _efree((*ret).val as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn character_width(mut c: uint32_t) -> size_t {
+unsafe fn character_width(mut c: uint32_t) -> size_t {
     if c < FIRST_DOUBLEWIDTH_CODEPOINT as uint32_t {
         return 1 as size_t;
     }
@@ -7482,7 +7482,7 @@ unsafe extern "C" fn character_width(mut c: uint32_t) -> size_t {
     }
     return 1 as size_t;
 }
-unsafe extern "C" fn mb_get_strwidth(
+unsafe fn mb_get_strwidth(
     mut string: *mut zend_string,
     mut enc: *const mbfl_encoding,
 ) -> size_t {
@@ -7615,7 +7615,7 @@ pub unsafe extern "C" fn zif_mb_strwidth(
     (*__z_1).value.lval = mb_get_strwidth(string, enc) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn mb_trim_string(
+unsafe fn mb_trim_string(
     mut input: *mut zend_string,
     mut marker: *mut zend_string,
     mut enc: *const mbfl_encoding,
@@ -8138,7 +8138,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding(
     return php_mb_convert_encoding_ex(input, length, to_encoding, from_encoding);
 }
 #[inline(always)]
-unsafe extern "C" fn mb_check_stack_limit() -> bool {
+unsafe fn mb_check_stack_limit() -> bool {
     if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -8394,7 +8394,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
     }
     return output;
 }
-unsafe extern "C" fn remove_non_encodings_from_elist(
+unsafe fn remove_non_encodings_from_elist(
     mut elist: *mut *const mbfl_encoding,
     mut size: *mut size_t,
 ) {
@@ -8652,7 +8652,7 @@ pub unsafe extern "C" fn zif_mb_convert_encoding(
         _efree(from_encodings as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn mbstring_convert_case(
+unsafe fn mbstring_convert_case(
     mut case_mode: php_case_mode,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -9073,7 +9073,7 @@ pub unsafe extern "C" fn zif_mb_strtolower(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn php_mb_ulcfirst(
+unsafe fn php_mb_ulcfirst(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: php_case_mode,
@@ -9233,7 +9233,7 @@ pub unsafe extern "C" fn zif_mb_lcfirst(
 ) {
     php_mb_ulcfirst(execute_data, return_value, PHP_UNICODE_CASE_LOWER);
 }
-unsafe extern "C" fn is_trim_wchar(
+unsafe fn is_trim_wchar(
     mut w: uint32_t,
     mut ht: *const HashTable,
     mut default_chars: *const uint32_t,
@@ -9252,7 +9252,7 @@ unsafe extern "C" fn is_trim_wchar(
         return php_zend_type_core::value_is_nonzero(false_0);
     };
 }
-unsafe extern "C" fn trim_each_wchar(
+unsafe fn trim_each_wchar(
     mut str: *mut zend_string,
     mut what_ht: *const HashTable,
     mut default_chars: *const uint32_t,
@@ -9319,7 +9319,7 @@ unsafe extern "C" fn trim_each_wchar(
         enc,
     );
 }
-unsafe extern "C" fn mb_trim_default_chars(
+unsafe fn mb_trim_default_chars(
     mut str: *mut zend_string,
     mut mode: mb_trim_mode,
     mut enc: *const mbfl_encoding,
@@ -9412,7 +9412,7 @@ unsafe extern "C" fn mb_trim_default_chars(
     zend_hash_destroy(&raw mut what_ht);
     return retval;
 }
-unsafe extern "C" fn mb_trim_what_chars(
+unsafe fn mb_trim_what_chars(
     mut str: *mut zend_string,
     mut what: *mut zend_string,
     mut mode: mb_trim_mode,
@@ -9507,7 +9507,7 @@ unsafe extern "C" fn mb_trim_what_chars(
     zend_hash_destroy(&raw mut what_ht);
     return retval;
 }
-unsafe extern "C" fn php_do_mb_trim(
+unsafe fn php_do_mb_trim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: mb_trim_mode,
@@ -9694,7 +9694,7 @@ pub unsafe extern "C" fn zif_mb_rtrim(
 ) {
     php_do_mb_trim(execute_data, return_value, MB_RTRIM);
 }
-unsafe extern "C" fn duplicate_elist(
+unsafe fn duplicate_elist(
     mut elist: *mut *const mbfl_encoding,
     mut size: size_t,
 ) -> *mut *const mbfl_encoding {
@@ -9710,7 +9710,7 @@ unsafe extern "C" fn duplicate_elist(
     );
     return new_elist;
 }
-unsafe extern "C" fn estimate_demerits(mut w: uint32_t) -> ::core::ffi::c_uint {
+unsafe fn estimate_demerits(mut w: uint32_t) -> ::core::ffi::c_uint {
     if w > 0xffff as uint32_t {
         return 40 as ::core::ffi::c_uint;
     } else if w >= 0x21 as uint32_t && w <= 0x2f as uint32_t {
@@ -9725,7 +9725,7 @@ unsafe extern "C" fn estimate_demerits(mut w: uint32_t) -> ::core::ffi::c_uint {
         return 1 as ::core::ffi::c_uint;
     };
 }
-unsafe extern "C" fn init_candidate_array(
+unsafe fn init_candidate_array(
     mut array: *mut candidate,
     mut length: size_t,
     mut encodings: *mut *const mbfl_encoding,
@@ -9784,7 +9784,7 @@ unsafe extern "C" fn init_candidate_array(
     }
     return j;
 }
-unsafe extern "C" fn start_string(
+unsafe fn start_string(
     mut array: *mut candidate,
     mut length: size_t,
     mut in_0: *const ::core::ffi::c_uchar,
@@ -9838,7 +9838,7 @@ unsafe extern "C" fn start_string(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn count_demerits(
+unsafe fn count_demerits(
     mut array: *mut candidate,
     mut length: size_t,
     mut strict: bool,
@@ -10186,7 +10186,7 @@ pub unsafe extern "C" fn mb_guess_encoding_for_strings(
     }
     return result;
 }
-unsafe extern "C" fn mb_guess_encoding(
+unsafe fn mb_guess_encoding(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut in_len: size_t,
     mut elist: *mut *const mbfl_encoding,
@@ -10632,7 +10632,7 @@ pub unsafe extern "C" fn zif_mb_encoding_aliases(
         }
     }
 }
-unsafe extern "C" fn jp_kana_convert(
+unsafe fn jp_kana_convert(
     mut input: *mut zend_string,
     mut encoding: *const mbfl_encoding,
     mut mode: ::core::ffi::c_uint,
@@ -11032,7 +11032,7 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn mb_recursive_count_strings(mut var: *mut zval) -> uint64_t {
+unsafe fn mb_recursive_count_strings(mut var: *mut zval) -> uint64_t {
     let mut count: uint64_t = 0 as uint64_t;
     if (zval_get_type(var) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -11114,7 +11114,7 @@ unsafe extern "C" fn mb_recursive_count_strings(mut var: *mut zval) -> uint64_t 
     }
     return count;
 }
-unsafe extern "C" fn mb_recursive_find_strings(
+unsafe fn mb_recursive_find_strings(
     mut var: *mut zval,
     mut val_list: *mut *const ::core::ffi::c_uchar,
     mut len_list: *mut size_t,
@@ -11209,7 +11209,7 @@ unsafe extern "C" fn mb_recursive_find_strings(
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-unsafe extern "C" fn mb_recursive_convert_variable(
+unsafe fn mb_recursive_convert_variable(
     mut var: *mut zval,
     mut from_encoding: *const mbfl_encoding,
     mut to_encoding: *const mbfl_encoding,
@@ -11630,7 +11630,7 @@ pub unsafe extern "C" fn zif_mb_convert_variables(
     (*__z_1).value.str_0 = __s as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn make_conversion_map(
+unsafe fn make_conversion_map(
     mut target_hash: *mut HashTable,
     mut conversion_map_size: *mut size_t,
 ) -> *mut uint32_t {
@@ -11684,7 +11684,7 @@ unsafe extern "C" fn make_conversion_map(
     }
     return convmap;
 }
-unsafe extern "C" fn html_numeric_entity_convert(
+unsafe fn html_numeric_entity_convert(
     mut w: uint32_t,
     mut convmap: *mut uint32_t,
     mut conversion_map_size: size_t,
@@ -11705,7 +11705,7 @@ unsafe extern "C" fn html_numeric_entity_convert(
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-unsafe extern "C" fn html_numeric_entity_encode(
+unsafe fn html_numeric_entity_encode(
     mut input: *mut zend_string,
     mut encoding: *const mbfl_encoding,
     mut convmap: *mut uint32_t,
@@ -12022,7 +12022,7 @@ pub unsafe extern "C" fn zif_mb_encode_numericentity(
         }) as uint32_t;
     _efree(convmap as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn html_numeric_entity_deconvert(
+unsafe fn html_numeric_entity_deconvert(
     mut number: uint32_t,
     mut convmap: *mut uint32_t,
     mut conversion_map_size: size_t,
@@ -12047,7 +12047,7 @@ pub const DEC_ENTITY_MINLEN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const HEX_ENTITY_MINLEN: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const DEC_ENTITY_MAXLEN: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const HEX_ENTITY_MAXLEN: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
-unsafe extern "C" fn html_numeric_entity_decode(
+unsafe fn html_numeric_entity_decode(
     mut input: *mut zend_string,
     mut encoding: *const mbfl_encoding,
     mut convmap: *mut uint32_t,
@@ -12495,7 +12495,7 @@ pub unsafe extern "C" fn zif_mb_decode_numericentity(
 }
 pub const CRLF: [::core::ffi::c_char; 3] =
     { const __S: &[u8; 3] = b"\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn _php_mbstr_parse_mail_headers(
+unsafe fn _php_mbstr_parse_mail_headers(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -13966,7 +13966,7 @@ use php_zend_helpers::zend_call_stack_position;
 
 
 // zend_string owns a contiguous byte buffer of its declared length.
-unsafe extern "C" fn mb_fast_check_utf8(str: *mut zend_string) -> bool {
+unsafe fn mb_fast_check_utf8(str: *mut zend_string) -> bool {
     let bytes = std::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len);
     std::str::from_utf8(bytes).is_ok()
 }
@@ -13978,7 +13978,7 @@ pub const OVERLONG_3BYTE: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const SURROGATE: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const OVERLONG_4BYTE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const INVALID_CP: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
-unsafe extern "C" fn mb_check_str_encoding(
+unsafe fn mb_check_str_encoding(
     mut str: *mut zend_string,
     mut encoding: *const mbfl_encoding,
 ) -> bool {
@@ -14001,7 +14001,7 @@ unsafe extern "C" fn mb_check_str_encoding(
         );
     };
 }
-unsafe extern "C" fn php_mb_check_encoding_recursive(
+unsafe fn php_mb_check_encoding_recursive(
     mut vars: *mut HashTable,
     mut encoding: *const mbfl_encoding,
 ) -> bool {
@@ -14251,7 +14251,7 @@ pub unsafe extern "C" fn zif_mb_check_encoding(
     };
 }
 #[inline]
-unsafe extern "C" fn php_mb_ord(
+unsafe fn php_mb_ord(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut enc_name: *mut zend_string,
@@ -14411,7 +14411,7 @@ pub unsafe extern "C" fn zif_mb_ord(
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn php_mb_chr(
+unsafe fn php_mb_chr(
     mut cp: zend_long,
     mut enc_name: *mut zend_string,
     mut enc_name_arg_num: uint32_t,
@@ -15194,7 +15194,7 @@ pub unsafe extern "C" fn zif_mb_scrub(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn php_mb_populate_current_detect_order_list() {
+unsafe fn php_mb_populate_current_detect_order_list() {
     let mut entry: *mut *const mbfl_encoding = ::core::ptr::null_mut::<*const mbfl_encoding>();
     let mut nentries: size_t = 0;
     if php_zend_type_core::ptr_is_present(mbstring_globals.detect_order_list.is_null()) && php_zend_type_core::value_is_nonzero(mbstring_globals.detect_order_list_size)
@@ -15412,7 +15412,7 @@ static mut base64_table: [::core::ffi::c_uchar; 65] = [
     0x2f as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe extern "C" fn transfer_encoded_size(
+unsafe fn transfer_encoded_size(
     mut tmpbuf: *mut mb_convert_buf,
     mut base64: bool,
 ) -> size_t {
@@ -15444,7 +15444,7 @@ unsafe extern "C" fn transfer_encoded_size(
         return enc_size;
     };
 }
-unsafe extern "C" fn transfer_encode_mime_bytes(
+unsafe fn transfer_encode_mime_bytes(
     mut tmpbuf: *mut mb_convert_buf,
     mut outbuf: *mut mb_convert_buf,
     mut base64: bool,
@@ -15573,7 +15573,7 @@ unsafe extern "C" fn transfer_encode_mime_bytes(
     (*outbuf).limit = limit;
 }
 pub const MBSTRING_HEADER_ENC_WCHAR_BUFSIZE: ::core::ffi::c_int = 90 as ::core::ffi::c_int;
-unsafe extern "C" fn mb_mime_header_encode(
+unsafe fn mb_mime_header_encode(
     mut input: *mut zend_string,
     mut incode: *const mbfl_encoding,
     mut outcode: *const mbfl_encoding,
@@ -16721,7 +16721,7 @@ static mut qprint_map: [int8_t; 256] = [
     -(1 as ::core::ffi::c_int) as int8_t,
     -(1 as ::core::ffi::c_int) as int8_t,
 ];
-unsafe extern "C" fn mime_header_decode_encoded_word(
+unsafe fn mime_header_decode_encoded_word(
     mut p: *mut ::core::ffi::c_uchar,
     mut e: *mut ::core::ffi::c_uchar,
     mut outcode: *const mbfl_encoding,
@@ -16974,7 +16974,7 @@ unsafe extern "C" fn mime_header_decode_encoded_word(
     _efree(buf as *mut ::core::ffi::c_void);
     return e.offset(2 as ::core::ffi::c_int as isize);
 }
-unsafe extern "C" fn mb_mime_header_decode(
+unsafe fn mb_mime_header_decode(
     mut input: *mut zend_string,
     mut outcode: *const mbfl_encoding,
 ) -> *mut zend_string {

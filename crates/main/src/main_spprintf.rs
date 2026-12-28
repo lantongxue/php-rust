@@ -289,7 +289,7 @@ pub const S_NULL: [::core::ffi::c_char; 7] =
 pub const S_NULL_LEN: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const FLOAT_DIGITS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const NUM_BUF_SIZE: ::core::ffi::c_int = ZEND_DOUBLE_MAX_LENGTH;
-unsafe extern "C" fn xbuf_format_converter(
+unsafe fn xbuf_format_converter(
     mut xbuf: *mut ::core::ffi::c_void,
     mut is_char: bool,
     mut fmt: *const ::core::ffi::c_char,

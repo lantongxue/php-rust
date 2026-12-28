@@ -477,7 +477,7 @@ use php_zend_helpers::zend_string_init;
 use php_zend_helpers::zend_string_copy;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_separate(
+unsafe fn zend_string_separate(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {

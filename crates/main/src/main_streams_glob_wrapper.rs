@@ -383,7 +383,7 @@ pub unsafe extern "C" fn _php_glob_stream_get_pattern(
     };
 }
 #[inline]
-unsafe extern "C" fn php_glob_stream_get_result_count(
+unsafe fn php_glob_stream_get_result_count(
     mut pglob: *mut glob_s_t,
 ) -> ::core::ffi::c_int {
     return (if php_zend_type_core::value_is_nonzero((*pglob).open_basedir_used as ::core::ffi::c_int) {
@@ -410,7 +410,7 @@ pub unsafe extern "C" fn _php_glob_stream_get_count(
         return 0 as ::core::ffi::c_int;
     };
 }
-unsafe extern "C" fn php_glob_stream_path_split(
+unsafe fn php_glob_stream_path_split(
     mut pglob: *mut glob_s_t,
     mut path: *const ::core::ffi::c_char,
     mut get_path: ::core::ffi::c_int,

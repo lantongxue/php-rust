@@ -2768,7 +2768,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_shift_jis(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_decode_utf_16(
+unsafe fn lxb_encoding_decode_utf_16(
     mut ctx: *mut lxb_encoding_decode_t,
     mut is_be: bool,
     mut data: *mut *const lxb_char_t,
@@ -3386,7 +3386,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_utf_8(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_decode_gb18030_range(
+unsafe fn lxb_encoding_decode_gb18030_range(
     mut index: uint32_t,
 ) -> lxb_codepoint_t {
     let mut mid: size_t = 0;
@@ -5498,7 +5498,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_shift_jis_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_decode_utf_16_single(
+unsafe fn lxb_encoding_decode_utf_16_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut is_be: bool,
     mut data: *mut *const lxb_char_t,

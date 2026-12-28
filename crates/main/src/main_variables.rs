@@ -683,7 +683,7 @@ use php_zend_helpers::zend_hash_index_exists;
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_find_ex_ind(
+unsafe fn zend_hash_find_ex_ind(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
     mut known_hash: bool,
@@ -701,7 +701,7 @@ unsafe extern "C" fn zend_hash_find_ex_ind(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_str_update_ind(
+unsafe fn zend_symtable_str_update_ind(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -715,7 +715,7 @@ unsafe extern "C" fn zend_symtable_str_update_ind(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_str_del(
+unsafe fn zend_symtable_str_del(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -728,7 +728,7 @@ unsafe extern "C" fn zend_symtable_str_del(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_str_find(
+unsafe fn zend_symtable_str_find(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -741,7 +741,7 @@ unsafe extern "C" fn zend_symtable_str_find(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_symtable_str_exists(
+unsafe fn zend_symtable_str_exists(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -813,7 +813,7 @@ pub unsafe extern "C" fn php_register_variable_safe(
     php_register_variable_ex(var, &raw mut new_entry, track_vars_array);
 }
 #[inline(always)]
-unsafe extern "C" fn php_register_variable_quick(
+unsafe fn php_register_variable_quick(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut val: *mut zval,
@@ -838,7 +838,7 @@ pub unsafe extern "C" fn php_register_known_variable(
     symbol_table = (*track_vars_array).value.arr as *mut HashTable;
     php_register_variable_quick(var_name, var_name_len, value, symbol_table);
 }
-unsafe extern "C" fn php_is_forbidden_variable_name(
+unsafe fn php_is_forbidden_variable_name(
     mut mangled_name: *const ::core::ffi::c_char,
     mut mangled_name_len: size_t,
     mut pre_mangled_name: *const ::core::ffi::c_char,
@@ -1261,7 +1261,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
         _efree(var_orig as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn add_post_var(
+unsafe fn add_post_var(
     mut arr: *mut zval,
     mut var: *mut post_var_data_t,
     mut eof: bool,
@@ -1339,7 +1339,7 @@ unsafe extern "C" fn add_post_var(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn add_post_vars(
+unsafe fn add_post_vars(
     mut arr: *mut zval,
     mut vars: *mut post_var_data_t,
     mut eof: bool,
@@ -9870,7 +9870,7 @@ pub unsafe extern "C" fn php_default_treat_data(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn valid_environment_name(
+unsafe fn valid_environment_name(
     mut name: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -9888,7 +9888,7 @@ unsafe extern "C" fn valid_environment_name(
     return 1 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn import_environment_variable(
+unsafe fn import_environment_variable(
     mut ht: *mut HashTable,
     mut env: *mut ::core::ffi::c_char,
 ) {
@@ -10052,7 +10052,7 @@ pub unsafe extern "C" fn php_build_argv(
     zval_ptr_dtor_nogc(&raw mut arr);
 }
 #[inline]
-unsafe extern "C" fn php_register_server_variables() {
+unsafe fn php_register_server_variables() {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -10144,7 +10144,7 @@ unsafe extern "C" fn php_register_server_variables() {
         ht,
     );
 }
-unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mut HashTable) {
+unsafe fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mut HashTable) {
     let mut src_entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dest_entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -10425,7 +10425,7 @@ unsafe extern "C" fn php_auto_globals_create_files(mut name: *mut zend_string) -
     );
     return false_0 != 0;
 }
-unsafe extern "C" fn check_http_proxy(mut var_table: *mut HashTable) {
+unsafe fn check_http_proxy(mut var_table: *mut HashTable) {
     if zend_hash_str_exists(
         var_table,
         b"HTTP_PROXY\0" as *const u8 as *const ::core::ffi::c_char,

@@ -552,11 +552,11 @@ pub const ZEND_ACC_IMPLICIT_ABSTRACT_CLASS: ::core::ffi::c_int =
 pub const IS_CALLABLE_SUPPRESS_DEPRECATIONS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
+unsafe fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
     add_property_null_ex(arg, key, strlen(key));
 }
 #[inline(always)]
-unsafe extern "C" fn add_property_resource(
+unsafe fn add_property_resource(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut r: *mut zend_resource,
@@ -672,7 +672,7 @@ pub unsafe extern "C" fn zm_startup_user_streams(
     register_userspace_symbols(module_number);
     return SUCCESS;
 }
-unsafe extern "C" fn user_stream_create_object(
+unsafe fn user_stream_create_object(
     mut uwrap: *mut php_user_stream_wrapper,
     mut context: *mut php_stream_context,
     mut object: *mut zval,
@@ -1752,7 +1752,7 @@ unsafe extern "C" fn php_userstreamop_seek(
     (*stream).flags |= orig_no_fclose;
     return ret;
 }
-unsafe extern "C" fn statbuf_from_array(
+unsafe fn statbuf_from_array(
     mut array: *const HashTable,
     mut ssb: *mut php_stream_statbuf,
 ) {
@@ -1915,7 +1915,7 @@ unsafe extern "C" fn php_userstreamop_stat(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-unsafe extern "C" fn user_stream_set_check_liveliness(
+unsafe fn user_stream_set_check_liveliness(
     mut us: *const php_userstream_data_t,
 ) -> ::core::ffi::c_int {
     let mut retval: zval = _zval_struct {
@@ -1974,7 +1974,7 @@ unsafe extern "C" fn user_stream_set_check_liveliness(
         return PHP_STREAM_OPTION_RETURN_ERR;
     };
 }
-unsafe extern "C" fn user_stream_set_locking(
+unsafe fn user_stream_set_locking(
     mut us: *const php_userstream_data_t,
     mut value: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -2048,7 +2048,7 @@ unsafe extern "C" fn user_stream_set_locking(
     zval_ptr_dtor(&raw mut retval);
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
 }
-unsafe extern "C" fn user_stream_set_truncation(
+unsafe fn user_stream_set_truncation(
     mut us: *const php_userstream_data_t,
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
@@ -2153,7 +2153,7 @@ unsafe extern "C" fn user_stream_set_truncation(
         return PHP_STREAM_OPTION_RETURN_ERR;
     };
 }
-unsafe extern "C" fn user_stream_set_option(
+unsafe fn user_stream_set_option(
     mut us: *const php_userstream_data_t,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
@@ -3090,7 +3090,7 @@ pub const PHP_LOCK_SH: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_LOCK_EX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_LOCK_UN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const PHP_LOCK_NB: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-unsafe extern "C" fn register_userspace_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_userspace_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"STREAM_USE_PATH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),

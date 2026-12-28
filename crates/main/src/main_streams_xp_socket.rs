@@ -857,7 +857,7 @@ unsafe extern "C" fn php_sockop_write(
     }
     return didwrite;
 }
-unsafe extern "C" fn php_sock_stream_wait_for_data(
+unsafe fn php_sock_stream_wait_for_data(
     mut stream: *mut php_stream,
     mut sock: *mut php_netstream_data_t,
     mut has_buffered_data: bool,
@@ -1054,7 +1054,7 @@ unsafe extern "C" fn php_sockop_stat(
     return fstat((*sock).socket as ::core::ffi::c_int, &raw mut (*ssb).sb);
 }
 #[inline]
-unsafe extern "C" fn sock_sendto(
+unsafe fn sock_sendto(
     mut sock: *mut php_netstream_data_t,
     mut buf: *const ::core::ffi::c_char,
     mut buflen: size_t,
@@ -1091,7 +1091,7 @@ unsafe extern "C" fn sock_sendto(
     };
 }
 #[inline]
-unsafe extern "C" fn sock_recvfrom(
+unsafe fn sock_recvfrom(
     mut sock: *mut php_netstream_data_t,
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,
@@ -1528,7 +1528,7 @@ static mut php_stream_unixdg_socket_ops: php_stream_ops = {
     }
 };
 #[inline]
-unsafe extern "C" fn parse_unix_address(
+unsafe fn parse_unix_address(
     mut xparam: *mut php_stream_xport_param,
     mut unix_addr: *mut sockaddr_un,
 ) -> ::core::ffi::c_int {
@@ -1568,7 +1568,7 @@ unsafe extern "C" fn parse_unix_address(
     return 1 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn parse_port(
+unsafe fn parse_port(
     mut str: *const ::core::ffi::c_char,
     mut portno: *mut ::core::ffi::c_int,
 ) -> bool {
@@ -1584,7 +1584,7 @@ unsafe extern "C" fn parse_port(
     return true_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn parse_ip_address_ex(
+unsafe fn parse_ip_address_ex(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut portno: *mut ::core::ffi::c_int,
@@ -1675,7 +1675,7 @@ unsafe extern "C" fn parse_ip_address_ex(
     return host;
 }
 #[inline]
-unsafe extern "C" fn parse_ip_address(
+unsafe fn parse_ip_address(
     mut xparam: *mut php_stream_xport_param,
     mut portno: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
@@ -1688,7 +1688,7 @@ unsafe extern "C" fn parse_ip_address(
     );
 }
 #[inline]
-unsafe extern "C" fn php_tcp_sockop_bind(
+unsafe fn php_tcp_sockop_bind(
     mut stream: *mut php_stream,
     mut sock: *mut php_netstream_data_t,
     mut xparam: *mut php_stream_xport_param,
@@ -1845,7 +1845,7 @@ unsafe extern "C" fn php_tcp_sockop_bind(
     };
 }
 #[inline]
-unsafe extern "C" fn php_tcp_sockop_connect(
+unsafe fn php_tcp_sockop_connect(
     mut stream: *mut php_stream,
     mut sock: *mut php_netstream_data_t,
     mut xparam: *mut php_stream_xport_param,
@@ -2037,7 +2037,7 @@ unsafe extern "C" fn php_tcp_sockop_connect(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn php_tcp_sockop_accept(
+unsafe fn php_tcp_sockop_accept(
     mut stream: *mut php_stream,
     mut sock: *mut php_netstream_data_t,
     mut xparam: *mut php_stream_xport_param,

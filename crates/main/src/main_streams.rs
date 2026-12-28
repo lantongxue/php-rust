@@ -854,7 +854,7 @@ use php_zend_helpers::zend_hash_str_update_ptr;
 use php_zend_helpers::zend_hash_str_update_mem;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_find_ex_ptr(
+unsafe fn zend_hash_find_ex_ptr(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
     mut known_hash: bool,
@@ -927,7 +927,7 @@ pub unsafe extern "C" fn _php_stream_get_url_stream_wrappers_hash() -> *mut Hash
 pub extern "C" fn php_stream_get_url_stream_wrappers_hash_global() -> *mut HashTable {
     return &raw mut url_stream_wrappers_hash;
 }
-unsafe extern "C" fn forget_persistent_resource_id_numbers(
+unsafe fn forget_persistent_resource_id_numbers(
     mut el: *mut zval,
 ) -> ::core::ffi::c_int {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -1063,7 +1063,7 @@ pub unsafe extern "C" fn php_stream_escape_persistent_key(
         as ::core::ffi::c_long as size_t;
     return escaped;
 }
-unsafe extern "C" fn php_get_wrapper_errors_list(
+unsafe fn php_get_wrapper_errors_list(
     mut wrapper: *mut php_stream_wrapper,
 ) -> *mut zend_llist {
     if php_zend_type_core::ptr_is_absent(file_globals.wrapper_errors.is_null()) {
@@ -1076,7 +1076,7 @@ unsafe extern "C" fn php_get_wrapper_errors_list(
         ) as *mut zend_llist;
     };
 }
-unsafe extern "C" fn php_stream_display_wrapper_errors(
+unsafe fn php_stream_display_wrapper_errors(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut caption: *const ::core::ffi::c_char,
@@ -1230,7 +1230,7 @@ unsafe extern "C" fn php_stream_display_wrapper_errors(
         _efree(msg as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn php_stream_tidy_wrapper_error_log(mut wrapper: *mut php_stream_wrapper) {
+unsafe fn php_stream_tidy_wrapper_error_log(mut wrapper: *mut php_stream_wrapper) {
     if php_zend_type_core::ptr_is_present(wrapper.is_null()) && php_zend_type_core::ptr_is_present(file_globals.wrapper_errors.is_null()) {
         zend_hash_str_del(
             file_globals.wrapper_errors,
@@ -2461,7 +2461,7 @@ pub unsafe extern "C" fn _php_stream_get_line(
     }
     return bufstart;
 }
-unsafe extern "C" fn _php_stream_search_delim(
+unsafe fn _php_stream_search_delim(
     mut stream: *const php_stream,
     mut maxlen: size_t,
     mut skiplen: size_t,
@@ -2598,7 +2598,7 @@ pub unsafe extern "C" fn php_stream_get_record(
         '\0' as i32 as ::core::ffi::c_char;
     return ret_buf;
 }
-unsafe extern "C" fn _php_stream_write_buffer(
+unsafe fn _php_stream_write_buffer(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -2707,7 +2707,7 @@ unsafe extern "C" fn _php_stream_write_buffer(
     }
     return retval;
 }
-unsafe extern "C" fn _php_stream_write_filtered(
+unsafe fn _php_stream_write_filtered(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -3595,7 +3595,7 @@ pub unsafe extern "C" fn php_shutdown_stream_wrappers(mut module_number: ::core:
     zend_hash_destroy(php_stream_xport_get_hash());
 }
 #[inline]
-unsafe extern "C" fn php_stream_wrapper_scheme_validate(
+unsafe fn php_stream_wrapper_scheme_validate(
     mut protocol: *const ::core::ffi::c_char,
     mut protocol_len: size_t,
 ) -> zend_result {
@@ -3658,7 +3658,7 @@ pub unsafe extern "C" fn php_unregister_url_stream_wrapper(
         strlen(protocol),
     );
 }
-unsafe extern "C" fn clone_wrapper_hash() {
+unsafe fn clone_wrapper_hash() {
     file_globals.stream_wrappers = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()

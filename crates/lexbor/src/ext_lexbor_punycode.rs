@@ -159,7 +159,7 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 #[inline]
-unsafe extern "C" fn lxb_punycode_encode_realloc(
+unsafe fn lxb_punycode_encode_realloc(
     mut p: *mut lxb_char_t,
     mut buf: *mut *mut lxb_char_t,
     mut end: *mut *const lxb_char_t,
@@ -189,7 +189,7 @@ unsafe extern "C" fn lxb_punycode_encode_realloc(
     return tmp.offset(cur_size as isize);
 }
 #[inline]
-unsafe extern "C" fn lxb_punycode_decode_realloc(
+unsafe fn lxb_punycode_decode_realloc(
     mut p: *mut lxb_codepoint_t,
     mut buf: *mut *mut lxb_codepoint_t,
     mut end: *mut *const lxb_codepoint_t,
@@ -279,7 +279,7 @@ extern "C" fn lxb_punycode_adapt(
                 ),
         );
 }
-unsafe extern "C" fn lxb_punycode_encode_body(
+unsafe fn lxb_punycode_encode_body(
     mut cps: *const lxb_codepoint_t,
     mut cps_end: *const lxb_codepoint_t,
     mut p: *mut lxb_char_t,

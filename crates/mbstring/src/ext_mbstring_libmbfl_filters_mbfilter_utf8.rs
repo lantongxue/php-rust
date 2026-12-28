@@ -480,7 +480,7 @@ pub static mut mblen_table_utf8: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe extern "C" fn mbfilter_conv_map_tbl(
+unsafe fn mbfilter_conv_map_tbl(
     mut c: ::core::ffi::c_int,
     mut w: *mut ::core::ffi::c_int,
     mut n: ::core::ffi::c_uint,
@@ -501,7 +501,7 @@ unsafe extern "C" fn mbfilter_conv_map_tbl(
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-unsafe extern "C" fn mbfilter_conv_r_map_tbl(
+unsafe fn mbfilter_conv_r_map_tbl(
     mut c: ::core::ffi::c_int,
     mut w: *mut ::core::ffi::c_int,
     mut n: ::core::ffi::c_uint,
@@ -1008,7 +1008,7 @@ pub static mut vtbl_wchar_utf8_sb: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe extern "C" fn mbfl_filt_put_invalid_char(
+unsafe fn mbfl_filt_put_invalid_char(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     (*filter).cache = 0 as ::core::ffi::c_int;
@@ -2030,7 +2030,7 @@ static mut nflags_code_sb: [::core::ffi::c_int; 10] = [
     0x2b09 as ::core::ffi::c_int,
     0x2b03 as ::core::ffi::c_int,
 ];
-unsafe extern "C" fn mb_mobile_utf8_to_wchar(
+unsafe fn mb_mobile_utf8_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -2473,7 +2473,7 @@ unsafe extern "C" fn mb_utf8_kddi_a_to_wchar(
         7 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn mb_wchar_to_utf8_kddi(
+unsafe fn mb_wchar_to_utf8_kddi(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,

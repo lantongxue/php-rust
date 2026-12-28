@@ -409,7 +409,7 @@ static mut mbfl_encoding_ptr_list_after_hashing: [int8_t; 109] = [
     -(1 as ::core::ffi::c_int) as int8_t,
     65 as ::core::ffi::c_int as int8_t,
 ];
-unsafe extern "C" fn mbfl_name2encoding_perfect_hash(
+unsafe fn mbfl_name2encoding_perfect_hash(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_uint {

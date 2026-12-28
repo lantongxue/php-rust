@@ -45,7 +45,7 @@ pub const PHP_GETOPT_INVALID_ARG: ::core::ffi::c_int = -(2 as ::core::ffi::c_int
 pub const OPTERRCOLON: ::core::ffi::c_int = 1;
 pub const OPTERRNF: ::core::ffi::c_int = 2;
 pub const OPTERRARG: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe extern "C" fn php_opt_error(
+unsafe fn php_opt_error(
     mut argc: ::core::ffi::c_int,
     mut argv: *const *mut ::core::ffi::c_char,
     mut optint: ::core::ffi::c_int,

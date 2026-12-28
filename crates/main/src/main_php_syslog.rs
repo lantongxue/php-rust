@@ -366,7 +366,7 @@ unsafe extern "C" fn smart_string_appendc_ex(
 use php_zend_helpers::smart_string_appendl_ex;
 
 #[inline(always)]
-unsafe extern "C" fn smart_string_reset(mut str: *mut smart_string) {
+unsafe fn smart_string_reset(mut str: *mut smart_string) {
     (*str).len = 0 as size_t;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

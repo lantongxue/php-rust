@@ -131,7 +131,7 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const UINT16_MAX: ::core::ffi::c_int = 65535 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lexbor_shs_hash_get_static(
+unsafe fn lexbor_shs_hash_get_static(
     mut table: *const lexbor_shs_hash_t,
     table_size: size_t,
     key: uint32_t,
@@ -1989,7 +1989,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_shift_jis(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_encode_utf_16_write(
+unsafe fn lxb_encoding_encode_utf_16_write(
     mut ctx: *mut lxb_encoding_encode_t,
     mut is_be: bool,
     mut cp: lxb_codepoint_t,
@@ -2015,7 +2015,7 @@ unsafe extern "C" fn lxb_encoding_encode_utf_16_write(
         as lxb_char_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_encode_utf_16(
+unsafe fn lxb_encoding_encode_utf_16(
     mut ctx: *mut lxb_encoding_encode_t,
     mut is_be: bool,
     mut cps: *mut *const lxb_codepoint_t,
@@ -2158,7 +2158,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_utf_8(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_encode_gb18030_range(
+unsafe fn lxb_encoding_encode_gb18030_range(
     mut cp: lxb_codepoint_t,
 ) -> uint32_t {
     let mut mid: size_t = 0;
@@ -4053,7 +4053,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_shift_jis_single(
     return 2 as int8_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_encode_utf_16_write_single(
+unsafe fn lxb_encoding_encode_utf_16_write_single(
     mut is_be: bool,
     mut data: *mut *mut lxb_char_t,
     mut cp: lxb_codepoint_t,
@@ -4075,7 +4075,7 @@ unsafe extern "C" fn lxb_encoding_encode_utf_16_write_single(
     *fresh191 = (cp >> 8 as ::core::ffi::c_int) as lxb_char_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_encode_utf_16_single(
+unsafe fn lxb_encoding_encode_utf_16_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut is_be: bool,
     mut data: *mut *mut lxb_char_t,

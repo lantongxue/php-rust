@@ -1105,7 +1105,7 @@ unsafe extern "C" fn php_load_zend_extension_cb(mut arg: *mut ::core::ffi::c_voi
         _efree(libpath as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn append_ini_path(
+unsafe fn append_ini_path(
     mut php_ini_search_path: *mut ::core::ffi::c_char,
     mut search_path_size: size_t,
     mut path: *const ::core::ffi::c_char,

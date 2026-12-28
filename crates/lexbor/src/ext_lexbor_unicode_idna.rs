@@ -252,7 +252,7 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 #[inline]
-unsafe extern "C" fn lxb_unicode_flush_count_set(
+unsafe fn lxb_unicode_flush_count_set(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut count: size_t,
 ) {
@@ -367,7 +367,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_processing_cp(
         true_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_unicode_idna_processing_body(
+unsafe fn lxb_unicode_idna_processing_body(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const ::core::ffi::c_void,
     mut len: size_t,
@@ -582,7 +582,7 @@ unsafe extern "C" fn lxb_unicode_idna_norm_c_cb(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_unicode_idna_norm_c_send(
+unsafe fn lxb_unicode_idna_norm_c_send(
     mut cps: *const lxb_codepoint_t,
     mut p: *const lxb_codepoint_t,
     mut context: *mut lxb_unicode_idna_ctx_t,
@@ -695,7 +695,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_ascii_cp(
         true_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_unicode_idna_to_ascii_body(
+unsafe fn lxb_unicode_idna_to_ascii_body(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const ::core::ffi::c_void,
     mut length: size_t,
@@ -862,7 +862,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_validity_criteria_cp(
         true_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_unicode_idna_validity_criteria_h(
+unsafe fn lxb_unicode_idna_validity_criteria_h(
     mut data: *const ::core::ffi::c_void,
     mut length: size_t,
     mut flags: lxb_unicode_idna_flag_t,
@@ -1038,7 +1038,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_unicode_cp(
         true_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_unicode_idna_to_unicode_body(
+unsafe fn lxb_unicode_idna_to_unicode_body(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const ::core::ffi::c_void,
     mut length: size_t,

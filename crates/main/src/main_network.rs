@@ -815,7 +815,7 @@ pub unsafe extern "C" fn php_network_getaddresses(
     return n;
 }
 #[inline]
-unsafe extern "C" fn sub_times(mut a: timeval, mut b: timeval, mut result: *mut timeval) {
+unsafe fn sub_times(mut a: timeval, mut b: timeval, mut result: *mut timeval) {
     (*result).tv_usec = a.tv_usec - b.tv_usec;
     if (*result).tv_usec < 0 as ::core::ffi::c_long {
         a.tv_sec -= 1;
@@ -828,7 +828,7 @@ unsafe extern "C" fn sub_times(mut a: timeval, mut b: timeval, mut result: *mut 
     }
 }
 #[inline]
-unsafe extern "C" fn php_network_set_limit_time(
+unsafe fn php_network_set_limit_time(
     mut limit_time: *mut timeval,
     mut timeout: *mut timeval,
 ) {
@@ -1999,7 +1999,7 @@ pub unsafe extern "C" fn _php_emit_fd_setsize_warning(mut max_fd: ::core::ffi::c
         max_fd + 1024 as ::core::ffi::c_int & !(1023 as ::core::ffi::c_int),
     );
 }
-unsafe extern "C" fn gethostname_re(
+unsafe fn gethostname_re(
     mut host: *const ::core::ffi::c_char,
     mut hostbuf: *mut hostent,
     mut tmphstbuf: *mut *mut ::core::ffi::c_char,

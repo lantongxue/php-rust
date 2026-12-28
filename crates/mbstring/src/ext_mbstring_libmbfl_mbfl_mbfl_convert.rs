@@ -485,7 +485,7 @@ static mut mbfl_special_filter_list: [*const mbfl_convert_vtbl; 7] = {
         ::core::ptr::null::<mbfl_convert_vtbl>(),
     ]
 };
-unsafe extern "C" fn mbfl_convert_filter_init(
+unsafe fn mbfl_convert_filter_init(
     mut filter: *mut mbfl_convert_filter,
     mut from: *const mbfl_encoding,
     mut to: *const mbfl_encoding,
@@ -826,7 +826,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_strcat(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_output_hex(
+unsafe fn mbfl_filt_conv_output_hex(
     mut w: ::core::ffi::c_uint,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -1057,7 +1057,7 @@ pub unsafe extern "C" fn mb_fast_convert(
     *num_errors = buf.errors as ::core::ffi::c_uint;
     return mb_convert_buf_result(&raw mut buf, to);
 }
-unsafe extern "C" fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut uint32_t {
+unsafe fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut uint32_t {
     let mut nonzero: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut shift: ::core::ffi::c_int = 28 as ::core::ffi::c_int;
     while shift >= 0 as ::core::ffi::c_int {
@@ -1077,7 +1077,7 @@ unsafe extern "C" fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t)
     }
     return out;
 }
-unsafe extern "C" fn mb_illegal_marker(
+unsafe fn mb_illegal_marker(
     mut bad_cp: uint32_t,
     mut out: *mut uint32_t,
     mut err_mode: ::core::ffi::c_uint,

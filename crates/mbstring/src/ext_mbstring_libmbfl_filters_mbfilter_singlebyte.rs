@@ -158,7 +158,7 @@ use php_zend_helpers::mb_convert_buf_add;
 extern "C" fn coalesce(mut a: uint32_t, mut b: uint32_t) -> uint32_t {
     return if php_zend_type_core::value_is_nonzero(a) { a } else { b };
 }
-unsafe extern "C" fn mbfl_conv_singlebyte_table(
+unsafe fn mbfl_conv_singlebyte_table(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
     mut tbl_min: ::core::ffi::c_int,
@@ -203,7 +203,7 @@ unsafe extern "C" fn mbfl_conv_singlebyte_table(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_conv_reverselookup_table(
+unsafe fn mbfl_conv_reverselookup_table(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
     mut tbl_min: ::core::ffi::c_int,

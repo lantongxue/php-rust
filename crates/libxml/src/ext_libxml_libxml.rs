@@ -2025,7 +2025,7 @@ use php_zend_helpers::add_next_index_zval;
 use php_zend_helpers::add_property_long;
 
 #[inline(always)]
-unsafe extern "C" fn add_property_str(
+unsafe fn add_property_str(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut str: *mut zend_string,
@@ -2064,19 +2064,19 @@ use php_zend_helpers::zend_parse_arg_resource;
 use php_zend_helpers::zend_parse_arg_func;
 
 #[inline(always)]
-unsafe extern "C" fn zend_llist_get_first(
+unsafe fn zend_llist_get_first(
     mut l: *mut zend_llist,
 ) -> *mut ::core::ffi::c_void {
     return zend_llist_get_first_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
 }
 #[inline(always)]
-unsafe extern "C" fn zend_llist_get_last(
+unsafe fn zend_llist_get_last(
     mut l: *mut zend_llist,
 ) -> *mut ::core::ffi::c_void {
     return zend_llist_get_last_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
 }
 #[inline(always)]
-unsafe extern "C" fn zend_llist_get_next(
+unsafe fn zend_llist_get_next(
     mut l: *mut zend_llist,
 ) -> *mut ::core::ffi::c_void {
     return zend_llist_get_next_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
@@ -2261,7 +2261,7 @@ static mut php_libxml_default_document_handlers: php_libxml_document_handlers = 
         ),
     }
 };
-unsafe extern "C" fn php_libxml_set_old_ns_list(
+unsafe fn php_libxml_set_old_ns_list(
     mut doc: xmlDocPtr,
     mut first: xmlNsPtr,
     mut last: xmlNsPtr,
@@ -2306,7 +2306,7 @@ unsafe extern "C" fn php_libxml_unlink_entity(
         xmlHashRemoveEntry(table as xmlHashTablePtr, name, None);
     }
 }
-unsafe extern "C" fn php_libxml_unregister_node(mut nodep: xmlNodePtr) {
+unsafe fn php_libxml_unregister_node(mut nodep: xmlNodePtr) {
     let mut nodeptr: *mut php_libxml_node_ptr = (*nodep)._private
         as *mut php_libxml_node_ptr;
     if php_zend_type_core::ptr_is_present(nodeptr.is_null()) {
@@ -2325,7 +2325,7 @@ unsafe extern "C" fn php_libxml_unregister_node(mut nodep: xmlNodePtr) {
         }
     }
 }
-unsafe extern "C" fn php_libxml_unlink_entity_decl(mut entity: xmlEntityPtr) {
+unsafe fn php_libxml_unlink_entity_decl(mut entity: xmlEntityPtr) {
     let mut dtd: xmlDtdPtr = (*entity).parent as xmlDtdPtr;
     if php_zend_type_core::ptr_is_present(dtd.is_null()) {
         if xmlHashLookup((*dtd).entities as xmlHashTablePtr, (*entity).name)
@@ -2344,7 +2344,7 @@ unsafe extern "C" fn php_libxml_unlink_entity_decl(mut entity: xmlEntityPtr) {
         }
     }
 }
-unsafe extern "C" fn php_libxml_sync_entity_reference(
+unsafe fn php_libxml_sync_entity_reference(
     mut doc: xmlDocPtr,
     mut reference: xmlNodePtr,
 ) {
@@ -2360,7 +2360,7 @@ unsafe extern "C" fn php_libxml_sync_entity_reference(
         ::core::ptr::null_mut::<xmlChar>()
     };
 }
-unsafe extern "C" fn php_libxml_sync_entity_references(mut doc: xmlDocPtr) {
+unsafe fn php_libxml_sync_entity_references(mut doc: xmlDocPtr) {
     let mut node: xmlNodePtr = (*doc).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uint
@@ -2398,7 +2398,7 @@ unsafe extern "C" fn php_libxml_sync_entity_references(mut doc: xmlDocPtr) {
         node = (*node).next as xmlNodePtr;
     }
 }
-unsafe extern "C" fn php_libxml_node_free(mut node: xmlNodePtr) {
+unsafe fn php_libxml_node_free(mut node: xmlNodePtr) {
     if php_zend_type_core::ptr_is_present((*node)._private.is_null()) {
         let ref mut fresh2 = (*((*node)._private as *mut php_libxml_node_ptr)).node;
         *fresh2 = ::core::ptr::null_mut::<xmlNode>();
@@ -2722,7 +2722,7 @@ pub unsafe extern "C" fn php_libxml_get_stream_context() -> *mut php_stream_cont
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
 }
-unsafe extern "C" fn php_libxml_streams_IO_open_wrapper(
+unsafe fn php_libxml_streams_IO_open_wrapper(
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     read_only: bool,
@@ -2834,7 +2834,7 @@ unsafe extern "C" fn php_libxml_streams_IO_open_wrapper(
     }
     return ret_val as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn php_libxml_streams_IO_open_read_wrapper(
+unsafe fn php_libxml_streams_IO_open_read_wrapper(
     mut filename: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
     return php_libxml_streams_IO_open_wrapper(
@@ -2843,7 +2843,7 @@ unsafe extern "C" fn php_libxml_streams_IO_open_read_wrapper(
         true_0 != 0,
     );
 }
-unsafe extern "C" fn php_libxml_streams_IO_open_write_wrapper(
+unsafe fn php_libxml_streams_IO_open_write_wrapper(
     mut filename: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
     return php_libxml_streams_IO_open_wrapper(
@@ -2993,7 +2993,7 @@ unsafe extern "C" fn php_libxml_output_buffer_create_filename(
 unsafe extern "C" fn php_libxml_free_error(mut ptr: *mut ::core::ffi::c_void) {
     xmlResetError(ptr as xmlErrorPtr);
 }
-unsafe extern "C" fn php_list_set_error_structure(
+unsafe fn php_list_set_error_structure(
     mut error: *mut xmlError,
     mut msg: *const ::core::ffi::c_char,
     mut line: ::core::ffi::c_int,
@@ -3038,7 +3038,7 @@ unsafe extern "C" fn php_list_set_error_structure(
         );
     }
 }
-unsafe extern "C" fn php_libxml_ctx_error_level(
+unsafe fn php_libxml_ctx_error_level(
     mut level: ::core::ffi::c_int,
     mut ctx: *mut ::core::ffi::c_void,
     mut msg: *const ::core::ffi::c_char,
@@ -3095,7 +3095,7 @@ pub unsafe extern "C" fn php_libxml_issue_error(
         );
     };
 }
-unsafe extern "C" fn php_libxml_internal_error_handler_ex(
+unsafe fn php_libxml_internal_error_handler_ex(
     mut error_type: php_libxml_error_level,
     mut ctx: *mut ::core::ffi::c_void,
     mut msg: *const ::core::ffi::c_char,
@@ -3199,7 +3199,7 @@ pub unsafe extern "C" fn php_libxml_error_handler_va(
         column,
     );
 }
-unsafe extern "C" fn php_libxml_external_entity_loader(
+unsafe fn php_libxml_external_entity_loader(
     mut URL: *const ::core::ffi::c_char,
     mut ID: *const ::core::ffi::c_char,
     mut context: xmlParserCtxtPtr,
@@ -4046,7 +4046,7 @@ pub unsafe extern "C" fn zif_libxml_use_internal_errors(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_libxml_create_error_object(
+unsafe fn php_libxml_create_error_object(
     mut return_value: *mut zval,
     mut error: *const xmlError,
 ) {
@@ -5316,7 +5316,7 @@ pub static mut ext_functions: [zend_function_entry; 9] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 9];
-unsafe extern "C" fn register_libxml_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_libxml_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"LIBXML_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -5600,7 +5600,7 @@ unsafe extern "C" fn register_libxml_symbols(mut module_number: ::core::ffi::c_i
     *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
-unsafe extern "C" fn register_class_LibXMLError() -> *mut zend_class_entry {
+unsafe fn register_class_LibXMLError() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

@@ -402,7 +402,7 @@ unsafe extern "C" fn php_libxml_svg_stream_read(
     return _php_stream_read(context as *mut php_stream, buffer, len as size_t)
         as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_libxml_parse_dimension(
+unsafe fn php_libxml_parse_dimension(
     mut input: *const xmlChar,
     mut unit_position: *mut *const xmlChar,
 ) -> bool {
