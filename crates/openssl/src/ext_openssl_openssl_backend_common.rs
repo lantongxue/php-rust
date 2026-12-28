@@ -4996,13 +4996,8 @@ unsafe extern "C" fn php_openssl_set_aead_flags(mut mode: *mut php_openssl_ciphe
     (*mode).aead_set_tag_flag = EVP_CTRL_AEAD_SET_TAG;
     (*mode).aead_ivlen_flag = EVP_CTRL_AEAD_SET_IVLEN;
 }
-#[inline]
-unsafe extern "C" fn php_base64_encode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_encode_ex(str, len, 0 as zend_long);
-}
+use php_zend_helpers::php_base64_encode;
+
 #[inline]
 unsafe extern "C" fn php_base64_decode(
     mut str: *const ::core::ffi::c_uchar,

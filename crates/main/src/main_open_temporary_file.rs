@@ -570,13 +570,8 @@ pub unsafe extern "C" fn php_open_temporary_file(
     }
     return fp;
 }
-#[inline]
-unsafe extern "C" fn php_random_bytes_silent(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, false_0 != 0);
-}
+use php_zend_helpers::php_random_bytes_silent;
+
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_NOTICE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_long;
 pub const PATH_MAX: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;

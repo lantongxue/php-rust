@@ -963,49 +963,16 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_safe_address;
 
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address_guarded(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-) -> size_t {
-    let mut overflow: bool = false;
-    let mut ret: size_t = zend_safe_address(nmemb, size, offset, &raw mut overflow);
-    if overflow {
-        zend_error_noreturn(
-            E_ERROR,
-            b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0" as *const u8
-                as *const ::core::ffi::c_char,
-            nmemb,
-            size,
-            offset,
-        );
-    }
-    return ret;
-}
+use php_zend_helpers::zend_safe_address_guarded;
+
 use php_zend_helpers::zend_mempcpy;
 
 use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn zval_try_get_tmp_string(
-    mut op: *mut zval,
-    mut tmp: *mut *mut zend_string,
-) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
-        *tmp = ::core::ptr::null_mut::<zend_string>();
-        return ret;
-    } else {
-        *tmp = zval_try_get_string_func(op);
-        return *tmp;
-    };
-}
+use php_zend_helpers::zval_try_get_tmp_string;
+
 pub const PCRE2_ANCHORED: ::core::ffi::c_uint = 0x80000000 as ::core::ffi::c_uint;
 pub const PCRE2_NO_UTF_CHECK: ::core::ffi::c_uint = 0x40000000 as ::core::ffi::c_uint;
 pub const PCRE2_CASELESS: ::core::ffi::c_uint = 0x8 as ::core::ffi::c_uint;

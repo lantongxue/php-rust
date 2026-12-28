@@ -307,13 +307,8 @@ use php_zend_helpers::zend_parse_arg_str_or_long;
 
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline]
-unsafe extern "C" fn php_random_bytes_throw(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, true_0 != 0);
-}
+use php_zend_helpers::php_random_bytes_throw;
+
 #[inline]
 unsafe extern "C" fn php_random_uint128_hi(mut num: php_random_uint128_t) -> uint64_t {
     return (num >> 64 as ::core::ffi::c_int) as uint64_t;

@@ -550,19 +550,8 @@ use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_starts_with_cstr_ci(
-    mut str: *const zend_string,
-    mut prefix: *const ::core::ffi::c_char,
-    mut prefix_length: size_t,
-) -> bool {
-    return (*str).len >= prefix_length
-        && strncasecmp(
-            &raw const (*str).val as *const ::core::ffi::c_char,
-            prefix,
-            prefix_length,
-        ) == 0;
-}
+use php_zend_helpers::zend_string_starts_with_cstr_ci;
+
 use php_zend_helpers::_zend_handle_numeric_str;
 
 use php_zend_helpers::zend_symtable_update;

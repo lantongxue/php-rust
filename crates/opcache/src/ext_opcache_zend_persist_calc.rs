@@ -394,31 +394,23 @@ unsafe extern "C" fn zend_ast_size(mut children: uint32_t) -> size_t {
         (::core::mem::size_of::<*mut zend_ast>() as size_t).wrapping_mul(children as size_t),
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_is_special(mut ast: *const zend_ast) -> bool {
-    return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_SPECIAL_SHIFT & 1 as ::core::ffi::c_int
-        != 0;
-}
+use php_zend_helpers::zend_ast_is_special;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_is_decl(mut ast: *const zend_ast) -> bool {
     return php_zend_type_core::value_is_nonzero(zend_ast_is_special(ast) as ::core::ffi::c_int)
         && (*ast).kind as ::core::ffi::c_int >= ZEND_AST_FUNC_DECL as ::core::ffi::c_int;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_is_list(mut ast: *const zend_ast) -> bool {
-    return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_IS_LIST_SHIFT & 1 as ::core::ffi::c_int
-        != 0;
-}
+use php_zend_helpers::zend_ast_is_list;
+
 use php_zend_helpers::zend_ast_get_list;
 
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
     return ast as *mut zend_ast_op_array;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_num_children(mut ast: *const zend_ast) -> uint32_t {
-    return ((*ast).kind as ::core::ffi::c_int >> ZEND_AST_NUM_CHILDREN_SHIFT) as uint32_t;
-}
+use php_zend_helpers::zend_ast_get_num_children;
+
 pub const ZEND_DECLARE_ATTRIBUTED_CONST: ::core::ffi::c_int = 210 as ::core::ffi::c_int;
 use php_zend_helpers::zend_string_release_ex;
 

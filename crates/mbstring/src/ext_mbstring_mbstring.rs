@@ -1473,42 +1473,10 @@ use php_zend_helpers::zend_mempcpy;
 
 use php_zend_helpers::zend_tmp_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn zval_try_get_tmp_string(
-    mut op: *mut zval,
-    mut tmp: *mut *mut zend_string,
-) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
-        *tmp = ::core::ptr::null_mut::<zend_string>();
-        return ret;
-    } else {
-        *tmp = zval_try_get_string_func(op);
-        return *tmp;
-    };
-}
-#[inline]
-unsafe extern "C" fn zend_get_property_info_for_slot(
-    mut obj: *mut zend_object,
-    mut slot: *mut zval,
-) -> *mut zend_property_info {
-    if zend_object_is_lazy_proxy(obj) {
-        return zend_lazy_object_get_property_info_for_slot(obj, slot as *mut zval)
-            as *mut zend_property_info;
-    }
-    let mut table: *mut *mut zend_property_info =
-        (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
-    let mut prop_num: intptr_t =
-        slot.offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
-    if !(*table.offset(prop_num as isize)).is_null() {
-        return *table.offset(prop_num as isize);
-    } else {
-        return zend_get_property_info_for_slot_slow(obj, slot);
-    };
-}
+use php_zend_helpers::zval_try_get_tmp_string;
+
+use php_zend_helpers::zend_get_property_info_for_slot;
+
 #[inline]
 unsafe extern "C" fn zend_get_typed_property_info_for_slot(
     mut obj: *mut zend_object,

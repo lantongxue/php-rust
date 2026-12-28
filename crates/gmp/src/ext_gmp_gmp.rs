@@ -7859,13 +7859,8 @@ unsafe extern "C" fn php_gmp_object_from_zend_object(
     return (zobj as *mut ::core::ffi::c_char)
         .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut gmp_object;
 }
-#[inline]
-unsafe extern "C" fn php_random_bytes_silent(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, false_0 != 0);
-}
+use php_zend_helpers::php_random_bytes_silent;
+
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

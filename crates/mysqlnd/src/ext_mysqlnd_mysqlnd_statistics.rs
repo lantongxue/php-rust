@@ -197,26 +197,8 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int =
     IS_ARRAY | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 use php_zend_helpers::zend_safe_address;
 
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address_guarded(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-) -> size_t {
-    let mut overflow: bool = false;
-    let mut ret: size_t = zend_safe_address(nmemb, size, offset, &raw mut overflow);
-    if overflow {
-        zend_error_noreturn(
-            E_ERROR,
-            b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0" as *const u8
-                as *const ::core::ffi::c_char,
-            nmemb,
-            size,
-            offset,
-        );
-    }
-    return ret;
-}
+use php_zend_helpers::zend_safe_address_guarded;
+
 use php_zend_helpers::DBG_ENTER;
 
 #[no_mangle]

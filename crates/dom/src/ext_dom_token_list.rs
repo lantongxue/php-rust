@@ -622,15 +622,8 @@ use php_zend_helpers::zend_dval_to_lval;
 
 use php_zend_helpers::zend_is_long_compatible;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zend_long {
-    let mut l: zend_long = zend_dval_to_lval(d);
-    // pure-Rust line: warning condition in forbid php-zend-numeric-core.
-    if php_zend_numeric_core::dval_incompatible(d, l) {
-        zend_incompatible_double_to_long_error(d);
-    }
-    return l;
-}
+use php_zend_helpers::zend_dval_to_lval_safe;
+
 #[inline(always)]
 unsafe extern "C" fn php_libxml_invalidate_cache_tag(
     mut cache_tag: *mut php_libxml_cache_tag,

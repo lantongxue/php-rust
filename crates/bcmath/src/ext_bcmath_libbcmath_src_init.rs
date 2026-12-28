@@ -60,26 +60,8 @@ pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
 use php_zend_helpers::zend_safe_address;
 
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address_guarded(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-) -> size_t {
-    let mut overflow: bool = false;
-    let mut ret: size_t = zend_safe_address(nmemb, size, offset, &raw mut overflow);
-    if overflow {
-        zend_error_noreturn(
-            E_ERROR,
-            b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            nmemb,
-            size,
-            offset,
-        );
-    }
-    return ret;
-}
+use php_zend_helpers::zend_safe_address_guarded;
+
 pub const BC_ARENA_SIZE: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
 unsafe extern "C" fn _bc_new_num_nonzeroed_ex_internal(
     mut length: size_t,

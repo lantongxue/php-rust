@@ -568,24 +568,8 @@ use php_zend_helpers::zend_hash_str_exists;
 
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_ind(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut zval {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_str_find(ht, str, len);
-    return if php_zend_type_core::ptr_is_present(zv.is_null()) && zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
-        if zval_get_type((*zv).value.zv) as ::core::ffi::c_int != IS_UNDEF {
-            (*zv).value.zv
-        } else {
-            ::core::ptr::null_mut::<zval>()
-        }
-    } else {
-        zv
-    };
-}
+use php_zend_helpers::zend_hash_str_find_ind;
+
 use php_zend_helpers::zend_hash_str_update_ptr;
 
 use php_zend_helpers::zend_hash_str_update_mem;

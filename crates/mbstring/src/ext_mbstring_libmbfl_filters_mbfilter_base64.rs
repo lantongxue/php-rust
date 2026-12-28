@@ -151,26 +151,8 @@ pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 use php_zend_helpers::zend_safe_address;
 
-#[inline(always)]
-unsafe extern "C" fn zend_safe_address_guarded(
-    mut nmemb: size_t,
-    mut size: size_t,
-    mut offset: size_t,
-) -> size_t {
-    let mut overflow: bool = false;
-    let mut ret: size_t = zend_safe_address(nmemb, size, offset, &raw mut overflow);
-    if overflow {
-        zend_error_noreturn(
-            E_ERROR,
-            b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0" as *const u8
-                as *const ::core::ffi::c_char,
-            nmemb,
-            size,
-            offset,
-        );
-    }
-    return ret;
-}
+use php_zend_helpers::zend_safe_address_guarded;
+
 use php_zend_helpers::mb_convert_buf_ensure;
 
 use php_zend_helpers::mb_convert_buf_add2;

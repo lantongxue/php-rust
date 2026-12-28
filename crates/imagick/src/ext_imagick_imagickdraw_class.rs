@@ -1594,14 +1594,8 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int = IS_ARRAY
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 use php_zend_helpers::zend_gc_set_refcount;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_double(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut d: ::core::ffi::c_double,
-) {
-    add_assoc_double_ex(arg, key, strlen(key), d);
-}
+use php_zend_helpers::add_assoc_double;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

@@ -5744,13 +5744,8 @@ use php_zend_helpers::smart_str_appendc;
 pub const PHP_INI_USER: ::core::ffi::c_int = ZEND_INI_USER;
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const PHP_INI_STAGE_RUNTIME: ::core::ffi::c_int = ZEND_INI_STAGE_RUNTIME;
-#[inline]
-unsafe extern "C" fn php_base64_encode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut zend_string {
-    return php_base64_encode_ex(str, len, 0 as zend_long);
-}
+use php_zend_helpers::php_base64_encode;
+
 #[inline]
 unsafe extern "C" fn php_base64_decode(
     mut str: *const ::core::ffi::c_uchar,

@@ -755,11 +755,8 @@ unsafe extern "C" fn zend_symtable_str_exists(
 }
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    php_zend_numeric_core::dval_to_lval_silent(d)
-}
+use php_zend_helpers::zend_dval_to_lval_silent;
+
 pub const TRACK_VARS_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRACK_VARS_GET: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const TRACK_VARS_COOKIE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

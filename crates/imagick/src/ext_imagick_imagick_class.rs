@@ -2880,14 +2880,8 @@ use php_zend_helpers::zval_addref_p;
 
 use php_zend_helpers::add_assoc_long;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_double(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut d: ::core::ffi::c_double,
-) {
-    add_assoc_double_ex(arg, key, strlen(key), d);
-}
+use php_zend_helpers::add_assoc_double;
+
 use php_zend_helpers::add_assoc_string;
 
 use php_zend_helpers::add_assoc_stringl;

@@ -402,16 +402,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zval_addref_p;
 
-#[inline(always)]
-unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) {
-        return zend_lazy_object_get_properties(object);
-    }
-    if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
-        return rebuild_object_properties_internal(object);
-    }
-    return (*object).properties;
-}
+use php_zend_helpers::zend_std_get_properties_ex;
+
 pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zend_execute_data>()
     as ::core::ffi::c_ulong)
     .wrapping_add(::core::mem::size_of::<zval>() as ::core::ffi::c_ulong)
@@ -439,20 +431,10 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline]
-unsafe extern "C" fn php_random_bytes_throw(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, true_0 != 0);
-}
-#[inline]
-unsafe extern "C" fn php_random_bytes_silent(
-    mut bytes: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> zend_result {
-    return php_random_bytes(bytes, size, false_0 != 0);
-}
+use php_zend_helpers::php_random_bytes_throw;
+
+use php_zend_helpers::php_random_bytes_silent;
+
 #[inline]
 unsafe extern "C" fn php_random_engine_from_obj(
     mut object: *mut zend_object,

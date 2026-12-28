@@ -1111,16 +1111,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zval_addref_p;
 
-#[inline(always)]
-unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) {
-        return zend_lazy_object_get_properties(object);
-    }
-    if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
-        return rebuild_object_properties_internal(object);
-    }
-    return (*object).properties;
-}
+use php_zend_helpers::zend_std_get_properties_ex;
+
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ACC_PROTECTED: ::core::ffi::c_int =

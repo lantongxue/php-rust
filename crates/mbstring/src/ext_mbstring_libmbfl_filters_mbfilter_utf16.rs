@@ -210,10 +210,8 @@ pub struct __loadu_si256 {
 pub struct __storeu_si256 {
     pub __v: __m256i_u,
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ulong_ntz(mut num: zend_ulong) -> ::core::ffi::c_int {
-    return num.trailing_zeros() as i32;
-}
+use php_zend_helpers::zend_ulong_ntz;
+
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =

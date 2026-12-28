@@ -2059,23 +2059,8 @@ use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appendc;
 
-#[inline(always)]
-unsafe extern "C" fn smart_string_alloc(
-    mut str: *mut smart_string,
-    mut len: size_t,
-    mut persistent: bool,
-) -> size_t {
-    if php_zend_type_core::ptr_is_absent((*str).c.is_null())
-        || (len >= (*str).a.wrapping_sub((*str).len))
-    {
-        if persistent {
-            _smart_string_alloc_persistent(str, len);
-        } else {
-            _smart_string_alloc(str, len);
-        }
-    }
-    return (*str).len.wrapping_add(len);
-}
+use php_zend_helpers::smart_string_alloc;
+
 #[inline(always)]
 unsafe extern "C" fn smart_string_appendc_ex(
     mut dest: *mut smart_string,
@@ -2087,21 +2072,8 @@ unsafe extern "C" fn smart_string_appendc_ex(
         .c
         .offset((*dest).len.wrapping_sub(1 as size_t) as isize) = ch;
 }
-#[inline(always)]
-unsafe extern "C" fn smart_string_appendl_ex(
-    mut dest: *mut smart_string,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-) {
-    let mut new_len: size_t = smart_string_alloc(dest, len, persistent);
-    memcpy(
-        (*dest).c.offset((*dest).len as isize) as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    (*dest).len = new_len;
-}
+use php_zend_helpers::smart_string_appendl_ex;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

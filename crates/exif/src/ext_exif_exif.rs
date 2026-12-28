@@ -936,14 +936,8 @@ use php_zend_helpers::add_assoc_long;
 
 use php_zend_helpers::add_assoc_null;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_double(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut d: ::core::ffi::c_double,
-) {
-    add_assoc_double_ex(arg, key, strlen(key), d);
-}
+use php_zend_helpers::add_assoc_double;
+
 use php_zend_helpers::add_assoc_string;
 
 use php_zend_helpers::add_assoc_stringl;
@@ -1017,23 +1011,8 @@ unsafe extern "C" fn zend_hash_index_add_ptr(
     zv = zend_hash_index_add(ht, h, &raw mut tmp);
     return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_add_new_ptr(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
-}
+use php_zend_helpers::zend_hash_index_add_new_ptr;
+
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 pub const S_IFMT: ::core::ffi::c_int = __S_IFMT;

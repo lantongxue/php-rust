@@ -1185,16 +1185,8 @@ use php_zend_helpers::zval_addref_p;
 pub const ZEND_PROPERTY_ISSET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_PROPERTY_NOT_EMPTY: ::core::ffi::c_int = ZEND_ISEMPTY;
 pub const ZEND_PROPERTY_EXISTS: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) {
-        return zend_lazy_object_get_properties(object);
-    }
-    if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
-        return rebuild_object_properties_internal(object);
-    }
-    return (*object).properties;
-}
+use php_zend_helpers::zend_std_get_properties_ex;
+
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ACC_DEPRECATED: ::core::ffi::c_int =
@@ -1229,14 +1221,8 @@ use php_zend_helpers::add_assoc_long;
 
 use php_zend_helpers::add_assoc_bool;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_double(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut d: ::core::ffi::c_double,
-) {
-    add_assoc_double_ex(arg, key, strlen(key), d);
-}
+use php_zend_helpers::add_assoc_double;
+
 use php_zend_helpers::add_assoc_str;
 
 use php_zend_helpers::add_assoc_string;

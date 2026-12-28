@@ -4143,21 +4143,8 @@ unsafe extern "C" fn smart_string_0(mut str: *mut smart_string) {
         *(*str).c.offset((*str).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
 }
-#[inline(always)]
-unsafe extern "C" fn smart_string_appendl_ex(
-    mut dest: *mut smart_string,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut persistent: bool,
-) {
-    let mut new_len: size_t = smart_string_alloc(dest, len, persistent);
-    memcpy(
-        (*dest).c.offset((*dest).len as isize) as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    );
-    (*dest).len = new_len;
-}
+use php_zend_helpers::smart_string_appendl_ex;
+
 static mut arginfo_class_ImagickDraw_resetVectorGraphics: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {
