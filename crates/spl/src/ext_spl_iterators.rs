@@ -1204,7 +1204,7 @@ unsafe extern "C" fn spl_recursive_it_get_current_key(
     };
 }
 unsafe fn spl_can_catch_exception(mut flags: zend_long) -> bool {
-    return flags & CIT_CATCH_GET_CHILD as ::core::ffi::c_int as zend_long != 0
+    return crate::spl_core::cit_catch_get_child(flags)
         && !zend_is_unwind_exit(executor_globals.exception)
         && !zend_is_graceful_exit(executor_globals.exception);
 }
@@ -3223,28 +3223,7 @@ unsafe extern "C" fn spl_dual_it_get_method(
 }
 #[inline]
 extern "C" fn spl_cit_check_flags(mut flags: zend_long) -> zend_result {
-    let mut cnt: zend_long = 0 as zend_long;
-    cnt += (if flags & CIT_CALL_TOSTRING as ::core::ffi::c_int as zend_long != 0 {
-        1 as ::core::ffi::c_int
-    } else {
-        0 as ::core::ffi::c_int
-    }) as zend_long;
-    cnt += (if flags & CIT_TOSTRING_USE_KEY as ::core::ffi::c_int as zend_long != 0 {
-        1 as ::core::ffi::c_int
-    } else {
-        0 as ::core::ffi::c_int
-    }) as zend_long;
-    cnt += (if flags & CIT_TOSTRING_USE_CURRENT as ::core::ffi::c_int as zend_long != 0 {
-        1 as ::core::ffi::c_int
-    } else {
-        0 as ::core::ffi::c_int
-    }) as zend_long;
-    cnt += (if flags & CIT_TOSTRING_USE_INNER as ::core::ffi::c_int as zend_long != 0 {
-        1 as ::core::ffi::c_int
-    } else {
-        0 as ::core::ffi::c_int
-    }) as zend_long;
-    return (if cnt <= 1 as zend_long {
+    return (if crate::spl_core::cit_flags_valid(flags) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int

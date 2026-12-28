@@ -19,3 +19,4 @@ pub mod ext_spl_heap;
 pub mod ext_spl_iterators;
 pub mod ext_spl_observer;
 pub mod ext_spl_php_spl;
+pub mod spl_core;

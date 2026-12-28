@@ -1430,8 +1430,7 @@ unsafe fn spl_filesystem_dir_read(mut intern: *mut spl_filesystem_object) {
 }
 #[inline]
 unsafe fn spl_filesystem_is_dot(mut d_name: *const ::core::ffi::c_char) -> bool {
-    return strcmp(d_name, b".\0" as *const u8 as *const ::core::ffi::c_char) == 0
-        || strcmp(d_name, b"..\0" as *const u8 as *const ::core::ffi::c_char) == 0;
+    return crate::spl_core::is_dot(::core::ffi::CStr::from_ptr(d_name).to_bytes());
 }
 unsafe fn spl_filesystem_dir_open(
     mut intern: *mut spl_filesystem_object,
@@ -1915,8 +1914,7 @@ unsafe fn spl_filesystem_object_create_type(
 unsafe fn spl_filesystem_is_invalid_or_dot(
     mut d_name: *const ::core::ffi::c_char,
 ) -> bool {
-    return *d_name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\0' as i32
-        || php_zend_type_core::value_is_nonzero(spl_filesystem_is_dot(d_name) as ::core::ffi::c_int);
+    return crate::spl_core::is_invalid_or_dot(::core::ffi::CStr::from_ptr(d_name).to_bytes());
 }
 unsafe fn spl_filesystem_object_get_pathname(
     mut intern: *mut spl_filesystem_object,
