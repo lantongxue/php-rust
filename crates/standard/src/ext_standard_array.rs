@@ -2204,7 +2204,7 @@ extern "C" fn php_get_key_compare_func(
     mut sort_type: zend_long,
     mut reverse: ::core::ffi::c_int,
 ) -> bucket_compare_func_t {
-    match sort_type & !PHP_SORT_FLAG_CASE as zend_long {
+    match crate::array_core::sort_kind(sort_type) {
         1 => {
             if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
@@ -2300,7 +2300,7 @@ extern "C" fn php_get_data_compare_func(
     mut sort_type: zend_long,
     mut reverse: ::core::ffi::c_int,
 ) -> bucket_compare_func_t {
-    match sort_type & !PHP_SORT_FLAG_CASE as zend_long {
+    match crate::array_core::sort_kind(sort_type) {
         1 => {
             if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
@@ -2396,7 +2396,7 @@ extern "C" fn php_get_data_compare_func_unstable(
     mut sort_type: zend_long,
     mut reverse: ::core::ffi::c_int,
 ) -> bucket_compare_func_t {
-    match sort_type & !PHP_SORT_FLAG_CASE as zend_long {
+    match crate::array_core::sort_kind(sort_type) {
         1 => {
             if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(

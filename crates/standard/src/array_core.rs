@@ -76,9 +76,20 @@ pub fn pick_indices(
     Ok(picked)
 }
 
+/// Sort comparison kind from a SORT_* type: the SORT_FLAG_CASE
+/// bit (8) is stripped, 1 numeric / 2 string / 5 locale string /
+/// 6 natural keep their meaning, anything else (including
+/// SORT_REGULAR 0) falls back to regular comparison.
+pub fn sort_kind(sort_type: i64) -> i64 {
+    match sort_type & !8 {
+        1 | 2 | 5 | 6 => sort_type & !8,
+        _ => 0,
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{pick_indices, shuffle_indices, PickError};
+    use super::{pick_indices, shuffle_indices, sort_kind, PickError};
 
     #[test]
     fn sequence_and_bail() {
@@ -117,6 +128,19 @@ mod tests {
         assert_eq!(swaps, [(0, 4)]);
         // n_elems 1: loop body never draws
         assert!(shuffle_indices(1, |_| panic!(), || false, |_, _| panic!()));
+    }
+
+    #[test]
+    fn sort_kind_vectors() {
+        assert_eq!(sort_kind(0), 0);
+        assert_eq!(sort_kind(1), 1);
+        assert_eq!(sort_kind(2), 2);
+        assert_eq!(sort_kind(2 | 8), 2);
+        assert_eq!(sort_kind(5), 5);
+        assert_eq!(sort_kind(6 | 8), 6);
+        assert_eq!(sort_kind(8), 0);
+        assert_eq!(sort_kind(999), 0);
+        assert_eq!(sort_kind(-1), 0);
     }
 
     #[test]
