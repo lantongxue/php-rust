@@ -74,6 +74,36 @@ pub fn format_2n(number: i64, n: u32, chartable: &[u8], out: &mut [u8]) -> usize
     i
 }
 
+/// Argument-number specifier (``%N$``) must be positive;
+/// php_sprintf_getnumber already saturates at INT_MAX, so
+/// the "less than INT_MAX" half never binds separately.
+pub fn argnum_valid(argnum: i32) -> bool {
+    argnum > 0
+}
+
+/// Star width taken from an argument: 0..=INT_MAX.
+pub fn width_arg_valid(width: i64) -> bool {
+    (0..=i32::MAX as i64).contains(&width)
+}
+
+/// Literal width from the format string: getnumber returns
+/// -1 on overflow, which is the only negative possible.
+pub fn width_literal_valid(width: i32) -> bool {
+    width >= 0
+}
+
+/// Star precision taken from an argument: -1..=INT_MAX
+/// (-1 means "as if omitted" upstream).
+pub fn precision_arg_valid(precision: i64) -> bool {
+    (-1..=i32::MAX as i64).contains(&precision)
+}
+
+/// Literal precision from the format string: -1 overflow
+/// sentinel is rejected here, unlike the star form.
+pub fn precision_literal_valid(precision: i32) -> bool {
+    precision >= 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -100,5 +130,21 @@ mod tests {
         assert_eq!(s(&buf, i), b"101");
         let i = format_2n(0, 4, b"0123456789ABCDEF", &mut buf);
         assert_eq!(s(&buf, i), b"0");
+        assert!(!argnum_valid(0));
+        assert!(!argnum_valid(-1));
+        assert!(argnum_valid(1));
+        assert!(argnum_valid(i32::MAX));
+        assert!(!width_arg_valid(-1));
+        assert!(width_arg_valid(0));
+        assert!(width_arg_valid(i32::MAX as i64));
+        assert!(!width_arg_valid(i32::MAX as i64 + 1));
+        assert!(!width_literal_valid(-1));
+        assert!(width_literal_valid(0));
+        assert!(!precision_arg_valid(-2));
+        assert!(precision_arg_valid(-1));
+        assert!(precision_arg_valid(i32::MAX as i64));
+        assert!(!precision_arg_valid(i32::MAX as i64 + 1));
+        assert!(!precision_literal_valid(-1));
+        assert!(precision_literal_valid(0));
     }
 }

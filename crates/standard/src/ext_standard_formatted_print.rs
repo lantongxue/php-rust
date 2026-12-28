@@ -1011,7 +1011,7 @@ pub unsafe extern "C" fn php_sprintf_get_argnum(
         return ARG_NUM_NEXT;
     }
     let mut argnum: ::core::ffi::c_int = php_sprintf_getnumber(format, format_len);
-    if argnum <= 0 as ::core::ffi::c_int {
+    if !crate::sprintf_core::argnum_valid(argnum) {
         zend_value_error(
             b"Argument number specifier must be greater than zero and less than %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1174,9 +1174,7 @@ unsafe fn php_formatted_print(
                                 );
                                 current_block = 16132136489201674194;
                                 break;
-                            } else if php_zend_type_core::value_is_negative((*tmp).value.lval)
-                                || (*tmp).value.lval > INT_MAX as zend_long
-                            {
+                            } else if !crate::sprintf_core::width_arg_valid((*tmp).value.lval) {
                                 zend_value_error(
                                     b"Width must be between 0 and %d\0" as *const u8
                                         as *const ::core::ffi::c_char,
@@ -1197,7 +1195,7 @@ unsafe fn php_formatted_print(
                         != 0
                     {
                         width = php_sprintf_getnumber(&raw mut format, &raw mut format_len);
-                        if width < 0 as ::core::ffi::c_int {
+                        if !crate::sprintf_core::width_literal_valid(width) {
                             zend_value_error(
                                 b"Width must be between 0 and %d\0" as *const u8
                                     as *const ::core::ffi::c_char,
@@ -1252,10 +1250,9 @@ unsafe fn php_formatted_print(
                                     );
                                     current_block = 16132136489201674194;
                                     break;
-                                } else if (*tmp).value.lval
-                                    < -(1 as ::core::ffi::c_int) as zend_long
-                                    || (*tmp).value.lval > INT_MAX as zend_long
-                                {
+                                } else if !crate::sprintf_core::precision_arg_valid(
+                                    (*tmp).value.lval,
+                                ) {
                                     zend_value_error(
                                         b"Precision must be between -1 and %d\0" as *const u8
                                             as *const ::core::ffi::c_char,
@@ -1277,7 +1274,7 @@ unsafe fn php_formatted_print(
                             != 0
                         {
                             precision = php_sprintf_getnumber(&raw mut format, &raw mut format_len);
-                            if precision < 0 as ::core::ffi::c_int {
+                            if !crate::sprintf_core::precision_literal_valid(precision) {
                                 zend_value_error(
                                     b"Precision must be between 0 and %d\0" as *const u8
                                         as *const ::core::ffi::c_char,
