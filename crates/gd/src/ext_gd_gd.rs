@@ -4761,7 +4761,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -4770,7 +4770,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -4779,7 +4779,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -4788,7 +4788,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(alpha) || alpha > gdAlphaMax as zend_long {
+    if !crate::gd_core::alpha_component_valid(alpha) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5041,7 +5041,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5050,7 +5050,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5059,7 +5059,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5068,7 +5068,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(alpha) || alpha > gdAlphaMax as zend_long {
+    if !crate::gd_core::alpha_component_valid(alpha) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5316,7 +5316,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5325,7 +5325,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5334,7 +5334,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5343,7 +5343,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(alpha) || alpha > gdAlphaMax as zend_long {
+    if !crate::gd_core::alpha_component_valid(alpha) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5591,7 +5591,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5600,7 +5600,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5609,7 +5609,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -5618,7 +5618,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(alpha) || alpha > gdAlphaMax as zend_long {
+    if !crate::gd_core::alpha_component_valid(alpha) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -8555,7 +8555,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -8564,7 +8564,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -8573,7 +8573,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9121,7 +9121,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9130,7 +9130,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9139,7 +9139,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9350,7 +9350,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9359,7 +9359,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9368,7 +9368,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9719,7 +9719,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9728,7 +9728,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9737,7 +9737,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9948,7 +9948,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9957,7 +9957,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -9966,7 +9966,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -10251,7 +10251,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_negative(red) || red > gdRedMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(red) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -10260,7 +10260,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(green) || green > gdGreenMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(green) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -10269,7 +10269,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(blue) || blue > gdBlueMax as zend_long {
+    if !crate::gd_core::rgb_component_valid(blue) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8
@@ -10278,7 +10278,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(alpha) || alpha > gdAlphaMax as zend_long {
+    if !crate::gd_core::alpha_component_valid(alpha) {
         zend_argument_value_error(
             6 as uint32_t,
             b"must be between 0 and %d (inclusive)\0" as *const u8

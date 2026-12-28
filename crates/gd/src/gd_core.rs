@@ -41,6 +41,17 @@ pub fn supported_image_types() -> i32 {
     1 | 2 | 4 | 8 | 16 | 32 | 64 | 128
 }
 
+/// RGB color component range 0..=gdRedMax/gdGreenMax/
+/// gdBlueMax (255).
+pub fn rgb_component_valid(value: i64) -> bool {
+    (0..=255).contains(&value)
+}
+
+/// Alpha component range 0..=gdAlphaMax (127).
+pub fn alpha_component_valid(value: i64) -> bool {
+    (0..=127).contains(&value)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -64,5 +75,13 @@ mod tests {
         assert_eq!(signature_image_type(b"\0wbmpdata123"), -2);
         assert_eq!(signature_image_type(b""), -1);
         assert_eq!(supported_image_types(), 255);
+        assert!(!rgb_component_valid(-1));
+        assert!(rgb_component_valid(0));
+        assert!(rgb_component_valid(255));
+        assert!(!rgb_component_valid(256));
+        assert!(!alpha_component_valid(-1));
+        assert!(alpha_component_valid(0));
+        assert!(alpha_component_valid(127));
+        assert!(!alpha_component_valid(128));
     }
 }
