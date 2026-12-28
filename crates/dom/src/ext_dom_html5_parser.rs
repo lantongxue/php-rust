@@ -1796,14 +1796,10 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
 extern "C" fn dom_translate_quirks_mode(
     mut quirks_mode: lxb_dom_document_cmode_t,
 ) -> php_libxml_quirks_mode {
-    match quirks_mode as ::core::ffi::c_uint {
-        0 => return PHP_LIBXML_NO_QUIRKS,
-        2 => return PHP_LIBXML_LIMITED_QUIRKS,
-        1 => return PHP_LIBXML_QUIRKS,
-        _ => {
-            unreachable!();
-        }
-    };
+    match crate::dom_core::translate_quirks_mode(quirks_mode as ::core::ffi::c_uint) {
+        Some(v) => return v as php_libxml_quirks_mode,
+        None => unreachable!(),
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_libxml2_bridge_copy_observations(

@@ -2329,11 +2329,8 @@ unsafe extern "C" fn check_options_validity(
     mut arg_num: uint32_t,
     mut options: zend_long,
 ) -> bool {
-    let VALID_OPTIONS: zend_long = ((HTML_PARSE_NOERROR as ::core::ffi::c_int
-        | HTML_PARSE_COMPACT as ::core::ffi::c_int
-        | HTML_PARSE_NOIMPLIED as ::core::ffi::c_int) as ::core::ffi::c_uint
-        | DOM_HTML_NO_DEFAULT_NS) as zend_long;
-    if options & !VALID_OPTIONS != 0 as zend_long {
+    let VALID_OPTIONS: zend_long = crate::dom_core::HTML_VALID_OPTIONS as zend_long;
+    if !crate::dom_core::options_valid(options as i64, VALID_OPTIONS as i64) {
         zend_argument_value_error(
             arg_num,
             b"contains invalid flags (allowed flags: LIBXML_NOERROR, LIBXML_COMPACT, LIBXML_HTML_NOIMPLIED, Dom\\HTML_NO_DEFAULT_NS)\0"

@@ -8,6 +8,7 @@
 //! modules so existing paths keep working and main-line merges
 //! stay small.
 
+pub mod dom_core;
 pub mod ext_dom_attr;
 pub mod ext_dom_cdatasection;
 pub mod ext_dom_characterdata;

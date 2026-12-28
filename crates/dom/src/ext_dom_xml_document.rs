@@ -648,20 +648,8 @@ unsafe extern "C" fn check_options_validity(
     mut arg_num: uint32_t,
     mut options: zend_long,
 ) -> bool {
-    let VALID_OPTIONS: zend_long = (XML_PARSE_RECOVER as ::core::ffi::c_int
-        | XML_PARSE_NOENT as ::core::ffi::c_int | XML_PARSE_DTDLOAD as ::core::ffi::c_int
-        | XML_PARSE_DTDATTR as ::core::ffi::c_int
-        | XML_PARSE_DTDVALID as ::core::ffi::c_int
-        | XML_PARSE_NOERROR as ::core::ffi::c_int
-        | XML_PARSE_NOWARNING as ::core::ffi::c_int
-        | XML_PARSE_NOBLANKS as ::core::ffi::c_int
-        | XML_PARSE_XINCLUDE as ::core::ffi::c_int
-        | XML_PARSE_NSCLEAN as ::core::ffi::c_int
-        | XML_PARSE_NOCDATA as ::core::ffi::c_int | XML_PARSE_NONET as ::core::ffi::c_int
-        | XML_PARSE_PEDANTIC as ::core::ffi::c_int
-        | XML_PARSE_COMPACT as ::core::ffi::c_int | XML_PARSE_HUGE as ::core::ffi::c_int
-        | XML_PARSE_BIG_LINES as ::core::ffi::c_int) as zend_long;
-    if options & !VALID_OPTIONS != 0 as zend_long {
+    let VALID_OPTIONS: zend_long = crate::dom_core::XML_VALID_OPTIONS as zend_long;
+    if !crate::dom_core::options_valid(options as i64, VALID_OPTIONS as i64) {
         zend_argument_value_error(
             arg_num,
             b"contains invalid flags (allowed flags: LIBXML_RECOVER, LIBXML_NOENT, LIBXML_DTDLOAD, LIBXML_DTDATTR, LIBXML_DTDVALID, LIBXML_NOERROR, LIBXML_NOWARNING, LIBXML_NOBLANKS, LIBXML_XINCLUDE, LIBXML_NSCLEAN, LIBXML_NOCDATA, LIBXML_NONET, LIBXML_PEDANTIC, LIBXML_COMPACT, LIBXML_PARSEHUGE, LIBXML_BIGLINES)\0"
