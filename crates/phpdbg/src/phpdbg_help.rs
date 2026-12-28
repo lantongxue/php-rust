@@ -436,7 +436,7 @@ pub static mut phpdbg_help_commands: [phpdbg_command_t; 6] = [_phpdbg_command_t 
     parent: ::core::ptr::null::<phpdbg_command_t>(),
     flags: false,
 }; 6];
-unsafe extern "C" fn pretty_print(mut text: *const ::core::ffi::c_char) {
+unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
     let mut new: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -679,7 +679,7 @@ pub unsafe extern "C" fn summary_print(cmd: *const phpdbg_command_t) {
     pretty_print(summary);
     _efree(summary as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn get_help(
+unsafe fn get_help(
     key: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
     let mut p: *const phpdbg_help_text_t = ::core::ptr::null::<phpdbg_help_text_t>();
@@ -692,7 +692,7 @@ unsafe extern "C" fn get_help(
     }
     return b"\0" as *const u8 as *const ::core::ffi::c_char;
 }
-unsafe extern "C" fn get_command(
+unsafe fn get_command(
     mut key: *const ::core::ffi::c_char,
     mut len: size_t,
     mut command: *mut *const phpdbg_command_t,

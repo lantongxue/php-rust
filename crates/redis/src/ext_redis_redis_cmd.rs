@@ -419,7 +419,7 @@ use php_zend_helpers::smart_str_appendl_ex;
 use php_zend_helpers::smart_str_append_unsigned_ex;
 
 #[inline(always)]
-unsafe extern "C" fn smart_str_append_unsigned(
+unsafe fn smart_str_append_unsigned(
     mut dest: *mut smart_str,
     mut num: zend_ulong,
 ) {
@@ -452,7 +452,7 @@ use php_zend_helpers::smart_string_free_ex;
 use php_zend_helpers::smart_string_0;
 
 #[inline(always)]
-unsafe extern "C" fn smart_string_appendc_ex(
+unsafe fn smart_string_appendc_ex(
     mut dest: *mut smart_string,
     mut ch: ::core::ffi::c_char,
     mut persistent: bool,
@@ -463,7 +463,7 @@ unsafe extern "C" fn smart_string_appendc_ex(
 use php_zend_helpers::smart_string_appendl_ex;
 
 #[inline(always)]
-unsafe extern "C" fn smart_string_append_unsigned_ex(
+unsafe fn smart_string_append_unsigned_ex(
     mut dest: *mut smart_string,
     mut num: zend_ulong,
     mut persistent: bool,
@@ -490,7 +490,7 @@ unsafe extern "C" fn smart_string_append_unsigned_ex(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn smart_string_reset(mut str: *mut smart_string) {
+unsafe fn smart_string_reset(mut str: *mut smart_string) {
     (*str).len = 0 as size_t;
 }
 #[inline(always)]
@@ -509,12 +509,12 @@ static mut bulk_header: [RespHeader; 33] = [RespHeader {
     len: 0,
 }; 33];
 #[inline(always)]
-unsafe extern "C" fn bulk_header_get(mut n: size_t) -> *const RespHeader {
+unsafe fn bulk_header_get(mut n: size_t) -> *const RespHeader {
     return (&raw const bulk_header as *const RespHeader).offset(n as isize)
         as *const RespHeader;
 }
 #[inline]
-unsafe extern "C" fn print_u64_to_buf(
+unsafe fn print_u64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut n: uint64_t,
 ) -> *mut ::core::ffi::c_char {
@@ -530,13 +530,13 @@ unsafe extern "C" fn print_u64_to_buf(
     return buf;
 }
 #[inline]
-unsafe extern "C" fn print_u32_to_buf(
+unsafe fn print_u32_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut n: uint32_t,
 ) -> *mut ::core::ffi::c_char {
     return print_u64_to_buf(buf, n as uint64_t);
 }
-unsafe extern "C" fn redis_cmd_alloc(mut redis_sock: *mut RedisSock) -> *mut RedisCmd {
+unsafe fn redis_cmd_alloc(mut redis_sock: *mut RedisSock) -> *mut RedisCmd {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     cmd = _ecalloc(1 as size_t, ::core::mem::size_of::<RedisCmd>() as size_t)
         as *mut RedisCmd;
@@ -605,7 +605,7 @@ pub unsafe extern "C" fn redis_cmd_free_ex(
     }
     _efree(cmd as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn redis_cmd_finalize(mut cmd: *mut RedisCmd) {
+unsafe fn redis_cmd_finalize(mut cmd: *mut RedisCmd) {
     let mut eptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -703,7 +703,7 @@ pub unsafe extern "C" fn redis_cmd_cat_arrkey(
     };
 }
 #[inline]
-unsafe extern "C" fn update_slot(
+unsafe fn update_slot(
     mut cmd: *mut RedisCmd,
     mut key: *const ::core::ffi::c_char,
     mut keylen: size_t,
@@ -1032,7 +1032,7 @@ pub unsafe extern "C" fn redis_cmd_cat_zval(mut cmd: *mut RedisCmd, mut zv: *mut
         _efree(str as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn redis_cmd_vfmt(
+unsafe fn redis_cmd_vfmt(
     mut redis_sock: *mut RedisSock,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,

@@ -545,7 +545,7 @@ unsafe extern "C" fn php_random_randomizer_from_obj(
 use php_zend_helpers::zend_enum_fetch_case_name;
 
 #[inline]
-unsafe extern "C" fn randomizer_common_init(
+unsafe fn randomizer_common_init(
     mut randomizer: *mut php_random_randomizer,
     mut engine_object: *mut zend_object,
 ) {

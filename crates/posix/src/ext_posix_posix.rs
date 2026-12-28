@@ -2245,7 +2245,7 @@ pub unsafe extern "C" fn zif_posix_ctermid(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn php_posix_stream_get_fd(
+unsafe fn php_posix_stream_get_fd(
     mut zfp: *mut zval,
     mut ret: *mut zend_long,
 ) -> zend_result {
@@ -2904,7 +2904,7 @@ pub unsafe extern "C" fn zif_posix_mknod(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_posix_group_to_array(
+unsafe fn php_posix_group_to_array(
     mut g: *mut group,
     mut array_group: *mut zval,
 ) {
@@ -3464,7 +3464,7 @@ pub unsafe extern "C" fn zif_posix_getgrgid(
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     php_posix_group_to_array(g, return_value);
 }
-unsafe extern "C" fn php_posix_passwd_to_array(
+unsafe fn php_posix_passwd_to_array(
     mut pw: *mut passwd,
     mut return_value: *mut zval,
 ) {
@@ -3735,7 +3735,7 @@ pub unsafe extern "C" fn zif_posix_getpwuid(
     php_posix_passwd_to_array(pw, return_value);
 }
 pub const UNLIMITED_STRING: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"unlimited\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn posix_addlimit(
+unsafe fn posix_addlimit(
     mut limit: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
     mut return_value: *mut zval,
@@ -5048,7 +5048,7 @@ pub static mut ext_functions: [zend_function_entry; 42] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 42];
-unsafe extern "C" fn register_posix_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_posix_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"POSIX_F_OK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)

@@ -455,7 +455,7 @@ pub unsafe extern "C" fn phpdbg_mixed_read(
     }
     return ret;
 }
-unsafe extern "C" fn phpdbg_output_pager(
+unsafe fn phpdbg_output_pager(
     mut fd: ::core::ffi::c_int,
     mut ptr: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,

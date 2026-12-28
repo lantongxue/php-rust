@@ -380,7 +380,7 @@ pub unsafe extern "C" fn phpdbg_init_lexer(
     phpdbg_globals.lexer.text = phpdbg_globals.lexer.cursor;
     phpdbg_globals.lexer.len = strlen(input) as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn unescape_string(
+unsafe fn unescape_string(
     mut s: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     match *s as ::core::ffi::c_int {

@@ -2064,7 +2064,7 @@ pub unsafe extern "C" fn zif_random_int(
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn fallback_seed_add(
+unsafe fn fallback_seed_add(
     mut c: *mut PHP_SHA1_CTX,
     mut p: *mut ::core::ffi::c_void,
     mut l: size_t,
@@ -2770,7 +2770,7 @@ pub unsafe extern "C" fn register_random_symbols(mut module_number: ::core::ffi:
     *fresh9 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
-unsafe extern "C" fn register_class_Random_Engine_Mt19937(
+unsafe fn register_class_Random_Engine_Mt19937(
     mut class_entry_Random_Engine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -2933,7 +2933,7 @@ unsafe extern "C" fn register_class_Random_Engine_Mt19937(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_Engine_PcgOneseq128XslRr64(
+unsafe fn register_class_Random_Engine_PcgOneseq128XslRr64(
     mut class_entry_Random_Engine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -3096,7 +3096,7 @@ unsafe extern "C" fn register_class_Random_Engine_PcgOneseq128XslRr64(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_Engine_Xoshiro256StarStar(
+unsafe fn register_class_Random_Engine_Xoshiro256StarStar(
     mut class_entry_Random_Engine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -3259,7 +3259,7 @@ unsafe extern "C" fn register_class_Random_Engine_Xoshiro256StarStar(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_Engine_Secure(
+unsafe fn register_class_Random_Engine_Secure(
     mut class_entry_Random_CryptoSafeEngine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -3422,7 +3422,7 @@ unsafe extern "C" fn register_class_Random_Engine_Secure(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_Engine() -> *mut zend_class_entry {
+unsafe fn register_class_Random_Engine() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3574,7 +3574,7 @@ unsafe extern "C" fn register_class_Random_Engine() -> *mut zend_class_entry {
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_CryptoSafeEngine(
+unsafe fn register_class_Random_CryptoSafeEngine(
     mut class_entry_Random_Engine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -3731,7 +3731,7 @@ unsafe extern "C" fn register_class_Random_CryptoSafeEngine(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_Randomizer() -> *mut zend_class_entry {
+unsafe fn register_class_Random_Randomizer() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3921,7 +3921,7 @@ unsafe extern "C" fn register_class_Random_Randomizer() -> *mut zend_class_entry
     zend_string_release(property_engine_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_IntervalBoundary() -> *mut zend_class_entry {
+unsafe fn register_class_Random_IntervalBoundary() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Random\\IntervalBoundary\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,
@@ -3949,7 +3949,7 @@ unsafe extern "C" fn register_class_Random_IntervalBoundary() -> *mut zend_class
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_RandomError(
+unsafe fn register_class_Random_RandomError(
     mut class_entry_Error: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -4105,7 +4105,7 @@ unsafe extern "C" fn register_class_Random_RandomError(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_BrokenRandomEngineError(
+unsafe fn register_class_Random_BrokenRandomEngineError(
     mut class_entry_Random_RandomError: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -4261,7 +4261,7 @@ unsafe extern "C" fn register_class_Random_BrokenRandomEngineError(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Random_RandomException(
+unsafe fn register_class_Random_RandomException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

@@ -572,7 +572,7 @@ pub unsafe extern "C" fn phpdbg_do_print_opline(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn phpdbg_print_function_helper(mut method: *mut zend_function) {
+unsafe fn phpdbg_print_function_helper(mut method: *mut zend_function) {
     match (*method).type_0 as ::core::ffi::c_int {
         ZEND_USER_FUNCTION => {
             let mut op_array: *mut zend_op_array = &raw mut (*method).op_array;
@@ -978,7 +978,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes_function(
     }
     phpdbg_print_function_helper(func);
 }
-unsafe extern "C" fn phpdbg_print_opcodes_method_ce(
+unsafe fn phpdbg_print_opcodes_method_ce(
     mut ce: *mut zend_class_entry,
     mut function: *const ::core::ffi::c_char,
 ) {
@@ -1031,7 +1031,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes_method(
     }
     phpdbg_print_opcodes_method_ce(ce, function);
 }
-unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
+unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
     let mut method: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut first: bool = true;
     phpdbg_out_internal(

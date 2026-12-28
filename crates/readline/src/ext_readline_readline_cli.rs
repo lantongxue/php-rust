@@ -561,7 +561,7 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_hash_has_more_elements_ex;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_has_more_elements(
+unsafe fn zend_hash_has_more_elements(
     mut ht: *const HashTable,
 ) -> zend_result {
     return zend_hash_has_more_elements_ex(ht, &raw const (*ht).nInternalPointer);
@@ -569,7 +569,7 @@ unsafe extern "C" fn zend_hash_has_more_elements(
 use php_zend_helpers::zend_hash_move_forward;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_key(
+unsafe fn zend_hash_get_current_key(
     mut ht: *const HashTable,
     mut str_index: *mut *mut zend_string,
     mut num_index: *mut zend_ulong,
@@ -671,7 +671,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 3] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 3];
-unsafe extern "C" fn cli_get_prompt(
+unsafe fn cli_get_prompt(
     mut block: *mut ::core::ffi::c_char,
     mut prompt: ::core::ffi::c_char,
 ) -> *mut zend_string {
@@ -804,7 +804,7 @@ unsafe extern "C" fn cli_get_prompt(
     }
     return smart_str_extract(&raw mut retval);
 }
-unsafe extern "C" fn cli_is_valid_code(
+unsafe fn cli_is_valid_code(
     mut code: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut prompt: *mut *mut zend_string,
@@ -1091,7 +1091,7 @@ unsafe extern "C" fn cli_is_valid_code(
         return 1 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn cli_completion_generator_ht(
+unsafe fn cli_completion_generator_ht(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
@@ -1130,7 +1130,7 @@ unsafe extern "C" fn cli_completion_generator_ht(
     *state += 1;
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn cli_completion_generator_var(
+unsafe fn cli_completion_generator_var(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
@@ -1163,7 +1163,7 @@ unsafe extern "C" fn cli_completion_generator_var(
     }
     return retval;
 }
-unsafe extern "C" fn cli_completion_generator_ini(
+unsafe fn cli_completion_generator_ini(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
@@ -1195,7 +1195,7 @@ unsafe extern "C" fn cli_completion_generator_ini(
     }
     return retval;
 }
-unsafe extern "C" fn cli_completion_generator_func(
+unsafe fn cli_completion_generator_func(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
@@ -1217,7 +1217,7 @@ unsafe extern "C" fn cli_completion_generator_func(
     }
     return retval;
 }
-unsafe extern "C" fn cli_completion_generator_class(
+unsafe fn cli_completion_generator_class(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
@@ -1236,7 +1236,7 @@ unsafe extern "C" fn cli_completion_generator_class(
     }
     return retval;
 }
-unsafe extern "C" fn cli_completion_generator_define(
+unsafe fn cli_completion_generator_define(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,

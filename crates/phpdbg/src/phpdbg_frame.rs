@@ -639,7 +639,7 @@ use php_zend_helpers::zend_print_ulong_to_buf;
 
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn phpdbg_append_individual_arg(
+unsafe fn phpdbg_append_individual_arg(
     mut s: *mut smart_str,
     mut i: uint32_t,
     mut func: *mut zend_function,
@@ -879,7 +879,7 @@ pub unsafe extern "C" fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
     phpdbg_globals.sigsegv_bailout = __orig_bailout_0;
     phpdbg_print_cur_frame_info();
 }
-unsafe extern "C" fn phpdbg_dump_prototype(mut tmp: *mut zval) {
+unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
     let mut funcname: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut class: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut class_zv: zval = _zval_struct {

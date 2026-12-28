@@ -1035,7 +1035,7 @@ pub static mut phpdbg_watch_commands: [phpdbg_command_t; 4] = [_phpdbg_command_t
 pub const HT_WATCH_OFFSET: usize = (::core::mem::size_of::<*mut zend_refcounted>()
     as usize)
     .wrapping_add(::core::mem::size_of::<uint32_t>() as usize);
-unsafe extern "C" fn phpdbg_check_zval_watch_diff(
+unsafe fn phpdbg_check_zval_watch_diff(
     mut oldPtr: *mut zval,
     mut newPtr: *mut zval,
 ) -> bool {
@@ -1261,7 +1261,7 @@ pub unsafe extern "C" fn phpdbg_print_watch_diff(
         _ => {}
     };
 }
-unsafe extern "C" fn phpdbg_check_for_watchpoint(
+unsafe fn phpdbg_check_for_watchpoint(
     mut tree: *mut phpdbg_btree,
     mut addr: *mut ::core::ffi::c_void,
 ) -> *mut phpdbg_watchpoint_t {
@@ -1289,7 +1289,7 @@ unsafe extern "C" fn phpdbg_check_for_watchpoint(
     }
     return watch;
 }
-unsafe extern "C" fn phpdbg_change_watchpoint_access(
+unsafe fn phpdbg_change_watchpoint_access(
     mut watch: *mut phpdbg_watchpoint_t,
     mut access: ::core::ffi::c_int,
 ) {
@@ -1339,11 +1339,11 @@ unsafe extern "C" fn phpdbg_change_watchpoint_access(
     };
 }
 #[inline]
-unsafe extern "C" fn phpdbg_activate_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
+unsafe fn phpdbg_activate_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
     phpdbg_change_watchpoint_access(watch, PROT_READ);
 }
 #[inline]
-unsafe extern "C" fn phpdbg_deactivate_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
+unsafe fn phpdbg_deactivate_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
     phpdbg_change_watchpoint_access(watch, PROT_READ | PROT_WRITE);
 }
 #[no_mangle]
@@ -1413,7 +1413,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_userfaultfd_thread(
     return NULL_0;
 }
 #[inline]
-unsafe extern "C" fn phpdbg_store_watchpoint_btree(mut watch: *mut phpdbg_watchpoint_t) {
+unsafe fn phpdbg_store_watchpoint_btree(mut watch: *mut phpdbg_watchpoint_t) {
     phpdbg_btree_insert_or_update(
         &raw mut phpdbg_globals.watchpoint_tree,
         (*watch).addr.ptr as zend_ulong,
@@ -1422,7 +1422,7 @@ unsafe extern "C" fn phpdbg_store_watchpoint_btree(mut watch: *mut phpdbg_watchp
     );
 }
 #[inline]
-unsafe extern "C" fn phpdbg_remove_watchpoint_btree(
+unsafe fn phpdbg_remove_watchpoint_btree(
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
     phpdbg_btree_delete(
@@ -1950,7 +1950,7 @@ pub unsafe extern "C" fn phpdbg_update_watch_ref(mut watch: *mut phpdbg_watchpoi
         (*watch).ref_0 = ::core::ptr::null_mut::<zend_refcounted>();
     }
 }
-unsafe extern "C" fn phpdbg_watch_element_collides(
+unsafe fn phpdbg_watch_element_collides(
     mut addr: *mut ::core::ffi::c_void,
     mut type_0: phpdbg_watchtype,
     mut element: *mut phpdbg_watch_element,
@@ -1982,7 +1982,7 @@ unsafe extern "C" fn phpdbg_watch_element_collides(
     ) as *mut phpdbg_watch_element;
     return php_zend_type_core::ptr_is_present(old.is_null()) && old != element;
 }
-unsafe extern "C" fn phpdbg_ht_watch_element_collides(
+unsafe fn phpdbg_ht_watch_element_collides(
     mut zv: *mut zval,
     mut element: *mut phpdbg_watch_element,
 ) -> bool {
@@ -2006,7 +2006,7 @@ unsafe extern "C" fn phpdbg_ht_watch_element_collides(
         element,
     );
 }
-unsafe extern "C" fn phpdbg_bucket_watch_element_collides(
+unsafe fn phpdbg_bucket_watch_element_collides(
     mut zv: *mut zval,
     mut element: *mut phpdbg_watch_element,
 ) -> bool {
@@ -2204,7 +2204,7 @@ pub unsafe extern "C" fn phpdbg_add_watch_element(
     }
     return element;
 }
-unsafe extern "C" fn phpdbg_zval_is_bucket_of(
+unsafe fn phpdbg_zval_is_bucket_of(
     mut ht: *mut HashTable,
     mut zv: *mut zval,
 ) -> bool {
@@ -3173,7 +3173,7 @@ pub unsafe extern "C" fn phpdbg_try_re_adding_watch_element(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn phpdbg_forget_queued_watch_element(
+unsafe fn phpdbg_forget_queued_watch_element(
     mut element: *mut phpdbg_watch_element,
 ) {
     let mut zv: *mut zval = zend_hash_find(
@@ -3184,7 +3184,7 @@ unsafe extern "C" fn phpdbg_forget_queued_watch_element(
         (*zv).value.ptr = NULL_0;
     }
 }
-unsafe extern "C" fn phpdbg_dequeue_watch_element_tree(
+unsafe fn phpdbg_dequeue_watch_element_tree(
     mut element: *mut phpdbg_watch_element,
 ) {
     let mut cur: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
@@ -4510,7 +4510,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_step(
     phpdbg_globals.watch_tmp = element;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phpdbg_watchpoint_parse_symtables(
+unsafe fn phpdbg_watchpoint_parse_symtables(
     mut input: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut callback: php_zend_layout::OptExternFn2<*mut zval, *mut *mut phpdbg_watch_element, phpdbg_watch_add_result>,
@@ -4999,14 +4999,14 @@ pub const PHPDBG_WATCH_RECURSIVE_ROOT: ::core::ffi::c_int = 0x20 as ::core::ffi:
 pub const PHPDBG_WATCH_HT_REGISTERED: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
 static mut phpdbg_pagesize: ::core::ffi::c_long = 0;
 #[inline(always)]
-unsafe extern "C" fn phpdbg_get_page_boundary(
+unsafe fn phpdbg_get_page_boundary(
     mut addr: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     return (addr as size_t & !(phpdbg_pagesize - 1 as ::core::ffi::c_long) as size_t)
         as *mut ::core::ffi::c_void;
 }
 #[inline(always)]
-unsafe extern "C" fn phpdbg_get_total_page_size(
+unsafe fn phpdbg_get_total_page_size(
     mut addr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> size_t {

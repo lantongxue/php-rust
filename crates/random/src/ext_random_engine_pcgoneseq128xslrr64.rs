@@ -352,7 +352,7 @@ extern "C" fn php_random_pcgoneseq128xslrr64_rotr64(
 use php_zend_helpers::php_random_engine_from_obj;
 
 #[inline]
-unsafe extern "C" fn step(mut s: *mut php_random_status_state_pcgoneseq128xslrr64) {
+unsafe fn step(mut s: *mut php_random_status_state_pcgoneseq128xslrr64) {
     (*s).state = php_random_uint128_add(
         php_random_uint128_multiply(
             (*s).state,

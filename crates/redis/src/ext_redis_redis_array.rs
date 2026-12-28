@@ -689,7 +689,7 @@ use php_zend_helpers::phpredis_zval_object;
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PIPELINE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn ra_call_failed(
+unsafe fn ra_call_failed(
     mut rv: *mut zval,
     mut cmd: *const ::core::ffi::c_char,
 ) -> zend_bool {
@@ -734,7 +734,7 @@ pub static mut redis_array_object_handlers: zend_object_handlers = _zend_object_
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn redis_array_free(mut ra: *mut RedisArray) {
+unsafe fn redis_array_free(mut ra: *mut RedisArray) {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present((*ra).continuum.is_null()) {
         _efree((*(*ra).continuum).points as *mut ::core::ffi::c_void);
@@ -844,7 +844,7 @@ pub unsafe extern "C" fn free_redis_array_object(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*obj).std);
 }
-unsafe extern "C" fn redis_array_init_object_handlers() {
+unsafe fn redis_array_init_object_handlers() {
     memcpy(
         &raw mut redis_array_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -895,7 +895,7 @@ pub unsafe extern "C" fn redis_array_get(mut id: *mut zval) -> *mut RedisArray {
     }
     return ::core::ptr::null_mut::<RedisArray>();
 }
-unsafe extern "C" fn redis_array_get_no_args(
+unsafe fn redis_array_get_no_args(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) -> *mut RedisArray {
@@ -1216,7 +1216,7 @@ pub unsafe extern "C" fn zim_RedisArray___construct(
         (*obj).ra = ra;
     }
 }
-unsafe extern "C" fn ra_forward_call(
+unsafe fn ra_forward_call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut ra: *mut RedisArray,
@@ -2159,7 +2159,7 @@ pub unsafe extern "C" fn zim_RedisArray__continuum(
         }
     }
 }
-unsafe extern "C" fn multihost_distribute_call(
+unsafe fn multihost_distribute_call(
     mut ra: *mut RedisArray,
     mut return_value: *mut zval,
     mut z_fun: *mut zval,
@@ -2203,7 +2203,7 @@ unsafe extern "C" fn multihost_distribute_call(
         i += 1;
     }
 }
-unsafe extern "C" fn multihost_distribute(
+unsafe fn multihost_distribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut method_name: *const ::core::ffi::c_char,
@@ -2237,7 +2237,7 @@ unsafe extern "C" fn multihost_distribute(
     );
     zval_ptr_dtor_nogc(&raw mut z_fun);
 }
-unsafe extern "C" fn multihost_distribute_flush(
+unsafe fn multihost_distribute_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut method_name: *const ::core::ffi::c_char,
@@ -4140,7 +4140,7 @@ pub unsafe extern "C" fn zim_RedisArray_mset(
     _efree(argc_each as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn ra_generic_del(
+unsafe fn ra_generic_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *mut ::core::ffi::c_char,
@@ -4670,7 +4670,7 @@ pub unsafe extern "C" fn zim_RedisArray_unlink(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ra_generic_scan_cmd(
+unsafe fn ra_generic_scan_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *const ::core::ffi::c_char,
@@ -5876,7 +5876,7 @@ static mut class_RedisArray_methods: [zend_function_entry; 32] = [_zend_function
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 32];
-unsafe extern "C" fn register_class_RedisArray() -> *mut zend_class_entry {
+unsafe fn register_class_RedisArray() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

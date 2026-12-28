@@ -982,7 +982,7 @@ unsafe extern "C" fn phpdbg_arm_auto_global(mut ptrzv: *mut zval) -> ::core::ffi
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
+unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
     let mut vars: HashTable = _zend_array {
         gc: _zend_refcounted_h {
             refcount: 0,
@@ -1716,7 +1716,7 @@ pub unsafe extern "C" fn phpdbg_do_info_memory(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
+unsafe fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
     let mut visibility: *const ::core::ffi::c_char = if (*ce).type_0
         as ::core::ffi::c_int == ZEND_USER_CLASS
     {

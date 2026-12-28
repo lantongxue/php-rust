@@ -1161,7 +1161,7 @@ use php_zend_helpers::zend_call_stack_overflowed;
 
 static mut ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 #[inline(always)]
-unsafe extern "C" fn zend_generator_get_current(
+unsafe fn zend_generator_get_current(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
     if php_zend_type_core::ptr_is_absent((*generator).node.parent.is_null())
@@ -1299,7 +1299,7 @@ pub static mut phpdbg_prompt_commands: [phpdbg_command_t; 28] = [_phpdbg_command
     flags: false,
 }; 28];
 #[inline]
-unsafe extern "C" fn phpdbg_call_register(
+unsafe fn phpdbg_call_register(
     mut stack: *mut phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut name: *mut phpdbg_param_t = ::core::ptr::null_mut::<phpdbg_param_t>();
@@ -1429,7 +1429,7 @@ unsafe extern "C" fn phpdbg_call_register(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phpdbg_line_init(
+unsafe fn phpdbg_line_init(
     mut cmd: *mut ::core::ffi::c_char,
     mut state: *mut phpdbg_init_state,
 ) {
@@ -2249,7 +2249,7 @@ pub unsafe extern "C" fn phpdbg_do_next(
         | PHPDBG_IS_STEPPING) as uint64_t;
     return phpdbg_skip_line_helper();
 }
-unsafe extern "C" fn phpdbg_seek_to_end() {
+unsafe fn phpdbg_seek_to_end() {
     let mut ex: *mut zend_execute_data = phpdbg_user_execute_data(
         executor_globals.current_execute_data as *mut zend_execute_data,
     );
@@ -2357,7 +2357,7 @@ pub unsafe extern "C" fn phpdbg_do_frame(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn phpdbg_handle_exception() {
+unsafe fn phpdbg_handle_exception() {
     let mut ex: *mut zend_object = executor_globals.exception;
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut file: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4518,7 +4518,7 @@ pub unsafe extern "C" fn phpdbg_interactive(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn list_code() {
+unsafe fn list_code() {
     if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_EVAL) {
         let mut file_char: *const ::core::ffi::c_char = zend_get_executed_filename();
         let mut file: *mut zend_string = zend_string_init(

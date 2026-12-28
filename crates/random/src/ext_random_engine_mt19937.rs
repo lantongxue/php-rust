@@ -440,7 +440,7 @@ use php_zend_helpers::php_random_engine_from_obj;
 pub const N: ::core::ffi::c_int = 624 as ::core::ffi::c_int;
 pub const M: ::core::ffi::c_int = 397 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
+unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
     let mut p: *mut uint32_t = &raw mut (*state).state as *mut uint32_t;
     if (*state).mode as ::core::ffi::c_uint
         == MT_RAND_MT19937 as ::core::ffi::c_int as ::core::ffi::c_uint

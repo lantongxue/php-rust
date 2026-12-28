@@ -316,7 +316,7 @@ pub unsafe extern "C" fn php_random_xoshiro256starstar_seed256(
     (*state).state = [s0, s1, s2, s3];
 }
 #[inline]
-unsafe extern "C" fn php_random_xoshiro256starstar_seed64(
+unsafe fn php_random_xoshiro256starstar_seed64(
     mut state: *mut php_random_status_state_xoshiro256starstar,
     mut seed: uint64_t,
 ) {

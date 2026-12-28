@@ -428,7 +428,7 @@ pub type C2RustUnnamed_38 = ::core::ffi::c_int;
 pub const YY_NULLPTR: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-unsafe extern "C" fn yyerror(mut msg: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
+unsafe fn yyerror(mut msg: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
     phpdbg_print(
         P_ERROR as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -1119,7 +1119,7 @@ static mut yyr2: [yytype_int8; 31] = [
 ];
 pub const YYINITDEPTH: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const YYMAXDEPTH: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
-unsafe extern "C" fn yypcontext_expected_tokens(
+unsafe fn yypcontext_expected_tokens(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
@@ -1166,7 +1166,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
     }
     return yycount;
 }
-unsafe extern "C" fn yytnamerr(
+unsafe fn yytnamerr(
     mut yyres: *mut ::core::ffi::c_char,
     mut yystr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_long {
@@ -1205,7 +1205,7 @@ unsafe extern "C" fn yytnamerr(
         return strlen(yystr) as ::core::ffi::c_long
     };
 }
-unsafe extern "C" fn yy_syntax_error_arguments(
+unsafe fn yy_syntax_error_arguments(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
@@ -1234,7 +1234,7 @@ unsafe extern "C" fn yy_syntax_error_arguments(
     }
     return yycount;
 }
-unsafe extern "C" fn yysyntax_error(
+unsafe fn yysyntax_error(
     mut yymsg_alloc: *mut ::core::ffi::c_long,
     mut yymsg: *mut *mut ::core::ffi::c_char,
     mut yyctx: *const yypcontext_t,

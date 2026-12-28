@@ -183,13 +183,13 @@ pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random
 pub type php_random_algo = _php_random_algo;
 pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<php_random_algo>;
 pub type php_random_algo_with_state = _php_random_algo_with_state;
-unsafe extern "C" fn gamma_low(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+unsafe fn gamma_low(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
     return x - nextafter(x, -DBL_MAX);
 }
-unsafe extern "C" fn gamma_high(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+unsafe fn gamma_high(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
     return nextafter(x, DBL_MAX) - x;
 }
-unsafe extern "C" fn gamma_max(
+unsafe fn gamma_max(
     mut x: ::core::ffi::c_double,
     mut y: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
@@ -199,7 +199,7 @@ unsafe extern "C" fn gamma_max(
         gamma_low(y)
     };
 }
-unsafe extern "C" fn splitint64(
+unsafe fn splitint64(
     mut v: uint64_t,
     mut vhi: *mut ::core::ffi::c_double,
     mut vlo: *mut ::core::ffi::c_double,
@@ -207,7 +207,7 @@ unsafe extern "C" fn splitint64(
     *vhi = (v >> 2 as ::core::ffi::c_int) as ::core::ffi::c_double;
     *vlo = (v & 0x3 as uint64_t) as ::core::ffi::c_double;
 }
-unsafe extern "C" fn ceilint(
+unsafe fn ceilint(
     mut a: ::core::ffi::c_double,
     mut b: ::core::ffi::c_double,
     mut g: ::core::ffi::c_double,

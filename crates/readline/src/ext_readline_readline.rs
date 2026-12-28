@@ -1167,7 +1167,7 @@ unsafe extern "C" fn _readline_command_generator(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn _readline_string_zval(
+unsafe fn _readline_string_zval(
     mut ret: *mut zval,
     mut str: *const ::core::ffi::c_char,
 ) {
@@ -1587,7 +1587,7 @@ pub static mut ext_functions: [zend_function_entry; 14] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 14];
-unsafe extern "C" fn register_readline_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_readline_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"READLINE_LIB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)

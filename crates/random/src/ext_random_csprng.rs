@@ -220,7 +220,7 @@ pub const UINT64_MAX: ::core::ffi::c_ulong = 18446744073709551615
     as ::core::ffi::c_ulong;
 pub const ZEND_ULONG_MAX: ::core::ffi::c_ulong = UINT64_MAX;
 #[inline(always)]
-unsafe extern "C" fn zend_atomic_int_compare_exchange_ex(
+unsafe fn zend_atomic_int_compare_exchange_ex(
     mut obj: *mut zend_atomic_int,
     mut expected: *mut ::core::ffi::c_int,
     mut desired: ::core::ffi::c_int,
@@ -248,7 +248,7 @@ unsafe extern "C" fn zend_atomic_int_compare_exchange_ex(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn zend_atomic_int_exchange(
+unsafe fn zend_atomic_int_exchange(
     mut obj: *mut zend_atomic_int,
     mut desired: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -258,7 +258,7 @@ unsafe extern "C" fn zend_atomic_int_exchange(
         .swap(desired, ::core::sync::atomic::Ordering::SeqCst)
 }
 #[inline(always)]
-unsafe extern "C" fn zend_atomic_int_load_ex(
+unsafe fn zend_atomic_int_load_ex(
     mut obj: *const zend_atomic_int,
 ) -> ::core::ffi::c_int {
     // Stable replacement for ::core::intrinsics::atomic_load_seqcst
