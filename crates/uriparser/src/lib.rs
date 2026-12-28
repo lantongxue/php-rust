@@ -1,5 +1,6 @@
 #![allow(dead_code, non_camel_case_types, non_snake_case, non_upper_case_globals, unused_assignments, unused_mut)]
 
+pub mod uriparser_core;
 pub mod ext_uri_uriparser_uri_common;
 pub mod ext_uri_uriparser_uri_compare;
 pub mod ext_uri_uriparser_uri_copy;

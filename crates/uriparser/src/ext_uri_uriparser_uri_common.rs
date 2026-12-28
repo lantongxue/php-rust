@@ -618,63 +618,14 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsAbsoluteA(
 pub unsafe extern "C" fn uriHexdigToIntA(
     mut hexdig: ::core::ffi::c_char,
 ) -> ::core::ffi::c_uchar {
-    match hexdig as ::core::ffi::c_int {
-        48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {
-            return (9 as ::core::ffi::c_int + hexdig as ::core::ffi::c_int - '9' as i32)
-                as ::core::ffi::c_uchar;
-        }
-        97 | 98 | 99 | 100 | 101 | 102 => {
-            return (15 as ::core::ffi::c_int + hexdig as ::core::ffi::c_int - 'f' as i32)
-                as ::core::ffi::c_uchar;
-        }
-        65 | 66 | 67 | 68 | 69 | 70 => {
-            return (15 as ::core::ffi::c_int + hexdig as ::core::ffi::c_int - 'F' as i32)
-                as ::core::ffi::c_uchar;
-        }
-        _ => return 0 as ::core::ffi::c_uchar,
-    };
+    return crate::uriparser_core::hexdig_to_int(hexdig as ::core::ffi::c_int);
 }
 #[no_mangle]
 pub unsafe extern "C" fn uriHexToLetterExA(
     mut value: ::core::ffi::c_uint,
     mut uppercase: UriBool,
 ) -> ::core::ffi::c_char {
-    match value {
-        0 => return '0' as i32 as ::core::ffi::c_char,
-        1 => return '1' as i32 as ::core::ffi::c_char,
-        2 => return '2' as i32 as ::core::ffi::c_char,
-        3 => return '3' as i32 as ::core::ffi::c_char,
-        4 => return '4' as i32 as ::core::ffi::c_char,
-        5 => return '5' as i32 as ::core::ffi::c_char,
-        6 => return '6' as i32 as ::core::ffi::c_char,
-        7 => return '7' as i32 as ::core::ffi::c_char,
-        8 => return '8' as i32 as ::core::ffi::c_char,
-        9 => return '9' as i32 as ::core::ffi::c_char,
-        10 => {
-            return (if uppercase == URI_TRUE { 'A' as i32 } else { 'a' as i32 })
-                as ::core::ffi::c_char;
-        }
-        11 => {
-            return (if uppercase == URI_TRUE { 'B' as i32 } else { 'b' as i32 })
-                as ::core::ffi::c_char;
-        }
-        12 => {
-            return (if uppercase == URI_TRUE { 'C' as i32 } else { 'c' as i32 })
-                as ::core::ffi::c_char;
-        }
-        13 => {
-            return (if uppercase == URI_TRUE { 'D' as i32 } else { 'd' as i32 })
-                as ::core::ffi::c_char;
-        }
-        14 => {
-            return (if uppercase == URI_TRUE { 'E' as i32 } else { 'e' as i32 })
-                as ::core::ffi::c_char;
-        }
-        _ => {
-            return (if uppercase == URI_TRUE { 'F' as i32 } else { 'f' as i32 })
-                as ::core::ffi::c_char;
-        }
-    };
+    return crate::uriparser_core::hex_to_letter(value, uppercase == URI_TRUE);
 }
 #[no_mangle]
 pub unsafe extern "C" fn uriHasHostA(mut uri: *const UriUriA) -> UriBool {
