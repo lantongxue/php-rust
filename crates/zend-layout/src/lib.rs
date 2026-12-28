@@ -22162,14 +22162,84 @@ pub type NominalClassInfoInternal =
     ZendClassInfoInternal<NominalFunctionEntry, NominalModuleEntry>;
 pub type NominalClassInfo =
     ZendClassInfo<NominalClassInfoUser, NominalClassInfoInternal>;
-pub type NominalClassEntry = ZendClassEntry<
-    ZendString, NominalZval, NominalArray, NominalClassMutableData,
-    NominalErrorInfo, ZendType, NominalFunction, NominalHandlers,
-    NominalClassIteratorFuncs, NominalClassArrayAccessFuncs,
-    core::ffi::c_int, ZendSerializeData, ZendUnserializeData,
-    NominalClassName, NominalTraitAlias, NominalTraitPrecedence,
-    NominalFunctionEntry, NominalModuleEntry,
->;
+/// zend_class_entry, nominal form (concrete struct so embedded
+/// views use nominal types throughout).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalClassEntry {
+    pub type_0: core::ffi::c_char,
+    pub name: *mut ZendString,
+    pub c2rust_unnamed: NominalClassParent,
+    pub refcount: core::ffi::c_int,
+    pub ce_flags: u32,
+    pub default_properties_count: core::ffi::c_int,
+    pub default_static_members_count: core::ffi::c_int,
+    pub default_properties_table: *mut NominalZval,
+    pub default_static_members_table: *mut NominalZval,
+    pub static_members_table__ptr: *mut NominalZval,
+    pub function_table: NominalArray,
+    pub properties_info: NominalArray,
+    pub constants_table: NominalArray,
+    pub mutable_data__ptr: *mut NominalClassMutableData,
+    pub inheritance_cache: *mut NominalInheritanceCacheEntry,
+    pub properties_info_table: *mut *mut NominalPropertyInfo,
+    pub constructor: *mut NominalFunction,
+    pub destructor: *mut NominalFunction,
+    pub clone: *mut NominalFunction,
+    pub __get: *mut NominalFunction,
+    pub __set: *mut NominalFunction,
+    pub __unset: *mut NominalFunction,
+    pub __isset: *mut NominalFunction,
+    pub __call: *mut NominalFunction,
+    pub __callstatic: *mut NominalFunction,
+    pub __tostring: *mut NominalFunction,
+    pub __debugInfo: *mut NominalFunction,
+    pub __serialize: *mut NominalFunction,
+    pub __unserialize: *mut NominalFunction,
+    pub default_object_handlers: *const NominalHandlers,
+    pub iterator_funcs_ptr: *mut NominalClassIteratorFuncs,
+    pub arrayaccess_funcs_ptr: *mut NominalClassArrayAccessFuncs,
+    pub c2rust_unnamed_0: NominalClassCreateObject,
+    pub get_iterator: Option<
+        unsafe extern "C" fn(
+            *mut Self,
+            *mut NominalZval,
+            core::ffi::c_int,
+        ) -> *mut NominalObjectIterator,
+    >,
+    pub get_static_method:
+        Option<unsafe extern "C" fn(*mut Self, *mut ZendString) -> *mut NominalFunction>,
+    pub serialize: Option<
+        unsafe extern "C" fn(
+            *mut NominalZval,
+            *mut *mut core::ffi::c_uchar,
+            *mut usize,
+            *mut ZendSerializeData,
+        ) -> core::ffi::c_int,
+    >,
+    pub unserialize: Option<
+        unsafe extern "C" fn(
+            *mut NominalZval,
+            *mut Self,
+            *const core::ffi::c_uchar,
+            usize,
+            *mut ZendUnserializeData,
+        ) -> core::ffi::c_int,
+    >,
+    pub num_interfaces: u32,
+    pub num_traits: u32,
+    pub num_hooked_props: u32,
+    pub num_hooked_prop_variance_checks: u32,
+    pub c2rust_unnamed_1: NominalClassInterfaces,
+    pub trait_names: *mut NominalClassName,
+    pub trait_aliases: *mut *mut NominalTraitAlias,
+    pub trait_precedences: *mut *mut NominalTraitPrecedence,
+    pub attributes: *mut NominalArray,
+    pub enum_backing_type: u32,
+    pub backed_enum_table: *mut NominalArray,
+    pub doc_comment: *mut ZendString,
+    pub info: NominalClassInfo,
+}
 
 /// zend_function union, nominal form.
 #[derive(Copy, Clone)]
