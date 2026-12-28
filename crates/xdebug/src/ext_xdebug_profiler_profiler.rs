@@ -610,7 +610,7 @@ pub unsafe extern "C" fn xdebug_profiler_rinit() {
         as ::core::ffi::c_int;
     xdebug_globals.globals.profiler.active = false;
 }
-unsafe extern "C" fn deinit_if_active() {
+unsafe fn deinit_if_active() {
     if !xdebug_globals.globals.profiler.active {
         return;
     }
@@ -717,7 +717,7 @@ pub unsafe extern "C" fn xdebug_profile_call_entry_dtor(
     }
     free(ce as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn profiler_write_header(
+unsafe fn profiler_write_header(
     mut file: *mut xdebug_file,
     mut script_name: *mut ::core::ffi::c_char,
 ) {
@@ -883,7 +883,7 @@ pub unsafe extern "C" fn xdebug_profiler_deinit() {
     >();
 }
 #[inline]
-unsafe extern "C" fn xdebug_profiler_function_push(mut fse: *mut function_stack_entry) {
+unsafe fn xdebug_profiler_function_push(mut fse: *mut function_stack_entry) {
     (*fse).profile.nanotime = (*fse)
         .profile
         .nanotime
@@ -909,7 +909,7 @@ pub unsafe extern "C" fn xdebug_profiler_function_pause(
     xdebug_profiler_function_push(fse);
 }
 #[inline]
-unsafe extern "C" fn add_filename_ref(
+unsafe fn add_filename_ref(
     mut buffer: *mut xdebug_str,
     mut name: *mut ::core::ffi::c_char,
 ) {
@@ -944,7 +944,7 @@ unsafe extern "C" fn add_filename_ref(
     };
 }
 #[inline]
-unsafe extern "C" fn add_functionname_ref(
+unsafe fn add_functionname_ref(
     mut buffer: *mut xdebug_str,
     mut name: *mut ::core::ffi::c_char,
 ) {

@@ -755,7 +755,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
 #[inline(always)]
-unsafe extern "C" fn zval_copy_ctor(mut zvalue: *mut zval) {
+unsafe fn zval_copy_ctor(mut zvalue: *mut zval) {
     if zval_get_type(zvalue) as ::core::ffi::c_int == IS_ARRAY {
         let mut __arr: *mut zend_array = zend_array_dup((*zvalue).value.arr)
             as *mut zend_array;
@@ -1005,7 +1005,7 @@ pub unsafe extern "C" fn xdebug_include_or_eval_handler(
         execute_data,
     );
 }
-unsafe extern "C" fn find_line_number_for_current_execute_point(
+unsafe fn find_line_number_for_current_execute_point(
     mut edata: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut ptr: *mut zend_execute_data = edata;
@@ -1205,7 +1205,7 @@ pub unsafe extern "C" fn xdebug_build_fname(
     }
 }
 pub const NO_VARIADIC: ::core::ffi::c_int = INT_MAX;
-unsafe extern "C" fn collect_params_internal(
+unsafe fn collect_params_internal(
     mut fse: *mut function_stack_entry,
     mut zdata: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
@@ -1761,7 +1761,7 @@ pub unsafe extern "C" fn xdebug_add_stack_frame(
     );
     return tmp;
 }
-unsafe extern "C" fn xdebug_execute_user_code_begin(
+unsafe fn xdebug_execute_user_code_begin(
     mut execute_data: *mut zend_execute_data,
 ) {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
@@ -1919,7 +1919,7 @@ unsafe extern "C" fn xdebug_execute_user_code_begin(
         xdebug_profiler_execute_ex(fse, op_array);
     }
 }
-unsafe extern "C" fn xdebug_execute_user_code_end(
+unsafe fn xdebug_execute_user_code_end(
     mut execute_data: *mut zend_execute_data,
     mut retval: *mut zval,
 ) {
@@ -1980,7 +1980,7 @@ unsafe extern "C" fn xdebug_execute_user_code_end(
         xdebug_vector_pop(xdebug_globals.globals.base.stack);
     }
 }
-unsafe extern "C" fn should_run_user_handler(
+unsafe fn should_run_user_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> bool {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
@@ -2007,7 +2007,7 @@ unsafe extern "C" fn should_run_user_handler(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn should_run_user_handler_wrapper(
+unsafe fn should_run_user_handler_wrapper(
     mut execute_data: *mut zend_execute_data,
 ) -> bool {
     if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.stack.is_null()) {
@@ -2025,7 +2025,7 @@ pub unsafe extern "C" fn xdebug_execute_ex(mut execute_data: *mut zend_execute_d
         xdebug_execute_user_code_end(execute_data, (*execute_data).return_value);
     }
 }
-unsafe extern "C" fn check_soap_call(
+unsafe fn check_soap_call(
     mut fse: *mut function_stack_entry,
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
@@ -2070,7 +2070,7 @@ unsafe extern "C" fn check_soap_call(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn should_run_internal_handler(
+unsafe fn should_run_internal_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> bool {
     if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.stack.is_null()) {
@@ -2083,7 +2083,7 @@ unsafe extern "C" fn should_run_internal_handler(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn xdebug_execute_internal_begin(
+unsafe fn xdebug_execute_internal_begin(
     mut execute_data: *mut zend_execute_data,
 ) {
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
@@ -2163,7 +2163,7 @@ unsafe extern "C" fn xdebug_execute_internal_begin(
         xdebug_profiler_execute_internal(fse);
     }
 }
-unsafe extern "C" fn xdebug_execute_internal_end(
+unsafe fn xdebug_execute_internal_end(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2250,7 +2250,7 @@ extern "C" fn xdebug_observer_init(
         ),
     };
 }
-unsafe extern "C" fn xdebug_base_overloaded_functions_setup() {
+unsafe fn xdebug_base_overloaded_functions_setup() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     orig = zend_hash_str_find_ptr(
         compiler_globals.function_table,
@@ -2359,7 +2359,7 @@ unsafe extern "C" fn create_key_for_fiber(
         fiber as uintptr_t,
     );
 }
-unsafe extern "C" fn add_fiber_main(
+unsafe fn add_fiber_main(
     mut fiber_key: *mut zend_string,
     mut fiber: *mut zend_fiber_context,
 ) {
@@ -2390,7 +2390,7 @@ unsafe extern "C" fn add_fiber_main(
     xdebug_globals.globals.base.prev_memory = (*tmp).memory as ::core::ffi::c_uint;
     (*tmp).nanotime = xdebug_get_nanotime();
 }
-unsafe extern "C" fn create_stack_for_fiber(
+unsafe fn create_stack_for_fiber(
     mut fiber_key: *mut zend_string,
     mut fiber: *mut zend_fiber_context,
 ) -> *mut xdebug_vector {
@@ -2411,7 +2411,7 @@ unsafe extern "C" fn create_stack_for_fiber(
     );
     return tmp_stack;
 }
-unsafe extern "C" fn remove_stack_for_fiber(
+unsafe fn remove_stack_for_fiber(
     mut fiber_key: *mut zend_string,
     mut fiber: *mut zend_fiber_context,
 ) {
@@ -2422,7 +2422,7 @@ unsafe extern "C" fn remove_stack_for_fiber(
         0 as ::core::ffi::c_ulong,
     );
 }
-unsafe extern "C" fn find_stack_for_fiber(
+unsafe fn find_stack_for_fiber(
     mut fiber_key: *mut zend_string,
     mut fiber: *mut zend_fiber_context,
 ) -> *mut xdebug_vector {

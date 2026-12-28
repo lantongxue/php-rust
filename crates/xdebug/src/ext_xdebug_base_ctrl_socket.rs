@@ -625,7 +625,7 @@ unsafe extern "C" fn make_message(mut message: *mut xdebug_xml_node) -> *mut xde
     xdebug_str_destroy(&raw mut xml_message);
     return ret;
 }
-unsafe extern "C" fn handle_command(
+unsafe fn handle_command(
     mut fd: ::core::ffi::c_int,
     mut line: *const ::core::ffi::c_char,
 ) {
@@ -935,7 +935,7 @@ unsafe extern "C" fn xdebug_ctrl_handle_pause(
     xdebug_xml_add_child(response, action);
     xdebug_xml_add_child(*retval, response);
 }
-unsafe extern "C" fn xdebug_control_socket_handle() {
+unsafe fn xdebug_control_socket_handle() {
     let mut buffer: [::core::ffi::c_char; 256] = [0; 256];
     let mut bytes_read: ::core::ffi::c_int = 0;
     let mut rc: ::core::ffi::c_int = 0;
@@ -1044,7 +1044,7 @@ unsafe extern "C" fn xdebug_control_socket_handle() {
         close(new_sd);
     }
 }
-unsafe extern "C" fn is_control_socket_active() -> bool {
+unsafe fn is_control_socket_active() -> bool {
     if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.control_socket_path.is_null()) {
         return false_0 != 0;
     }

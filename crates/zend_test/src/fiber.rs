@@ -490,7 +490,7 @@ static mut zend_test_fiber_handlers: zend_object_handlers = _zend_object_handler
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn zend_test_fiber_switch_to(
+unsafe fn zend_test_fiber_switch_to(
     mut context: *mut zend_fiber_context,
     mut value: *mut zval,
     mut exception: bool,
@@ -532,7 +532,7 @@ unsafe extern "C" fn zend_test_fiber_switch_to(
     }
     return transfer;
 }
-unsafe extern "C" fn zend_test_fiber_resume(
+unsafe fn zend_test_fiber_resume(
     mut fiber: *mut zend_test_fiber,
     mut value: *mut zval,
     mut exception: bool,
@@ -548,7 +548,7 @@ unsafe extern "C" fn zend_test_fiber_resume(
     zend_test_globals.active_fiber = previous;
     return transfer;
 }
-unsafe extern "C" fn zend_test_fiber_suspend(
+unsafe fn zend_test_fiber_suspend(
     mut fiber: *mut zend_test_fiber,
     mut value: *mut zval,
 ) -> zend_fiber_transfer {
@@ -813,7 +813,7 @@ unsafe extern "C" fn zend_test_fiber_object_free(mut object: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*fiber).std);
 }
 #[inline(always)]
-unsafe extern "C" fn delegate_transfer_result(
+unsafe fn delegate_transfer_result(
     mut fiber: *mut zend_test_fiber,
     mut transfer: *mut zend_fiber_transfer,
     mut execute_data: *mut zend_execute_data,
@@ -1360,7 +1360,7 @@ static mut class__ZendTestFiber_methods: [zend_function_entry; 6] = [_zend_funct
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 6];
-unsafe extern "C" fn register_class__ZendTestFiber() -> *mut zend_class_entry {
+unsafe fn register_class__ZendTestFiber() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

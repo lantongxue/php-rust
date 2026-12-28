@@ -156,7 +156,7 @@ pub unsafe extern "C" fn uriIsWellFormedPathA(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriDropEmptyFirstPathSegmentA(
+unsafe fn uriDropEmptyFirstPathSegmentA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
@@ -173,7 +173,7 @@ unsafe extern "C" fn uriDropEmptyFirstPathSegmentA(
         originalHead as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn uriTransformEmptyLeadPathSegmentsA(
+unsafe fn uriTransformEmptyLeadPathSegmentsA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
@@ -185,7 +185,7 @@ unsafe extern "C" fn uriTransformEmptyLeadPathSegmentsA(
     uriDropEmptyFirstPathSegmentA(uri, memory);
     (*uri).absolutePath = URI_TRUE as UriBool;
 }
-unsafe extern "C" fn uriInternalSetPathA(
+unsafe fn uriInternalSetPathA(
     mut destUri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -430,7 +430,7 @@ pub unsafe extern "C" fn uriIsWellFormedPathW(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriDropEmptyFirstPathSegmentW(
+unsafe fn uriDropEmptyFirstPathSegmentW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) {
@@ -447,7 +447,7 @@ unsafe extern "C" fn uriDropEmptyFirstPathSegmentW(
         originalHead as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn uriTransformEmptyLeadPathSegmentsW(
+unsafe fn uriTransformEmptyLeadPathSegmentsW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) {
@@ -459,7 +459,7 @@ unsafe extern "C" fn uriTransformEmptyLeadPathSegmentsW(
     uriDropEmptyFirstPathSegmentW(uri, memory);
     (*uri).absolutePath = URI_TRUE as UriBool;
 }
-unsafe extern "C" fn uriInternalSetPathW(
+unsafe fn uriInternalSetPathW(
     mut destUri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,

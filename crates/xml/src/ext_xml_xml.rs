@@ -1100,7 +1100,7 @@ use php_zend_helpers::zend_string_truncate;
 use php_zend_helpers::zend_string_safe_frealloc;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_safe_realloc(
+unsafe fn zend_string_safe_realloc(
     mut s: *mut zend_string,
     mut n: size_t,
     mut m: size_t,
@@ -1436,7 +1436,7 @@ pub unsafe extern "C" fn zm_info_xml(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-unsafe extern "C" fn xml_parse_helper(
+unsafe fn xml_parse_helper(
     mut parser: *mut xml_parser,
     mut data: *const ::core::ffi::c_char,
     mut data_len: size_t,
@@ -1462,7 +1462,7 @@ unsafe extern "C" fn xml_parse_helper(
     (*parser).isparsing = false;
     return ret;
 }
-unsafe extern "C" fn xml_xmlchar_zval(
+unsafe fn xml_xmlchar_zval(
     mut s: *const XML_Char,
     mut len: ::core::ffi::c_int,
     mut encoding: *const XML_Char,
@@ -1486,7 +1486,7 @@ unsafe extern "C" fn xml_xmlchar_zval(
     }) as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn xml_parser_from_obj(mut obj: *mut zend_object) -> *mut xml_parser {
+unsafe fn xml_parser_from_obj(mut obj: *mut zend_object) -> *mut xml_parser {
     return (obj as *mut ::core::ffi::c_char)
         .offset(-(520 as ::core::ffi::c_ulong as isize)) as *mut xml_parser;
 }
@@ -1501,7 +1501,7 @@ unsafe extern "C" fn xml_parser_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn xml_parser_free_ltags(mut parser: *mut xml_parser) {
+unsafe fn xml_parser_free_ltags(mut parser: *mut xml_parser) {
     if php_zend_type_core::ptr_is_present((*parser).ltags.is_null()) {
         let mut inx: ::core::ffi::c_int = 0;
         inx = 0 as ::core::ffi::c_int;
@@ -1663,7 +1663,7 @@ unsafe extern "C" fn xml_parser_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn xml_set_handler(
+unsafe fn xml_set_handler(
     parser_handler: *mut zend_fcall_info_cache,
     fn_0: *const zend_fcall_info_cache,
 ) {
@@ -1707,7 +1707,7 @@ extern "C" fn xml_decode_us_ascii(
         c as ::core::ffi::c_int
     }) as ::core::ffi::c_char;
 }
-unsafe extern "C" fn xml_get_encoding(mut name: *const XML_Char) -> *const xml_encoding {
+unsafe fn xml_get_encoding(mut name: *const XML_Char) -> *const xml_encoding {
     let mut enc: *const xml_encoding = (&raw const xml_encodings as *const xml_encoding)
         .offset(0 as ::core::ffi::c_int as isize) as *const xml_encoding;
     while php_zend_type_core::ptr_is_present(enc.is_null()) && php_zend_type_core::ptr_is_present((*enc).name.is_null()) {
@@ -1722,7 +1722,7 @@ unsafe extern "C" fn xml_get_encoding(mut name: *const XML_Char) -> *const xml_e
     }
     return ::core::ptr::null::<xml_encoding>();
 }
-unsafe extern "C" fn xml_utf8_decode(
+unsafe fn xml_utf8_decode(
     mut s: *const XML_Char,
     mut len: size_t,
     mut encoding: *const XML_Char,
@@ -1774,7 +1774,7 @@ unsafe extern "C" fn xml_utf8_decode(
     }
     return str;
 }
-unsafe extern "C" fn xml_xmlcharlen(mut s: *const XML_Char) -> ::core::ffi::c_int {
+unsafe fn xml_xmlcharlen(mut s: *const XML_Char) -> ::core::ffi::c_int {
     let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while *s != 0 {
         len += 1;
@@ -1782,7 +1782,7 @@ unsafe extern "C" fn xml_xmlcharlen(mut s: *const XML_Char) -> ::core::ffi::c_in
     }
     return len;
 }
-unsafe extern "C" fn xml_add_to_info(
+unsafe fn xml_add_to_info(
     mut parser: *mut xml_parser,
     mut name: *mut zend_string,
 ) {
@@ -1835,7 +1835,7 @@ unsafe extern "C" fn xml_add_to_info(
     add_next_index_long(element, (*parser).curtag as zend_long);
     (*parser).curtag += 1;
 }
-unsafe extern "C" fn xml_decode_tag(
+unsafe fn xml_decode_tag(
     mut parser: *mut xml_parser,
     mut tag: *const XML_Char,
 ) -> *mut zend_string {
@@ -1846,7 +1846,7 @@ unsafe extern "C" fn xml_decode_tag(
     }
     return str;
 }
-unsafe extern "C" fn xml_stripped_tag(
+unsafe fn xml_stripped_tag(
     mut tag_name: *mut zend_string,
     mut offset: ::core::ffi::c_int,
 ) -> *mut zend_string {
@@ -1863,7 +1863,7 @@ unsafe extern "C" fn xml_stripped_tag(
         ) as *mut zend_string
     };
 }
-unsafe extern "C" fn xml_get_separated_data(mut parser: *mut xml_parser) -> *mut zval {
+unsafe fn xml_get_separated_data(mut parser: *mut xml_parser) -> *mut zval {
     if (zval_get_type(&raw mut (*(*parser).data.value.ref_0).val) as ::core::ffi::c_int
         == 7 as ::core::ffi::c_int)
     {
@@ -1882,7 +1882,7 @@ unsafe extern "C" fn xml_get_separated_data(mut parser: *mut xml_parser) -> *mut
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
+unsafe fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
     let mut data: *mut zval = xml_get_separated_data(parser);
     if php_zend_type_core::ptr_is_present(data.is_null()) {
         let mut zv: *mut zval = zend_hash_index_find_deref(
@@ -1908,7 +1908,7 @@ unsafe extern "C" fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
     return ::core::ptr::null_mut::<zval>();
 }
 #[inline(always)]
-unsafe extern "C" fn xml_handler_aborted() -> bool {
+unsafe fn xml_handler_aborted() -> bool {
     return php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
         || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint);
@@ -3096,7 +3096,7 @@ pub unsafe extern "C" fn xml_endNamespaceDeclHandler(
             as *mut zval,
     );
 }
-unsafe extern "C" fn php_xml_parser_create_impl(
+unsafe fn php_xml_parser_create_impl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut ns_support: ::core::ffi::c_int,
@@ -3214,7 +3214,7 @@ pub unsafe extern "C" fn zif_xml_parser_create_ns(
 ) {
     php_xml_parser_create_impl(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_xml_check_string_method_arg(
+unsafe fn php_xml_check_string_method_arg(
     mut arg_num: ::core::ffi::c_uint,
     mut object: *mut zend_object,
     mut method_name: *mut zend_string,
@@ -3823,7 +3823,7 @@ pub unsafe extern "C" fn zif_xml_set_element_handler(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_xml_set_handler_parse_callable(
+unsafe fn php_xml_set_handler_parse_callable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     parser: *mut *mut xml_parser,
@@ -4815,7 +4815,7 @@ pub static mut ext_functions: [zend_function_entry; 23] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 23];
-unsafe extern "C" fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"XML_ERROR_NONE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -5159,7 +5159,7 @@ unsafe extern "C" fn register_xml_symbols(mut module_number: ::core::ffi::c_int)
     *fresh3 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
-unsafe extern "C" fn register_class_XMLParser() -> *mut zend_class_entry {
+unsafe fn register_class_XMLParser() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

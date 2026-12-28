@@ -897,7 +897,7 @@ static mut uri_parsers: zend_array = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-unsafe extern "C" fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut HashTable {
+unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut HashTable {
     let mut std_properties: *const HashTable = zend_std_get_properties(&raw mut (*object).std);
     let mut result: *mut HashTable = zend_array_dup(std_properties);
     let parser: *const php_uri_parser = (*object).parser;
@@ -1346,7 +1346,7 @@ pub unsafe extern "C" fn php_uri_struct_free(mut uri: *mut php_uri) {
     }
     _efree(uri as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn pass_errors_by_ref_and_free(
+unsafe fn pass_errors_by_ref_and_free(
     mut errors_zv: *mut zval,
     mut errors: *mut zval,
 ) -> zend_result {
@@ -1472,7 +1472,7 @@ pub unsafe extern "C" fn php_uri_instantiate_uri(
     }
     (*uri_object).uri = uri;
 }
-unsafe extern "C" fn create_rfc3986_uri(
+unsafe fn create_rfc3986_uri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_constructor: bool,
@@ -1596,7 +1596,7 @@ unsafe extern "C" fn create_rfc3986_uri(
         ::core::ptr::null_mut::<zval>(),
     );
 }
-unsafe extern "C" fn is_list_of_whatwg_validation_errors(mut array: *const HashTable) -> bool {
+unsafe fn is_list_of_whatwg_validation_errors(mut array: *const HashTable) -> bool {
     if !zend_array_is_list(array as *const zend_array) {
         return false_0 != 0;
     }
@@ -2077,7 +2077,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_UrlValidationError___construct(
         return;
     }
 }
-unsafe extern "C" fn create_whatwg_uri(
+unsafe fn create_whatwg_uri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_constructor: bool,
@@ -2275,7 +2275,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withScheme(
         PHP_URI_PROPERTY_NAME_SCHEME,
     );
 }
-unsafe extern "C" fn rfc3986_userinfo_read(
+unsafe fn rfc3986_userinfo_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut read_mode: php_uri_component_read_mode,
@@ -2630,7 +2630,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withFragment(
         PHP_URI_PROPERTY_NAME_FRAGMENT,
     );
 }
-unsafe extern "C" fn throw_cannot_recompose_uri_to_string(mut object: *mut php_uri_object) {
+unsafe fn throw_cannot_recompose_uri_to_string(mut object: *mut php_uri_object) {
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
@@ -2644,7 +2644,7 @@ unsafe extern "C" fn throw_cannot_recompose_uri_to_string(mut object: *mut php_u
         &raw mut (*(*(*object).std.ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn uri_equals(
+unsafe fn uri_equals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut that_object: *mut php_uri_object,
@@ -3056,7 +3056,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri___serialize(
     (*__z_2).u1.type_info = IS_ARRAY as uint32_t;
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut arr);
 }
-unsafe extern "C" fn uri_unserialize(
+unsafe fn uri_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4244,7 +4244,7 @@ static mut class_Uri_WhatWg_Url_methods: [zend_function_entry; 27] = [_zend_func
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 27];
-unsafe extern "C" fn register_class_Uri_UriException(
+unsafe fn register_class_Uri_UriException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -4400,7 +4400,7 @@ unsafe extern "C" fn register_class_Uri_UriException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Uri_UriError(
+unsafe fn register_class_Uri_UriError(
     mut class_entry_Error: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -4556,7 +4556,7 @@ unsafe extern "C" fn register_class_Uri_UriError(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Uri_InvalidUriException(
+unsafe fn register_class_Uri_InvalidUriException(
     mut class_entry_Uri_UriException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -4712,7 +4712,7 @@ unsafe extern "C" fn register_class_Uri_InvalidUriException(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Uri_UriComparisonMode() -> *mut zend_class_entry {
+unsafe fn register_class_Uri_UriComparisonMode() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Uri\\UriComparisonMode\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,
@@ -4730,7 +4730,7 @@ unsafe extern "C" fn register_class_Uri_UriComparisonMode() -> *mut zend_class_e
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Uri_Rfc3986_Uri() -> *mut zend_class_entry {
+unsafe fn register_class_Uri_Rfc3986_Uri() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4898,7 +4898,7 @@ unsafe extern "C" fn register_class_Uri_Rfc3986_Uri() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Uri_WhatWg_InvalidUrlException(
+unsafe fn register_class_Uri_WhatWg_InvalidUrlException(
     mut class_entry_Uri_InvalidUriException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -5079,7 +5079,7 @@ unsafe extern "C" fn register_class_Uri_WhatWg_InvalidUrlException(
     zend_string_release(property_errors_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_Uri_WhatWg_UrlValidationErrorType() -> *mut zend_class_entry {
+unsafe fn register_class_Uri_WhatWg_UrlValidationErrorType() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Uri\\WhatWg\\UrlValidationErrorType\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,
@@ -5232,7 +5232,7 @@ unsafe extern "C" fn register_class_Uri_WhatWg_UrlValidationErrorType() -> *mut 
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_Uri_WhatWg_UrlValidationError() -> *mut zend_class_entry {
+unsafe fn register_class_Uri_WhatWg_UrlValidationError() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -5467,7 +5467,7 @@ unsafe extern "C" fn register_class_Uri_WhatWg_UrlValidationError() -> *mut zend
     zend_string_release(property_failure_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_Uri_WhatWg_Url() -> *mut zend_class_entry {
+unsafe fn register_class_Uri_WhatWg_Url() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

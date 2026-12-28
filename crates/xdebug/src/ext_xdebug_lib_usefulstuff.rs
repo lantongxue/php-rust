@@ -447,7 +447,7 @@ pub unsafe extern "C" fn xdebug_strrstr(
     }
     return loc;
 }
-unsafe extern "C" fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
+unsafe fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
     let mut value: ::core::ffi::c_int = 0;
     let mut c: ::core::ffi::c_int = 0;
     c = *s.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int;
@@ -660,7 +660,7 @@ pub unsafe extern "C" fn xdebug_path_from_url(
     free(dfp as *mut ::core::ffi::c_void);
     return ret;
 }
-unsafe extern "C" fn xdebug_path_to_url(
+unsafe fn xdebug_path_to_url(
     mut fileurl: *const ::core::ffi::c_char,
     mut fileurl_len: size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -773,7 +773,7 @@ pub unsafe extern "C" fn xdebug_xdebug_str_path_to_url(
 ) -> *mut ::core::ffi::c_char {
     return xdebug_path_to_url((*string).d, (*string).l);
 }
-unsafe extern "C" fn xdebug_open_file(
+unsafe fn xdebug_open_file(
     mut fname: *mut ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut extension: *const ::core::ffi::c_char,
@@ -800,7 +800,7 @@ unsafe extern "C" fn xdebug_open_file(
     }
     return fh;
 }
-unsafe extern "C" fn xdebug_open_file_with_random_ext(
+unsafe fn xdebug_open_file_with_random_ext(
     mut fname: *mut ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut extension: *const ::core::ffi::c_char,

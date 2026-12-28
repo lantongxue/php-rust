@@ -307,7 +307,7 @@ pub type _zend_xdebug_globals = php_zend_layout::ZendXdebugGlobals<C2RustUnnamed
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V2<xdebug_base_settings_t, xdebug_coverage_settings_t, xdebug_debugger_settings_t, xdebug_develop_settings_t, xdebug_gc_stats_settings_t, xdebug_library_settings_t, xdebug_profiler_settings_t, xdebug_tracing_settings_t>;
 pub const CLOCK_MONOTONIC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const NANOTIME_MIN_STEP: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-unsafe extern "C" fn xdebug_get_nanotime_abs(
+unsafe fn xdebug_get_nanotime_abs(
     mut nanotime_context: *mut xdebug_nanotime_context,
 ) -> uint64_t {
     let mut tp: timeval = timeval { tv_sec: 0, tv_usec: 0 };
@@ -325,7 +325,7 @@ unsafe extern "C" fn xdebug_get_nanotime_abs(
     );
     return 0 as uint64_t;
 }
-unsafe extern "C" fn xdebug_get_nanotime_rel(
+unsafe fn xdebug_get_nanotime_rel(
     mut nanotime_context: *mut xdebug_nanotime_context,
 ) -> uint64_t {
     let mut ts: timespec = timespec { tv_sec: 0, tv_nsec: 0 };

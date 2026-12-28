@@ -358,7 +358,7 @@ pub const XDEBUG_PATH_MAP_TYPE_FILE: ::core::ffi::c_int = 2;
 pub const XDEBUG_PATH_MAP_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_SKIP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_MASK: ::core::ffi::c_int = 0xf0 as ::core::ffi::c_int;
-unsafe extern "C" fn scan_directory_exists(mut dir: *const ::core::ffi::c_char) -> bool {
+unsafe fn scan_directory_exists(mut dir: *const ::core::ffi::c_char) -> bool {
     let mut dir_info: stat = stat {
         st_dev: 0,
         st_ino: 0,
@@ -405,7 +405,7 @@ unsafe extern "C" fn scan_directory_exists(mut dir: *const ::core::ffi::c_char) 
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn scan_directory(mut dir: *const ::core::ffi::c_char) {
+unsafe fn scan_directory(mut dir: *const ::core::ffi::c_char) {
     let mut scan_dir: *mut ::core::ffi::c_char = xdebug_sprintf(
         b"%s%c.xdebug%c*.map\0" as *const u8 as *const ::core::ffi::c_char,
         dir,
@@ -557,7 +557,7 @@ unsafe extern "C" fn dump_rule_info(
         }
     };
 }
-unsafe extern "C" fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
+unsafe fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
     xdebug_hash_apply(
         (*map_info).remote_to_local_map,
         NULL,

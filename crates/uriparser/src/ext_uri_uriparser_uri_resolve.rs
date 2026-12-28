@@ -102,7 +102,7 @@ pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_ERROR_ADDBASE_REL_BASE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn uriMergePathA(
+unsafe fn uriMergePathA(
     mut absWork: *mut UriUriA,
     mut relAppend: *const UriUriA,
     mut memory: *mut UriMemoryManager,
@@ -166,7 +166,7 @@ unsafe extern "C" fn uriMergePathA(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriResolveAbsolutePathFlagA(
+unsafe fn uriResolveAbsolutePathFlagA(
     mut absWork: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
@@ -196,7 +196,7 @@ unsafe extern "C" fn uriResolveAbsolutePathFlagA(
     }
     return URI_SUCCESS;
 }
-unsafe extern "C" fn uriAddBaseUriImplA(
+unsafe fn uriAddBaseUriImplA(
     mut absDest: *mut UriUriA,
     mut relSource: *const UriUriA,
     mut absBase: *const UriUriA,
@@ -345,7 +345,7 @@ pub unsafe extern "C" fn uriAddBaseUriExMmA(
     return res;
 }
 #[inline]
-unsafe extern "C" fn uriMergePathW(
+unsafe fn uriMergePathW(
     mut absWork: *mut UriUriW,
     mut relAppend: *const UriUriW,
     mut memory: *mut UriMemoryManager,
@@ -409,7 +409,7 @@ unsafe extern "C" fn uriMergePathW(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriResolveAbsolutePathFlagW(
+unsafe fn uriResolveAbsolutePathFlagW(
     mut absWork: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
@@ -439,7 +439,7 @@ unsafe extern "C" fn uriResolveAbsolutePathFlagW(
     }
     return URI_SUCCESS;
 }
-unsafe extern "C" fn uriAddBaseUriImplW(
+unsafe fn uriAddBaseUriImplW(
     mut absDest: *mut UriUriW,
     mut relSource: *const UriUriW,
     mut absBase: *const UriUriW,

@@ -74,7 +74,7 @@ pub unsafe extern "C" fn uriToStringA(
     );
 }
 #[inline]
-unsafe extern "C" fn uriToStringEngineA(
+unsafe fn uriToStringEngineA(
     mut dest: *mut ::core::ffi::c_char,
     mut uri: *const UriUriA,
     mut maxChars: ::core::ffi::c_int,
@@ -1006,7 +1006,7 @@ pub unsafe extern "C" fn uriToStringW(
     );
 }
 #[inline]
-unsafe extern "C" fn uriToStringEngineW(
+unsafe fn uriToStringEngineW(
     mut dest: *mut wchar_t,
     mut uri: *const UriUriW,
     mut maxChars: ::core::ffi::c_int,

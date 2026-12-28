@@ -94,7 +94,7 @@ pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
 pub const URI_ERROR_REMOVEBASE_REL_BASE: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const URI_ERROR_REMOVEBASE_REL_SOURCE: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn uriAppendSegmentA(
+unsafe fn uriAppendSegmentA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -123,7 +123,7 @@ unsafe extern "C" fn uriAppendSegmentA(
     return URI_TRUE;
 }
 #[inline]
-unsafe extern "C" fn uriEqualsAuthorityA(
+unsafe fn uriEqualsAuthorityA(
     mut first: *const UriUriA,
     mut second: *const UriUriA,
 ) -> UriBool {
@@ -179,7 +179,7 @@ unsafe extern "C" fn uriEqualsAuthorityA(
         URI_FALSE
     };
 }
-unsafe extern "C" fn uriRemoveBaseUriImplA(
+unsafe fn uriRemoveBaseUriImplA(
     mut dest: *mut UriUriA,
     mut absSource: *const UriUriA,
     mut absBase: *const UriUriA,
@@ -339,7 +339,7 @@ pub unsafe extern "C" fn uriRemoveBaseUriMmA(
     return res;
 }
 #[inline]
-unsafe extern "C" fn uriAppendSegmentW(
+unsafe fn uriAppendSegmentW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -368,7 +368,7 @@ unsafe extern "C" fn uriAppendSegmentW(
     return URI_TRUE;
 }
 #[inline]
-unsafe extern "C" fn uriEqualsAuthorityW(
+unsafe fn uriEqualsAuthorityW(
     mut first: *const UriUriW,
     mut second: *const UriUriW,
 ) -> UriBool {
@@ -424,7 +424,7 @@ unsafe extern "C" fn uriEqualsAuthorityW(
         URI_FALSE
     };
 }
-unsafe extern "C" fn uriRemoveBaseUriImplW(
+unsafe fn uriRemoveBaseUriImplW(
     mut dest: *mut UriUriW,
     mut absSource: *const UriUriW,
     mut absBase: *const UriUriW,

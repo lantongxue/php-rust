@@ -473,7 +473,7 @@ unsafe extern "C" fn php_uri_object_from_obj(mut object: *mut zend_object) -> *m
         as *mut php_uri_object;
 }
 #[inline]
-unsafe extern "C" fn php_uri_parser_property_handler_by_name(
+unsafe fn php_uri_parser_property_handler_by_name(
     mut parser: *const php_uri_parser,
     mut property_name: php_uri_property_name,
 ) -> *const php_uri_property_handler {
@@ -576,7 +576,7 @@ pub unsafe extern "C" fn php_uri_property_read_helper(
         return;
     }
 }
-unsafe extern "C" fn php_uri_property_write_helper(
+unsafe fn php_uri_property_write_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,

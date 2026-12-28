@@ -830,7 +830,7 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 use php_zend_helpers::zval_ptr_dtor_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
+unsafe fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
     let mut arena: *mut zend_arena = (if false {
         if size <= 8 as size_t {
             _emalloc_8()
@@ -948,7 +948,7 @@ pub static mut tokenizer_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn php_token_get_id(mut obj: *mut zval) -> *mut zval {
+unsafe fn php_token_get_id(mut obj: *mut zval) -> *mut zval {
     let mut id: *mut zval = (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     if zval_get_type(id) as ::core::ffi::c_int == IS_UNDEF {
@@ -965,7 +965,7 @@ unsafe extern "C" fn php_token_get_id(mut obj: *mut zval) -> *mut zval {
     }
     return id;
 }
-unsafe extern "C" fn php_token_get_text(mut obj: *mut zval) -> *mut zend_string {
+unsafe fn php_token_get_text(mut obj: *mut zval) -> *mut zend_string {
     let mut text_zval: *mut zval = (&raw mut (*(*obj).value.obj).properties_table
         as *mut zval)
         .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
@@ -1603,7 +1603,7 @@ pub unsafe extern "C" fn zm_info_tokenizer(mut zend_module: *mut zend_module_ent
     );
     php_info_print_table_end();
 }
-unsafe extern "C" fn make_str(
+unsafe fn make_str(
     mut text: *mut ::core::ffi::c_uchar,
     mut leng: size_t,
     mut interned_strings: *mut HashTable,
@@ -1645,7 +1645,7 @@ unsafe extern "C" fn make_str(
         ) as *mut zend_string
     };
 }
-unsafe extern "C" fn add_token(
+unsafe fn add_token(
     mut return_value_ht: *mut HashTable,
     mut token_type: ::core::ffi::c_int,
     mut text: *mut ::core::ffi::c_uchar,
@@ -1988,7 +1988,7 @@ unsafe extern "C" fn tokenize(
     zend_hash_destroy(&raw mut interned_strings);
     return success;
 }
-unsafe extern "C" fn extract_token_id_to_replace(
+unsafe fn extract_token_id_to_replace(
     mut token_zv: *mut zval,
     mut text: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -2115,7 +2115,7 @@ unsafe extern "C" fn on_event(
         _ => {}
     };
 }
-unsafe extern "C" fn tokenize_parse(
+unsafe fn tokenize_parse(
     mut return_value: *mut zval,
     mut source: *mut zend_string,
     mut token_class: *mut zend_class_entry,
@@ -2243,7 +2243,7 @@ unsafe extern "C" fn tokenize_parse(
     zval_ptr_dtor_str(&raw mut source_zval);
     return success;
 }
-unsafe extern "C" fn tokenize_common(
+unsafe fn tokenize_common(
     mut return_value: *mut zval,
     mut source: *mut zend_string,
     mut flags: zend_long,
@@ -2471,7 +2471,7 @@ pub unsafe extern "C" fn zif_token_name(
 pub const PHP_TOKENIZER_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const TOKEN_PARSE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-unsafe extern "C" fn register_tokenizer_data_symbols(
+unsafe fn register_tokenizer_data_symbols(
     mut module_number: ::core::ffi::c_int,
 ) {
     zend_register_long_constant(
@@ -3775,7 +3775,7 @@ static mut class_PhpToken_methods: [zend_function_entry; 7] = [_zend_function_en
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 7];
-unsafe extern "C" fn register_tokenizer_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_tokenizer_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"TOKEN_PARSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
@@ -3785,7 +3785,7 @@ unsafe extern "C" fn register_tokenizer_symbols(mut module_number: ::core::ffi::
         module_number,
     );
 }
-unsafe extern "C" fn register_class_PhpToken(
+unsafe fn register_class_PhpToken(
     mut class_entry_Stringable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

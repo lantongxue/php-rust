@@ -931,7 +931,7 @@ static mut html_formats: [*const ::core::ffi::c_char; 22] = [
         as *const u8 as *const ::core::ffi::c_char,
     b"\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-unsafe extern "C" fn select_formats(
+unsafe fn select_formats(
     mut html: ::core::ffi::c_int,
 ) -> *mut *const ::core::ffi::c_char {
     if html != 0 {
@@ -1252,7 +1252,7 @@ pub unsafe extern "C" fn xdebug_append_error_description(
     }
     _efree(escaped as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn xdebug_append_error_description_from_object(
+unsafe fn xdebug_append_error_description_from_object(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
     mut exception_obj: *mut zval,
@@ -1314,7 +1314,7 @@ unsafe extern "C" fn xdebug_append_error_description_from_object(
         (*line).value.lval as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn xdebug_append_sub_header(
+unsafe fn xdebug_append_sub_header(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
 ) {
@@ -1379,7 +1379,7 @@ unsafe extern "C" fn add_single_value(
         }
     };
 }
-unsafe extern "C" fn zval_from_stack_add_frame_parameters(
+unsafe fn zval_from_stack_add_frame_parameters(
     mut frame: *mut zval,
     mut fse: *mut function_stack_entry,
     mut params_as_values: bool,
@@ -1549,7 +1549,7 @@ unsafe extern "C" fn zval_from_stack_add_frame_parameters(
     }
     _efree(params as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn zval_from_stack_add_frame_variables(
+unsafe fn zval_from_stack_add_frame_variables(
     mut frame: *mut zval,
     mut edata: *mut zend_execute_data,
     mut symbols: *mut HashTable,
@@ -1614,7 +1614,7 @@ unsafe extern "C" fn zval_from_stack_add_frame_variables(
         j = j.wrapping_add(1);
     }
 }
-unsafe extern "C" fn zval_from_stack_add_frame(
+unsafe fn zval_from_stack_add_frame(
     mut output: *mut zval,
     mut fse: *mut function_stack_entry,
     mut edata: *mut zend_execute_data,
@@ -1721,7 +1721,7 @@ unsafe extern "C" fn zval_from_stack_add_frame(
     add_next_index_zval(output, frame);
     _efree(frame as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn zval_from_stack(
+unsafe fn zval_from_stack(
     mut output: *mut zval,
     mut add_local_vars: bool,
     mut params_as_values: bool,
@@ -1768,7 +1768,7 @@ unsafe extern "C" fn zval_from_stack(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn last_exception_find_trace(mut obj: *mut zend_object) -> *mut zval {
+unsafe fn last_exception_find_trace(mut obj: *mut zend_object) -> *mut zval {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < XDEBUG_LAST_EXCEPTION_TRACE_SLOTS {
@@ -1785,7 +1785,7 @@ unsafe extern "C" fn last_exception_find_trace(mut obj: *mut zend_object) -> *mu
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn last_exception_get_slot(mut obj: *mut zend_object) -> *mut zval {
+unsafe fn last_exception_get_slot(mut obj: *mut zend_object) -> *mut zval {
     let mut slot: ::core::ffi::c_int = xdebug_globals
         .globals
         .develop
@@ -1835,7 +1835,7 @@ static mut html_var_formats: [*const ::core::ffi::c_char; 2] = [
     b"<tr><td colspan='2' align='right' bgcolor='#eeeeec' valign='top'><pre>$%s&nbsp;=</pre></td><td colspan='3' bgcolor='#eeeeec' valign='top'><i>Undefined</i></td></tr>\n\0"
         as *const u8 as *const ::core::ffi::c_char,
 ];
-unsafe extern "C" fn get_var_format_string(
+unsafe fn get_var_format_string(
     mut html: ::core::ffi::c_int,
 ) -> *mut *const ::core::ffi::c_char {
     if html != 0 {
@@ -2267,7 +2267,7 @@ pub unsafe extern "C" fn xdebug_append_printable_stack_from_zval(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn xdebug_append_nested_section_header(
+unsafe fn xdebug_append_nested_section_header(
     mut str: *mut xdebug_str,
     mut indent: bool,
     mut html: ::core::ffi::c_int,
@@ -2283,7 +2283,7 @@ unsafe extern "C" fn xdebug_append_nested_section_header(
         },
     );
 }
-unsafe extern "C" fn xdebug_append_nested_section_footer(
+unsafe fn xdebug_append_nested_section_footer(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
 ) {
@@ -2747,7 +2747,7 @@ pub unsafe extern "C" fn xdebug_get_printable_stack(
     free(error_type_str_simple as *mut ::core::ffi::c_void);
     return str.d;
 }
-unsafe extern "C" fn php_output_error(mut error: *const ::core::ffi::c_char) {
+unsafe fn php_output_error(mut error: *const ::core::ffi::c_char) {
     if core_globals.display_errors as ::core::ffi::c_int == PHP_DISPLAY_ERRORS_STDERR {
         fputs(error, stderr);
         fflush(stderr);
@@ -2788,7 +2788,7 @@ pub unsafe extern "C" fn xdebug_strip_php_stack_trace(
     strncpy(tmp_buf, buffer, p.offset_from(buffer) as ::core::ffi::c_long as size_t);
     return tmp_buf;
 }
-unsafe extern "C" fn xdebug_handle_stack_trace(
+unsafe fn xdebug_handle_stack_trace(
     mut type_0: ::core::ffi::c_int,
     mut error_type_str: *mut ::core::ffi::c_char,
     mut error_filename: *const ::core::ffi::c_char,
@@ -2882,7 +2882,7 @@ unsafe extern "C" fn xdebug_handle_stack_trace(
     }
     return printable_stack;
 }
-unsafe extern "C" fn clear_last_error() {
+unsafe fn clear_last_error() {
     if !core_globals.last_error_message.is_null() {
         zend_string_release(core_globals.last_error_message as *mut zend_string);
         core_globals.last_error_message = ::core::ptr::null_mut::<zend_string>();
@@ -3569,7 +3569,7 @@ pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
 pub const XDEBUG_ALLOWED_HALT_LEVELS: ::core::ffi::c_int = E_WARNING | E_NOTICE
     | E_USER_WARNING | E_USER_NOTICE;
 #[inline(always)]
-unsafe extern "C" fn smart_string_alloc(
+unsafe fn smart_string_alloc(
     mut str: *mut smart_string,
     mut len: size_t,
     mut persistent: bool,
@@ -3587,7 +3587,7 @@ unsafe extern "C" fn smart_string_alloc(
     return (*str).len.wrapping_add(len);
 }
 #[inline(always)]
-unsafe extern "C" fn smart_string_free_ex(
+unsafe fn smart_string_free_ex(
     mut str: *mut smart_string,
     mut persistent: bool,
 ) {
@@ -3603,7 +3603,7 @@ unsafe extern "C" fn smart_string_free_ex(
     (*str).a = (*str).len;
 }
 #[inline(always)]
-unsafe extern "C" fn smart_string_0(mut str: *mut smart_string) {
+unsafe fn smart_string_0(mut str: *mut smart_string) {
     if !(*str).c.is_null() {
         *(*str).c.offset((*str).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }

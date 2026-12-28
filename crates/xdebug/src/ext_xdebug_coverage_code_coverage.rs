@@ -919,7 +919,7 @@ pub unsafe extern "C" fn xdebug_coverage_function_dtor(
     free((*function).name as *mut ::core::ffi::c_void);
     free(function as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn xdebug_func_format(
+unsafe fn xdebug_func_format(
     mut buffer: *mut ::core::ffi::c_char,
     mut buffer_size: size_t,
     mut func: *mut xdebug_func,
@@ -978,7 +978,7 @@ unsafe extern "C" fn xdebug_func_format(
     *buffer.offset(1 as ::core::ffi::c_int as isize) = '\0' as i32
         as ::core::ffi::c_char;
 }
-unsafe extern "C" fn xdebug_build_fname_from_oparray(
+unsafe fn xdebug_build_fname_from_oparray(
     mut tmp: *mut xdebug_func,
     mut opa: *mut zend_op_array,
 ) {
@@ -1025,7 +1025,7 @@ unsafe extern "C" fn xdebug_build_fname_from_oparray(
         (*tmp).type_0 = XFUNC_NORMAL;
     };
 }
-unsafe extern "C" fn xdebug_print_opcode_info(
+unsafe fn xdebug_print_opcode_info(
     mut execute_data: *mut zend_execute_data,
     mut cur_opcode: *const zend_op,
 ) {
@@ -1082,7 +1082,7 @@ unsafe extern "C" fn xdebug_check_branch_entry_handler(
         execute_data,
     );
 }
-unsafe extern "C" fn xdebug_count_line(
+unsafe fn xdebug_count_line(
     mut filename: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
     mut executable: ::core::ffi::c_int,
@@ -1197,7 +1197,7 @@ unsafe extern "C" fn xdebug_coverage_include_or_eval_handler(
         execute_data,
     );
 }
-unsafe extern "C" fn prefill_from_opcode(
+unsafe fn prefill_from_opcode(
     mut filename: *mut zend_string,
     mut opcode: zend_op,
     mut deadcode: ::core::ffi::c_int,
@@ -1220,7 +1220,7 @@ unsafe extern "C" fn prefill_from_opcode(
         );
     }
 }
-unsafe extern "C" fn xdebug_find_jumps(
+unsafe fn xdebug_find_jumps(
     mut opa: *mut zend_op_array,
     mut position: ::core::ffi::c_uint,
     mut jump_count: *mut size_t,
@@ -1447,7 +1447,7 @@ unsafe extern "C" fn xdebug_find_jumps(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_analyse_branch(
+unsafe fn xdebug_analyse_branch(
     mut opa: *mut zend_op_array,
     mut position: ::core::ffi::c_uint,
     mut set: *mut xdebug_set,
@@ -1532,7 +1532,7 @@ unsafe extern "C" fn xdebug_analyse_branch(
         }
     }
 }
-unsafe extern "C" fn xdebug_analyse_oparray(
+unsafe fn xdebug_analyse_oparray(
     mut opa: *mut zend_op_array,
     mut set: *mut xdebug_set,
     mut branch_info: *mut xdebug_branch_info,
@@ -1568,7 +1568,7 @@ unsafe extern "C" fn xdebug_analyse_oparray(
             .lineno as ::core::ffi::c_uint;
     }
 }
-unsafe extern "C" fn prefill_from_oparray(
+unsafe fn prefill_from_oparray(
     mut filename: *mut zend_string,
     mut op_array: *mut zend_op_array,
 ) {
@@ -1665,7 +1665,7 @@ unsafe extern "C" fn prefill_from_oparray(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn prefill_from_function_table(
+unsafe fn prefill_from_function_table(
     mut opa: *mut zend_op_array,
 ) -> ::core::ffi::c_int {
     if (*opa).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
@@ -1679,7 +1679,7 @@ unsafe extern "C" fn prefill_from_function_table(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn prefill_from_class_table(
+unsafe fn prefill_from_class_table(
     mut ce: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
@@ -1708,7 +1708,7 @@ unsafe extern "C" fn prefill_from_class_table(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn xdebug_prefill_code_coverage(mut op_array: *mut zend_op_array) {
+unsafe fn xdebug_prefill_code_coverage(mut op_array: *mut zend_op_array) {
     let mut function_op_array: *mut zend_op_array = ::core::ptr::null_mut::<
         zend_op_array,
     >();
@@ -1991,7 +1991,7 @@ unsafe extern "C" fn add_line(
         add_index_long(retval, (*line).lineno as zend_ulong, 1 as zend_long);
     };
 }
-unsafe extern "C" fn add_branches(
+unsafe fn add_branches(
     mut retval: *mut zval,
     mut branch_info: *mut xdebug_branch_info,
 ) {
@@ -2137,7 +2137,7 @@ unsafe extern "C" fn add_branches(
     );
     _efree(branches as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn add_paths(
+unsafe fn add_paths(
     mut retval: *mut zval,
     mut branch_info: *mut xdebug_branch_info,
 ) {
@@ -2681,7 +2681,7 @@ unsafe extern "C" fn create_key_for_fiber(
         fiber as uintptr_t,
     );
 }
-unsafe extern "C" fn create_path_info_for_fiber(
+unsafe fn create_path_info_for_fiber(
     mut fiber_key: *mut zend_string,
     mut fiber: *mut zend_fiber_context,
 ) -> *mut xdebug_path_info {
@@ -2696,7 +2696,7 @@ unsafe extern "C" fn create_path_info_for_fiber(
     );
     return tmp_path_info;
 }
-unsafe extern "C" fn remove_path_info_for_fiber(
+unsafe fn remove_path_info_for_fiber(
     mut fiber_key: *mut zend_string,
     mut fiber: *mut zend_fiber_context,
 ) {
@@ -2707,7 +2707,7 @@ unsafe extern "C" fn remove_path_info_for_fiber(
         0 as ::core::ffi::c_ulong,
     );
 }
-unsafe extern "C" fn find_path_info_for_fiber(
+unsafe fn find_path_info_for_fiber(
     mut fiber_key: *mut zend_string,
     mut fiber: *mut zend_fiber_context,
 ) -> *mut xdebug_path_info {

@@ -676,7 +676,7 @@ pub unsafe extern "C" fn xdebug_trace_textual_function_entry(
     xdebug_file_flush((*context).trace_file);
     free(str.d as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn xdebug_return_trace_stack_common(
+unsafe fn xdebug_return_trace_stack_common(
     mut str: *mut xdebug_str,
     mut fse: *mut function_stack_entry,
 ) {

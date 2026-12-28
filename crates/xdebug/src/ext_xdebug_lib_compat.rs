@@ -670,7 +670,7 @@ static mut base64_reverse_table: [::core::ffi::c_short; 256] = [
     -(2 as ::core::ffi::c_int) as ::core::ffi::c_short,
     -(2 as ::core::ffi::c_int) as ::core::ffi::c_short,
 ];
-unsafe extern "C" fn xdebug_base64_encode_impl(
+unsafe fn xdebug_base64_encode_impl(
     mut in_0: *const ::core::ffi::c_uchar,
     mut inl: size_t,
     mut out: *mut ::core::ffi::c_uchar,
@@ -742,7 +742,7 @@ unsafe extern "C" fn xdebug_base64_encode_impl(
     *out = '\0' as i32 as ::core::ffi::c_uchar;
     return out;
 }
-unsafe extern "C" fn xdebug_base64_decode_impl(
+unsafe fn xdebug_base64_decode_impl(
     mut in_0: *const ::core::ffi::c_uchar,
     mut inl: size_t,
     mut out: *mut ::core::ffi::c_uchar,

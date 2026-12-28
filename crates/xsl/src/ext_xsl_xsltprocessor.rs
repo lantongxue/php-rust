@@ -1245,7 +1245,7 @@ use php_dom_helpers::php_libxml_node_fetch_object;
 
 use php_dom_helpers::php_dom_next_in_tree_order;
 
-unsafe extern "C" fn php_xsl_xslt_apply_params(
+unsafe fn php_xsl_xslt_apply_params(
     mut ctxt: xsltTransformContextPtr,
     mut params: *mut HashTable,
 ) -> zend_result {
@@ -1309,7 +1309,7 @@ unsafe extern "C" fn xsl_proxy_factory(
     }
     php_dom_create_object(node, child, intern);
 }
-unsafe extern "C" fn xsl_ext_fetch_intern(
+unsafe fn xsl_ext_fetch_intern(
     mut ctxt: xmlXPathParserContextPtr,
 ) -> *mut xsl_object {
     if !zend_is_executing() {
@@ -1349,7 +1349,7 @@ unsafe extern "C" fn xsl_ext_fetch_intern(
     }
     return intern;
 }
-unsafe extern "C" fn xsl_ext_function_php(
+unsafe fn xsl_ext_function_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
     mut evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
@@ -1406,7 +1406,7 @@ unsafe extern "C" fn xsl_ext_function_trampoline(
         );
     };
 }
-unsafe extern "C" fn xsl_add_ns_def(mut node: xmlNodePtr) {
+unsafe fn xsl_add_ns_def(mut node: xmlNodePtr) {
     if (*node).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1451,7 +1451,7 @@ unsafe extern "C" fn xsl_add_ns_def(mut node: xmlNodePtr) {
         }
     }
 }
-unsafe extern "C" fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
+unsafe fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
     let mut base: xmlNodePtr = doc as xmlNodePtr;
     let mut node: xmlNodePtr = (*base).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
@@ -1689,7 +1689,7 @@ unsafe extern "C" fn php_xsl_delayed_lib_registration(
         ),
     );
 }
-unsafe extern "C" fn php_xsl_apply_stylesheet(
+unsafe fn php_xsl_apply_stylesheet(
     mut id: *mut zval,
     mut intern: *mut xsl_object,
     mut style: xsltStylesheetPtr,
@@ -2242,7 +2242,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_transformToXml(
         return;
     }
 }
-unsafe extern "C" fn xsl_create_parameter_key(
+unsafe fn xsl_create_parameter_key(
     mut arg_num: uint32_t,
     mut namespace: *const zend_string,
     mut name: *mut zend_string,

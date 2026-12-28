@@ -432,7 +432,7 @@ pub unsafe extern "C" fn xdebug_superglobals_dump_dtor(
 ) {
     free(ptr);
 }
-unsafe extern "C" fn dump_hash_elem(
+unsafe fn dump_hash_elem(
     mut z: *mut zval,
     mut name: *const ::core::ffi::c_char,
     mut index_key: ::core::ffi::c_long,
@@ -542,7 +542,7 @@ unsafe extern "C" fn dump_hash_elem(
         );
     }
 }
-unsafe extern "C" fn dump_hash_elem_va(
+unsafe fn dump_hash_elem_va(
     mut pDest: *mut zval,
     mut index_key: zend_ulong,
     mut hash_key: *mut zend_string,
@@ -571,7 +571,7 @@ unsafe extern "C" fn dump_hash_elem_va(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn dump_hash(
+unsafe fn dump_hash(
     mut l: *mut xdebug_llist,
     mut name: *const ::core::ffi::c_char,
     mut name_len: ::core::ffi::c_int,

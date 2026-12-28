@@ -258,7 +258,7 @@ pub unsafe extern "C" fn uriComposeQueryMallocExMmA(
     *dest = queryString;
     return URI_SUCCESS;
 }
-unsafe extern "C" fn uriComposeQueryEngineA(
+unsafe fn uriComposeQueryEngineA(
     mut dest: *mut ::core::ffi::c_char,
     mut queryList: *const UriQueryListA,
     mut maxChars: ::core::ffi::c_int,
@@ -380,7 +380,7 @@ unsafe extern "C" fn uriComposeQueryEngineA(
     }
     return URI_SUCCESS;
 }
-unsafe extern "C" fn uriAppendQueryItemA(
+unsafe fn uriAppendQueryItemA(
     mut prevNext: *mut *mut UriQueryListA,
     mut itemCount: *mut ::core::ffi::c_int,
     mut keyFirst: *const ::core::ffi::c_char,
@@ -905,7 +905,7 @@ pub unsafe extern "C" fn uriComposeQueryMallocExMmW(
     *dest = queryString;
     return URI_SUCCESS;
 }
-unsafe extern "C" fn uriComposeQueryEngineW(
+unsafe fn uriComposeQueryEngineW(
     mut dest: *mut wchar_t,
     mut queryList: *const UriQueryListW,
     mut maxChars: ::core::ffi::c_int,
@@ -1024,7 +1024,7 @@ unsafe extern "C" fn uriComposeQueryEngineW(
     }
     return URI_SUCCESS;
 }
-unsafe extern "C" fn uriAppendQueryItemW(
+unsafe fn uriAppendQueryItemW(
     mut prevNext: *mut *mut UriQueryListW,
     mut itemCount: *mut ::core::ffi::c_int,
     mut keyFirst: *const wchar_t,

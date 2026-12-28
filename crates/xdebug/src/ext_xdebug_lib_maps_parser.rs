@@ -199,7 +199,7 @@ pub const XDEBUG_PATH_MAP_TYPE_LINES: ::core::ffi::c_int = 0x3 as ::core::ffi::c
 pub const XDEBUG_PATH_MAP_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_SKIP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_MASK: ::core::ffi::c_int = 0xf0 as ::core::ffi::c_int;
-unsafe extern "C" fn path_maps_parser_state_ctor(
+unsafe fn path_maps_parser_state_ctor(
     mut state: *mut path_maps_parser_state,
 ) {
     (*state).error_code = PATH_MAPS_OK;
@@ -218,7 +218,7 @@ unsafe extern "C" fn path_maps_parser_state_ctor(
         ),
     );
 }
-unsafe extern "C" fn path_maps_parser_state_dtor(
+unsafe fn path_maps_parser_state_dtor(
     mut state: *mut path_maps_parser_state,
 ) {
     (*state).error_code = PATH_MAPS_OK;
@@ -247,7 +247,7 @@ unsafe extern "C" fn path_maps_parser_state_dtor(
         xdebug_hash_destroy((*state).file_rules);
     }
 }
-unsafe extern "C" fn state_set_error(
+unsafe fn state_set_error(
     mut state: *mut path_maps_parser_state,
     mut error_code: ::core::ffi::c_int,
     mut error_message: *const ::core::ffi::c_char,
@@ -259,22 +259,22 @@ unsafe extern "C" fn state_set_error(
     }
     (*state).error_message = strdup(error_message);
 }
-unsafe extern "C" fn state_get_error_code(
+unsafe fn state_get_error_code(
     mut state: *mut path_maps_parser_state,
 ) -> ::core::ffi::c_int {
     return (*state).error_code;
 }
-unsafe extern "C" fn state_get_error_line(
+unsafe fn state_get_error_line(
     mut state: *mut path_maps_parser_state,
 ) -> ::core::ffi::c_int {
     return (*state).error_line;
 }
-unsafe extern "C" fn state_get_error_message(
+unsafe fn state_get_error_message(
     mut state: *mut path_maps_parser_state,
 ) -> *mut ::core::ffi::c_char {
     return strdup((*state).error_message);
 }
-unsafe extern "C" fn state_open_file(
+unsafe fn state_open_file(
     mut state: *mut path_maps_parser_state,
     mut filename: *const ::core::ffi::c_char,
 ) -> bool {
@@ -293,7 +293,7 @@ unsafe extern "C" fn state_open_file(
     (*state).current_file = tmp;
     return true_0 != 0;
 }
-unsafe extern "C" fn is_valid_prefix(
+unsafe fn is_valid_prefix(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
 ) -> bool {
@@ -338,7 +338,7 @@ unsafe extern "C" fn is_valid_prefix(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn state_set_remote_prefix(
+unsafe fn state_set_remote_prefix(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
 ) -> bool {
@@ -350,7 +350,7 @@ unsafe extern "C" fn state_set_remote_prefix(
     (*state).current_remote_prefix = trimmed_prefix;
     return true_0 != 0;
 }
-unsafe extern "C" fn state_set_local_prefix(
+unsafe fn state_set_local_prefix(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
 ) -> bool {
@@ -404,7 +404,7 @@ unsafe extern "C" fn has_no_separator(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn has_double_separator(
+unsafe fn has_double_separator(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
@@ -433,7 +433,7 @@ unsafe extern "C" fn has_double_separator(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn extract_line_range(
+unsafe fn extract_line_range(
     mut state: *mut path_maps_parser_state,
     mut element: *const ::core::ffi::c_char,
     mut element_length: *mut ::core::ffi::c_int,
@@ -582,7 +582,7 @@ unsafe extern "C" fn extract_line_range(
     *end = end_lineno;
     return true_0 != 0;
 }
-unsafe extern "C" fn prepare_remote_element(
+unsafe fn prepare_remote_element(
     mut state: *mut path_maps_parser_state,
     mut buffer: *const ::core::ffi::c_char,
     mut equals: *const ::core::ffi::c_char,
@@ -684,7 +684,7 @@ unsafe extern "C" fn prepare_remote_element(
     free(remote_part as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<xdebug_str>();
 }
-unsafe extern "C" fn prepare_local_element(
+unsafe fn prepare_local_element(
     mut state: *mut path_maps_parser_state,
     mut equals: *const ::core::ffi::c_char,
     mut type_0: *mut ::core::ffi::c_int,
@@ -808,7 +808,7 @@ unsafe extern "C" fn prepare_local_element(
     free(trimmed as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<xdebug_str>();
 }
-unsafe extern "C" fn state_add_rule(
+unsafe fn state_add_rule(
     mut state: *mut path_maps_parser_state,
     mut buffer: *const ::core::ffi::c_char,
     mut equals: *const ::core::ffi::c_char,
@@ -1032,7 +1032,7 @@ unsafe extern "C" fn state_add_rule(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn state_file_read_lines(
+unsafe fn state_file_read_lines(
     mut state: *mut path_maps_parser_state,
 ) -> bool {
     let mut buffer: [::core::ffi::c_char; 2048] = [0; 2048];

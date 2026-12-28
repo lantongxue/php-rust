@@ -513,7 +513,7 @@ pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM: ::core::ffi::c_int = 0x20
     as ::core::ffi::c_int;
 pub const XDEBUG_MODE_TRACING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 5 as ::core::ffi::c_int;
-unsafe extern "C" fn xdebug_select_trace_handler(
+unsafe fn xdebug_select_trace_handler(
     mut options: ::core::ffi::c_int,
 ) -> *mut xdebug_trace_handler_t {
     let mut tmp: *mut xdebug_trace_handler_t = ::core::ptr::null_mut::<
@@ -869,7 +869,7 @@ extern "C" fn get_assign_operation(
         _ => return b"\0" as *const u8 as *const ::core::ffi::c_char,
     };
 }
-unsafe extern "C" fn xdebug_is_static_call(
+unsafe fn xdebug_is_static_call(
     mut first_opcode: *const zend_op,
     mut cur_opcode: *const zend_op,
     mut prev_opcode: *const zend_op,
@@ -904,7 +904,7 @@ unsafe extern "C" fn xdebug_is_static_call(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_find_referenced_opline(
+unsafe fn xdebug_find_referenced_opline(
     mut execute_data: *mut zend_execute_data,
     mut cur_opcode: *const zend_op,
     mut op1_or_op2: ::core::ffi::c_int,
@@ -940,7 +940,7 @@ unsafe extern "C" fn xdebug_find_referenced_opline(
     }
     return scan_opcode;
 }
-unsafe extern "C" fn is_fetch_op(mut op: *const zend_op) -> ::core::ffi::c_int {
+unsafe fn is_fetch_op(mut op: *const zend_op) -> ::core::ffi::c_int {
     return ((*op).opcode as ::core::ffi::c_int == ZEND_FETCH_DIM_W
         || (*op).opcode as ::core::ffi::c_int == ZEND_FETCH_DIM_RW
         || (*op).opcode as ::core::ffi::c_int == ZEND_FETCH_OBJ_W
@@ -948,7 +948,7 @@ unsafe extern "C" fn is_fetch_op(mut op: *const zend_op) -> ::core::ffi::c_int {
         || (*op).opcode as ::core::ffi::c_int == ZEND_FETCH_W
         || (*op).opcode as ::core::ffi::c_int == ZEND_FETCH_RW) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_find_var_name(
+unsafe fn xdebug_find_var_name(
     mut execute_data: *mut zend_execute_data,
     mut cur_opcode: *const zend_op,
 ) -> *mut ::core::ffi::c_char {
@@ -1366,7 +1366,7 @@ unsafe extern "C" fn xdebug_find_var_name(
     free(options as *mut ::core::ffi::c_void);
     return name.d;
 }
-unsafe extern "C" fn xdebug_common_assign_dim_handler(
+unsafe fn xdebug_common_assign_dim_handler(
     mut op: *const ::core::ffi::c_char,
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {

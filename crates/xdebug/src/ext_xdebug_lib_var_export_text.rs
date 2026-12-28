@@ -334,7 +334,7 @@ unsafe extern "C" fn zend_enum_fetch_case_value(
 pub const XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO: ::core::ffi::c_int = 0x1
     as ::core::ffi::c_int;
 pub const XDEBUG_VAR_ATTR_TEXT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn xdebug_array_element_export_text_ansi(
+unsafe fn xdebug_array_element_export_text_ansi(
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
     mut hash_key: *mut zend_string,
@@ -434,7 +434,7 @@ unsafe extern "C" fn xdebug_array_element_export_text_ansi(
     *fresh1 += 1;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_object_element_export_text_ansi(
+unsafe fn xdebug_object_element_export_text_ansi(
     mut object: *mut zval,
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
@@ -593,7 +593,7 @@ unsafe extern "C" fn xdebug_object_element_export_text_ansi(
     *fresh0 += 1;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_var_export_text_ansi(
+unsafe fn xdebug_var_export_text_ansi(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,
     mut mode: ::core::ffi::c_int,
@@ -1413,7 +1413,7 @@ pub unsafe extern "C" fn xdebug_get_zval_value_text_ansi(
     }
     return str;
 }
-unsafe extern "C" fn xdebug_var_synopsis_text_ansi(
+unsafe fn xdebug_var_synopsis_text_ansi(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,
     mut mode: ::core::ffi::c_int,

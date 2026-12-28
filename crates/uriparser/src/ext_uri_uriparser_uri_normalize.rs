@@ -235,7 +235,7 @@ pub unsafe extern "C" fn uriPreventLeakageA(
     }
 }
 #[inline]
-unsafe extern "C" fn uriContainsUppercaseLettersA(
+unsafe fn uriContainsUppercaseLettersA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
@@ -253,7 +253,7 @@ unsafe extern "C" fn uriContainsUppercaseLettersA(
     return URI_FALSE;
 }
 #[inline]
-unsafe extern "C" fn uriContainsUglyPercentEncodingA(
+unsafe fn uriContainsUglyPercentEncodingA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
@@ -293,7 +293,7 @@ unsafe extern "C" fn uriContainsUglyPercentEncodingA(
     return URI_FALSE;
 }
 #[inline]
-unsafe extern "C" fn uriLowercaseInplaceA(
+unsafe fn uriLowercaseInplaceA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) {
@@ -311,7 +311,7 @@ unsafe extern "C" fn uriLowercaseInplaceA(
     }
 }
 #[inline]
-unsafe extern "C" fn uriLowercaseInplaceExceptPercentEncodingA(
+unsafe fn uriLowercaseInplaceExceptPercentEncodingA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) {
@@ -336,7 +336,7 @@ unsafe extern "C" fn uriLowercaseInplaceExceptPercentEncodingA(
     }
 }
 #[inline]
-unsafe extern "C" fn uriLowercaseMallocA(
+unsafe fn uriLowercaseMallocA(
     mut first: *mut *const ::core::ffi::c_char,
     mut afterLast: *mut *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
@@ -389,7 +389,7 @@ unsafe extern "C" fn uriLowercaseMallocA(
     return URI_TRUE;
 }
 #[inline]
-unsafe extern "C" fn uriFixPercentEncodingEngineA(
+unsafe fn uriFixPercentEncodingEngineA(
     mut inFirst: *const ::core::ffi::c_char,
     mut inAfterLast: *const ::core::ffi::c_char,
     mut outFirst: *const ::core::ffi::c_char,
@@ -444,7 +444,7 @@ unsafe extern "C" fn uriFixPercentEncodingEngineA(
     *outAfterLast = write;
 }
 #[inline]
-unsafe extern "C" fn uriFixPercentEncodingInplaceA(
+unsafe fn uriFixPercentEncodingInplaceA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *mut *const ::core::ffi::c_char,
 ) {
@@ -454,7 +454,7 @@ unsafe extern "C" fn uriFixPercentEncodingInplaceA(
     uriFixPercentEncodingEngineA(first, *afterLast, first, afterLast);
 }
 #[inline]
-unsafe extern "C" fn uriFixPercentEncodingMallocA(
+unsafe fn uriFixPercentEncodingMallocA(
     mut first: *mut *const ::core::ffi::c_char,
     mut afterLast: *mut *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
@@ -494,7 +494,7 @@ unsafe extern "C" fn uriFixPercentEncodingMallocA(
     return URI_TRUE;
 }
 #[inline]
-unsafe extern "C" fn uriMakeRangeOwnerA(
+unsafe fn uriMakeRangeOwnerA(
     mut revertMask: *mut ::core::ffi::c_uint,
     mut maskTest: ::core::ffi::c_uint,
     mut range: *mut UriTextRangeA,
@@ -511,7 +511,7 @@ unsafe extern "C" fn uriMakeRangeOwnerA(
     return URI_TRUE;
 }
 #[inline]
-unsafe extern "C" fn uriMakeOwnerEngineA(
+unsafe fn uriMakeOwnerEngineA(
     mut uri: *mut UriUriA,
     mut revertMask: *mut ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
@@ -747,7 +747,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxA(
 ) -> ::core::ffi::c_int {
     return uriNormalizeSyntaxExA(uri, -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint);
 }
-unsafe extern "C" fn uriPastLeadingZerosA(
+unsafe fn uriPastLeadingZerosA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
@@ -763,7 +763,7 @@ unsafe extern "C" fn uriPastLeadingZerosA(
     }
     return remainderFirst;
 }
-unsafe extern "C" fn uriDropLeadingZerosInplaceA(
+unsafe fn uriDropLeadingZerosInplaceA(
     mut first: *mut ::core::ffi::c_char,
     mut afterLast: *mut *const ::core::ffi::c_char,
 ) {
@@ -787,7 +787,7 @@ unsafe extern "C" fn uriDropLeadingZerosInplaceA(
         *afterLast = first.offset(remainderLen as isize);
     }
 }
-unsafe extern "C" fn uriAdvancePastLeadingZerosA(
+unsafe fn uriAdvancePastLeadingZerosA(
     mut first: *mut *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) {
@@ -801,7 +801,7 @@ unsafe extern "C" fn uriAdvancePastLeadingZerosA(
     *first = remainderFirst;
 }
 #[inline]
-unsafe extern "C" fn uriNormalizeSyntaxEngineA(
+unsafe fn uriNormalizeSyntaxEngineA(
     mut uri: *mut UriUriA,
     mut inMask: ::core::ffi::c_uint,
     mut outMask: *mut ::core::ffi::c_uint,
@@ -1287,7 +1287,7 @@ pub unsafe extern "C" fn uriPreventLeakageW(
     }
 }
 #[inline]
-unsafe extern "C" fn uriContainsUppercaseLettersW(
+unsafe fn uriContainsUppercaseLettersW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {
@@ -1303,7 +1303,7 @@ unsafe extern "C" fn uriContainsUppercaseLettersW(
     return URI_FALSE;
 }
 #[inline]
-unsafe extern "C" fn uriContainsUglyPercentEncodingW(
+unsafe fn uriContainsUglyPercentEncodingW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {
@@ -1337,7 +1337,7 @@ unsafe extern "C" fn uriContainsUglyPercentEncodingW(
     return URI_FALSE;
 }
 #[inline]
-unsafe extern "C" fn uriLowercaseInplaceW(
+unsafe fn uriLowercaseInplaceW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) {
@@ -1353,7 +1353,7 @@ unsafe extern "C" fn uriLowercaseInplaceW(
     }
 }
 #[inline]
-unsafe extern "C" fn uriLowercaseInplaceExceptPercentEncodingW(
+unsafe fn uriLowercaseInplaceExceptPercentEncodingW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) {
@@ -1376,7 +1376,7 @@ unsafe extern "C" fn uriLowercaseInplaceExceptPercentEncodingW(
     }
 }
 #[inline]
-unsafe extern "C" fn uriLowercaseMallocW(
+unsafe fn uriLowercaseMallocW(
     mut first: *mut *const wchar_t,
     mut afterLast: *mut *const wchar_t,
     mut memory: *mut UriMemoryManager,
@@ -1426,7 +1426,7 @@ unsafe extern "C" fn uriLowercaseMallocW(
     return URI_TRUE;
 }
 #[inline]
-unsafe extern "C" fn uriFixPercentEncodingEngineW(
+unsafe fn uriFixPercentEncodingEngineW(
     mut inFirst: *const wchar_t,
     mut inAfterLast: *const wchar_t,
     mut outFirst: *const wchar_t,
@@ -1477,7 +1477,7 @@ unsafe extern "C" fn uriFixPercentEncodingEngineW(
     *outAfterLast = write;
 }
 #[inline]
-unsafe extern "C" fn uriFixPercentEncodingInplaceW(
+unsafe fn uriFixPercentEncodingInplaceW(
     mut first: *const wchar_t,
     mut afterLast: *mut *const wchar_t,
 ) {
@@ -1487,7 +1487,7 @@ unsafe extern "C" fn uriFixPercentEncodingInplaceW(
     uriFixPercentEncodingEngineW(first, *afterLast, first, afterLast);
 }
 #[inline]
-unsafe extern "C" fn uriFixPercentEncodingMallocW(
+unsafe fn uriFixPercentEncodingMallocW(
     mut first: *mut *const wchar_t,
     mut afterLast: *mut *const wchar_t,
     mut memory: *mut UriMemoryManager,
@@ -1524,7 +1524,7 @@ unsafe extern "C" fn uriFixPercentEncodingMallocW(
     return URI_TRUE;
 }
 #[inline]
-unsafe extern "C" fn uriMakeRangeOwnerW(
+unsafe fn uriMakeRangeOwnerW(
     mut revertMask: *mut ::core::ffi::c_uint,
     mut maskTest: ::core::ffi::c_uint,
     mut range: *mut UriTextRangeW,
@@ -1541,7 +1541,7 @@ unsafe extern "C" fn uriMakeRangeOwnerW(
     return URI_TRUE;
 }
 #[inline]
-unsafe extern "C" fn uriMakeOwnerEngineW(
+unsafe fn uriMakeOwnerEngineW(
     mut uri: *mut UriUriW,
     mut revertMask: *mut ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
@@ -1777,7 +1777,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxW(
 ) -> ::core::ffi::c_int {
     return uriNormalizeSyntaxExW(uri, -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint);
 }
-unsafe extern "C" fn uriPastLeadingZerosW(
+unsafe fn uriPastLeadingZerosW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
@@ -1792,7 +1792,7 @@ unsafe extern "C" fn uriPastLeadingZerosW(
     }
     return remainderFirst;
 }
-unsafe extern "C" fn uriDropLeadingZerosInplaceW(
+unsafe fn uriDropLeadingZerosInplaceW(
     mut first: *mut wchar_t,
     mut afterLast: *mut *const wchar_t,
 ) {
@@ -1813,7 +1813,7 @@ unsafe extern "C" fn uriDropLeadingZerosInplaceW(
         *afterLast = first.offset(remainderLen as isize);
     }
 }
-unsafe extern "C" fn uriAdvancePastLeadingZerosW(
+unsafe fn uriAdvancePastLeadingZerosW(
     mut first: *mut *const wchar_t,
     mut afterLast: *const wchar_t,
 ) {
@@ -1825,7 +1825,7 @@ unsafe extern "C" fn uriAdvancePastLeadingZerosW(
     *first = remainderFirst;
 }
 #[inline]
-unsafe extern "C" fn uriNormalizeSyntaxEngineW(
+unsafe fn uriNormalizeSyntaxEngineW(
     mut uri: *mut UriUriW,
     mut inMask: ::core::ffi::c_uint,
     mut outMask: *mut ::core::ffi::c_uint,

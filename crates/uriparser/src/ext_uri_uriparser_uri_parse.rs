@@ -113,7 +113,7 @@ pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn uriStopSyntaxA(
+unsafe fn uriStopSyntaxA(
     mut state: *mut UriParserStateA,
     mut errorPos: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
@@ -123,7 +123,7 @@ unsafe extern "C" fn uriStopSyntaxA(
     (*state).errorCode = URI_ERROR_SYNTAX;
 }
 #[inline]
-unsafe extern "C" fn uriStopMallocA(
+unsafe fn uriStopMallocA(
     mut state: *mut UriParserStateA,
     mut memory: *mut UriMemoryManager,
 ) {
@@ -132,7 +132,7 @@ unsafe extern "C" fn uriStopMallocA(
     (*state).errorCode = URI_ERROR_MALLOC;
 }
 #[inline]
-unsafe extern "C" fn uriParseAuthorityA(
+unsafe fn uriParseAuthorityA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -175,7 +175,7 @@ unsafe extern "C" fn uriParseAuthorityA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseAuthorityTwoA(
+unsafe fn uriParseAuthorityTwoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -200,7 +200,7 @@ unsafe extern "C" fn uriParseAuthorityTwoA(
         _ => return first,
     };
 }
-unsafe extern "C" fn uriParseHexZeroA(
+unsafe fn uriParseHexZeroA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
@@ -220,7 +220,7 @@ unsafe extern "C" fn uriParseHexZeroA(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriParseHierPartA(
+unsafe fn uriParseHierPartA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -249,7 +249,7 @@ unsafe extern "C" fn uriParseHierPartA(
         _ => return first,
     };
 }
-unsafe extern "C" fn uriParseIpFutLoopA(
+unsafe fn uriParseIpFutLoopA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -276,7 +276,7 @@ unsafe extern "C" fn uriParseIpFutLoopA(
     }
     return first;
 }
-unsafe extern "C" fn uriParseIpFutureA(
+unsafe fn uriParseIpFutureA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -337,7 +337,7 @@ unsafe extern "C" fn uriParseIpFutureA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseIpLit2A(
+unsafe fn uriParseIpLit2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -390,7 +390,7 @@ unsafe extern "C" fn uriParseIpLit2A(
         }
     };
 }
-unsafe extern "C" fn uriParseIPv6address2A(
+unsafe fn uriParseIPv6address2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -816,7 +816,7 @@ unsafe extern "C" fn uriParseIPv6address2A(
         }
     };
 }
-unsafe extern "C" fn uriParseMustBeSegmentNzNcA(
+unsafe fn uriParseMustBeSegmentNzNcA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -929,7 +929,7 @@ unsafe extern "C" fn uriParseMustBeSegmentNzNcA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseOwnHostA(
+unsafe fn uriParseOwnHostA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -958,7 +958,7 @@ unsafe extern "C" fn uriParseOwnHostA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriOnExitOwnHost2A(
+unsafe fn uriOnExitOwnHost2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
@@ -993,7 +993,7 @@ unsafe extern "C" fn uriOnExitOwnHost2A(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriParseOwnHost2A(
+unsafe fn uriParseOwnHost2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1036,7 +1036,7 @@ unsafe extern "C" fn uriParseOwnHost2A(
     return uriParseAuthorityTwoA(state, first, afterLast);
 }
 #[inline]
-unsafe extern "C" fn uriOnExitOwnHostUserInfoA(
+unsafe fn uriOnExitOwnHostUserInfoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
@@ -1073,7 +1073,7 @@ unsafe extern "C" fn uriOnExitOwnHostUserInfoA(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriParseOwnHostUserInfoNzA(
+unsafe fn uriParseOwnHostUserInfoNzA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1141,7 +1141,7 @@ unsafe extern "C" fn uriParseOwnHostUserInfoNzA(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriOnExitOwnPortUserInfoA(
+unsafe fn uriOnExitOwnPortUserInfoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
@@ -1178,7 +1178,7 @@ unsafe extern "C" fn uriOnExitOwnPortUserInfoA(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriParseOwnPortUserInfoA(
+unsafe fn uriParseOwnPortUserInfoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1255,7 +1255,7 @@ unsafe extern "C" fn uriParseOwnPortUserInfoA(
         }
     };
 }
-unsafe extern "C" fn uriParseOwnUserInfoA(
+unsafe fn uriParseOwnUserInfoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1306,11 +1306,11 @@ unsafe extern "C" fn uriParseOwnUserInfoA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriOnExitPartHelperTwoA(mut state: *mut UriParserStateA) {
+unsafe fn uriOnExitPartHelperTwoA(mut state: *mut UriParserStateA) {
     (*(*state).uri).absolutePath = URI_TRUE as UriBool;
 }
 #[inline]
-unsafe extern "C" fn uriParsePartHelperTwoA(
+unsafe fn uriParsePartHelperTwoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1349,7 +1349,7 @@ unsafe extern "C" fn uriParsePartHelperTwoA(
         }
     };
 }
-unsafe extern "C" fn uriParsePathAbsEmptyA(
+unsafe fn uriParsePathAbsEmptyA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1389,7 +1389,7 @@ unsafe extern "C" fn uriParsePathAbsEmptyA(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriParsePathAbsNoLeadSlashA(
+unsafe fn uriParsePathAbsNoLeadSlashA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1424,7 +1424,7 @@ unsafe extern "C" fn uriParsePathAbsNoLeadSlashA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParsePathRootlessA(
+unsafe fn uriParsePathRootlessA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1444,7 +1444,7 @@ unsafe extern "C" fn uriParsePathRootlessA(
     }
     return uriParseZeroMoreSlashSegsA(state, afterSegmentNz, afterLast, memory);
 }
-unsafe extern "C" fn uriParsePcharA(
+unsafe fn uriParsePcharA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1468,7 +1468,7 @@ unsafe extern "C" fn uriParsePcharA(
         }
     };
 }
-unsafe extern "C" fn uriParsePctEncodedA(
+unsafe fn uriParsePctEncodedA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1516,7 +1516,7 @@ unsafe extern "C" fn uriParsePctEncodedA(
         }
     };
 }
-unsafe extern "C" fn uriParsePctSubUnresA(
+unsafe fn uriParsePctSubUnresA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1540,7 +1540,7 @@ unsafe extern "C" fn uriParsePctSubUnresA(
         }
     };
 }
-unsafe extern "C" fn uriParsePortA(
+unsafe fn uriParsePortA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
@@ -1558,7 +1558,7 @@ unsafe extern "C" fn uriParsePortA(
     }
     return first;
 }
-unsafe extern "C" fn uriParseQueryFragA(
+unsafe fn uriParseQueryFragA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1596,7 +1596,7 @@ unsafe extern "C" fn uriParseQueryFragA(
     }
     return first;
 }
-unsafe extern "C" fn uriParseSegmentA(
+unsafe fn uriParseSegmentA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1631,7 +1631,7 @@ unsafe extern "C" fn uriParseSegmentA(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriParseSegmentNzA(
+unsafe fn uriParseSegmentNzA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1649,7 +1649,7 @@ unsafe extern "C" fn uriParseSegmentNzA(
     return uriParseSegmentA(state, afterPchar, afterLast, memory);
 }
 #[inline]
-unsafe extern "C" fn uriOnExitSegmentNzNcOrScheme2A(
+unsafe fn uriOnExitSegmentNzNcOrScheme2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
@@ -1660,7 +1660,7 @@ unsafe extern "C" fn uriOnExitSegmentNzNcOrScheme2A(
     (*(*state).uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
     return URI_TRUE;
 }
-unsafe extern "C" fn uriParseSegmentNzNcOrScheme2A(
+unsafe fn uriParseSegmentNzNcOrScheme2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1782,7 +1782,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2A(
         }
     };
 }
-unsafe extern "C" fn uriParseUriReferenceA(
+unsafe fn uriParseUriReferenceA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1843,7 +1843,7 @@ unsafe extern "C" fn uriParseUriReferenceA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseUriTailA(
+unsafe fn uriParseUriTailA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1886,7 +1886,7 @@ unsafe extern "C" fn uriParseUriTailA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseUriTailTwoA(
+unsafe fn uriParseUriTailTwoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1914,7 +1914,7 @@ unsafe extern "C" fn uriParseUriTailTwoA(
         _ => return first,
     };
 }
-unsafe extern "C" fn uriParseZeroMoreSlashSegsA(
+unsafe fn uriParseZeroMoreSlashSegsA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1954,7 +1954,7 @@ unsafe extern "C" fn uriParseZeroMoreSlashSegsA(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriResetParserStateExceptUriA(mut state: *mut UriParserStateA) {
+unsafe fn uriResetParserStateExceptUriA(mut state: *mut UriParserStateA) {
     let uriBackup: *mut UriUriA = (*state).uri;
     memset(
         state as *mut ::core::ffi::c_void,
@@ -1964,7 +1964,7 @@ unsafe extern "C" fn uriResetParserStateExceptUriA(mut state: *mut UriParserStat
     (*state).uri = uriBackup;
 }
 #[inline]
-unsafe extern "C" fn uriPushPathSegmentA(
+unsafe fn uriPushPathSegmentA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -2011,7 +2011,7 @@ pub unsafe extern "C" fn uriParseUriExA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-unsafe extern "C" fn uriParseUriExMmA(
+unsafe fn uriParseUriExMmA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -2358,7 +2358,7 @@ pub unsafe extern "C" fn uri_TESTING_ONLY_ParseIpFourA(
     return if res == URI_SUCCESS { URI_TRUE } else { URI_FALSE };
 }
 #[inline]
-unsafe extern "C" fn uriStopSyntaxW(
+unsafe fn uriStopSyntaxW(
     mut state: *mut UriParserStateW,
     mut errorPos: *const wchar_t,
     mut memory: *mut UriMemoryManager,
@@ -2368,7 +2368,7 @@ unsafe extern "C" fn uriStopSyntaxW(
     (*state).errorCode = URI_ERROR_SYNTAX;
 }
 #[inline]
-unsafe extern "C" fn uriStopMallocW(
+unsafe fn uriStopMallocW(
     mut state: *mut UriParserStateW,
     mut memory: *mut UriMemoryManager,
 ) {
@@ -2377,7 +2377,7 @@ unsafe extern "C" fn uriStopMallocW(
     (*state).errorCode = URI_ERROR_MALLOC;
 }
 #[inline]
-unsafe extern "C" fn uriParseAuthorityW(
+unsafe fn uriParseAuthorityW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -2420,7 +2420,7 @@ unsafe extern "C" fn uriParseAuthorityW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseAuthorityTwoW(
+unsafe fn uriParseAuthorityTwoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -2445,7 +2445,7 @@ unsafe extern "C" fn uriParseAuthorityTwoW(
         _ => return first,
     };
 }
-unsafe extern "C" fn uriParseHexZeroW(
+unsafe fn uriParseHexZeroW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
@@ -2465,7 +2465,7 @@ unsafe extern "C" fn uriParseHexZeroW(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriParseHierPartW(
+unsafe fn uriParseHierPartW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -2494,7 +2494,7 @@ unsafe extern "C" fn uriParseHierPartW(
         _ => return first,
     };
 }
-unsafe extern "C" fn uriParseIpFutLoopW(
+unsafe fn uriParseIpFutLoopW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -2521,7 +2521,7 @@ unsafe extern "C" fn uriParseIpFutLoopW(
     }
     return first;
 }
-unsafe extern "C" fn uriParseIpFutureW(
+unsafe fn uriParseIpFutureW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -2580,7 +2580,7 @@ unsafe extern "C" fn uriParseIpFutureW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseIpLit2W(
+unsafe fn uriParseIpLit2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -2633,7 +2633,7 @@ unsafe extern "C" fn uriParseIpLit2W(
         }
     };
 }
-unsafe extern "C" fn uriParseIPv6address2W(
+unsafe fn uriParseIPv6address2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3058,7 +3058,7 @@ unsafe extern "C" fn uriParseIPv6address2W(
         }
     };
 }
-unsafe extern "C" fn uriParseMustBeSegmentNzNcW(
+unsafe fn uriParseMustBeSegmentNzNcW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3165,7 +3165,7 @@ unsafe extern "C" fn uriParseMustBeSegmentNzNcW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseOwnHostW(
+unsafe fn uriParseOwnHostW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3194,7 +3194,7 @@ unsafe extern "C" fn uriParseOwnHostW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriOnExitOwnHost2W(
+unsafe fn uriOnExitOwnHost2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
@@ -3229,7 +3229,7 @@ unsafe extern "C" fn uriOnExitOwnHost2W(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriParseOwnHost2W(
+unsafe fn uriParseOwnHost2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3272,7 +3272,7 @@ unsafe extern "C" fn uriParseOwnHost2W(
     return uriParseAuthorityTwoW(state, first, afterLast);
 }
 #[inline]
-unsafe extern "C" fn uriOnExitOwnHostUserInfoW(
+unsafe fn uriOnExitOwnHostUserInfoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
@@ -3309,7 +3309,7 @@ unsafe extern "C" fn uriOnExitOwnHostUserInfoW(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriParseOwnHostUserInfoNzW(
+unsafe fn uriParseOwnHostUserInfoNzW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3377,7 +3377,7 @@ unsafe extern "C" fn uriParseOwnHostUserInfoNzW(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriOnExitOwnPortUserInfoW(
+unsafe fn uriOnExitOwnPortUserInfoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
@@ -3414,7 +3414,7 @@ unsafe extern "C" fn uriOnExitOwnPortUserInfoW(
     }
     return URI_TRUE;
 }
-unsafe extern "C" fn uriParseOwnPortUserInfoW(
+unsafe fn uriParseOwnPortUserInfoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3479,7 +3479,7 @@ unsafe extern "C" fn uriParseOwnPortUserInfoW(
         }
     };
 }
-unsafe extern "C" fn uriParseOwnUserInfoW(
+unsafe fn uriParseOwnUserInfoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3530,11 +3530,11 @@ unsafe extern "C" fn uriParseOwnUserInfoW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriOnExitPartHelperTwoW(mut state: *mut UriParserStateW) {
+unsafe fn uriOnExitPartHelperTwoW(mut state: *mut UriParserStateW) {
     (*(*state).uri).absolutePath = URI_TRUE as UriBool;
 }
 #[inline]
-unsafe extern "C" fn uriParsePartHelperTwoW(
+unsafe fn uriParsePartHelperTwoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3571,7 +3571,7 @@ unsafe extern "C" fn uriParsePartHelperTwoW(
         }
     };
 }
-unsafe extern "C" fn uriParsePathAbsEmptyW(
+unsafe fn uriParsePathAbsEmptyW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3611,7 +3611,7 @@ unsafe extern "C" fn uriParsePathAbsEmptyW(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriParsePathAbsNoLeadSlashW(
+unsafe fn uriParsePathAbsNoLeadSlashW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3646,7 +3646,7 @@ unsafe extern "C" fn uriParsePathAbsNoLeadSlashW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParsePathRootlessW(
+unsafe fn uriParsePathRootlessW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3666,7 +3666,7 @@ unsafe extern "C" fn uriParsePathRootlessW(
     }
     return uriParseZeroMoreSlashSegsW(state, afterSegmentNz, afterLast, memory);
 }
-unsafe extern "C" fn uriParsePcharW(
+unsafe fn uriParsePcharW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3690,7 +3690,7 @@ unsafe extern "C" fn uriParsePcharW(
         }
     };
 }
-unsafe extern "C" fn uriParsePctEncodedW(
+unsafe fn uriParsePctEncodedW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3738,7 +3738,7 @@ unsafe extern "C" fn uriParsePctEncodedW(
         }
     };
 }
-unsafe extern "C" fn uriParsePctSubUnresW(
+unsafe fn uriParsePctSubUnresW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3762,7 +3762,7 @@ unsafe extern "C" fn uriParsePctSubUnresW(
         }
     };
 }
-unsafe extern "C" fn uriParsePortW(
+unsafe fn uriParsePortW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
@@ -3780,7 +3780,7 @@ unsafe extern "C" fn uriParsePortW(
     }
     return first;
 }
-unsafe extern "C" fn uriParseQueryFragW(
+unsafe fn uriParseQueryFragW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3818,7 +3818,7 @@ unsafe extern "C" fn uriParseQueryFragW(
     }
     return first;
 }
-unsafe extern "C" fn uriParseSegmentW(
+unsafe fn uriParseSegmentW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3849,7 +3849,7 @@ unsafe extern "C" fn uriParseSegmentW(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriParseSegmentNzW(
+unsafe fn uriParseSegmentNzW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3863,7 +3863,7 @@ unsafe extern "C" fn uriParseSegmentNzW(
     return uriParseSegmentW(state, afterPchar, afterLast, memory);
 }
 #[inline]
-unsafe extern "C" fn uriOnExitSegmentNzNcOrScheme2W(
+unsafe fn uriOnExitSegmentNzNcOrScheme2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
@@ -3874,7 +3874,7 @@ unsafe extern "C" fn uriOnExitSegmentNzNcOrScheme2W(
     (*(*state).uri).scheme.first = ::core::ptr::null::<wchar_t>();
     return URI_TRUE;
 }
-unsafe extern "C" fn uriParseSegmentNzNcOrScheme2W(
+unsafe fn uriParseSegmentNzNcOrScheme2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -3994,7 +3994,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2W(
         }
     };
 }
-unsafe extern "C" fn uriParseUriReferenceW(
+unsafe fn uriParseUriReferenceW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -4055,7 +4055,7 @@ unsafe extern "C" fn uriParseUriReferenceW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseUriTailW(
+unsafe fn uriParseUriTailW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -4098,7 +4098,7 @@ unsafe extern "C" fn uriParseUriTailW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseUriTailTwoW(
+unsafe fn uriParseUriTailTwoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -4126,7 +4126,7 @@ unsafe extern "C" fn uriParseUriTailTwoW(
         _ => return first,
     };
 }
-unsafe extern "C" fn uriParseZeroMoreSlashSegsW(
+unsafe fn uriParseZeroMoreSlashSegsW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -4166,7 +4166,7 @@ unsafe extern "C" fn uriParseZeroMoreSlashSegsW(
     return first;
 }
 #[inline]
-unsafe extern "C" fn uriResetParserStateExceptUriW(mut state: *mut UriParserStateW) {
+unsafe fn uriResetParserStateExceptUriW(mut state: *mut UriParserStateW) {
     let uriBackup: *mut UriUriW = (*state).uri;
     memset(
         state as *mut ::core::ffi::c_void,
@@ -4176,7 +4176,7 @@ unsafe extern "C" fn uriResetParserStateExceptUriW(mut state: *mut UriParserStat
     (*state).uri = uriBackup;
 }
 #[inline]
-unsafe extern "C" fn uriPushPathSegmentW(
+unsafe fn uriPushPathSegmentW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -4223,7 +4223,7 @@ pub unsafe extern "C" fn uriParseUriExW(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-unsafe extern "C" fn uriParseUriExMmW(
+unsafe fn uriParseUriExMmW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,

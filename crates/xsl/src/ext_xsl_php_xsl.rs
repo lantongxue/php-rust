@@ -1324,7 +1324,7 @@ pub unsafe extern "C" fn xsl_prop_max_template_vars(
     return (&raw mut (*object).properties_table as *mut zval)
         .offset(3 as ::core::ffi::c_int as isize) as *mut zval;
 }
-unsafe extern "C" fn xsl_objects_write_property_with_validation(
+unsafe fn xsl_objects_write_property_with_validation(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
@@ -1391,7 +1391,7 @@ unsafe extern "C" fn xsl_objects_write_property(
             as *mut zval
     };
 }
-unsafe extern "C" fn xsl_is_validated_property(mut member: *const zend_string) -> bool {
+unsafe fn xsl_is_validated_property(mut member: *const zend_string) -> bool {
     return zend_string_equals_cstr(
         member as *const zend_string,
         b"maxTemplateDepth\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1455,7 +1455,7 @@ unsafe extern "C" fn xsl_objects_unset_property(
     }
     zend_std_unset_property(object, member, cache_slot);
 }
-unsafe extern "C" fn xsl_try_output_replaced_error_message(
+unsafe fn xsl_try_output_replaced_error_message(
     mut ctx: *mut ::core::ffi::c_void,
     mut msg: *const ::core::ffi::c_char,
     mut search: *const ::core::ffi::c_char,
@@ -1590,7 +1590,7 @@ pub unsafe extern "C" fn zm_startup_xsl(
     register_php_xsl_symbols(module_number);
     return SUCCESS;
 }
-unsafe extern "C" fn xsl_object_set_data(
+unsafe fn xsl_object_set_data(
     mut obj: *mut ::core::ffi::c_void,
     mut wrapper: *mut zval,
 ) {
@@ -1810,7 +1810,7 @@ static mut class_XSLTProcessor_methods: [zend_function_entry; 14] = [_zend_funct
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 14];
-unsafe extern "C" fn register_php_xsl_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_php_xsl_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"XSL_CLONE_AUTO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -1925,7 +1925,7 @@ unsafe extern "C" fn register_php_xsl_symbols(mut module_number: ::core::ffi::c_
         module_number,
     );
 }
-unsafe extern "C" fn register_class_XSLTProcessor() -> *mut zend_class_entry {
+unsafe fn register_class_XSLTProcessor() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

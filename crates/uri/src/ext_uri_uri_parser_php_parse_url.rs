@@ -265,7 +265,7 @@ use php_zend_helpers::zend_string_copy;
 
 pub const PHP_URI_PARSER_PHP_PARSE_URL: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b"parse_url\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn decode_component(
+unsafe fn decode_component(
     mut in_0: *mut zend_string,
     mut read_mode: php_uri_component_read_mode,
 ) -> *mut zend_string {

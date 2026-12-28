@@ -44,7 +44,7 @@ pub type _xdebug_xml_text_node = php_zend_layout::XdebugXmlTextNode;
 pub type xdebug_xml_text_node = _xdebug_xml_text_node;
 pub type _xdebug_xml_node = php_zend_layout::XdebugXmlNode<_xdebug_xml_text_node, _xdebug_xml_attribute>;
 pub type xdebug_xml_node = _xdebug_xml_node;
-unsafe extern "C" fn xdebug_xml_return_attribute(
+unsafe fn xdebug_xml_return_attribute(
     mut attr: *mut xdebug_xml_attribute,
     mut output: *mut xdebug_str,
 ) {
@@ -73,7 +73,7 @@ unsafe extern "C" fn xdebug_xml_return_attribute(
         xdebug_xml_return_attribute((*attr).next as *mut xdebug_xml_attribute, output);
     }
 }
-unsafe extern "C" fn xdebug_xml_return_text_node(
+unsafe fn xdebug_xml_return_text_node(
     mut node: *mut xdebug_xml_text_node,
     mut output: *mut xdebug_str,
 ) {
@@ -236,7 +236,7 @@ pub unsafe extern "C" fn xdebug_xml_add_child(
     }
     *ptr = child;
 }
-unsafe extern "C" fn xdebug_xml_text_node_dtor(mut node: *mut xdebug_xml_text_node) {
+unsafe fn xdebug_xml_text_node_dtor(mut node: *mut xdebug_xml_text_node) {
     if php_zend_type_core::value_is_nonzero((*node).free_value) && php_zend_type_core::ptr_is_present((*node).text.is_null()) {
         free((*node).text as *mut ::core::ffi::c_void);
     }
@@ -294,7 +294,7 @@ pub unsafe extern "C" fn xdebug_xml_add_text_ex(
         (*node).encode = 1 as ::core::ffi::c_int;
     }
 }
-unsafe extern "C" fn xdebug_xml_attribute_dtor(mut attr: *mut xdebug_xml_attribute) {
+unsafe fn xdebug_xml_attribute_dtor(mut attr: *mut xdebug_xml_attribute) {
     if php_zend_type_core::ptr_is_present((*attr).next.is_null()) {
         xdebug_xml_attribute_dtor((*attr).next as *mut xdebug_xml_attribute);
     }

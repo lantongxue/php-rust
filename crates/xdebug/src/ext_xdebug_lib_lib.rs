@@ -642,7 +642,7 @@ pub unsafe extern "C" fn xdebug_library_minit() {
     xdebug_set_opcode_multi_handler(ZEND_QM_ASSIGN);
     xdebug_set_opcode_multi_handler(ZEND_INCLUDE_OR_EVAL);
 }
-unsafe extern "C" fn xdebug_multi_opcode_handler_dtor(
+unsafe fn xdebug_multi_opcode_handler_dtor(
     mut ptr: *mut xdebug_multi_opcode_handler_t,
 ) {
     if php_zend_type_core::ptr_is_present((*ptr).next.is_null()) {
@@ -743,7 +743,7 @@ pub unsafe extern "C" fn xdebug_disable_opcache_optimizer() {
     zend_string_release(key as *mut zend_string);
     zend_string_release(value as *mut zend_string);
 }
-unsafe extern "C" fn xdebug_lib_set_mode_item(
+unsafe fn xdebug_lib_set_mode_item(
     mut mode: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -809,7 +809,7 @@ unsafe extern "C" fn xdebug_lib_set_mode_item(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_lib_set_mode_from_setting(
+unsafe fn xdebug_lib_set_mode_from_setting(
     mut mode: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut mode_ptr: *const ::core::ffi::c_char = mode;
@@ -1174,7 +1174,7 @@ pub unsafe extern "C" fn xdebug_lib_has_shared_secret() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn does_shared_secret_match_single(
+unsafe fn does_shared_secret_match_single(
     mut mode: ::core::ffi::c_int,
     mut trimmed_trigger_value: *const ::core::ffi::c_char,
     mut trimmed_shared_secret: *const ::core::ffi::c_char,
@@ -1198,7 +1198,7 @@ unsafe extern "C" fn does_shared_secret_match_single(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn does_shared_secret_match(
+unsafe fn does_shared_secret_match(
     mut mode: ::core::ffi::c_int,
     mut trigger_name: *const ::core::ffi::c_char,
     mut trigger_value: *const ::core::ffi::c_char,
@@ -1284,7 +1284,7 @@ unsafe extern "C" fn does_shared_secret_match(
     free(trimmed_trigger_value as *mut ::core::ffi::c_void);
     return retval;
 }
-unsafe extern "C" fn trigger_enabled(
+unsafe fn trigger_enabled(
     mut for_mode: ::core::ffi::c_int,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -1388,7 +1388,7 @@ unsafe extern "C" fn trigger_enabled(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn is_mode_trigger_and_enabled(
+unsafe fn is_mode_trigger_and_enabled(
     mut for_mode: ::core::ffi::c_int,
     mut force_trigger: ::core::ffi::c_int,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,

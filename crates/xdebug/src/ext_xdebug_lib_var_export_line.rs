@@ -287,7 +287,7 @@ pub const XDEBUG_INT_FMT: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"%
 pub const XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO: ::core::ffi::c_int = 0x1
     as ::core::ffi::c_int;
 pub const XDEBUG_VAR_ATTR_TEXT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn xdebug_array_element_export(
+unsafe fn xdebug_array_element_export(
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
     mut hash_key: *mut zend_string,
@@ -357,7 +357,7 @@ unsafe extern "C" fn xdebug_array_element_export(
     *fresh1 += 1;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_object_element_export(
+unsafe fn xdebug_object_element_export(
     mut object: *mut zval,
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
@@ -966,7 +966,7 @@ pub unsafe extern "C" fn xdebug_get_zval_value_line(
     }
     return str;
 }
-unsafe extern "C" fn xdebug_var_synopsis(
+unsafe fn xdebug_var_synopsis(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,
     mut level: ::core::ffi::c_int,

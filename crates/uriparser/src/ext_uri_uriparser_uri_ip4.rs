@@ -89,7 +89,7 @@ pub unsafe extern "C" fn uriParseIpFourAddressA(
     return URI_SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetA(
+unsafe fn uriParseDecOctetA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -134,7 +134,7 @@ unsafe extern "C" fn uriParseDecOctetA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetOneA(
+unsafe fn uriParseDecOctetOneA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -159,7 +159,7 @@ unsafe extern "C" fn uriParseDecOctetOneA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetTwoA(
+unsafe fn uriParseDecOctetTwoA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -200,7 +200,7 @@ unsafe extern "C" fn uriParseDecOctetTwoA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetThreeA(
+unsafe fn uriParseDecOctetThreeA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -221,7 +221,7 @@ unsafe extern "C" fn uriParseDecOctetThreeA(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetFourA(
+unsafe fn uriParseDecOctetFourA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -302,7 +302,7 @@ pub unsafe extern "C" fn uriParseIpFourAddressW(
     return URI_SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetW(
+unsafe fn uriParseDecOctetW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -347,7 +347,7 @@ unsafe extern "C" fn uriParseDecOctetW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetOneW(
+unsafe fn uriParseDecOctetOneW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -372,7 +372,7 @@ unsafe extern "C" fn uriParseDecOctetOneW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetTwoW(
+unsafe fn uriParseDecOctetTwoW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -413,7 +413,7 @@ unsafe extern "C" fn uriParseDecOctetTwoW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetThreeW(
+unsafe fn uriParseDecOctetThreeW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -434,7 +434,7 @@ unsafe extern "C" fn uriParseDecOctetThreeW(
     };
 }
 #[inline]
-unsafe extern "C" fn uriParseDecOctetFourW(
+unsafe fn uriParseDecOctetFourW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,

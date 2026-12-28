@@ -66,7 +66,7 @@ pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const SIZE_MAX: usize = usize::MAX;
 #[inline]
-unsafe extern "C" fn uriFilenameToUriStringA(
+unsafe fn uriFilenameToUriStringA(
     mut filename: *const ::core::ffi::c_char,
     mut uriString: *mut ::core::ffi::c_char,
     mut fromUnix: UriBool,
@@ -189,7 +189,7 @@ unsafe extern "C" fn uriFilenameToUriStringA(
     return URI_SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn uriUriStringToFilenameA(
+unsafe fn uriUriStringToFilenameA(
     mut uriString: *const ::core::ffi::c_char,
     mut filename: *mut ::core::ffi::c_char,
     mut toUnix: UriBool,
@@ -307,7 +307,7 @@ pub unsafe extern "C" fn uriUriStringToWindowsFilenameA(
     return uriUriStringToFilenameA(uriString, filename, URI_FALSE);
 }
 #[inline]
-unsafe extern "C" fn uriFilenameToUriStringW(
+unsafe fn uriFilenameToUriStringW(
     mut filename: *const wchar_t,
     mut uriString: *mut wchar_t,
     mut fromUnix: UriBool,
@@ -416,7 +416,7 @@ unsafe extern "C" fn uriFilenameToUriStringW(
     return URI_SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn uriUriStringToFilenameW(
+unsafe fn uriUriStringToFilenameW(
     mut uriString: *const wchar_t,
     mut filename: *mut wchar_t,
     mut toUnix: UriBool,

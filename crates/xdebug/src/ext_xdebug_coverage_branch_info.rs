@@ -462,7 +462,7 @@ pub unsafe extern "C" fn xdebug_branch_info_update(
     }
     (*(*branch_info).branches.offset(pos as isize)).start_lineno = lineno;
 }
-unsafe extern "C" fn only_leave_first_catch(
+unsafe fn only_leave_first_catch(
     mut opa: *mut zend_op_array,
     mut branch_info: *mut xdebug_branch_info,
     mut position: ::core::ffi::c_int,
@@ -567,7 +567,7 @@ pub unsafe extern "C" fn xdebug_branch_post_process(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn xdebug_path_add(
+unsafe fn xdebug_path_add(
     mut path: *mut xdebug_path,
     mut nr: ::core::ffi::c_uint,
 ) {
@@ -587,7 +587,7 @@ unsafe extern "C" fn xdebug_path_add(
     *(*path).elements.offset((*path).elements_count as isize) = nr;
     (*path).elements_count = (*path).elements_count.wrapping_add(1);
 }
-unsafe extern "C" fn xdebug_path_info_add_path(
+unsafe fn xdebug_path_info_add_path(
     mut path_info: *mut xdebug_path_info,
     mut path: *mut xdebug_path,
 ) {
@@ -605,7 +605,7 @@ unsafe extern "C" fn xdebug_path_info_add_path(
     *fresh0 = path;
     (*path_info).paths_count = (*path_info).paths_count.wrapping_add(1);
 }
-unsafe extern "C" fn xdebug_path_info_make_sure_level_exists(
+unsafe fn xdebug_path_info_make_sure_level_exists(
     mut path_info: *mut xdebug_path_info,
     mut level: ::core::ffi::c_uint,
 ) {
@@ -679,14 +679,14 @@ pub unsafe extern "C" fn xdebug_path_free(mut path: *mut xdebug_path) {
     }
     free(path as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn xdebug_branch_find_last_element(
+unsafe fn xdebug_branch_find_last_element(
     mut path: *mut xdebug_path,
 ) -> ::core::ffi::c_uint {
     return *(*path)
         .elements
         .offset((*path).elements_count.wrapping_sub(1 as ::core::ffi::c_uint) as isize);
 }
-unsafe extern "C" fn xdebug_path_exists(
+unsafe fn xdebug_path_exists(
     mut path: *mut xdebug_path,
     mut elem1: ::core::ffi::c_uint,
     mut elem2: ::core::ffi::c_uint,
@@ -705,7 +705,7 @@ unsafe extern "C" fn xdebug_path_exists(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_branch_find_path(
+unsafe fn xdebug_branch_find_path(
     mut nr: ::core::ffi::c_uint,
     mut branch_info: *mut xdebug_branch_info,
     mut prev_path: *mut xdebug_path,

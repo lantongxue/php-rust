@@ -1681,7 +1681,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 78] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 78];
-unsafe extern "C" fn xdebug_init_base_globals(mut xg: *mut xdebug_base_globals_t) {
+unsafe fn xdebug_init_base_globals(mut xg: *mut xdebug_base_globals_t) {
     (*xg).stack = ::core::ptr::null_mut::<xdebug_vector>();
     (*xg).in_debug_info = false;
     (*xg).output_is_tty = OUTPUT_NOT_CHECKED;
@@ -1764,7 +1764,7 @@ pub unsafe extern "C" fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_global
         xdebug_init_tracing_globals(&raw mut (*xg).globals.tracing);
     }
 }
-unsafe extern "C" fn php_xdebug_shutdown_globals(mut xg: *mut zend_xdebug_globals) {
+unsafe fn php_xdebug_shutdown_globals(mut xg: *mut zend_xdebug_globals) {
     if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -1775,7 +1775,7 @@ unsafe extern "C" fn php_xdebug_shutdown_globals(mut xg: *mut zend_xdebug_global
         xdebug_deinit_develop_globals(&raw mut (*xg).globals.develop);
     }
 }
-unsafe extern "C" fn xdebug_env_config() {
+unsafe fn xdebug_env_config() {
     let mut config: *mut ::core::ffi::c_char = getenv(
         b"XDEBUG_CONFIG\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -2054,7 +2054,7 @@ pub unsafe extern "C" fn zm_shutdown_xdebug(
     php_xdebug_shutdown_globals(&raw mut xdebug_globals);
     return SUCCESS;
 }
-unsafe extern "C" fn xdebug_init_auto_globals() {
+unsafe fn xdebug_init_auto_globals() {
     zend_is_auto_global_str(
         b"_ENV\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)

@@ -655,7 +655,7 @@ static mut php_uri_parser_rfc3986_memory_manager: UriMemoryManager = {
 };
 static mut mm: *mut UriMemoryManager =
     { &raw const php_uri_parser_rfc3986_memory_manager as *mut UriMemoryManager };
-unsafe extern "C" fn handle_pending_oom() -> bool {
+unsafe fn handle_pending_oom() -> bool {
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
@@ -665,21 +665,21 @@ unsafe extern "C" fn handle_pending_oom() -> bool {
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn get_text_range_length(mut range: *const UriTextRangeA) -> size_t {
+unsafe fn get_text_range_length(mut range: *const UriTextRangeA) -> size_t {
     return (*range).afterLast.offset_from((*range).first) as ::core::ffi::c_long as size_t;
 }
 #[inline]
-unsafe extern "C" fn has_text_range(mut range: *const UriTextRangeA) -> bool {
+unsafe fn has_text_range(mut range: *const UriTextRangeA) -> bool {
     return php_zend_type_core::ptr_is_present((*range).first.is_null()) && php_zend_type_core::ptr_is_present((*range).afterLast.is_null());
 }
-unsafe extern "C" fn copy_uri(
+unsafe fn copy_uri(
     mut new_uriparser_uri: *mut UriUriA,
     mut uriparser_uri: *const UriUriA,
 ) -> bool {
     let mut result: ::core::ffi::c_int = uriCopyUriMmA(new_uriparser_uri, uriparser_uri, mm);
     return result == URI_SUCCESS;
 }
-unsafe extern "C" fn get_normalized_uri(
+unsafe fn get_normalized_uri(
     mut uriparser_uris: *mut php_uri_parser_rfc3986_uris,
 ) -> *mut UriUriA {
     if !(*uriparser_uris).normalized_uri_initialized {
@@ -708,7 +708,7 @@ unsafe extern "C" fn get_normalized_uri(
     }
     return &raw mut (*uriparser_uris).normalized_uri;
 }
-unsafe extern "C" fn get_uri_for_reading(
+unsafe fn get_uri_for_reading(
     mut uriparser_uris: *mut php_uri_parser_rfc3986_uris,
     mut read_mode: php_uri_component_read_mode,
 ) -> *mut UriUriA {
@@ -720,7 +720,7 @@ unsafe extern "C" fn get_uri_for_reading(
         }
     };
 }
-unsafe extern "C" fn get_uri_for_writing(
+unsafe fn get_uri_for_writing(
     mut uriparser_uris: *mut php_uri_parser_rfc3986_uris,
 ) -> *mut UriUriA {
     return &raw mut (*uriparser_uris).uri;
@@ -1077,7 +1077,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_host_write(
         }
     };
 }
-unsafe extern "C" fn port_str_to_zend_long_checked(
+unsafe fn port_str_to_zend_long_checked(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_long {
@@ -1422,7 +1422,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_fragment_write(
         }
     };
 }
-unsafe extern "C" fn uriparser_create_uris() -> *mut php_uri_parser_rfc3986_uris {
+unsafe fn uriparser_create_uris() -> *mut php_uri_parser_rfc3986_uris {
     let mut uriparser_uris: *mut php_uri_parser_rfc3986_uris = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_uri_parser_rfc3986_uris>() as size_t,

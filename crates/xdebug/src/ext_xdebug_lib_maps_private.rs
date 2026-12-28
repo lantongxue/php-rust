@@ -108,7 +108,7 @@ pub const XDEBUG_PATH_MAP_TYPE_FILE: ::core::ffi::c_int = 2;
 pub const XDEBUG_PATH_MAP_TYPE_LINES: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_SKIP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
-unsafe extern "C" fn do_local_binary_search(
+unsafe fn do_local_binary_search(
     mut line_ranges: *mut xdebug_vector,
     mut low: ::core::ffi::c_int,
     mut high: ::core::ffi::c_int,
@@ -155,7 +155,7 @@ unsafe extern "C" fn do_local_binary_search(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn find_local_line_number_from_ranges(
+unsafe fn find_local_line_number_from_ranges(
     mut remote_line: size_t,
     mut line_ranges: *mut xdebug_vector,
     mut local_path: *mut *mut xdebug_str,
@@ -295,7 +295,7 @@ pub unsafe extern "C" fn remote_to_local(
     *local_line = -(1 as ::core::ffi::c_int) as size_t;
     return XDEBUG_PATH_MAP_FLAGS_SKIP;
 }
-unsafe extern "C" fn do_remote_binary_search(
+unsafe fn do_remote_binary_search(
     mut line_ranges: *mut xdebug_vector,
     mut low: ::core::ffi::c_int,
     mut high: ::core::ffi::c_int,
@@ -342,7 +342,7 @@ unsafe extern "C" fn do_remote_binary_search(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn find_remote_line_number_from_ranges(
+unsafe fn find_remote_line_number_from_ranges(
     mut local_line: size_t,
     mut line_ranges: *mut xdebug_vector,
     mut remote_path: *mut *mut xdebug_str,
@@ -603,7 +603,7 @@ pub unsafe extern "C" fn xdebug_path_mapping_copy(
     (*tmp).ref_count += 1;
     return tmp;
 }
-unsafe extern "C" fn strrnchr(
+unsafe fn strrnchr(
     mut s_: *const ::core::ffi::c_char,
     mut c_: ::core::ffi::c_int,
     mut n: size_t,

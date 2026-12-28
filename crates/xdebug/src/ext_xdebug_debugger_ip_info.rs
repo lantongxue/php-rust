@@ -271,7 +271,7 @@ pub const NLMSG_ERROR: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const NLMSG_DONE: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;
 pub const RTA_ALIGNTO: ::core::ffi::c_uint = 4 as ::core::ffi::c_uint;
 pub const BUFFER_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-unsafe extern "C" fn convert_to_quad(
+unsafe fn convert_to_quad(
     mut domain: ::core::ffi::c_int,
     mut buf: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_char {
@@ -282,7 +282,7 @@ unsafe extern "C" fn convert_to_quad(
     inet_ntop(domain, buf, ip, INET6_ADDRSTRLEN as socklen_t);
     return ip;
 }
-unsafe extern "C" fn get_ip(
+unsafe fn get_ip(
     mut fd: ::core::ffi::c_int,
     mut sa: *mut sockaddr_nl,
     mut domain: ::core::ffi::c_int,
@@ -333,7 +333,7 @@ unsafe extern "C" fn get_ip(
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn get_msg(
+unsafe fn get_msg(
     mut fd: ::core::ffi::c_int,
     mut sa: *mut sockaddr_nl,
     mut buf: *mut ::core::ffi::c_void,
@@ -365,7 +365,7 @@ unsafe extern "C" fn get_msg(
     msg.msg_iovlen = 1 as size_t;
     return recvmsg(fd, &raw mut msg, 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn parse_ifa_msg(
+unsafe fn parse_ifa_msg(
     mut ifa: *mut ifaddrmsg,
     mut buf: *mut ::core::ffi::c_void,
     mut len: size_t,
@@ -419,7 +419,7 @@ unsafe extern "C" fn parse_ifa_msg(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn parse_nl_msg(
+unsafe fn parse_nl_msg(
     mut buf: *mut ::core::ffi::c_void,
     mut len: size_t,
     mut iface: *const ::core::ffi::c_char,
@@ -548,7 +548,7 @@ pub unsafe extern "C" fn xdebug_get_ip_for_interface(
     }
     return if_address;
 }
-unsafe extern "C" fn get_gateway_and_iface(
+unsafe fn get_gateway_and_iface(
     mut addr: *mut in_addr_t,
     mut interface: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {

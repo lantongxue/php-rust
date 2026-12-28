@@ -382,7 +382,7 @@ pub const XML_ERROR_SYNTAX: XML_Error = 2;
 pub const XML_ERROR_NO_MEMORY: XML_Error = 1;
 pub const XML_ERROR_NONE: XML_Error = 0;
 pub const XML_SAX2_MAGIC: ::core::ffi::c_uint = 0xdeedbeaf as ::core::ffi::c_uint;
-unsafe extern "C" fn qualify_namespace(
+unsafe fn qualify_namespace(
     mut parser: XML_Parser,
     mut name: *const xmlChar,
     mut URI: *const xmlChar,
@@ -400,7 +400,7 @@ unsafe extern "C" fn qualify_namespace(
         *qualified = xmlStrdup(name);
     };
 }
-unsafe extern "C" fn start_element_emit_default(mut parser: XML_Parser) {
+unsafe fn start_element_emit_default(mut parser: XML_Parser) {
     if (*parser).h_default.is_some() {
         let mut cur: *const xmlChar = (*(*(*parser).parser).input).cur;
         let mut end: *const xmlChar = cur;
@@ -745,7 +745,7 @@ unsafe extern "C" fn notation_decl_handler(
         pub_id as *const XML_Char,
     );
 }
-unsafe extern "C" fn build_comment(
+unsafe fn build_comment(
     mut data: *const xmlChar,
     mut data_len: size_t,
     mut comment: *mut *mut xmlChar,
@@ -798,7 +798,7 @@ unsafe extern "C" fn comment_handler(
             .expect("non-null function pointer")(d_comment as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn build_entity(
+unsafe fn build_entity(
     mut name: *const xmlChar,
     mut len: size_t,
     mut entity: *mut *mut xmlChar,
@@ -817,7 +817,7 @@ unsafe extern "C" fn build_entity(
     *(*entity).offset(len.wrapping_add(1 as size_t) as isize) = ';' as i32 as xmlChar;
     *(*entity).offset(*entity_len as isize) = '\0' as i32 as xmlChar;
 }
-unsafe extern "C" fn external_entity_ref_handler(
+unsafe fn external_entity_ref_handler(
     mut user: *mut ::core::ffi::c_void,
     mut names: *const xmlChar,
     mut sys_id: *const xmlChar,

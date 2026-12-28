@@ -583,7 +583,7 @@ use php_zend_helpers::zend_string_release;
 use php_zend_helpers::zend_string_equals_cstr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_inline_hash_func(
+unsafe fn zend_inline_hash_func(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_ulong {
@@ -724,7 +724,7 @@ pub const XDEBUG_SHOW_FNAME_IGNORE_SCOPE: ::core::ffi::c_int = (1 as ::core::ffi
 pub const XDEBUG_SHOW_FNAME_ADD_FILE_NAME: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn object_or_ancestor_is_internal(
+unsafe fn object_or_ancestor_is_internal(
     mut dzval: zval,
 ) -> ::core::ffi::c_int {
     let mut tmp_ce: *mut zend_class_entry = (*dzval.value.obj).ce
@@ -740,7 +740,7 @@ unsafe extern "C" fn object_or_ancestor_is_internal(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn object_with_missing_closure_variables(
+unsafe fn object_with_missing_closure_variables(
     mut dzval: zval,
 ) -> ::core::ffi::c_int {
     let mut tmp_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -905,7 +905,7 @@ pub const XF_ST_STATIC_ROOT: ::core::ffi::c_int = 4;
 pub const XF_ST_STATIC_PROPERTY: ::core::ffi::c_int = 5;
 pub const XF_ST_ESCAPED_OBJ_PROPERTY: ::core::ffi::c_int = 6;
 #[inline]
-unsafe extern "C" fn fetch_ht_from_zval(mut z: *mut zval) -> *mut HashTable {
+unsafe fn fetch_ht_from_zval(mut z: *mut zval) -> *mut HashTable {
     match zval_get_type(z) as ::core::ffi::c_int {
         IS_ARRAY => return (*z).value.arr as *mut HashTable,
         IS_OBJECT => {
@@ -918,7 +918,7 @@ unsafe extern "C" fn fetch_ht_from_zval(mut z: *mut zval) -> *mut HashTable {
     return ::core::ptr::null_mut::<HashTable>();
 }
 #[inline]
-unsafe extern "C" fn fetch_classname_from_zval(
+unsafe fn fetch_classname_from_zval(
     mut z: *mut zval,
     mut length: *mut ::core::ffi::c_int,
     mut ce: *mut *mut zend_class_entry,
@@ -940,7 +940,7 @@ unsafe extern "C" fn fetch_classname_from_zval(
     *length = (*class_name).len as ::core::ffi::c_int;
     return _estrdup(&raw mut (*class_name).val as *mut ::core::ffi::c_char);
 }
-unsafe extern "C" fn prepare_search_key(
+unsafe fn prepare_search_key(
     mut name: *mut ::core::ffi::c_char,
     mut name_length: *mut ::core::ffi::c_uint,
     mut prefix: *const ::core::ffi::c_char,
@@ -1003,7 +1003,7 @@ pub unsafe extern "C" fn replace_star_by_null(
     return tmp;
 }
 #[inline]
-unsafe extern "C" fn get_spl_storage(
+unsafe fn get_spl_storage(
     mut parent: *mut zval,
     mut properties: *mut *mut HashTable,
     mut prop_name: *const ::core::ffi::c_char,
@@ -1013,7 +1013,7 @@ unsafe extern "C" fn get_spl_storage(
     return zend_hash_str_find(*properties, prop_name, prop_name_len as size_t)
         as *mut zval;
 }
-unsafe extern "C" fn handle_spl_classes(
+unsafe fn handle_spl_classes(
     mut class_name: *const ::core::ffi::c_char,
     mut class_name_len: ::core::ffi::c_int,
     mut prop_name: *const ::core::ffi::c_char,
@@ -1142,7 +1142,7 @@ unsafe extern "C" fn handle_spl_classes(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fetch_zval_from_symbol_table(
+unsafe fn fetch_zval_from_symbol_table(
     mut value_in: *mut zval,
     mut name: *mut ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_uint,
@@ -1752,7 +1752,7 @@ unsafe extern "C" fn fetch_zval_from_symbol_table(
     (*_z1_12).u1.type_info = _t_12;
 }
 #[inline]
-unsafe extern "C" fn is_objectish(mut value: *mut zval) -> ::core::ffi::c_int {
+unsafe fn is_objectish(mut value: *mut zval) -> ::core::ffi::c_int {
     match zval_get_type(value) as ::core::ffi::c_int {
         IS_OBJECT => return 1 as ::core::ffi::c_int,
         IS_INDIRECT => {
@@ -2176,7 +2176,7 @@ pub unsafe extern "C" fn xdebug_get_php_symbol(
         _efree(current_classname as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn xdebug_get_property_info_for_slot(
+unsafe fn xdebug_get_property_info_for_slot(
     mut obj: *mut zend_object,
     mut val: *mut zval,
 ) -> *mut zend_property_info {
@@ -2191,7 +2191,7 @@ unsafe extern "C" fn xdebug_get_property_info_for_slot(
     }
     return *table.offset(prop_num as isize);
 }
-unsafe extern "C" fn xdebug_get_typed_property_info_for_slot(
+unsafe fn xdebug_get_typed_property_info_for_slot(
     mut obj: *mut zend_object,
     mut val: *mut zval,
 ) -> *mut zend_property_info {
@@ -2945,7 +2945,7 @@ pub unsafe extern "C" fn xdebug_xmlize(
     *newlen = encoded_string_length as size_t;
     return new_string;
 }
-unsafe extern "C" fn xdebug_create_doc_link(
+unsafe fn xdebug_create_doc_link(
     mut f: xdebug_func,
 ) -> *mut ::core::ffi::c_char {
     let mut tmp_target: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

@@ -280,7 +280,7 @@ static mut class_ZendTest_Iterators_TraversableTest_methods: [zend_function_entr
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 3];
-unsafe extern "C" fn register_class_ZendTest_Iterators_TraversableTest(
+unsafe fn register_class_ZendTest_Iterators_TraversableTest(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

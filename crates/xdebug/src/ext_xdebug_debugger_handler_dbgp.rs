@@ -1458,7 +1458,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = {
         },
     ]
 };
-unsafe extern "C" fn add_path_map_action_facet(
+unsafe fn add_path_map_action_facet(
     mut container: *mut xdebug_xml_node,
     mut action: ::core::ffi::c_int,
 ) {
@@ -1522,7 +1522,7 @@ unsafe extern "C" fn add_path_map_action_facet(
         _ => {}
     };
 }
-unsafe extern "C" fn map_local_to_remote_replace(mut brk_info: *mut xdebug_brk_info) {
+unsafe fn map_local_to_remote_replace(mut brk_info: *mut xdebug_brk_info) {
     let mut remote_path: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut remote_line: size_t = 0;
     if !xdebug_lib_path_mapping_enabled() {
@@ -1574,7 +1574,7 @@ unsafe extern "C" fn map_local_to_remote_replace(mut brk_info: *mut xdebug_brk_i
         (*brk_info).original_lineno,
     );
 }
-unsafe extern "C" fn map_remote_brkinfo_to_local(
+unsafe fn map_remote_brkinfo_to_local(
     mut brk_info: *mut xdebug_brk_info,
     mut local_path: *mut *mut xdebug_str,
     mut local_line: *mut size_t,
@@ -1681,7 +1681,7 @@ unsafe extern "C" fn make_message(
     xdebug_str_destroy(&raw mut xml_message);
     return ret;
 }
-unsafe extern "C" fn send_message_ex(
+unsafe fn send_message_ex(
     mut context: *mut xdebug_con,
     mut message: *mut xdebug_xml_node,
     mut stage: ::core::ffi::c_int,
@@ -1756,13 +1756,13 @@ unsafe extern "C" fn send_message_ex(
     }
     xdebug_str_free(tmp);
 }
-unsafe extern "C" fn send_message(
+unsafe fn send_message(
     mut context: *mut xdebug_con,
     mut message: *mut xdebug_xml_node,
 ) {
     send_message_ex(context, message, 0 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn get_symbol(
+unsafe fn get_symbol(
     mut name: *mut xdebug_str,
     mut options: *mut xdebug_var_export_options,
 ) -> *mut xdebug_xml_node {
@@ -1791,7 +1791,7 @@ unsafe extern "C" fn get_symbol(
     zval_ptr_dtor_nogc(&raw mut retval);
     return tmp_node;
 }
-unsafe extern "C" fn get_symbol_contents(
+unsafe fn get_symbol_contents(
     mut name: *mut xdebug_str,
     mut node: *mut xdebug_xml_node,
     mut options: *mut xdebug_var_export_options,
@@ -1817,7 +1817,7 @@ unsafe extern "C" fn get_symbol_contents(
     zval_ptr_dtor_nogc(&raw mut retval);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn return_file_source(
+unsafe fn return_file_source(
     mut filename: *mut zend_string,
     mut begin: ::core::ffi::c_int,
     mut end: ::core::ffi::c_int,
@@ -1921,7 +1921,7 @@ unsafe extern "C" fn return_file_source(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return source;
 }
-unsafe extern "C" fn return_eval_source(
+unsafe fn return_eval_source(
     mut id: *mut ::core::ffi::c_char,
     mut begin: ::core::ffi::c_int,
     mut end: ::core::ffi::c_int,
@@ -1962,7 +1962,7 @@ unsafe extern "C" fn return_eval_source(
     xdebug_arg_dtor(parts);
     return joined;
 }
-unsafe extern "C" fn is_dbgp_url(
+unsafe fn is_dbgp_url(
     mut filename: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return (strncmp(
@@ -1971,7 +1971,7 @@ unsafe extern "C" fn is_dbgp_url(
         7 as size_t,
     ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn return_source(
+unsafe fn return_source(
     mut filename: *mut zend_string,
     mut begin: ::core::ffi::c_int,
     mut end: ::core::ffi::c_int,
@@ -1987,7 +1987,7 @@ unsafe extern "C" fn return_source(
         return return_file_source(filename, begin, end)
     };
 }
-unsafe extern "C" fn return_stackframe(
+unsafe fn return_stackframe(
     mut nr: ::core::ffi::c_int,
 ) -> *mut xdebug_xml_node {
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
@@ -2273,7 +2273,7 @@ unsafe extern "C" fn xdebug_hash_admin_dtor(mut admin: *mut xdebug_brk_admin) {
     free((*admin).key as *mut ::core::ffi::c_void);
     free(admin as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn breakpoint_admin_add(
+unsafe fn breakpoint_admin_add(
     mut context: *mut xdebug_con,
     mut type_0: ::core::ffi::c_int,
     mut key: *mut ::core::ffi::c_char,
@@ -2309,7 +2309,7 @@ unsafe extern "C" fn breakpoint_admin_add(
     free(hkey as *mut ::core::ffi::c_void);
     return (*admin).id;
 }
-unsafe extern "C" fn breakpoint_admin_fetch(
+unsafe fn breakpoint_admin_fetch(
     mut context: *mut xdebug_con,
     mut hkey: *mut ::core::ffi::c_char,
     mut type_0: *mut ::core::ffi::c_int,
@@ -2330,7 +2330,7 @@ unsafe extern "C" fn breakpoint_admin_fetch(
     *key = (*admin).key;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn breakpoint_admin_remove(
+unsafe fn breakpoint_admin_remove(
     mut context: *mut xdebug_con,
     mut hkey: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -2345,7 +2345,7 @@ unsafe extern "C" fn breakpoint_admin_remove(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn breakpoint_brk_info_add_resolved(
+unsafe fn breakpoint_brk_info_add_resolved(
     mut xml: *mut xdebug_xml_node,
     mut brk_info: *mut xdebug_brk_info,
 ) {
@@ -2382,7 +2382,7 @@ unsafe extern "C" fn breakpoint_brk_info_add_resolved(
         );
     };
 }
-unsafe extern "C" fn breakpoint_brk_info_add(
+unsafe fn breakpoint_brk_info_add(
     mut xml: *mut xdebug_xml_node,
     mut brk_info: *mut xdebug_brk_info,
 ) {
@@ -2672,7 +2672,7 @@ unsafe extern "C" fn breakpoint_brk_info_add(
         1 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn breakpoint_brk_info_fetch(
+unsafe fn breakpoint_brk_info_fetch(
     mut type_0: ::core::ffi::c_int,
     mut hkey: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_brk_info {
@@ -2814,7 +2814,7 @@ unsafe extern "C" fn breakpoint_remove(
 pub const BREAKPOINT_ACTION_GET: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const BREAKPOINT_ACTION_REMOVE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const BREAKPOINT_ACTION_UPDATE: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe extern "C" fn breakpoint_do_action(
+unsafe fn breakpoint_do_action(
     mut retval: *mut *mut xdebug_xml_node,
     mut context: *mut xdebug_con,
     mut args: *mut xdebug_dbgp_arg,
@@ -3241,7 +3241,7 @@ unsafe extern "C" fn breakpoint_exists_helper(
         *line_found = 1 as ::core::ffi::c_int;
     }
 }
-unsafe extern "C" fn line_breakpoint_exists(
+unsafe fn line_breakpoint_exists(
     mut context: *mut xdebug_con,
     mut key: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -3289,7 +3289,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_breakpoint_list(
         NULL_1,
     );
 }
-unsafe extern "C" fn warn_if_breakpoint_file_does_not_exist(
+unsafe fn warn_if_breakpoint_file_does_not_exist(
     mut brk_info: *mut xdebug_brk_info,
 ) {
     if !brk_info.is_null() && !(*brk_info).filename.is_null()
@@ -4987,7 +4987,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_eval(
         zval_ptr_dtor(&raw mut ret_zval);
     };
 }
-unsafe extern "C" fn xdebug_send_stream(
+unsafe fn xdebug_send_stream(
     mut name: *const ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
     mut str_length: ::core::ffi::c_uint,
@@ -6757,7 +6757,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_typemap_get(
         i += 1;
     }
 }
-unsafe extern "C" fn add_constant_node(
+unsafe fn add_constant_node(
     mut node: *mut xdebug_xml_node,
     mut name: *mut xdebug_str,
     mut const_val: *mut zval,
@@ -6802,7 +6802,7 @@ unsafe extern "C" fn add_constant_node(
     xdebug_xml_add_child(node, contents);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn add_variable_node(
+unsafe fn add_variable_node(
     mut node: *mut xdebug_xml_node,
     mut name: *mut xdebug_str,
     mut var_only: ::core::ffi::c_int,
@@ -6818,7 +6818,7 @@ unsafe extern "C" fn add_variable_node(
     xdebug_xml_add_child(node, contents);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_get_constant(
+unsafe fn xdebug_get_constant(
     mut val: *mut xdebug_str,
     mut const_val: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -7853,7 +7853,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_property_set(
         );
     };
 }
-unsafe extern "C" fn add_variable_contents_node(
+unsafe fn add_variable_contents_node(
     mut node: *mut xdebug_xml_node,
     mut name: *mut xdebug_str,
     mut var_only: ::core::ffi::c_int,
@@ -8430,7 +8430,7 @@ unsafe extern "C" fn xdebug_add_filtered_symboltable_var(
     );
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn attach_context_vars(
+unsafe fn attach_context_vars(
     mut node: *mut xdebug_xml_node,
     mut options: *mut xdebug_var_export_options,
     mut context_id: ::core::ffi::c_long,
@@ -9485,7 +9485,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_xcmd_get_executable_lines(
     }
     xdebug_xml_add_child(*retval, lines);
 }
-unsafe extern "C" fn xdebug_dbgp_parse_option(
+unsafe fn xdebug_dbgp_parse_option(
     mut context: *mut xdebug_con,
     mut line: *mut ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
@@ -9679,7 +9679,7 @@ pub const DBGP_MAX_PACKET_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int
     * 1024 as ::core::ffi::c_int;
 pub const FD_RL_FILE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const FD_RL_SOCKET: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe extern "C" fn xdebug_fd_read_line_delim(
+unsafe fn xdebug_fd_read_line_delim(
     mut socketfd: ::core::ffi::c_int,
     mut context: *mut fd_buf,
     mut type_0: ::core::ffi::c_int,
@@ -9800,7 +9800,7 @@ unsafe extern "C" fn xdebug_fd_read_line_delim(
     }
     return tmp;
 }
-unsafe extern "C" fn xdebug_dbgp_cmdloop(
+unsafe fn xdebug_dbgp_cmdloop(
     mut context: *mut xdebug_con,
     mut bail: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -10962,7 +10962,7 @@ pub unsafe extern "C" fn xdebug_dbgp_breakpoint(
     return xdebug_globals.globals.debugger.remote_connection_enabled
         as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_dbgp_resolved_breakpoint_notification(
+unsafe fn xdebug_dbgp_resolved_breakpoint_notification(
     mut context: *mut xdebug_con,
     mut brk_info: *mut xdebug_brk_info,
 ) -> ::core::ffi::c_int {
@@ -11024,7 +11024,7 @@ unsafe extern "C" fn xdebug_dbgp_resolved_breakpoint_notification(
     xdebug_xml_node_dtor(response);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn find_smallest_range(
+unsafe fn find_smallest_range(
     mut lines_list: *mut xdebug_lines_list,
     mut brk_info: *mut xdebug_brk_info,
 ) -> *mut xdebug_function_lines_map_item {
@@ -11059,7 +11059,7 @@ unsafe extern "C" fn find_smallest_range(
     }
     return found_item;
 }
-unsafe extern "C" fn line_breakpoint_resolve_helper(
+unsafe fn line_breakpoint_resolve_helper(
     mut context: *mut xdebug_con,
     mut lines_list: *mut xdebug_lines_list,
     mut brk_info: *mut xdebug_brk_info,
@@ -11641,7 +11641,7 @@ pub unsafe extern "C" fn xdebug_dbgp_user_notify(
     free(options as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn create_eval_key_file(
+unsafe fn create_eval_key_file(
     mut filename: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
@@ -11651,7 +11651,7 @@ unsafe extern "C" fn create_eval_key_file(
         lineno,
     );
 }
-unsafe extern "C" fn create_eval_key_id(
+unsafe fn create_eval_key_id(
     mut id: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     return xdebug_sprintf(b"%04x\0" as *const u8 as *const ::core::ffi::c_char, id);

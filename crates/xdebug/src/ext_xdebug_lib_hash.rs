@@ -73,7 +73,7 @@ pub unsafe extern "C" fn xdebug_hash_key_to_str(
     *new_len = (*key).value.str_0.len as ::core::ffi::c_int;
     return tmp;
 }
-unsafe extern "C" fn xdebug_hash_str(
+unsafe fn xdebug_hash_str(
     mut key: *const ::core::ffi::c_char,
     mut key_length: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_ulong {
@@ -160,7 +160,7 @@ pub unsafe extern "C" fn xdebug_hash_alloc_with_sort(
     (*h).sorter = sorter;
     return h;
 }
-unsafe extern "C" fn xdebug_hash_key_compare(
+unsafe fn xdebug_hash_key_compare(
     mut key1: *mut xdebug_hash_key,
     mut key2: *mut xdebug_hash_key,
 ) -> ::core::ffi::c_int {

@@ -520,7 +520,7 @@ unsafe extern "C" fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
     xdebug_func_dtor_by_ref(&raw mut tmp);
     return ret;
 }
-unsafe extern "C" fn xdebug_gc_stats_run_free(mut run: *mut xdebug_gc_run) {
+unsafe fn xdebug_gc_stats_run_free(mut run: *mut xdebug_gc_run) {
     if run.is_null() {
         return;
     }
@@ -532,7 +532,7 @@ unsafe extern "C" fn xdebug_gc_stats_run_free(mut run: *mut xdebug_gc_run) {
     }
     free(run as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn xdebug_gc_stats_init(
+unsafe fn xdebug_gc_stats_init(
     mut requested_filename: *mut ::core::ffi::c_char,
     mut script_name: *mut zend_string,
 ) -> ::core::ffi::c_int {
@@ -624,7 +624,7 @@ unsafe extern "C" fn xdebug_gc_stats_init(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_gc_stats_stop() {
+unsafe fn xdebug_gc_stats_stop() {
     xdebug_globals.globals.gc_stats.active = false;
     if !xdebug_globals.globals.gc_stats.file.is_null() {
         if !gc_enabled() {
@@ -645,7 +645,7 @@ unsafe extern "C" fn xdebug_gc_stats_stop() {
         xdebug_globals.globals.gc_stats.file = ::core::ptr::null_mut::<FILE>();
     }
 }
-unsafe extern "C" fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
+unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
     let mut reduction: ::core::ffi::c_double = 0.;
     if (*run).memory_before != 0 {
         reduction = (1 as ::core::ffi::c_int as ::core::ffi::c_float

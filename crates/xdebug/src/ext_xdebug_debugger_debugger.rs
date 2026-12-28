@@ -811,7 +811,7 @@ pub unsafe extern "C" fn xdebug_init_debugger_globals(
     (*xg).context.connected_port = 0 as ::core::ffi::c_int;
     (*xg).context.detached_message = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
+unsafe fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
     let mut ide_key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -852,7 +852,7 @@ pub unsafe extern "C" fn xdebug_debugger_set_program_name(
         ) as *mut zend_string;
     }
 }
-unsafe extern "C" fn xdebug_handle_hit_value(
+unsafe fn xdebug_handle_hit_value(
     mut brk_info: *mut xdebug_brk_info,
 ) -> ::core::ffi::c_int {
     if (*brk_info).temporary != 0 {
@@ -1119,7 +1119,7 @@ pub unsafe extern "C" fn finish_condition_met(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn log_map_result(
+unsafe fn log_map_result(
     mut result: ::core::ffi::c_int,
     mut remote_filename: *const ::core::ffi::c_char,
     mut remote_lineno: ::core::ffi::c_int,
@@ -1668,7 +1668,7 @@ pub unsafe extern "C" fn xdebug_debugger_error_cb(
         xdebug_str_free(mapped_path);
     }
 }
-unsafe extern "C" fn handle_function_breakpoints(
+unsafe fn handle_function_breakpoints(
     mut fse: *mut function_stack_entry,
     mut breakpoint_type: ::core::ffi::c_int,
     mut return_value: *mut zval,
@@ -1825,7 +1825,7 @@ pub unsafe extern "C" fn xdebug_debugger_set_has_line_breakpoints(
         (*fse).lineno,
     );
 }
-unsafe extern "C" fn mark_fse_as_having_line_breakpoints(
+unsafe fn mark_fse_as_having_line_breakpoints(
     mut fse: *mut function_stack_entry,
 ) {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
@@ -1890,7 +1890,7 @@ unsafe extern "C" fn mark_fse_as_having_line_breakpoints(
         le = (*le).next as *mut xdebug_llist_element;
     }
 }
-unsafe extern "C" fn handle_breakpoints(
+unsafe fn handle_breakpoints(
     mut fse: *mut function_stack_entry,
     mut breakpoint_type: ::core::ffi::c_int,
     mut return_value: *mut zval,
@@ -2012,7 +2012,7 @@ unsafe extern "C" fn xdebug_ub_write(
     }
     return xdebug_orig_ub_write.expect("non-null function pointer")(string, length);
 }
-unsafe extern "C" fn xdebug_hook_output_handlers() {
+unsafe fn xdebug_hook_output_handlers() {
     if xdebug_orig_ub_write.is_none() {
         xdebug_orig_ub_write = sapi_module.ub_write;
         sapi_module.ub_write = Some(
@@ -2021,7 +2021,7 @@ unsafe extern "C" fn xdebug_hook_output_handlers() {
         );
     }
 }
-unsafe extern "C" fn xdebug_unhook_output_handlers() {
+unsafe fn xdebug_unhook_output_handlers() {
     sapi_module.ub_write = xdebug_orig_ub_write;
     xdebug_orig_ub_write = None;
 }
@@ -2224,7 +2224,7 @@ pub unsafe extern "C" fn xdebug_debugger_get_breakable_lines_from_oparray(
     }
     return tmp;
 }
-unsafe extern "C" fn xdebug_function_lines_map_dtor(
+unsafe fn xdebug_function_lines_map_dtor(
     mut lines_map: *mut xdebug_function_lines_map_item,
 ) {
     xdebug_set_free((*lines_map).lines_breakable);
@@ -2240,7 +2240,7 @@ unsafe extern "C" fn xdebug_line_list_dtor(mut line_list: *mut xdebug_lines_list
     free((*line_list).functions as *mut ::core::ffi::c_void);
     free(line_list as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn get_file_function_line_list(
+unsafe fn get_file_function_line_list(
     mut filename: *mut zend_string,
 ) -> *mut xdebug_lines_list {
     let mut lines_list: *mut xdebug_lines_list = ::core::ptr::null_mut::<
@@ -2272,7 +2272,7 @@ unsafe extern "C" fn get_file_function_line_list(
     );
     return lines_list;
 }
-unsafe extern "C" fn add_function_to_lines_list(
+unsafe fn add_function_to_lines_list(
     mut lines_list: *mut xdebug_lines_list,
     mut opa: *mut zend_op_array,
 ) {
@@ -2310,13 +2310,13 @@ unsafe extern "C" fn add_function_to_lines_list(
         }
     }
 }
-unsafe extern "C" fn resolve_breakpoints_for_function(
+unsafe fn resolve_breakpoints_for_function(
     mut lines_list: *mut xdebug_lines_list,
     mut opa: *mut zend_op_array,
 ) {
     add_function_to_lines_list(lines_list, opa);
 }
-unsafe extern "C" fn resolve_breakpoints_for_property_hooks(
+unsafe fn resolve_breakpoints_for_property_hooks(
     mut file_function_lines_list: *mut xdebug_lines_list,
     mut ce: *mut zend_class_entry,
     mut filename: *mut zend_string,
@@ -2380,7 +2380,7 @@ unsafe extern "C" fn resolve_breakpoints_for_property_hooks(
         _p = _p.offset(1);
     }
 }
-unsafe extern "C" fn resolve_breakpoints_for_class(
+unsafe fn resolve_breakpoints_for_class(
     mut file_function_lines_list: *mut xdebug_lines_list,
     mut ce: *mut zend_class_entry,
     mut filename: *mut zend_string,
@@ -2530,7 +2530,7 @@ pub unsafe extern "C" fn xdebug_debugger_compile_file(mut op_array: *mut zend_op
             "non-null function pointer",
         )(&raw mut xdebug_globals.globals.debugger.context, (*op_array).filename);
 }
-unsafe extern "C" fn resolve_breakpoints_for_eval(
+unsafe fn resolve_breakpoints_for_eval(
     mut eval_id: ::core::ffi::c_int,
     mut opa: *mut zend_op_array,
 ) {

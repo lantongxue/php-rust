@@ -810,7 +810,7 @@ pub unsafe extern "C" fn uriFixAmbiguityA(
     (*uri).pathHead = segment;
     return URI_TRUE;
 }
-unsafe extern "C" fn uriPrependNewDotSegmentA(
+unsafe fn uriPrependNewDotSegmentA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
@@ -1636,7 +1636,7 @@ pub unsafe extern "C" fn uriFixAmbiguityW(
     (*uri).pathHead = segment;
     return URI_TRUE;
 }
-unsafe extern "C" fn uriPrependNewDotSegmentW(
+unsafe fn uriPrependNewDotSegmentW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {

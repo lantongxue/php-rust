@@ -336,7 +336,7 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int = IS_ARRAY
 pub const SAPI_HEADER_ADD_0: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 static mut xdebug_orig_header_handler: php_zend_layout::OptExternFn3<*mut sapi_header_struct, sapi_header_op_enum, *mut sapi_headers_struct, ::core::ffi::c_int> = None;
-unsafe extern "C" fn xdebug_header_remove_with_prefix(
+unsafe fn xdebug_header_remove_with_prefix(
     mut headers: *mut xdebug_llist,
     mut prefix: *mut ::core::ffi::c_char,
     mut prefix_len: size_t,

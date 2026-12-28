@@ -340,7 +340,7 @@ unsafe extern "C" fn xdebug_vector_element_get(
 }
 pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_COST: ::core::ffi::c_int = 16;
 pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM: ::core::ffi::c_int = 32;
-unsafe extern "C" fn fg_function_ctor() -> *mut flamegraph_function {
+unsafe fn fg_function_ctor() -> *mut flamegraph_function {
     let mut ret: *mut flamegraph_function = ::core::ptr::null_mut::<
         flamegraph_function,
     >();
@@ -358,7 +358,7 @@ unsafe extern "C" fn fg_function_dtor(mut function: *mut flamegraph_function) {
     free(function as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn fg_function_key(
+unsafe fn fg_function_key(
     function_nr: ::core::ffi::c_int,
 ) -> *mut xdebug_str {
     let mut key: *mut xdebug_str = xdebug_str_new();
@@ -370,7 +370,7 @@ unsafe extern "C" fn fg_function_key(
     return key;
 }
 #[inline]
-unsafe extern "C" fn fg_function_add(
+unsafe fn fg_function_add(
     mut context: *const xdebug_trace_flamegraph_context,
     function_nr: ::core::ffi::c_int,
     mut function: *const flamegraph_function,
@@ -386,7 +386,7 @@ unsafe extern "C" fn fg_function_add(
     xdebug_str_free(key);
 }
 #[inline]
-unsafe extern "C" fn fg_function_find(
+unsafe fn fg_function_find(
     mut context: *const xdebug_trace_flamegraph_context,
     function_nr: ::core::ffi::c_int,
 ) -> *mut flamegraph_function {
@@ -405,7 +405,7 @@ unsafe extern "C" fn fg_function_find(
     return function;
 }
 #[inline]
-unsafe extern "C" fn fg_function_delete(
+unsafe fn fg_function_delete(
     mut context: *const xdebug_trace_flamegraph_context,
     function_nr: ::core::ffi::c_int,
 ) {
@@ -419,7 +419,7 @@ unsafe extern "C" fn fg_function_delete(
     xdebug_str_free(key);
 }
 #[inline]
-unsafe extern "C" fn fg_parent_find() -> *mut function_stack_entry {
+unsafe fn fg_parent_find() -> *mut function_stack_entry {
     let mut parent_fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
@@ -433,7 +433,7 @@ unsafe extern "C" fn fg_parent_find() -> *mut function_stack_entry {
     return parent_fse;
 }
 #[inline]
-unsafe extern "C" fn compute_inclusive_value(
+unsafe fn compute_inclusive_value(
     mut context: *const xdebug_trace_flamegraph_context,
     mut fse: *const function_stack_entry,
 ) -> ::core::ffi::c_int {

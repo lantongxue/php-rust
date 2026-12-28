@@ -364,7 +364,7 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-unsafe extern "C" fn init_function_monitor_hash(
+unsafe fn init_function_monitor_hash(
     mut internal: *mut xdebug_hash,
     mut functions_to_monitor: *mut HashTable,
 ) {
@@ -406,7 +406,7 @@ unsafe extern "C" fn xdebug_hash_function_monitor_dtor(
 ) {
     free(function as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn xdebug_monitored_function_init(
+unsafe fn xdebug_monitored_function_init(
     mut func_name: *mut ::core::ffi::c_char,
     mut filename: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
