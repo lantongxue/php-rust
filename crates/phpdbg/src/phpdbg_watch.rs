@@ -717,19 +717,9 @@ pub type __u8 = ::core::ffi::c_uchar;
 pub type __u16 = ::core::ffi::c_ushort;
 pub type __u32 = ::core::ffi::c_uint;
 pub type __u64 = ::core::ffi::c_ulonglong;
-pub type zend_stream_fsizer_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t,
->;
-pub type zend_stream_reader_t = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *mut ::core::ffi::c_char,
-        size_t,
-    ) -> ssize_t,
->;
-pub type zend_stream_closer_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
+pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;
+pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
 pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_16, zend_string>;
@@ -747,7 +737,7 @@ pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V3<__pid_t, __uid_t,
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V3<__pid_t, __uid_t, __sigval_t>;
 pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V2<__sigval_t>;
 pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V2<__pid_t, __uid_t>;
-pub type __sighandler_t = Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;
+pub type __sighandler_t = php_zend_layout::SighandlerT;
 pub type sigaction = php_zend_layout::Sigaction<C2RustUnnamed_27, __sigset_t>;
 pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27V7<__sighandler_t, siginfo_t>;
 pub type zend_write_func_t = Option<

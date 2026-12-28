@@ -797,7 +797,7 @@ pub type _php_libxml_node_object = php_zend_layout::PhpLibxmlNodeObject<php_libx
 pub type php_libxml_export_node = Option<
     unsafe extern "C" fn(*mut zval) -> *mut ::core::ffi::c_void,
 >;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type xmlAttrPtr = *mut xmlAttr;
 pub type xmlAttr = _xmlAttr;
 pub type sxe_access_mode = ::core::ffi::c_uint;

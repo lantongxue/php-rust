@@ -504,9 +504,7 @@ pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
-pub type llist_dtor_func_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
@@ -523,9 +521,7 @@ pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type zend_strtod_bigint = _zend_strtod_bigint;
 pub type _zend_strtod_state = php_zend_layout::ZendStrtodState<zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
-pub type user_opcode_handler_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
->;
+pub type user_opcode_handler_t = php_zend_layout::UserOpcodeHandlerT<zend_execute_data>;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
@@ -587,18 +583,7 @@ pub type php_stream_context = _php_stream_context;
 pub type _php_stream_context = php_zend_layout::PhpStreamContext<zval, zend_resource, ssize_t>;
 pub type php_stream_notifier = _php_stream_notifier;
 pub type _php_stream_notifier = php_zend_layout::PhpStreamNotifier<zval, zend_resource, ssize_t>;
-pub type php_stream_notification_func = Option<
-    unsafe extern "C" fn(
-        *mut php_stream_context,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-        size_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type php_stream_notification_func = php_zend_layout::PhpStreamNotificationFunc<php_stream_context>;
 pub type php_stream = _php_stream;
 pub type php_stream_statbuf = _php_stream_statbuf;
 pub type _php_stream_statbuf = php_zend_layout::PhpStreamStatbuf;
@@ -622,22 +607,13 @@ pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTa
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type zend_bool = bool;
-pub type xdebug_llist_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
 pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
 pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;
 pub type xdebug_llist = _xdebug_llist;
-pub type xdebug_hash_dtor_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
-pub type xdebug_hash_apply_sorter_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type xdebug_hash_dtor_t = php_zend_layout::XdebugHashDtorT;
+pub type xdebug_hash_apply_sorter_t = php_zend_layout::XdebugHashApplySorterT;
 pub type _xdebug_hash = php_zend_layout::XdebugHash<xdebug_llist>;
 pub type xdebug_hash = _xdebug_hash;
 pub type _xdebug_hash_key = php_zend_layout::XdebugHashKey<C2RustUnnamed_15>;
@@ -646,9 +622,7 @@ pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V13;
 pub type xdebug_hash_key = _xdebug_hash_key;
 pub type _xdebug_hash_element = php_zend_layout::XdebugHashElement<xdebug_hash_key>;
 pub type xdebug_hash_element = _xdebug_hash_element;
-pub type xdebug_vector_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_vector_dtor = php_zend_layout::XdebugVectorDtor;
 pub type _xdebug_vector = php_zend_layout::XdebugVector;
 pub type xdebug_vector = _xdebug_vector;
 pub type _xdebug_nanotime_context = php_zend_layout::XdebugNanotimeContext;

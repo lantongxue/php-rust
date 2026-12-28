@@ -556,18 +556,7 @@ pub type php_stream_context = _php_stream_context;
 pub type _php_stream_context = php_zend_layout::PhpStreamContext<zval, zend_resource, ssize_t>;
 pub type php_stream_notifier = _php_stream_notifier;
 pub type _php_stream_notifier = php_zend_layout::PhpStreamNotifier<zval, zend_resource, ssize_t>;
-pub type php_stream_notification_func = Option<
-    unsafe extern "C" fn(
-        *mut php_stream_context,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_char,
-        ::core::ffi::c_int,
-        size_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type php_stream_notification_func = php_zend_layout::PhpStreamNotificationFunc<php_stream_context>;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub type hostent = php_zend_layout::Hostent;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;

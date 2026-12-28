@@ -613,9 +613,7 @@ pub type zend_lazy_objects_store = _zend_lazy_objects_store;
 pub type zend_strtod_bigint = _zend_strtod_bigint;
 pub type _zend_strtod_state = php_zend_layout::ZendStrtodState<zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
-pub type user_opcode_handler_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
->;
+pub type user_opcode_handler_t = php_zend_layout::UserOpcodeHandlerT<zend_execute_data>;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
@@ -674,22 +672,13 @@ pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type zend_bool = bool;
-pub type xdebug_llist_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
 pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
 pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;
 pub type xdebug_llist = _xdebug_llist;
-pub type xdebug_hash_dtor_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
-pub type xdebug_hash_apply_sorter_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type xdebug_hash_dtor_t = php_zend_layout::XdebugHashDtorT;
+pub type xdebug_hash_apply_sorter_t = php_zend_layout::XdebugHashApplySorterT;
 pub type _xdebug_hash = php_zend_layout::XdebugHash<xdebug_llist>;
 pub type xdebug_hash = _xdebug_hash;
 pub type _xdebug_hash_key = php_zend_layout::XdebugHashKey<C2RustUnnamed_15>;
@@ -698,9 +687,7 @@ pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V13;
 pub type xdebug_hash_key = _xdebug_hash_key;
 pub type _xdebug_hash_element = php_zend_layout::XdebugHashElement<xdebug_hash_key>;
 pub type xdebug_hash_element = _xdebug_hash_element;
-pub type xdebug_vector_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_vector_dtor = php_zend_layout::XdebugVectorDtor;
 pub type _xdebug_vector = php_zend_layout::XdebugVector;
 pub type xdebug_vector = _xdebug_vector;
 pub type _xdebug_nanotime_context = php_zend_layout::XdebugNanotimeContext;
