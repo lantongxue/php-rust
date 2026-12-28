@@ -48,6 +48,44 @@ pub fn detect_base(input: &[u8], base: i64) -> (i64, usize) {
     (base, i)
 }
 
+/// Upstream gmp_import_export_validate word-order decode:
+/// options & (LSW|MSW) of 2 (LSW) gives order -1, 1 (MSW)
+/// or 0 (unspecified) gives 1, both bits together (3) is
+/// the multiple-options error (None).
+pub fn word_order(options: i64) -> Option<i32> {
+    match options & 0b11 {
+        2 => Some(-1),
+        1 | 0 => Some(1),
+        _ => None,
+    }
+}
+
+/// Upstream gmp_import_export_validate endian decode:
+/// options & (LITTLE|BIG|NATIVE) of 4 gives -1, 8 gives 1,
+/// 16 or 0 gives 0 (native), any combination is the
+/// multiple-options error (None).
+pub fn endian_order(options: i64) -> Option<i32> {
+    match options & 0b11100 {
+        4 => Some(-1),
+        8 => Some(1),
+        16 | 0 => Some(0),
+        _ => None,
+    }
+}
+
+/// Upstream gmp_strval base range: 2..=62 or -36..=-2
+/// (negative selects the uppercase digit alphabet).
+pub fn strval_base_valid(base: i64) -> bool {
+    (2..=MAX_BASE).contains(&base) || (-36..=-2).contains(&base)
+}
+
+/// Upstream gmp_div_qr/gmp_div_r/gmp_div_q rounding mode:
+/// GMP_ROUND_ZERO (0), GMP_ROUND_PLUSINF (1) or
+/// GMP_ROUND_MINUSINF (2).
+pub fn round_mode_valid(round: i64) -> bool {
+    matches!(round, 0..=2)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -71,5 +109,31 @@ mod tests {
         assert_eq!(detect_base(b"0", 0), (0, 0));
         assert_eq!(detect_base(b"", 0), (0, 0));
         assert_eq!(detect_base(b"-0x1f", 0), (0, 0));
+        assert_eq!(word_order(0), Some(1));
+        assert_eq!(word_order(1), Some(1));
+        assert_eq!(word_order(2), Some(-1));
+        assert_eq!(word_order(3), None);
+        assert_eq!(word_order(2 | 16), Some(-1));
+        assert_eq!(endian_order(0), Some(0));
+        assert_eq!(endian_order(4), Some(-1));
+        assert_eq!(endian_order(8), Some(1));
+        assert_eq!(endian_order(16), Some(0));
+        assert_eq!(endian_order(4 | 8), None);
+        assert_eq!(endian_order(4 | 16), None);
+        assert_eq!(endian_order(8 | 16), None);
+        assert!(strval_base_valid(2));
+        assert!(strval_base_valid(62));
+        assert!(strval_base_valid(-2));
+        assert!(strval_base_valid(-36));
+        assert!(!strval_base_valid(0));
+        assert!(!strval_base_valid(1));
+        assert!(!strval_base_valid(-1));
+        assert!(!strval_base_valid(63));
+        assert!(!strval_base_valid(-37));
+        assert!(round_mode_valid(0));
+        assert!(round_mode_valid(1));
+        assert!(round_mode_valid(2));
+        assert!(!round_mode_valid(3));
+        assert!(!round_mode_valid(-1));
     }
 }

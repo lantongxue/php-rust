@@ -2053,14 +2053,11 @@ unsafe fn gmp_import_export_validate(
         );
         return false_0 != 0;
     }
-    match options & (GMP_LSW_FIRST | GMP_MSW_FIRST) as zend_long {
-        2 => {
-            *order = -(1 as ::core::ffi::c_int);
+    match crate::gmp_core::word_order(options) {
+        Some(v) => {
+            *order = v;
         }
-        1 | 0 => {
-            *order = 1 as ::core::ffi::c_int;
-        }
-        _ => {
+        None => {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"cannot use multiple word order options\0" as *const u8
@@ -2069,18 +2066,11 @@ unsafe fn gmp_import_export_validate(
             return false_0 != 0;
         }
     }
-    match options & (GMP_LITTLE_ENDIAN | GMP_BIG_ENDIAN | GMP_NATIVE_ENDIAN) as zend_long
-    {
-        4 => {
-            *endian = -(1 as ::core::ffi::c_int);
+    match crate::gmp_core::endian_order(options) {
+        Some(v) => {
+            *endian = v;
         }
-        8 => {
-            *endian = 1 as ::core::ffi::c_int;
-        }
-        16 | 0 => {
-            *endian = 0 as ::core::ffi::c_int;
-        }
-        _ => {
+        None => {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"cannot use multiple endian options\0" as *const u8
@@ -2528,10 +2518,7 @@ pub unsafe extern "C" fn zif_gmp_strval(
         }
         return;
     }
-    if base < 2 as zend_long && base > -(2 as ::core::ffi::c_int) as zend_long
-        || base > GMP_MAX_BASE as zend_long
-        || base < -(36 as ::core::ffi::c_int) as zend_long
-    {
+    if !crate::gmp_core::strval_base_valid(base) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 2 and %d, or -2 and -36\0" as *const u8
@@ -2700,9 +2687,7 @@ pub unsafe extern "C" fn zif_gmp_div_qr(
         );
         return;
     }
-    if round != GMP_ROUND_ZERO as zend_long && round != GMP_ROUND_PLUSINF as zend_long
-        && round != GMP_ROUND_MINUSINF as zend_long
-    {
+    if !crate::gmp_core::round_mode_valid(round) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be one of GMP_ROUND_ZERO, GMP_ROUND_PLUSINF, or GMP_ROUND_MINUSINF\0"
