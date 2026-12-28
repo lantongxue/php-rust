@@ -2233,7 +2233,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_create_instance
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_CREATE_INSTANCE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_CREATE_INSTANCE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2248,7 +2248,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_keyword_values_for_locale
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_KEYWORD_VALUES_FOR_LOCALE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_KEYWORD_VALUES_FOR_LOCALE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -2263,7 +2263,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_now
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_NOW
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_NOW.0
                 as *const _zend_internal_arg_info,
             num_args: 0 as uint32_t,
             flags: 0 as uint32_t,
@@ -2278,7 +2278,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_available_locales
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_AVAILABLE_LOCALES
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_AVAILABLE_LOCALES.0
                 as *const _zend_internal_arg_info,
             num_args: 0 as uint32_t,
             flags: 0 as uint32_t,
@@ -2293,7 +2293,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2308,7 +2308,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_time
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TIME
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TIME.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2323,7 +2323,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_set_time
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_TIME
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_TIME.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2338,7 +2338,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_add
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_ADD
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_ADD.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -2353,7 +2353,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_set_time_zone
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_TIME_ZONE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_TIME_ZONE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2368,7 +2368,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_after
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_AFTER
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_AFTER.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2383,7 +2383,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_before
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_BEFORE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_BEFORE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2398,7 +2398,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_set
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET.0
                 as *const _zend_internal_arg_info,
             num_args: 7 as uint32_t,
             flags: 2048 as uint32_t,
@@ -2413,7 +2413,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_roll
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_ROLL
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_ROLL.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -2428,7 +2428,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_clear
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_CLEAR
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_CLEAR.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2443,7 +2443,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_field_difference
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_FIELD_DIFFERENCE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_FIELD_DIFFERENCE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -2458,7 +2458,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_actual_maximum
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ACTUAL_MAXIMUM
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ACTUAL_MAXIMUM.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2473,7 +2473,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_actual_minimum
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ACTUAL_MINIMUM
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ACTUAL_MINIMUM.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2488,7 +2488,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_day_of_week_type
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_DAY_OF_WEEK_TYPE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_DAY_OF_WEEK_TYPE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2503,7 +2503,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_first_day_of_week
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_FIRST_DAY_OF_WEEK
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_FIRST_DAY_OF_WEEK.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2518,7 +2518,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_least_maximum
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_LEAST_MAXIMUM
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_LEAST_MAXIMUM.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2533,7 +2533,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_greatest_minimum
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_GREATEST_MINIMUM
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_GREATEST_MINIMUM.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2548,7 +2548,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_locale
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_LOCALE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_LOCALE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2563,7 +2563,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_maximum
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MAXIMUM
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MAXIMUM.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2578,7 +2578,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_minimal_days_in_first_week
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MINIMAL_DAYS_IN_FIRST_WEEK
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MINIMAL_DAYS_IN_FIRST_WEEK.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2593,7 +2593,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_set_minimal_days_in_first_week
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_MINIMAL_DAYS_IN_FIRST_WEEK
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_MINIMAL_DAYS_IN_FIRST_WEEK.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2608,7 +2608,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_minimum
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MINIMUM
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MINIMUM.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2623,7 +2623,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_time_zone
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TIME_ZONE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TIME_ZONE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2638,7 +2638,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_type
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TYPE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TYPE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2653,7 +2653,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_weekend_transition
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_WEEKEND_TRANSITION
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_WEEKEND_TRANSITION.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2668,7 +2668,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_in_daylight_time
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IN_DAYLIGHT_TIME
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IN_DAYLIGHT_TIME.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2683,7 +2683,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_is_lenient
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_LENIENT
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_LENIENT.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2698,7 +2698,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_is_set
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_SET
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_SET.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2713,7 +2713,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_is_equivalent_to
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_EQUIVALENT_TO
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_EQUIVALENT_TO.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2728,7 +2728,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_is_weekend
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_WEEKEND
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_WEEKEND.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2743,7 +2743,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_set_first_day_of_week
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_FIRST_DAY_OF_WEEK
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_FIRST_DAY_OF_WEEK.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2758,7 +2758,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_set_lenient
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_LENIENT
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_LENIENT.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2773,7 +2773,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_repeated_wall_time_option
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_REPEATED_WALL_TIME_OPTION
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_REPEATED_WALL_TIME_OPTION.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2788,7 +2788,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_equals
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_EQUALS
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_EQUALS.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2803,7 +2803,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_skipped_wall_time_option
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_SKIPPED_WALL_TIME_OPTION
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_SKIPPED_WALL_TIME_OPTION.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2818,7 +2818,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_set_repeated_wall_time_option
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_REPEATED_WALL_TIME_OPTION
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_REPEATED_WALL_TIME_OPTION.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2833,7 +2833,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_set_skipped_wall_time_option
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_SKIPPED_WALL_TIME_OPTION
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_SKIPPED_WALL_TIME_OPTION.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2848,7 +2848,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_from_date_time
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_FROM_DATE_TIME
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_FROM_DATE_TIME.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2863,7 +2863,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_to_date_time
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_TO_DATE_TIME
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_TO_DATE_TIME.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2878,7 +2878,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_error_code
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ERROR_CODE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ERROR_CODE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2893,7 +2893,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlcal_get_error_message
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ERROR_MESSAGE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ERROR_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2908,7 +2908,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlgregcal_create_instance
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_CREATE_INSTANCE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_CREATE_INSTANCE.0
                 as *const _zend_internal_arg_info,
             num_args: 6 as uint32_t,
             flags: 2048 as uint32_t,
@@ -2923,7 +2923,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlgregcal_set_gregorian_change
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_SET_GREGORIAN_CHANGE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_SET_GREGORIAN_CHANGE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2938,7 +2938,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlgregcal_get_gregorian_change
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_GET_GREGORIAN_CHANGE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_GET_GREGORIAN_CHANGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2953,7 +2953,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intlgregcal_is_leap_year
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_IS_LEAP_YEAR
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_IS_LEAP_YEAR.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -2968,7 +2968,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_create
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_CREATE
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_CREATE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -2983,7 +2983,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_compare
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_COMPARE
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_COMPARE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -2998,7 +2998,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_get_attribute
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ATTRIBUTE
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ATTRIBUTE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3013,7 +3013,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_set_attribute
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SET_ATTRIBUTE
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SET_ATTRIBUTE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3028,7 +3028,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_get_strength
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_STRENGTH
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_STRENGTH.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3043,7 +3043,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_set_strength
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SET_STRENGTH
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SET_STRENGTH.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3058,7 +3058,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_sort
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3073,7 +3073,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_sort_with_sort_keys
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT_WITH_SORT_KEYS
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT_WITH_SORT_KEYS.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3088,7 +3088,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_asort
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3103,7 +3103,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_get_locale
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_LOCALE
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_LOCALE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3118,7 +3118,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_get_error_code
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ERROR_CODE
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ERROR_CODE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3133,7 +3133,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_get_error_message
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ERROR_MESSAGE
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ERROR_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3148,7 +3148,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_collator_get_sort_key
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_SORT_KEY
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_SORT_KEY.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3232,7 +3232,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_create
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_CREATE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_CREATE.0
                 as *const _zend_internal_arg_info,
             num_args: 6 as uint32_t,
             flags: 0 as uint32_t,
@@ -3247,7 +3247,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_datetype
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_DATETYPE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_DATETYPE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3262,7 +3262,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_timetype
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMETYPE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMETYPE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3277,7 +3277,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_calendar
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_CALENDAR
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_CALENDAR.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3292,7 +3292,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_set_calendar
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_CALENDAR
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_CALENDAR.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3307,7 +3307,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_timezone_id
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMEZONE_ID
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMEZONE_ID.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3322,7 +3322,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_calendar_object
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_CALENDAR_OBJECT
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_CALENDAR_OBJECT.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3337,7 +3337,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_timezone
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMEZONE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMEZONE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3352,7 +3352,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_set_timezone
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_TIMEZONE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_TIMEZONE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3367,7 +3367,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_set_pattern
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_PATTERN
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_PATTERN.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3382,7 +3382,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_pattern
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_PATTERN
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_PATTERN.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3397,7 +3397,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_locale
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_LOCALE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_LOCALE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3412,7 +3412,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_set_lenient
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_LENIENT
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_LENIENT.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3427,7 +3427,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_is_lenient
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_IS_LENIENT
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_IS_LENIENT.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3442,7 +3442,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_format
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_FORMAT
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_FORMAT.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3457,7 +3457,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_format_object
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_FORMAT_OBJECT
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_FORMAT_OBJECT.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3472,7 +3472,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_parse
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_PARSE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_PARSE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3487,7 +3487,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_localtime
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_LOCALTIME
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_LOCALTIME.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3502,7 +3502,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_error_code
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_ERROR_CODE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_ERROR_CODE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3517,7 +3517,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_datefmt_get_error_message
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_ERROR_MESSAGE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_ERROR_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3532,7 +3532,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_create
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_CREATE
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_CREATE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3547,7 +3547,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_format
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_FORMAT
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_FORMAT.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3562,7 +3562,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_parse
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_PARSE
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_PARSE.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3577,7 +3577,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_format_currency
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_FORMAT_CURRENCY
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_FORMAT_CURRENCY.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3592,7 +3592,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_parse_currency
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_PARSE_CURRENCY
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_PARSE_CURRENCY.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3607,7 +3607,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_set_attribute
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_ATTRIBUTE
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_ATTRIBUTE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3622,7 +3622,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_get_attribute
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ATTRIBUTE
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ATTRIBUTE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3637,7 +3637,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_set_text_attribute
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_TEXT_ATTRIBUTE
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_TEXT_ATTRIBUTE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3652,7 +3652,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_get_text_attribute
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_TEXT_ATTRIBUTE
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_TEXT_ATTRIBUTE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3667,7 +3667,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_set_symbol
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_SYMBOL
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_SYMBOL.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -3682,7 +3682,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_get_symbol
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_SYMBOL
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_SYMBOL.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3697,7 +3697,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_set_pattern
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_PATTERN
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_PATTERN.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3712,7 +3712,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_get_pattern
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_PATTERN
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_PATTERN.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3727,7 +3727,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_get_locale
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_LOCALE
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_LOCALE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3742,7 +3742,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_get_error_code
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ERROR_CODE
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ERROR_CODE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3757,7 +3757,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_numfmt_get_error_message
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ERROR_MESSAGE
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ERROR_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3772,7 +3772,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_strlen
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRLEN
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRLEN.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3787,7 +3787,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_strpos
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRPOS
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRPOS.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3802,7 +3802,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_stripos
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRIPOS
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRIPOS.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3817,7 +3817,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_strrpos
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRRPOS
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRRPOS.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3832,7 +3832,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_strripos
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRRIPOS
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRRIPOS.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3847,7 +3847,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_substr
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_SUBSTR
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_SUBSTR.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3862,7 +3862,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_strstr
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRSTR
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRSTR.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3877,7 +3877,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_stristr
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRISTR
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRISTR.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3892,7 +3892,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_str_split
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STR_SPLIT
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STR_SPLIT.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -3907,7 +3907,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_levenshtein
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_LEVENSHTEIN
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_LEVENSHTEIN.0
                 as *const _zend_internal_arg_info,
             num_args: 6 as uint32_t,
             flags: 0 as uint32_t,
@@ -3922,7 +3922,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_grapheme_extract
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_EXTRACT
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_EXTRACT.0
                 as *const _zend_internal_arg_info,
             num_args: 5 as uint32_t,
             flags: 0 as uint32_t,
@@ -3937,7 +3937,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_idn_to_ascii
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_IDN_TO_ASCII
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_IDN_TO_ASCII.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3952,7 +3952,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_idn_to_utf8
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_IDN_TO_UTF8
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_IDN_TO_UTF8.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -3967,7 +3967,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_default
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DEFAULT
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DEFAULT.0
                 as *const _zend_internal_arg_info,
             num_args: 0 as uint32_t,
             flags: 0 as uint32_t,
@@ -3982,7 +3982,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_set_default
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_SET_DEFAULT
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_SET_DEFAULT.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -3997,7 +3997,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_primary_language
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_PRIMARY_LANGUAGE
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_PRIMARY_LANGUAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4012,7 +4012,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_script
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_SCRIPT
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_SCRIPT.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4027,7 +4027,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_region
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_REGION
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_REGION.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4042,7 +4042,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_keywords
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_KEYWORDS
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_KEYWORDS.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4057,7 +4057,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_display_script
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_SCRIPT
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_SCRIPT.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4072,7 +4072,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_display_region
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_REGION
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_REGION.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4087,7 +4087,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_display_name
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_NAME
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_NAME.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4102,7 +4102,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_display_language
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_LANGUAGE
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_LANGUAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4117,7 +4117,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_display_variant
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_VARIANT
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_VARIANT.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4132,7 +4132,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_compose
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_COMPOSE
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_COMPOSE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4147,7 +4147,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_parse
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_PARSE
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_PARSE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4162,7 +4162,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_get_all_variants
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_ALL_VARIANTS
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_ALL_VARIANTS.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4177,7 +4177,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_filter_matches
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_FILTER_MATCHES
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_FILTER_MATCHES.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -4192,7 +4192,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_canonicalize
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_CANONICALIZE
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_CANONICALIZE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4207,7 +4207,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_lookup
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_LOOKUP
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_LOOKUP.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -4222,7 +4222,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_accept_from_http
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_ACCEPT_FROM_HTTP
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_ACCEPT_FROM_HTTP.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4237,7 +4237,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_is_right_to_left
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_IS_RIGHT_TO_LEFT
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_IS_RIGHT_TO_LEFT.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4252,7 +4252,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_add_likely_subtags
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_ADD_LIKELY_SUBTAGS
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_ADD_LIKELY_SUBTAGS.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4267,7 +4267,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_locale_minimize_subtags
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_MINIMIZE_SUBTAGS
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_MINIMIZE_SUBTAGS.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4282,7 +4282,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_create
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_CREATE
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_CREATE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4297,7 +4297,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_format
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_FORMAT
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_FORMAT.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4312,7 +4312,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_format_message
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_FORMAT_MESSAGE
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_FORMAT_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -4327,7 +4327,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_parse
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_PARSE
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_PARSE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4342,7 +4342,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_parse_message
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_PARSE_MESSAGE
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_PARSE_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -4357,7 +4357,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_set_pattern
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_SET_PATTERN
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_SET_PATTERN.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4372,7 +4372,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_get_pattern
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_PATTERN
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_PATTERN.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4387,7 +4387,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_get_locale
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_LOCALE
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_LOCALE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4402,7 +4402,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_get_error_code
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_ERROR_CODE
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_ERROR_CODE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4417,7 +4417,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_msgfmt_get_error_message
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_ERROR_MESSAGE
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_ERROR_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4484,7 +4484,7 @@ unsafe extern "C" fn run_static_initializers() {
             handler: Some(
                 ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_create as *const ()),
             ),
-            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_CREATE
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_CREATE.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -4498,7 +4498,7 @@ unsafe extern "C" fn run_static_initializers() {
             handler: Some(
                 ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get as *const ()),
             ),
-            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -4512,7 +4512,7 @@ unsafe extern "C" fn run_static_initializers() {
             handler: Some(
                 ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_count as *const ()),
             ),
-            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_COUNT
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_COUNT.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4526,7 +4526,7 @@ unsafe extern "C" fn run_static_initializers() {
             handler: Some(
                 ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_locales as *const ()),
             ),
-            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_LOCALES
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_LOCALES.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4540,7 +4540,7 @@ unsafe extern "C" fn run_static_initializers() {
             handler: Some(
                 ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_code as *const ()),
             ),
-            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_CODE
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_CODE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4554,7 +4554,7 @@ unsafe extern "C" fn run_static_initializers() {
             handler: Some(
                 ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_message as *const ()),
             ),
-            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_MESSAGE
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4569,7 +4569,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_count_equivalent_ids
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_COUNT_EQUIVALENT_IDS
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_COUNT_EQUIVALENT_IDS.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4584,7 +4584,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_create_default
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_DEFAULT
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_DEFAULT.0
                 as *const _zend_internal_arg_info,
             num_args: 0 as uint32_t,
             flags: 0 as uint32_t,
@@ -4599,7 +4599,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_create_enumeration
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_ENUMERATION
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_ENUMERATION.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4614,7 +4614,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_create_time_zone
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_TIME_ZONE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_TIME_ZONE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4629,7 +4629,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_create_time_zone_id_enumeration
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_TIME_ZONE_ID_ENUMERATION
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_TIME_ZONE_ID_ENUMERATION.0
                 as *const _zend_internal_arg_info,
             num_args: 3 as uint32_t,
             flags: 0 as uint32_t,
@@ -4644,7 +4644,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_from_date_time_zone
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_FROM_DATE_TIME_ZONE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_FROM_DATE_TIME_ZONE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4659,7 +4659,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_canonical_id
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_CANONICAL_ID
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_CANONICAL_ID.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4674,7 +4674,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_display_name
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_DISPLAY_NAME
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_DISPLAY_NAME.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -4689,7 +4689,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_dst_savings
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_DST_SAVINGS
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_DST_SAVINGS.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4704,7 +4704,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_equivalent_id
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_EQUIVALENT_ID
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_EQUIVALENT_ID.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4719,7 +4719,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_error_code
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ERROR_CODE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ERROR_CODE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4734,7 +4734,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_error_message
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ERROR_MESSAGE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ERROR_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4749,7 +4749,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_gmt
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_GMT
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_GMT.0
                 as *const _zend_internal_arg_info,
             num_args: 0 as uint32_t,
             flags: 0 as uint32_t,
@@ -4764,7 +4764,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_id
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ID
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ID.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4779,7 +4779,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_offset
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_OFFSET
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_OFFSET.0
                 as *const _zend_internal_arg_info,
             num_args: 5 as uint32_t,
             flags: 0 as uint32_t,
@@ -4794,7 +4794,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_raw_offset
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_RAW_OFFSET
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_RAW_OFFSET.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4809,7 +4809,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_region
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_REGION
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_REGION.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4824,7 +4824,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_tz_data_version
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_TZ_DATA_VERSION
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_TZ_DATA_VERSION.0
                 as *const _zend_internal_arg_info,
             num_args: 0 as uint32_t,
             flags: 0 as uint32_t,
@@ -4839,7 +4839,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_unknown
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_UNKNOWN
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_UNKNOWN.0
                 as *const _zend_internal_arg_info,
             num_args: 0 as uint32_t,
             flags: 0 as uint32_t,
@@ -4854,7 +4854,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_windows_id
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_WINDOWS_ID
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_WINDOWS_ID.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4869,7 +4869,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_id_for_windows_id
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ID_FOR_WINDOWS_ID
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ID_FOR_WINDOWS_ID.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4884,7 +4884,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_has_same_rules
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_HAS_SAME_RULES
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_HAS_SAME_RULES.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4899,7 +4899,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_to_date_time_zone
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_TO_DATE_TIME_ZONE
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_TO_DATE_TIME_ZONE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4914,7 +4914,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_use_daylight_time
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_USE_DAYLIGHT_TIME
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_USE_DAYLIGHT_TIME.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4929,7 +4929,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_intltz_get_iana_id
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_IANA_ID
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_IANA_ID.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -4944,7 +4944,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_transliterator_create
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4959,7 +4959,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_transliterator_create_from_rules
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE_FROM_RULES
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE_FROM_RULES.0
                 as *const _zend_internal_arg_info,
             num_args: 2 as uint32_t,
             flags: 0 as uint32_t,
@@ -4974,7 +4974,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_transliterator_list_ids
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_LIST_IDS
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_LIST_IDS.0
                 as *const _zend_internal_arg_info,
             num_args: 0 as uint32_t,
             flags: 0 as uint32_t,
@@ -4989,7 +4989,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_transliterator_create_inverse
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE_INVERSE
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE_INVERSE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -5004,7 +5004,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_transliterator_transliterate
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_TRANSLITERATE
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_TRANSLITERATE.0
                 as *const _zend_internal_arg_info,
             num_args: 4 as uint32_t,
             flags: 0 as uint32_t,
@@ -5019,7 +5019,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_transliterator_get_error_code
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_GET_ERROR_CODE
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_GET_ERROR_CODE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
@@ -5034,7 +5034,7 @@ unsafe extern "C" fn run_static_initializers() {
                 zif_transliterator_get_error_message
                    ,
             ),
-            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_GET_ERROR_MESSAGE
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_GET_ERROR_MESSAGE.0
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,

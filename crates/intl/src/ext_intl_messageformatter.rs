@@ -2375,17 +2375,17 @@ pub unsafe extern "C" fn zif_msgfmt_parse_message(
 // ---- class registration (msgformat_class.cpp + arginfo) ----
 
 static mut CLASS_MESSAGEFORMATTER_METHODS: [zend_function_entry; 12] = [
-    method_entry(b"__construct\0", Some(zim_MessageFormatter___construct), &raw const ARGINFO_CLASS_MESSAGEFORMATTER___CONSTRUCT as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"create\0", Some(zif_msgfmt_create), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_CREATE as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
-    method_entry(b"format\0", Some(zif_msgfmt_format), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_FORMAT as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"formatMessage\0", Some(zif_msgfmt_format_message), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_FORMATMESSAGE as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
-    method_entry(b"parse\0", Some(zif_msgfmt_parse), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_PARSE as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"parseMessage\0", Some(zif_msgfmt_parse_message), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_PARSEMESSAGE as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
-    method_entry(b"setPattern\0", Some(zif_msgfmt_set_pattern), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_SETPATTERN as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"getPattern\0", Some(zif_msgfmt_get_pattern), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_GETPATTERN as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
-    method_entry(b"getLocale\0", Some(zif_msgfmt_get_locale), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_GETLOCALE as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
-    method_entry(b"getErrorCode\0", Some(zif_msgfmt_get_error_code), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_GETERRORCODE as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
-    method_entry(b"getErrorMessage\0", Some(zif_msgfmt_get_error_message), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_GETERRORMESSAGE as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"__construct\0", Some(zim_MessageFormatter___construct), &raw const ARGINFO_CLASS_MESSAGEFORMATTER___CONSTRUCT.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"create\0", Some(zif_msgfmt_create), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_CREATE.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
+    method_entry(b"format\0", Some(zif_msgfmt_format), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_FORMAT.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"formatMessage\0", Some(zif_msgfmt_format_message), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_FORMATMESSAGE.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
+    method_entry(b"parse\0", Some(zif_msgfmt_parse), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_PARSE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"parseMessage\0", Some(zif_msgfmt_parse_message), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_PARSEMESSAGE.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
+    method_entry(b"setPattern\0", Some(zif_msgfmt_set_pattern), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_SETPATTERN.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"getPattern\0", Some(zif_msgfmt_get_pattern), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_GETPATTERN.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"getLocale\0", Some(zif_msgfmt_get_locale), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_GETLOCALE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"getErrorCode\0", Some(zif_msgfmt_get_error_code), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_GETERRORCODE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"getErrorMessage\0", Some(zif_msgfmt_get_error_message), &raw const ARGINFO_CLASS_MESSAGEFORMATTER_GETERRORMESSAGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
 ];
 
@@ -2410,97 +2410,97 @@ pub unsafe extern "C" fn msgformat_register_class() {
     MESSAGEFORMATTER_HANDLERS.clone_obj = Some(messageformatter_object_clone);
     MESSAGEFORMATTER_HANDLERS.free_obj = Some(messageformatter_object_free);
 }
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER___CONSTRUCT: [zend_internal_arg_info; 3] = [
+pub static ARGINFO_CLASS_MESSAGEFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_CREATE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_CREATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info_obj(2usize as *const ::core::ffi::c_char, b"MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_NULL|TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_FORMAT: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_FORMAT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"values\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_FORMATMESSAGE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_FORMATMESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"values\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_PARSE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_PARSE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_ARRAY|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_PARSEMESSAGE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_PARSEMESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_ARRAY|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"message\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_SETPATTERN: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_SETPATTERN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_BOOL|TENTATIVE, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_GETPATTERN: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_GETPATTERN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_GETLOCALE: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_GETLOCALE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING|TENTATIVE, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_GETERRORCODE: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_GETERRORCODE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_LONG|TENTATIVE, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_MESSAGEFORMATTER_GETERRORMESSAGE: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_CLASS_MESSAGEFORMATTER_GETERRORMESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING|TENTATIVE, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_CREATE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_MSGFMT_CREATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info_obj(2usize as *const ::core::ffi::c_char, b"MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_FORMAT: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_MSGFMT_FORMAT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"values\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_FORMAT_MESSAGE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_MSGFMT_FORMAT_MESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"values\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_PARSE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_MSGFMT_PARSE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_ARRAY|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_PARSE_MESSAGE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_MSGFMT_PARSE_MESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_ARRAY|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"message\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_SET_PATTERN: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_MSGFMT_SET_PATTERN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_BOOL, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_GET_PATTERN: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_MSGFMT_GET_PATTERN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_GET_LOCALE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_MSGFMT_GET_LOCALE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_GET_ERROR_CODE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_MSGFMT_GET_ERROR_CODE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
-pub static mut ARGINFO_MSGFMT_GET_ERROR_MESSAGE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_MSGFMT_GET_ERROR_MESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
+]);

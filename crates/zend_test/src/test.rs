@@ -8175,7 +8175,7 @@ unsafe fn register_ZendTestClass_dnf_property(mut ce: *mut zend_class_entry) {
         type_0,
     );
 }
-static mut arginfo_zend_test_internal_dnf_arguments: [zend_internal_arg_info; 2] = {
+static arginfo_zend_test_internal_dnf_arguments: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic({
     [
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
@@ -8196,7 +8196,7 @@ static mut arginfo_zend_test_internal_dnf_arguments: [zend_internal_arg_info; 2]
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]
-};
+});
 unsafe extern "C" fn zend_test_internal_dnf_arguments(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8304,7 +8304,7 @@ static mut dynamic_function_entries: [zend_function_entry; 2] = {
                 zend_test_internal_dnf_arguments
                    ,
             ),
-            arg_info: &raw const arginfo_zend_test_internal_dnf_arguments
+            arg_info: &raw const arginfo_zend_test_internal_dnf_arguments.0
                 as *mut zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,

@@ -864,9 +864,8 @@ pub unsafe extern "C" fn zif_transliterator_get_error_message(
 
 // ---- arginfo (transliterator_arginfo.h + php_intl_arginfo.h) ----
 
-pub static mut ARGINFO_CLASS_TRANSLITERATOR___CONSTRUCT: [zend_internal_arg_info; 1] =
-    [arg_info(0usize as *const ::core::ffi::c_char, 0, ::core::ptr::null())];
-pub static mut ARGINFO_CLASS_TRANSLITERATOR_CREATE: [zend_internal_arg_info; 3] = [
+pub static ARGINFO_CLASS_TRANSLITERATOR___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic(    [arg_info(0usize as *const ::core::ffi::c_char, 0, ::core::ptr::null())]);
+pub static ARGINFO_CLASS_TRANSLITERATOR_CREATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info_obj(
         1usize as *const ::core::ffi::c_char,
         b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
@@ -879,8 +878,8 @@ pub static mut ARGINFO_CLASS_TRANSLITERATOR_CREATE: [zend_internal_arg_info; 3] 
         MAY_BE_LONG,
         b"Transliterator::FORWARD\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
-pub static mut ARGINFO_CLASS_TRANSLITERATOR_CREATEFROMRULES: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_TRANSLITERATOR_CREATEFROMRULES: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info_obj(
         1usize as *const ::core::ffi::c_char,
         b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
@@ -893,20 +892,19 @@ pub static mut ARGINFO_CLASS_TRANSLITERATOR_CREATEFROMRULES: [zend_internal_arg_
         MAY_BE_LONG,
         b"Transliterator::FORWARD\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
-pub static mut ARGINFO_CLASS_TRANSLITERATOR_CREATEINVERSE: [zend_internal_arg_info; 1] =
-    [arg_info_obj(
+]);
+pub static ARGINFO_CLASS_TRANSLITERATOR_CREATEINVERSE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic(    [arg_info_obj(
         0usize as *const ::core::ffi::c_char,
         b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
         MAY_BE_NULL | TENTATIVE,
         ::core::ptr::null(),
-    )];
-pub static mut ARGINFO_CLASS_TRANSLITERATOR_LISTIDS: [zend_internal_arg_info; 1] = [arg_info(
+    )]);
+pub static ARGINFO_CLASS_TRANSLITERATOR_LISTIDS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([arg_info(
     0usize as *const ::core::ffi::c_char,
     MAY_BE_ARRAY | MAY_BE_FALSE | TENTATIVE,
     ::core::ptr::null(),
-)];
-pub static mut ARGINFO_CLASS_TRANSLITERATOR_TRANSLITERATE: [zend_internal_arg_info; 4] = [
+)]);
+pub static ARGINFO_CLASS_TRANSLITERATOR_TRANSLITERATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(
         1usize as *const ::core::ffi::c_char,
         MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE,
@@ -923,39 +921,37 @@ pub static mut ARGINFO_CLASS_TRANSLITERATOR_TRANSLITERATE: [zend_internal_arg_in
         MAY_BE_LONG,
         b"-1\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
-pub static mut ARGINFO_CLASS_TRANSLITERATOR_GETERRORCODE: [zend_internal_arg_info; 1] =
-    [arg_info(
+]);
+pub static ARGINFO_CLASS_TRANSLITERATOR_GETERRORCODE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic(    [arg_info(
         0usize as *const ::core::ffi::c_char,
         MAY_BE_LONG | TENTATIVE,
         ::core::ptr::null(),
-    )];
-pub static mut ARGINFO_CLASS_TRANSLITERATOR_GETERRORMESSAGE: [zend_internal_arg_info; 1] =
-    [arg_info(
+    )]);
+pub static ARGINFO_CLASS_TRANSLITERATOR_GETERRORMESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic(    [arg_info(
         0usize as *const ::core::ffi::c_char,
         MAY_BE_STRING | TENTATIVE,
         ::core::ptr::null(),
-    )];
+    )]);
 
 static mut CLASS_TRANSLITERATOR_METHODS: [zend_function_entry; 9] = [
     method_entry(
         b"__construct\0",
         Some(zim_Transliterator___construct),
-        &raw const ARGINFO_CLASS_TRANSLITERATOR___CONSTRUCT as *const zend_internal_arg_info,
+        &raw const ARGINFO_CLASS_TRANSLITERATOR___CONSTRUCT.0 as *const zend_internal_arg_info,
         0,
         ZEND_ACC_PRIVATE | ZEND_ACC_FINAL,
     ),
     method_entry(
         b"create\0",
         Some(zif_transliterator_create),
-        &raw const ARGINFO_CLASS_TRANSLITERATOR_CREATE as *const zend_internal_arg_info,
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_CREATE.0 as *const zend_internal_arg_info,
         2,
         ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
     ),
     method_entry(
         b"createFromRules\0",
         Some(zif_transliterator_create_from_rules),
-        &raw const ARGINFO_CLASS_TRANSLITERATOR_CREATEFROMRULES
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_CREATEFROMRULES.0
             as *const zend_internal_arg_info,
         2,
         ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
@@ -963,35 +959,35 @@ static mut CLASS_TRANSLITERATOR_METHODS: [zend_function_entry; 9] = [
     method_entry(
         b"createInverse\0",
         Some(zif_transliterator_create_inverse),
-        &raw const ARGINFO_CLASS_TRANSLITERATOR_CREATEINVERSE as *const zend_internal_arg_info,
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_CREATEINVERSE.0 as *const zend_internal_arg_info,
         0,
         ZEND_ACC_PUBLIC,
     ),
     method_entry(
         b"listIDs\0",
         Some(zif_transliterator_list_ids),
-        &raw const ARGINFO_CLASS_TRANSLITERATOR_LISTIDS as *const zend_internal_arg_info,
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_LISTIDS.0 as *const zend_internal_arg_info,
         0,
         ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
     ),
     method_entry(
         b"transliterate\0",
         Some(zif_transliterator_transliterate),
-        &raw const ARGINFO_CLASS_TRANSLITERATOR_TRANSLITERATE as *const zend_internal_arg_info,
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_TRANSLITERATE.0 as *const zend_internal_arg_info,
         3,
         ZEND_ACC_PUBLIC,
     ),
     method_entry(
         b"getErrorCode\0",
         Some(zif_transliterator_get_error_code),
-        &raw const ARGINFO_CLASS_TRANSLITERATOR_GETERRORCODE as *const zend_internal_arg_info,
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_GETERRORCODE.0 as *const zend_internal_arg_info,
         0,
         ZEND_ACC_PUBLIC,
     ),
     method_entry(
         b"getErrorMessage\0",
         Some(zif_transliterator_get_error_message),
-        &raw const ARGINFO_CLASS_TRANSLITERATOR_GETERRORMESSAGE
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_GETERRORMESSAGE.0
             as *const zend_internal_arg_info,
         0,
         ZEND_ACC_PUBLIC,
@@ -1000,7 +996,7 @@ static mut CLASS_TRANSLITERATOR_METHODS: [zend_function_entry; 9] = [
 ];
 
 // Procedural arginfo (php_intl_arginfo.h, non-tentative returns)
-pub static mut ARGINFO_TRANSLITERATOR_CREATE: [zend_internal_arg_info; 3] = [
+pub static ARGINFO_TRANSLITERATOR_CREATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info_obj(
         1usize as *const ::core::ffi::c_char,
         b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
@@ -1013,8 +1009,8 @@ pub static mut ARGINFO_TRANSLITERATOR_CREATE: [zend_internal_arg_info; 3] = [
         MAY_BE_LONG,
         b"Transliterator::FORWARD\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
-pub static mut ARGINFO_TRANSLITERATOR_CREATE_FROM_RULES: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_TRANSLITERATOR_CREATE_FROM_RULES: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info_obj(
         1usize as *const ::core::ffi::c_char,
         b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
@@ -1027,13 +1023,13 @@ pub static mut ARGINFO_TRANSLITERATOR_CREATE_FROM_RULES: [zend_internal_arg_info
         MAY_BE_LONG,
         b"Transliterator::FORWARD\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
-pub static mut ARGINFO_TRANSLITERATOR_LIST_IDS: [zend_internal_arg_info; 1] = [arg_info(
+]);
+pub static ARGINFO_TRANSLITERATOR_LIST_IDS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([arg_info(
     0usize as *const ::core::ffi::c_char,
     MAY_BE_ARRAY | MAY_BE_FALSE,
     ::core::ptr::null(),
-)];
-pub static mut ARGINFO_TRANSLITERATOR_CREATE_INVERSE: [zend_internal_arg_info; 2] = [
+)]);
+pub static ARGINFO_TRANSLITERATOR_CREATE_INVERSE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info_obj(
         1usize as *const ::core::ffi::c_char,
         b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
@@ -1045,8 +1041,8 @@ pub static mut ARGINFO_TRANSLITERATOR_CREATE_INVERSE: [zend_internal_arg_info; 2
         b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char, 0,
         ::core::ptr::null(),
     ),
-];
-pub static mut ARGINFO_TRANSLITERATOR_TRANSLITERATE: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_TRANSLITERATOR_TRANSLITERATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(
         2usize as *const ::core::ffi::c_char,
         MAY_BE_STRING | MAY_BE_FALSE,
@@ -1069,8 +1065,8 @@ pub static mut ARGINFO_TRANSLITERATOR_TRANSLITERATE: [zend_internal_arg_info; 5]
         MAY_BE_LONG,
         b"-1\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
-pub static mut ARGINFO_TRANSLITERATOR_GET_ERROR_CODE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_TRANSLITERATOR_GET_ERROR_CODE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(
         1usize as *const ::core::ffi::c_char,
         MAY_BE_LONG,
@@ -1081,8 +1077,8 @@ pub static mut ARGINFO_TRANSLITERATOR_GET_ERROR_CODE: [zend_internal_arg_info; 2
         b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char, 0,
         ::core::ptr::null(),
     ),
-];
-pub static mut ARGINFO_TRANSLITERATOR_GET_ERROR_MESSAGE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_TRANSLITERATOR_GET_ERROR_MESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(
         1usize as *const ::core::ffi::c_char,
         MAY_BE_STRING,
@@ -1093,7 +1089,7 @@ pub static mut ARGINFO_TRANSLITERATOR_GET_ERROR_MESSAGE: [zend_internal_arg_info
         b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char, 0,
         ::core::ptr::null(),
     ),
-];
+]);
 
 unsafe fn register_class_transliterator() -> *mut zend_class_entry {
     let class_entry = register_internal_class(

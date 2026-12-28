@@ -1045,23 +1045,23 @@ pub unsafe extern "C" fn zif_numfmt_get_locale(
 // ---- class registration (formatter_class.c + arginfo) ----
 
 static mut CLASS_NUMBERFORMATTER_METHODS: [zend_function_entry; 18] = [
-    method_entry(b"__construct\0", Some(zim_NumberFormatter___construct), &raw const ARGINFO_CLASS_NUMBERFORMATTER___CONSTRUCT as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
-    method_entry(b"create\0", Some(zif_numfmt_create), &raw const ARGINFO_CLASS_NUMBERFORMATTER_CREATE as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
-    method_entry(b"format\0", Some(zif_numfmt_format), &raw const ARGINFO_CLASS_NUMBERFORMATTER_FORMAT as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"parse\0", Some(zif_numfmt_parse), &raw const ARGINFO_CLASS_NUMBERFORMATTER_PARSE as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
-    method_entry(b"formatCurrency\0", Some(zif_numfmt_format_currency), &raw const ARGINFO_CLASS_NUMBERFORMATTER_FORMATCURRENCY as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"parseCurrency\0", Some(zif_numfmt_parse_currency), &raw const ARGINFO_CLASS_NUMBERFORMATTER_PARSECURRENCY as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
-    method_entry(b"setAttribute\0", Some(zif_numfmt_set_attribute), &raw const ARGINFO_CLASS_NUMBERFORMATTER_SETATTRIBUTE as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"getAttribute\0", Some(zif_numfmt_get_attribute), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETATTRIBUTE as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"setTextAttribute\0", Some(zif_numfmt_set_text_attribute), &raw const ARGINFO_CLASS_NUMBERFORMATTER_SETTEXTATTRIBUTE as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"getTextAttribute\0", Some(zif_numfmt_get_text_attribute), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETTEXTATTRIBUTE as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"setSymbol\0", Some(zif_numfmt_set_symbol), &raw const ARGINFO_CLASS_NUMBERFORMATTER_SETSYMBOL as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"getSymbol\0", Some(zif_numfmt_get_symbol), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETSYMBOL as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"setPattern\0", Some(zif_numfmt_set_pattern), &raw const ARGINFO_CLASS_NUMBERFORMATTER_SETPATTERN as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"getPattern\0", Some(zif_numfmt_get_pattern), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETPATTERN as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
-    method_entry(b"getLocale\0", Some(zif_numfmt_get_locale), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETLOCALE as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"getErrorCode\0", Some(zif_numfmt_get_error_code), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETERRORCODE as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
-    method_entry(b"getErrorMessage\0", Some(zif_numfmt_get_error_message), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETERRORMESSAGE as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"__construct\0", Some(zim_NumberFormatter___construct), &raw const ARGINFO_CLASS_NUMBERFORMATTER___CONSTRUCT.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
+    method_entry(b"create\0", Some(zif_numfmt_create), &raw const ARGINFO_CLASS_NUMBERFORMATTER_CREATE.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
+    method_entry(b"format\0", Some(zif_numfmt_format), &raw const ARGINFO_CLASS_NUMBERFORMATTER_FORMAT.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"parse\0", Some(zif_numfmt_parse), &raw const ARGINFO_CLASS_NUMBERFORMATTER_PARSE.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
+    method_entry(b"formatCurrency\0", Some(zif_numfmt_format_currency), &raw const ARGINFO_CLASS_NUMBERFORMATTER_FORMATCURRENCY.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"parseCurrency\0", Some(zif_numfmt_parse_currency), &raw const ARGINFO_CLASS_NUMBERFORMATTER_PARSECURRENCY.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
+    method_entry(b"setAttribute\0", Some(zif_numfmt_set_attribute), &raw const ARGINFO_CLASS_NUMBERFORMATTER_SETATTRIBUTE.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"getAttribute\0", Some(zif_numfmt_get_attribute), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETATTRIBUTE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"setTextAttribute\0", Some(zif_numfmt_set_text_attribute), &raw const ARGINFO_CLASS_NUMBERFORMATTER_SETTEXTATTRIBUTE.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"getTextAttribute\0", Some(zif_numfmt_get_text_attribute), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETTEXTATTRIBUTE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"setSymbol\0", Some(zif_numfmt_set_symbol), &raw const ARGINFO_CLASS_NUMBERFORMATTER_SETSYMBOL.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"getSymbol\0", Some(zif_numfmt_get_symbol), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETSYMBOL.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"setPattern\0", Some(zif_numfmt_set_pattern), &raw const ARGINFO_CLASS_NUMBERFORMATTER_SETPATTERN.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"getPattern\0", Some(zif_numfmt_get_pattern), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETPATTERN.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"getLocale\0", Some(zif_numfmt_get_locale), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETLOCALE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"getErrorCode\0", Some(zif_numfmt_get_error_code), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETERRORCODE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"getErrorMessage\0", Some(zif_numfmt_get_error_message), &raw const ARGINFO_CLASS_NUMBERFORMATTER_GETERRORMESSAGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
 ];
 
@@ -1140,168 +1140,168 @@ pub unsafe extern "C" fn formatter_register_class() {
     NUMBERFORMATTER_HANDLERS.clone_obj = Some(numberformatter_object_clone);
     NUMBERFORMATTER_HANDLERS.free_obj = Some(numberformatter_object_free);
 }
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER___CONSTRUCT: [zend_internal_arg_info; 4] = [
+pub static ARGINFO_CLASS_NUMBERFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"style\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_CREATE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_CREATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info_obj(2usize as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_NULL|TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"style\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_FORMAT: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_FORMAT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"num\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG|MAY_BE_DOUBLE, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"NumberFormatter::TYPE_DEFAULT\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_PARSE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_PARSE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_LONG|MAY_BE_DOUBLE|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"NumberFormatter::TYPE_DOUBLE\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, PASS_BY_REF, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_FORMATCURRENCY: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_FORMATCURRENCY: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"amount\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_DOUBLE, ::core::ptr::null()),
     arg_info(b"currency\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_PARSECURRENCY: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_PARSECURRENCY: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_DOUBLE|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"currency\0".as_ptr() as *const ::core::ffi::c_char, PASS_BY_REF, ::core::ptr::null()),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, PASS_BY_REF, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_SETATTRIBUTE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_SETATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_BOOL|TENTATIVE, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"value\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG|MAY_BE_DOUBLE, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_GETATTRIBUTE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_GETATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_LONG|MAY_BE_DOUBLE|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_SETTEXTATTRIBUTE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_SETTEXTATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_BOOL|TENTATIVE, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"value\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_GETTEXTATTRIBUTE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_GETTEXTATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_SETSYMBOL: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_SETSYMBOL: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_BOOL|TENTATIVE, ::core::ptr::null()),
     arg_info(b"symbol\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"value\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_GETSYMBOL: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_GETSYMBOL: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"symbol\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_SETPATTERN: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_SETPATTERN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_BOOL|TENTATIVE, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_GETPATTERN: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_GETPATTERN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_GETLOCALE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_GETLOCALE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE|TENTATIVE, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"ULOC_ACTUAL_LOCALE\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_GETERRORCODE: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_GETERRORCODE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_LONG|TENTATIVE, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_NUMBERFORMATTER_GETERRORMESSAGE: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_CLASS_NUMBERFORMATTER_GETERRORMESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING|TENTATIVE, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_CREATE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_NUMFMT_CREATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info_obj(2usize as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"style\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_NUMFMT_FORMAT: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_NUMFMT_FORMAT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"num\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG|MAY_BE_DOUBLE, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"NumberFormatter::TYPE_DEFAULT\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_NUMFMT_PARSE: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_NUMFMT_PARSE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_LONG|MAY_BE_DOUBLE|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"NumberFormatter::TYPE_DOUBLE\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, PASS_BY_REF, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_NUMFMT_FORMAT_CURRENCY: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_NUMFMT_FORMAT_CURRENCY: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"amount\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_DOUBLE, ::core::ptr::null()),
     arg_info(b"currency\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_PARSE_CURRENCY: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_NUMFMT_PARSE_CURRENCY: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_DOUBLE|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"currency\0".as_ptr() as *const ::core::ffi::c_char, PASS_BY_REF, ::core::ptr::null()),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, PASS_BY_REF, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_NUMFMT_SET_ATTRIBUTE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_NUMFMT_SET_ATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_BOOL, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"value\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG|MAY_BE_DOUBLE, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_GET_ATTRIBUTE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_NUMFMT_GET_ATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_LONG|MAY_BE_DOUBLE|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_SET_TEXT_ATTRIBUTE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_NUMFMT_SET_TEXT_ATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_BOOL, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"value\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_GET_TEXT_ATTRIBUTE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_NUMFMT_GET_TEXT_ATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_SET_SYMBOL: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_NUMFMT_SET_SYMBOL: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_BOOL, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"symbol\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"value\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_GET_SYMBOL: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_NUMFMT_GET_SYMBOL: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"symbol\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_SET_PATTERN: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_NUMFMT_SET_PATTERN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_BOOL, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"pattern\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_GET_PATTERN: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_NUMFMT_GET_PATTERN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_GET_LOCALE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_NUMFMT_GET_LOCALE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING|MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"ULOC_ACTUAL_LOCALE\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_NUMFMT_GET_ERROR_CODE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_NUMFMT_GET_ERROR_CODE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
-pub static mut ARGINFO_NUMFMT_GET_ERROR_MESSAGE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_NUMFMT_GET_ERROR_MESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info_obj(b"formatter\0".as_ptr() as *const ::core::ffi::c_char, b"NumberFormatter\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
+]);

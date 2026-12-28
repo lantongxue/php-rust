@@ -30,65 +30,65 @@ const fn arg_info(
     }
 }
 
-pub static mut ARGINFO_GRAPHEME_STRLEN: [zend_internal_arg_info; 2] = [
+pub static ARGINFO_GRAPHEME_STRLEN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_GRAPHEME_STRPOS: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_GRAPHEME_STRPOS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"haystack\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"needle\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"0\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, b"\"\"\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_GRAPHEME_STRIPOS: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_GRAPHEME_STRIPOS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"haystack\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"needle\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"0\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, b"\"\"\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_GRAPHEME_STRRPOS: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_GRAPHEME_STRRPOS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"haystack\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"needle\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"0\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, b"\"\"\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_GRAPHEME_STRRIPOS: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_GRAPHEME_STRRIPOS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"haystack\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"needle\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"0\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, b"\"\"\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_GRAPHEME_SUBSTR: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_GRAPHEME_SUBSTR: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"length\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, b"\"\"\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_GRAPHEME_STRSTR: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_GRAPHEME_STRSTR: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"haystack\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"needle\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"beforeNeedle\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE, b"false\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, b"\"\"\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_GRAPHEME_STRISTR: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_GRAPHEME_STRISTR: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"haystack\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"needle\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"beforeNeedle\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE, b"false\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, b"\"\"\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_GRAPHEME_STR_SPLIT: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_GRAPHEME_STR_SPLIT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_ARRAY | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"length\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"1\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_GRAPHEME_LEVENSHTEIN: [zend_internal_arg_info; 7] = [
+]);
+pub static ARGINFO_GRAPHEME_LEVENSHTEIN: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 7]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"string1\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"string2\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
@@ -96,119 +96,119 @@ pub static mut ARGINFO_GRAPHEME_LEVENSHTEIN: [zend_internal_arg_info; 7] = [
     arg_info(b"replacement_cost\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"1\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"deletion_cost\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"1\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, b"\"\"\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_GRAPHEME_EXTRACT: [zend_internal_arg_info; 6] = [
+]);
+pub static ARGINFO_GRAPHEME_EXTRACT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 6]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"haystack\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"size\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"GRAPHEME_EXTR_COUNT\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"offset\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"0\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"next\0".as_ptr() as *const ::core::ffi::c_char, 0 | PASS_BY_REF, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_IDN_TO_ASCII: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_IDN_TO_ASCII: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"domain\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"flags\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"IDNA_DEFAULT\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"variant\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"INTL_IDNA_VARIANT_UTS46\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"idna_info\0".as_ptr() as *const ::core::ffi::c_char, 0 | PASS_BY_REF, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_IDN_TO_UTF8: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_IDN_TO_UTF8: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"domain\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"flags\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"IDNA_DEFAULT\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"variant\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"INTL_IDNA_VARIANT_UTS46\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"idna_info\0".as_ptr() as *const ::core::ffi::c_char, 0 | PASS_BY_REF, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_LOCALE_GET_DEFAULT: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_LOCALE_GET_DEFAULT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_SET_DEFAULT: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_SET_DEFAULT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_TRUE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_GET_PRIMARY_LANGUAGE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_GET_PRIMARY_LANGUAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_GET_SCRIPT: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_GET_SCRIPT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_GET_REGION: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_GET_REGION: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_GET_KEYWORDS: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_GET_KEYWORDS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_ARRAY | MAY_BE_FALSE | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_GET_DISPLAY_SCRIPT: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_LOCALE_GET_DISPLAY_SCRIPT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_LOCALE_GET_DISPLAY_REGION: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_LOCALE_GET_DISPLAY_REGION: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_LOCALE_GET_DISPLAY_NAME: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_LOCALE_GET_DISPLAY_NAME: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_LOCALE_GET_DISPLAY_LANGUAGE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_LOCALE_GET_DISPLAY_LANGUAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_LOCALE_GET_DISPLAY_VARIANT: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_LOCALE_GET_DISPLAY_VARIANT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_LOCALE_COMPOSE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_COMPOSE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"subtags\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_PARSE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_PARSE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_ARRAY | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_GET_ALL_VARIANTS: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_GET_ALL_VARIANTS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_ARRAY | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_FILTER_MATCHES: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_LOCALE_FILTER_MATCHES: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"languageTag\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"canonicalize\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE, b"false\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_LOCALE_CANONICALIZE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_CANONICALIZE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_LOOKUP: [zend_internal_arg_info; 5] = [
+]);
+pub static ARGINFO_LOCALE_LOOKUP: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"languageTag\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"canonicalize\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE, b"false\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"defaultLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_LOCALE_ACCEPT_FROM_HTTP: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_ACCEPT_FROM_HTTP: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"header\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_IS_RIGHT_TO_LEFT: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_IS_RIGHT_TO_LEFT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_ADD_LIKELY_SUBTAGS: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_ADD_LIKELY_SUBTAGS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_LOCALE_MINIMIZE_SUBTAGS: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_LOCALE_MINIMIZE_SUBTAGS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
+]);

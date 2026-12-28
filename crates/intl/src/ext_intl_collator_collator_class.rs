@@ -44,11 +44,11 @@ unsafe extern "C" fn collator_object_create(
 
 // ---- arginfo (collator_arginfo.h, tentative returns) ----
 
-pub static mut ARGINFO_CLASS_COLLATOR___CONSTRUCT: [zend_internal_arg_info; 2] = [
+pub static ARGINFO_CLASS_COLLATOR___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_COLLATOR_CREATE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_COLLATOR_CREATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info_obj(
         1usize as *const ::core::ffi::c_char,
         b"Collator\0".as_ptr() as *const ::core::ffi::c_char,
@@ -56,13 +56,13 @@ pub static mut ARGINFO_CLASS_COLLATOR_CREATE: [zend_internal_arg_info; 2] = [
         ::core::ptr::null(),
     ),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_COLLATOR_COMPARE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_COLLATOR_COMPARE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"string1\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"string2\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_COLLATOR_SORT: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_COLLATOR_SORT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_BOOL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"array\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY | PASS_BY_REF, ::core::ptr::null()),
     arg_info(
@@ -70,127 +70,127 @@ pub static mut ARGINFO_CLASS_COLLATOR_SORT: [zend_internal_arg_info; 3] = [
         MAY_BE_LONG,
         b"Collator::SORT_REGULAR\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
-pub static mut ARGINFO_CLASS_COLLATOR_SORTWITHSORTKEYS: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_COLLATOR_SORTWITHSORTKEYS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_BOOL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"array\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY | PASS_BY_REF, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_COLLATOR_GETATTRIBUTE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_COLLATOR_GETATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_COLLATOR_SETATTRIBUTE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_CLASS_COLLATOR_SETATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_BOOL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"value\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_COLLATOR_GETSTRENGTH: [zend_internal_arg_info; 1] = [arg_info(
+]);
+pub static ARGINFO_CLASS_COLLATOR_GETSTRENGTH: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([arg_info(
     0usize as *const ::core::ffi::c_char,
     MAY_BE_LONG | TENTATIVE,
     ::core::ptr::null(),
-)];
-pub static mut ARGINFO_CLASS_COLLATOR_SETSTRENGTH: [zend_internal_arg_info; 2] = [
+)]);
+pub static ARGINFO_CLASS_COLLATOR_SETSTRENGTH: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_TRUE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"strength\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_COLLATOR_GETLOCALE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_COLLATOR_GETLOCALE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_COLLATOR_GETERRORCODE: [zend_internal_arg_info; 1] = [arg_info(
+]);
+pub static ARGINFO_CLASS_COLLATOR_GETERRORCODE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([arg_info(
     0usize as *const ::core::ffi::c_char,
     MAY_BE_LONG | MAY_BE_FALSE | TENTATIVE,
     ::core::ptr::null(),
-)];
-pub static mut ARGINFO_CLASS_COLLATOR_GETERRORMESSAGE: [zend_internal_arg_info; 1] = [arg_info(
+)]);
+pub static ARGINFO_CLASS_COLLATOR_GETERRORMESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([arg_info(
     0usize as *const ::core::ffi::c_char,
     MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE,
     ::core::ptr::null(),
-)];
-pub static mut ARGINFO_CLASS_COLLATOR_GETSORTKEY: [zend_internal_arg_info; 2] = [
+)]);
+pub static ARGINFO_CLASS_COLLATOR_GETSORTKEY: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
+]);
 
 static mut CLASS_COLLATOR_METHODS: [zend_function_entry; 15] = [
-    method_entry(b"__construct\0", Some(zim_Collator___construct), &raw const ARGINFO_CLASS_COLLATOR___CONSTRUCT as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"create\0", Some(zif_collator_create), &raw const ARGINFO_CLASS_COLLATOR_CREATE as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
-    method_entry(b"compare\0", Some(zif_collator_compare), &raw const ARGINFO_CLASS_COLLATOR_COMPARE as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"sort\0", Some(zif_collator_sort), &raw const ARGINFO_CLASS_COLLATOR_SORT as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"sortWithSortKeys\0", Some(zif_collator_sort_with_sort_keys), &raw const ARGINFO_CLASS_COLLATOR_SORTWITHSORTKEYS as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"asort\0", Some(zif_collator_asort), &raw const ARGINFO_CLASS_COLLATOR_SORT as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"getAttribute\0", Some(zif_collator_get_attribute), &raw const ARGINFO_CLASS_COLLATOR_GETATTRIBUTE as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"setAttribute\0", Some(zif_collator_set_attribute), &raw const ARGINFO_CLASS_COLLATOR_SETATTRIBUTE as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
-    method_entry(b"getStrength\0", Some(zif_collator_get_strength), &raw const ARGINFO_CLASS_COLLATOR_GETSTRENGTH as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
-    method_entry(b"setStrength\0", Some(zif_collator_set_strength), &raw const ARGINFO_CLASS_COLLATOR_SETSTRENGTH as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"getLocale\0", Some(zif_collator_get_locale), &raw const ARGINFO_CLASS_COLLATOR_GETLOCALE as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"getErrorCode\0", Some(zif_collator_get_error_code), &raw const ARGINFO_CLASS_COLLATOR_GETERRORCODE as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
-    method_entry(b"getErrorMessage\0", Some(zif_collator_get_error_message), &raw const ARGINFO_CLASS_COLLATOR_GETERRORMESSAGE as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
-    method_entry(b"getSortKey\0", Some(zif_collator_get_sort_key), &raw const ARGINFO_CLASS_COLLATOR_GETSORTKEY as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"__construct\0", Some(zim_Collator___construct), &raw const ARGINFO_CLASS_COLLATOR___CONSTRUCT.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"create\0", Some(zif_collator_create), &raw const ARGINFO_CLASS_COLLATOR_CREATE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC),
+    method_entry(b"compare\0", Some(zif_collator_compare), &raw const ARGINFO_CLASS_COLLATOR_COMPARE.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"sort\0", Some(zif_collator_sort), &raw const ARGINFO_CLASS_COLLATOR_SORT.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"sortWithSortKeys\0", Some(zif_collator_sort_with_sort_keys), &raw const ARGINFO_CLASS_COLLATOR_SORTWITHSORTKEYS.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"asort\0", Some(zif_collator_asort), &raw const ARGINFO_CLASS_COLLATOR_SORT.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"getAttribute\0", Some(zif_collator_get_attribute), &raw const ARGINFO_CLASS_COLLATOR_GETATTRIBUTE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"setAttribute\0", Some(zif_collator_set_attribute), &raw const ARGINFO_CLASS_COLLATOR_SETATTRIBUTE.0 as *const zend_internal_arg_info, 2, ZEND_ACC_PUBLIC),
+    method_entry(b"getStrength\0", Some(zif_collator_get_strength), &raw const ARGINFO_CLASS_COLLATOR_GETSTRENGTH.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"setStrength\0", Some(zif_collator_set_strength), &raw const ARGINFO_CLASS_COLLATOR_SETSTRENGTH.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"getLocale\0", Some(zif_collator_get_locale), &raw const ARGINFO_CLASS_COLLATOR_GETLOCALE.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"getErrorCode\0", Some(zif_collator_get_error_code), &raw const ARGINFO_CLASS_COLLATOR_GETERRORCODE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"getErrorMessage\0", Some(zif_collator_get_error_message), &raw const ARGINFO_CLASS_COLLATOR_GETERRORMESSAGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"getSortKey\0", Some(zif_collator_get_sort_key), &raw const ARGINFO_CLASS_COLLATOR_GETSORTKEY.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
     method_entry_end(),
 ];
 
 // ---- procedural arginfo (php_intl_arginfo.h) ----
 
-pub static mut ARGINFO_COLLATOR_CREATE: [zend_internal_arg_info; 2] = [
+pub static ARGINFO_COLLATOR_CREATE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info_obj(1usize as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_NULL, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_COMPARE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_COLLATOR_COMPARE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"string1\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"string2\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_GET_ATTRIBUTE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_COLLATOR_GET_ATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_SET_ATTRIBUTE: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_COLLATOR_SET_ATTRIBUTE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(3usize as *const ::core::ffi::c_char, MAY_BE_BOOL, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"attribute\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info(b"value\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_GET_STRENGTH: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_COLLATOR_GET_STRENGTH: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_SET_STRENGTH: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_COLLATOR_SET_STRENGTH: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_TRUE, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"strength\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_SORT: [zend_internal_arg_info; 4] = [
+]);
+pub static ARGINFO_COLLATOR_SORT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_BOOL, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"array\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY | PASS_BY_REF, ::core::ptr::null()),
     arg_info(b"flags\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"Collator::SORT_REGULAR\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_COLLATOR_SORT_WITH_SORT_KEYS: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_COLLATOR_SORT_WITH_SORT_KEYS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_BOOL, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"array\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY | PASS_BY_REF, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_GET_LOCALE: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_COLLATOR_GET_LOCALE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_GET_ERROR_CODE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_COLLATOR_GET_ERROR_CODE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_LONG | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_GET_ERROR_MESSAGE: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_COLLATOR_GET_ERROR_MESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
-];
-pub static mut ARGINFO_COLLATOR_GET_SORT_KEY: [zend_internal_arg_info; 3] = [
+]);
+pub static ARGINFO_COLLATOR_GET_SORT_KEY: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info_obj(b"object\0".as_ptr() as *const ::core::ffi::c_char, b"Collator\0".as_ptr() as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
+]);
 
 unsafe fn register_class_collator() -> *mut zend_class_entry {
     let class_entry = register_internal_class(

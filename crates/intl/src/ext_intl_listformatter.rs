@@ -330,28 +330,28 @@ pub unsafe extern "C" fn zim_IntlListFormatter_getErrorMessage(
 
 // ---- arginfo (listformatter_arginfo.h, non-tentative returns) ----
 
-pub static mut ARGINFO_CLASS_INTLLISTFORMATTER___CONSTRUCT: [zend_internal_arg_info; 4] = [
+pub static ARGINFO_CLASS_INTLLISTFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"type\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"IntlListFormatter::TYPE_AND\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"width\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_LONG, b"IntlListFormatter::WIDTH_WIDE\0".as_ptr() as *const ::core::ffi::c_char),
-];
-pub static mut ARGINFO_CLASS_INTLLISTFORMATTER_FORMAT: [zend_internal_arg_info; 2] = [
+]);
+pub static ARGINFO_CLASS_INTLLISTFORMATTER_FORMAT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"strings\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORCODE: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORCODE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_LONG, ::core::ptr::null()),
-];
-pub static mut ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORMESSAGE: [zend_internal_arg_info; 1] = [
+]);
+pub static ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORMESSAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
+]);
 
 static mut CLASS_INTLLISTFORMATTER_METHODS: [zend_function_entry; 5] = [
-    method_entry(b"__construct\0", Some(zim_IntlListFormatter___construct), &raw const ARGINFO_CLASS_INTLLISTFORMATTER___CONSTRUCT as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
-    method_entry(b"format\0", Some(zim_IntlListFormatter_format), &raw const ARGINFO_CLASS_INTLLISTFORMATTER_FORMAT as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
-    method_entry(b"getErrorCode\0", Some(zim_IntlListFormatter_getErrorCode), &raw const ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORCODE as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
-    method_entry(b"getErrorMessage\0", Some(zim_IntlListFormatter_getErrorMessage), &raw const ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORMESSAGE as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"__construct\0", Some(zim_IntlListFormatter___construct), &raw const ARGINFO_CLASS_INTLLISTFORMATTER___CONSTRUCT.0 as *const zend_internal_arg_info, 3, ZEND_ACC_PUBLIC),
+    method_entry(b"format\0", Some(zim_IntlListFormatter_format), &raw const ARGINFO_CLASS_INTLLISTFORMATTER_FORMAT.0 as *const zend_internal_arg_info, 1, ZEND_ACC_PUBLIC),
+    method_entry(b"getErrorCode\0", Some(zim_IntlListFormatter_getErrorCode), &raw const ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORCODE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
+    method_entry(b"getErrorMessage\0", Some(zim_IntlListFormatter_getErrorMessage), &raw const ARGINFO_CLASS_INTLLISTFORMATTER_GETERRORMESSAGE.0 as *const zend_internal_arg_info, 0, ZEND_ACC_PUBLIC),
     method_entry_end(),
 ];
 

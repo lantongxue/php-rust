@@ -81,7 +81,7 @@ const fn arg_info(
 // arginfo_class_Normalizer_normalize:
 // ZEND_BEGIN_ARG_WITH_TENTATIVE_RETURN_TYPE_MASK_EX(..., 0, 1,
 // MAY_BE_STRING|MAY_BE_FALSE), string, form = Normalizer::FORM_C
-static mut ARGINFO_NORMALIZE: [zend_internal_arg_info; 3] = [
+static ARGINFO_NORMALIZE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(
         1usize as *const ::core::ffi::c_char,
         MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE,
@@ -97,9 +97,9 @@ static mut ARGINFO_NORMALIZE: [zend_internal_arg_info; 3] = [
         MAY_BE_LONG,
         b"Normalizer::FORM_C\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
+]);
 // arginfo_class_Normalizer_isNormalized: tentative _IS_BOOL
-static mut ARGINFO_IS_NORMALIZED: [zend_internal_arg_info; 3] = [
+static ARGINFO_IS_NORMALIZED: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(
         1usize as *const ::core::ffi::c_char,
         MAY_BE_FALSE | MAY_BE_TRUE | TENTATIVE,
@@ -115,9 +115,9 @@ static mut ARGINFO_IS_NORMALIZED: [zend_internal_arg_info; 3] = [
         MAY_BE_LONG,
         b"Normalizer::FORM_C\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
+]);
 // arginfo_class_Normalizer_getRawDecomposition: tentative ?string
-static mut ARGINFO_GET_RAW_DECOMPOSITION: [zend_internal_arg_info; 3] = [
+static ARGINFO_GET_RAW_DECOMPOSITION: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(
         1usize as *const ::core::ffi::c_char,
         MAY_BE_STRING | MAY_BE_NULL | TENTATIVE,
@@ -133,13 +133,13 @@ static mut ARGINFO_GET_RAW_DECOMPOSITION: [zend_internal_arg_info; 3] = [
         MAY_BE_LONG,
         b"Normalizer::FORM_C\0".as_ptr() as *const ::core::ffi::c_char,
     ),
-];
+]);
 
 static mut CLASS_NORMALIZER_METHODS: [zend_function_entry; 4] = [
     zend_function_entry {
         fname: b"normalize\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_normalizer_normalize),
-        arg_info: &raw const ARGINFO_NORMALIZE as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_NORMALIZE.0 as *const zend_internal_arg_info,
         num_args: 2,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -148,7 +148,7 @@ static mut CLASS_NORMALIZER_METHODS: [zend_function_entry; 4] = [
     zend_function_entry {
         fname: b"isNormalized\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_normalizer_is_normalized),
-        arg_info: &raw const ARGINFO_IS_NORMALIZED as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_IS_NORMALIZED.0 as *const zend_internal_arg_info,
         num_args: 2,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -157,7 +157,7 @@ static mut CLASS_NORMALIZER_METHODS: [zend_function_entry; 4] = [
     zend_function_entry {
         fname: b"getRawDecomposition\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_normalizer_get_raw_decomposition),
-        arg_info: &raw const ARGINFO_GET_RAW_DECOMPOSITION as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GET_RAW_DECOMPOSITION.0 as *const zend_internal_arg_info,
         num_args: 2,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),

@@ -83,105 +83,105 @@ const fn arg_info(
     }
 }
 
-static mut ARGINFO_GETDEFAULT: [zend_internal_arg_info; 1] = [
+static ARGINFO_GETDEFAULT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
     arg_info(0usize as *const ::core::ffi::c_char, MAY_BE_STRING | TENTATIVE, ::core::ptr::null()),
-];
-static mut ARGINFO_SETDEFAULT: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_SETDEFAULT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_TRUE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_GETPRIMARYLANGUAGE: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_GETPRIMARYLANGUAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_GETSCRIPT: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_GETSCRIPT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_GETREGION: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_GETREGION: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_GETKEYWORDS: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_GETKEYWORDS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_ARRAY | MAY_BE_FALSE | MAY_BE_NULL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_GETDISPLAYSCRIPT: [zend_internal_arg_info; 3] = [
+]);
+static ARGINFO_GETDISPLAYSCRIPT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-static mut ARGINFO_GETDISPLAYREGION: [zend_internal_arg_info; 3] = [
+]);
+static ARGINFO_GETDISPLAYREGION: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-static mut ARGINFO_GETDISPLAYNAME: [zend_internal_arg_info; 3] = [
+]);
+static ARGINFO_GETDISPLAYNAME: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-static mut ARGINFO_GETDISPLAYLANGUAGE: [zend_internal_arg_info; 3] = [
+]);
+static ARGINFO_GETDISPLAYLANGUAGE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-static mut ARGINFO_GETDISPLAYVARIANT: [zend_internal_arg_info; 3] = [
+]);
+static ARGINFO_GETDISPLAYVARIANT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"displayLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-static mut ARGINFO_COMPOSELOCALE: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_COMPOSELOCALE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"subtags\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY, ::core::ptr::null()),
-];
-static mut ARGINFO_PARSELOCALE: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_PARSELOCALE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_ARRAY | MAY_BE_NULL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_GETALLVARIANTS: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_GETALLVARIANTS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_ARRAY | MAY_BE_NULL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_FILTERMATCHES: [zend_internal_arg_info; 4] = [
+]);
+static ARGINFO_FILTERMATCHES: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE | MAY_BE_NULL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"languageTag\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"canonicalize\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE, b"false\0".as_ptr() as *const ::core::ffi::c_char),
-];
-static mut ARGINFO_LOOKUP: [zend_internal_arg_info; 5] = [
+]);
+static ARGINFO_LOOKUP: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"languageTag\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_ARRAY, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
     arg_info(b"canonicalize\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE, b"false\0".as_ptr() as *const ::core::ffi::c_char),
     arg_info(b"defaultLocale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL, b"null\0".as_ptr() as *const ::core::ffi::c_char),
-];
-static mut ARGINFO_CANONICALIZE: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_CANONICALIZE: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_NULL | TENTATIVE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_ACCEPTFROMHTTP: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_ACCEPTFROMHTTP: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE, ::core::ptr::null()),
     arg_info(b"header\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_ISRIGHTTOLEFT: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_ISRIGHTTOLEFT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_FALSE | MAY_BE_TRUE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_ADDLIKELYSUBTAGS: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_ADDLIKELYSUBTAGS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
-static mut ARGINFO_MINIMIZESUBTAGS: [zend_internal_arg_info; 2] = [
+]);
+static ARGINFO_MINIMIZESUBTAGS: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
     arg_info(1usize as *const ::core::ffi::c_char, MAY_BE_STRING | MAY_BE_FALSE, ::core::ptr::null()),
     arg_info(b"locale\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
-];
+]);
 
 static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getDefault\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_default),
-        arg_info: &raw const ARGINFO_GETDEFAULT as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETDEFAULT.0 as *const zend_internal_arg_info,
         num_args: 0,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -190,7 +190,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"setDefault\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_set_default),
-        arg_info: &raw const ARGINFO_SETDEFAULT as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_SETDEFAULT.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -199,7 +199,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getPrimaryLanguage\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_primary_language),
-        arg_info: &raw const ARGINFO_GETPRIMARYLANGUAGE as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETPRIMARYLANGUAGE.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -208,7 +208,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getScript\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_script),
-        arg_info: &raw const ARGINFO_GETSCRIPT as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETSCRIPT.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -217,7 +217,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getRegion\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_region),
-        arg_info: &raw const ARGINFO_GETREGION as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETREGION.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -226,7 +226,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getKeywords\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_keywords),
-        arg_info: &raw const ARGINFO_GETKEYWORDS as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETKEYWORDS.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -235,7 +235,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getDisplayScript\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_display_script),
-        arg_info: &raw const ARGINFO_GETDISPLAYSCRIPT as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETDISPLAYSCRIPT.0 as *const zend_internal_arg_info,
         num_args: 2,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -244,7 +244,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getDisplayRegion\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_display_region),
-        arg_info: &raw const ARGINFO_GETDISPLAYREGION as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETDISPLAYREGION.0 as *const zend_internal_arg_info,
         num_args: 2,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -253,7 +253,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getDisplayName\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_display_name),
-        arg_info: &raw const ARGINFO_GETDISPLAYNAME as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETDISPLAYNAME.0 as *const zend_internal_arg_info,
         num_args: 2,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -262,7 +262,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getDisplayLanguage\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_display_language),
-        arg_info: &raw const ARGINFO_GETDISPLAYLANGUAGE as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETDISPLAYLANGUAGE.0 as *const zend_internal_arg_info,
         num_args: 2,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -271,7 +271,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getDisplayVariant\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_display_variant),
-        arg_info: &raw const ARGINFO_GETDISPLAYVARIANT as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETDISPLAYVARIANT.0 as *const zend_internal_arg_info,
         num_args: 2,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -280,7 +280,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"composeLocale\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_compose),
-        arg_info: &raw const ARGINFO_COMPOSELOCALE as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_COMPOSELOCALE.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -289,7 +289,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"parseLocale\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_parse),
-        arg_info: &raw const ARGINFO_PARSELOCALE as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_PARSELOCALE.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -298,7 +298,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"getAllVariants\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_get_all_variants),
-        arg_info: &raw const ARGINFO_GETALLVARIANTS as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_GETALLVARIANTS.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -307,7 +307,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"filterMatches\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_filter_matches),
-        arg_info: &raw const ARGINFO_FILTERMATCHES as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_FILTERMATCHES.0 as *const zend_internal_arg_info,
         num_args: 3,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -316,7 +316,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"lookup\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_lookup),
-        arg_info: &raw const ARGINFO_LOOKUP as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_LOOKUP.0 as *const zend_internal_arg_info,
         num_args: 4,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -325,7 +325,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"canonicalize\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_canonicalize),
-        arg_info: &raw const ARGINFO_CANONICALIZE as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_CANONICALIZE.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -334,7 +334,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"acceptFromHttp\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_accept_from_http),
-        arg_info: &raw const ARGINFO_ACCEPTFROMHTTP as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_ACCEPTFROMHTTP.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -343,7 +343,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"isRightToLeft\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_is_right_to_left),
-        arg_info: &raw const ARGINFO_ISRIGHTTOLEFT as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_ISRIGHTTOLEFT.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -352,7 +352,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"addLikelySubtags\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_add_likely_subtags),
-        arg_info: &raw const ARGINFO_ADDLIKELYSUBTAGS as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_ADDLIKELYSUBTAGS.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
@@ -361,7 +361,7 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     zend_function_entry {
         fname: b"minimizeSubtags\0".as_ptr() as *const ::core::ffi::c_char,
         handler: Some(zif_locale_minimize_subtags),
-        arg_info: &raw const ARGINFO_MINIMIZESUBTAGS as *const zend_internal_arg_info,
+        arg_info: &raw const ARGINFO_MINIMIZESUBTAGS.0 as *const zend_internal_arg_info,
         num_args: 1,
         flags: ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
         frameless_function_infos: ::core::ptr::null(),
