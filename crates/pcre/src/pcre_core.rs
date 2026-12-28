@@ -107,6 +107,24 @@ pub fn modifier_options(c: i32) -> Option<(u32, u32)> {
     })
 }
 
+
+/// NUL-terminated error message for a php_pcre_error_code
+/// (adapter returns the byte pointer as *const c_char).
+/// Codes 2/3 (backtrack/recursion) sort after 4/5 upstream;
+/// unknown codes fall through to "Unknown error".
+pub fn error_msg(error_code: u32) -> &'static [u8] {
+    match error_code {
+        0 => b"No error\0",
+        1 => b"Internal error\0",
+        4 => b"Malformed UTF-8 characters, possibly incorrectly encoded\0",
+        5 => b"The offset did not correspond to the beginning of a valid UTF-8 code point\0",
+        2 => b"Backtrack limit exhausted\0",
+        3 => b"Recursion limit exhausted\0",
+        6 => b"JIT stack limit exhausted\0",
+        _ => b"Unknown error\0",
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -148,5 +166,9 @@ mod tests {
         assert_eq!(modifier_options(b'e' as i32), None);
         assert_eq!(modifier_options(0), None);
         assert_eq!(modifier_options(-1), None);
+        assert_eq!(error_msg(0), b"No error\0");
+        assert_eq!(error_msg(2), b"Backtrack limit exhausted\0");
+        assert_eq!(error_msg(6), b"JIT stack limit exhausted\0");
+        assert_eq!(error_msg(7), b"Unknown error\0");
     }
 }

@@ -1149,28 +1149,8 @@ unsafe fn pcre_handle_exec_error(mut pcre_code: ::core::ffi::c_int) {
 extern "C" fn php_pcre_get_error_msg(
     mut error_code: php_pcre_error_code,
 ) -> *const ::core::ffi::c_char {
-    match error_code as ::core::ffi::c_uint {
-        0 => return b"No error\0" as *const u8 as *const ::core::ffi::c_char,
-        1 => return b"Internal error\0" as *const u8 as *const ::core::ffi::c_char,
-        4 => {
-            return b"Malformed UTF-8 characters, possibly incorrectly encoded\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        5 => {
-            return b"The offset did not correspond to the beginning of a valid UTF-8 code point\0"
-                as *const u8 as *const ::core::ffi::c_char;
-        }
-        2 => {
-            return b"Backtrack limit exhausted\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        3 => {
-            return b"Recursion limit exhausted\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        6 => {
-            return b"JIT stack limit exhausted\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        _ => return b"Unknown error\0" as *const u8 as *const ::core::ffi::c_char,
-    };
+    return crate::pcre_core::error_msg(error_code as ::core::ffi::c_uint).as_ptr()
+        as *const ::core::ffi::c_char;
 }
 unsafe extern "C" fn php_free_pcre_cache(mut data: *mut zval) {
     let mut pce: *mut pcre_cache_entry = (*data).value.ptr as *mut pcre_cache_entry;
