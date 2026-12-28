@@ -10,3 +10,4 @@
 //! stay small.
 
 pub mod ext_iconv_iconv;
+pub mod iconv_core;

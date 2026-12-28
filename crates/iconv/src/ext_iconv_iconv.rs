@@ -1367,24 +1367,10 @@ unsafe fn _php_iconv_appendc(
     return _php_iconv_appendl(d, &raw const c, 1 as size_t, cd);
 }
 unsafe fn _php_check_ignore(mut charset: *const ::core::ffi::c_char) -> bool {
-    let mut clen: size_t = strlen(charset);
-    if clen >= 9 as size_t
-        && strcmp(
-            b"//IGNORE\0" as *const u8 as *const ::core::ffi::c_char,
-            charset.offset(clen as isize).offset(-(8 as ::core::ffi::c_int as isize)),
-        ) == 0 as ::core::ffi::c_int
-    {
-        return true_0 != 0;
-    }
-    if clen >= 19 as size_t
-        && strcmp(
-            b"//IGNORE//TRANSLIT\0" as *const u8 as *const ::core::ffi::c_char,
-            charset.offset(clen as isize).offset(-(18 as ::core::ffi::c_int as isize)),
-        ) == 0 as ::core::ffi::c_int
-    {
-        return true_0 != 0;
-    }
-    return false_0 != 0;
+    return crate::iconv_core::check_ignore(::core::slice::from_raw_parts(
+        charset as *const u8,
+        strlen(charset),
+    ));
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_iconv_string(
@@ -4412,32 +4398,14 @@ pub unsafe extern "C" fn zif_iconv_set_encoding(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*type_0).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*type_0).val as *mut ::core::ffi::c_char,
-            (*type_0).len,
-            b"input_encoding\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
+    if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 1
     {
         name = zend_string_init(
             b"iconv.input_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"iconv.input_encoding\0" as *const u8 as *const ::core::ffi::c_char),
             false,
         ) as *mut zend_string;
-    } else if (*type_0).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*type_0).val as *mut ::core::ffi::c_char,
-            (*type_0).len,
-            b"output_encoding\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
+    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 2
     {
         name = zend_string_init(
             b"iconv.output_encoding\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4446,16 +4414,7 @@ pub unsafe extern "C" fn zif_iconv_set_encoding(
             ),
             false,
         ) as *mut zend_string;
-    } else if (*type_0).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*type_0).val as *mut ::core::ffi::c_char,
-            (*type_0).len,
-            b"internal_encoding\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
+    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 3
     {
         name = zend_string_init(
             b"iconv.internal_encoding\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4493,16 +4452,7 @@ pub unsafe extern "C" fn zif_iconv_get_encoding(
         return;
     }
     if php_zend_type_core::ptr_is_absent(type_0.is_null())
-        || (*type_0).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*type_0).val as *mut ::core::ffi::c_char,
-                (*type_0).len,
-                b"all\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
+        || crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 0
     {
         let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -4531,16 +4481,7 @@ pub unsafe extern "C" fn zif_iconv_get_encoding(
             b"internal_encoding\0" as *const u8 as *const ::core::ffi::c_char,
             get_internal_encoding(),
         );
-    } else if (*type_0).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*type_0).val as *mut ::core::ffi::c_char,
-            (*type_0).len,
-            b"input_encoding\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
+    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 1
     {
         let mut _s: *const ::core::ffi::c_char = get_input_encoding();
         let mut __z_0: *mut zval = return_value;
@@ -4551,16 +4492,7 @@ pub unsafe extern "C" fn zif_iconv_get_encoding(
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    } else if (*type_0).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*type_0).val as *mut ::core::ffi::c_char,
-            (*type_0).len,
-            b"output_encoding\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
+    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 2
     {
         let mut _s_0: *const ::core::ffi::c_char = get_output_encoding();
         let mut __z_1: *mut zval = return_value;
@@ -4571,16 +4503,7 @@ pub unsafe extern "C" fn zif_iconv_get_encoding(
         ) as *mut zend_string;
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
-    } else if (*type_0).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
-            .wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*type_0).val as *mut ::core::ffi::c_char,
-            (*type_0).len,
-            b"internal_encoding\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
+    } else if crate::iconv_core::encoding_kind(::core::slice::from_raw_parts(&raw const (*type_0).val as *const u8, (*type_0).len)) == 3
     {
         let mut _s_1: *const ::core::ffi::c_char = get_internal_encoding();
         let mut __z_2: *mut zval = return_value;
