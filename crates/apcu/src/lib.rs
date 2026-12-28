@@ -22,6 +22,7 @@
 //! MINIT per request with the once-only shm setup guarded inside
 //! zm_startup_apcu (see ext_apcu_php_apc.rs).
 
+pub mod apcu_core;
 pub mod valist;
 pub mod ext_apcu_apc;
 pub mod ext_apcu_apc_lock;

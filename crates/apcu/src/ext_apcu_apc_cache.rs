@@ -675,16 +675,19 @@ unsafe fn apc_cache_entry_hard_expired(
     mut entry: *mut apc_cache_entry_t,
     mut t: time_t,
 ) -> zend_bool {
-    return php_zend_type_core::value_is_nonzero((*entry).ttl)
-        && (((*entry).ctime as zend_long + (*entry).ttl) as time_t) < t;
+    return crate::apcu_core::hard_expired((*entry).ttl, (*entry).ctime as zend_long, t);
 }
 unsafe fn apc_cache_entry_soft_expired(
     mut cache: *mut apc_cache_t,
     mut entry: *mut apc_cache_entry_t,
     mut t: time_t,
 ) -> zend_bool {
-    return php_zend_type_core::value_is_zero((*entry).ttl) && php_zend_type_core::value_is_nonzero((*cache).ttl)
-        && (((*entry).atime as zend_long + (*cache).ttl) as time_t) < t;
+    return crate::apcu_core::soft_expired(
+        (*entry).ttl,
+        (*cache).ttl,
+        (*entry).atime as zend_long,
+        t,
+    );
 }
 unsafe fn apc_cache_entry_expired(
     mut cache: *mut apc_cache_t,
