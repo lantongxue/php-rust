@@ -207,7 +207,7 @@ static mut MESSAGEFORMATTER_HANDLERS: zend_object_handlers = zend_object_handler
 unsafe fn msg_fetch(object: *mut zval) -> *mut msg_object_layout {
     ((*object).value.ptr as *mut u8).sub(MSG_OBJECT_ZO_OFFSET) as *mut msg_object_layout
 }
-unsafe fn msg_as_intl(mfo: *mut msg_object_layout) -> *mut intl_object_layout {
+fn msg_as_intl(mfo: *mut msg_object_layout) -> *mut intl_object_layout {
     mfo as *mut intl_object_layout
 }
 unsafe fn msg_err_ptr(mfo: *mut msg_object_layout) -> *mut intl_error_layout {

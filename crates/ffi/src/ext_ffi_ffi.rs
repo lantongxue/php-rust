@@ -6094,7 +6094,7 @@ unsafe extern "C" fn zend_ffi_ctype_compare_objects(
     );
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zend_ffi_ctype_get_debug_info(
+extern "C" fn zend_ffi_ctype_get_debug_info(
     mut obj: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -15704,7 +15704,7 @@ unsafe extern "C" fn zend_fake_unset_property(
 ) {
     zend_bad_array_access((*obj).ce as *mut zend_class_entry);
 }
-unsafe extern "C" fn zend_fake_get_property_ptr_ptr(
+extern "C" fn zend_fake_get_property_ptr_ptr(
     mut obj: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -15726,7 +15726,7 @@ unsafe extern "C" fn zend_fake_get_method(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn zend_fake_get_properties(
+extern "C" fn zend_fake_get_properties(
     mut obj: *mut zend_object,
 ) -> *mut HashTable {
     return &raw const zend_empty_array as *mut HashTable;

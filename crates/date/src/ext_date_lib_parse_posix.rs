@@ -432,12 +432,12 @@ unsafe extern "C" fn calc_transition(
     }
     return 0 as timelib_sll;
 }
-unsafe extern "C" fn count_leap_years(mut y: timelib_sll) -> timelib_sll {
+extern "C" fn count_leap_years(mut y: timelib_sll) -> timelib_sll {
     y -= 1;
     return y / 4 as timelib_sll - y / 100 as timelib_sll + y / 400 as timelib_sll;
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_ts_at_start_of_year(mut year: timelib_sll) -> timelib_sll {
+pub extern "C" fn timelib_ts_at_start_of_year(mut year: timelib_sll) -> timelib_sll {
     let mut epoch_leap_years: timelib_sll = count_leap_years(1970 as timelib_sll);
     let mut current_leap_years: timelib_sll = count_leap_years(year);
     return SECS_PER_DAY as timelib_sll

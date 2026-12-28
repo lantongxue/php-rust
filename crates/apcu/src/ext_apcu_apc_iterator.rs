@@ -2243,7 +2243,7 @@ pub unsafe extern "C" fn apc_iterator_init(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_iterator_shutdown(
+pub extern "C" fn apc_iterator_shutdown(
     mut module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;

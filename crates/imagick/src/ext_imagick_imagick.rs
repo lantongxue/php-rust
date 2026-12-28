@@ -4063,7 +4063,7 @@ pub static mut imagick_module_entry: zend_module_entry = {
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn get_module_imagick() -> *mut zend_module_entry {
+pub extern "C" fn get_module_imagick() -> *mut zend_module_entry {
     return &raw mut imagick_module_entry;
 }
 pub const MagickLibVersion: ::core::ffi::c_int = 0x69c as ::core::ffi::c_int;

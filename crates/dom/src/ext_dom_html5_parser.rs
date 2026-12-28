@@ -1146,7 +1146,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_work_list_item_push(
     (*item).in_template = in_template;
     return true_0 != 0;
 }
-unsafe extern "C" fn sanitize_line_nr(mut line: size_t) -> ::core::ffi::c_ushort {
+extern "C" fn sanitize_line_nr(mut line: size_t) -> ::core::ffi::c_ushort {
     if line > USHRT_MAX as size_t {
         return USHRT_MAX as ::core::ffi::c_ushort;
     }
@@ -1797,7 +1797,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
     }
     *error_index_offset_tree = index;
 }
-unsafe extern "C" fn dom_translate_quirks_mode(
+extern "C" fn dom_translate_quirks_mode(
     mut quirks_mode: lxb_dom_document_cmode_t,
 ) -> php_libxml_quirks_mode {
     match quirks_mode as ::core::ffi::c_uint {

@@ -663,11 +663,11 @@ pub unsafe extern "C" fn dba_nextkey_db1(mut info: *mut dba_info) -> *mut zend_s
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_optimize_db1(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_optimize_db1(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_sync_db1(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_sync_db1(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]

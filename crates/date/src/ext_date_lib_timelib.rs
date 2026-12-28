@@ -351,7 +351,7 @@ pub unsafe extern "C" fn timelib_hmsf_to_decimal_hour(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_hms_to_seconds(
+pub extern "C" fn timelib_hms_to_seconds(
     mut h: timelib_sll,
     mut m: timelib_sll,
     mut s: timelib_sll,

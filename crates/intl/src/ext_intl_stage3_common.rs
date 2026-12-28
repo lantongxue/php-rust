@@ -373,7 +373,7 @@ pub unsafe fn retval_double(rv: *mut zval, v: f64) {
     (*rv).value.lval = v.to_bits() as i64;
     (*rv).u1 = IS_DOUBLE;
 }
-pub unsafe fn zval_double(v: f64) -> zval {
+pub fn zval_double(v: f64) -> zval {
     zval {
         value: zend_value {
             lval: v.to_bits() as i64,
@@ -382,7 +382,7 @@ pub unsafe fn zval_double(v: f64) -> zval {
         u2: 0,
     }
 }
-pub unsafe fn zval_long(v: i64) -> zval {
+pub fn zval_long(v: i64) -> zval {
     zval {
         value: zend_value { lval: v },
         u1: IS_LONG,

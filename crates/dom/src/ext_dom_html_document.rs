@@ -1280,7 +1280,7 @@ unsafe extern "C" fn dom_decoding_encoding_ctx_init(
         LXB_ENCODING_REPLACEMENT_BUFFER_LEN as size_t,
     );
 }
-unsafe extern "C" fn dom_lexbor_tokenizer_error_code_to_string(
+extern "C" fn dom_lexbor_tokenizer_error_code_to_string(
     mut id: lxb_html_tokenizer_error_id_t,
 ) -> *const ::core::ffi::c_char {
     match id as ::core::ffi::c_uint {
@@ -1453,7 +1453,7 @@ unsafe extern "C" fn dom_lexbor_tokenizer_error_code_to_string(
         _ => return b"unknown error\0" as *const u8 as *const ::core::ffi::c_char,
     };
 }
-unsafe extern "C" fn dom_lexbor_tree_error_code_to_string(
+extern "C" fn dom_lexbor_tree_error_code_to_string(
     mut id: lxb_html_tree_error_id_t,
 ) -> *const ::core::ffi::c_char {
     match id as ::core::ffi::c_uint {
@@ -1596,7 +1596,7 @@ unsafe extern "C" fn dom_lexbor_tree_error_code_to_string(
         _ => return b"unknown error\0" as *const u8 as *const ::core::ffi::c_char,
     };
 }
-unsafe extern "C" fn dom_lexbor_libxml2_bridge_status_code_to_string(
+extern "C" fn dom_lexbor_libxml2_bridge_status_code_to_string(
     mut status: lexbor_libxml2_bridge_status,
 ) -> *const ::core::ffi::c_char {
     match status as ::core::ffi::c_uint {

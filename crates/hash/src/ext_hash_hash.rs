@@ -1076,7 +1076,7 @@ pub unsafe extern "C" fn php_hash_copy(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn align_to(mut pos: size_t, mut alignment: size_t) -> size_t {
+extern "C" fn align_to(mut pos: size_t, mut alignment: size_t) -> size_t {
     let mut offset: size_t = pos & alignment.wrapping_sub(1 as size_t);
     return pos.wrapping_add(
         (if php_zend_type_core::value_is_nonzero(offset) {

@@ -11873,7 +11873,7 @@ pub unsafe extern "C" fn timelib_timezone_id_from_abbr(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_timezone_abbreviations_list() -> *const timelib_tz_lookup_table {
+pub extern "C" fn timelib_timezone_abbreviations_list() -> *const timelib_tz_lookup_table {
     return &raw const timelib_timezone_lookup as *const timelib_tz_lookup_table;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

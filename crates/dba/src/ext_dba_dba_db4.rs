@@ -2185,7 +2185,7 @@ pub unsafe extern "C" fn dba_nextkey_db4(mut info: *mut dba_info) -> *mut zend_s
     return key;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_optimize_db4(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_optimize_db4(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]

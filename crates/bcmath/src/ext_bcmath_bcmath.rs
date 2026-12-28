@@ -4060,7 +4060,7 @@ unsafe extern "C" fn bcmath_number_read_property(
     return zend_std_read_property(obj, name, type_0, cache_slot, rv as *mut zval)
         as *mut zval;
 }
-unsafe extern "C" fn bcmath_number_get_property_ptr_ptr(
+extern "C" fn bcmath_number_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,

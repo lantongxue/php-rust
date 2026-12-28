@@ -624,7 +624,7 @@ pub unsafe extern "C" fn dba_exists_cdb(
     return FAILURE;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_delete_cdb(
+pub extern "C" fn dba_delete_cdb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -759,11 +759,11 @@ pub unsafe extern "C" fn dba_nextkey_cdb(mut info: *mut dba_info) -> *mut zend_s
     return key;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_optimize_cdb(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_optimize_cdb(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_sync_cdb(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_sync_cdb(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]

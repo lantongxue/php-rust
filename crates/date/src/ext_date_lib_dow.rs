@@ -29,7 +29,7 @@ static mut m_table_leap: [::core::ffi::c_int; 13] = [
     3 as ::core::ffi::c_int,
     5 as ::core::ffi::c_int,
 ];
-unsafe extern "C" fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> timelib_sll {
+extern "C" fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> timelib_sll {
     let mut tmp: timelib_sll = 0;
     tmp = x % y;
     if php_zend_type_core::value_is_negative(tmp) {
@@ -37,7 +37,7 @@ unsafe extern "C" fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> tim
     }
     return tmp;
 }
-unsafe extern "C" fn century_value(mut j: timelib_sll) -> timelib_sll {
+extern "C" fn century_value(mut j: timelib_sll) -> timelib_sll {
     return 6 as timelib_sll - positive_mod(j, 4 as timelib_sll) * 2 as timelib_sll;
 }
 unsafe extern "C" fn timelib_day_of_week_ex(
@@ -327,7 +327,7 @@ pub unsafe extern "C" fn timelib_date_from_isodate(
     *d = daynr;
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_valid_time(
+pub extern "C" fn timelib_valid_time(
     mut h: timelib_sll,
     mut i: timelib_sll,
     mut s: timelib_sll,

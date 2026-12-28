@@ -3460,7 +3460,7 @@ pub static mut apcu_module_entry: zend_module_entry = {
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn get_module_apcu() -> *mut zend_module_entry {
+pub extern "C" fn get_module_apcu() -> *mut zend_module_entry {
     return &raw mut apcu_module_entry;
 }
 use php_zend_helpers::smart_str_falloc;

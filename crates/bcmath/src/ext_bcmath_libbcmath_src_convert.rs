@@ -303,7 +303,7 @@ static mut LUT: [::core::ffi::c_uchar; 100] = [
         as ::core::ffi::c_uchar,
 ];
 #[inline]
-unsafe extern "C" fn bc_expand_lut(
+extern "C" fn bc_expand_lut(
     mut c: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_ushort {
     return (c as ::core::ffi::c_int & 0xf as ::core::ffi::c_int

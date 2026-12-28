@@ -6930,7 +6930,7 @@ pub unsafe extern "C" fn zif_gmp_random_range(
     );
     __gmpz_add(gmpnum_result, gmpnum_result as mpz_srcptr, gmpnum_min as mpz_srcptr);
 }
-unsafe extern "C" fn gmp_is_bit_index_valid(mut index: zend_long) -> bool {
+extern "C" fn gmp_is_bit_index_valid(mut index: zend_long) -> bool {
     return php_zend_type_core::value_is_nonnegative(index)
         && (index / GMP_NUMB_BITS as zend_long) < INT_MAX as zend_long;
 }

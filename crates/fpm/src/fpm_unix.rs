@@ -460,7 +460,7 @@ pub unsafe extern "C" fn fpm_unix_set_socket_permissions(
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_unix_free_socket_permissions(
+pub extern "C" fn fpm_unix_free_socket_permissions(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;

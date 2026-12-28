@@ -999,7 +999,7 @@ pub unsafe extern "C" fn dba_nextkey_lmdb(mut info: *mut dba_info) -> *mut zend_
     return ret;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_optimize_lmdb(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_optimize_lmdb(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]

@@ -131,14 +131,14 @@ pub const TIMELIB_ERROR_EMPTY_POSIX_STRING: ::core::ffi::c_int = 0x9 as ::core::
 pub const TIMELIB_TZINFO_PHP: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const TIMELIB_TZINFO_ZONEINFO: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn timelib_conv_int_unsigned(mut value: uint32_t) -> uint32_t {
+extern "C" fn timelib_conv_int_unsigned(mut value: uint32_t) -> uint32_t {
     return ((value & 0xff as uint32_t) << 24 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff00 as uint32_t) << 8 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff0000 as uint32_t) >> 8 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff000000 as uint32_t) >> 24 as ::core::ffi::c_int);
 }
 #[inline]
-unsafe extern "C" fn timelib_conv_int64_unsigned(mut value: uint64_t) -> uint64_t {
+extern "C" fn timelib_conv_int64_unsigned(mut value: uint64_t) -> uint64_t {
     return ((value & 0xff as uint64_t) << 56 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff00 as uint64_t) << 40 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff0000 as uint64_t) << 24 as ::core::ffi::c_int)
@@ -2746,7 +2746,7 @@ unsafe extern "C" fn seek_to_tz_position(
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_builtin_db() -> *const timelib_tzdb {
+pub extern "C" fn timelib_builtin_db() -> *const timelib_tzdb {
     return &raw const timezonedb_builtin;
 }
 #[no_mangle]

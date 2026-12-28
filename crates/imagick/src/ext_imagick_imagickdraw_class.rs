@@ -1839,7 +1839,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextInterlineSpacing(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zim_ImagickDraw___construct(
+pub extern "C" fn zim_ImagickDraw___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {}

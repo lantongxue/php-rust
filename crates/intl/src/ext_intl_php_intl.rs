@@ -1583,7 +1583,7 @@ pub unsafe extern "C" fn zm_shutdown_intl(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zm_activate_intl(
+pub extern "C" fn zm_activate_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

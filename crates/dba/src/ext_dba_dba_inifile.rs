@@ -572,11 +572,11 @@ pub unsafe extern "C" fn dba_nextkey_inifile(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_optimize_inifile(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_optimize_inifile(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_sync_inifile(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_sync_inifile(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]

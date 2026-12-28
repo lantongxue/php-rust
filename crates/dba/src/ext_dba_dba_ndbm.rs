@@ -484,11 +484,11 @@ pub unsafe extern "C" fn dba_nextkey_ndbm(mut info: *mut dba_info) -> *mut zend_
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_optimize_ndbm(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_optimize_ndbm(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_sync_ndbm(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_sync_ndbm(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]

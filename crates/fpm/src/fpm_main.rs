@@ -2732,7 +2732,7 @@ unsafe extern "C" fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn sapi_cgi_activate() -> ::core::ffi::c_int {
+extern "C" fn sapi_cgi_activate() -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe extern "C" fn sapi_cgi_deactivate() -> ::core::ffi::c_int {

@@ -369,7 +369,7 @@ pub const PHP_STREAM_OPTION_TRUNCATE_API: ::core::ffi::c_int = 10 as ::core::ffi
 pub const PHP_STREAM_TRUNCATE_SUPPORTED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_STREAM_OPTION_RETURN_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn inifile_version() -> *const ::core::ffi::c_char {
+pub extern "C" fn inifile_version() -> *const ::core::ffi::c_char {
     return b"1.0, $Id: 4dc687ea6681ffc42006a5fa64ac97f828c52ce1 $\0" as *const u8
         as *const ::core::ffi::c_char;
 }

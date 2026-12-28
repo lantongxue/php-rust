@@ -836,7 +836,7 @@ unsafe extern "C" fn bevent_event_cb(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn is_valid_ssl_state(mut state: zend_long) -> zend_bool {
+extern "C" fn is_valid_ssl_state(mut state: zend_long) -> zend_bool {
     return state == BUFFEREVENT_SSL_OPEN as ::core::ffi::c_int as zend_long
         || state == BUFFEREVENT_SSL_CONNECTING as ::core::ffi::c_int as zend_long
         || state == BUFFEREVENT_SSL_ACCEPTING as ::core::ffi::c_int as zend_long;

@@ -676,7 +676,7 @@ pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c
     return _php_stream_flush((*c).fp, 0 as ::core::ffi::c_int);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdb_make_version() -> *const ::core::ffi::c_char {
+pub extern "C" fn cdb_make_version() -> *const ::core::ffi::c_char {
     return b"0.75, $Id: 570e3625b0cea5c29455cecf40fdfd491c0eb3c6 $\0" as *const u8
         as *const ::core::ffi::c_char;
 }

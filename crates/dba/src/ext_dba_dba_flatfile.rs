@@ -578,11 +578,11 @@ pub unsafe extern "C" fn dba_nextkey_flatfile(
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_optimize_flatfile(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_optimize_flatfile(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_sync_flatfile(mut info: *mut dba_info) -> zend_result {
+pub extern "C" fn dba_sync_flatfile(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]

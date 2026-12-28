@@ -382,7 +382,7 @@ unsafe extern "C" fn apc_persist_compute_offset(
         as *mut ::core::ffi::c_void;
 }
 #[inline]
-unsafe extern "C" fn apc_shr3(mut index: zend_ulong) -> zend_ulong {
+extern "C" fn apc_shr3(mut index: zend_ulong) -> zend_ulong {
     return index >> 3 as ::core::ffi::c_int
         | index << SIZEOF_ZEND_LONG * 8 as ::core::ffi::c_int - 3 as ::core::ffi::c_int;
 }

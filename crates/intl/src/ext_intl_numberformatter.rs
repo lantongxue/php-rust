@@ -754,7 +754,7 @@ pub unsafe extern "C" fn zif_numfmt_parse_currency(
 
 // ---- formatter_attr.c ----
 
-unsafe fn is_int_attribute(attribute: i64) -> bool {
+fn is_int_attribute(attribute: i64) -> bool {
     matches!(attribute, 0..=11 | 13..=19)
 }
 

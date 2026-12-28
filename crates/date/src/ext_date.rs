@@ -1389,7 +1389,7 @@ unsafe extern "C" fn php_period_obj_from_obj(mut obj: *mut zend_object) -> *mut 
 pub const PHP_DATE_INIT_CTOR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_DATE_INIT_FORMAT: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_date_llabs(mut i: int64_t) -> uint64_t {
+extern "C" fn php_date_llabs(mut i: int64_t) -> uint64_t {
     return if php_zend_type_core::value_is_nonnegative(i) {
         i as uint64_t
     } else {
@@ -2224,7 +2224,7 @@ static mut day_short_names: [*const ::core::ffi::c_char; 7] = [
     b"Fri\0" as *const u8 as *const ::core::ffi::c_char,
     b"Sat\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-unsafe extern "C" fn english_suffix(mut number: timelib_sll) -> *const ::core::ffi::c_char {
+extern "C" fn english_suffix(mut number: timelib_sll) -> *const ::core::ffi::c_char {
     if number >= 10 as timelib_sll && number <= 19 as timelib_sll {
         return b"th\0" as *const u8 as *const ::core::ffi::c_char;
     } else {

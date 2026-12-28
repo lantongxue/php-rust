@@ -60,7 +60,7 @@ unsafe extern "C" fn be32dec_128(mut src: *const uint8_t) -> __m128i {
 // (rustc hard error), so the helpers are plain #[target_feature]
 // fns — the call sites are already inside the target-feature fn.
 #[target_feature(enable = "ssse3,sha")]
-unsafe fn shani_rnd4(s: &mut [__m128i; 2], w: __m128i, k: [u32; 4]) {
+fn shani_rnd4(s: &mut [__m128i; 2], w: __m128i, k: [u32; 4]) {
     let mut m: __m128i = _mm_add_epi32(
         w,
         _mm_set_epi32(k[3] as i32, k[2] as i32, k[1] as i32, k[0] as i32),
@@ -71,7 +71,7 @@ unsafe fn shani_rnd4(s: &mut [__m128i; 2], w: __m128i, k: [u32; 4]) {
 }
 
 #[target_feature(enable = "ssse3,sha")]
-unsafe fn shani_msg4(w: &mut [__m128i; 4], i: usize) {
+fn shani_msg4(w: &mut [__m128i; 4], i: usize) {
     let j: usize = i % 4;
     w[j] = _mm_sha256msg1_epu32(w[j], w[(i + 1) % 4]);
     w[j] = _mm_add_epi32(

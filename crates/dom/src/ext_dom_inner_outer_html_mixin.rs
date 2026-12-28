@@ -1479,7 +1479,7 @@ unsafe extern "C" fn dom_html_fragment_lexbor_parse(
     }
     return lxb_html_document_parse_fragment_chunk_end(document);
 }
-unsafe extern "C" fn dom_translate_quirks_mode(
+extern "C" fn dom_translate_quirks_mode(
     mut quirks_mode: php_libxml_quirks_mode,
 ) -> lxb_dom_document_cmode_t {
     match quirks_mode as ::core::ffi::c_uint {

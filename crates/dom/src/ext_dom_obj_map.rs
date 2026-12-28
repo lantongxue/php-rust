@@ -582,7 +582,7 @@ unsafe extern "C" fn dom_map_get_by_class_name_length(
     }
     return count;
 }
-unsafe extern "C" fn dom_map_get_zero_length(
+extern "C" fn dom_map_get_zero_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
     return 0 as zend_long;
@@ -826,7 +826,7 @@ unsafe extern "C" fn dom_map_collection_named_item_elements_iter(
         (*iter).candidate = (*(*iter).candidate).next as xmlNodePtr;
     }
 }
-unsafe extern "C" fn dom_map_collection_named_item_null(
+extern "C" fn dom_map_collection_named_item_null(
     mut map: *mut dom_nnodemap_object,
     mut iter: *mut php_dom_obj_map_collection_iter,
 ) {}
@@ -1171,14 +1171,14 @@ unsafe extern "C" fn dom_map_has_ns_named_item_prop(
 ) -> bool {
     return !dom_map_get_ns_named_item_prop(map, named, ns).is_null();
 }
-unsafe extern "C" fn dom_map_get_ns_named_item_null(
+extern "C" fn dom_map_get_ns_named_item_null(
     mut map: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,
 ) -> xmlNodePtr {
     return ::core::ptr::null_mut::<xmlNode>();
 }
-unsafe extern "C" fn dom_map_has_ns_named_item_null(
+extern "C" fn dom_map_has_ns_named_item_null(
     mut map: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,

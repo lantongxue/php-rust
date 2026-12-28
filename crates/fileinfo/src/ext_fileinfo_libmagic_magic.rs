@@ -1005,7 +1005,7 @@ pub unsafe extern "C" fn magic_setflags(
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn magic_version() -> ::core::ffi::c_int {
+pub extern "C" fn magic_version() -> ::core::ffi::c_int {
     return MAGIC_VERSION;
 }
 #[no_mangle]

@@ -763,7 +763,7 @@ unsafe extern "C" fn get_type(
     }
     return (*p).type_0;
 }
-unsafe extern "C" fn maxoff_t() -> off_t {
+extern "C" fn maxoff_t() -> off_t {
     if ::core::mem::size_of::<off_t>() as usize
         == ::core::mem::size_of::<::core::ffi::c_int>() as usize
     {
@@ -1347,7 +1347,7 @@ unsafe extern "C" fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
     }
     return if php_zend_type_core::value_is_zero(rv) { 1 as size_t } else { rv };
 }
-unsafe extern "C" fn typesize(mut type_0: ::core::ffi::c_int) -> size_t {
+extern "C" fn typesize(mut type_0: ::core::ffi::c_int) -> size_t {
     match type_0 {
         FILE_BYTE => return 1 as size_t,
         FILE_SHORT
@@ -2775,7 +2775,7 @@ unsafe extern "C" fn string_modifier_check(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn get_op(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
+extern "C" fn get_op(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
     match c as ::core::ffi::c_int {
         38 => return FILE_OPAND,
         124 => return FILE_OPOR,
