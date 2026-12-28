@@ -1080,28 +1080,12 @@ unsafe fn port_str_to_zend_long_checked(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_long {
-    while len > 1 as size_t && *str as ::core::ffi::c_int == '0' as i32 {
-        str = str.offset(1);
-        len = len.wrapping_sub(1);
-    }
-    if len > MAX_LENGTH_OF_LONG as size_t {
-        return -(1 as ::core::ffi::c_int) as zend_long;
-    }
-    let mut buf: [::core::ffi::c_char; 21] = [0; 21];
-    *(zend_mempcpy(
-        &raw mut buf as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        str as *const ::core::ffi::c_void,
-        len,
-    ) as *mut ::core::ffi::c_char) = 0 as ::core::ffi::c_char;
-    let mut result: zend_ulong = strtoull(
-        &raw mut buf as *mut ::core::ffi::c_char,
-        ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
-        10 as ::core::ffi::c_int,
-    ) as zend_ulong;
-    if result > ZEND_LONG_MAX as zend_ulong {
-        return -(1 as ::core::ffi::c_int) as zend_long;
-    }
-    return result as zend_long;
+    let text: &[u8] = if len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(str as *const u8, len)
+    };
+    return crate::uri_core::port_str_to_long_checked(text);
 }
 unsafe extern "C" fn php_uri_parser_rfc3986_port_read(
     mut uri: *mut ::core::ffi::c_void,

@@ -14,3 +14,4 @@ pub mod ext_uri_php_uri_common;
 pub mod ext_uri_uri_parser_php_parse_url;
 pub mod ext_uri_uri_parser_rfc3986;
 pub mod ext_uri_uri_parser_whatwg;
+pub mod uri_core;
