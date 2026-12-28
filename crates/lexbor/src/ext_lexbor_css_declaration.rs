@@ -47,13 +47,7 @@ pub type uintptr_t = usize;
 pub type lxb_codepoint_t = uint32_t;
 pub type lxb_char_t = ::core::ffi::c_uchar;
 pub type lxb_status_t = ::core::ffi::c_uint;
-pub type lexbor_serialize_cb_f = Option<
-    unsafe extern "C" fn(
-        *const lxb_char_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lexbor_serialize_cb_f = php_zend_layout::LexborSerializeCbF<lxb_char_t, lxb_status_t>;
 pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
 pub type lexbor_mem = php_lexbor_layout::LexborMem;

@@ -383,22 +383,8 @@ pub type uconv_t = _uconv_t;
 pub type _uconv_t = php_zend_layout::Uconv<UConverter, UChar>;
 pub type UChar = uint16_t;
 pub type iconv_t = *mut ::core::ffi::c_void;
-pub type xmlCharEncodingOutputFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-        *const ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
-pub type xmlCharEncodingInputFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-        *const ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type xmlCharEncodingOutputFunc = php_zend_layout::XmlCharEncodingOutputFunc;
+pub type xmlCharEncodingInputFunc = php_zend_layout::XmlCharEncodingInputFunc;
 pub type _xmlOutputBuffer = php_xml_layout::Xmloutputbuffer<xmlOutputWriteCallback, xmlOutputCloseCallback, xmlCharEncodingHandlerPtr, xmlBufPtr>;
 pub type xmlOutputCloseCallback = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,

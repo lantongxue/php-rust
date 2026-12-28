@@ -288,7 +288,7 @@ pub struct _xmlNotation {
 }
 pub type xmlNotation = _xmlNotation;
 pub type xmlNotationPtr = *mut xmlNotation;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type libxml_doc_props = _libxml_doc_props;
 pub type php_libxml_cache_tag = php_xml_layout::PhpLibxmlCacheTag;

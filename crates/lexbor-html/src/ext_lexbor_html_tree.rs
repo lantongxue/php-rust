@@ -624,16 +624,8 @@ pub struct lxb_html_tree {
     pub status: lxb_status_t,
     pub ref_count: size_t,
 }
-pub type lxb_html_tree_append_attr_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tree_t,
-        *mut lxb_dom_attr_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
-pub type lxb_html_tree_insertion_mode_f = Option<
-    unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
->;
+pub type lxb_html_tree_append_attr_f = php_zend_layout::LxbHtmlTreeAppendAttrF<lxb_html_tree_t, lxb_dom_attr_t, lxb_status_t>;
+pub type lxb_html_tree_insertion_mode_f = php_zend_layout::LxbHtmlTreeInsertionModeF<lxb_html_tree_t, lxb_html_token_t>;
 pub type lxb_html_token_t = php_lexbor_layout::LxbHtmlToken<lxb_html_token_attr_t>;
 pub type lxb_html_token_type_t = ::core::ffi::c_int;
 pub type lxb_html_token_attr_t = lxb_html_token_attr;

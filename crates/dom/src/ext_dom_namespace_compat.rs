@@ -316,7 +316,7 @@ pub type xmlNode = _xmlNode;
 pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
 pub type xmlNsPtr = *mut xmlNs;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type xmlMallocFunc = Option<
     unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
 >;

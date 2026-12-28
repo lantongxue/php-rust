@@ -762,22 +762,8 @@ pub type uconv_t = _uconv_t;
 pub type _uconv_t = php_zend_layout::Uconv<UConverter, UChar>;
 pub type UChar = uint16_t;
 pub type iconv_t = *mut ::core::ffi::c_void;
-pub type xmlCharEncodingOutputFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-        *const ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
-pub type xmlCharEncodingInputFunc = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-        *const ::core::ffi::c_uchar,
-        *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
+pub type xmlCharEncodingOutputFunc = php_zend_layout::XmlCharEncodingOutputFunc;
+pub type xmlCharEncodingInputFunc = php_zend_layout::XmlCharEncodingInputFunc;
 pub type xmlInputCloseCallback = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
 >;
@@ -920,9 +906,7 @@ pub type xmlValidityErrorFunc = Option<
 pub type xmlParserNodeInfoSeq = _xmlParserNodeInfoSeq;
 pub type _xmlParserNodeInfoSeq = php_xml_layout::Xmlparsernodeinfoseq<xmlParserNodeInfo>;
 pub type _xmlSAXHandler = php_xml_layout::Xmlsaxhandler<internalSubsetSAXFunc, isStandaloneSAXFunc, hasInternalSubsetSAXFunc, hasExternalSubsetSAXFunc, resolveEntitySAXFunc, getEntitySAXFunc, entityDeclSAXFunc, notationDeclSAXFunc, attributeDeclSAXFunc, elementDeclSAXFunc, unparsedEntityDeclSAXFunc, setDocumentLocatorSAXFunc, startDocumentSAXFunc, endDocumentSAXFunc, startElementSAXFunc, endElementSAXFunc, referenceSAXFunc, charactersSAXFunc, ignorableWhitespaceSAXFunc, processingInstructionSAXFunc, commentSAXFunc, warningSAXFunc, errorSAXFunc, fatalErrorSAXFunc, getParameterEntitySAXFunc, cdataBlockSAXFunc, externalSubsetSAXFunc, startElementNsSAX2Func, endElementNsSAX2Func, xmlStructuredErrorFunc>;
-pub type xmlStructuredErrorFunc = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, xmlErrorPtr) -> (),
->;
+pub type xmlStructuredErrorFunc = php_zend_layout::XmlStructuredErrorFunc<xmlErrorPtr>;
 pub type xmlErrorPtr = *mut xmlError;
 pub type endElementNsSAX2Func = Option<
     unsafe extern "C" fn(
@@ -1148,7 +1132,7 @@ pub type xmlDOMWrapAcquireNsFunction = Option<
 pub type xmlDOMWrapCtxtPtr = *mut xmlDOMWrapCtxt;
 pub type xmlDOMWrapCtxt = _xmlDOMWrapCtxt;
 pub type xmlValidCtxtPtr = *mut xmlValidCtxt;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const XML_PARSE_BIG_LINES: C2RustUnnamed_15 = 4194304;
 pub const XML_PARSE_IGNORE_ENC: C2RustUnnamed_15 = 2097152;

@@ -752,7 +752,7 @@ pub struct _xmlAttribute {
 pub type xmlAttribute = _xmlAttribute;
 pub type xmlAttributePtr = *mut xmlAttribute;
 pub type xmlNsPtr = *mut xmlNs;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type libxml_doc_props = _libxml_doc_props;
 pub type php_libxml_cache_tag = php_xml_layout::PhpLibxmlCacheTag;

@@ -22812,3 +22812,25 @@ pub type PhpHashCopyFuncT = Option<unsafe extern "C" fn(*const core::ffi::c_void
 pub type PhpHashFinalFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, *mut core::ffi::c_void) -> ()>;
 pub type PhpHashInitFuncT<HashTable> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut HashTable) -> ()>;
 pub type CompareFuncT = Option<unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void,) -> core::ffi::c_int>;
+
+/// Fn-typedef nominal cluster (round 109): duplicated
+/// callback typedefs, anchored types as parameters.
+pub type ApplyFuncArgT<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut core::ffi::c_void) -> core::ffi::c_int>;
+pub type XmlCharEncodingOutputFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, *mut core::ffi::c_int, *const core::ffi::c_uchar, *mut core::ffi::c_int,) -> core::ffi::c_int>;
+pub type XmlCharEncodingInputFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, *mut core::ffi::c_int, *const core::ffi::c_uchar, *mut core::ffi::c_int,) -> core::ffi::c_int>;
+pub type PhpHashUnserializeFuncT<PhpHashcontextObject, Zval, HashSpecResult> = Option<unsafe extern "C" fn(*mut PhpHashcontextObject, i64, *const Zval) -> HashSpecResult>;
+pub type PhpHashUpdateFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_uchar, usize) -> ()>;
+pub type RsrcDtorFuncT<ZendResource> = Option<unsafe extern "C" fn(*mut ZendResource) -> ()>;
+pub type LexborSerializeCbF<LxbCharT, LxbStatusT> = Option<unsafe extern "C" fn(*const LxbCharT, usize, *mut core::ffi::c_void,) -> LxbStatusT>;
+pub type SwapFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void) -> ()>;
+pub type XmlStructuredErrorFunc<XmlErrorPtr> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, XmlErrorPtr) -> ()>;
+pub type OpArrayPersistFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray, *mut core::ffi::c_void) -> usize>;
+pub type OpArrayPersistCalcFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray) -> usize>;
+pub type OpArrayDtorFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray) -> ()>;
+pub type OpArrayCtorFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray) -> ()>;
+pub type FcallEndHandlerFuncT<ZendExecuteData> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> ()>;
+pub type FcallBeginHandlerFuncT<ZendExecuteData> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> ()>;
+pub type StatementHandlerFuncT<ZendExecuteData> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> ()>;
+pub type OpArrayHandlerFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray) -> ()>;
+pub type MessageHandlerFuncT = Option<unsafe extern "C" fn(core::ffi::c_int, *mut core::ffi::c_void) -> ()>;
+pub type DeactivateFuncT = Option<unsafe extern "C" fn() -> ()>;

@@ -158,13 +158,7 @@ pub struct lxb_html_tree {
     pub status: lxb_status_t,
     pub ref_count: size_t,
 }
-pub type lxb_html_tree_append_attr_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tree_t,
-        *mut lxb_dom_attr_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
+pub type lxb_html_tree_append_attr_f = php_zend_layout::LxbHtmlTreeAppendAttrF<lxb_html_tree_t, lxb_dom_attr_t, lxb_status_t>;
 pub type lxb_dom_attr_t = lxb_dom_attr;
 pub type lxb_dom_attr = php_lexbor_layout::LxbDomAttr<lxb_dom_document_t, php_lexbor_layout::LexborStr, lxb_dom_element_t>;
 pub type lxb_dom_element_t = lxb_dom_element;
@@ -217,9 +211,7 @@ pub const LXB_DOM_DOCUMENT_CMODE_QUIRKS: lxb_dom_document_cmode_t = 1;
 pub const LXB_DOM_DOCUMENT_CMODE_NO_QUIRKS: lxb_dom_document_cmode_t = 0;
 pub type lxb_dom_event_target_t = lxb_dom_event_target;
 pub type lxb_dom_event_target = php_lexbor_layout::LxbDomEventTarget;
-pub type lxb_html_tree_insertion_mode_f = Option<
-    unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
->;
+pub type lxb_html_tree_insertion_mode_f = php_zend_layout::LxbHtmlTreeInsertionModeF<lxb_html_tree_t, lxb_html_token_t>;
 pub type lxb_html_token_t = php_lexbor_layout::LxbHtmlToken<lxb_html_token_attr_t>;
 pub type lxb_html_token_type_t = ::core::ffi::c_int;
 pub type lxb_html_token_attr_t = lxb_html_token_attr;
