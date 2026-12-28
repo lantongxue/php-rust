@@ -323,7 +323,7 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 #[inline(always)]
-unsafe extern "C" fn _prop_write_zval(mut pz: *mut zval, mut value: *mut zval) {
+unsafe fn _prop_write_zval(mut pz: *mut zval, mut value: *mut zval) {
     let mut __z: *mut zval = pz;
     let mut __zv: *mut zval = value;
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -362,7 +362,7 @@ unsafe extern "C" fn _prop_write_zval(mut pz: *mut zval, mut value: *mut zval) {
     };
 }
 #[inline(always)]
-unsafe extern "C" fn _prop_read_zval(mut pz: *mut zval, mut retval: *mut zval) {
+unsafe fn _prop_read_zval(mut pz: *mut zval, mut retval: *mut zval) {
     if zval_get_type(pz) as ::core::ffi::c_int == IS_UNDEF {
         (*retval).u1.type_info = IS_NULL as uint32_t;
     } else {
@@ -378,7 +378,7 @@ unsafe extern "C" fn _prop_read_zval(mut pz: *mut zval, mut retval: *mut zval) {
     };
 }
 #[inline(always)]
-unsafe extern "C" fn get_ssl_option(
+unsafe fn get_ssl_option(
     mut ht: *const HashTable,
     mut idx: zend_ulong,
 ) -> *mut zval {

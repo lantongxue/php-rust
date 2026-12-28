@@ -452,7 +452,7 @@ use php_zend_helpers::php_event_bind_base_obj;
 
 use php_zend_helpers::php_event_unbind_base_obj;
 
-unsafe extern "C" fn sockaddr_parse(
+unsafe fn sockaddr_parse(
     mut in_addr: *const sockaddr,
     mut out_zarr: *mut zval,
 ) -> ::core::ffi::c_int {

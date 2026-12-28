@@ -823,7 +823,7 @@ pub unsafe extern "C" fn php_event_call_or_break(
     _php_event_break_loop_or_throw(base, cleanup_cb, cleanup_data);
 }
 #[inline(always)]
-unsafe extern "C" fn _php_event_break_loop_or_throw(
+unsafe fn _php_event_break_loop_or_throw(
     mut base: *mut event_base,
     mut cleanup_cb: php_event_break_loop_cleanup,
     mut cleanup_data: *mut ::core::ffi::c_void,

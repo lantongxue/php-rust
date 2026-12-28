@@ -339,7 +339,7 @@ use php_zend_helpers::php_event_bind_base_obj;
 use php_zend_helpers::php_event_unbind_base_obj;
 
 #[inline(always)]
-unsafe extern "C" fn zval_to_signum(mut pzfd: *mut zval) -> ::core::ffi::c_int {
+unsafe fn zval_to_signum(mut pzfd: *mut zval) -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = 0;
     convert_to_long(pzfd as *mut zval);
     fd = (*pzfd).value.lval as ::core::ffi::c_int;
@@ -348,7 +348,7 @@ unsafe extern "C" fn zval_to_signum(mut pzfd: *mut zval) -> ::core::ffi::c_int {
     }
     return fd;
 }
-unsafe extern "C" fn php_event_get_event_base(mut e: *mut event) -> *mut event_base {
+unsafe fn php_event_get_event_base(mut e: *mut event) -> *mut event_base {
     return event_get_base(e);
 }
 #[inline(always)]

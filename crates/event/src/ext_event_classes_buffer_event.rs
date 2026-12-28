@@ -586,7 +586,7 @@ unsafe extern "C" fn call_function(
     php_event_call_or_break(base, fci, fcc, None, NULL);
 }
 #[inline(always)]
-unsafe extern "C" fn bevent_rw_cb(
+unsafe fn bevent_rw_cb(
     mut bevent: *mut bufferevent,
     mut bev: *mut php_event_bevent_t,
     mut pcb: *mut php_event_callback_t,

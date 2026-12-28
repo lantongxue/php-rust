@@ -643,7 +643,7 @@ static mut enchant_broker_handlers: zend_object_handlers = _zend_object_handlers
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn enchant_broker_from_obj(
+unsafe fn enchant_broker_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut enchant_broker {
     return (obj as *mut ::core::ffi::c_char)
@@ -693,7 +693,7 @@ static mut enchant_dict_handlers: zend_object_handlers = _zend_object_handlers {
     get_properties_for: None,
 };
 #[inline]
-unsafe extern "C" fn enchant_dict_from_obj(
+unsafe fn enchant_dict_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut enchant_dict {
     return (obj as *mut ::core::ffi::c_char)
@@ -2056,7 +2056,7 @@ pub static mut ext_functions: [zend_function_entry; 26] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 26];
-unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
     let mut const_ENCHANT_MYSPELL: *mut zend_constant = zend_register_long_constant(
         b"ENCHANT_MYSPELL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
@@ -2474,7 +2474,7 @@ unsafe extern "C" fn register_enchant_symbols(mut module_number: ::core::ffi::c_
     *fresh13 = *zend_known_strings
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
 }
-unsafe extern "C" fn register_class_EnchantBroker() -> *mut zend_class_entry {
+unsafe fn register_class_EnchantBroker() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2634,7 +2634,7 @@ unsafe extern "C" fn register_class_EnchantBroker() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_EnchantDictionary() -> *mut zend_class_entry {
+unsafe fn register_class_EnchantDictionary() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

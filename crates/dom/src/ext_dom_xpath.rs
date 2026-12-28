@@ -815,7 +815,7 @@ use php_zend_helpers::zend_string_equals_cstr;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_xpath_obj_from_obj(
+unsafe fn php_xpath_obj_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut dom_xpath_object {
     return (obj as *mut ::core::ffi::c_char)
@@ -860,7 +860,7 @@ unsafe extern "C" fn dom_get_nodelist_ce(mut modern: bool) -> *mut zend_class_en
 }
 pub const PHP_DOM_XPATH_QUERY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_DOM_XPATH_EVALUATE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe extern "C" fn dom_xpath_intern_from_entry(
+unsafe fn dom_xpath_intern_from_entry(
     mut entry: *mut zval,
     mut doc: xmlDocPtr,
 ) -> *mut dom_object {
@@ -902,7 +902,7 @@ unsafe extern "C" fn dom_xpath_intern_from_entry(
     }
     return ::core::ptr::null_mut::<dom_object>();
 }
-unsafe extern "C" fn dom_xpath_intern_for_doc(
+unsafe fn dom_xpath_intern_for_doc(
     mut xpath_obj: *mut dom_xpath_object,
     mut doc: xmlDocPtr,
 ) -> *mut dom_object {
@@ -981,7 +981,7 @@ unsafe extern "C" fn dom_xpath_proxy_factory(
         dom_xpath_intern_for_doc(xobj, (*node).doc as xmlDocPtr),
     );
 }
-unsafe extern "C" fn dom_xpath_ext_fetch_intern(
+unsafe fn dom_xpath_ext_fetch_intern(
     mut ctxt: xmlXPathParserContextPtr,
 ) -> *mut dom_xpath_object {
     if !zend_is_executing() {
@@ -1010,7 +1010,7 @@ unsafe extern "C" fn dom_xpath_ext_fetch_intern(
     }
     return intern;
 }
-unsafe extern "C" fn dom_xpath_ext_function_php(
+unsafe fn dom_xpath_ext_function_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
     mut evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
@@ -1065,7 +1065,7 @@ unsafe extern "C" fn dom_xpath_ext_function_trampoline(
         );
     };
 }
-unsafe extern "C" fn dom_xpath_construct(
+unsafe fn dom_xpath_construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut document_ce: *mut zend_class_entry,
@@ -1188,7 +1188,7 @@ pub unsafe extern "C" fn dom_xpath_document_read(
     return SUCCESS;
 }
 #[inline]
-unsafe extern "C" fn php_xpath_obj_from_dom_obj(
+unsafe fn php_xpath_obj_from_dom_obj(
     mut obj: *mut dom_object,
 ) -> *mut dom_xpath_object {
     return (obj as *mut ::core::ffi::c_char)
@@ -1257,7 +1257,7 @@ pub unsafe extern "C" fn zim_DOMXPath_registerNamespace(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_xpath_eval(
+unsafe fn php_xpath_eval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,

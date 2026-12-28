@@ -368,7 +368,7 @@ use php_zend_helpers::php_event_base_zval_copy;
 use php_zend_helpers::php_event_ssl_context_fetch_object;
 
 #[inline(always)]
-unsafe extern "C" fn _new_http_cb(
+unsafe fn _new_http_cb(
     mut zbase: *mut zval,
     mut zarg: *mut zval,
     mut zcb: *mut zval,
@@ -417,7 +417,7 @@ unsafe extern "C" fn get_base(mut cb: *mut php_event_http_cb_t) -> *mut event_ba
     return (*b).base;
 }
 #[inline(always)]
-unsafe extern "C" fn get_base_from_http(
+unsafe fn get_base_from_http(
     mut http: *mut php_event_http_t,
 ) -> *mut event_base {
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();

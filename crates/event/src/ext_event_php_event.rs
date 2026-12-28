@@ -2576,7 +2576,7 @@ unsafe extern "C" fn write_property(
             )(object, member, value as *mut zval, cache_slot);
     };
 }
-unsafe extern "C" fn object_has_property(
+unsafe fn object_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
@@ -2662,7 +2662,7 @@ unsafe extern "C" fn object_has_property(
     }
     return ret;
 }
-unsafe extern "C" fn object_get_debug_info(
+unsafe fn object_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
     mut obj: *mut ::core::ffi::c_void,
@@ -5832,7 +5832,7 @@ unsafe extern "C" fn php_event_ssl_context_get_properties(
     }
     return retval;
 }
-unsafe extern "C" fn php_event_add_property(
+unsafe fn php_event_add_property(
     mut h: *mut HashTable,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -5876,7 +5876,7 @@ unsafe extern "C" fn php_event_add_property(
     zend_string_release(p.name as *mut zend_string);
 }
 #[inline(always)]
-unsafe extern "C" fn register_classes() {
+unsafe fn register_classes() {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut ce_exception: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -9707,7 +9707,7 @@ unsafe extern "C" fn php_event_base_zval_release(mut zv: *mut zval) {
 use php_zend_helpers::php_event_ssl_context_fetch_object;
 
 #[inline(always)]
-unsafe extern "C" fn find_prop_handler(
+unsafe fn find_prop_handler(
     mut classes_0: *mut HashTable,
     mut ce: *mut zend_class_entry,
 ) -> *mut HashTable {

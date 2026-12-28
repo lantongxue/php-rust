@@ -418,7 +418,7 @@ use php_zend_helpers::php_event_http_conn_fetch_object;
 use php_zend_helpers::php_event_http_req_fetch_object;
 
 #[inline(always)]
-unsafe extern "C" fn _get_http_req_headers(
+unsafe fn _get_http_req_headers(
     mut http_req: *const php_event_http_req_t,
     type_0: zend_long,
 ) -> *mut evkeyvalq {

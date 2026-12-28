@@ -385,7 +385,7 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 
 use php_zend_helpers::php_event_buffer_fetch_object;
 
-unsafe extern "C" fn _get_pos(
+unsafe fn _get_pos(
     mut out_ptr: *mut evbuffer_ptr,
     pos: zend_long,
     mut buf: *mut evbuffer,

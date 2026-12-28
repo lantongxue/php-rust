@@ -429,7 +429,7 @@ unsafe extern "C" fn passwd_callback(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn set_ca(
+unsafe fn set_ca(
     mut ctx: *mut SSL_CTX,
     mut cafile: *const ::core::ffi::c_char,
     mut capath: *const ::core::ffi::c_char,
@@ -449,7 +449,7 @@ unsafe extern "C" fn set_ca(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn set_ciphers(
+unsafe fn set_ciphers(
     mut ctx: *mut SSL_CTX,
     mut cipher_list: *const ::core::ffi::c_char,
 ) {
@@ -543,7 +543,7 @@ pub unsafe extern "C" fn _php_event_ssl_ctx_set_local_cert(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t) {
+unsafe fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t) {
     let mut ctx: *mut SSL_CTX = (*ectx).ctx;
     let mut ht: *mut HashTable = (*ectx).ht;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -813,7 +813,7 @@ unsafe extern "C" fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t)
     }
 }
 #[inline(always)]
-unsafe extern "C" fn get_ssl_method(mut in_method: zend_long) -> *mut SSL_METHOD {
+unsafe fn get_ssl_method(mut in_method: zend_long) -> *mut SSL_METHOD {
     let mut method: *mut SSL_METHOD = ::core::ptr::null_mut::<SSL_METHOD>();
     match in_method {
         1 => {

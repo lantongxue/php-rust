@@ -982,7 +982,7 @@ use php_zend_helpers::zend_hash_index_find_ptr;
 pub const S_IFMT: ::core::ffi::c_int = __S_IFMT;
 pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
 #[inline(always)]
-unsafe extern "C" fn zend_strnlen(
+unsafe fn zend_strnlen(
     mut s: *const ::core::ffi::c_char,
     mut maxlen: size_t,
 ) -> size_t {
@@ -1263,7 +1263,7 @@ pub static mut exif_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn exif_read_from_stream_file_looped(
+unsafe fn exif_read_from_stream_file_looped(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -5284,7 +5284,7 @@ static mut maker_note_array: [maker_note_type; 21] = {
         },
     ]
 };
-unsafe extern "C" fn exif_make_tag_ht(
+unsafe fn exif_make_tag_ht(
     mut tag_table: *const tag_info_type,
 ) -> *mut HashTable {
     let mut ht: *mut HashTable = malloc(::core::mem::size_of::<HashTable>() as size_t)
@@ -5313,7 +5313,7 @@ unsafe extern "C" fn exif_tag_ht_dtor(mut zv: *mut zval) {
     zend_hash_destroy(ht);
     free(ht as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn exif_get_tag_ht(
+unsafe fn exif_get_tag_ht(
     mut tag_table: *const tag_info_type,
 ) -> *mut HashTable {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -5341,7 +5341,7 @@ unsafe extern "C" fn exif_get_tag_ht(
     );
     return ht;
 }
-unsafe extern "C" fn exif_get_tagname(
+unsafe fn exif_get_tagname(
     mut tag_num: ::core::ffi::c_int,
     mut tag_table: tag_table_type,
 ) -> *mut ::core::ffi::c_char {
@@ -5350,7 +5350,7 @@ unsafe extern "C" fn exif_get_tagname(
         tag_num as zend_ulong,
     ) as *mut ::core::ffi::c_char;
 }
-unsafe extern "C" fn exif_get_tagname_debug(
+unsafe fn exif_get_tagname_debug(
     mut tag_num: ::core::ffi::c_int,
     mut tag_table: tag_table_type,
 ) -> *mut ::core::ffi::c_char {
@@ -5364,7 +5364,7 @@ unsafe extern "C" fn exif_get_tagname_debug(
     return b"UndefinedTag\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char;
 }
-unsafe extern "C" fn exif_get_tagname_key(
+unsafe fn exif_get_tagname_key(
     mut tag_num: ::core::ffi::c_int,
     mut buf: *mut ::core::ffi::c_char,
     mut buf_size: size_t,
@@ -5385,7 +5385,7 @@ unsafe extern "C" fn exif_get_tagname_key(
     );
     return buf;
 }
-unsafe extern "C" fn php_jpg_get16(
+unsafe fn php_jpg_get16(
     mut value: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     return (*(value as *mut uchar).offset(0 as ::core::ffi::c_int as isize)
@@ -5393,7 +5393,7 @@ unsafe extern "C" fn php_jpg_get16(
         | *(value as *mut uchar).offset(1 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_ifd_get16u(
+unsafe fn php_ifd_get16u(
     mut value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -5409,13 +5409,13 @@ unsafe extern "C" fn php_ifd_get16u(
                 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn php_ifd_get16s(
+unsafe fn php_ifd_get16s(
     mut value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_short {
     return php_ifd_get16u(value, motorola_intel) as ::core::ffi::c_short;
 }
-unsafe extern "C" fn php_ifd_get32u(
+unsafe fn php_ifd_get32u(
     mut void_value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uint {
@@ -5438,7 +5438,7 @@ unsafe extern "C" fn php_ifd_get32u(
             | *value.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint
     };
 }
-unsafe extern "C" fn php_ifd_get64u(
+unsafe fn php_ifd_get64u(
     mut void_value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> uint64_t {
@@ -5477,14 +5477,14 @@ unsafe extern "C" fn php_ifd_get64u(
             | *value.offset(0 as ::core::ffi::c_int as isize) as uint64_t
     };
 }
-unsafe extern "C" fn php_ifd_get32s(
+unsafe fn php_ifd_get32s(
     mut value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uint {
     return php_ifd_get32u(value, motorola_intel) as ::core::ffi::c_int
         as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn php_ifd_set16u(
+unsafe fn php_ifd_set16u(
     mut data: *mut ::core::ffi::c_char,
     mut value: ::core::ffi::c_uint,
     mut motorola_intel: ::core::ffi::c_int,
@@ -5503,7 +5503,7 @@ unsafe extern "C" fn php_ifd_set16u(
             & 0xff as ::core::ffi::c_uint) as ::core::ffi::c_char;
     };
 }
-unsafe extern "C" fn php_ifd_set32u(
+unsafe fn php_ifd_set32u(
     mut data: *mut ::core::ffi::c_char,
     mut value: size_t,
     mut motorola_intel: ::core::ffi::c_int,
@@ -5532,7 +5532,7 @@ unsafe extern "C" fn php_ifd_set32u(
             as ::core::ffi::c_char;
     };
 }
-unsafe extern "C" fn php_ifd_get_float(
+unsafe fn php_ifd_get_float(
     mut data: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_float {
     let mut u: C2RustUnnamed_16 = C2RustUnnamed_16 { i: 0 };
@@ -5540,14 +5540,14 @@ unsafe extern "C" fn php_ifd_get_float(
         as uint32_t;
     return u.f;
 }
-unsafe extern "C" fn php_ifd_get_double(
+unsafe fn php_ifd_get_double(
     mut data: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
     let mut u: C2RustUnnamed_15 = C2RustUnnamed_15 { i: 0 };
     u.i = php_ifd_get64u(data as *mut ::core::ffi::c_void, 0 as ::core::ffi::c_int);
     return u.f;
 }
-unsafe extern "C" fn exif_convert_any_format(
+unsafe fn exif_convert_any_format(
     mut value: *mut ::core::ffi::c_void,
     mut format: ::core::ffi::c_int,
     mut motorola_intel: ::core::ffi::c_int,
@@ -5639,7 +5639,7 @@ extern "C" fn double_to_size_t(mut x: ::core::ffi::c_double) -> size_t {
         return x as size_t
     };
 }
-unsafe extern "C" fn exif_convert_any_to_int(
+unsafe fn exif_convert_any_to_int(
     mut value: *mut ::core::ffi::c_void,
     mut format: ::core::ffi::c_int,
     mut motorola_intel: ::core::ffi::c_int,
@@ -5752,7 +5752,7 @@ extern "C" fn exif_get_sectionname(
     }
     return b"\0" as *const u8 as *const ::core::ffi::c_char;
 }
-unsafe extern "C" fn exif_get_tag_table(
+unsafe fn exif_get_tag_table(
     mut section: ::core::ffi::c_int,
 ) -> tag_table_type {
     match section {
@@ -5813,7 +5813,7 @@ unsafe extern "C" fn exif_get_tag_table(
     return (&raw const tag_table_IFD as *const tag_info_type)
         .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
 }
-unsafe extern "C" fn exif_get_sectionlist(
+unsafe fn exif_get_sectionlist(
     mut sectionlist: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     let mut i: ::core::ffi::c_int = 0;
@@ -5896,7 +5896,7 @@ extern "C" fn ptr_offset_overflows(
         < offset as uintptr_t;
 }
 #[inline]
-unsafe extern "C" fn exif_offset_info_init(
+unsafe fn exif_offset_info_init(
     mut info: *mut exif_offset_info,
     mut offset_base: *mut ::core::ffi::c_char,
     mut valid_start: *mut ::core::ffi::c_char,
@@ -5907,7 +5907,7 @@ unsafe extern "C" fn exif_offset_info_init(
     (*info).valid_end = valid_start.offset(valid_length as isize);
 }
 #[inline]
-unsafe extern "C" fn exif_offset_info_try_get(
+unsafe fn exif_offset_info_try_get(
     mut info: *const exif_offset_info,
     mut offset: size_t,
     mut length: size_t,
@@ -5932,7 +5932,7 @@ unsafe extern "C" fn exif_offset_info_try_get(
     return start;
 }
 #[inline]
-unsafe extern "C" fn exif_offset_info_contains(
+unsafe fn exif_offset_info_contains(
     mut info: *const exif_offset_info,
     mut start: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -5944,7 +5944,7 @@ unsafe extern "C" fn exif_offset_info_contains(
     return start >= (*info).valid_start as *const ::core::ffi::c_char
         && end <= (*info).valid_end as *const ::core::ffi::c_char;
 }
-unsafe extern "C" fn exif_file_sections_add(
+unsafe fn exif_file_sections_add(
     mut ImageInfo: *mut image_info_type,
     mut type_0: ::core::ffi::c_int,
     mut size: size_t,
@@ -5984,7 +5984,7 @@ unsafe extern "C" fn exif_file_sections_add(
     (*(*ImageInfo).file.list.offset(count as isize)).size = size;
     return count;
 }
-unsafe extern "C" fn exif_file_sections_realloc(
+unsafe fn exif_file_sections_realloc(
     mut ImageInfo: *mut image_info_type,
     mut section_index: ::core::ffi::c_int,
     mut size: size_t,
@@ -6027,7 +6027,7 @@ unsafe extern "C" fn exif_file_sections_realloc(
     (*(*ImageInfo).file.list.offset(section_index as isize)).size = size;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn exif_file_sections_free(mut ImageInfo: *mut image_info_type) {
+unsafe fn exif_file_sections_free(mut ImageInfo: *mut image_info_type) {
     if php_zend_type_core::value_is_nonzero((*ImageInfo).file.count) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*ImageInfo).file.count {
@@ -6045,7 +6045,7 @@ unsafe extern "C" fn exif_file_sections_free(mut ImageInfo: *mut image_info_type
     }
     (*ImageInfo).file.count = 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn exif_alloc_image_info_data(
+unsafe fn exif_alloc_image_info_data(
     mut info_list: *mut image_info_list,
 ) -> *mut image_info_data {
     if (*info_list).count == (*info_list).alloc_count {
@@ -6294,7 +6294,7 @@ unsafe extern "C" fn exif_iif_add_value(
     }
     (*image_info).sections_found |= (1 as ::core::ffi::c_int) << section_index;
 }
-unsafe extern "C" fn exif_iif_add_tag(
+unsafe fn exif_iif_add_tag(
     mut image_info: *mut image_info_type,
     mut section_index: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
@@ -6316,7 +6316,7 @@ unsafe extern "C" fn exif_iif_add_tag(
         (*image_info).motorola_intel,
     );
 }
-unsafe extern "C" fn exif_iif_add_int(
+unsafe fn exif_iif_add_int(
     mut image_info: *mut image_info_type,
     mut section_index: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
@@ -6333,7 +6333,7 @@ unsafe extern "C" fn exif_iif_add_int(
     (*info_data).value.i = value;
     (*image_info).sections_found |= (1 as ::core::ffi::c_int) << section_index;
 }
-unsafe extern "C" fn exif_iif_add_str(
+unsafe fn exif_iif_add_str(
     mut image_info: *mut image_info_type,
     mut section_index: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
@@ -6368,7 +6368,7 @@ unsafe extern "C" fn exif_iif_add_fmt(
         _efree(tmp as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn exif_iif_add_buffer(
+unsafe fn exif_iif_add_buffer(
     mut image_info: *mut image_info_type,
     mut section_index: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
@@ -6395,7 +6395,7 @@ unsafe extern "C" fn exif_iif_add_buffer(
         (*image_info).sections_found |= (1 as ::core::ffi::c_int) << section_index;
     }
 }
-unsafe extern "C" fn exif_iif_free(
+unsafe fn exif_iif_free(
     mut image_info: *mut image_info_type,
     mut section_index: ::core::ffi::c_int,
 ) {
@@ -6468,7 +6468,7 @@ unsafe extern "C" fn exif_iif_free(
         );
     }
 }
-unsafe extern "C" fn add_assoc_image_info(
+unsafe fn add_assoc_image_info(
     mut value: *mut zval,
     mut sub_array: ::core::ffi::c_int,
     mut image_info: *mut image_info_type,
@@ -6835,7 +6835,7 @@ pub const M_EXIF: ::core::ffi::c_int = 225;
 pub const M_APP12: ::core::ffi::c_int = 236;
 pub const M_COM: ::core::ffi::c_int = 254;
 pub const M_PSEUDO: ::core::ffi::c_int = 0x123 as ::core::ffi::c_int;
-unsafe extern "C" fn exif_process_COM(
+unsafe fn exif_process_COM(
     mut image_info: *mut image_info_type,
     mut value: *mut ::core::ffi::c_char,
     mut length: size_t,
@@ -6851,7 +6851,7 @@ unsafe extern "C" fn exif_process_COM(
         length.wrapping_sub(2 as size_t),
     );
 }
-unsafe extern "C" fn exif_process_SOFn(
+unsafe fn exif_process_SOFn(
     mut Data: *mut uchar,
     mut marker: ::core::ffi::c_int,
     mut result: *mut jpeg_sof_info,
@@ -6902,7 +6902,7 @@ pub unsafe extern "C" fn zif_exif_tagname(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn exif_ifd_make_value(
+unsafe fn exif_ifd_make_value(
     mut info_data: *mut image_info_data,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_void {
@@ -7023,7 +7023,7 @@ unsafe extern "C" fn exif_ifd_make_value(
     }
     return value_ptr as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn exif_thumbnail_build(mut ImageInfo: *mut image_info_type) {
+unsafe fn exif_thumbnail_build(mut ImageInfo: *mut image_info_type) {
     let mut new_size: size_t = 0;
     let mut new_move: size_t = 0;
     let mut new_value: size_t = 0;
@@ -7191,7 +7191,7 @@ unsafe extern "C" fn exif_thumbnail_build(mut ImageInfo: *mut image_info_type) {
         2 | _ => {}
     };
 }
-unsafe extern "C" fn exif_thumbnail_in_file(
+unsafe fn exif_thumbnail_in_file(
     mut ImageInfo: *mut image_info_type,
 ) -> bool {
     if (*ImageInfo).Thumbnail.size > (*ImageInfo).FileSize
@@ -7209,7 +7209,7 @@ unsafe extern "C" fn exif_thumbnail_in_file(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn exif_thumbnail_extract(
+unsafe fn exif_thumbnail_extract(
     mut ImageInfo: *mut image_info_type,
     mut info: *const exif_offset_info,
 ) {
@@ -7256,7 +7256,7 @@ unsafe extern "C" fn exif_thumbnail_extract(
     (*ImageInfo).Thumbnail.data = _estrndup(thumbnail, (*ImageInfo).Thumbnail.size);
     exif_thumbnail_build(ImageInfo);
 }
-unsafe extern "C" fn exif_process_undefined(
+unsafe fn exif_process_undefined(
     mut result: *mut *mut ::core::ffi::c_char,
     mut value: *const ::core::ffi::c_char,
     mut byte_count: size_t,
@@ -7267,7 +7267,7 @@ unsafe extern "C" fn exif_process_undefined(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn exif_process_string_raw(
+unsafe fn exif_process_string_raw(
     mut result: *mut *mut ::core::ffi::c_char,
     mut value: *const ::core::ffi::c_char,
     mut byte_count: size_t,
@@ -7285,7 +7285,7 @@ unsafe extern "C" fn exif_process_string_raw(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn exif_process_string(
+unsafe fn exif_process_string(
     mut result: *mut *mut ::core::ffi::c_char,
     mut value: *const ::core::ffi::c_char,
     mut byte_count: size_t,
@@ -7297,7 +7297,7 @@ unsafe extern "C" fn exif_process_string(
     *result = _estrndup(b"\0" as *const u8 as *const ::core::ffi::c_char, 1 as size_t);
     return byte_count.wrapping_add(1 as size_t) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn exif_process_user_comment(
+unsafe fn exif_process_user_comment(
     mut ImageInfo: *const image_info_type,
     mut pszInfoPtr: *mut *mut ::core::ffi::c_char,
     mut pszEncoding: *mut *mut ::core::ffi::c_char,
@@ -7441,7 +7441,7 @@ unsafe extern "C" fn exif_process_user_comment(
     exif_process_string(pszInfoPtr, szValuePtr, ByteCount as size_t);
     return strlen(*pszInfoPtr) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn exif_process_unicode(
+unsafe fn exif_process_unicode(
     mut ImageInfo: *const image_info_type,
     mut xp_field: *mut xp_field_type,
     mut tag: ::core::ffi::c_int,
@@ -7473,7 +7473,7 @@ unsafe extern "C" fn exif_process_unicode(
     }
     return (*xp_field).size as ::core::ffi::c_int;
 }
-unsafe extern "C" fn exif_process_IFD_in_MAKERNOTE(
+unsafe fn exif_process_IFD_in_MAKERNOTE(
     mut ImageInfo: *mut image_info_type,
     mut value_ptr: *mut ::core::ffi::c_char,
     mut value_len: ::core::ffi::c_int,
@@ -7639,7 +7639,7 @@ unsafe extern "C" fn exif_process_IFD_in_MAKERNOTE(
     (*ImageInfo).motorola_intel = old_motorola_intel;
     return true_0 != 0;
 }
-unsafe extern "C" fn exif_process_IFD_TAG_impl(
+unsafe fn exif_process_IFD_TAG_impl(
     mut ImageInfo: *mut image_info_type,
     mut dir_entry: *mut ::core::ffi::c_char,
     mut info: *const exif_offset_info,
@@ -8318,7 +8318,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn exif_process_IFD_TAG(
+unsafe fn exif_process_IFD_TAG(
     mut ImageInfo: *mut image_info_type,
     mut dir_entry: *mut ::core::ffi::c_char,
     mut info: *const exif_offset_info,
@@ -8368,7 +8368,7 @@ unsafe extern "C" fn exif_process_IFD_TAG(
     (*ImageInfo).ifd_nesting_level -= 1;
     return result;
 }
-unsafe extern "C" fn exif_process_IFD_in_JPEG(
+unsafe fn exif_process_IFD_in_JPEG(
     mut ImageInfo: *mut image_info_type,
     mut dir_start: *mut ::core::ffi::c_char,
     mut info: *const exif_offset_info,
@@ -8491,7 +8491,7 @@ unsafe extern "C" fn exif_process_IFD_in_JPEG(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn exif_process_TIFF_in_JPEG(
+unsafe fn exif_process_TIFF_in_JPEG(
     mut ImageInfo: *mut image_info_type,
     mut CharBuf: *mut ::core::ffi::c_char,
     mut length: size_t,
@@ -8589,7 +8589,7 @@ unsafe extern "C" fn exif_process_TIFF_in_JPEG(
             as ::core::ffi::c_float;
     }
 }
-unsafe extern "C" fn exif_process_APP1(
+unsafe fn exif_process_APP1(
     mut ImageInfo: *mut image_info_type,
     mut CharBuf: *mut ::core::ffi::c_char,
     mut length: size_t,
@@ -8627,7 +8627,7 @@ unsafe extern "C" fn exif_process_APP1(
         displacement.wrapping_add(8 as size_t),
     );
 }
-unsafe extern "C" fn exif_process_APP12(
+unsafe fn exif_process_APP12(
     mut ImageInfo: *mut image_info_type,
     mut buffer: *mut ::core::ffi::c_char,
     mut length: size_t,
@@ -8677,7 +8677,7 @@ unsafe extern "C" fn exif_process_APP12(
         }
     }
 }
-unsafe extern "C" fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) -> bool {
+unsafe fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) -> bool {
     let mut sn: ::core::ffi::c_int = 0;
     let mut marker: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut last_marker: ::core::ffi::c_int = M_PSEUDO;
@@ -8892,7 +8892,7 @@ unsafe extern "C" fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) 
         last_marker = marker;
     };
 }
-unsafe extern "C" fn exif_scan_thumbnail(mut ImageInfo: *mut image_info_type) -> bool {
+unsafe fn exif_scan_thumbnail(mut ImageInfo: *mut image_info_type) -> bool {
     let mut c: uchar = 0;
     let mut data: *mut uchar = (*ImageInfo).Thumbnail.data as *mut uchar;
     let mut n: ::core::ffi::c_int = 0;
@@ -9010,7 +9010,7 @@ unsafe extern "C" fn exif_scan_thumbnail(mut ImageInfo: *mut image_info_type) ->
         }
     };
 }
-unsafe extern "C" fn exif_process_IFD_in_TIFF_impl(
+unsafe fn exif_process_IFD_in_TIFF_impl(
     mut ImageInfo: *mut image_info_type,
     mut dir_offset: size_t,
     mut section_index: ::core::ffi::c_int,
@@ -9461,7 +9461,7 @@ unsafe extern "C" fn exif_process_IFD_in_TIFF_impl(
         return false_0 != 0;
     };
 }
-unsafe extern "C" fn exif_process_IFD_in_TIFF(
+unsafe fn exif_process_IFD_in_TIFF(
     mut ImageInfo: *mut image_info_type,
     mut dir_offset: size_t,
     mut section_index: ::core::ffi::c_int,
@@ -9485,7 +9485,7 @@ unsafe extern "C" fn exif_process_IFD_in_TIFF(
     (*ImageInfo).ifd_nesting_level -= 1;
     return result;
 }
-unsafe extern "C" fn exif_isobmff_parse_box(
+unsafe fn exif_isobmff_parse_box(
     mut buf: *mut ::core::ffi::c_uchar,
     mut box_0: *mut isobmff_box_type,
 ) -> ::core::ffi::c_int {
@@ -9508,7 +9508,7 @@ unsafe extern "C" fn exif_isobmff_parse_box(
     );
     return 16 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn exif_isobmff_parse_meta(
+unsafe fn exif_isobmff_parse_meta(
     mut data: *mut ::core::ffi::c_uchar,
     mut end: *mut ::core::ffi::c_uchar,
     mut pos: *mut isobmff_item_pos_type,
@@ -9717,7 +9717,7 @@ unsafe extern "C" fn exif_isobmff_parse_meta(
         box_offset = box_offset.offset(box_0.size as isize);
     }
 }
-unsafe extern "C" fn exif_scan_HEIF_header(
+unsafe fn exif_scan_HEIF_header(
     mut ImageInfo: *mut image_info_type,
     mut buf: *mut ::core::ffi::c_uchar,
 ) -> bool {
@@ -9984,7 +9984,7 @@ unsafe extern "C" fn exif_scan_HEIF_header(
     }
     return ret;
 }
-unsafe extern "C" fn exif_scan_FILE_header(mut ImageInfo: *mut image_info_type) -> bool {
+unsafe fn exif_scan_FILE_header(mut ImageInfo: *mut image_info_type) -> bool {
     let mut file_header: [::core::ffi::c_uchar; 16] = [0; 16];
     (*ImageInfo).FileType = IMAGE_FILETYPE_UNKNOWN;
     if ((*ImageInfo).FileSize < 2 as size_t)
@@ -10163,7 +10163,7 @@ unsafe extern "C" fn exif_scan_FILE_header(mut ImageInfo: *mut image_info_type) 
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn exif_discard_imageinfo(mut ImageInfo: *mut image_info_type) {
+unsafe fn exif_discard_imageinfo(mut ImageInfo: *mut image_info_type) {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present((*ImageInfo).FileName.is_null()) {
         _efree((*ImageInfo).FileName as *mut ::core::ffi::c_void);
@@ -10235,7 +10235,7 @@ unsafe extern "C" fn exif_discard_imageinfo(mut ImageInfo: *mut image_info_type)
         ::core::mem::size_of::<image_info_type>() as size_t,
     );
 }
-unsafe extern "C" fn exif_read_from_impl(
+unsafe fn exif_read_from_impl(
     mut ImageInfo: *mut image_info_type,
     mut stream: *mut php_stream,
     mut read_thumbnail: ::core::ffi::c_int,
@@ -10321,7 +10321,7 @@ unsafe extern "C" fn exif_read_from_impl(
     ret = exif_scan_FILE_header(ImageInfo);
     return ret;
 }
-unsafe extern "C" fn exif_read_from_stream(
+unsafe fn exif_read_from_stream(
     mut ImageInfo: *mut image_info_type,
     mut stream: *mut php_stream,
     mut read_thumbnail: ::core::ffi::c_int,
@@ -10338,7 +10338,7 @@ unsafe extern "C" fn exif_read_from_stream(
     }
     return ret;
 }
-unsafe extern "C" fn exif_read_from_file(
+unsafe fn exif_read_from_file(
     mut ImageInfo: *mut image_info_type,
     mut FileName: *const ::core::ffi::c_char,
     mut read_thumbnail: ::core::ffi::c_int,
@@ -11521,7 +11521,7 @@ pub static mut ext_functions: [zend_function_entry; 5] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 5];
-unsafe extern "C" fn register_exif_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_exif_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"EXIF_USE_MBSTRING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
