@@ -2,12 +2,7 @@
 // zend_sort_core as an index-based kernel; this adapter owns the raw
 // base pointer/element size and forwards compare/swap callbacks.
 pub type size_t = usize;
-pub type compare_func_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>;
 

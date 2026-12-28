@@ -765,7 +765,7 @@ pub type _zend_ast = php_zend_layout::ZendAst;
 pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
-pub type copy_ctor_func_t = Option<unsafe extern "C" fn(*mut zval) -> ()>;
+pub type copy_ctor_func_t = php_zend_layout::CopyCtorFuncT<zval>;
 pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
@@ -885,9 +885,7 @@ pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
 pub type zend_ast_evaluate_ctx = php_zend_layout::ZendAstEvaluateCtx;
 pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
-pub type zend_stream_reader_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t) -> ssize_t,
->;
+pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;
 pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;

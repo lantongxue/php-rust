@@ -247,16 +247,12 @@ pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = php_zend_layout::LlistDtorFuncT;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
-pub type user_opcode_handler_t = Option<
-    unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
->;
+pub type user_opcode_handler_t = php_zend_layout::UserOpcodeHandlerT<zend_execute_data>;
 pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type zend_bool = bool;
-pub type xdebug_llist_dtor = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
->;
+pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
 pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;
 pub type xdebug_llist_element = _xdebug_llist_element;
 pub type _xdebug_llist = php_zend_layout::XdebugLlist<xdebug_llist_element>;

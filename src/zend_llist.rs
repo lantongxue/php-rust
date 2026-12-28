@@ -53,12 +53,7 @@ pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;
 pub type __gnuc_va_list = __builtin_va_list;
 pub type va_list = __gnuc_va_list;
-pub type compare_func_t = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_void,
-        *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int,
->;
+pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> ()>;
 pub type _zend_llist_element = php_zend_layout::ZendLlistElement;

@@ -315,9 +315,7 @@ pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
-pub type zend_stream_reader_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t) -> ssize_t,
->;
+pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;
 pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const ZEND_HANDLE_STREAM: C2RustUnnamed_15 = 2;

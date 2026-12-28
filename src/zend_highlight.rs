@@ -210,9 +210,7 @@ pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type zend_stream_fsizer_t = php_zend_layout::ZendStreamFsizerT;
-pub type zend_stream_reader_t = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t) -> ssize_t,
->;
+pub type zend_stream_reader_t = php_zend_layout::ZendStreamReaderT;
 pub type zend_stream_closer_t = php_zend_layout::ZendStreamCloserT;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
