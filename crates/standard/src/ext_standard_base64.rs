@@ -1247,168 +1247,68 @@ pub unsafe extern "C" fn zm_startup_base64_intrin(
                                 14523784380283086299 => {
                                     php_base64_encode_ptr = Some(
                                         php_base64_encode_default
-                                            as unsafe extern "C" fn(
-                                                *const ::core::ffi::c_uchar,
-                                                size_t,
-                                                zend_long,
-                                            ) -> *mut zend_string,
+                                           ,
                                     )
-                                        as Option<
-                                            unsafe extern "C" fn(
-                                                *const ::core::ffi::c_uchar,
-                                                size_t,
-                                                zend_long,
-                                            ) -> *mut zend_string,
-                                        >;
+                                       ;
                                     php_base64_decode_ex_ptr = Some(
                                         php_base64_decode_ex_default
-                                            as unsafe extern "C" fn(
-                                                *const ::core::ffi::c_uchar,
-                                                size_t,
-                                                bool,
-                                            ) -> *mut zend_string,
+                                           ,
                                     )
-                                        as Option<
-                                            unsafe extern "C" fn(
-                                                *const ::core::ffi::c_uchar,
-                                                size_t,
-                                                bool,
-                                            ) -> *mut zend_string,
-                                        >;
+                                       ;
                                 }
                                 _ => {
                                     php_base64_encode_ptr = Some(
                                         php_base64_encode_ssse3
-                                            as unsafe extern "C" fn(
-                                                *const ::core::ffi::c_uchar,
-                                                size_t,
-                                                zend_long,
-                                            ) -> *mut zend_string,
+                                           ,
                                     )
-                                        as Option<
-                                            unsafe extern "C" fn(
-                                                *const ::core::ffi::c_uchar,
-                                                size_t,
-                                                zend_long,
-                                            ) -> *mut zend_string,
-                                        >;
+                                       ;
                                     php_base64_decode_ex_ptr = Some(
                                         php_base64_decode_ex_ssse3
-                                            as unsafe extern "C" fn(
-                                                *const ::core::ffi::c_uchar,
-                                                size_t,
-                                                bool,
-                                            ) -> *mut zend_string,
+                                           ,
                                     )
-                                        as Option<
-                                            unsafe extern "C" fn(
-                                                *const ::core::ffi::c_uchar,
-                                                size_t,
-                                                bool,
-                                            ) -> *mut zend_string,
-                                        >;
+                                       ;
                                 }
                             }
                         }
                         _ => {
                             php_base64_encode_ptr = Some(
                                 php_base64_encode_avx2
-                                    as unsafe extern "C" fn(
-                                        *const ::core::ffi::c_uchar,
-                                        size_t,
-                                        zend_long,
-                                    ) -> *mut zend_string,
+                                   ,
                             )
-                                as Option<
-                                    unsafe extern "C" fn(
-                                        *const ::core::ffi::c_uchar,
-                                        size_t,
-                                        zend_long,
-                                    ) -> *mut zend_string,
-                                >;
+                               ;
                             php_base64_decode_ex_ptr = Some(
                                 php_base64_decode_ex_avx2
-                                    as unsafe extern "C" fn(
-                                        *const ::core::ffi::c_uchar,
-                                        size_t,
-                                        bool,
-                                    ) -> *mut zend_string,
+                                   ,
                             )
-                                as Option<
-                                    unsafe extern "C" fn(
-                                        *const ::core::ffi::c_uchar,
-                                        size_t,
-                                        bool,
-                                    ) -> *mut zend_string,
-                                >;
+                               ;
                         }
                     }
                 }
                 _ => {
                     php_base64_encode_ptr = Some(
                         php_base64_encode_avx512
-                            as unsafe extern "C" fn(
-                                *const ::core::ffi::c_uchar,
-                                size_t,
-                                zend_long,
-                            ) -> *mut zend_string,
+                           ,
                     )
-                        as Option<
-                            unsafe extern "C" fn(
-                                *const ::core::ffi::c_uchar,
-                                size_t,
-                                zend_long,
-                            ) -> *mut zend_string,
-                        >;
+                       ;
                     php_base64_decode_ex_ptr = Some(
                         php_base64_decode_ex_avx512
-                            as unsafe extern "C" fn(
-                                *const ::core::ffi::c_uchar,
-                                size_t,
-                                bool,
-                            ) -> *mut zend_string,
+                           ,
                     )
-                        as Option<
-                            unsafe extern "C" fn(
-                                *const ::core::ffi::c_uchar,
-                                size_t,
-                                bool,
-                            ) -> *mut zend_string,
-                        >;
+                       ;
                 }
             }
         }
         _ => {
             php_base64_encode_ptr = Some(
                 php_base64_encode_avx512_vbmi
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                        zend_long,
-                    ) -> *mut zend_string,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                        zend_long,
-                    ) -> *mut zend_string,
-                >;
+               ;
             php_base64_decode_ex_ptr = Some(
                 php_base64_decode_ex_avx512_vbmi
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                        bool,
-                    ) -> *mut zend_string,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                        bool,
-                    ) -> *mut zend_string,
-                >;
+               ;
         }
     }
     return SUCCESS;

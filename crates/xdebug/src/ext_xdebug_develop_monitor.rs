@@ -582,7 +582,7 @@ pub unsafe extern "C" fn zif_xdebug_start_function_monitor(
         >(
             Some(
                 xdebug_hash_function_monitor_dtor
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_char) -> (),
+                   ,
             ),
         ),
     );
@@ -730,10 +730,7 @@ pub unsafe extern "C" fn zif_xdebug_get_monitored_functions(
         xdebug_globals.globals.develop.monitored_functions_found = xdebug_llist_alloc(
             Some(
                 xdebug_monitored_function_dtor
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         );
     }

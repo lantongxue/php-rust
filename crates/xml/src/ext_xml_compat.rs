@@ -1158,69 +1158,43 @@ static mut php_xml_compat_handlers: xmlSAXHandler = unsafe {
         resolveEntity: None,
         getEntity: Some(
             get_entity
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                ) -> xmlEntityPtr,
+               ,
         ),
         entityDecl: None,
         notationDecl: Some(
             notation_decl_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                    *const xmlChar,
-                    *const xmlChar,
-                ) -> (),
+               ,
         ),
         attributeDecl: None,
         elementDecl: None,
         unparsedEntityDecl: Some(
             unparsed_entity_decl_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                    *const xmlChar,
-                    *const xmlChar,
-                    *const xmlChar,
-                ) -> (),
+               ,
         ),
         setDocumentLocator: None,
         startDocument: None,
         endDocument: None,
         startElement: Some(
             start_element_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                    *mut *const xmlChar,
-                ) -> (),
+               ,
         ),
         endElement: Some(
             end_element_handler
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> (),
+               ,
         ),
         reference: None,
         characters: Some(
             cdata_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
         ignorableWhitespace: None,
         processingInstruction: Some(
             pi_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                    *const xmlChar,
-                ) -> (),
+               ,
         ),
         comment: Some(
             comment_handler
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const xmlChar) -> (),
+               ,
         ),
         warning: None,
         error: None,
@@ -1228,37 +1202,18 @@ static mut php_xml_compat_handlers: xmlSAXHandler = unsafe {
         getParameterEntity: None,
         cdataBlock: Some(
             cdata_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
         externalSubset: None,
         initialized: XML_SAX2_MAGIC,
         _private: NULL,
         startElementNs: Some(
             start_element_handler_ns
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                    *const xmlChar,
-                    *const xmlChar,
-                    ::core::ffi::c_int,
-                    *mut *const xmlChar,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut *const xmlChar,
-                ) -> (),
+               ,
         ),
         endElementNs: Some(
             end_element_handler_ns
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const xmlChar,
-                    *const xmlChar,
-                    *const xmlChar,
-                ) -> (),
+               ,
         ),
         serror: None,
     }

@@ -1542,28 +1542,22 @@ pub static mut php_password_algo_bcrypt: php_password_algo = unsafe {
         name: b"bcrypt\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
             php_password_bcrypt_hash
-                as unsafe extern "C" fn(
-                    *const zend_string,
-                    *mut zend_array,
-                ) -> *mut zend_string,
+               ,
         ),
         verify: Some(
             php_password_bcrypt_verify
-                as unsafe extern "C" fn(*const zend_string, *const zend_string) -> bool,
+               ,
         ),
         needs_rehash: Some(
             php_password_bcrypt_needs_rehash
-                as unsafe extern "C" fn(*const zend_string, *mut zend_array) -> bool,
+               ,
         ),
         get_info: Some(
             php_password_bcrypt_get_info
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *const zend_string,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         valid: Some(
-            php_password_bcrypt_valid as unsafe extern "C" fn(*const zend_string) -> bool,
+            php_password_bcrypt_valid,
         ),
     }
 };
@@ -1865,25 +1859,19 @@ pub static mut php_password_algo_argon2i: php_password_algo = unsafe {
         name: b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
             php_password_argon2i_hash
-                as unsafe extern "C" fn(
-                    *const zend_string,
-                    *mut zend_array,
-                ) -> *mut zend_string,
+               ,
         ),
         verify: Some(
             php_password_argon2i_verify
-                as unsafe extern "C" fn(*const zend_string, *const zend_string) -> bool,
+               ,
         ),
         needs_rehash: Some(
             php_password_argon2_needs_rehash
-                as unsafe extern "C" fn(*const zend_string, *mut zend_array) -> bool,
+               ,
         ),
         get_info: Some(
             php_password_argon2_get_info
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *const zend_string,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         valid: None,
     }
@@ -1910,25 +1898,19 @@ pub static mut php_password_algo_argon2id: php_password_algo = unsafe {
         name: b"argon2id\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
             php_password_argon2id_hash
-                as unsafe extern "C" fn(
-                    *const zend_string,
-                    *mut zend_array,
-                ) -> *mut zend_string,
+               ,
         ),
         verify: Some(
             php_password_argon2id_verify
-                as unsafe extern "C" fn(*const zend_string, *const zend_string) -> bool,
+               ,
         ),
         needs_rehash: Some(
             php_password_argon2_needs_rehash
-                as unsafe extern "C" fn(*const zend_string, *mut zend_array) -> bool,
+               ,
         ),
         get_info: Some(
             php_password_argon2_get_info
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *const zend_string,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         valid: None,
     }
@@ -1941,7 +1923,7 @@ pub unsafe extern "C" fn zm_startup_password(
     _zend_hash_init(
         &raw mut php_password_algos,
         4 as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         true,
     );
     // NOTE (round 12, kept in round 514 re-transpile with

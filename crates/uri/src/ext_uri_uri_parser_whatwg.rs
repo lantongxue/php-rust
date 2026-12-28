@@ -1925,11 +1925,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
             (*lexbor_uri).host.u.ipv4,
             Some(
                 serialize_to_smart_str_callback
-                    as unsafe extern "C" fn(
-                        *const lxb_char_t,
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             &raw mut host_str as *mut ::core::ffi::c_void,
         );
@@ -1955,11 +1951,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
             &raw const (*lexbor_uri).host.u.ipv6 as *const uint16_t,
             Some(
                 serialize_to_smart_str_callback
-                    as unsafe extern "C" fn(
-                        *const lxb_char_t,
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> lxb_status_t,
+                   ,
             ),
             &raw mut host_str_0 as *mut ::core::ffi::c_void,
         );
@@ -1995,11 +1987,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
                     &raw const (*lexbor_uri).host,
                     Some(
                         serialize_to_smart_str_callback
-                            as unsafe extern "C" fn(
-                                *const lxb_char_t,
-                                size_t,
-                                *mut ::core::ffi::c_void,
-                            ) -> lxb_status_t,
+                           ,
                     ),
                     &raw mut host_str_1 as *mut ::core::ffi::c_void,
                 );
@@ -2414,11 +2402,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_to_string(
                 lexbor_uri,
                 Some(
                     serialize_to_smart_str_callback
-                        as unsafe extern "C" fn(
-                            *const lxb_char_t,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut uri_str as *mut ::core::ffi::c_void,
                 exclude_fragment,
@@ -2430,11 +2414,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_to_string(
                 lexbor_uri,
                 Some(
                     serialize_to_smart_str_callback
-                        as unsafe extern "C" fn(
-                            *const lxb_char_t,
-                            size_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> lxb_status_t,
+                       ,
                 ),
                 &raw mut uri_str as *mut ::core::ffi::c_void,
                 exclude_fragment,
@@ -2462,172 +2442,98 @@ pub static mut php_uri_parser_whatwg: php_uri_parser = unsafe {
         name: PHP_URI_PARSER_WHATWG.as_ptr(),
         parse: Some(
             php_uri_parser_whatwg_parse
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_void,
-                    *mut zval,
-                    bool,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         clone: Some(
             php_uri_parser_whatwg_clone
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void,
+               ,
         ),
         to_string: Some(
             php_uri_parser_whatwg_to_string
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    php_uri_recomposition_mode,
-                    bool,
-                ) -> *mut zend_string,
+               ,
         ),
         destroy: Some(
-            php_uri_parser_whatwg_destroy as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+            php_uri_parser_whatwg_destroy,
         ),
         property_handler: C2RustUnnamed_15 {
             scheme: php_uri_property_handler {
                 read: Some(
                     php_uri_parser_whatwg_scheme_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: Some(
                     php_uri_parser_whatwg_scheme_write
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut zval,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
             },
             username: php_uri_property_handler {
                 read: Some(
                     php_uri_parser_whatwg_username_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: Some(
                     php_uri_parser_whatwg_username_write
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut zval,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
             },
             password: php_uri_property_handler {
                 read: Some(
                     php_uri_parser_whatwg_password_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: Some(
                     php_uri_parser_whatwg_password_write
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut zval,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
             },
             host: php_uri_property_handler {
                 read: Some(
                     php_uri_parser_whatwg_host_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: Some(
                     php_uri_parser_whatwg_host_write
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut zval,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
             },
             port: php_uri_property_handler {
                 read: Some(
                     php_uri_parser_whatwg_port_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: Some(
                     php_uri_parser_whatwg_port_write
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut zval,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
             },
             path: php_uri_property_handler {
                 read: Some(
                     php_uri_parser_whatwg_path_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: Some(
                     php_uri_parser_whatwg_path_write
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut zval,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
             },
             query: php_uri_property_handler {
                 read: Some(
                     php_uri_parser_whatwg_query_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: Some(
                     php_uri_parser_whatwg_query_write
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut zval,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
             },
             fragment: php_uri_property_handler {
                 read: Some(
                     php_uri_parser_whatwg_fragment_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: Some(
                     php_uri_parser_whatwg_fragment_write
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut zval,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
             },
         },

@@ -4384,28 +4384,28 @@ pub static mut basic_functions_module: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_basic
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_basic
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_basic
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_basic
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
-        info_func: Some(zm_info_basic as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_basic),
         version: PHP_STANDARD_VERSION.as_ptr(),
         globals_size: 0 as size_t,
         globals_ptr: NULL_0,
         globals_ctor: None,
         globals_dtor: None,
         post_deactivate_func: Some(
-            zm_post_zend_deactivate_streams as unsafe extern "C" fn() -> zend_result,
+            zm_post_zend_deactivate_streams,
         ),
         module_started: 0 as ::core::ffi::c_int,
         type_0: 0 as ::core::ffi::c_uchar,
@@ -4666,7 +4666,7 @@ pub unsafe extern "C" fn zm_activate_basic(
     _zend_hash_init(
         &raw mut basic_globals.putenv_ht,
         1 as uint32_t,
-        Some(php_putenv_destructor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_putenv_destructor),
         false,
     );
     basic_globals.user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
@@ -7884,7 +7884,7 @@ unsafe extern "C" fn run_user_tick_functions(
             Option<unsafe extern "C" fn(*mut user_tick_function_entry) -> ()>,
             llist_apply_func_t,
         >(Some(
-            user_tick_function_call as unsafe extern "C" fn(*mut user_tick_function_entry) -> (),
+            user_tick_function_call,
         )),
     );
 }
@@ -7956,7 +7956,7 @@ pub unsafe extern "C" fn php_call_shutdown_functions() {
                 basic_globals.user_shutdown_function_names,
                 Some(
                     user_shutdown_function_call
-                        as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
         }
@@ -8396,7 +8396,7 @@ pub unsafe extern "C" fn register_user_shutdown_function(
         _zend_hash_init(
             basic_globals.user_shutdown_function_names,
             0 as uint32_t,
-            Some(user_shutdown_function_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(user_shutdown_function_dtor),
             false,
         );
     }
@@ -8501,7 +8501,7 @@ pub unsafe extern "C" fn append_user_shutdown_function(
         _zend_hash_init(
             basic_globals.user_shutdown_function_names,
             0 as uint32_t,
-            Some(user_shutdown_function_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(user_shutdown_function_dtor),
             false,
         );
     }
@@ -10577,14 +10577,14 @@ pub unsafe extern "C" fn zif_register_tick_function(
                 llist_dtor_func_t,
             >(Some(
                 user_tick_function_dtor
-                    as unsafe extern "C" fn(*mut user_tick_function_entry) -> (),
+                   ,
             )),
             0 as ::core::ffi::c_uchar,
         );
         php_add_tick_function(
             Some(
                 run_user_tick_functions
-                    as unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> (),
+                   ,
             ),
             NULL_0,
         );
@@ -10710,10 +10710,7 @@ pub unsafe extern "C" fn zif_unregister_tick_function(
                 >,
             >(Some(
                 user_tick_function_compare
-                    as unsafe extern "C" fn(
-                        *mut user_tick_function_entry,
-                        *mut user_tick_function_entry,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )),
         );
     }
@@ -11302,13 +11299,7 @@ pub unsafe extern "C" fn zif_parse_ini_file(
             zend_ini_parser_cb_t,
         >(Some(
             php_ini_parser_cb_with_sections
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zval,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    *mut zval,
-                ) -> (),
+               ,
         ));
     } else {
         ini_parser_cb = ::core::mem::transmute::<
@@ -11324,13 +11315,7 @@ pub unsafe extern "C" fn zif_parse_ini_file(
             zend_ini_parser_cb_t,
         >(Some(
             php_simple_ini_parser_cb
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zval,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    *mut zval,
-                ) -> (),
+               ,
         ));
     }
     zend_stream_init_filename_ex(&raw mut fh, filename as *mut zend_string);
@@ -11527,13 +11512,7 @@ pub unsafe extern "C" fn zif_parse_ini_string(
             zend_ini_parser_cb_t,
         >(Some(
             php_ini_parser_cb_with_sections
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zval,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    *mut zval,
-                ) -> (),
+               ,
         ));
     } else {
         ini_parser_cb = ::core::mem::transmute::<
@@ -11549,13 +11528,7 @@ pub unsafe extern "C" fn zif_parse_ini_string(
             zend_ini_parser_cb_t,
         >(Some(
             php_simple_ini_parser_cb
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zval,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    *mut zval,
-                ) -> (),
+               ,
         ));
     }
     string = (if false {
@@ -14454,7 +14427,7 @@ static mut frameless_function_infos_min: [zend_frameless_function_info; 2] = uns
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_min_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_min_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14471,7 +14444,7 @@ static mut frameless_function_infos_max: [zend_frameless_function_info; 2] = uns
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_max_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_max_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14488,7 +14461,7 @@ static mut frameless_function_infos_in_array: [zend_frameless_function_info; 3] 
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_in_array_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_in_array_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14498,7 +14471,7 @@ static mut frameless_function_infos_in_array: [zend_frameless_function_info; 3] 
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_in_array_3
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval, *mut zval) -> (),
+                   ,
             )),
             num_args: 3 as uint32_t,
         },
@@ -14515,7 +14488,7 @@ static mut frameless_function_infos_trim: [zend_frameless_function_info; 3] = un
                 Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_trim_1 as unsafe extern "C" fn(*mut zval, *mut zval) -> (),
+                zflf_trim_1,
             )),
             num_args: 1 as uint32_t,
         },
@@ -14524,7 +14497,7 @@ static mut frameless_function_infos_trim: [zend_frameless_function_info; 3] = un
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_trim_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_trim_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14541,7 +14514,7 @@ static mut frameless_function_infos_implode: [zend_frameless_function_info; 3] =
                 Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_implode_1 as unsafe extern "C" fn(*mut zval, *mut zval) -> (),
+                zflf_implode_1,
             )),
             num_args: 1 as uint32_t,
         },
@@ -14550,7 +14523,7 @@ static mut frameless_function_infos_implode: [zend_frameless_function_info; 3] =
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_implode_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_implode_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14567,7 +14540,7 @@ static mut frameless_function_infos_dirname: [zend_frameless_function_info; 3] =
                 Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_dirname_1 as unsafe extern "C" fn(*mut zval, *mut zval) -> (),
+                zflf_dirname_1,
             )),
             num_args: 1 as uint32_t,
         },
@@ -14576,7 +14549,7 @@ static mut frameless_function_infos_dirname: [zend_frameless_function_info; 3] =
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_dirname_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_dirname_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14593,7 +14566,7 @@ static mut frameless_function_infos_strstr: [zend_frameless_function_info; 3] = 
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_strstr_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_strstr_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14603,7 +14576,7 @@ static mut frameless_function_infos_strstr: [zend_frameless_function_info; 3] = 
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_strstr_3
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval, *mut zval) -> (),
+                   ,
             )),
             num_args: 3 as uint32_t,
         },
@@ -14620,7 +14593,7 @@ static mut frameless_function_infos_strpos: [zend_frameless_function_info; 3] = 
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_strpos_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_strpos_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14630,7 +14603,7 @@ static mut frameless_function_infos_strpos: [zend_frameless_function_info; 3] = 
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_strpos_3
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval, *mut zval) -> (),
+                   ,
             )),
             num_args: 3 as uint32_t,
         },
@@ -14647,7 +14620,7 @@ static mut frameless_function_infos_str_contains: [zend_frameless_function_info;
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_str_contains_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_str_contains_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14665,7 +14638,7 @@ static mut frameless_function_infos_str_starts_with: [zend_frameless_function_in
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_str_starts_with_2
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                   ,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14682,7 +14655,7 @@ static mut frameless_function_infos_substr: [zend_frameless_function_info; 3] = 
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_substr_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_substr_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14692,7 +14665,7 @@ static mut frameless_function_infos_substr: [zend_frameless_function_info; 3] = 
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_substr_3
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval, *mut zval) -> (),
+                   ,
             )),
             num_args: 3 as uint32_t,
         },
@@ -14709,7 +14682,7 @@ static mut frameless_function_infos_strtr: [zend_frameless_function_info; 3] = u
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_strtr_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_strtr_2,
             )),
             num_args: 2 as uint32_t,
         },
@@ -14719,7 +14692,7 @@ static mut frameless_function_infos_strtr: [zend_frameless_function_info; 3] = u
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_strtr_3
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval, *mut zval) -> (),
+                   ,
             )),
             num_args: 3 as uint32_t,
         },
@@ -14737,7 +14710,7 @@ static mut frameless_function_infos_str_replace: [zend_frameless_function_info; 
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_str_replace_3
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval, *mut zval) -> (),
+                   ,
             )),
             num_args: 3 as uint32_t,
         },
@@ -14754,7 +14727,7 @@ static mut frameless_function_infos_dechex: [zend_frameless_function_info; 2] = 
                 Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_dechex_1 as unsafe extern "C" fn(*mut zval, *mut zval) -> (),
+                zflf_dechex_1,
             )),
             num_args: 1 as uint32_t,
         },
@@ -14771,7 +14744,7 @@ static mut frameless_function_infos_is_numeric: [zend_frameless_function_info; 2
                 Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_is_numeric_1 as unsafe extern "C" fn(*mut zval, *mut zval) -> (),
+                zflf_is_numeric_1,
             )),
             num_args: 1 as uint32_t,
         },

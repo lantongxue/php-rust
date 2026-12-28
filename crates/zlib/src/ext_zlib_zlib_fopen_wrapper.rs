@@ -550,51 +550,30 @@ pub static mut php_stream_gzio_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_gziop_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_gziop_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_gziop_close
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
             php_gziop_flush
-                as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+               ,
         ),
         label: b"ZLIB\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             php_gziop_seek
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: None,
         stat: None,
         set_option: Some(
             php_gziop_set_option
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };
@@ -1029,14 +1008,7 @@ static mut gzip_stream_wops: php_stream_wrapper_ops = unsafe {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_gzopen
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         stream_closer: None,
         stream_stat: None,

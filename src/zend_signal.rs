@@ -363,19 +363,9 @@ pub unsafe extern "C" fn zend_sigaction(
                 as ::core::ffi::c_int;
             sa.__sigaction_handler.sa_sigaction = Some(
                 zend_signal_handler_defer
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut siginfo_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut siginfo_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
-                >;
+               ;
             sa.sa_mask = global_sigmask as __sigset_t;
         }
         if sigaction(signo, &raw mut sa, ::core::ptr::null_mut::<sigaction>())
@@ -489,11 +479,7 @@ pub unsafe extern "C" fn zend_signal_activate() {
                 zend_sigs[x as usize],
                 Some(
                     zend_signal_handler_defer
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             );
             x = x.wrapping_add(1);
@@ -533,11 +519,7 @@ pub unsafe extern "C" fn zend_signal_deactivate() {
             if sa.__sigaction_handler.sa_sigaction
                 != Some(
                     zend_signal_handler_defer
-                        as unsafe extern "C" fn(
-                            ::core::ffi::c_int,
-                            *mut siginfo_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 )
                 && sa.__sigaction_handler.sa_sigaction
                     != ::core::mem::transmute::<

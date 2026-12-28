@@ -5278,7 +5278,7 @@ pub unsafe extern "C" fn zend_initialize_class_data(
     _zend_hash_init(
         &raw mut (*ce).function_table,
         8 as uint32_t,
-        Some(zend_function_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zend_function_dtor),
         persistent_hashes,
     );
     (*ce).doc_comment = ::core::ptr::null_mut::<zend_string>();
@@ -7999,7 +7999,7 @@ pub unsafe extern "C" fn zend_get_call_op(
         } else if crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_USER_FUNCTIONS as uint32_t)
         {
             if zend_execute_ex
-                == Some(execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> ())
+                == Some(execute_ex)
             {
                 if (*fbc).common.fn_flags & (ZEND_ACC_DEPRECATED as uint32_t | no_discard) == 0 {
                     return ZEND_DO_UCALL as uint8_t;
@@ -8009,7 +8009,7 @@ pub unsafe extern "C" fn zend_get_call_op(
             }
         }
     } else if zend_execute_ex
-        == Some(execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> ())
+        == Some(execute_ex)
         && zend_execute_internal.is_none()
         && ((*init_op_0).opcode as ::core::ffi::c_int == ZEND_INIT_FCALL_BY_NAME
             || (*init_op_0).opcode as ::core::ffi::c_int == ZEND_INIT_NS_FCALL_BY_NAME)
@@ -10165,7 +10165,7 @@ unsafe extern "C" fn zend_compile_parent_property_hook_call(
                 .wrapping_sub(1 as usize)
             && zend_binary_strcasecmp(
                 &raw mut (*(zend_ast_get_str
-                    as unsafe extern "C" fn(*mut zend_ast) -> *mut zend_string)(
+                   )(
                     method_ast
                 ))
                 .val as *mut ::core::ffi::c_char,
@@ -10179,7 +10179,7 @@ unsafe extern "C" fn zend_compile_parent_property_hook_call(
                     .wrapping_sub(1 as usize)
                 && zend_binary_strcasecmp(
                     &raw mut (*(zend_ast_get_str
-                        as unsafe extern "C" fn(*mut zend_ast) -> *mut zend_string)(
+                       )(
                         method_ast
                     ))
                     .val as *mut ::core::ffi::c_char,
@@ -10296,7 +10296,7 @@ unsafe extern "C" fn zend_compile_call(
                 .wrapping_sub(1 as usize)
             && zend_binary_strcasecmp(
                 &raw mut (*(zend_ast_get_str
-                    as unsafe extern "C" fn(*mut zend_ast) -> *mut zend_string)(
+                   )(
                     name_ast
                 ))
                 .val as *mut ::core::ffi::c_char,
@@ -11657,7 +11657,7 @@ unsafe extern "C" fn zend_compile_label(mut ast: *mut zend_ast) {
         _zend_hash_init(
             compiler_globals.context.labels,
             8 as uint32_t,
-            Some(label_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(label_ptr_dtor),
             crate::zend_type_core::c_bool_is_true(0),
         );
     }
@@ -13551,7 +13551,7 @@ unsafe extern "C" fn zend_compile_single_typename(mut ast: *mut zend_ast) -> zen
                     b"Type declaration '%s' must be unqualified\0" as *const u8
                         as *const ::core::ffi::c_char,
                     &raw mut (*(zend_string_tolower
-                        as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string)(
+                       )(
                         type_name
                     ))
                     .val as *mut ::core::ffi::c_char,
@@ -14780,7 +14780,7 @@ unsafe extern "C" fn zend_property_hook_find_property_usage(
             ast,
             Some(
                 zend_property_hook_find_property_usage
-                    as unsafe extern "C" fn(*mut *mut zend_ast, *mut ::core::ffi::c_void) -> (),
+                   ,
             ),
             context as *mut ::core::ffi::c_void,
         );
@@ -15169,9 +15169,7 @@ unsafe extern "C" fn zend_compile_params(
                     &raw mut (*func_name_1).val as *mut ::core::ffi::c_char,
                     &raw mut (*name).val as *mut ::core::ffi::c_char,
                     &raw mut (*(zend_ast_get_str
-                        as unsafe extern "C" fn(
-                            *mut zend_ast,
-                        ) -> *mut zend_string)(
+                       )(
                         *(&raw mut (*required_param_ast).child as *mut *mut zend_ast)
                             .offset(1 as ::core::ffi::c_int as isize),
                     ))
@@ -16578,7 +16576,7 @@ unsafe extern "C" fn zend_compile_property_hooks(
                         b"Parameter $%s of %s hook %s::$%s must not be pass-by-reference\0"
                             as *const u8 as *const ::core::ffi::c_char,
                         &raw mut (*(zend_ast_get_str
-                            as unsafe extern "C" fn(*mut zend_ast) -> *mut zend_string)(
+                           )(
                             *(&raw mut (*value_param_ast).child as *mut *mut zend_ast)
                                 .offset(1 as ::core::ffi::c_int as isize),
                         ))
@@ -16594,7 +16592,7 @@ unsafe extern "C" fn zend_compile_property_hooks(
                         b"Parameter $%s of %s hook %s::$%s must not be variadic\0" as *const u8
                             as *const ::core::ffi::c_char,
                         &raw mut (*(zend_ast_get_str
-                            as unsafe extern "C" fn(*mut zend_ast) -> *mut zend_string)(
+                           )(
                             *(&raw mut (*value_param_ast).child as *mut *mut zend_ast)
                                 .offset(1 as ::core::ffi::c_int as isize),
                         ))
@@ -16613,7 +16611,7 @@ unsafe extern "C" fn zend_compile_property_hooks(
                         b"Parameter $%s of %s hook %s::$%s must not have a default value\0"
                             as *const u8 as *const ::core::ffi::c_char,
                         &raw mut (*(zend_ast_get_str
-                            as unsafe extern "C" fn(*mut zend_ast) -> *mut zend_string)(
+                           )(
                             *(&raw mut (*value_param_ast).child as *mut *mut zend_ast)
                                 .offset(1 as ::core::ffi::c_int as isize),
                         ))
@@ -16731,19 +16729,9 @@ unsafe extern "C" fn zend_compile_property_hooks(
     if (*ce).get_iterator.is_none() {
         (*ce).get_iterator = Some(
             zend_hooked_object_get_iterator
-                as unsafe extern "C" fn(
-                    *mut zend_class_entry,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                ) -> *mut zend_object_iterator,
+               ,
         )
-            as Option<
-                unsafe extern "C" fn(
-                    *mut zend_class_entry,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                ) -> *mut zend_object_iterator,
-            >;
+           ;
     }
     if crate::zend_type_core::ptr_is_absent((*(*prop_info).ce).c2rust_unnamed.parent_name.is_null()) {
         zend_verify_hooked_property(ce, prop_info, prop_name);
@@ -18276,7 +18264,7 @@ unsafe extern "C" fn zend_get_import_ht(mut type_0: uint32_t) -> *mut HashTable 
                 _zend_hash_init(
                     compiler_globals.file_context.imports,
                     8 as uint32_t,
-                    Some(str_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(str_dtor),
                     crate::zend_type_core::c_bool_is_true(0),
                 );
             }
@@ -18358,7 +18346,7 @@ unsafe extern "C" fn zend_get_import_ht(mut type_0: uint32_t) -> *mut HashTable 
                 _zend_hash_init(
                     compiler_globals.file_context.imports_function,
                     8 as uint32_t,
-                    Some(str_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(str_dtor),
                     crate::zend_type_core::c_bool_is_true(0),
                 );
             }
@@ -18439,7 +18427,7 @@ unsafe extern "C" fn zend_get_import_ht(mut type_0: uint32_t) -> *mut HashTable 
                 _zend_hash_init(
                     compiler_globals.file_context.imports_const,
                     8 as uint32_t,
-                    Some(str_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                    Some(str_dtor),
                     crate::zend_type_core::c_bool_is_true(0),
                 );
             }
@@ -19307,12 +19295,12 @@ unsafe extern "C" fn zend_ct_eval_greater(
         if kind as ::core::ffi::c_int == ZEND_AST_GREATER as ::core::ffi::c_int {
             Some(
                 is_smaller_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             )
         } else {
             Some(
                 is_smaller_or_equal_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             )
         };
     fn_0.expect("non-null function pointer")(result, op2, op1);
@@ -20704,7 +20692,7 @@ unsafe extern "C" fn zend_compile_assign_coalesce(mut result: *mut znode, mut as
     _zend_hash_init(
         compiler_globals.memoized_exprs,
         0 as uint32_t,
-        Some(znode_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(znode_dtor),
         crate::zend_type_core::c_bool_is_true(0),
     );
     compiler_globals.memoize_mode = ZEND_MEMOIZE_COMPILE;
@@ -22360,7 +22348,7 @@ unsafe extern "C" fn zend_compile_const_expr(
         ast,
         Some(
             zend_compile_const_expr
-                as unsafe extern "C" fn(*mut *mut zend_ast, *mut ::core::ffi::c_void) -> (),
+               ,
         ),
         context,
     );
@@ -23203,8 +23191,8 @@ unsafe extern "C" fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
             }
             child = (&raw mut (*ast).child as *mut *mut zend_ast).offset(
                 (2 as ::core::ffi::c_int
-                    - (zend_is_true as unsafe extern "C" fn(*const zval) -> bool)(
-                        (zend_ast_get_zval as unsafe extern "C" fn(*mut zend_ast) -> *mut zval)(
+                    - (zend_is_true)(
+                        (zend_ast_get_zval)(
                             *(&raw mut (*ast).child as *mut *mut zend_ast)
                                 .offset(0 as ::core::ffi::c_int as isize),
                         ),

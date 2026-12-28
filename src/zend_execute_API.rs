@@ -1898,7 +1898,7 @@ pub unsafe extern "C" fn init_executor() {
     _zend_hash_init(
         &raw mut executor_globals.symbol_table,
         64 as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     zend_llist_apply(
@@ -1907,7 +1907,7 @@ pub unsafe extern "C" fn init_executor() {
             Option<unsafe extern "C" fn(*mut zend_extension) -> ()>,
             llist_apply_func_t,
         >(Some(
-            zend_extension_activator as unsafe extern "C" fn(*mut zend_extension) -> (),
+            zend_extension_activator,
         )),
     );
     _zend_hash_init(
@@ -2035,8 +2035,7 @@ unsafe extern "C" fn zend_throw_or_error(
 pub unsafe extern "C" fn shutdown_destructors() {
     if compiler_globals.unclean_shutdown {
         executor_globals.symbol_table.pDestructor =
-            Some(zend_unclean_zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ())
-                as dtor_func_t;
+            Some(zend_unclean_zval_ptr_dtor);
     }
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -2059,7 +2058,7 @@ pub unsafe extern "C" fn shutdown_destructors() {
                     Option<unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int>,
                     apply_func_t,
                 >(Some(
-                    zval_call_destructor as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+                    zval_call_destructor,
                 )),
             );
             if !crate::zend_type_core::shutdown_destructors_repeat(
@@ -2095,7 +2094,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
                 executor_globals.zend_constants,
                 Some(
                     clean_non_persistent_constant_full
-                        as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
         } else {
@@ -2490,7 +2489,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut zval) -> ()>,
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-            >(Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ())),
+            >(Some(zval_ptr_dtor)),
             true,
         );
         zend_stack_clean(
@@ -2498,7 +2497,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(*mut zval) -> ()>,
                 Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-            >(Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ())),
+            >(Some(zval_ptr_dtor)),
             true,
         );
     } else {
@@ -2578,7 +2577,7 @@ pub unsafe extern "C" fn shutdown_executor() {
                 Option<unsafe extern "C" fn(*mut zend_extension) -> ()>,
                 llist_apply_func_t,
             >(Some(
-                zend_extension_deactivator as unsafe extern "C" fn(*mut zend_extension) -> (),
+                zend_extension_deactivator,
             )),
         );
     }
@@ -2601,14 +2600,14 @@ pub unsafe extern "C" fn shutdown_executor() {
                 executor_globals.function_table,
                 Some(
                     clean_non_persistent_function_full
-                        as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
             zend_hash_reverse_apply(
                 executor_globals.class_table,
                 Some(
                     clean_non_persistent_class_full
-                        as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
         } else {
@@ -4908,7 +4907,7 @@ unsafe extern "C" fn zend_timeout_handler(mut dummy: ::core::ffi::c_int) {
         let mut output_len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         if zend_is_compiling() {
             error_filename = &raw mut (*(zend_get_compiled_filename
-                as unsafe extern "C" fn() -> *mut zend_string)(
+               )(
             ))
             .val as *mut ::core::ffi::c_char;
             error_lineno = zend_get_compiled_lineno() as uint32_t;
@@ -4995,7 +4994,7 @@ unsafe extern "C" fn zend_set_timeout_ex(mut seconds: zend_long, mut reset_signa
     if reset_signals {
         zend_signal(
             signo,
-            Some(zend_timeout_handler as unsafe extern "C" fn(::core::ffi::c_int) -> ()),
+            Some(zend_timeout_handler),
         );
     }
 }

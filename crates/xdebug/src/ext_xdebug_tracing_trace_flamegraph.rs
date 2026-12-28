@@ -499,7 +499,7 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_init(
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut flamegraph_function) -> ()>,
             xdebug_hash_dtor_t,
-        >(Some(fg_function_dtor as unsafe extern "C" fn(*mut flamegraph_function) -> ())),
+        >(Some(fg_function_dtor)),
     );
     return tmp_flamegraph_context;
 }
@@ -657,37 +657,25 @@ pub static mut xdebug_trace_handler_flamegraph_cost: xdebug_trace_handler_t = un
     xdebug_trace_handler_t {
         init: Some(
             xdebug_trace_flamegraph_init_cost
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    *mut zend_string,
-                    ::core::ffi::c_long,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         deinit: Some(
             xdebug_trace_flamegraph_deinit
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         write_header: None,
         write_footer: None,
         get_filename: Some(
             xdebug_trace_flamegraph_get_filename
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         function_entry: Some(
             xdebug_trace_flamegraph_function_entry
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut function_stack_entry,
-                ) -> (),
+               ,
         ),
         function_exit: Some(
             xdebug_trace_flamegraph_function_exit
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut function_stack_entry,
-                ) -> (),
+               ,
         ),
         return_value: None,
         generator_return_value: None,
@@ -699,37 +687,25 @@ pub static mut xdebug_trace_handler_flamegraph_mem: xdebug_trace_handler_t = uns
     xdebug_trace_handler_t {
         init: Some(
             xdebug_trace_flamegraph_init_mem
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    *mut zend_string,
-                    ::core::ffi::c_long,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         deinit: Some(
             xdebug_trace_flamegraph_deinit
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         write_header: None,
         write_footer: None,
         get_filename: Some(
             xdebug_trace_flamegraph_get_filename
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         function_entry: Some(
             xdebug_trace_flamegraph_function_entry
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut function_stack_entry,
-                ) -> (),
+               ,
         ),
         function_exit: Some(
             xdebug_trace_flamegraph_function_exit
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut function_stack_entry,
-                ) -> (),
+               ,
         ),
         return_value: None,
         generator_return_value: None,

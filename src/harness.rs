@@ -3398,7 +3398,7 @@ pub unsafe fn request_startup() {
     _zend_hash_init(
         &raw mut bf::basic_globals.putenv_ht,
         1,
-        Some(bf::php_putenv_destructor as unsafe extern "C" fn(*mut bf::zval)),
+        Some(bf::php_putenv_destructor),
         false,
     );
     // Round 496: "https"/"ftps" first. In C the sorted MINIT order

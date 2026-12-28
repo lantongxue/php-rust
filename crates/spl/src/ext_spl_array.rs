@@ -2959,7 +2959,7 @@ unsafe extern "C" fn spl_array_get_debug_info(mut obj: *mut zend_object) -> *mut
             debug_info,
             properties,
             ::core::mem::transmute::<Option<unsafe extern "C" fn(*mut zval) -> ()>, copy_ctor_func_t>(
-                Some(zval_add_ref as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(zval_add_ref),
             ),
         );
         let mut storage: *mut zval = &raw mut (*intern).array;
@@ -3345,7 +3345,7 @@ unsafe extern "C" fn spl_array_set_array(
             if handler
                 != Some(
                     zend_std_get_properties
-                        as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
+                       ,
                 )
                 || (*(*(*array).value.obj).handlers)
                     .get_properties_for
@@ -4712,30 +4712,26 @@ unsafe extern "C" fn spl_array_it_get_gc(
 }
 static mut spl_array_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
-        dtor: Some(spl_array_it_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        dtor: Some(spl_array_it_dtor),
         valid: Some(
-            spl_array_it_valid as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+            spl_array_it_valid,
         ),
         get_current_data: Some(
             spl_array_it_get_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             spl_array_it_get_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
-            spl_array_it_move_forward as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_array_it_move_forward,
         ),
-        rewind: Some(spl_array_it_rewind as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        rewind: Some(spl_array_it_rewind),
         invalidate_current: None,
         get_gc: Some(
             spl_array_it_get_gc
-                as unsafe extern "C" fn(
-                    *mut zend_object_iterator,
-                    *mut *mut zval,
-                    *mut ::core::ffi::c_int,
-                ) -> *mut HashTable,
+               ,
         ),
     }
 };
@@ -5206,9 +5202,9 @@ pub unsafe extern "C" fn zm_startup_spl_array(
         zend_ce_countable,
     );
     (*spl_ce_ArrayObject).c2rust_unnamed_0.create_object = Some(
-        spl_array_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_array_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_ArrayObject).default_object_handlers = &raw mut spl_handler_ArrayObject;
     memcpy(
         &raw mut spl_handler_ArrayObject as *mut ::core::ffi::c_void,
@@ -5217,100 +5213,59 @@ pub unsafe extern "C" fn zm_startup_spl_array(
     );
     spl_handler_ArrayObject.offset = 88 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     spl_handler_ArrayObject.clone_obj =
-        Some(spl_array_object_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object)
-            as zend_object_clone_obj_t;
+        Some(spl_array_object_clone);
     spl_handler_ArrayObject.read_dimension = Some(
         spl_array_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     spl_handler_ArrayObject.write_dimension = Some(
         spl_array_write_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     spl_handler_ArrayObject.unset_dimension =
-        Some(spl_array_unset_dimension as unsafe extern "C" fn(*mut zend_object, *mut zval) -> ())
-            as zend_object_unset_dimension_t;
+        Some(spl_array_unset_dimension);
     spl_handler_ArrayObject.has_dimension = Some(
         spl_array_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     spl_handler_ArrayObject.count_elements = Some(
         spl_array_object_count_elements
-            as unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> zend_result,
-    ) as zend_object_count_elements_t;
+           ,
+    );
     spl_handler_ArrayObject.get_properties_for = Some(
         spl_array_get_properties_for
-            as unsafe extern "C" fn(*mut zend_object, zend_prop_purpose) -> *mut HashTable,
-    ) as zend_object_get_properties_for_t;
+           ,
+    );
     spl_handler_ArrayObject.get_gc = Some(
         spl_array_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     spl_handler_ArrayObject.read_property = Some(
         spl_array_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     spl_handler_ArrayObject.write_property = Some(
         spl_array_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     spl_handler_ArrayObject.get_property_ptr_ptr = Some(
         spl_array_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     spl_handler_ArrayObject.has_property = Some(
         spl_array_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     spl_handler_ArrayObject.unset_property = Some(
         spl_array_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     spl_handler_ArrayObject.compare = Some(
         spl_array_compare_objects
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     spl_handler_ArrayObject.free_obj =
-        Some(spl_array_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(spl_array_object_free_storage);
     spl_ce_ArrayIterator = register_class_ArrayIterator(
         spl_ce_SeekableIterator,
         zend_ce_arrayaccess,
@@ -5318,48 +5273,28 @@ pub unsafe extern "C" fn zm_startup_spl_array(
         zend_ce_countable,
     );
     (*spl_ce_ArrayIterator).c2rust_unnamed_0.create_object = Some(
-        spl_array_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_array_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_ArrayIterator).default_object_handlers = &raw mut spl_handler_ArrayObject;
     (*spl_ce_ArrayIterator).get_iterator = Some(
         spl_array_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     spl_ce_RecursiveArrayIterator =
         register_class_RecursiveArrayIterator(spl_ce_ArrayIterator, spl_ce_RecursiveIterator);
     (*spl_ce_RecursiveArrayIterator)
         .c2rust_unnamed_0
         .create_object = Some(
-        spl_array_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_array_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_RecursiveArrayIterator).get_iterator = Some(
         spl_array_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     return SUCCESS;
 }
 static mut arginfo_class_ArrayObject___construct: [zend_internal_arg_info; 4] =

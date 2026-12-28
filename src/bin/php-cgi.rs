@@ -1066,7 +1066,7 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
         FCGI_PGROUP = libc::getpgrp();
         let mut act: libc::sigaction = std::mem::zeroed();
         act.sa_sigaction =
-            fastcgi_cleanup as unsafe extern "C" fn(c_int) as usize;
+            fastcgi_cleanup as usize;
         libc::sigemptyset(&mut act.sa_mask);
         act.sa_flags = 0;
         let mut old_term: libc::sigaction = std::mem::zeroed();

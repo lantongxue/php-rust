@@ -551,27 +551,27 @@ static mut test_traversable_it_vtable: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
         dtor: Some(
             test_traversable_it_dtor
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         valid: Some(
             test_traversable_it_valid
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+               ,
         ),
         get_current_data: Some(
             test_traversable_it_current
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             test_traversable_it_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
             test_traversable_it_next
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         rewind: Some(
             test_traversable_it_rewind
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         invalidate_current: None,
         get_gc: None,
@@ -726,19 +726,9 @@ pub unsafe extern "C" fn zend_test_iterators_init() {
     );
     (*traversable_test_ce).get_iterator = Some(
         test_traversable_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
 }
 unsafe extern "C" fn run_static_initializers() {
     class_ZendTest_Iterators_TraversableTest_methods = [

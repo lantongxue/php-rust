@@ -865,106 +865,68 @@ pub static mut php_uri_parser_php_parse_url: php_uri_parser = unsafe {
         name: PHP_URI_PARSER_PHP_PARSE_URL.as_ptr(),
         parse: Some(
             uri_parser_php_parse_url_parse
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *const ::core::ffi::c_void,
-                    *mut zval,
-                    bool,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         clone: None,
         to_string: None,
         destroy: Some(
             uri_parser_php_parse_url_destroy
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         property_handler: C2RustUnnamed_15 {
             scheme: php_uri_property_handler {
                 read: Some(
                     uri_parser_php_parse_url_scheme_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: None,
             },
             username: php_uri_property_handler {
                 read: Some(
                     uri_parser_php_parse_url_username_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: None,
             },
             password: php_uri_property_handler {
                 read: Some(
                     uri_parser_php_parse_url_password_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: None,
             },
             host: php_uri_property_handler {
                 read: Some(
                     uri_parser_php_parse_url_host_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: None,
             },
             port: php_uri_property_handler {
                 read: Some(
                     uri_parser_php_parse_url_port_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: None,
             },
             path: php_uri_property_handler {
                 read: Some(
                     uri_parser_php_parse_url_path_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: None,
             },
             query: php_uri_property_handler {
                 read: Some(
                     uri_parser_php_parse_url_query_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: None,
             },
             fragment: php_uri_property_handler {
                 read: Some(
                     uri_parser_php_parse_url_fragment_read
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            php_uri_component_read_mode,
-                            *mut zval,
-                        ) -> zend_result,
+                       ,
                 ),
                 write: None,
             },

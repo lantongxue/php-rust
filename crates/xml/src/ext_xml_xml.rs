@@ -2654,16 +2654,13 @@ pub static mut xml_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_xml
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_xml as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_xml,
         ),
         version: PHP_XML_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_xml_globals>() as size_t,
@@ -2674,7 +2671,7 @@ pub static mut xml_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(
             Some(
-                zm_globals_ctor_xml as unsafe extern "C" fn(*mut zend_xml_globals) -> (),
+                zm_globals_ctor_xml,
             ),
         ),
         globals_dtor: None,
@@ -2693,13 +2690,11 @@ static mut xml_encodings: [xml_encoding; 4] = unsafe {
                 as *mut XML_Char,
             decoding_function: Some(
                 xml_decode_iso_8859_1
-                    as unsafe extern "C" fn(::core::ffi::c_ushort) -> ::core::ffi::c_char,
+                   ,
             ),
             encoding_function: Some(
                 xml_encode_iso_8859_1
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_uchar,
-                    ) -> ::core::ffi::c_ushort,
+                   ,
             ),
         },
         xml_encoding {
@@ -2707,13 +2702,11 @@ static mut xml_encodings: [xml_encoding; 4] = unsafe {
                 as *mut XML_Char,
             decoding_function: Some(
                 xml_decode_us_ascii
-                    as unsafe extern "C" fn(::core::ffi::c_ushort) -> ::core::ffi::c_char,
+                   ,
             ),
             encoding_function: Some(
                 xml_encode_us_ascii
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_uchar,
-                    ) -> ::core::ffi::c_ushort,
+                   ,
             ),
         },
         xml_encoding {
@@ -2827,8 +2820,8 @@ pub unsafe extern "C" fn zm_startup_xml(
     xml_parser_ce = register_class_XMLParser();
     (*xml_parser_ce).c2rust_unnamed_0.create_object = Some(
         xml_parser_create_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*xml_parser_ce).default_object_handlers = &raw mut xml_parser_object_handlers;
     memcpy(
         &raw mut xml_parser_object_handlers as *mut ::core::ffi::c_void,
@@ -2838,46 +2831,34 @@ pub unsafe extern "C" fn zm_startup_xml(
     xml_parser_object_handlers.offset = 520 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     xml_parser_object_handlers.free_obj = Some(
-        xml_parser_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        xml_parser_free_obj,
+    );
     xml_parser_object_handlers.get_gc = Some(
         xml_parser_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     xml_parser_object_handlers.get_constructor = Some(
         xml_parser_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     xml_parser_object_handlers.clone_obj = None;
     xml_parser_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     register_xml_symbols(module_number);
     php_xml_mem_hdlrs.malloc_fcn = Some(
         php_xml_malloc_wrapper
-            as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
-    ) as Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>;
+           ,
+    );
     php_xml_mem_hdlrs.realloc_fcn = Some(
         php_xml_realloc_wrapper
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
-        >;
+       ;
     php_xml_mem_hdlrs.free_fcn = Some(
-        php_xml_free_wrapper as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-    ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+        php_xml_free_wrapper,
+    );
     return SUCCESS;
 }
 #[no_mangle]
@@ -5280,15 +5261,11 @@ pub unsafe extern "C" fn zif_xml_set_element_handler(
         (*parser).parser,
         Some(
             xml_startElementHandler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const XML_Char,
-                    *mut *const XML_Char,
-                ) -> (),
+               ,
         ),
         Some(
             xml_endElementHandler
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const XML_Char) -> (),
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5426,11 +5403,7 @@ pub unsafe extern "C" fn zif_xml_set_character_data_handler(
         (*parser).parser,
         Some(
             xml_characterDataHandler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const XML_Char,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5474,11 +5447,7 @@ pub unsafe extern "C" fn zif_xml_set_processing_instruction_handler(
         (*parser).parser,
         Some(
             xml_processingInstructionHandler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const XML_Char,
-                    *const XML_Char,
-                ) -> (),
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5519,11 +5488,7 @@ pub unsafe extern "C" fn zif_xml_set_default_handler(
         (*parser).parser,
         Some(
             xml_defaultHandler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const XML_Char,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5564,14 +5529,7 @@ pub unsafe extern "C" fn zif_xml_set_unparsed_entity_decl_handler(
         (*parser).parser,
         Some(
             xml_unparsedEntityDeclHandler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const XML_Char,
-                    *const XML_Char,
-                    *const XML_Char,
-                    *const XML_Char,
-                    *const XML_Char,
-                ) -> (),
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5612,13 +5570,7 @@ pub unsafe extern "C" fn zif_xml_set_notation_decl_handler(
         (*parser).parser,
         Some(
             xml_notationDeclHandler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const XML_Char,
-                    *const XML_Char,
-                    *const XML_Char,
-                    *const XML_Char,
-                ) -> (),
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5659,13 +5611,7 @@ pub unsafe extern "C" fn zif_xml_set_external_entity_ref_handler(
         (*parser).parser,
         Some(
             xml_externalEntityRefHandler
-                as unsafe extern "C" fn(
-                    XML_Parser,
-                    *const XML_Char,
-                    *const XML_Char,
-                    *const XML_Char,
-                    *const XML_Char,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5706,11 +5652,7 @@ pub unsafe extern "C" fn zif_xml_set_start_namespace_decl_handler(
         (*parser).parser,
         Some(
             xml_startNamespaceDeclHandler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const XML_Char,
-                    *const XML_Char,
-                ) -> (),
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5751,7 +5693,7 @@ pub unsafe extern "C" fn zif_xml_set_end_namespace_decl_handler(
         (*parser).parser,
         Some(
             xml_endNamespaceDeclHandler
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const XML_Char) -> (),
+               ,
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5870,26 +5812,18 @@ pub unsafe extern "C" fn zif_xml_parse_into_struct(
         (*parser).parser,
         Some(
             xml_startElementHandler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const XML_Char,
-                    *mut *const XML_Char,
-                ) -> (),
+               ,
         ),
         Some(
             xml_endElementHandler
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *const XML_Char) -> (),
+               ,
         ),
     );
     php_XML_SetCharacterDataHandler(
         (*parser).parser,
         Some(
             xml_characterDataHandler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const XML_Char,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
     let mut __z: *mut zval = return_value;

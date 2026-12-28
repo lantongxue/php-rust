@@ -3244,9 +3244,9 @@ pub unsafe extern "C" fn zim_Exception___toString(
 unsafe extern "C" fn zend_init_exception_class_entry(mut ce: *mut zend_class_entry) {
     (*ce).c2rust_unnamed_0.create_object = Some(
         zend_default_exception_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*ce).default_object_handlers = &raw mut default_exception_handlers;
 }
 #[no_mangle]
@@ -3256,17 +3256,9 @@ pub unsafe extern "C" fn zend_register_default_exception() {
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_throwable
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zend_class_entry,
-            ) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zend_class_entry,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
     memcpy(
         &raw mut default_exception_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

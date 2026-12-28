@@ -21744,9 +21744,7 @@ unsafe extern "C" fn _zend_update_type_info(
                 && (*(*ce).default_object_handlers).get_constructor
                     == Some(
                         zend_std_get_constructor
-                            as unsafe extern "C" fn(
-                                *mut zend_object,
-                            ) -> *mut zend_function,
+                           ,
                     )
             {
                 current_block_3361 = 11055805414991870315;
@@ -28308,12 +28306,7 @@ unsafe extern "C" fn _zend_update_type_info(
                             || (*(*ce_0).default_object_handlers).write_property
                                 != Some(
                                     zend_std_write_property
-                                        as unsafe extern "C" fn(
-                                            *mut zend_object,
-                                            *mut zend_string,
-                                            *mut zval,
-                                            *mut *mut ::core::ffi::c_void,
-                                        ) -> *mut zval,
+                                       ,
                                 )
                             || (*ssa_var_info.offset((*ssa_op).op1_use as isize))
                                 .is_instanceof() as ::core::ffi::c_int != 0);
@@ -36785,13 +36778,7 @@ unsafe extern "C" fn _zend_update_type_info(
                                                 && (*(*ce_1).default_object_handlers).read_property
                                                     == Some(
                                                         zend_std_read_property
-                                                            as unsafe extern "C" fn(
-                                                                *mut zend_object,
-                                                                *mut zend_string,
-                                                                ::core::ffi::c_int,
-                                                                *mut *mut ::core::ffi::c_void,
-                                                                *mut zval,
-                                                            ) -> *mut zval,
+                                                           ,
                                                     ) && crate::zend_type_core::ptr_is_absent((*ce_1).__get.is_null())
                                                 && !result_may_be_separated(ssa, ssa_op)
                                             {
@@ -43967,22 +43954,12 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                         || (*(*ce).default_object_handlers).write_property
                             != Some(
                                 zend_std_write_property
-                                    as unsafe extern "C" fn(
-                                        *mut zend_object,
-                                        *mut zend_string,
-                                        *mut zval,
-                                        *mut *mut ::core::ffi::c_void,
-                                    ) -> *mut zval,
+                                   ,
                             )
                         || (*(*ce).default_object_handlers).get_property_ptr_ptr
                             != Some(
                                 zend_std_get_property_ptr_ptr
-                                    as unsafe extern "C" fn(
-                                        *mut zend_object,
-                                        *mut zend_string,
-                                        ::core::ffi::c_int,
-                                        *mut *mut ::core::ffi::c_void,
-                                    ) -> *mut zval,
+                                   ,
                             ) || crate::zend_type_core::ptr_is_present((*ce).__get.is_null()) || crate::zend_type_core::ptr_is_present((*ce).__set.is_null())
                         || crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null())
                     {

@@ -5510,22 +5510,13 @@ unsafe extern "C" fn parse_context_params(
         (*context).notifier = php_stream_notification_alloc();
         (*(*context).notifier).func = Some(
             user_space_stream_notifier
-                as unsafe extern "C" fn(
-                    *mut php_stream_context,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    size_t,
-                    size_t,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
-        ) as php_stream_notification_func;
+               ,
+        );
         (*(*context).notifier).ptr = fcc as *mut ::core::ffi::c_void;
         (*(*context).notifier).dtor = Some(
-            user_space_stream_notifier_dtor as unsafe extern "C" fn(*mut php_stream_notifier) -> (),
+            user_space_stream_notifier_dtor,
         )
-            as Option<unsafe extern "C" fn(*mut php_stream_notifier) -> ()>;
+           ;
     }
     tmp = zend_hash_str_find_deref(
         params,
@@ -6215,16 +6206,7 @@ pub unsafe extern "C" fn zif_stream_context_get_params(
         && (*(*context).notifier).func
             == Some(
                 user_space_stream_notifier
-                    as unsafe extern "C" fn(
-                        *mut php_stream_context,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_char,
-                        ::core::ffi::c_int,
-                        size_t,
-                        size_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             )
     {
         let mut fcc: *mut zend_fcall_info_cache =

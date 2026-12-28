@@ -1439,91 +1439,43 @@ pub static mut xdebug_handler_dbgp: xdebug_remote_handler = unsafe {
     _xdebug_remote_handler {
         remote_init: Some(
             xdebug_dbgp_init
-                as unsafe extern "C" fn(
-                    *mut xdebug_con,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         remote_deinit: Some(
             xdebug_dbgp_deinit
-                as unsafe extern "C" fn(*mut xdebug_con) -> ::core::ffi::c_int,
+               ,
         ),
         remote_error: Some(
             xdebug_dbgp_error
-                as unsafe extern "C" fn(
-                    *mut xdebug_con,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_char,
-                    *mut ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_uint,
-                    *mut xdebug_vector,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         break_on_line: Some(
             xdebug_dbgp_break_on_line
-                as unsafe extern "C" fn(
-                    *mut xdebug_con,
-                    *mut xdebug_brk_info,
-                    *mut zend_string,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         remote_breakpoint: Some(
             xdebug_dbgp_breakpoint
-                as unsafe extern "C" fn(
-                    *mut xdebug_con,
-                    *mut xdebug_vector,
-                    *mut xdebug_str,
-                    ::core::ffi::c_long,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_char,
-                    *mut ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *mut xdebug_brk_info,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         resolve_breakpoints: Some(
             xdebug_dbgp_resolve_breakpoints
-                as unsafe extern "C" fn(
-                    *mut xdebug_con,
-                    *mut zend_string,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         remote_stream_output: Some(
             xdebug_dbgp_stream_output
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_uint,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         remote_notification: Some(
             xdebug_dbgp_notification
-                as unsafe extern "C" fn(
-                    *mut xdebug_con,
-                    *mut xdebug_str,
-                    ::core::ffi::c_long,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_char,
-                    *mut ::core::ffi::c_char,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         user_notification: Some(
             xdebug_dbgp_user_notify
-                as unsafe extern "C" fn(
-                    *mut xdebug_con,
-                    *mut zend_string,
-                    ::core::ffi::c_long,
-                    *mut zval,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         register_eval_id: Some(
             xdebug_dbgp_register_eval_id
-                as unsafe extern "C" fn(
-                    *mut xdebug_con,
-                    *mut function_stack_entry,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     }
 };
@@ -1753,11 +1705,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"breakpoint_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_breakpoint_get
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1766,11 +1714,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"breakpoint_list\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_breakpoint_list
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int,
@@ -1779,11 +1723,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"breakpoint_remove\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_breakpoint_remove
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1792,11 +1732,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"breakpoint_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_breakpoint_set
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1805,11 +1741,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"breakpoint_update\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_breakpoint_update
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1818,11 +1750,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"context_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_context_get
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1831,11 +1759,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"context_names\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_context_names
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int,
@@ -1844,11 +1768,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"eval\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_eval
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1857,11 +1777,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"feature_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_feature_get
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int,
@@ -1870,11 +1786,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"feature_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_feature_set
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1883,11 +1795,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"typemap_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_typemap_get
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int,
@@ -1896,11 +1804,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"property_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_property_get
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1909,11 +1813,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"property_set\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_property_set
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1922,11 +1822,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"property_value\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_property_value
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1935,11 +1831,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"source\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_source
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1948,11 +1840,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"stack_depth\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_stack_depth
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1961,11 +1849,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"stack_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_stack_get
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -1974,11 +1858,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"status\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_status
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int,
@@ -1987,11 +1867,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"stderr\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_stderr
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -2000,11 +1876,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"stdout\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_stdout
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -2013,11 +1885,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"run\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_run
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 1 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -2026,11 +1894,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"step_into\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_step_into
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 1 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -2039,11 +1903,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"step_out\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_step_out
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 1 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -2052,11 +1912,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"step_over\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_step_over
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 1 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -2065,11 +1921,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"stop\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_stop
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 2 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int,
@@ -2078,11 +1930,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"detach\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_detach
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 2 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int,
@@ -2091,11 +1939,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
             name: b"xcmd_profiler_name_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_xcmd_profiler_name_get
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int,
@@ -2105,11 +1949,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = unsafe {
                 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_dbgp_handle_xcmd_get_executable_lines
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_con,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             cont: 0 as ::core::ffi::c_int,
             flags: (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
@@ -3915,11 +3755,7 @@ unsafe extern "C" fn line_breakpoint_exists(
         &raw mut line_found as *mut ::core::ffi::c_void,
         Some(
             breakpoint_exists_helper
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut xdebug_hash_element,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         key as *mut ::core::ffi::c_void,
     );
@@ -3952,11 +3788,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_breakpoint_list(
         *retval as *mut ::core::ffi::c_void,
         Some(
             breakpoint_list_helper
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut xdebug_hash_element,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         NULL_1,
     );
@@ -9166,15 +8998,11 @@ unsafe extern "C" fn attach_context_vars(
                 if !key.is_null() {
                     let mut fresh0: xdebug_str = xdebug_str {
                         l: (strlen
-                            as unsafe extern "C" fn(
-                                *const ::core::ffi::c_char,
-                            ) -> size_t)(
+                           )(
                             &raw mut (*key).val as *mut ::core::ffi::c_char,
                         ),
                         a: (strlen
-                            as unsafe extern "C" fn(
-                                *const ::core::ffi::c_char,
-                            ) -> size_t)(&raw mut (*key).val as *mut ::core::ffi::c_char)
+                           )(&raw mut (*key).val as *mut ::core::ffi::c_char)
                             .wrapping_add(1 as size_t),
                         d: &raw mut (*key).val as *mut ::core::ffi::c_char,
                         rc: 0,
@@ -9446,12 +9274,7 @@ unsafe extern "C" fn attach_context_vars(
                     >(
                         Some(
                             xdebug_add_filtered_symboltable_var
-                                as unsafe extern "C" fn(
-                                    *mut zval,
-                                    ::core::ffi::c_int,
-                                    ::core::ffi::VaList,
-                                    *mut zend_hash_key,
-                                ) -> ::core::ffi::c_int,
+                               ,
                         ),
                     ),
                     1 as ::core::ffi::c_int,
@@ -9480,13 +9303,9 @@ unsafe extern "C" fn attach_context_vars(
         if must_add_this {
             let mut fresh1: xdebug_str = xdebug_str {
                 l: (strlen
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                    ) -> size_t)(b"this\0" as *const u8 as *const ::core::ffi::c_char),
+                   )(b"this\0" as *const u8 as *const ::core::ffi::c_char),
                 a: (strlen
-                    as unsafe extern "C" fn(
-                        *const ::core::ffi::c_char,
-                    ) -> size_t)(b"this\0" as *const u8 as *const ::core::ffi::c_char)
+                   )(b"this\0" as *const u8 as *const ::core::ffi::c_char)
                     .wrapping_add(1 as size_t),
                 d: b"this\0" as *const u8 as *const ::core::ffi::c_char
                     as *mut ::core::ffi::c_char,
@@ -9833,11 +9652,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_context_get(
         depth as ::core::ffi::c_long,
         Some(
             attach_declared_var_with_contents
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut xdebug_hash_element,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     match res {
@@ -10908,15 +10723,12 @@ pub unsafe extern "C" fn xdebug_dbgp_init(
         >(
             Some(
                 xdebug_hash_admin_dtor
-                    as unsafe extern "C" fn(*mut xdebug_brk_admin) -> (),
+                   ,
             ),
         ),
         Some(
             xdebug_compare_brk_info
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
     (*context).function_breakpoints = xdebug_hash_alloc(
@@ -10924,14 +10736,14 @@ pub unsafe extern "C" fn xdebug_dbgp_init(
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut xdebug_brk_info) -> ()>,
             xdebug_hash_dtor_t,
-        >(Some(xdebug_hash_brk_dtor as unsafe extern "C" fn(*mut xdebug_brk_info) -> ())),
+        >(Some(xdebug_hash_brk_dtor)),
     );
     (*context).exception_breakpoints = xdebug_hash_alloc(
         64 as ::core::ffi::c_int,
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut xdebug_brk_info) -> ()>,
             xdebug_hash_dtor_t,
-        >(Some(xdebug_hash_brk_dtor as unsafe extern "C" fn(*mut xdebug_brk_info) -> ())),
+        >(Some(xdebug_hash_brk_dtor)),
     );
     (*context).line_breakpoints = xdebug_llist_alloc(
         ::core::mem::transmute::<
@@ -10945,10 +10757,7 @@ pub unsafe extern "C" fn xdebug_dbgp_init(
         >(
             Some(
                 xdebug_llist_brk_dtor
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut xdebug_brk_info,
-                    ) -> (),
+                   ,
             ),
         ),
     );
@@ -10960,7 +10769,7 @@ pub unsafe extern "C" fn xdebug_dbgp_init(
         >(
             Some(
                 xdebug_hash_eval_info_dtor
-                    as unsafe extern "C" fn(*mut xdebug_eval_info) -> (),
+                   ,
             ),
         ),
     );
@@ -12010,11 +11819,7 @@ pub unsafe extern "C" fn xdebug_dbgp_resolve_breakpoints(
         &raw mut resolv_ctxt as *mut ::core::ffi::c_void,
         Some(
             breakpoint_resolve_helper
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut xdebug_hash_element,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         NULL_1,
     );

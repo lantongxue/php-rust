@@ -1756,16 +1756,13 @@ pub static mut xmlwriter_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_xmlwriter
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_xmlwriter as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_xmlwriter,
         ),
         version: PHP_XMLWRITER_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1949,10 +1946,7 @@ pub unsafe extern "C" fn zif_xmlwriter_set_indent_string(
         return_value,
         Some(
             xmlTextWriterSetIndentString
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
@@ -1967,10 +1961,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_attribute(
         return_value,
         Some(
             xmlTextWriterStartAttribute
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         b"attribute name\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -1986,7 +1977,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_attribute(
         return_value,
         Some(
             xmlTextWriterEndAttribute
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -2252,10 +2243,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_element(
         return_value,
         Some(
             xmlTextWriterStartElement
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         b"element name\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -2355,7 +2343,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_element(
         return_value,
         Some(
             xmlTextWriterEndElement
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -2369,7 +2357,7 @@ pub unsafe extern "C" fn zif_xmlwriter_full_end_element(
         return_value,
         Some(
             xmlTextWriterFullEndElement
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -2574,10 +2562,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_pi(
         return_value,
         Some(
             xmlTextWriterStartPI
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         b"PI target\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -2593,7 +2578,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_pi(
         return_value,
         Some(
             xmlTextWriterEndPI
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -2723,7 +2708,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_cdata(
         return_value,
         Some(
             xmlTextWriterEndCDATA
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -2737,10 +2722,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_cdata(
         return_value,
         Some(
             xmlTextWriterWriteCDATA
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
@@ -2755,10 +2737,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_raw(
         return_value,
         Some(
             xmlTextWriterWriteRaw
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
@@ -2773,10 +2752,7 @@ pub unsafe extern "C" fn zif_xmlwriter_text(
         return_value,
         Some(
             xmlTextWriterWriteString
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
@@ -2834,7 +2810,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_comment(
         return_value,
         Some(
             xmlTextWriterEndComment
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -2848,10 +2824,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_comment(
         return_value,
         Some(
             xmlTextWriterWriteComment
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
@@ -2927,7 +2900,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_document(
         return_value,
         Some(
             xmlTextWriterEndDocument
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -3007,7 +2980,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_dtd(
         return_value,
         Some(
             xmlTextWriterEndDTD
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -3094,10 +3067,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_dtd_element(
         return_value,
         Some(
             xmlTextWriterStartDTDElement
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         b"element name\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -3113,7 +3083,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_dtd_element(
         return_value,
         Some(
             xmlTextWriterEndDTDElement
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -3204,10 +3174,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_dtd_attlist(
         return_value,
         Some(
             xmlTextWriterStartDTDAttlist
-                as unsafe extern "C" fn(
-                    xmlTextWriterPtr,
-                    *const xmlChar,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         b"element name\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -3223,7 +3190,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_dtd_attlist(
         return_value,
         Some(
             xmlTextWriterEndDTDAttlist
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -3387,7 +3354,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_dtd_entity(
         return_value,
         Some(
             xmlTextWriterEndDTDEntity
-                as unsafe extern "C" fn(xmlTextWriterPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -3782,15 +3749,11 @@ unsafe extern "C" fn xml_writer_create_in_memory(
     let mut output_buffer: xmlOutputBufferPtr = xmlOutputBufferCreateIO(
         Some(
             xml_writer_stream_write_memory
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         Some(
             xml_writer_stream_close_memory
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
         output as *mut ::core::ffi::c_void,
         ::core::ptr::null_mut::<xmlCharEncodingHandler>(),
@@ -3988,15 +3951,11 @@ pub unsafe extern "C" fn zim_XMLWriter_toStream(
     let mut output_buffer: xmlOutputBufferPtr = xmlOutputBufferCreateIO(
         Some(
             xml_writer_stream_write
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         Some(
             xml_writer_stream_close
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
         (*stream).res as *mut ::core::ffi::c_void,
         ::core::ptr::null_mut::<xmlCharEncodingHandler>(),
@@ -4142,14 +4101,14 @@ pub unsafe extern "C" fn zm_startup_xmlwriter(
     );
     xmlwriter_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     xmlwriter_object_handlers.dtor_obj = Some(
-        xmlwriter_object_dtor as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        xmlwriter_object_dtor,
+    );
     xmlwriter_object_handlers.clone_obj = None;
     xmlwriter_class_entry_ce = register_class_XMLWriter();
     (*xmlwriter_class_entry_ce).c2rust_unnamed_0.create_object = Some(
         xmlwriter_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*xmlwriter_class_entry_ce).default_object_handlers = &raw mut xmlwriter_object_handlers;
     return SUCCESS;
 }

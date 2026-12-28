@@ -3541,7 +3541,7 @@ pub unsafe extern "C" fn _zend_new_array_0() -> *mut HashTable {
     _zend_hash_init_int(
         ht,
         HT_MIN_SIZE as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     return ht;
@@ -3625,7 +3625,7 @@ pub unsafe extern "C" fn _zend_fnew_array_0() -> *mut HashTable {
     if (_zend_hash_finit_int(
         ht,
         8 as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
         true,
     ) as ::core::ffi::c_int
@@ -3716,7 +3716,7 @@ pub unsafe extern "C" fn _zend_new_array(mut nSize: uint32_t) -> *mut HashTable 
     _zend_hash_init_int(
         ht,
         nSize,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     return ht;
@@ -3800,7 +3800,7 @@ pub unsafe extern "C" fn _zend_fnew_array(mut nSize: uint32_t) -> *mut HashTable
     if (_zend_hash_finit_int(
         ht,
         nSize,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
         true,
     ) as ::core::ffi::c_int
@@ -3889,7 +3889,7 @@ pub unsafe extern "C" fn zend_new_pair(
     _zend_hash_init_int(
         ht,
         HT_MIN_SIZE as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     (*ht).nNextFreeElement = 2 as zend_long;
@@ -8102,7 +8102,7 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
     }
     (*ht).gc.u.type_info = GC_NULL as uint32_t;
     if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
-        if ((*ht).pDestructor != Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()))
+        if ((*ht).pDestructor != Some(zval_ptr_dtor))
         {
             zend_hash_destroy(ht);
             current_block = 5873636479469602746;
@@ -9186,7 +9186,7 @@ pub unsafe extern "C" fn zend_array_dup(mut source: *const HashTable) -> *mut Ha
     zend_gc_set_refcount(&raw mut (*target).gc, 1 as uint32_t);
     (*target).gc.u.type_info = GC_ARRAY as uint32_t;
     (*target).pDestructor =
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()) as dtor_func_t;
+        Some(zval_ptr_dtor);
     if crate::zend_type_core::value_is_zero((*source).nNumOfElements) {
         (*target).u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
         (*target).nTableMask = HT_MIN_MASK;
@@ -11432,15 +11432,15 @@ pub unsafe extern "C" fn zend_hash_sort_internal(
             swap_func_t,
         >(if crate::zend_type_core::value_is_nonzero(renumber as ::core::ffi::c_int) {
             Some(
-                zend_hash_bucket_renum_swap as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> (),
+                zend_hash_bucket_renum_swap,
             )
         } else if crate::zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             Some(
                 zend_hash_bucket_packed_swap
-                    as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> (),
+                   ,
             )
         } else {
-            Some(zend_hash_bucket_swap as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ())
+            Some(zend_hash_bucket_swap)
         }),
     );
     (*ht).nInternalPointer = 0 as uint32_t;
@@ -12491,7 +12491,7 @@ pub unsafe extern "C" fn run_static_initializers() {
         nTableSize: HT_MIN_SIZE as uint32_t,
         nInternalPointer: 0 as uint32_t,
         nNextFreeElement: ZEND_LONG_MIN as zend_long,
-        pDestructor: Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        pDestructor: Some(zval_ptr_dtor),
     };
 }
 #[used]

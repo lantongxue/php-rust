@@ -1712,22 +1712,16 @@ pub static mut xsl_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_xsl
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_xsl
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_xsl as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_xsl,
         ),
         version: PHP_XSL_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -2110,57 +2104,33 @@ pub unsafe extern "C" fn zm_startup_xsl(
     xsl_object_handlers.offset = 80 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     xsl_object_handlers.clone_obj = None;
     xsl_object_handlers.free_obj = Some(
-        xsl_objects_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        xsl_objects_free_storage,
+    );
     xsl_object_handlers.get_gc = Some(
         xsl_objects_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     xsl_object_handlers.write_property = Some(
         xsl_objects_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     xsl_object_handlers.get_property_ptr_ptr = Some(
         xsl_objects_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     xsl_object_handlers.read_property = Some(
         xsl_objects_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     xsl_object_handlers.unset_property = Some(
         xsl_objects_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     xsl_xsltprocessor_class_entry = register_class_XSLTProcessor();
     (*xsl_xsltprocessor_class_entry).c2rust_unnamed_0.create_object = Some(
         xsl_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*xsl_xsltprocessor_class_entry).default_object_handlers = &raw mut xsl_object_handlers;
     // Round 532: process-global libxslt registrations, Once
     // (see fixup note); class + constants register per request.
@@ -2174,10 +2144,7 @@ pub unsafe extern "C" fn zm_startup_xsl(
             as *const xmlChar,
         Some(
             xsl_ext_function_string_php
-                as unsafe extern "C" fn(
-                    xmlXPathParserContextPtr,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
     xsltRegisterExtModuleFunction(
@@ -2186,21 +2153,14 @@ pub unsafe extern "C" fn zm_startup_xsl(
             as *const xmlChar,
         Some(
             xsl_ext_function_object_php
-                as unsafe extern "C" fn(
-                    xmlXPathParserContextPtr,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
     xsltSetGenericErrorFunc(
         NULL,
         Some(
             xsl_libxslt_error_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *const ::core::ffi::c_char,
-                    ...
-                ) -> (),
+               ,
         ),
     );
     }

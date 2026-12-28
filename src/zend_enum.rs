@@ -2287,33 +2287,17 @@ pub unsafe extern "C" fn zend_register_enum_ce() {
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_unit_enum
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zend_class_entry,
-            ) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zend_class_entry,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
     zend_ce_backed_enum = register_class_BackedEnum(zend_ce_unit_enum);
     (*zend_ce_backed_enum)
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_backed_enum
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zend_class_entry,
-            ) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zend_class_entry,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
     memcpy(
         &raw mut zend_enum_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2322,8 +2306,8 @@ pub unsafe extern "C" fn zend_register_enum_ce() {
     zend_enum_object_handlers.clone_obj = None;
     zend_enum_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_enum_add_interfaces(mut ce: *mut zend_class_entry) {
@@ -2452,7 +2436,7 @@ pub unsafe extern "C" fn zend_enum_build_backed_enum_table(
     _zend_hash_init(
         backed_enum_table,
         0 as uint32_t,
-        Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_ptr_dtor),
         false,
     );
     zend_class_set_backed_enum_table(ce, backed_enum_table);
@@ -3399,7 +3383,7 @@ pub unsafe extern "C" fn zend_register_internal_enum(
         _zend_hash_init(
             backed_enum_table,
             0 as uint32_t,
-            Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor),
             true,
         );
         zend_class_set_backed_enum_table(ce, backed_enum_table);

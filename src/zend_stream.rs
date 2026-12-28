@@ -1051,23 +1051,19 @@ pub unsafe extern "C" fn zend_stream_fixup(
             zend_stream_reader_t,
         >(Some(
             zend_stream_stdio_reader
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ));
         (*file_handle).handle.stream.closer = ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
             zend_stream_closer_t,
         >(Some(
-            zend_stream_stdio_closer as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+            zend_stream_stdio_closer,
         ));
         (*file_handle).handle.stream.fsizer = ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t>,
             zend_stream_fsizer_t,
         >(Some(
-            zend_stream_stdio_fsizer as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> size_t,
+            zend_stream_stdio_fsizer,
         ));
     }
     file_size = zend_stream_fsize(file_handle);
@@ -1287,10 +1283,7 @@ pub unsafe extern "C" fn zend_destroy_file_handle(mut file_handle: *mut zend_fil
                 >,
             >(Some(
                 zend_compare_file_handles
-                    as unsafe extern "C" fn(
-                        *mut zend_file_handle,
-                        *mut zend_file_handle,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )),
         );
         (*file_handle).opened_path = ::core::ptr::null_mut::<zend_string>();
@@ -1308,7 +1301,7 @@ pub unsafe extern "C" fn zend_stream_init() {
             Option<unsafe extern "C" fn(*mut zend_file_handle) -> ()>,
             llist_dtor_func_t,
         >(Some(
-            zend_file_handle_dtor as unsafe extern "C" fn(*mut zend_file_handle) -> (),
+            zend_file_handle_dtor,
         )),
         0 as ::core::ffi::c_uchar,
     );

@@ -3491,10 +3491,7 @@ pub unsafe extern "C" fn php_zip_pcre(
             >(
                 Some(
                     php_stream_dirent_alphasort
-                        as unsafe extern "C" fn(
-                            *mut *const zend_string,
-                            *mut *const zend_string,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
             ),
         ),
@@ -4137,22 +4134,16 @@ pub static mut zip_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_zip
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_zip
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_zip as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_zip,
         ),
         version: PHP_ZIP_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -8506,15 +8497,11 @@ pub unsafe extern "C" fn zim_ZipArchive_registerProgressCallback(
         rate,
         Some(
             php_zip_progress_callback
-                as unsafe extern "C" fn(
-                    *mut zip_t,
-                    ::core::ffi::c_double,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         Some(
             php_zip_progress_callback_free
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         archive as *mut ::core::ffi::c_void,
     ) != 0
@@ -8616,14 +8603,11 @@ pub unsafe extern "C" fn zim_ZipArchive_registerCancelCallback(
         intern as *mut zip_t,
         Some(
             php_zip_cancel_callback
-                as unsafe extern "C" fn(
-                    *mut zip_t,
-                    *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         Some(
             php_zip_cancel_callback_free
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         archive as *mut ::core::ffi::c_void,
     ) != 0
@@ -8705,75 +8689,50 @@ pub unsafe extern "C" fn zm_startup_zip(
     );
     zip_object_handlers.offset = 48 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     zip_object_handlers.free_obj = Some(
-        php_zip_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_zip_object_free_storage,
+    );
     zip_object_handlers.clone_obj = None;
     zip_object_handlers.get_property_ptr_ptr = Some(
         php_zip_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     zip_object_handlers.get_gc = Some(
         php_zip_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     zip_object_handlers.get_properties = Some(
         php_zip_get_properties
-            as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
-    ) as zend_object_get_properties_t;
+           ,
+    );
     zip_object_handlers.read_property = Some(
         php_zip_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     zip_object_handlers.has_property = Some(
         php_zip_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     zip_object_handlers.write_property = Some(
         php_zip_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     zip_class_entry = register_class_ZipArchive(zend_ce_countable);
     (*zip_class_entry).c2rust_unnamed_0.create_object = Some(
         php_zip_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*zip_class_entry).default_object_handlers = &raw mut zip_object_handlers;
     _zend_hash_init(
         &raw mut zip_prop_handlers,
         0 as uint32_t,
-        Some(php_zip_free_prop_handler as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(php_zip_free_prop_handler),
         true,
     );
     php_zip_register_prop_handler(
         &raw mut zip_prop_handlers,
         b"lastId\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
-        Some(php_zip_last_id as unsafe extern "C" fn(*mut ze_zip_object) -> zend_long),
+        Some(php_zip_last_id),
         None,
         IS_LONG,
     );
@@ -8781,7 +8740,7 @@ pub unsafe extern "C" fn zm_startup_zip(
         &raw mut zip_prop_handlers,
         b"status\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
-        Some(php_zip_status as unsafe extern "C" fn(*mut ze_zip_object) -> zend_long),
+        Some(php_zip_status),
         None,
         IS_LONG,
     );
@@ -8790,7 +8749,7 @@ pub unsafe extern "C" fn zm_startup_zip(
         b"statusSys\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
         Some(
-            php_zip_status_sys as unsafe extern "C" fn(*mut ze_zip_object) -> zend_long,
+            php_zip_status_sys,
         ),
         None,
         IS_LONG,
@@ -8801,7 +8760,7 @@ pub unsafe extern "C" fn zm_startup_zip(
             as *mut ::core::ffi::c_char,
         Some(
             php_zip_get_num_files
-                as unsafe extern "C" fn(*mut ze_zip_object) -> zend_long,
+               ,
         ),
         None,
         IS_LONG,
@@ -8813,10 +8772,7 @@ pub unsafe extern "C" fn zm_startup_zip(
         None,
         Some(
             php_zipobj_get_filename
-                as unsafe extern "C" fn(
-                    *mut ze_zip_object,
-                    *mut ::core::ffi::c_int,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         IS_STRING,
     );
@@ -8827,10 +8783,7 @@ pub unsafe extern "C" fn zm_startup_zip(
         None,
         Some(
             php_zipobj_get_zip_comment
-                as unsafe extern "C" fn(
-                    *mut ze_zip_object,
-                    *mut ::core::ffi::c_int,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         IS_STRING,
     );
@@ -8840,13 +8793,13 @@ pub unsafe extern "C" fn zm_startup_zip(
     );
     register_php_zip_symbols(module_number);
     le_zip_dir = zend_register_list_destructors_ex(
-        Some(php_zip_free_dir as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(php_zip_free_dir),
         None,
         le_zip_dir_name.as_ptr(),
         module_number,
     );
     le_zip_entry = zend_register_list_destructors_ex(
-        Some(php_zip_free_entry as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(php_zip_free_entry),
         None,
         le_zip_entry_name.as_ptr(),
         module_number,

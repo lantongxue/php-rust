@@ -1833,11 +1833,7 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
                         zend_std_cast_object_tostring
-                            as unsafe extern "C" fn(
-                                *mut zend_object,
-                                *mut zval,
-                                ::core::ffi::c_int,
-                            ) -> zend_result,
+                           ,
                     ))
                 {
                     return true;
@@ -2658,7 +2654,7 @@ unsafe extern "C" fn spl_object_storage_new_ex(
     _zend_hash_init(
         &raw mut (*intern).storage,
         0 as uint32_t,
-        Some(spl_object_storage_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(spl_object_storage_dtor),
         false,
     );
     while php_zend_type_core::ptr_is_present(parent.is_null()) {
@@ -2754,7 +2750,7 @@ unsafe extern "C" fn spl_object_storage_debug_info(mut obj: *mut zend_object) ->
         debug_info,
         props,
         ::core::mem::transmute::<Option<unsafe extern "C" fn(*mut zval) -> ()>, copy_ctor_func_t>(
-            Some(zval_add_ref as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_add_ref),
         ),
     );
     let mut __arr: *mut zend_array = if false {
@@ -2898,12 +2894,12 @@ unsafe extern "C" fn spl_object_storage_compare_objects(
     }
     return zend_hash_compare(
         &raw mut (*(spl_object_storage_from_obj
-            as unsafe extern "C" fn(*mut zend_object) -> *mut spl_SplObjectStorage)(
+           )(
             (*o1).value.obj as *mut zend_object,
         ))
         .storage,
         &raw mut (*(spl_object_storage_from_obj
-            as unsafe extern "C" fn(*mut zend_object) -> *mut spl_SplObjectStorage)(
+           )(
             (*o2).value.obj as *mut zend_object,
         ))
         .storage,
@@ -2912,7 +2908,7 @@ unsafe extern "C" fn spl_object_storage_compare_objects(
             compare_func_t,
         >(Some(
             spl_object_storage_compare_info
-                as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
+               ,
         )),
         false,
     );
@@ -5141,9 +5137,9 @@ pub unsafe extern "C" fn zm_startup_spl_observer(
         zend_ce_arrayaccess,
     );
     (*spl_ce_SplObjectStorage).c2rust_unnamed_0.create_object = Some(
-        spl_SplObjectStorage_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_SplObjectStorage_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_SplObjectStorage).default_object_handlers = &raw mut spl_handler_SplObjectStorage;
     memcpy(
         &raw mut spl_handler_SplObjectStorage as *mut ::core::ffi::c_void,
@@ -5153,47 +5149,33 @@ pub unsafe extern "C" fn zm_startup_spl_observer(
     spl_handler_SplObjectStorage.offset = 88 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     spl_handler_SplObjectStorage.compare = Some(
         spl_object_storage_compare_objects
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     spl_handler_SplObjectStorage.clone_obj = Some(
-        spl_object_storage_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+        spl_object_storage_clone,
+    );
     spl_handler_SplObjectStorage.get_gc = Some(
         spl_object_storage_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     spl_handler_SplObjectStorage.free_obj =
-        Some(spl_SplObjectStorage_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(spl_SplObjectStorage_free_storage);
     spl_handler_SplObjectStorage.read_dimension = Some(
         spl_object_storage_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     spl_handler_SplObjectStorage.write_dimension = Some(
         spl_object_storage_write_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     spl_handler_SplObjectStorage.has_dimension = Some(
         spl_object_storage_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     spl_handler_SplObjectStorage.unset_dimension = Some(
         spl_object_storage_unset_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
-    ) as zend_object_unset_dimension_t;
+           ,
+    );
     memcpy(
         &raw mut spl_handler_MultipleIterator as *mut ::core::ffi::c_void,
         &raw mut spl_handler_SplObjectStorage as *const ::core::ffi::c_void,
@@ -5201,13 +5183,13 @@ pub unsafe extern "C" fn zm_startup_spl_observer(
     );
     spl_handler_MultipleIterator.write_dimension = Some(
         spl_multiple_iterator_write_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     spl_ce_MultipleIterator = register_class_MultipleIterator(zend_ce_iterator);
     (*spl_ce_MultipleIterator).c2rust_unnamed_0.create_object = Some(
-        spl_SplObjectStorage_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_SplObjectStorage_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_MultipleIterator).default_object_handlers = &raw mut spl_handler_MultipleIterator;
     return SUCCESS;
 }

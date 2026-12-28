@@ -2436,9 +2436,9 @@ unsafe extern "C" fn browscap_read_file(
         (*browdata).htab,
         0 as uint32_t,
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            Some(browscap_entry_dtor_persistent as unsafe extern "C" fn(*mut zval) -> ())
+            Some(browscap_entry_dtor_persistent)
         } else {
-            Some(browscap_entry_dtor as unsafe extern "C" fn(*mut zval) -> ())
+            Some(browscap_entry_dtor)
         },
         persistent,
     );
@@ -2641,13 +2641,7 @@ unsafe extern "C" fn browscap_read_file(
             zend_ini_parser_cb_t,
         >(Some(
             php_browscap_parser_cb
-                as unsafe extern "C" fn(
-                    *mut zval,
-                    *mut zval,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         )),
         &raw mut ctx as *mut ::core::ffi::c_void,
     );

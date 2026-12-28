@@ -160,10 +160,7 @@ pub unsafe extern "C" fn xdebug_hash_alloc(
             >(
                 Some(
                     hash_element_dtor
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
             ),
         );

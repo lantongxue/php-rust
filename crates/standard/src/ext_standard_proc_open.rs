@@ -1686,7 +1686,7 @@ pub unsafe extern "C" fn zm_startup_proc_open(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     le_proc_open = zend_register_list_destructors_ex(
-        Some(proc_open_rsrc_dtor as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(proc_open_rsrc_dtor),
         None,
         b"process\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,

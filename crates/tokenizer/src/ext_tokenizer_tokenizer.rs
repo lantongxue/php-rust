@@ -1571,16 +1571,13 @@ pub static mut tokenizer_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_tokenizer
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_tokenizer as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_tokenizer,
         ),
         version: PHP_TOKENIZER_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -2868,25 +2865,9 @@ unsafe extern "C" fn tokenize_parse(
     language_scanner_globals.yy_state = yycINITIAL as ::core::ffi::c_int;
     language_scanner_globals.on_event = Some(
         on_event
-            as unsafe extern "C" fn(
-                zend_php_scanner_event,
-                ::core::ffi::c_int,
-                ::core::ffi::c_int,
-                *const ::core::ffi::c_char,
-                size_t,
-                *mut ::core::ffi::c_void,
-            ) -> (),
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                zend_php_scanner_event,
-                ::core::ffi::c_int,
-                ::core::ffi::c_int,
-                *const ::core::ffi::c_char,
-                size_t,
-                *mut ::core::ffi::c_void,
-            ) -> (),
-        >;
+       ;
     language_scanner_globals.on_event_context = &raw mut ctx as *mut ::core::ffi::c_void;
     success = zendparse() == SUCCESS as ::core::ffi::c_int;
     if success {

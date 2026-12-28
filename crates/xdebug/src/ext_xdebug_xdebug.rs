@@ -1267,34 +1267,22 @@ pub static mut xdebug_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_xdebug
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_xdebug
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_xdebug
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_xdebug
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_xdebug as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_xdebug,
         ),
         version: XDEBUG_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -1302,7 +1290,7 @@ pub static mut xdebug_module_entry: zend_module_entry = unsafe {
         globals_ctor: None,
         globals_dtor: None,
         post_deactivate_func: Some(
-            zm_post_zend_deactivate_xdebug as unsafe extern "C" fn() -> zend_result,
+            zm_post_zend_deactivate_xdebug,
         ),
         module_started: 0 as ::core::ffi::c_int,
         type_0: 0 as ::core::ffi::c_uchar,
@@ -2447,7 +2435,7 @@ pub unsafe extern "C" fn zm_startup_xdebug(
             ZEND_INCLUDE_OR_EVAL,
             Some(
                 xdebug_include_or_eval_handler
-                    as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+                   ,
             ),
         );
     }
@@ -2771,8 +2759,8 @@ pub unsafe extern "C" fn xdebug_zend_startup(
     zend_xdebug_initialised = 1 as ::core::ffi::c_int;
     xdebug_orig_post_startup_cb = zend_post_startup_cb;
     zend_post_startup_cb = Some(
-        xdebug_post_startup as unsafe extern "C" fn() -> zend_result,
-    ) as Option<unsafe extern "C" fn() -> zend_result>;
+        xdebug_post_startup,
+    );
     return zend_startup_module(&raw mut xdebug_module_entry) as ::core::ffi::c_int;
 }
 unsafe extern "C" fn xdebug_post_startup() -> zend_result {
@@ -2825,22 +2813,22 @@ pub static mut zend_extension_entry: zend_extension = unsafe {
         copyright: XDEBUG_COPYRIGHT_SHORT.as_ptr() as *mut ::core::ffi::c_char,
         startup: Some(
             xdebug_zend_startup
-                as unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int,
+               ,
         ),
         shutdown: Some(
-            xdebug_zend_shutdown as unsafe extern "C" fn(*mut zend_extension) -> (),
+            xdebug_zend_shutdown,
         ),
         activate: None,
         deactivate: None,
         message_handler: None,
         op_array_handler: None,
         statement_handler: Some(
-            xdebug_statement_call as unsafe extern "C" fn(*mut zend_execute_data) -> (),
+            xdebug_statement_call,
         ),
         fcall_begin_handler: None,
         fcall_end_handler: None,
         op_array_ctor: Some(
-            xdebug_init_oparray as unsafe extern "C" fn(*mut zend_op_array) -> (),
+            xdebug_init_oparray,
         ),
         op_array_dtor: None,
         api_no_check: None,
@@ -3070,14 +3058,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.mode\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5640 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3095,14 +3076,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateStartWithRequest
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3110,10 +3084,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"default\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_start_with_request
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -3127,14 +3098,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateStartUponError
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3142,10 +3106,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"default\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_start_upon_error
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -3158,14 +3119,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.output_dir\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5648 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3184,14 +3138,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.use_compression\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5681 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3210,14 +3157,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.trigger_value\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5656 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3236,14 +3176,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5664 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3262,14 +3195,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.filename_format\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5672 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3288,14 +3214,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.control_socket\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateCtrlSocket
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3303,10 +3222,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"default\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_control_socket
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -3320,14 +3236,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.path_mapping\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5680 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3346,14 +3255,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.log\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5712 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3372,14 +3274,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.log_level\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5720 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3399,14 +3294,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5688 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3426,14 +3314,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5696 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3453,14 +3334,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5704 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3480,14 +3354,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5504 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3506,14 +3373,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.cli_color\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5616 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3533,14 +3393,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5595 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3548,10 +3401,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -3564,14 +3414,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5600 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3588,14 +3431,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.halt_level\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5608 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3615,14 +3451,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5584 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3642,14 +3471,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5593 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3657,10 +3479,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -3675,14 +3494,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5592 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3690,10 +3502,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -3707,14 +3516,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.show_local_vars\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5594 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3722,10 +3524,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -3739,14 +3538,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump.COOKIE\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateCookie
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3765,14 +3557,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump.ENV\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateEnv
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3791,14 +3576,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump.FILES\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateFiles
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3817,14 +3595,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump.GET\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateGet
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3843,14 +3614,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump.POST\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdatePost
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3869,14 +3633,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump.REQUEST\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateRequest
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3895,14 +3652,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump.SERVER\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateServer
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3921,14 +3671,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump.SESSION\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSession
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3947,14 +3690,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump_globals\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5624 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3962,10 +3698,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -3979,14 +3712,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump_once\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5625 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -3994,10 +3720,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4011,14 +3734,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.dump_undefined\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5626 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4026,10 +3742,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4044,14 +3757,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5728 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4069,14 +3775,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.profiler_append\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5736 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4084,10 +3783,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4100,14 +3796,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.cloud_id\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5520 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4124,14 +3813,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.client_host\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5544 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4150,14 +3832,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.client_port\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5536 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4177,14 +3852,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5552 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4192,10 +3860,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4210,14 +3875,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5560 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4237,14 +3895,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.idekey\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5576 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4264,14 +3915,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5568 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4290,14 +3934,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.scream\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5627 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4305,10 +3942,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4323,14 +3957,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5632 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4349,14 +3976,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5744 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4375,14 +3995,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.trace_format\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5760 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4401,14 +4014,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.trace_options\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5752 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4428,14 +4034,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5768 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4443,10 +4042,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4460,14 +4056,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.collect_params\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5769 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4475,10 +4064,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4492,14 +4078,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.collect_return\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 5770 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
@@ -4507,10 +4086,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4524,14 +4100,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.auto_trace\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4540,10 +4109,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 122]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4558,14 +4124,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateRemovedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4574,10 +4133,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_removed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4591,14 +4147,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.collect_vars\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateRemovedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4607,10 +4156,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_removed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 124]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4624,14 +4170,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.coverage_enable\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4640,10 +4179,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 127]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4657,14 +4193,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.default_enable\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4673,10 +4202,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 126]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4690,14 +4216,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.gc_stats_enable\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4706,10 +4225,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 127]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4724,14 +4240,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4740,10 +4249,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 131]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4758,14 +4264,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateRemovedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4774,10 +4273,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_removed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 129]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4791,14 +4287,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.profiler_enable\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4807,10 +4296,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 127]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4825,14 +4311,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4841,10 +4320,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 135]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4859,14 +4335,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4875,10 +4344,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 141]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4893,14 +4359,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4909,10 +4368,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 131]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4927,14 +4383,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4943,10 +4392,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4961,14 +4407,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -4977,10 +4416,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 131]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -4994,14 +4430,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.remote_enable\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5010,10 +4439,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 125]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5027,14 +4453,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.remote_host\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5043,10 +4462,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 123]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5060,14 +4476,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.remote_log\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5076,10 +4485,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 122]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5094,14 +4500,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5110,10 +4509,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5127,14 +4523,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.remote_mode\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5143,10 +4532,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 123]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5160,14 +4546,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.remote_port\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5176,10 +4555,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 123]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5193,14 +4569,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.remote_timeout\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5209,10 +4578,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 126]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5226,14 +4592,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.show_mem_delta\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateRemovedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5242,10 +4601,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_removed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 126]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5260,14 +4616,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5276,10 +4625,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5294,14 +4640,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5310,10 +4649,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 132]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
@@ -5328,14 +4664,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateChangedSetting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -5344,10 +4673,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 display_changed_setting
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 138]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

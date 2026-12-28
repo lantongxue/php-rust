@@ -2094,7 +2094,7 @@ pub unsafe extern "C" fn zm_startup_file(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     le_stream_context = zend_register_list_destructors_ex(
-        Some(file_context_dtor as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(file_context_dtor),
         None,
         b"stream-context\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
@@ -2119,7 +2119,7 @@ pub unsafe extern "C" fn zm_startup_file(
 /// resources typed "stream-context".
 pub unsafe extern "C" fn php_register_stream_context_dtor() {
     le_stream_context = zend_register_list_destructors_ex(
-        Some(file_context_dtor as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(file_context_dtor),
         None,
         b"stream-context\0" as *const u8 as *const ::core::ffi::c_char,
         0,
@@ -11348,14 +11348,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"user_agent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut file_globals as *mut ::core::ffi::c_void,
@@ -11375,14 +11368,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"from\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut file_globals as *mut ::core::ffi::c_void,
@@ -11402,14 +11388,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"default_socket_timeout\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateLong
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut file_globals as *mut ::core::ffi::c_void,
@@ -11429,14 +11408,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"auto_detect_line_endings\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateAutoDetectLineEndings
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut file_globals as *mut ::core::ffi::c_void,
@@ -11444,7 +11416,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

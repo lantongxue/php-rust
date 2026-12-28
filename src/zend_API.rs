@@ -6596,20 +6596,14 @@ pub unsafe extern "C" fn zend_startup_modules() {
         &raw mut module_registry,
         Some(
             zend_sort_modules
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                    size_t,
-                    compare_func_t,
-                    swap_func_t,
-                ) -> (),
+               ,
         ),
         None,
         false,
     );
     zend_hash_apply(
         &raw mut module_registry,
-        Some(zend_startup_module_zval as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int),
+        Some(zend_startup_module_zval),
     );
 }
 #[no_mangle]
@@ -6809,7 +6803,7 @@ unsafe extern "C" fn zend_check_magic_method_arg_type(
             arg_num.wrapping_add(1 as uint32_t),
             &raw mut (*(*(*fptr).common.arg_info.offset(arg_num as isize)).name).val
                 as *mut ::core::ffi::c_char,
-            &raw mut (*(zend_type_to_string as unsafe extern "C" fn(zend_type) -> *mut zend_string)(
+            &raw mut (*(zend_type_to_string)(
                 fresh23,
             ))
             .val as *mut ::core::ffi::c_char,
@@ -6879,7 +6873,7 @@ unsafe extern "C" fn zend_check_magic_method_return_type(
                 as *const ::core::ffi::c_char,
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
             &raw mut (*(*fptr).common.function_name).val as *mut ::core::ffi::c_char,
-            &raw mut (*(zend_type_to_string as unsafe extern "C" fn(zend_type) -> *mut zend_string)(
+            &raw mut (*(zend_type_to_string)(
                 fresh22,
             ))
             .val as *mut ::core::ffi::c_char,
@@ -7957,7 +7951,7 @@ unsafe extern "C" fn clean_module_functions(mut module: *mut zend_module_entry) 
         compiler_globals.function_table,
         Some(
             clean_module_function
-                as unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
         module as *mut ::core::ffi::c_void,
     );

@@ -1360,13 +1360,7 @@ unsafe extern "C" fn zend_hash_sort(
         ht,
         Some(
             zend_sort
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                    size_t,
-                    compare_func_t,
-                    swap_func_t,
-                ) -> (),
+               ,
         ),
         compare_func,
         renumber,
@@ -1406,14 +1400,14 @@ pub unsafe extern "C" fn xdebug_coverage_file_ctor(
         128 as ::core::ffi::c_int,
         Some(
             xdebug_coverage_line_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
     (*file).functions = xdebug_hash_alloc(
         128 as ::core::ffi::c_int,
         Some(
             xdebug_coverage_function_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
     (*file).has_branch_info = 0 as ::core::ffi::c_int;
@@ -2487,7 +2481,7 @@ pub unsafe extern "C" fn zif_xdebug_stop_code_coverage(
             32 as ::core::ffi::c_int,
             Some(
                 xdebug_coverage_file_dtor
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                   ,
             ),
         );
         xdebug_globals.globals.coverage.dead_code_last_start_id += 1;
@@ -2828,10 +2822,7 @@ unsafe extern "C" fn add_file(
         lines as *mut ::core::ffi::c_void,
         Some(
             add_line
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut xdebug_hash_element,
-                ) -> (),
+               ,
         ),
     );
     target_hash = (if zval_get_type(lines) as ::core::ffi::c_int == IS_ARRAY {
@@ -2848,7 +2839,7 @@ unsafe extern "C" fn add_file(
         target_hash,
         Some(
             xdebug_lineno_cmp
-                as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
+               ,
         ),
         false,
     );
@@ -2886,10 +2877,7 @@ unsafe extern "C" fn add_file(
             functions as *mut ::core::ffi::c_void,
             Some(
                 add_cc_function
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut xdebug_hash_element,
-                    ) -> (),
+                   ,
             ),
         );
         add_assoc_zval_ex(
@@ -2949,10 +2937,7 @@ pub unsafe extern "C" fn zif_xdebug_get_code_coverage(
         return_value as *mut ::core::ffi::c_void,
         Some(
             add_file
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut xdebug_hash_element,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -3301,532 +3286,532 @@ pub unsafe extern "C" fn xdebug_coverage_minit(
         ZEND_ASSIGN,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_register_with_opcode_multi_handler(
         ZEND_ASSIGN_DIM,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_register_with_opcode_multi_handler(
         ZEND_ASSIGN_OBJ,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_register_with_opcode_multi_handler(
         ZEND_ASSIGN_STATIC_PROP,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_register_with_opcode_multi_handler(
         ZEND_QM_ASSIGN,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_register_with_opcode_multi_handler(
         ZEND_INCLUDE_OR_EVAL,
         Some(
             xdebug_coverage_include_or_eval_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_JMP,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_JMPZ,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_JMPZ_EX,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_JMPNZ,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_IS_IDENTICAL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_IS_NOT_IDENTICAL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_IS_EQUAL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_IS_NOT_EQUAL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_IS_SMALLER,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_IS_SMALLER_OR_EQUAL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_BOOL_NOT,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_ADD,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SUB,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_MUL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_DIV,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_ADD_ARRAY_ELEMENT,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_RETURN,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_RETURN_BY_REF,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_EXT_STMT,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SEND_VAR,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SEND_VAR_NO_REF,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SEND_VAR_NO_REF_EX,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SEND_REF,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SEND_VAL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SEND_VAL_EX,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SEND_VAR_EX,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_NEW,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_EXT_FCALL_BEGIN,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_INIT_METHOD_CALL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_INIT_STATIC_METHOD_CALL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_INIT_FCALL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_INIT_NS_FCALL_BY_NAME,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_CATCH,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_BOOL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_INIT_ARRAY,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_DIM_R,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_DIM_W,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_OBJ_R,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_OBJ_W,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_OBJ_FUNC_ARG,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_DIM_FUNC_ARG,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_STATIC_PROP_FUNC_ARG,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_DIM_UNSET,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_OBJ_UNSET,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_CLASS,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_CONSTANT,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FETCH_CLASS_CONSTANT,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_CONCAT,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FAST_CONCAT,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_ISSET_ISEMPTY_DIM_OBJ,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_ISSET_ISEMPTY_PROP_OBJ,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_CASE,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_DECLARE_LAMBDA_FUNCTION,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_INSTANCEOF,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FAST_RET,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_ROPE_ADD,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_ROPE_END,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_COALESCE,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_TYPE_CHECK,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_GENERATOR_CREATE,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_BIND_STATIC,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_BIND_LEXICAL,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_DECLARE_CLASS,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_DECLARE_CLASS_DELAYED,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SWITCH_STRING,
         Some(
             xdebug_switch_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_SWITCH_LONG,
         Some(
             xdebug_switch_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FRAMELESS_ICALL_0,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FRAMELESS_ICALL_1,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FRAMELESS_ICALL_2,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_FRAMELESS_ICALL_3,
         Some(
             xdebug_common_override_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     i = 0 as ::core::ffi::c_int;
@@ -3837,9 +3822,7 @@ pub unsafe extern "C" fn xdebug_coverage_minit(
                     i,
                     Some(
                         xdebug_check_branch_entry_handler
-                            as unsafe extern "C" fn(
-                                *mut zend_execute_data,
-                            ) -> ::core::ffi::c_int,
+                           ,
                     ),
                 );
             }
@@ -3849,10 +3832,7 @@ pub unsafe extern "C" fn xdebug_coverage_minit(
     zend_observer_fiber_switch_register(
         Some(
             xdebug_fiber_switch_coverage_observer
-                as unsafe extern "C" fn(
-                    *mut zend_fiber_context,
-                    *mut zend_fiber_context,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -3894,7 +3874,7 @@ pub unsafe extern "C" fn xdebug_coverage_rinit() {
         32 as ::core::ffi::c_int,
         Some(
             xdebug_coverage_file_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
     xdebug_globals.globals.coverage.dead_code_analysis_tracker_offset = zend_xdebug_cc_run_offset;
@@ -3924,7 +3904,7 @@ pub unsafe extern "C" fn xdebug_coverage_rinit() {
         >(
             Some(
                 xdebug_fiber_entry_dtor
-                    as unsafe extern "C" fn(*mut xdebug_fiber_entry) -> (),
+                   ,
             ),
         ),
     );

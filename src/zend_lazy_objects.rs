@@ -878,7 +878,7 @@ pub unsafe extern "C" fn zend_lazy_objects_init(mut store: *mut zend_lazy_object
     _zend_hash_init(
         &raw mut (*store).infos,
         8 as uint32_t,
-        Some(zend_lazy_object_info_dtor_func as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zend_lazy_object_info_dtor_func),
         false,
     );
 }
@@ -1111,7 +1111,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
             {
                 if (*(*obj).handlers).dtor_obj
                     != Some(
-                        zend_objects_destroy_object as unsafe extern "C" fn(*mut zend_object) -> (),
+                        zend_objects_destroy_object,
                     )
                     || !(*(*obj).ce).destructor.is_null()
                 {
@@ -1143,7 +1143,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                 (*obj).properties,
                 Some(
                     zlo_hash_remove_dyn_props_func
-                        as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
+                       ,
                 ),
             );
         }

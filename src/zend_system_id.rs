@@ -444,10 +444,7 @@ pub unsafe extern "C" fn zend_finalize_system_id() {
     if zend_compile_file
         != Some(
             compile_file
-                as unsafe extern "C" fn(
-                    *mut zend_file_handle,
-                    ::core::ffi::c_int,
-                ) -> *mut zend_op_array,
+               ,
         )
     {
         current_block_4 = 16658872821858055392;
@@ -462,7 +459,7 @@ pub unsafe extern "C" fn zend_finalize_system_id() {
     }
     let mut current_block_7: u64;
     if zend_execute_ex
-        != Some(execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> ())
+        != Some(execute_ex)
     {
         current_block_7 = 6873731126896040597;
     } else {

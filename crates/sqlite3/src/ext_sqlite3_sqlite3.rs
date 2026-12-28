@@ -2624,14 +2624,7 @@ pub unsafe extern "C" fn zim_SQLite3_open(
         (*db_obj).db,
         Some(
             php_sqlite3_authorizer
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         db_obj as *mut ::core::ffi::c_void,
     );
@@ -4007,11 +4000,7 @@ pub unsafe extern "C" fn zim_SQLite3_createFunction(
         func as *mut ::core::ffi::c_void,
         Some(
             php_sqlite3_callback_func
-                as unsafe extern "C" fn(
-                    *mut sqlite3_context,
-                    ::core::ffi::c_int,
-                    *mut *mut sqlite3_value,
-                ) -> (),
+               ,
         ),
         None,
         None,
@@ -4077,14 +4066,10 @@ pub unsafe extern "C" fn zim_SQLite3_createAggregate(
                 None,
                 Some(
                     php_sqlite3_callback_step
-                        as unsafe extern "C" fn(
-                            *mut sqlite3_context,
-                            ::core::ffi::c_int,
-                            *mut *mut sqlite3_value,
-                        ) -> (),
+                       ,
                 ),
                 Some(
-                    php_sqlite3_callback_final as unsafe extern "C" fn(*mut sqlite3_context) -> (),
+                    php_sqlite3_callback_final,
                 ),
             ) == SQLITE_OK
             {
@@ -4155,13 +4140,7 @@ pub unsafe extern "C" fn zim_SQLite3_createCollation(
         collation as *mut ::core::ffi::c_void,
         Some(
             php_sqlite3_callback_compare
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_void,
-                    ::core::ffi::c_int,
-                    *const ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     ) == SQLITE_OK
     {
@@ -4353,51 +4332,31 @@ static mut php_stream_sqlite3_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_sqlite3_stream_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_sqlite3_stream_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_sqlite3_stream_close
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
-            php_sqlite3_stream_flush as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+            php_sqlite3_stream_flush,
         ),
         label: b"SQLite3\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             php_sqlite3_stream_seek
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: Some(
             php_sqlite3_stream_cast
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    ::core::ffi::c_int,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stat: Some(
             php_sqlite3_stream_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_statbuf,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         set_option: None,
     }
@@ -4870,10 +4829,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_close(
             >,
         >(Some(
             php_sqlite3_compare_stmt_free
-                as unsafe extern "C" fn(
-                    *mut *mut php_sqlite3_stmt,
-                    *mut php_sqlite3_stmt,
-                ) -> ::core::ffi::c_int,
+               ,
         )),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -5667,7 +5623,7 @@ unsafe extern "C" fn register_bound_parameter_to_sqlite(
         _zend_hash_init(
             hash,
             13 as uint32_t,
-            Some(sqlite3_param_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(sqlite3_param_dtor),
             false,
         );
         (*stmt).bound_params = hash;
@@ -6666,10 +6622,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_finalize(
                 >,
             >(Some(
                 php_sqlite3_compare_stmt_free
-                    as unsafe extern "C" fn(
-                        *mut *mut php_sqlite3_stmt,
-                        *mut php_sqlite3_stmt,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )),
         );
     } else {
@@ -7082,10 +7035,7 @@ unsafe extern "C" fn php_sqlite3_stmt_object_free_storage(mut object: *mut zend_
                 >,
             >(Some(
                 php_sqlite3_compare_stmt_free
-                    as unsafe extern "C" fn(
-                        *mut *mut php_sqlite3_stmt,
-                        *mut php_sqlite3_stmt,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )),
         );
     }
@@ -7120,7 +7070,7 @@ unsafe extern "C" fn php_sqlite3_object_new(
             Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> ()>,
             llist_dtor_func_t,
         >(Some(
-            php_sqlite3_free_list_dtor as unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> (),
+            php_sqlite3_free_list_dtor,
         )),
         0 as ::core::ffi::c_uchar,
     );
@@ -7244,45 +7194,39 @@ pub unsafe extern "C" fn zm_startup_sqlite3(
     sqlite3_object_handlers.offset = 136 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     sqlite3_object_handlers.clone_obj = None;
     sqlite3_object_handlers.free_obj =
-        Some(php_sqlite3_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(php_sqlite3_object_free_storage);
     sqlite3_object_handlers.get_gc = Some(
         php_sqlite3_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     php_sqlite3_sc_entry = register_class_SQLite3();
     (*php_sqlite3_sc_entry).c2rust_unnamed_0.create_object = Some(
-        php_sqlite3_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        php_sqlite3_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*php_sqlite3_sc_entry).default_object_handlers = &raw mut sqlite3_object_handlers;
     sqlite3_stmt_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     sqlite3_stmt_object_handlers.clone_obj = None;
     sqlite3_stmt_object_handlers.free_obj =
-        Some(php_sqlite3_stmt_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(php_sqlite3_stmt_object_free_storage);
     php_sqlite3_stmt_entry = register_class_SQLite3Stmt();
     (*php_sqlite3_stmt_entry).c2rust_unnamed_0.create_object = Some(
         php_sqlite3_stmt_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*php_sqlite3_stmt_entry).default_object_handlers = &raw mut sqlite3_stmt_object_handlers;
     sqlite3_result_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     sqlite3_result_object_handlers.clone_obj = None;
     sqlite3_result_object_handlers.free_obj = Some(
-        php_sqlite3_result_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        php_sqlite3_result_object_free_storage,
+    );
     php_sqlite3_result_entry = register_class_SQLite3Result();
     (*php_sqlite3_result_entry).c2rust_unnamed_0.create_object = Some(
         php_sqlite3_result_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*php_sqlite3_result_entry).default_object_handlers = &raw mut sqlite3_result_object_handlers;
     register_sqlite3_symbols(module_number);
     return SUCCESS;
@@ -7331,15 +7275,15 @@ pub static mut sqlite3_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_sqlite3
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_sqlite3
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
-        info_func: Some(zm_info_sqlite3 as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_sqlite3),
         version: PHP_SQLITE3_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_sqlite3_globals>() as size_t,
         globals_ptr: &raw const sqlite3_globals as *mut zend_sqlite3_globals
@@ -7348,7 +7292,7 @@ pub static mut sqlite3_module_entry: zend_module_entry = unsafe {
             Option<unsafe extern "C" fn(*mut zend_sqlite3_globals) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            zm_globals_ctor_sqlite3 as unsafe extern "C" fn(*mut zend_sqlite3_globals) -> (),
+            zm_globals_ctor_sqlite3,
         )),
         globals_dtor: None,
         post_deactivate_func: None,
@@ -9512,14 +9456,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"sqlite3.extension_dir\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut sqlite3_globals as *mut ::core::ffi::c_void,
@@ -9536,14 +9473,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"sqlite3.defensive\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateBool
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut sqlite3_globals as *mut ::core::ffi::c_void,
@@ -9551,7 +9481,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

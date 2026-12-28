@@ -661,7 +661,7 @@ pub unsafe extern "C" fn php_uri_property_read_helper(
             0 as zend_long,
             b"The %s component cannot be retrieved\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(get_known_string_by_property_name
-                as unsafe extern "C" fn(php_uri_property_name) -> *mut zend_string)(
+               )(
                 property_name
             ))
             .val as *mut ::core::ffi::c_char,
@@ -694,7 +694,7 @@ unsafe extern "C" fn php_uri_property_write_helper(
         zend_readonly_property_modification_error_ex(
             &raw mut (*(*(*old_uri_object).std.ce).name).val as *mut ::core::ffi::c_char,
             &raw mut (*(get_known_string_by_property_name
-                as unsafe extern "C" fn(php_uri_property_name) -> *mut zend_string)(
+               )(
                 property_name
             ))
             .val as *mut ::core::ffi::c_char,

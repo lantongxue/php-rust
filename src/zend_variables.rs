@@ -726,55 +726,55 @@ static mut zend_rc_dtor_func: [zend_rc_dtor_func_t; 12] = unsafe {
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_empty_destroy as unsafe extern "C" fn(*mut zend_reference) -> ())),
+        >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_empty_destroy as unsafe extern "C" fn(*mut zend_reference) -> ())),
+        >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_empty_destroy as unsafe extern "C" fn(*mut zend_reference) -> ())),
+        >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_empty_destroy as unsafe extern "C" fn(*mut zend_reference) -> ())),
+        >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_empty_destroy as unsafe extern "C" fn(*mut zend_reference) -> ())),
+        >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_empty_destroy as unsafe extern "C" fn(*mut zend_reference) -> ())),
+        >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(_efree as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ())),
+        >(Some(_efree)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut HashTable) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_array_destroy as unsafe extern "C" fn(*mut HashTable) -> ())),
+        >(Some(zend_array_destroy)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_object) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_objects_store_del as unsafe extern "C" fn(*mut zend_object) -> ())),
+        >(Some(zend_objects_store_del)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_resource) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_list_free as unsafe extern "C" fn(*mut zend_resource) -> ())),
+        >(Some(zend_list_free)),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_reference) -> ()>,
             zend_rc_dtor_func_t,
         >(
             Some(
-                zend_reference_destroy as unsafe extern "C" fn(*mut zend_reference) -> (),
+                zend_reference_destroy,
             ),
         ),
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_ast_ref) -> ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_ast_ref_destroy as unsafe extern "C" fn(*mut zend_ast_ref) -> ())),
+        >(Some(zend_ast_ref_destroy)),
     ]
 };
 #[no_mangle]

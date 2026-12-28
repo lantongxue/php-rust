@@ -1410,13 +1410,13 @@ pub unsafe extern "C" fn zm_startup_dir(
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
     dir_class_object_handlers.get_constructor = Some(
-        dir_class_get_constructor as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+        dir_class_get_constructor,
+    );
     dir_class_object_handlers.clone_obj = None;
     dir_class_object_handlers.compare = Some(
         zend_objects_not_comparable
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     return SUCCESS;
 }
 unsafe extern "C" fn _php_do_opendir(
@@ -2681,10 +2681,7 @@ pub unsafe extern "C" fn zif_scandir(
                 *mut ::core::ffi::c_void,
             >(Some(
                 php_stream_dirent_alphasort
-                    as unsafe extern "C" fn(
-                        *mut *const zend_string,
-                        *mut *const zend_string,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ))),
         );
     } else if flags == PHP_SCANDIR_SORT_NONE as zend_long {
@@ -2719,10 +2716,7 @@ pub unsafe extern "C" fn zif_scandir(
                 *mut ::core::ffi::c_void,
             >(Some(
                 php_stream_dirent_alphasortr
-                    as unsafe extern "C" fn(
-                        *mut *const zend_string,
-                        *mut *const zend_string,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ))),
         );
     }

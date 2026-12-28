@@ -1103,7 +1103,7 @@ pub unsafe extern "C" fn zend_fiber_init_context(
             Option<unsafe extern "C" fn(boost_context_data) -> !>,
             Option<unsafe extern "C" fn(boost_context_data) -> ()>,
         >(Some(
-            zend_fiber_trampoline as unsafe extern "C" fn(boost_context_data) -> !,
+            zend_fiber_trampoline,
         )),
     );
     (*context).kind = kind;
@@ -1279,8 +1279,7 @@ unsafe extern "C" fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) 
     }
     executor_globals.bailout = __orig_bailout;
     (*fiber).context.cleanup =
-        Some(zend_fiber_cleanup as unsafe extern "C" fn(*mut zend_fiber_context) -> ())
-            as zend_fiber_clean;
+        Some(zend_fiber_cleanup);
     (*fiber).vm_stack = executor_globals.vm_stack;
     (*transfer).context = (*fiber).caller;
 }
@@ -1387,7 +1386,7 @@ pub unsafe extern "C" fn zend_fiber_start(
     if zend_fiber_init_context(
         &raw mut (*fiber).context,
         zend_ce_fiber as *mut ::core::ffi::c_void,
-        Some(zend_fiber_execute as unsafe extern "C" fn(*mut zend_fiber_transfer) -> ()),
+        Some(zend_fiber_execute),
         executor_globals.fiber_stack_size,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -1858,7 +1857,7 @@ pub unsafe extern "C" fn zim_Fiber_start(
     if zend_fiber_init_context(
         &raw mut (*fiber).context,
         zend_ce_fiber as *mut ::core::ffi::c_void,
-        Some(zend_fiber_execute as unsafe extern "C" fn(*mut zend_fiber_transfer) -> ()),
+        Some(zend_fiber_execute),
         executor_globals.fiber_stack_size,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -2338,25 +2337,19 @@ pub unsafe extern "C" fn zim_FiberError___construct(
 pub unsafe extern "C" fn zend_register_fiber_ce() {
     zend_ce_fiber = register_class_Fiber();
     (*zend_ce_fiber).c2rust_unnamed_0.create_object = Some(
-        zend_fiber_object_create as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        zend_fiber_object_create,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*zend_ce_fiber).default_object_handlers = &raw mut zend_fiber_handlers;
     zend_fiber_handlers = std_object_handlers;
     zend_fiber_handlers.dtor_obj =
-        Some(zend_fiber_object_destroy as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_dtor_obj_t;
+        Some(zend_fiber_object_destroy);
     zend_fiber_handlers.free_obj =
-        Some(zend_fiber_object_free as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(zend_fiber_object_free);
     zend_fiber_handlers.get_gc = Some(
         zend_fiber_object_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     zend_fiber_handlers.clone_obj = None;
     zend_ce_fiber_error = register_class_FiberError(zend_ce_error);
     (*zend_ce_fiber_error).c2rust_unnamed_0.create_object =

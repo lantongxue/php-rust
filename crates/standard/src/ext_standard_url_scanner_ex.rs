@@ -1294,7 +1294,7 @@ unsafe extern "C" fn php_ini_on_update_tags(
     _zend_hash_init(
         (*ctx).tags,
         0 as uint32_t,
-        Some(tag_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(tag_dtor),
         true,
     );
     key = strtok_r(
@@ -4280,26 +4280,14 @@ unsafe extern "C" fn php_url_scanner_add_var_impl(
         url_state = &raw mut basic_globals.url_adapt_session_ex;
         handler = Some(
             php_url_scanner_session_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut *mut ::core::ffi::c_char,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> (),
-        ) as php_output_handler_func_t;
+               ,
+        );
     } else {
         url_state = &raw mut basic_globals.url_adapt_output_ex;
         handler = Some(
             php_url_scanner_output_handler
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                    *mut *mut ::core::ffi::c_char,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> (),
-        ) as php_output_handler_func_t;
+               ,
+        );
     }
     if php_zend_type_core::value_is_zero((*url_state).active) {
         php_url_scanner_ex_activate(is_session);
@@ -4954,14 +4942,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.trans_sid_tags\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionTags
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 888 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut basic_globals as *mut ::core::ffi::c_void,
@@ -4981,14 +4962,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"session.trans_sid_hosts\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateSessionHosts
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 1056 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut basic_globals as *mut ::core::ffi::c_void,
@@ -5008,14 +4982,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"url_rewriter.tags\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateOutputTags
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 888 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut basic_globals as *mut ::core::ffi::c_void,
@@ -5035,14 +5002,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"url_rewriter.hosts\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateOutputHosts
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 1056 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut basic_globals as *mut ::core::ffi::c_void,

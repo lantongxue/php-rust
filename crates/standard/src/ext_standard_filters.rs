@@ -612,14 +612,7 @@ static mut strfilter_rot13_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             strfilter_rot13_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
         dtor: None,
         label: b"string.rot13\0" as *const u8 as *const ::core::ffi::c_char,
@@ -640,11 +633,7 @@ static mut strfilter_rot13_factory: php_stream_filter_factory = unsafe {
     _php_stream_filter_factory {
         create_filter: Some(
             strfilter_rot13_create
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut zval,
-                    uint8_t,
-                ) -> *mut php_stream_filter,
+               ,
         ),
     }
 };
@@ -712,14 +701,7 @@ static mut strfilter_toupper_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             strfilter_toupper_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
         dtor: None,
         label: b"string.toupper\0" as *const u8 as *const ::core::ffi::c_char,
@@ -729,14 +711,7 @@ static mut strfilter_tolower_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             strfilter_tolower_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
         dtor: None,
         label: b"string.tolower\0" as *const u8 as *const ::core::ffi::c_char,
@@ -768,11 +743,7 @@ static mut strfilter_toupper_factory: php_stream_filter_factory = unsafe {
     _php_stream_filter_factory {
         create_filter: Some(
             strfilter_toupper_create
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut zval,
-                    uint8_t,
-                ) -> *mut php_stream_filter,
+               ,
         ),
     }
 };
@@ -780,11 +751,7 @@ static mut strfilter_tolower_factory: php_stream_filter_factory = unsafe {
     _php_stream_filter_factory {
         create_filter: Some(
             strfilter_tolower_create
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut zval,
-                    uint8_t,
-                ) -> *mut php_stream_filter,
+               ,
         ),
     }
 };
@@ -1067,19 +1034,13 @@ unsafe extern "C" fn php_conv_base64_encode_ctor(
         php_conv_convert_func,
     >(Some(
         php_conv_base64_encode_convert
-            as unsafe extern "C" fn(
-                *mut php_conv_base64_encode,
-                *mut *const ::core::ffi::c_char,
-                *mut size_t,
-                *mut *mut ::core::ffi::c_char,
-                *mut size_t,
-            ) -> php_conv_err_t,
+           ,
     ));
     (*inst)._super.dtor = ::core::mem::transmute::<
         Option<unsafe extern "C" fn(*mut php_conv_base64_encode) -> ()>,
         php_conv_dtor_func,
     >(Some(
-        php_conv_base64_encode_dtor as unsafe extern "C" fn(*mut php_conv_base64_encode) -> (),
+        php_conv_base64_encode_dtor,
     ));
     (*inst).erem_len = 0 as size_t;
     (*inst).line_ccnt = line_len;
@@ -1730,19 +1691,13 @@ unsafe extern "C" fn php_conv_base64_decode_ctor(mut inst: *mut php_conv_base64_
         php_conv_convert_func,
     >(Some(
         php_conv_base64_decode_convert
-            as unsafe extern "C" fn(
-                *mut php_conv_base64_decode,
-                *mut *const ::core::ffi::c_char,
-                *mut size_t,
-                *mut *mut ::core::ffi::c_char,
-                *mut size_t,
-            ) -> php_conv_err_t,
+           ,
     ));
     (*inst)._super.dtor = ::core::mem::transmute::<
         Option<unsafe extern "C" fn(*mut php_conv_base64_decode) -> ()>,
         php_conv_dtor_func,
     >(Some(
-        php_conv_base64_decode_dtor as unsafe extern "C" fn(*mut php_conv_base64_decode) -> (),
+        php_conv_base64_decode_dtor,
     ));
     (*inst).urem = 0 as ::core::ffi::c_uint;
     (*inst).urem_nbits = 0 as ::core::ffi::c_uint;
@@ -3552,16 +3507,9 @@ static mut strfilter_convert_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             strfilter_convert_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
-        dtor: Some(strfilter_convert_dtor as unsafe extern "C" fn(*mut php_stream_filter) -> ()),
+        dtor: Some(strfilter_convert_dtor),
         label: b"convert.*\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
@@ -3714,11 +3662,7 @@ static mut strfilter_convert_factory: php_stream_filter_factory = unsafe {
     _php_stream_filter_factory {
         create_filter: Some(
             strfilter_convert_create
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut zval,
-                    uint8_t,
-                ) -> *mut php_stream_filter,
+               ,
         ),
     }
 };
@@ -3772,16 +3716,9 @@ static mut consumed_filter_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             consumed_filter_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
-        dtor: Some(consumed_filter_dtor as unsafe extern "C" fn(*mut php_stream_filter) -> ()),
+        dtor: Some(consumed_filter_dtor),
         label: b"consumed\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
@@ -3821,11 +3758,7 @@ static mut consumed_filter_factory: php_stream_filter_factory = unsafe {
     _php_stream_filter_factory {
         create_filter: Some(
             consumed_filter_create
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut zval,
-                    uint8_t,
-                ) -> *mut php_stream_filter,
+               ,
         ),
     }
 };
@@ -3884,16 +3817,9 @@ static mut chunked_filter_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             php_chunked_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
-        dtor: Some(php_chunked_dtor as unsafe extern "C" fn(*mut php_stream_filter) -> ()),
+        dtor: Some(php_chunked_dtor),
         label: b"dechunk\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
@@ -3932,11 +3858,7 @@ static mut chunked_filter_factory: php_stream_filter_factory = unsafe {
     _php_stream_filter_factory {
         create_filter: Some(
             chunked_filter_create
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut zval,
-                    uint8_t,
-                ) -> *mut php_stream_filter,
+               ,
         ),
     }
 };

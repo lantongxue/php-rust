@@ -598,10 +598,7 @@ static mut ctrl_commands: [xdebug_ctrl_cmd; 3] = unsafe {
             name: b"ps\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_ctrl_handle_ps
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             flags: 0,
         },
@@ -609,10 +606,7 @@ static mut ctrl_commands: [xdebug_ctrl_cmd; 3] = unsafe {
             name: b"pause\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 xdebug_ctrl_handle_pause
-                    as unsafe extern "C" fn(
-                        *mut *mut xdebug_xml_node,
-                        *mut xdebug_dbgp_arg,
-                    ) -> (),
+                   ,
             ),
             flags: 0,
         },

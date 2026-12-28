@@ -2085,12 +2085,7 @@ unsafe extern "C" fn xsl_ext_function_php(
             (*intern).doc as *mut dom_object,
             Some(
                 xsl_proxy_factory
-                    as unsafe extern "C" fn(
-                        xmlNodePtr,
-                        *mut zval,
-                        *mut dom_object,
-                        xmlXPathParserContextPtr,
-                    ) -> (),
+                   ,
             ),
         );
     };
@@ -2125,12 +2120,7 @@ unsafe extern "C" fn xsl_ext_function_trampoline(
             (*intern).doc as *mut dom_object,
             Some(
                 xsl_proxy_factory
-                    as unsafe extern "C" fn(
-                        xmlNodePtr,
-                        *mut zval,
-                        *mut dom_object,
-                        xmlXPathParserContextPtr,
-                    ) -> (),
+                   ,
             ),
         );
     };
@@ -2414,10 +2404,7 @@ unsafe extern "C" fn php_xsl_delayed_lib_registration(
         &raw const (*ns).val as *const ::core::ffi::c_char as *const xmlChar,
         Some(
             xsl_ext_function_trampoline
-                as unsafe extern "C" fn(
-                    xmlXPathParserContextPtr,
-                    ::core::ffi::c_int,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -2687,11 +2674,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
                             XSLT_SECPREF_READ_FILE,
                             Some(
                                 xsltSecurityForbid
-                                    as unsafe extern "C" fn(
-                                        xsltSecurityPrefsPtr,
-                                        xsltTransformContextPtr,
-                                        *const ::core::ffi::c_char,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             ),
                         )
                     {
@@ -2705,11 +2688,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
                             XSLT_SECPREF_WRITE_FILE,
                             Some(
                                 xsltSecurityForbid
-                                    as unsafe extern "C" fn(
-                                        xsltSecurityPrefsPtr,
-                                        xsltTransformContextPtr,
-                                        *const ::core::ffi::c_char,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             ),
                         )
                     {
@@ -2723,11 +2702,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
                             XSLT_SECPREF_CREATE_DIRECTORY,
                             Some(
                                 xsltSecurityForbid
-                                    as unsafe extern "C" fn(
-                                        xsltSecurityPrefsPtr,
-                                        xsltTransformContextPtr,
-                                        *const ::core::ffi::c_char,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             ),
                         )
                     {
@@ -2741,11 +2716,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
                             XSLT_SECPREF_READ_NETWORK,
                             Some(
                                 xsltSecurityForbid
-                                    as unsafe extern "C" fn(
-                                        xsltSecurityPrefsPtr,
-                                        xsltTransformContextPtr,
-                                        *const ::core::ffi::c_char,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             ),
                         )
                     {
@@ -2759,11 +2730,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
                             XSLT_SECPREF_WRITE_NETWORK,
                             Some(
                                 xsltSecurityForbid
-                                    as unsafe extern "C" fn(
-                                        xsltSecurityPrefsPtr,
-                                        xsltTransformContextPtr,
-                                        *const ::core::ffi::c_char,
-                                    ) -> ::core::ffi::c_int,
+                                   ,
                             ),
                         )
                     {
@@ -2779,11 +2746,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
                 ctxt as *mut ::core::ffi::c_void,
                 Some(
                     php_xsl_delayed_lib_registration
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *const zend_string,
-                            *const zend_string,
-                        ) -> (),
+                       ,
                 ),
             );
             if secPrefsError == 1 as ::core::ffi::c_int {

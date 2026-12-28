@@ -2947,9 +2947,9 @@ unsafe extern "C" fn php_handle_avif(mut stream: *mut php_stream) -> *mut php_gf
         &raw mut avif_stream as *mut ::core::ffi::c_void,
         Some(
             php_avif_stream_read
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *const uint8_t,
+               ,
         ),
-        Some(php_avif_stream_skip as unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> ()),
+        Some(php_avif_stream_skip),
         &raw mut features,
     ) as ::core::ffi::c_uint
         == kAvifInfoOk as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -2974,9 +2974,9 @@ pub unsafe extern "C" fn php_is_image_avif(mut stream: *mut php_stream) -> bool 
         &raw mut avif_stream as *mut ::core::ffi::c_void,
         Some(
             php_avif_stream_read
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *const uint8_t,
+               ,
         ),
-        Some(php_avif_stream_skip as unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> ()),
+        Some(php_avif_stream_skip),
     ) as ::core::ffi::c_uint
         == kAvifInfoOk as ::core::ffi::c_int as ::core::ffi::c_uint;
 }

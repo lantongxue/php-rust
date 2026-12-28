@@ -2790,7 +2790,7 @@ pub unsafe extern "C" fn zend_add_attribute(
         _zend_hash_init(
             *attributes,
             8 as uint32_t,
-            Some(attr_free as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(attr_free),
             persistent,
         );
     }
@@ -3324,45 +3324,25 @@ pub unsafe extern "C" fn zend_register_attribute_ce() {
     _zend_hash_init(
         &raw mut internal_attributes,
         8 as uint32_t,
-        Some(free_internal_attribute as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_internal_attribute),
         true,
     );
     zend_ce_attribute = register_class_Attribute();
     attr = zend_mark_internal_attribute(zend_ce_attribute);
     (*attr).validator = Some(
         validate_attribute
-            as unsafe extern "C" fn(
-                *mut zend_attribute,
-                uint32_t,
-                *mut zend_class_entry,
-            ) -> *mut zend_string,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_attribute,
-                uint32_t,
-                *mut zend_class_entry,
-            ) -> *mut zend_string,
-        >;
+       ;
     zend_ce_return_type_will_change_attribute = register_class_ReturnTypeWillChange();
     zend_mark_internal_attribute(zend_ce_return_type_will_change_attribute);
     zend_ce_allow_dynamic_properties = register_class_AllowDynamicProperties();
     attr = zend_mark_internal_attribute(zend_ce_allow_dynamic_properties);
     (*attr).validator = Some(
         validate_allow_dynamic_properties
-            as unsafe extern "C" fn(
-                *mut zend_attribute,
-                uint32_t,
-                *mut zend_class_entry,
-            ) -> *mut zend_string,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_attribute,
-                uint32_t,
-                *mut zend_class_entry,
-            ) -> *mut zend_string,
-        >;
+       ;
     zend_ce_sensitive_parameter = register_class_SensitiveParameter();
     zend_mark_internal_attribute(zend_ce_sensitive_parameter);
     memcpy(
@@ -3372,9 +3352,8 @@ pub unsafe extern "C" fn zend_register_attribute_ce() {
     );
     attributes_object_handlers_sensitive_parameter_value.get_properties_for = Some(
         attributes_sensitive_parameter_value_get_properties_for
-            as unsafe extern "C" fn(*mut zend_object, zend_prop_purpose) -> *mut HashTable,
-    )
-        as zend_object_get_properties_for_t;
+           ,
+    );
     zend_ce_sensitive_parameter_value = register_class_SensitiveParameterValue();
     (*zend_ce_sensitive_parameter_value).default_object_handlers =
         &raw mut attributes_object_handlers_sensitive_parameter_value;
@@ -3384,36 +3363,16 @@ pub unsafe extern "C" fn zend_register_attribute_ce() {
     attr = zend_mark_internal_attribute(zend_ce_deprecated);
     (*attr).validator = Some(
         validate_deprecated
-            as unsafe extern "C" fn(
-                *mut zend_attribute,
-                uint32_t,
-                *mut zend_class_entry,
-            ) -> *mut zend_string,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_attribute,
-                uint32_t,
-                *mut zend_class_entry,
-            ) -> *mut zend_string,
-        >;
+       ;
     zend_ce_nodiscard = register_class_NoDiscard();
     attr = zend_mark_internal_attribute(zend_ce_nodiscard);
     (*attr).validator = Some(
         validate_nodiscard
-            as unsafe extern "C" fn(
-                *mut zend_attribute,
-                uint32_t,
-                *mut zend_class_entry,
-            ) -> *mut zend_string,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_attribute,
-                uint32_t,
-                *mut zend_class_entry,
-            ) -> *mut zend_string,
-        >;
+       ;
     zend_ce_delayed_target_validation = register_class_DelayedTargetValidation();
     attr = zend_mark_internal_attribute(zend_ce_delayed_target_validation);
 }

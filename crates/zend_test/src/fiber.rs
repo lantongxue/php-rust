@@ -805,7 +805,7 @@ unsafe extern "C" fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_trans
             zend_test_fiber_class as *mut ::core::ffi::c_void,
             Some(
                 zend_test_fiber_execute
-                    as unsafe extern "C" fn(*mut zend_fiber_transfer) -> (),
+                   ,
             ),
             executor_globals.fiber_stack_size,
         );
@@ -1152,7 +1152,7 @@ unsafe extern "C" fn zim__ZendTestFiber_start(
         zend_test_fiber_class as *mut ::core::ffi::c_void,
         Some(
             zend_test_fiber_execute
-                as unsafe extern "C" fn(*mut zend_fiber_transfer) -> (),
+               ,
         ),
         executor_globals.fiber_stack_size,
     );
@@ -1456,16 +1456,16 @@ pub unsafe extern "C" fn zend_test_fiber_init() {
     zend_test_fiber_class = register_class__ZendTestFiber();
     (*zend_test_fiber_class).c2rust_unnamed_0.create_object = Some(
         zend_test_fiber_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*zend_test_fiber_class).default_object_handlers = &raw mut zend_test_fiber_handlers;
     zend_test_fiber_handlers = std_object_handlers;
     zend_test_fiber_handlers.dtor_obj = Some(
-        zend_test_fiber_object_destroy as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_dtor_obj_t;
+        zend_test_fiber_object_destroy,
+    );
     zend_test_fiber_handlers.free_obj = Some(
-        zend_test_fiber_object_free as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        zend_test_fiber_object_free,
+    );
     zend_test_fiber_handlers.clone_obj = None;
 }
 static mut arginfo_class__ZendTestFiber___construct: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {

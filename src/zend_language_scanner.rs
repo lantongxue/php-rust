@@ -1668,7 +1668,7 @@ pub unsafe extern "C" fn shutdown_scanner() {
             Option<unsafe extern "C" fn(*mut zend_heredoc_label) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            heredoc_label_dtor as unsafe extern "C" fn(*mut zend_heredoc_label) -> (),
+            heredoc_label_dtor,
         )),
         true,
     );
@@ -1732,7 +1732,7 @@ pub unsafe extern "C" fn zend_restore_lexical_state(mut lex_state: *mut zend_lex
             Option<unsafe extern "C" fn(*mut zend_heredoc_label) -> ()>,
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
         >(Some(
-            heredoc_label_dtor as unsafe extern "C" fn(*mut zend_heredoc_label) -> (),
+            heredoc_label_dtor,
         )),
         true,
     );
@@ -2065,22 +2065,12 @@ pub unsafe extern "C" fn zend_multibyte_set_filter(
         if zend_multibyte_check_lexer_compatibility(language_scanner_globals.script_encoding) == 0 {
             language_scanner_globals.input_filter = Some(
                 encoding_filter_script_to_intermediate
-                    as unsafe extern "C" fn(
-                        *mut *mut ::core::ffi::c_uchar,
-                        *mut size_t,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> size_t,
-            ) as zend_encoding_filter;
+                   ,
+            );
             language_scanner_globals.output_filter = Some(
                 encoding_filter_intermediate_to_script
-                    as unsafe extern "C" fn(
-                        *mut *mut ::core::ffi::c_uchar,
-                        *mut size_t,
-                        *const ::core::ffi::c_uchar,
-                        size_t,
-                    ) -> size_t,
-            ) as zend_encoding_filter;
+                   ,
+            );
         } else {
             language_scanner_globals.input_filter = None;
             language_scanner_globals.output_filter = None;
@@ -2090,13 +2080,8 @@ pub unsafe extern "C" fn zend_multibyte_set_filter(
     if zend_multibyte_check_lexer_compatibility(internal_encoding) != 0 {
         language_scanner_globals.input_filter = Some(
             encoding_filter_script_to_internal
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *const ::core::ffi::c_uchar,
-                    size_t,
-                ) -> size_t,
-        ) as zend_encoding_filter;
+               ,
+        );
         language_scanner_globals.output_filter = None;
     } else if zend_multibyte_check_lexer_compatibility(language_scanner_globals.script_encoding)
         != 0
@@ -2104,32 +2089,17 @@ pub unsafe extern "C" fn zend_multibyte_set_filter(
         language_scanner_globals.input_filter = None;
         language_scanner_globals.output_filter = Some(
             encoding_filter_script_to_internal
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *const ::core::ffi::c_uchar,
-                    size_t,
-                ) -> size_t,
-        ) as zend_encoding_filter;
+               ,
+        );
     } else {
         language_scanner_globals.input_filter = Some(
             encoding_filter_script_to_intermediate
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *const ::core::ffi::c_uchar,
-                    size_t,
-                ) -> size_t,
-        ) as zend_encoding_filter;
+               ,
+        );
         language_scanner_globals.output_filter = Some(
             encoding_filter_intermediate_to_internal
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *const ::core::ffi::c_uchar,
-                    size_t,
-                ) -> size_t,
-        ) as zend_encoding_filter;
+               ,
+        );
     }
     return SUCCESS;
 }
@@ -97414,7 +97384,7 @@ pub unsafe extern "C" fn lex_scan(
                                 &raw mut current_state.heredoc_label_stack,
                                 Some(
                                     copy_heredoc_label_stack
-                                        as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                                       ,
                                 ),
                             );
                             zend_exception_save();

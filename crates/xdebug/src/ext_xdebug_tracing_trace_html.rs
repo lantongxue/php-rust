@@ -537,36 +537,27 @@ pub static mut xdebug_trace_handler_html: xdebug_trace_handler_t = unsafe {
     xdebug_trace_handler_t {
         init: Some(
             xdebug_trace_html_init
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_char,
-                    *mut zend_string,
-                    ::core::ffi::c_long,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         deinit: Some(
             xdebug_trace_html_deinit
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         write_header: Some(
             xdebug_trace_html_write_header
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         write_footer: Some(
             xdebug_trace_html_write_footer
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         get_filename: Some(
             xdebug_trace_html_get_filename
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                ) -> *mut ::core::ffi::c_char,
+               ,
         ),
         function_entry: Some(
             xdebug_trace_html_function_entry
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut function_stack_entry,
-                ) -> (),
+               ,
         ),
         function_exit: None,
         return_value: None,

@@ -1843,27 +1843,23 @@ unsafe extern "C" fn zho_it_get_gc(
 }
 static mut zend_hooked_object_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
-        dtor: Some(zho_it_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
-        valid: Some(zho_it_valid as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result),
+        dtor: Some(zho_it_dtor),
+        valid: Some(zho_it_valid),
         get_current_data: Some(
-            zho_it_get_current_data as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+            zho_it_get_current_data,
         ),
         get_current_key: Some(
             zho_it_get_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
-            zho_it_move_forward as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            zho_it_move_forward,
         ),
-        rewind: Some(zho_it_rewind as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        rewind: Some(zho_it_rewind),
         invalidate_current: None,
         get_gc: Some(
             zho_it_get_gc
-                as unsafe extern "C" fn(
-                    *mut zend_object_iterator,
-                    *mut *mut zval,
-                    *mut ::core::ffi::c_int,
-                ) -> *mut HashTable,
+               ,
         ),
     }
 };

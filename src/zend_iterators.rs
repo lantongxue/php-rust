@@ -339,8 +339,8 @@ static mut zend_iterator_class_entry: zend_class_entry = _zend_class_entry {
 static mut iterator_object_handlers: zend_object_handlers = unsafe {
     _zend_object_handlers {
         offset: 0 as ::core::ffi::c_int,
-        free_obj: Some(iter_wrapper_free as unsafe extern "C" fn(*mut zend_object) -> ()),
-        dtor_obj: Some(iter_wrapper_dtor as unsafe extern "C" fn(*mut zend_object) -> ()),
+        free_obj: Some(iter_wrapper_free),
+        dtor_obj: Some(iter_wrapper_dtor),
         clone_obj: None,
         clone_obj_with: None,
         read_property: None,
@@ -362,11 +362,7 @@ static mut iterator_object_handlers: zend_object_handlers = unsafe {
         get_closure: None,
         get_gc: Some(
             iter_wrapper_get_gc
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut *mut zval,
-                    *mut ::core::ffi::c_int,
-                ) -> *mut HashTable,
+               ,
         ),
         do_operation: None,
         compare: None,

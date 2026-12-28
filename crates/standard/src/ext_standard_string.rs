@@ -12519,14 +12519,14 @@ pub unsafe extern "C" fn zm_startup_string_intrin(
 ) -> zend_result {
     if zend_cpu_supports_sse42() != 0 {
         php_addslashes_ptr = Some(
-            php_addslashes_sse42 as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
+            php_addslashes_sse42,
         )
-            as Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+           ;
     } else {
         php_addslashes_ptr = Some(
-            php_addslashes_default as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
+            php_addslashes_default,
         )
-            as Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
+           ;
     }
     return SUCCESS;
 }

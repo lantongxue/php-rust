@@ -4725,10 +4725,7 @@ unsafe extern "C" fn sccp_values_differ(
                 (*b).value.arr as *mut HashTable,
                 Some(
                     sccp_values_differ
-                        as unsafe extern "C" fn(
-                            *const ::core::ffi::c_void,
-                            *const ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 true,
             ) != 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
@@ -5470,31 +5467,17 @@ pub unsafe extern "C" fn sccp_optimize_op_array(
     sccp_context_init(ctx, &raw mut sccp, ssa, op_array, call_map);
     sccp.scdf.handlers.visit_instr = Some(
         sccp_visit_instr
-            as unsafe extern "C" fn(*mut scdf_ctx, *mut zend_op, *mut zend_ssa_op) -> (),
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut _scdf_ctx, *mut zend_op, *mut zend_ssa_op) -> ()>;
+       ;
     sccp.scdf.handlers.visit_phi =
-        Some(sccp_visit_phi as unsafe extern "C" fn(*mut scdf_ctx, *mut zend_ssa_phi) -> ())
-            as Option<unsafe extern "C" fn(*mut _scdf_ctx, *mut zend_ssa_phi) -> ()>;
+        Some(sccp_visit_phi)
+           ;
     sccp.scdf.handlers.mark_feasible_successors = Some(
         sccp_mark_feasible_successors
-            as unsafe extern "C" fn(
-                *mut scdf_ctx,
-                ::core::ffi::c_int,
-                *mut zend_basic_block,
-                *mut zend_op,
-                *mut zend_ssa_op,
-            ) -> (),
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut _scdf_ctx,
-                ::core::ffi::c_int,
-                *mut zend_basic_block,
-                *mut zend_op,
-                *mut zend_ssa_op,
-            ) -> (),
-        >;
+       ;
     scdf_init(ctx, &raw mut sccp.scdf, op_array, ssa);
     scdf_solve(
         &raw mut sccp.scdf,

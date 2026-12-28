@@ -1654,19 +1654,15 @@ unsafe extern "C" fn spl_heap_object_new_ex(
             (*intern).heap = spl_ptr_heap_init(
                 Some(
                     spl_ptr_pqueue_elem_cmp
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut ::core::ffi::c_void,
-                            *mut zval,
-                        ) -> ::core::ffi::c_int,
+                       ,
                 ),
                 Some(
                     spl_ptr_heap_pqueue_elem_ctor
-                        as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                       ,
                 ),
                 Some(
                     spl_ptr_heap_pqueue_elem_dtor
-                        as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                       ,
                 ),
                 ::core::mem::size_of::<spl_pqueue_elem>() as size_t,
             );
@@ -1680,29 +1676,19 @@ unsafe extern "C" fn spl_heap_object_new_ex(
                 if parent == spl_ce_SplMinHeap {
                     Some(
                         spl_ptr_heap_zval_min_cmp
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                *mut ::core::ffi::c_void,
-                                *mut zval,
-                            )
-                                -> ::core::ffi::c_int,
+                           ,
                     )
                 } else {
                     Some(
                         spl_ptr_heap_zval_max_cmp
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                *mut ::core::ffi::c_void,
-                                *mut zval,
-                            )
-                                -> ::core::ffi::c_int,
+                           ,
                     )
                 },
                 Some(
-                    spl_ptr_heap_zval_ctor as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                    spl_ptr_heap_zval_ctor,
                 ),
                 Some(
-                    spl_ptr_heap_zval_dtor as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+                    spl_ptr_heap_zval_dtor,
                 ),
                 ::core::mem::size_of::<zval>() as size_t,
             );
@@ -1810,7 +1796,7 @@ unsafe extern "C" fn spl_heap_object_get_debug_info(
         debug_info,
         properties,
         ::core::mem::transmute::<Option<unsafe extern "C" fn(*mut zval) -> ()>, copy_ctor_func_t>(
-            Some(zval_add_ref as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_add_ref),
         ),
     );
     let mut __z: *mut zval = &raw mut tmp;
@@ -2208,29 +2194,17 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_insert(
         let mut new_cmp: spl_ptr_heap_cmp_func = if type_0 == IS_LONG {
             Some(
                 spl_ptr_pqueue_elem_cmp_long
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
         } else if type_0 == IS_DOUBLE {
             Some(
                 spl_ptr_pqueue_elem_cmp_double
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
         } else {
             Some(
                 spl_ptr_pqueue_elem_cmp
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
         };
         if (*(*intern).heap).count == 0 as size_t {
@@ -2238,12 +2212,8 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_insert(
         } else if new_cmp != (*(*intern).heap).cmp {
             (*(*intern).heap).cmp = Some(
                 spl_ptr_pqueue_elem_cmp
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut zval,
-                    ) -> ::core::ffi::c_int,
-            ) as spl_ptr_heap_cmp_func;
+                   ,
+            );
         }
     }
     spl_ptr_heap_insert(
@@ -3475,44 +3445,44 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
 }
 static mut spl_heap_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
-        dtor: Some(spl_heap_it_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        dtor: Some(spl_heap_it_dtor),
         valid: Some(
-            spl_heap_it_valid as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+            spl_heap_it_valid,
         ),
         get_current_data: Some(
             spl_heap_it_get_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             spl_heap_it_get_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
-            spl_heap_it_move_forward as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_heap_it_move_forward,
         ),
-        rewind: Some(spl_heap_it_rewind as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        rewind: Some(spl_heap_it_rewind),
         invalidate_current: None,
         get_gc: None,
     }
 };
 static mut spl_pqueue_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
-        dtor: Some(spl_heap_it_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        dtor: Some(spl_heap_it_dtor),
         valid: Some(
-            spl_heap_it_valid as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+            spl_heap_it_valid,
         ),
         get_current_data: Some(
             spl_pqueue_it_get_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             spl_heap_it_get_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
-            spl_heap_it_move_forward as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_heap_it_move_forward,
         ),
-        rewind: Some(spl_heap_it_rewind as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        rewind: Some(spl_heap_it_rewind),
         invalidate_current: None,
         get_gc: None,
     }
@@ -3710,25 +3680,15 @@ pub unsafe extern "C" fn zm_startup_spl_heap(
 ) -> zend_result {
     spl_ce_SplHeap = register_class_SplHeap(zend_ce_iterator, zend_ce_countable);
     (*spl_ce_SplHeap).c2rust_unnamed_0.create_object = Some(
-        spl_heap_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_heap_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_SplHeap).default_object_handlers = &raw mut spl_handler_SplHeap;
     (*spl_ce_SplHeap).get_iterator = Some(
         spl_heap_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     memcpy(
         &raw mut spl_handler_SplHeap as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3736,84 +3696,48 @@ pub unsafe extern "C" fn zm_startup_spl_heap(
     );
     spl_handler_SplHeap.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     spl_handler_SplHeap.clone_obj =
-        Some(spl_heap_object_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object)
-            as zend_object_clone_obj_t;
+        Some(spl_heap_object_clone);
     spl_handler_SplHeap.count_elements = Some(
         spl_heap_object_count_elements
-            as unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> zend_result,
-    ) as zend_object_count_elements_t;
+           ,
+    );
     spl_handler_SplHeap.get_gc = Some(
         spl_heap_object_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     spl_handler_SplHeap.free_obj =
-        Some(spl_heap_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(spl_heap_object_free_storage);
     spl_ce_SplMinHeap = register_class_SplMinHeap(spl_ce_SplHeap);
     (*spl_ce_SplMinHeap).c2rust_unnamed_0.create_object = Some(
-        spl_heap_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_heap_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_SplMinHeap).get_iterator = Some(
         spl_heap_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     spl_ce_SplMaxHeap = register_class_SplMaxHeap(spl_ce_SplHeap);
     (*spl_ce_SplMaxHeap).c2rust_unnamed_0.create_object = Some(
-        spl_heap_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_heap_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_SplMaxHeap).get_iterator = Some(
         spl_heap_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     spl_ce_SplPriorityQueue = register_class_SplPriorityQueue(zend_ce_iterator, zend_ce_countable);
     (*spl_ce_SplPriorityQueue).c2rust_unnamed_0.create_object = Some(
-        spl_heap_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_heap_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_SplPriorityQueue).default_object_handlers = &raw mut spl_handler_SplPriorityQueue;
     (*spl_ce_SplPriorityQueue).get_iterator = Some(
         spl_pqueue_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     memcpy(
         &raw mut spl_handler_SplPriorityQueue as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3821,23 +3745,17 @@ pub unsafe extern "C" fn zm_startup_spl_heap(
     );
     spl_handler_SplPriorityQueue.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     spl_handler_SplPriorityQueue.clone_obj =
-        Some(spl_heap_object_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object)
-            as zend_object_clone_obj_t;
+        Some(spl_heap_object_clone);
     spl_handler_SplPriorityQueue.count_elements = Some(
         spl_heap_object_count_elements
-            as unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> zend_result,
-    ) as zend_object_count_elements_t;
+           ,
+    );
     spl_handler_SplPriorityQueue.get_gc = Some(
         spl_pqueue_object_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     spl_handler_SplPriorityQueue.free_obj =
-        Some(spl_heap_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(spl_heap_object_free_storage);
     return SUCCESS;
 }
 pub const SPL_PQUEUE_EXTR_MASK: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;

@@ -1136,12 +1136,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                 int_string_formater,
                             >(Some(
                                 strtoll
-                                    as unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_longlong,
+                                   ,
                             ));
                         }
                         105 => {
@@ -1159,12 +1154,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                 int_string_formater,
                             >(Some(
                                 strtoll
-                                    as unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_longlong,
+                                   ,
                             ));
                         }
                         111 => {
@@ -1182,12 +1172,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                 int_string_formater,
                             >(Some(
                                 strtoll
-                                    as unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_longlong,
+                                   ,
                             ));
                         }
                         120 | 88 => {
@@ -1205,12 +1190,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                 int_string_formater,
                             >(Some(
                                 strtoll
-                                    as unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_longlong,
+                                   ,
                             ));
                         }
                         117 => {
@@ -1229,12 +1209,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                 int_string_formater,
                             >(Some(
                                 strtoull
-                                    as unsafe extern "C" fn(
-                                        *const ::core::ffi::c_char,
-                                        *mut *mut ::core::ffi::c_char,
-                                        ::core::ffi::c_int,
-                                    )
-                                        -> ::core::ffi::c_ulonglong,
+                                   ,
                             ));
                         }
                         102 | 101 | 69 | 103 => {

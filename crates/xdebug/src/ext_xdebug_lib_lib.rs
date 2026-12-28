@@ -1119,10 +1119,7 @@ pub unsafe extern "C" fn xdebug_library_rinit() {
     xdebug_globals.globals.library.headers = xdebug_llist_alloc(
         Some(
             xdebug_llist_string_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_globals.globals.library.dumped = false;
@@ -1132,7 +1129,7 @@ pub unsafe extern "C" fn xdebug_library_rinit() {
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(*mut zend_string) -> ()>,
             xdebug_hash_dtor_t,
-        >(Some(zend_string_release as unsafe extern "C" fn(*mut zend_string) -> ())),
+        >(Some(zend_string_release)),
     );
     xdebug_globals.globals.library.path_mapping_information = ::core::ptr::null_mut::<
         xdebug_path_maps,
@@ -1944,14 +1941,11 @@ pub unsafe extern "C" fn xdebug_declared_var_hash_from_llist(
         32 as ::core::ffi::c_int,
         Some(
             xdebug_used_var_hash_from_llist_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
         Some(
             xdebug_compare_le_xdebug_str
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_void,
-                    *const ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
     );
     le = (*list).head;
@@ -2093,7 +2087,7 @@ pub unsafe extern "C" fn xdebug_set_opcode_multi_handler(
         opcode as uint8_t,
         Some(
             xdebug_opcode_multi_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -2286,10 +2280,7 @@ pub unsafe extern "C" fn xdebug_lib_register_compiled_variables(
     (*fse).declared_vars = xdebug_llist_alloc(
         Some(
             xdebug_declared_var_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     while i < (*(*fse).op_array).last_var as ::core::ffi::c_uint {

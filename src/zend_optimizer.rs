@@ -1529,7 +1529,7 @@ pub unsafe extern "C" fn zend_optimizer_collect_constant(
         _zend_hash_init(
             (*ctx).constants,
             16 as uint32_t,
-            Some(zval_ptr_dtor_nogc as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_ptr_dtor_nogc),
             false,
         );
     }
@@ -4378,7 +4378,7 @@ pub unsafe extern "C" fn zend_optimize_script(
                         op_array,
                         Some(
                             needs_live_range
-                                as unsafe extern "C" fn(*mut zend_op_array, *mut zend_op) -> bool,
+                               ,
                         ),
                     );
                 }
@@ -4405,7 +4405,7 @@ pub unsafe extern "C" fn zend_optimize_script(
             script,
             Some(
                 step_optimize_op_array
-                    as unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> (),
+                   ,
             ),
             &raw mut ctx as *mut ::core::ffi::c_void,
         );
@@ -4414,7 +4414,7 @@ pub unsafe extern "C" fn zend_optimize_script(
                 script,
                 Some(
                     step_adjust_fcall_stack_size
-                        as unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> (),
+                       ,
                 ),
                 &raw mut ctx as *mut ::core::ffi::c_void,
             );
@@ -4492,7 +4492,7 @@ pub unsafe extern "C" fn zend_optimize_script(
             script,
             Some(
                 step_dump_after_optimizer
-                    as unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> (),
+                   ,
             ),
             NULL_0,
         );

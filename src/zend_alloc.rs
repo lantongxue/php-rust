@@ -2937,7 +2937,7 @@ pub unsafe extern "C" fn zend_mm_shutdown(
         if (*heap).custom_heap._malloc
             == Some(
                 tracked_malloc
-                    as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
+                   ,
             )
         {
             if silent {
@@ -2949,8 +2949,8 @@ pub unsafe extern "C" fn zend_mm_shutdown(
                 zend_hash_destroy((*heap).c2rust_unnamed.tracked_allocs);
                 free((*heap).c2rust_unnamed.tracked_allocs as *mut ::core::ffi::c_void);
                 (*heap).custom_heap._free = Some(
-                    __zend_free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-                ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+                    __zend_free,
+                );
             }
             (*heap).size = 0 as size_t;
             (*heap).real_size = 0 as size_t;
@@ -3106,7 +3106,7 @@ pub unsafe extern "C" fn _zend_mm_block_size(
         if (*heap).custom_heap._malloc
             == Some(
                 tracked_malloc
-                    as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
+                   ,
             )
         {
             let mut h: zend_ulong = ptr as zend_ulong >> ZEND_MM_ALIGNMENT_LOG2;
@@ -3119,7 +3119,7 @@ pub unsafe extern "C" fn _zend_mm_block_size(
             }
         } else if (*heap).custom_heap._malloc
             != Some(
-                poison_malloc as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
+                poison_malloc,
             )
         {
             return 0 as size_t
@@ -3140,7 +3140,7 @@ pub unsafe extern "C" fn is_zend_ptr(mut ptr: *const ::core::ffi::c_void) -> boo
         if (*alloc_globals.mm_heap).custom_heap._malloc
             == Some(
                 tracked_malloc
-                    as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
+                   ,
             )
         {
             let mut h: zend_ulong = ptr as zend_ulong >> ZEND_MM_ALIGNMENT_LOG2;
@@ -5630,17 +5630,14 @@ unsafe extern "C" fn poison_enable(
     }
     zend_mm_set_custom_handlers_ex(
         heap,
-        Some(poison_malloc as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void),
-        Some(poison_free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+        Some(poison_malloc),
+        Some(poison_free),
         Some(
             poison_realloc
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
-        Some(poison_gc as unsafe extern "C" fn() -> size_t),
-        Some(poison_shutdown as unsafe extern "C" fn(bool, bool) -> ()),
+        Some(poison_gc),
+        Some(poison_shutdown),
     );
 }
 unsafe extern "C" fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
@@ -5668,45 +5665,29 @@ unsafe extern "C" fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_glo
         (*mm_heap).fallible = false_0 != 0;
         if !tracked {
             (*mm_heap).custom_heap._malloc = Some(
-                __zend_malloc as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
-            ) as Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>;
+                __zend_malloc,
+            );
             (*mm_heap).custom_heap._free = Some(
-                __zend_free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+                __zend_free,
+            );
             (*mm_heap).custom_heap._realloc = Some(
                 __zend_realloc
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        size_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        size_t,
-                    ) -> *mut ::core::ffi::c_void,
-                >;
+               ;
         } else {
             (*mm_heap).custom_heap._malloc = Some(
                 tracked_malloc
-                    as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void,
-            ) as Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>;
+                   ,
+            );
             (*mm_heap).custom_heap._free = Some(
-                tracked_free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-            ) as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+                tracked_free,
+            );
             (*mm_heap).custom_heap._realloc = Some(
                 tracked_realloc
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        size_t,
-                    ) -> *mut ::core::ffi::c_void,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        size_t,
-                    ) -> *mut ::core::ffi::c_void,
-                >;
+               ;
             (*mm_heap).c2rust_unnamed.tracked_allocs = malloc(
                 ::core::mem::size_of::<HashTable>() as size_t,
             ) as *mut HashTable;

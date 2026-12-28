@@ -6940,7 +6940,7 @@ unsafe extern "C" fn run_static_initializers() {
         info: 0 as uint32_t,
         info_func: Some(
             zend_range_info
-                as unsafe extern "C" fn(*const zend_call_info, *const zend_ssa) -> uint32_t,
+               ,
         ),
     }];
 }

@@ -647,19 +647,9 @@ pub unsafe extern "C" fn xdebug_filter_run_internal(
             }
             filter_to_run = Some(
                 xdebug_filter_match_path_include
-                    as unsafe extern "C" fn(
-                        *mut function_stack_entry,
-                        *mut ::core::ffi::c_uchar,
-                        *mut ::core::ffi::c_char,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut function_stack_entry,
-                        *mut ::core::ffi::c_uchar,
-                        *mut ::core::ffi::c_char,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
         }
         XDEBUG_PATH_EXCLUDE => {
             *filtered_flag = 0 as ::core::ffi::c_uchar;
@@ -671,55 +661,25 @@ pub unsafe extern "C" fn xdebug_filter_run_internal(
             }
             filter_to_run = Some(
                 xdebug_filter_match_path_exclude
-                    as unsafe extern "C" fn(
-                        *mut function_stack_entry,
-                        *mut ::core::ffi::c_uchar,
-                        *mut ::core::ffi::c_char,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut function_stack_entry,
-                        *mut ::core::ffi::c_uchar,
-                        *mut ::core::ffi::c_char,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
         }
         XDEBUG_NAMESPACE_INCLUDE => {
             *filtered_flag = 1 as ::core::ffi::c_uchar;
             filter_to_run = Some(
                 xdebug_filter_match_namespace_include
-                    as unsafe extern "C" fn(
-                        *mut function_stack_entry,
-                        *mut ::core::ffi::c_uchar,
-                        *mut ::core::ffi::c_char,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut function_stack_entry,
-                        *mut ::core::ffi::c_uchar,
-                        *mut ::core::ffi::c_char,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
         }
         XDEBUG_NAMESPACE_EXCLUDE => {
             *filtered_flag = 0 as ::core::ffi::c_uchar;
             filter_to_run = Some(
                 xdebug_filter_match_namespace_exclude
-                    as unsafe extern "C" fn(
-                        *mut function_stack_entry,
-                        *mut ::core::ffi::c_uchar,
-                        *mut ::core::ffi::c_char,
-                    ) -> ::core::ffi::c_int,
+                   ,
             )
-                as Option<
-                    unsafe extern "C" fn(
-                        *mut function_stack_entry,
-                        *mut ::core::ffi::c_uchar,
-                        *mut ::core::ffi::c_char,
-                    ) -> ::core::ffi::c_int,
-                >;
+               ;
         }
         _ => return,
     }

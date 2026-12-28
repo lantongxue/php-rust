@@ -1997,7 +1997,7 @@ unsafe extern "C" fn spl_dllist_object_get_debug_info(mut obj: *mut zend_object)
         debug_info,
         properties,
         ::core::mem::transmute::<Option<unsafe extern "C" fn(*mut zval) -> ()>, copy_ctor_func_t>(
-            Some(zval_add_ref as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(zval_add_ref),
         ),
     );
     let mut __z: *mut zval = &raw mut tmp;
@@ -3330,22 +3330,22 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___debugInfo(
 }
 static mut spl_dllist_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
-        dtor: Some(spl_dllist_it_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        dtor: Some(spl_dllist_it_dtor),
         valid: Some(
-            spl_dllist_it_valid as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+            spl_dllist_it_valid,
         ),
         get_current_data: Some(
             spl_dllist_it_get_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             spl_dllist_it_get_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
-            spl_dllist_it_move_forward as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_dllist_it_move_forward,
         ),
-        rewind: Some(spl_dllist_it_rewind as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        rewind: Some(spl_dllist_it_rewind),
         invalidate_current: None,
         get_gc: None,
     }
@@ -3465,26 +3465,16 @@ pub unsafe extern "C" fn zm_startup_spl_dllist(
         zend_ce_serializable,
     );
     (*spl_ce_SplDoublyLinkedList).c2rust_unnamed_0.create_object = Some(
-        spl_dllist_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_dllist_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_SplDoublyLinkedList).default_object_handlers =
         &raw mut spl_handler_SplDoublyLinkedList;
     (*spl_ce_SplDoublyLinkedList).get_iterator = Some(
         spl_dllist_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     memcpy(
         &raw mut spl_handler_SplDoublyLinkedList as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3492,63 +3482,37 @@ pub unsafe extern "C" fn zm_startup_spl_dllist(
     );
     spl_handler_SplDoublyLinkedList.offset = 72 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     spl_handler_SplDoublyLinkedList.clone_obj =
-        Some(spl_dllist_object_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object)
-            as zend_object_clone_obj_t;
+        Some(spl_dllist_object_clone);
     spl_handler_SplDoublyLinkedList.count_elements = Some(
         spl_dllist_object_count_elements
-            as unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> zend_result,
-    ) as zend_object_count_elements_t;
+           ,
+    );
     spl_handler_SplDoublyLinkedList.get_gc = Some(
         spl_dllist_object_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     spl_handler_SplDoublyLinkedList.free_obj =
-        Some(spl_dllist_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(spl_dllist_object_free_storage);
     spl_ce_SplQueue = register_class_SplQueue(spl_ce_SplDoublyLinkedList);
     (*spl_ce_SplQueue).c2rust_unnamed_0.create_object = Some(
-        spl_dllist_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_dllist_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_SplQueue).get_iterator = Some(
         spl_dllist_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     spl_ce_SplStack = register_class_SplStack(spl_ce_SplDoublyLinkedList);
     (*spl_ce_SplStack).c2rust_unnamed_0.create_object = Some(
-        spl_dllist_object_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        spl_dllist_object_new,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_SplStack).get_iterator = Some(
         spl_dllist_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     return SUCCESS;
 }
 pub const SPL_DLLIST_IT_DELETE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

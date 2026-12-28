@@ -533,23 +533,15 @@ static mut php_stream_output_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_stream_output_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_stream_output_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_stream_output_close
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: None,
         label: b"Output\0" as *const u8 as *const ::core::ffi::c_char,
@@ -625,36 +617,23 @@ static mut php_stream_input_ops: php_stream_ops = unsafe {
     _php_stream_ops {
         write: Some(
             php_stream_input_write
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *const ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         read: Some(
             php_stream_input_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_stream_input_close
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: Some(
-            php_stream_input_flush as unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int,
+            php_stream_input_flush,
         ),
         label: b"Input\0" as *const u8 as *const ::core::ffi::c_char,
         seek: Some(
             php_stream_input_seek
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    zend_off_t,
-                    ::core::ffi::c_int,
-                    *mut zend_off_t,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         cast: None,
         stat: None,
@@ -1124,14 +1103,7 @@ static mut php_stdio_wops: php_stream_wrapper_ops = unsafe {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_php
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         stream_closer: None,
         stream_stat: None,

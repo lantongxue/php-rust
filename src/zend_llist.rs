@@ -962,10 +962,7 @@ pub unsafe extern "C" fn zend_llist_sort(
             swap_func_t,
         >(Some(
             zend_llist_swap
-                as unsafe extern "C" fn(
-                    *mut *mut zend_llist_element,
-                    *mut *mut zend_llist_element,
-                ) -> (),
+               ,
         )),
     );
     (*l).head = *elements.offset(0 as ::core::ffi::c_int as isize);

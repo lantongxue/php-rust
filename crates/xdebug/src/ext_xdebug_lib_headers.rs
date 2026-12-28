@@ -437,19 +437,9 @@ pub unsafe extern "C" fn xdebug_lib_zend_startup_overload_sapi_headers() {
     xdebug_orig_header_handler = sapi_module.header_handler;
     sapi_module.header_handler = Some(
         xdebug_header_handler
-            as unsafe extern "C" fn(
-                *mut sapi_header_struct,
-                sapi_header_op_enum,
-                *mut sapi_headers_struct,
-            ) -> ::core::ffi::c_int,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut sapi_header_struct,
-                sapi_header_op_enum,
-                *mut sapi_headers_struct,
-            ) -> ::core::ffi::c_int,
-        >;
+       ;
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_zend_shutdown_restore_sapi_headers() {

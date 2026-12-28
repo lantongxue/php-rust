@@ -1499,7 +1499,7 @@ pub unsafe extern "C" fn virtual_chdir(mut path: *const ::core::ffi::c_char) -> 
     return (if virtual_file_ex(
         &raw mut cwd_globals.cwd,
         path,
-        Some(php_is_dir_ok as unsafe extern "C" fn(*const cwd_state) -> ::core::ffi::c_int),
+        Some(php_is_dir_ok),
         CWD_REALPATH,
     ) != 0
     {
@@ -1987,7 +1987,7 @@ pub unsafe extern "C" fn virtual_filepath(
     return virtual_filepath_ex(
         path,
         filepath,
-        Some(php_is_file_ok as unsafe extern "C" fn(*const cwd_state) -> ::core::ffi::c_int),
+        Some(php_is_file_ok),
     );
 }
 #[no_mangle]

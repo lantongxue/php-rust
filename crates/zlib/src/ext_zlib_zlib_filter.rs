@@ -652,17 +652,10 @@ static mut php_zlib_inflate_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             php_zlib_inflate_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
         dtor: Some(
-            php_zlib_inflate_dtor as unsafe extern "C" fn(*mut php_stream_filter) -> (),
+            php_zlib_inflate_dtor,
         ),
         label: b"zlib.inflate\0" as *const u8 as *const ::core::ffi::c_char,
     }
@@ -804,17 +797,10 @@ static mut php_zlib_deflate_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             php_zlib_deflate_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
         dtor: Some(
-            php_zlib_deflate_dtor as unsafe extern "C" fn(*mut php_stream_filter) -> (),
+            php_zlib_deflate_dtor,
         ),
         label: b"zlib.deflate\0" as *const u8 as *const ::core::ffi::c_char,
     }
@@ -852,11 +838,11 @@ unsafe extern "C" fn php_zlib_filter_create(
     (*data).strm.zalloc = ::core::mem::transmute::<
         Option<unsafe extern "C" fn(voidpf, uInt, uInt) -> voidpf>,
         alloc_func,
-    >(Some(php_zlib_alloc as unsafe extern "C" fn(voidpf, uInt, uInt) -> voidpf));
+    >(Some(php_zlib_alloc));
     (*data).strm.zfree = ::core::mem::transmute::<
         Option<unsafe extern "C" fn(voidpf, voidpf) -> ()>,
         free_func,
-    >(Some(php_zlib_free as unsafe extern "C" fn(voidpf, voidpf) -> ()));
+    >(Some(php_zlib_free));
     (*data).inbuf_len = 0x8000 as size_t;
     (*data).outbuf_len = (*data).inbuf_len;
     (*data).strm.avail_out = (*data).outbuf_len as uInt;
@@ -1265,11 +1251,7 @@ pub static mut php_zlib_filter_factory: php_stream_filter_factory = unsafe {
     _php_stream_filter_factory {
         create_filter: Some(
             php_zlib_filter_create
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut zval,
-                    uint8_t,
-                ) -> *mut php_stream_filter,
+               ,
         ),
     }
 };

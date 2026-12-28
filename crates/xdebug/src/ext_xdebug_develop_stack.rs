@@ -3219,11 +3219,7 @@ pub unsafe extern "C" fn xdebug_append_printable_stack(
                 &raw mut html as *mut ::core::ffi::c_void,
                 Some(
                     xdebug_dump_used_var_with_contents
-                        as unsafe extern "C" fn(
-                            *mut ::core::ffi::c_void,
-                            *mut xdebug_hash_element,
-                            *mut ::core::ffi::c_void,
-                        ) -> (),
+                       ,
                 ),
                 str as *mut ::core::ffi::c_void,
             );

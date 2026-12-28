@@ -2171,7 +2171,7 @@ static mut zend_builtin_module: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_core
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: None,
@@ -7223,7 +7223,7 @@ pub unsafe extern "C" fn zif_get_loaded_extensions(
                 llist_apply_with_arg_func_t,
             >(Some(
                 add_zendext_info
-                    as unsafe extern "C" fn(*mut zend_extension, *mut ::core::ffi::c_void) -> (),
+                   ,
             )),
             return_value as *mut ::core::ffi::c_void,
         );
@@ -8718,7 +8718,7 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                     (*(*object).handlers).get_class_name
                         == Some(
                             zend_std_get_class_name
-                                as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
+                               ,
                         ),
                 ) == crate::zend_type_core::BacktraceClassName::Scope
                 {
@@ -8736,7 +8736,7 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                     (*(*object).handlers).get_class_name
                         == Some(
                             zend_std_get_class_name
-                                as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
+                               ,
                         ),
                 ) == crate::zend_type_core::BacktraceClassName::StdHandler
                 {
@@ -9538,7 +9538,7 @@ static mut frameless_function_infos_property_exists: [zend_frameless_function_in
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_property_exists_2
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                   ,
             )),
             num_args: 2 as uint32_t,
         },
@@ -9555,7 +9555,7 @@ static mut frameless_function_infos_class_exists: [zend_frameless_function_info;
                 Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_class_exists_1 as unsafe extern "C" fn(*mut zval, *mut zval) -> (),
+                zflf_class_exists_1,
             )),
             num_args: 1 as uint32_t,
         },
@@ -9564,7 +9564,7 @@ static mut frameless_function_infos_class_exists: [zend_frameless_function_info;
                 Option<unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                zflf_class_exists_2 as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> (),
+                zflf_class_exists_2,
             )),
             num_args: 2 as uint32_t,
         },

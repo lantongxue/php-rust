@@ -4671,20 +4671,14 @@ unsafe extern "C" fn php_uri_object_create_rfc3986(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_uri_object_create
-        as unsafe extern "C" fn(
-            *mut zend_class_entry,
-            *const php_uri_parser,
-        ) -> *mut php_uri_object)(ce, &raw const php_uri_parser_rfc3986))
+       )(ce, &raw const php_uri_parser_rfc3986))
     .std;
 }
 unsafe extern "C" fn php_uri_object_create_whatwg(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_uri_object_create
-        as unsafe extern "C" fn(
-            *mut zend_class_entry,
-            *const php_uri_parser,
-        ) -> *mut php_uri_object)(ce, &raw const php_uri_parser_whatwg))
+       )(ce, &raw const php_uri_parser_whatwg))
     .std;
 }
 #[no_mangle]
@@ -4749,9 +4743,9 @@ pub unsafe extern "C" fn zm_startup_uri(
     php_uri_ce_rfc3986_uri = register_class_Uri_Rfc3986_Uri();
     (*php_uri_ce_rfc3986_uri).c2rust_unnamed_0.create_object = Some(
         php_uri_object_create_rfc3986
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*php_uri_ce_rfc3986_uri).default_object_handlers = &raw mut object_handlers_rfc3986_uri;
     memcpy(
         &raw mut object_handlers_rfc3986_uri as *mut ::core::ffi::c_void,
@@ -4760,17 +4754,16 @@ pub unsafe extern "C" fn zm_startup_uri(
     );
     object_handlers_rfc3986_uri.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     object_handlers_rfc3986_uri.free_obj =
-        Some(php_uri_object_handler_free as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(php_uri_object_handler_free);
     object_handlers_rfc3986_uri.clone_obj = Some(
-        php_uri_object_handler_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+        php_uri_object_handler_clone,
+    );
     php_uri_ce_whatwg_url = register_class_Uri_WhatWg_Url();
     (*php_uri_ce_whatwg_url).c2rust_unnamed_0.create_object = Some(
         php_uri_object_create_whatwg
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*php_uri_ce_whatwg_url).default_object_handlers = &raw mut object_handlers_whatwg_uri;
     memcpy(
         &raw mut object_handlers_whatwg_uri as *mut ::core::ffi::c_void,
@@ -4779,11 +4772,10 @@ pub unsafe extern "C" fn zm_startup_uri(
     );
     object_handlers_whatwg_uri.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     object_handlers_whatwg_uri.free_obj =
-        Some(php_uri_object_handler_free as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(php_uri_object_handler_free);
     object_handlers_whatwg_uri.clone_obj = Some(
-        php_uri_object_handler_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+        php_uri_object_handler_clone,
+    );
     php_uri_ce_comparison_mode = register_class_Uri_UriComparisonMode();
     php_uri_ce_exception = register_class_Uri_UriException(zend_ce_exception);
     php_uri_ce_error = register_class_Uri_UriError(zend_ce_error);
@@ -4871,25 +4863,25 @@ pub static mut uri_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_uri
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_uri
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_uri
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_shutdown_func: None,
-        info_func: Some(zm_info_uri as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_uri),
         version: PHP_VERSION.as_ptr(),
         globals_size: 0 as size_t,
         globals_ptr: NULL_0,
         globals_ctor: None,
         globals_dtor: None,
         post_deactivate_func: Some(
-            zm_post_zend_deactivate_uri as unsafe extern "C" fn() -> zend_result,
+            zm_post_zend_deactivate_uri,
         ),
         module_started: 0 as ::core::ffi::c_int,
         type_0: 0 as ::core::ffi::c_uchar,

@@ -3173,24 +3173,24 @@ unsafe extern "C" fn spl_fixedarray_it_move_forward(mut iter: *mut zend_object_i
 }
 static mut spl_fixedarray_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
-        dtor: Some(spl_fixedarray_it_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> ()),
+        dtor: Some(spl_fixedarray_it_dtor),
         valid: Some(
             spl_fixedarray_it_valid
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+               ,
         ),
         get_current_data: Some(
             spl_fixedarray_it_get_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             spl_fixedarray_it_get_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
-            spl_fixedarray_it_move_forward as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_fixedarray_it_move_forward,
         ),
         rewind: Some(
-            spl_fixedarray_it_rewind as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_fixedarray_it_rewind,
         ),
         invalidate_current: None,
         get_gc: None,
@@ -3300,24 +3300,14 @@ pub unsafe extern "C" fn zm_startup_spl_fixedarray(
         php_json_serializable_ce,
     );
     (*spl_ce_SplFixedArray).c2rust_unnamed_0.create_object =
-        Some(spl_fixedarray_new as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object)
-            as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+        Some(spl_fixedarray_new)
+           ;
     (*spl_ce_SplFixedArray).default_object_handlers = &raw mut spl_handler_SplFixedArray;
     (*spl_ce_SplFixedArray).get_iterator = Some(
         spl_fixedarray_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     memcpy(
         &raw mut spl_handler_SplFixedArray as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3325,52 +3315,38 @@ pub unsafe extern "C" fn zm_startup_spl_fixedarray(
     );
     spl_handler_SplFixedArray.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     spl_handler_SplFixedArray.clone_obj = Some(
-        spl_fixedarray_object_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+        spl_fixedarray_object_clone,
+    );
     spl_handler_SplFixedArray.read_dimension = Some(
         spl_fixedarray_object_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     spl_handler_SplFixedArray.write_dimension = Some(
         spl_fixedarray_object_write_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     spl_handler_SplFixedArray.unset_dimension = Some(
         spl_fixedarray_object_unset_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
-    ) as zend_object_unset_dimension_t;
+           ,
+    );
     spl_handler_SplFixedArray.has_dimension = Some(
         spl_fixedarray_object_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     spl_handler_SplFixedArray.count_elements = Some(
         spl_fixedarray_object_count_elements
-            as unsafe extern "C" fn(*mut zend_object, *mut zend_long) -> zend_result,
-    ) as zend_object_count_elements_t;
+           ,
+    );
     spl_handler_SplFixedArray.get_properties_for = Some(
         spl_fixedarray_object_get_properties_for
-            as unsafe extern "C" fn(*mut zend_object, zend_prop_purpose) -> *mut HashTable,
-    ) as zend_object_get_properties_for_t;
+           ,
+    );
     spl_handler_SplFixedArray.get_gc = Some(
         spl_fixedarray_object_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     spl_handler_SplFixedArray.free_obj =
-        Some(spl_fixedarray_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(spl_fixedarray_object_free_storage);
     return SUCCESS;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

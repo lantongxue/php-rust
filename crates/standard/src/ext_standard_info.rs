@@ -1135,13 +1135,7 @@ unsafe extern "C" fn zend_hash_sort(
         ht,
         Some(
             zend_sort
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                    size_t,
-                    compare_func_t,
-                    swap_func_t,
-                ) -> (),
+               ,
         ),
         compare_func,
         renumber,
@@ -1940,7 +1934,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
             &raw mut sorted_registry,
             Some(
                 module_name_cmp
-                    as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
+                   ,
             ),
             false,
         );

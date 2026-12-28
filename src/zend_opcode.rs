@@ -1026,7 +1026,7 @@ pub unsafe extern "C" fn init_op_array(
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_op_array_ctor_handler
-                    as unsafe extern "C" fn(*mut zend_extension, *mut zend_op_array) -> (),
+                   ,
             )),
             op_array as *mut ::core::ffi::c_void,
         );
@@ -1950,7 +1950,7 @@ pub unsafe extern "C" fn destroy_op_array(mut op_array: *mut zend_op_array) {
                     llist_apply_with_arg_func_t,
                 >(Some(
                     zend_extension_op_array_dtor_handler
-                        as unsafe extern "C" fn(*mut zend_extension, *mut zend_op_array) -> (),
+                       ,
                 )),
                 op_array as *mut ::core::ffi::c_void,
             );
@@ -2664,11 +2664,7 @@ unsafe extern "C" fn zend_calc_live_ranges(
                         compare_func_t,
                     >(Some(
                         cmp_live_range
-                            as unsafe extern "C" fn(
-                                *const zend_live_range,
-                                *const zend_live_range,
-                            )
-                                -> ::core::ffi::c_int,
+                           ,
                     )),
                     ::core::mem::transmute::<
                         Option<
@@ -2677,10 +2673,7 @@ unsafe extern "C" fn zend_calc_live_ranges(
                         swap_func_t,
                     >(Some(
                         swap_live_range
-                            as unsafe extern "C" fn(
-                                *mut zend_live_range,
-                                *mut zend_live_range,
-                            ) -> (),
+                           ,
                     )),
                 );
                 break;
@@ -2722,7 +2715,7 @@ pub unsafe extern "C" fn pass_two(mut op_array: *mut zend_op_array) {
                     llist_apply_with_arg_func_t,
                 >(Some(
                     zend_extension_op_array_handler
-                        as unsafe extern "C" fn(*mut zend_extension, *mut zend_op_array) -> (),
+                       ,
                 )),
                 op_array as *mut ::core::ffi::c_void,
             );
@@ -3017,7 +3010,7 @@ pub unsafe extern "C" fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_o
                 Option<unsafe extern "C" fn(*mut zval, *mut zval) -> zend_result>,
                 unary_op_type,
             >(Some(
-                bitwise_not_function as unsafe extern "C" fn(*mut zval, *mut zval) -> zend_result,
+                bitwise_not_function,
             ));
         }
         ZEND_BOOL_NOT => {
@@ -3025,7 +3018,7 @@ pub unsafe extern "C" fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_o
                 Option<unsafe extern "C" fn(*mut zval, *mut zval) -> zend_result>,
                 unary_op_type,
             >(Some(
-                boolean_not_function as unsafe extern "C" fn(*mut zval, *mut zval) -> zend_result,
+                boolean_not_function,
             ));
         }
         _ => {
@@ -3042,7 +3035,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 add_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_SUB => {
@@ -3051,7 +3044,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 sub_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_MUL => {
@@ -3060,7 +3053,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 mul_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_POW => {
@@ -3069,7 +3062,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 pow_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_DIV => {
@@ -3078,7 +3071,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 div_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_MOD => {
@@ -3087,7 +3080,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 mod_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_SL => {
@@ -3096,7 +3089,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 shift_left_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_SR => {
@@ -3105,7 +3098,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 shift_right_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_FAST_CONCAT | ZEND_CONCAT => {
@@ -3114,7 +3107,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 concat_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_IS_IDENTICAL | ZEND_CASE_STRICT => {
@@ -3123,7 +3116,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 is_identical_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_IS_NOT_IDENTICAL => {
@@ -3132,7 +3125,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 is_not_identical_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_IS_EQUAL | ZEND_CASE => {
@@ -3141,7 +3134,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 is_equal_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_IS_NOT_EQUAL => {
@@ -3150,7 +3143,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 is_not_equal_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_IS_SMALLER => {
@@ -3159,7 +3152,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 is_smaller_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_IS_SMALLER_OR_EQUAL => {
@@ -3168,7 +3161,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 is_smaller_or_equal_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_SPACESHIP => {
@@ -3177,7 +3170,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 compare_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_BW_OR => {
@@ -3186,7 +3179,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 bitwise_or_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_BW_AND => {
@@ -3195,7 +3188,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 bitwise_and_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_BW_XOR => {
@@ -3204,7 +3197,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 bitwise_xor_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         ZEND_BOOL_XOR => {
@@ -3213,7 +3206,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 binary_op_type,
             >(Some(
                 boolean_xor_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                   ,
             ));
         }
         _ => {

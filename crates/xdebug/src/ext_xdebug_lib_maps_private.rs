@@ -491,14 +491,14 @@ pub unsafe extern "C" fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
         128 as ::core::ffi::c_int,
         Some(
             xdebug_path_mapping_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
     (*tmp).local_to_remote_map = xdebug_hash_alloc(
         128 as ::core::ffi::c_int,
         Some(
             xdebug_path_mapping_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
     return tmp;
@@ -586,7 +586,7 @@ pub unsafe extern "C" fn xdebug_path_mapping_ctor(
             >(
                 Some(
                     xdebug_path_map_range_dtor
-                        as unsafe extern "C" fn(*mut xdebug_path_map_range) -> (),
+                       ,
                 ),
             ),
         );

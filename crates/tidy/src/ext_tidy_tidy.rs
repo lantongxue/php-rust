@@ -2180,34 +2180,22 @@ pub static mut tidy_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_tidy
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_tidy
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: Some(
             zm_activate_tidy
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_tidy
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         info_func: Some(
-            zm_info_tidy as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_tidy,
         ),
         version: PHP_TIDY_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_tidy_globals>() as size_t,
@@ -3849,21 +3837,18 @@ pub unsafe extern "C" fn zm_startup_tidy(
         );
     }
     tidySetMallocCall(
-        Some(php_tidy_malloc as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void),
+        Some(php_tidy_malloc),
     );
     tidySetReallocCall(
         Some(
             php_tidy_realloc
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
     );
     tidySetFreeCall(
-        Some(php_tidy_free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+        Some(php_tidy_free),
     );
-    tidySetPanicCall(Some(php_tidy_panic as unsafe extern "C" fn(ctmbstr) -> ()));
+    tidySetPanicCall(Some(php_tidy_panic));
     // Round 537: REGISTER_INI_ENTRIES stripped from the
     // per-request MINIT; the tidy ini table (2 entries:
     // tidy.default_config, tidy.clean_output) registers Once
@@ -3871,8 +3856,8 @@ pub unsafe extern "C" fn zm_startup_tidy(
     tidy_ce_doc = register_class_tidy();
     (*tidy_ce_doc).c2rust_unnamed_0.create_object = Some(
         tidy_object_new_doc
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut tidy_object_handlers_doc as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3882,8 +3867,8 @@ pub unsafe extern "C" fn zm_startup_tidy(
     tidy_ce_node = register_class_tidyNode();
     (*tidy_ce_node).c2rust_unnamed_0.create_object = Some(
         tidy_object_new_node
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut tidy_object_handlers_node as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3892,25 +3877,17 @@ pub unsafe extern "C" fn zm_startup_tidy(
     tidy_object_handlers_node.clone_obj = None;
     tidy_object_handlers_doc.cast_object = Some(
         tidy_doc_cast_handler
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     tidy_object_handlers_node.cast_object = Some(
         tidy_node_cast_handler
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     tidy_object_handlers_doc.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     tidy_object_handlers_node.offset = tidy_object_handlers_doc.offset;
     tidy_object_handlers_doc.free_obj = Some(
-        tidy_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        tidy_object_free_storage,
+    );
     tidy_object_handlers_node.free_obj = tidy_object_handlers_doc.free_obj;
     register_tidy_symbols(module_number);
     php_output_handler_alias_register(
@@ -3919,12 +3896,7 @@ pub unsafe extern "C" fn zm_startup_tidy(
             .wrapping_sub(1 as size_t),
         Some(
             php_tidy_output_handler_init
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    size_t,
-                    ::core::ffi::c_int,
-                ) -> *mut php_output_handler,
+               ,
         ),
     );
     return SUCCESS;
@@ -4068,10 +4040,7 @@ unsafe extern "C" fn php_tidy_output_handler_init(
         handler_name_len,
         Some(
             php_tidy_output_handler
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_void,
-                    *mut php_output_context,
-                ) -> zend_result,
+               ,
         ),
         chunk_size,
         flags,
@@ -10269,14 +10238,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"tidy.default_config\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateString
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             mh_arg2: &raw mut tidy_globals as *mut ::core::ffi::c_void,
@@ -10293,14 +10255,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"tidy.clean_output\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
                 php_tidy_set_clean_output
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut tidy_globals as *mut ::core::ffi::c_void,
@@ -10308,10 +10263,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

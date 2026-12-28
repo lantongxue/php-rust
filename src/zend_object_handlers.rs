@@ -1605,7 +1605,7 @@ pub unsafe extern "C" fn zend_get_properties_no_lazy_init(
     mut zobj: *mut zend_object,
 ) -> *mut HashTable {
     if (*(*zobj).handlers).get_properties
-        == Some(zend_std_get_properties as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable)
+        == Some(zend_std_get_properties)
     {
         if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(zobj) as ::core::ffi::c_int)
             && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(zobj) as ::core::ffi::c_int))
@@ -1629,7 +1629,7 @@ pub unsafe extern "C" fn zend_std_get_gc(
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
     if (*(*zobj).handlers).get_properties
-        != Some(zend_std_get_properties as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable)
+        != Some(zend_std_get_properties)
     {
         *table = ::core::ptr::null_mut::<zval>();
         *n = 0 as ::core::ffi::c_int;
@@ -2521,7 +2521,7 @@ pub unsafe extern "C" fn zend_get_property_guard(
             _zend_hash_init(
                 guards,
                 8 as uint32_t,
-                Some(zend_property_guard_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(zend_property_guard_dtor),
                 false,
             );
             zend_hash_add_new_ptr(
@@ -2918,18 +2918,11 @@ pub unsafe extern "C" fn zend_std_read_property(
             } else {
                 if (crate::zend_type_core::ptr_is_present(cache_slot.is_null())
                     && zend_execute_ex
-                        == Some(execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> ())
+                        == Some(execute_ex)
                     && (*(*ce).default_object_handlers).read_property
                         == Some(
                             zend_std_read_property
-                                as unsafe extern "C" fn(
-                                    *mut zend_object,
-                                    *mut zend_string,
-                                    ::core::ffi::c_int,
-                                    *mut *mut ::core::ffi::c_void,
-                                    *mut zval,
-                                )
-                                    -> *mut zval,
+                               ,
                         )
                     && (*ce).c2rust_unnamed_0.create_object.is_none()
                     && !zend_is_in_hook(prop_info)
@@ -6680,144 +6673,85 @@ pub unsafe extern "C" fn zend_get_properties_for(
 pub static mut std_object_handlers: zend_object_handlers = unsafe {
     _zend_object_handlers {
         offset: 0 as ::core::ffi::c_int,
-        free_obj: Some(zend_object_std_dtor as unsafe extern "C" fn(*mut zend_object) -> ()),
-        dtor_obj: Some(zend_objects_destroy_object as unsafe extern "C" fn(*mut zend_object) -> ()),
+        free_obj: Some(zend_object_std_dtor),
+        dtor_obj: Some(zend_objects_destroy_object),
         clone_obj: Some(
-            zend_objects_clone_obj as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
+            zend_objects_clone_obj,
         ),
         clone_obj_with: Some(
             zend_objects_clone_obj_with
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *const zend_class_entry,
-                    *const HashTable,
-                ) -> *mut zend_object,
+               ,
         ),
         read_property: Some(
             zend_std_read_property
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zend_string,
-                    ::core::ffi::c_int,
-                    *mut *mut ::core::ffi::c_void,
-                    *mut zval,
-                ) -> *mut zval,
+               ,
         ),
         write_property: Some(
             zend_std_write_property
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zend_string,
-                    *mut zval,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *mut zval,
+               ,
         ),
         read_dimension: Some(
             zend_std_read_dimension
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                    *mut zval,
-                ) -> *mut zval,
+               ,
         ),
         write_dimension: Some(
             zend_std_write_dimension
-                as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
+               ,
         ),
         get_property_ptr_ptr: Some(
             zend_std_get_property_ptr_ptr
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zend_string,
-                    ::core::ffi::c_int,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> *mut zval,
+               ,
         ),
         has_property: Some(
             zend_std_has_property
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zend_string,
-                    ::core::ffi::c_int,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         unset_property: Some(
             zend_std_unset_property
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zend_string,
-                    *mut *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         has_dimension: Some(
             zend_std_has_dimension
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         unset_dimension: Some(
-            zend_std_unset_dimension as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
+            zend_std_unset_dimension,
         ),
         get_properties: Some(
-            zend_std_get_properties as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
+            zend_std_get_properties,
         ),
         get_method: Some(
             zend_std_get_method
-                as unsafe extern "C" fn(
-                    *mut *mut zend_object,
-                    *mut zend_string,
-                    *const zval,
-                ) -> *mut zend_function,
+               ,
         ),
         get_constructor: Some(
             zend_std_get_constructor
-                as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
+               ,
         ),
         get_class_name: Some(
-            zend_std_get_class_name as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
+            zend_std_get_class_name,
         ),
         cast_object: Some(
             zend_std_cast_object_tostring
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut zval,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         count_elements: None,
         get_debug_info: Some(
             zend_std_get_debug_info
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut ::core::ffi::c_int,
-                ) -> *mut HashTable,
+               ,
         ),
         get_closure: Some(
             zend_std_get_closure
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut *mut zend_class_entry,
-                    *mut *mut zend_function,
-                    *mut *mut zend_object,
-                    bool,
-                ) -> zend_result,
+               ,
         ),
         get_gc: Some(
             zend_std_get_gc
-                as unsafe extern "C" fn(
-                    *mut zend_object,
-                    *mut *mut zval,
-                    *mut ::core::ffi::c_int,
-                ) -> *mut HashTable,
+               ,
         ),
         do_operation: None,
         compare: Some(
             zend_std_compare_objects
-                as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
+               ,
         ),
         get_properties_for: None,
     }
@@ -6863,11 +6797,7 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
                         zend_std_cast_object_tostring
-                            as unsafe extern "C" fn(
-                                *mut zend_object,
-                                *mut zval,
-                                ::core::ffi::c_int,
-                            ) -> zend_result,
+                           ,
                     ))
                 {
                     return true;

@@ -586,10 +586,7 @@ unsafe extern "C" fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
         NULL,
         Some(
             dump_rule_info
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut xdebug_hash_element,
-                ) -> (),
+               ,
         ),
     );
     xdebug_hash_apply(
@@ -597,10 +594,7 @@ unsafe extern "C" fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
         NULL,
         Some(
             dump_rule_info
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut xdebug_hash_element,
-                ) -> (),
+               ,
         ),
     );
 }

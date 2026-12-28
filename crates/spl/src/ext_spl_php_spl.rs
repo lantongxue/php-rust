@@ -2874,7 +2874,7 @@ pub unsafe extern "C" fn zif_spl_autoload_register(
         _zend_hash_init(
             spl_autoload_functions,
             1 as uint32_t,
-            Some(autoload_func_info_zval_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(autoload_func_info_zval_dtor),
             false,
         );
         zend_hash_real_init_mixed(spl_autoload_functions);
@@ -4390,11 +4390,9 @@ pub unsafe extern "C" fn zm_startup_spl(
 ) -> zend_result {
     zend_autoload = Some(
         spl_perform_autoload
-            as unsafe extern "C" fn(*mut zend_string, *mut zend_string) -> *mut zend_class_entry,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(*mut zend_string, *mut zend_string) -> *mut zend_class_entry,
-        >;
+       ;
     zm_startup_spl_exceptions(type_0, module_number);
     zm_startup_spl_iterators(type_0, module_number);
     zm_startup_spl_array(type_0, module_number);
@@ -4534,18 +4532,18 @@ pub static mut spl_module_entry: zend_module_entry = unsafe {
         functions: &raw const ext_functions as *const _zend_function_entry,
         module_startup_func: Some(
             zm_startup_spl
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         module_shutdown_func: None,
         request_startup_func: Some(
             zm_activate_spl
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
         request_shutdown_func: Some(
             zm_deactivate_spl
-                as unsafe extern "C" fn(::core::ffi::c_int, ::core::ffi::c_int) -> zend_result,
+               ,
         ),
-        info_func: Some(zm_info_spl as unsafe extern "C" fn(*mut zend_module_entry) -> ()),
+        info_func: Some(zm_info_spl),
         version: PHP_SPL_VERSION.as_ptr(),
         globals_size: 0 as size_t,
         globals_ptr: NULL_0,

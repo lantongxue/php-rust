@@ -241,7 +241,7 @@ unsafe extern "C" fn path_maps_parser_state_ctor(
         256 as ::core::ffi::c_int,
         Some(
             xdebug_path_mapping_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
 }
@@ -1392,11 +1392,7 @@ pub unsafe extern "C" fn xdebug_path_maps_parse_file(
                     (*maps).remote_to_local_map as *mut ::core::ffi::c_void,
                     Some(
                         copy_rule
-                            as unsafe extern "C" fn(
-                                *mut ::core::ffi::c_void,
-                                *mut xdebug_hash_element,
-                                *mut ::core::ffi::c_void,
-                            ) -> (),
+                           ,
                     ),
                     &raw mut state as *mut ::core::ffi::c_void,
                 );
@@ -1407,11 +1403,7 @@ pub unsafe extern "C" fn xdebug_path_maps_parse_file(
                         (*maps).local_to_remote_map as *mut ::core::ffi::c_void,
                         Some(
                             copy_rule_reverse
-                                as unsafe extern "C" fn(
-                                    *mut ::core::ffi::c_void,
-                                    *mut xdebug_hash_element,
-                                    *mut ::core::ffi::c_void,
-                                ) -> (),
+                               ,
                         ),
                         &raw mut state as *mut ::core::ffi::c_void,
                     );

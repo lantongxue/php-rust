@@ -1307,8 +1307,8 @@ pub unsafe extern "C" fn xdebug_init_gc_stats_globals(
 pub unsafe extern "C" fn xdebug_gcstats_minit() {
     xdebug_old_gc_collect_cycles = gc_collect_cycles;
     gc_collect_cycles = Some(
-        xdebug_gc_collect_cycles as unsafe extern "C" fn() -> ::core::ffi::c_int,
-    ) as Option<unsafe extern "C" fn() -> ::core::ffi::c_int>;
+        xdebug_gc_collect_cycles,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_gcstats_mshutdown() {

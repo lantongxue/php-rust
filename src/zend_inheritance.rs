@@ -7375,13 +7375,7 @@ unsafe extern "C" fn emit_incompatible_trait_constant_error(
         b"%s and %s define the same constant (%s) in the composition of %s. However, the definition differs and is considered incompatible. Class was composed\0"
             as *const u8 as *const ::core::ffi::c_char,
         &raw mut (*(*(find_first_constant_definition
-            as unsafe extern "C" fn(
-                *const zend_class_entry,
-                *mut *mut zend_class_entry,
-                size_t,
-                *mut zend_string,
-                *const zend_class_entry,
-            ) -> *const zend_class_entry)(
+           )(
             ce,
             traits,
             current_trait,
@@ -7672,13 +7666,7 @@ unsafe extern "C" fn zend_do_traits_property_binding(
                                     b"%s and %s define the same hooked property ($%s) in the composition of %s. Conflict resolution between hooked properties is currently not supported. Class was composed\0"
                                         as *const u8 as *const ::core::ffi::c_char,
                                     &raw mut (*(*(find_first_property_definition
-                                        as unsafe extern "C" fn(
-                                            *const zend_class_entry,
-                                            *mut *mut zend_class_entry,
-                                            size_t,
-                                            *mut zend_string,
-                                            *const zend_class_entry,
-                                        ) -> *const zend_class_entry)(
+                                       )(
                                         ce,
                                         traits,
                                         i as size_t,
@@ -7763,13 +7751,7 @@ unsafe extern "C" fn zend_do_traits_property_binding(
                                     b"%s and %s define the same property ($%s) in the composition of %s. However, the definition differs and is considered incompatible. Class was composed\0"
                                         as *const u8 as *const ::core::ffi::c_char,
                                     &raw mut (*(*(find_first_property_definition
-                                        as unsafe extern "C" fn(
-                                            *const zend_class_entry,
-                                            *mut *mut zend_class_entry,
-                                            size_t,
-                                            *mut zend_string,
-                                            *const zend_class_entry,
-                                        ) -> *const zend_class_entry)(
+                                       )(
                                         ce,
                                         traits,
                                         i as size_t,
@@ -8490,7 +8472,7 @@ unsafe extern "C" fn get_or_init_obligations_for_class(
         _zend_hash_init(
             compiler_globals.delayed_variance_obligations,
             0 as uint32_t,
-            Some(variance_obligation_ht_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+            Some(variance_obligation_ht_dtor),
             false,
         );
     }
@@ -8572,7 +8554,7 @@ unsafe extern "C" fn get_or_init_obligations_for_class(
     _zend_hash_init(
         ht,
         0 as uint32_t,
-        Some(variance_obligation_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(variance_obligation_dtor),
         false,
     );
     zend_hash_index_add_new_ptr(
@@ -9386,7 +9368,7 @@ unsafe extern "C" fn zend_lazy_class_load(
         }
     }
     (*ce).function_table.pDestructor =
-        Some(zend_function_dtor as unsafe extern "C" fn(*mut zval) -> ()) as dtor_func_t;
+        Some(zend_function_dtor);
     if crate::zend_type_core::flags_are_clear((*ce).function_table.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
         let mut p: *mut Bucket = (if false {
             if ((*ce).function_table.nTableSize as size_t)

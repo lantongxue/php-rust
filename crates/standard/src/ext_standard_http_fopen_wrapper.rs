@@ -3925,23 +3925,12 @@ static mut http_stream_wops: php_stream_wrapper_ops = unsafe {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_http
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         stream_closer: None,
         stream_stat: Some(
             php_stream_http_stream_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *mut php_stream,
-                    *mut php_stream_statbuf,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         url_stat: None,
         dir_opener: None,

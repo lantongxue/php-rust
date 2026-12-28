@@ -2443,7 +2443,7 @@ pub unsafe extern "C" fn zif_headers_list(
         &raw mut sapi_globals.sapi_headers.headers,
         Some(
             php_head_apply_header_list_to_hash
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
+               ,
         ),
         return_value as *mut ::core::ffi::c_void,
     );

@@ -638,7 +638,7 @@ pub unsafe extern "C" fn zend_startup_extensions_mechanism() {
             Option<unsafe extern "C" fn(*mut zend_extension) -> ()>,
             llist_dtor_func_t,
         >(Some(
-            zend_extension_dtor as unsafe extern "C" fn(*mut zend_extension) -> (),
+            zend_extension_dtor,
         )),
         1 as ::core::ffi::c_uchar,
     );
@@ -655,7 +655,7 @@ pub unsafe extern "C" fn zend_startup_extensions() {
             Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int>,
         >(Some(
             zend_extension_startup
-                as unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int,
+               ,
         )),
     );
 }
@@ -667,7 +667,7 @@ pub unsafe extern "C" fn zend_shutdown_extensions() {
             Option<unsafe extern "C" fn(*mut zend_extension) -> ()>,
             llist_apply_func_t,
         >(Some(
-            zend_extension_shutdown as unsafe extern "C" fn(*mut zend_extension) -> (),
+            zend_extension_shutdown,
         )),
     );
     zend_llist_destroy(&raw mut zend_extensions);
@@ -716,11 +716,7 @@ pub unsafe extern "C" fn zend_extension_dispatch_message(
             llist_apply_with_args_func_t,
         >(Some(
             zend_extension_message_dispatcher
-                as unsafe extern "C" fn(
-                    *const zend_extension,
-                    ::core::ffi::c_int,
-                    ::core::ffi::VaList,
-                ) -> (),
+               ,
         )),
         2 as ::core::ffi::c_int,
         message,
@@ -1122,10 +1118,7 @@ pub unsafe extern "C" fn zend_extensions_op_array_persist_calc(
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_op_array_persist_calc_handler
-                    as unsafe extern "C" fn(
-                        *mut zend_extension,
-                        *mut zend_extension_persist_data,
-                    ) -> (),
+                   ,
             )),
             &raw mut data as *mut ::core::ffi::c_void,
         );
@@ -1159,10 +1152,7 @@ pub unsafe extern "C" fn zend_extensions_op_array_persist(
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_op_array_persist_handler
-                    as unsafe extern "C" fn(
-                        *mut zend_extension,
-                        *mut zend_extension_persist_data,
-                    ) -> (),
+                   ,
             )),
             &raw mut data as *mut ::core::ffi::c_void,
         );

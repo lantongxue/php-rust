@@ -1213,7 +1213,7 @@ pub unsafe extern "C" fn clean_module_constants(mut module_number: ::core::ffi::
         executor_globals.zend_constants,
         Some(
             clean_module_constant
-                as unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,
     );
@@ -1225,7 +1225,7 @@ pub unsafe extern "C" fn zend_startup_constants() {
     _zend_hash_init(
         executor_globals.zend_constants,
         128 as uint32_t,
-        Some(free_zend_constant as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_zend_constant),
         true,
     );
 }

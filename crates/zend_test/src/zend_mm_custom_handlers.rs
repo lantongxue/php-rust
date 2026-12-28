@@ -379,17 +379,14 @@ pub unsafe extern "C" fn zend_test_mm_custom_handlers_init() {
     zend_test_globals.observed_heap = zend_mm_startup();
     zend_mm_set_custom_handlers_ex(
         zend_test_globals.observed_heap,
-        Some(observe_malloc as unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void),
-        Some(observe_free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+        Some(observe_malloc),
+        Some(observe_free),
         Some(
             observe_realloc
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
-        Some(observe_gc as unsafe extern "C" fn() -> size_t),
-        Some(observe_shutdown as unsafe extern "C" fn(bool, bool) -> ()),
+        Some(observe_gc),
+        Some(observe_shutdown),
     );
     zend_mm_set_heap(zend_test_globals.observed_heap);
     printf(
@@ -487,14 +484,7 @@ unsafe extern "C" fn run_static_initializers() {
                 as *const ::core::ffi::c_char,
             on_modify: Some(
                 OnUpdateZendTestMMCustomHandlersEnabled
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        *mut zend_string,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                        ::core::ffi::c_int,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             mh_arg1: 184 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
             mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
@@ -502,10 +492,7 @@ unsafe extern "C" fn run_static_initializers() {
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
                 zend_ini_boolean_displayer_cb
-                    as unsafe extern "C" fn(
-                        *mut zend_ini_entry,
-                        ::core::ffi::c_int,
-                    ) -> (),
+                   ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,

@@ -5059,26 +5059,26 @@ pub unsafe extern "C" fn zim_GlobIterator_count(
 static mut spl_filesystem_dir_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
         dtor: Some(
-            spl_filesystem_dir_it_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_filesystem_dir_it_dtor,
         ),
         valid: Some(
             spl_filesystem_dir_it_valid
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+               ,
         ),
         get_current_data: Some(
             spl_filesystem_dir_it_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             spl_filesystem_dir_it_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
             spl_filesystem_dir_it_move_forward
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         rewind: Some(
-            spl_filesystem_dir_it_rewind as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_filesystem_dir_it_rewind,
         ),
         invalidate_current: None,
         get_gc: None,
@@ -5303,26 +5303,26 @@ unsafe extern "C" fn spl_filesystem_tree_it_rewind(mut iter: *mut zend_object_it
 static mut spl_filesystem_tree_it_funcs: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
         dtor: Some(
-            spl_filesystem_tree_it_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_filesystem_tree_it_dtor,
         ),
         valid: Some(
             spl_filesystem_dir_it_valid
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+               ,
         ),
         get_current_data: Some(
             spl_filesystem_tree_it_current_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             spl_filesystem_tree_it_current_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
             spl_filesystem_tree_it_move_forward
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         rewind: Some(
-            spl_filesystem_tree_it_rewind as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            spl_filesystem_tree_it_rewind,
         ),
         invalidate_current: None,
         get_gc: None,
@@ -7123,9 +7123,9 @@ pub unsafe extern "C" fn zm_startup_spl_directory(
     spl_ce_SplFileInfo = register_class_SplFileInfo(zend_ce_stringable);
     (*spl_ce_SplFileInfo).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_SplFileInfo).default_object_handlers = &raw mut spl_filesystem_object_handlers;
     memcpy(
         &raw mut spl_filesystem_object_handlers as *mut ::core::ffi::c_void,
@@ -7134,57 +7134,35 @@ pub unsafe extern "C" fn zm_startup_spl_directory(
     );
     spl_filesystem_object_handlers.offset = 4224 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     spl_filesystem_object_handlers.clone_obj = Some(
-        spl_filesystem_object_clone as unsafe extern "C" fn(*mut zend_object) -> *mut zend_object,
-    ) as zend_object_clone_obj_t;
+        spl_filesystem_object_clone,
+    );
     spl_filesystem_object_handlers.dtor_obj =
-        Some(spl_filesystem_object_destroy_object as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_dtor_obj_t;
+        Some(spl_filesystem_object_destroy_object);
     spl_filesystem_object_handlers.free_obj =
-        Some(spl_filesystem_object_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(spl_filesystem_object_free_storage);
     spl_ce_DirectoryIterator =
         register_class_DirectoryIterator(spl_ce_SplFileInfo, spl_ce_SeekableIterator);
     (*spl_ce_DirectoryIterator).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_DirectoryIterator).get_iterator = Some(
         spl_filesystem_dir_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     spl_ce_FilesystemIterator = register_class_FilesystemIterator(spl_ce_DirectoryIterator);
     (*spl_ce_FilesystemIterator).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_FilesystemIterator).get_iterator = Some(
         spl_filesystem_tree_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     spl_ce_RecursiveDirectoryIterator = register_class_RecursiveDirectoryIterator(
         spl_ce_FilesystemIterator,
         spl_ce_RecursiveIterator,
@@ -7193,9 +7171,9 @@ pub unsafe extern "C" fn zm_startup_spl_directory(
         .c2rust_unnamed_0
         .create_object = Some(
         spl_filesystem_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     memcpy(
         &raw mut spl_filesystem_object_check_handlers as *mut ::core::ffi::c_void,
         &raw mut spl_filesystem_object_handlers as *const ::core::ffi::c_void,
@@ -7204,18 +7182,14 @@ pub unsafe extern "C" fn zm_startup_spl_directory(
     spl_filesystem_object_check_handlers.clone_obj = None;
     spl_filesystem_object_check_handlers.get_method = Some(
         spl_filesystem_object_get_method_check
-            as unsafe extern "C" fn(
-                *mut *mut zend_object,
-                *mut zend_string,
-                *const zval,
-            ) -> *mut zend_function,
-    ) as zend_object_get_method_t;
+           ,
+    );
     spl_ce_GlobIterator = register_class_GlobIterator(spl_ce_FilesystemIterator, zend_ce_countable);
     (*spl_ce_GlobIterator).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*spl_ce_GlobIterator).default_object_handlers = &raw mut spl_filesystem_object_check_handlers;
     spl_ce_SplFileObject = register_class_SplFileObject(
         spl_ce_SplFileInfo,
@@ -7225,15 +7199,15 @@ pub unsafe extern "C" fn zm_startup_spl_directory(
     (*spl_ce_SplFileObject).default_object_handlers = &raw mut spl_filesystem_object_check_handlers;
     (*spl_ce_SplFileObject).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     spl_ce_SplTempFileObject = register_class_SplTempFileObject(spl_ce_SplFileObject);
     (*spl_ce_SplTempFileObject).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     return SUCCESS;
 }
 pub const SPL_FILE_DIR_CURRENT_AS_FILEINFO: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

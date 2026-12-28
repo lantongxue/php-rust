@@ -688,12 +688,12 @@ unsafe extern "C" fn is_allocation_def(
                     && (*(*ce).default_object_handlers).get_constructor
                         == Some(
                             zend_std_get_constructor
-                                as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
+                               ,
                         )
                     && (*(*ce).default_object_handlers).dtor_obj
                         == Some(
                             zend_objects_destroy_object
-                                as unsafe extern "C" fn(*mut zend_object) -> (),
+                               ,
                         )
                     && crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null())
                     && crate::zend_type_core::ptr_is_absent((*ce).destructor.is_null())
@@ -801,12 +801,12 @@ unsafe extern "C" fn is_local_def(
                     && (*(*ce).default_object_handlers).get_constructor
                         == Some(
                             zend_std_get_constructor
-                                as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
+                               ,
                         )
                     && (*(*ce).default_object_handlers).dtor_obj
                         == Some(
                             zend_objects_destroy_object
-                                as unsafe extern "C" fn(*mut zend_object) -> (),
+                               ,
                         )
                     && crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null())
                     && crate::zend_type_core::ptr_is_absent((*ce).destructor.is_null())

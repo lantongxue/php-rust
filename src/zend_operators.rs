@@ -3671,7 +3671,7 @@ unsafe extern "C" fn add_function_array(
     zend_hash_merge(
         (*result).value.arr as *mut HashTable,
         (*op2).value.arr,
-        Some(zval_add_ref as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(zval_add_ref),
         false,
     );
 }
@@ -6528,10 +6528,7 @@ pub unsafe extern "C" fn zend_is_identical(
                     >(
                         Some(
                             hash_zval_identical_function
-                                as unsafe extern "C" fn(
-                                    *mut zval,
-                                    *mut zval,
-                                ) -> ::core::ffi::c_int,
+                               ,
                         ),
                     ),
                     true,
@@ -8026,7 +8023,7 @@ pub unsafe extern "C" fn zend_compare_symbol_tables(
         >(
             Some(
                 hash_zval_compare_function
-                    as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
+                   ,
             ),
         ),
         false,
@@ -8492,11 +8489,7 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
                         zend_std_cast_object_tostring
-                            as unsafe extern "C" fn(
-                                *mut zend_object,
-                                *mut zval,
-                                ::core::ffi::c_int,
-                            ) -> zend_result,
+                           ,
                     ))
                 {
                     return true;

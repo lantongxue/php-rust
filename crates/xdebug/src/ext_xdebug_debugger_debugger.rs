@@ -1258,14 +1258,14 @@ pub unsafe extern "C" fn xdebug_init_debugger_globals(
     if sapi_module.ub_write
         != Some(
             xdebug_ub_write
-                as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
+               ,
         )
     {
         xdebug_orig_ub_write = sapi_module.ub_write;
         sapi_module.ub_write = Some(
             xdebug_ub_write
-                as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
-        ) as Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
+               ,
+        );
     }
     (*xg).context.connected_hostname = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*xg).context.connected_port = 0 as ::core::ffi::c_int;
@@ -2477,8 +2477,8 @@ unsafe extern "C" fn xdebug_hook_output_handlers() {
         xdebug_orig_ub_write = sapi_module.ub_write;
         sapi_module.ub_write = Some(
             xdebug_ub_write
-                as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
-        ) as Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
+               ,
+        );
     }
 }
 unsafe extern "C" fn xdebug_unhook_output_handlers() {
@@ -2578,7 +2578,7 @@ pub unsafe extern "C" fn xdebug_debugger_rinit() {
         >(
             Some(
                 xdebug_line_list_dtor
-                    as unsafe extern "C" fn(*mut xdebug_lines_list) -> (),
+                   ,
             ),
         ),
     );

@@ -1142,10 +1142,7 @@ pub unsafe extern "C" fn zif_xdebug_get_collected_errors(
     xdebug_globals.globals.develop.collected_errors = xdebug_llist_alloc(
         Some(
             xdebug_llist_string_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
 }

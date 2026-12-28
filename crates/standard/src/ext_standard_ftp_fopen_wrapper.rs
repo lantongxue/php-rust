@@ -2146,15 +2146,11 @@ static mut php_ftp_dirstream_ops: php_stream_ops = unsafe {
         write: None,
         read: Some(
             php_ftp_dirstream_read
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut ::core::ffi::c_char,
-                    size_t,
-                ) -> ssize_t,
+               ,
         ),
         close: Some(
             php_ftp_dirstream_close
-                as unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int,
+               ,
         ),
         flush: None,
         label: b"ftpdir\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3113,89 +3109,40 @@ static mut ftp_stream_wops: php_stream_wrapper_ops = unsafe {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_ftp
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         stream_closer: Some(
             php_stream_ftp_stream_close
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *mut php_stream,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_stat: Some(
             php_stream_ftp_stream_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *mut php_stream,
-                    *mut php_stream_statbuf,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         url_stat: Some(
             php_stream_ftp_url_stat
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_statbuf,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         dir_opener: Some(
             php_stream_ftp_opendir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut *mut zend_string,
-                    *mut php_stream_context,
-                ) -> *mut php_stream,
+               ,
         ),
         label: b"ftp\0" as *const u8 as *const ::core::ffi::c_char,
         unlink: Some(
             php_stream_ftp_unlink
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         rename: Some(
             php_stream_ftp_rename
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_mkdir: Some(
             php_stream_ftp_mkdir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_rmdir: Some(
             php_stream_ftp_rmdir
-                as unsafe extern "C" fn(
-                    *mut php_stream_wrapper,
-                    *const ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                    *mut php_stream_context,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         stream_metadata: None,
     }

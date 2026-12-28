@@ -2843,35 +2843,31 @@ unsafe extern "C" fn zend_generator_iterator_get_gc(
 static mut zend_generator_iterator_functions: zend_object_iterator_funcs = unsafe {
     _zend_object_iterator_funcs {
         dtor: Some(
-            zend_generator_iterator_dtor as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            zend_generator_iterator_dtor,
         ),
         valid: Some(
             zend_generator_iterator_valid
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result,
+               ,
         ),
         get_current_data: Some(
             zend_generator_iterator_get_data
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
+               ,
         ),
         get_current_key: Some(
             zend_generator_iterator_get_key
-                as unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
+               ,
         ),
         move_forward: Some(
             zend_generator_iterator_move_forward
-                as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+               ,
         ),
         rewind: Some(
-            zend_generator_iterator_rewind as unsafe extern "C" fn(*mut zend_object_iterator) -> (),
+            zend_generator_iterator_rewind,
         ),
         invalidate_current: None,
         get_gc: Some(
             zend_generator_iterator_get_gc
-                as unsafe extern "C" fn(
-                    *mut zend_object_iterator,
-                    *mut *mut zval,
-                    *mut ::core::ffi::c_int,
-                ) -> *mut HashTable,
+               ,
         ),
     }
 };
@@ -2985,24 +2981,14 @@ unsafe extern "C" fn zend_generator_get_iterator(
 pub unsafe extern "C" fn zend_register_generator_ce() {
     zend_ce_generator = register_class_Generator(zend_ce_iterator);
     (*zend_ce_generator).c2rust_unnamed_0.create_object = Some(
-        zend_generator_create as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+        zend_generator_create,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
     (*zend_ce_generator).get_iterator = Some(
         zend_generator_get_iterator
-            as unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_class_entry,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> *mut zend_object_iterator,
-        >;
+       ;
     (*zend_ce_generator).default_object_handlers = &raw mut zend_generator_handlers;
     memcpy(
         &raw mut zend_generator_handlers as *mut ::core::ffi::c_void,
@@ -3010,24 +2996,18 @@ pub unsafe extern "C" fn zend_register_generator_ce() {
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
     zend_generator_handlers.free_obj =
-        Some(zend_generator_free_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_free_obj_t;
+        Some(zend_generator_free_storage);
     zend_generator_handlers.dtor_obj =
-        Some(zend_generator_dtor_storage as unsafe extern "C" fn(*mut zend_object) -> ())
-            as zend_object_dtor_obj_t;
+        Some(zend_generator_dtor_storage);
     zend_generator_handlers.get_gc = Some(
         zend_generator_get_gc
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut *mut zval,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_gc_t;
+           ,
+    );
     zend_generator_handlers.clone_obj = None;
     zend_generator_handlers.get_constructor = Some(
         zend_generator_get_constructor
-            as unsafe extern "C" fn(*mut zend_object) -> *mut zend_function,
-    ) as zend_object_get_constructor_t;
+           ,
+    );
     zend_ce_ClosedGeneratorException = register_class_ClosedGeneratorException(zend_ce_exception);
 }
 static mut ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;

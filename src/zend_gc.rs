@@ -1209,11 +1209,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                 if ((*(*obj).handlers).get_gc
                     == Some(
                         zend_weakmap_get_gc
-                            as unsafe extern "C" fn(
-                                *mut zend_object,
-                                *mut *mut zval,
-                                *mut ::core::ffi::c_int,
-                            ) -> *mut HashTable,
+                           ,
                     ))
                 {
                     zend_weakmap_get_key_entry_gc(obj, &raw mut table, &raw mut len);
@@ -1513,11 +1509,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                 if ((*(*obj).handlers).get_gc
                     == Some(
                         zend_weakmap_get_gc
-                            as unsafe extern "C" fn(
-                                *mut zend_object,
-                                *mut *mut zval,
-                                *mut ::core::ffi::c_int,
-                            ) -> *mut HashTable,
+                           ,
                     ))
                 {
                     zend_weakmap_get_entry_gc(obj, &raw mut table, &raw mut len);
@@ -2174,7 +2166,7 @@ unsafe extern "C" fn gc_collect_white(
                     && ((*(*obj).handlers).dtor_obj
                         != Some(
                             zend_objects_destroy_object
-                                as unsafe extern "C" fn(*mut zend_object) -> (),
+                               ,
                         )
                         || !(*(*obj).ce).destructor.is_null())
                 {
@@ -2219,11 +2211,7 @@ unsafe extern "C" fn gc_collect_white(
                 if ((*(*obj).handlers).get_gc
                     == Some(
                         zend_weakmap_get_gc
-                            as unsafe extern "C" fn(
-                                *mut zend_object,
-                                *mut *mut zval,
-                                *mut ::core::ffi::c_int,
-                            ) -> *mut HashTable,
+                           ,
                     ))
                 {
                     zend_weakmap_get_entry_gc(obj, &raw mut table, &raw mut len);
@@ -2898,7 +2886,7 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                                 if (*(*obj).handlers).dtor_obj
                                     != Some(
                                         zend_objects_destroy_object
-                                            as unsafe extern "C" fn(*mut zend_object) -> (),
+                                           ,
                                     )
                                     || !(*(*obj).ce).destructor.is_null()
                                 {

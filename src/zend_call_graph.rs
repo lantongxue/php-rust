@@ -985,7 +985,7 @@ pub unsafe extern "C" fn zend_build_call_graph(
         script,
         Some(
             zend_op_array_calc
-                as unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> (),
+               ,
         ),
         call_graph as *mut ::core::ffi::c_void,
     );
@@ -1004,7 +1004,7 @@ pub unsafe extern "C" fn zend_build_call_graph(
         script,
         Some(
             zend_op_array_collect
-                as unsafe extern "C" fn(*mut zend_op_array, *mut ::core::ffi::c_void) -> (),
+               ,
         ),
         call_graph as *mut ::core::ffi::c_void,
     );

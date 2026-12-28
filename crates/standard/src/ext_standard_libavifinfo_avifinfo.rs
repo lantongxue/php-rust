@@ -1608,12 +1608,12 @@ pub unsafe extern "C" fn AvifInfoIdentify(
         } else {
             Some(
                 AvifInfoInternalForwardRead
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *const uint8_t,
+                   ,
             )
         },
         Some(
             AvifInfoInternalForwardSkip
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> (),
+               ,
         ),
     );
 }
@@ -1647,12 +1647,12 @@ pub unsafe extern "C" fn AvifInfoGetFeatures(
         } else {
             Some(
                 AvifInfoInternalForwardRead
-                    as unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *const uint8_t,
+                   ,
             )
         },
         Some(
             AvifInfoInternalForwardSkip
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> (),
+               ,
         ),
         features,
     );

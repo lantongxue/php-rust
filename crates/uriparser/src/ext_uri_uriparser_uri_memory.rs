@@ -321,43 +321,24 @@ pub unsafe extern "C" fn uriCompleteMemoryManager(
     }
     (*memory).calloc = Some(
         uriEmulateCalloc
-            as unsafe extern "C" fn(
-                *mut UriMemoryManager,
-                size_t,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
-    ) as UriFuncCalloc;
+           ,
+    );
     (*memory).reallocarray = Some(
         uriEmulateReallocarray
-            as unsafe extern "C" fn(
-                *mut UriMemoryManager,
-                *mut ::core::ffi::c_void,
-                size_t,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
-    ) as UriFuncReallocarray;
+           ,
+    );
     (*memory).malloc = Some(
         uriDecorateMalloc
-            as unsafe extern "C" fn(
-                *mut UriMemoryManager,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
-    ) as UriFuncMalloc;
+           ,
+    );
     (*memory).realloc = Some(
         uriDecorateRealloc
-            as unsafe extern "C" fn(
-                *mut UriMemoryManager,
-                *mut ::core::ffi::c_void,
-                size_t,
-            ) -> *mut ::core::ffi::c_void,
-    ) as UriFuncRealloc;
+           ,
+    );
     (*memory).free = Some(
         uriDecorateFree
-            as unsafe extern "C" fn(
-                *mut UriMemoryManager,
-                *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as UriFuncFree;
+           ,
+    );
     (*memory).userData = backend as *mut ::core::ffi::c_void;
     return URI_SUCCESS;
 }
@@ -768,42 +749,23 @@ pub static mut defaultMemoryManager: UriMemoryManager = unsafe {
     UriMemoryManagerStruct {
         malloc: Some(
             uriDefaultMalloc
-                as unsafe extern "C" fn(
-                    *mut UriMemoryManager,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         calloc: Some(
             uriDefaultCalloc
-                as unsafe extern "C" fn(
-                    *mut UriMemoryManager,
-                    size_t,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         realloc: Some(
             uriDefaultRealloc
-                as unsafe extern "C" fn(
-                    *mut UriMemoryManager,
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         reallocarray: Some(
             uriDefaultReallocarray
-                as unsafe extern "C" fn(
-                    *mut UriMemoryManager,
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                    size_t,
-                ) -> *mut ::core::ffi::c_void,
+               ,
         ),
         free: Some(
             uriDefaultFree
-                as unsafe extern "C" fn(
-                    *mut UriMemoryManager,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
         userData: NULL,
     }

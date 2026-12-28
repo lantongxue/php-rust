@@ -3297,8 +3297,8 @@ pub unsafe extern "C" fn zend_test_object_handlers_init() {
     donc_ce = register_class_DoOperationNoCast();
     (*donc_ce).c2rust_unnamed_0.create_object = Some(
         donc_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut donc_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3306,18 +3306,13 @@ pub unsafe extern "C" fn zend_test_object_handlers_init() {
     );
     donc_object_handlers.do_operation = Some(
         donc_do_operation
-            as unsafe extern "C" fn(
-                zend_uchar,
-                *mut zval,
-                *mut zval,
-                *mut zval,
-            ) -> zend_result,
-    ) as zend_object_do_operation_t;
+           ,
+    );
     long_castable_no_operation_ce = register_class_LongCastableNoOperations();
     (*long_castable_no_operation_ce).c2rust_unnamed_0.create_object = Some(
         long_castable_no_operation_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut long_castable_no_operation_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3325,17 +3320,13 @@ pub unsafe extern "C" fn zend_test_object_handlers_init() {
     );
     long_castable_no_operation_object_handlers.cast_object = Some(
         long_castable_no_operation_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     float_castable_no_operation_ce = register_class_FloatCastableNoOperations();
     (*float_castable_no_operation_ce).c2rust_unnamed_0.create_object = Some(
         float_castable_no_operation_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut float_castable_no_operation_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3343,17 +3334,13 @@ pub unsafe extern "C" fn zend_test_object_handlers_init() {
     );
     float_castable_no_operation_object_handlers.cast_object = Some(
         float_castable_no_operation_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     numeric_castable_no_operation_ce = register_class_NumericCastableNoOperations();
     (*numeric_castable_no_operation_ce).c2rust_unnamed_0.create_object = Some(
         numeric_castable_no_operation_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut numeric_castable_no_operation_object_handlers
             as *mut ::core::ffi::c_void,
@@ -3362,17 +3349,13 @@ pub unsafe extern "C" fn zend_test_object_handlers_init() {
     );
     numeric_castable_no_operation_object_handlers.cast_object = Some(
         numeric_castable_no_operation_cast_object
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> zend_result,
-    ) as zend_object_cast_t;
+           ,
+    );
     vm_interrupt_comparable_ce = register_class_VmInterruptComparable();
     (*vm_interrupt_comparable_ce).c2rust_unnamed_0.create_object = Some(
         vm_interrupt_comparable_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut vm_interrupt_comparable_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3380,13 +3363,13 @@ pub unsafe extern "C" fn zend_test_object_handlers_init() {
     );
     vm_interrupt_comparable_object_handlers.compare = Some(
         vm_interrupt_comparable_compare
-            as unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int,
-    ) as zend_object_compare_t;
+           ,
+    );
     dimension_handlers_no_ArrayAccess_ce = register_class_DimensionHandlersNoArrayAccess();
     (*dimension_handlers_no_ArrayAccess_ce).c2rust_unnamed_0.create_object = Some(
         dimension_handlers_no_ArrayAccess_object_create
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     memcpy(
         &raw mut dimension_handlers_no_ArrayAccess_object_handlers
             as *mut ::core::ffi::c_void,
@@ -3395,29 +3378,20 @@ pub unsafe extern "C" fn zend_test_object_handlers_init() {
     );
     dimension_handlers_no_ArrayAccess_object_handlers.read_dimension = Some(
         dimension_handlers_no_ArrayAccess_read_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_dimension_t;
+           ,
+    );
     dimension_handlers_no_ArrayAccess_object_handlers.write_dimension = Some(
         dimension_handlers_no_ArrayAccess_write_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval, *mut zval) -> (),
-    ) as zend_object_write_dimension_t;
+           ,
+    );
     dimension_handlers_no_ArrayAccess_object_handlers.has_dimension = Some(
         dimension_handlers_no_ArrayAccess_has_dimension
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zval,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_dimension_t;
+           ,
+    );
     dimension_handlers_no_ArrayAccess_object_handlers.unset_dimension = Some(
         dimension_handlers_no_ArrayAccess_unset_dimension
-            as unsafe extern "C" fn(*mut zend_object, *mut zval) -> (),
-    ) as zend_object_unset_dimension_t;
+           ,
+    );
 }
 pub const __ATOMIC_SEQ_CST: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 unsafe extern "C" fn run_static_initializers() {

@@ -477,63 +477,33 @@ pub unsafe extern "C" fn php_register_incomplete_class_handlers() {
     );
     php_incomplete_object_handlers.read_property = Some(
         incomplete_class_get_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     php_incomplete_object_handlers.has_property = Some(
         incomplete_class_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     php_incomplete_object_handlers.unset_property = Some(
         incomplete_class_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     php_incomplete_object_handlers.write_property = Some(
         incomplete_class_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     php_incomplete_object_handlers.get_property_ptr_ptr = Some(
         incomplete_class_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    )
-        as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     php_incomplete_object_handlers.get_method = Some(
         incomplete_class_get_method
-            as unsafe extern "C" fn(
-                *mut *mut zend_object,
-                *mut zend_string,
-                *const zval,
-            ) -> *mut zend_function,
-    ) as zend_object_get_method_t;
+           ,
+    );
     (*php_ce_incomplete_class).c2rust_unnamed_0.create_object = Some(
         php_create_incomplete_object
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
+           ,
     )
-        as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+       ;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_lookup_class_name(mut object: *mut zend_object) -> *mut zend_string {

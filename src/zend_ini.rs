@@ -921,13 +921,7 @@ unsafe extern "C" fn zend_hash_sort(
         ht,
         Some(
             zend_sort
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    size_t,
-                    size_t,
-                    compare_func_t,
-                    swap_func_t,
-                ) -> (),
+               ,
         ),
         compare_func,
         renumber,
@@ -1073,7 +1067,7 @@ pub unsafe extern "C" fn zend_ini_startup() {
     _zend_hash_init(
         registered_zend_ini_directives,
         128 as uint32_t,
-        Some(free_ini_entry as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(free_ini_entry),
         true,
     );
 }
@@ -1223,7 +1217,7 @@ pub unsafe extern "C" fn zend_ini_sort_entries() {
     zend_hash_sort(
         executor_globals.ini_directives,
         Some(
-            ini_key_compare as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
+            ini_key_compare,
         ),
         false,
     );
@@ -1437,7 +1431,7 @@ pub unsafe extern "C" fn zend_unregister_ini_entries_ex(
         ini_directives,
         Some(
             zend_remove_ini_entries
-                as unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,
     );

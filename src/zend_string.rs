@@ -872,20 +872,20 @@ static mut interned_strings_permanent: HashTable = _zend_array {
 static mut interned_string_request_handler: zend_new_interned_string_func_t = unsafe {
     Some(
         zend_new_interned_string_request
-            as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
+           ,
     )
 };
 static mut interned_string_init_request_handler: zend_string_init_interned_func_t = unsafe {
     Some(
         zend_string_init_interned_request
-            as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
+           ,
     )
 };
 static mut interned_string_init_existing_request_handler:
     zend_string_init_existing_interned_func_t = unsafe {
     Some(
         zend_string_init_existing_interned_request
-            as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
+           ,
     )
 };
 #[no_mangle]
@@ -1019,7 +1019,7 @@ pub unsafe extern "C" fn zend_init_interned_strings_ht(
     _zend_hash_init(
         interned_strings,
         1024 as uint32_t,
-        Some(_str_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(_str_dtor),
         permanent,
     );
     if permanent {
@@ -1031,17 +1031,16 @@ pub unsafe extern "C" fn zend_interned_strings_init() {
     let mut s: [::core::ffi::c_char; 2] = [0; 2];
     interned_string_request_handler = Some(
         zend_new_interned_string_request
-            as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
-    ) as zend_new_interned_string_func_t;
+           ,
+    );
     interned_string_init_request_handler = Some(
         zend_string_init_interned_request
-            as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
-    ) as zend_string_init_interned_func_t;
+           ,
+    );
     interned_string_init_existing_request_handler = Some(
         zend_string_init_existing_interned_request
-            as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
-    )
-        as zend_string_init_existing_interned_func_t;
+           ,
+    );
     zend_empty_string = ::core::ptr::null_mut::<zend_string>();
     zend_known_strings = ::core::ptr::null_mut::<*mut zend_string>();
     zend_init_interned_strings_ht(
@@ -1050,16 +1049,16 @@ pub unsafe extern "C" fn zend_interned_strings_init() {
     );
     zend_new_interned_string = Some(
         zend_new_interned_string_permanent
-            as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
-    ) as zend_new_interned_string_func_t;
+           ,
+    );
     zend_string_init_interned = Some(
         zend_string_init_interned_permanent
-            as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
-    ) as zend_string_init_interned_func_t;
+           ,
+    );
     zend_string_init_existing_interned = Some(
         zend_string_init_existing_interned_permanent
-            as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
-    ) as zend_string_init_existing_interned_func_t;
+           ,
+    );
     zend_empty_string = zend_string_init_interned_permanent(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         0 as size_t,
@@ -1649,24 +1648,16 @@ pub unsafe extern "C" fn zend_interned_strings_switch_storage(mut request: bool)
     } else {
         zend_new_interned_string = Some(
             zend_new_interned_string_permanent
-                as unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
-        ) as zend_new_interned_string_func_t;
+               ,
+        );
         zend_string_init_interned = Some(
             zend_string_init_interned_permanent
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    bool,
-                ) -> *mut zend_string,
-        ) as zend_string_init_interned_func_t;
+               ,
+        );
         zend_string_init_existing_interned = Some(
             zend_string_init_existing_interned_permanent
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    bool,
-                ) -> *mut zend_string,
-        ) as zend_string_init_existing_interned_func_t;
+               ,
+        );
     };
 }
 #[no_mangle]

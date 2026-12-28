@@ -1966,12 +1966,12 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 {
                     Some(
                         is_smaller_function
-                            as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                           ,
                     )
                 } else {
                     Some(
                         is_smaller_or_equal_function
-                            as unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> zend_result,
+                           ,
                     )
                 };
                 op_0.expect("non-null function pointer")(result, &raw mut op2, &raw mut op1);
@@ -4009,7 +4009,7 @@ unsafe extern "C" fn zend_ast_export_encaps_list(
                     != ZEND_AST_ZVAL as ::core::ffi::c_int
                 || !zend_ast_var_needs_braces(
                     *(&raw mut (*(*(zend_ast_get_zval
-                        as unsafe extern "C" fn(*mut zend_ast) -> *mut zval)(
+                       )(
                         *(&raw const (*list).child as *const *mut zend_ast)
                             .offset(i.wrapping_add(1 as uint32_t) as isize),
                     ))
@@ -4097,7 +4097,7 @@ unsafe extern "C" fn zend_ast_export_stmt(
             279 | 133 | 536 | 533 | 772 | 1024 | 1025 | 68 | 70 | 71 | 539 | 542 | 538 => {}
             774 => {
                 let mut first_prop: *const zend_ast = *(&raw mut (*(zend_ast_get_list
-                    as unsafe extern "C" fn(*mut zend_ast) -> *mut zend_ast_list)(
+                   )(
                     *(&raw mut (*ast).child as *mut *mut zend_ast)
                         .offset(1 as ::core::ffi::c_int as isize),
                 ))
@@ -7628,7 +7628,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
             .is_none()
         && (*(*(*expr).value.obj).handlers).get_properties
             == Some(
-                zend_std_get_properties as unsafe extern "C" fn(*mut zend_object) -> *mut HashTable,
+                zend_std_get_properties,
             )
         && (!zend_object_is_lazy_proxy((*expr).value.obj)
             || !zend_lazy_object_initialized((*expr).value.obj))

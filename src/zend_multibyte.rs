@@ -496,52 +496,34 @@ static mut multibyte_functions: zend_multibyte_functions = unsafe {
         provider_name: ::core::ptr::null::<::core::ffi::c_char>(),
         encoding_fetcher: Some(
             dummy_encoding_fetcher
-                as unsafe extern "C" fn(*const ::core::ffi::c_char) -> *const zend_encoding,
+               ,
         ),
         encoding_name_getter: Some(
             dummy_encoding_name_getter
-                as unsafe extern "C" fn(*const zend_encoding) -> *const ::core::ffi::c_char,
+               ,
         ),
         lexer_compatibility_checker: Some(
             dummy_encoding_lexer_compatibility_checker
-                as unsafe extern "C" fn(*const zend_encoding) -> bool,
+               ,
         ),
         encoding_detector: Some(
             dummy_encoding_detector
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_uchar,
-                    size_t,
-                    *mut *const zend_encoding,
-                    size_t,
-                ) -> *const zend_encoding,
+               ,
         ),
         encoding_converter: Some(
             dummy_encoding_converter
-                as unsafe extern "C" fn(
-                    *mut *mut ::core::ffi::c_uchar,
-                    *mut size_t,
-                    *const ::core::ffi::c_uchar,
-                    size_t,
-                    *const zend_encoding,
-                    *const zend_encoding,
-                ) -> size_t,
+               ,
         ),
         encoding_list_parser: Some(
             dummy_encoding_list_parser
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    size_t,
-                    *mut *mut *const zend_encoding,
-                    *mut size_t,
-                    bool,
-                ) -> zend_result,
+               ,
         ),
         internal_encoding_getter: Some(
-            dummy_internal_encoding_getter as unsafe extern "C" fn() -> *const zend_encoding,
+            dummy_internal_encoding_getter,
         ),
         internal_encoding_setter: Some(
             dummy_internal_encoding_setter
-                as unsafe extern "C" fn(*const zend_encoding) -> zend_result,
+               ,
         ),
     }
 };

@@ -2532,22 +2532,16 @@ pub static mut xmlreader_module_entry: zend_module_entry = unsafe {
         functions: ::core::ptr::null::<_zend_function_entry>(),
         module_startup_func: Some(
             zm_startup_xmlreader
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         module_shutdown_func: Some(
             zm_shutdown_xmlreader
-                as unsafe extern "C" fn(
-                    ::core::ffi::c_int,
-                    ::core::ffi::c_int,
-                ) -> zend_result,
+               ,
         ),
         request_startup_func: None,
         request_shutdown_func: None,
         info_func: Some(
-            zm_info_xmlreader as unsafe extern "C" fn(*mut zend_module_entry) -> (),
+            zm_info_xmlreader,
         ),
         version: PHP_XMLREADER_VERSION.as_ptr(),
         globals_size: 0 as size_t,
@@ -2811,7 +2805,7 @@ pub unsafe extern "C" fn zim_XMLReader_getAttribute(
         return_value,
         Some(
             xmlTextReaderGetAttribute
-                as unsafe extern "C" fn(xmlTextReaderPtr, *const xmlChar) -> *mut xmlChar,
+               ,
         ),
     );
 }
@@ -2949,7 +2943,7 @@ pub unsafe extern "C" fn zim_XMLReader_isValid(
         return_value,
         Some(
             xmlTextReaderIsValid
-                as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -2963,7 +2957,7 @@ pub unsafe extern "C" fn zim_XMLReader_lookupNamespace(
         return_value,
         Some(
             xmlTextReaderLookupNamespace
-                as unsafe extern "C" fn(xmlTextReaderPtr, *const xmlChar) -> *mut xmlChar,
+               ,
         ),
     );
 }
@@ -3094,7 +3088,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToElement(
         return_value,
         Some(
             xmlTextReaderMoveToElement
-                as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -3108,7 +3102,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToFirstAttribute(
         return_value,
         Some(
             xmlTextReaderMoveToFirstAttribute
-                as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -3122,7 +3116,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToNextAttribute(
         return_value,
         Some(
             xmlTextReaderMoveToNextAttribute
-                as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+               ,
         ),
     );
 }
@@ -3619,15 +3613,11 @@ pub unsafe extern "C" fn zim_XMLReader_fromStream(
     let mut reader: xmlTextReaderPtr = xmlReaderForIO(
         Some(
             xml_reader_stream_read
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_char,
-                    ::core::ffi::c_int,
-                ) -> ::core::ffi::c_int,
+               ,
         ),
         Some(
             xml_reader_stream_close
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
         (*stream).res as *mut ::core::ffi::c_void,
         document_uri,
@@ -3675,7 +3665,7 @@ pub unsafe extern "C" fn zim_XMLReader_readInnerXml(
         return_value,
         Some(
             xmlTextReaderReadInnerXml
-                as unsafe extern "C" fn(xmlTextReaderPtr) -> *mut xmlChar,
+               ,
         ),
     );
 }
@@ -3689,7 +3679,7 @@ pub unsafe extern "C" fn zim_XMLReader_readOuterXml(
         return_value,
         Some(
             xmlTextReaderReadOuterXml
-                as unsafe extern "C" fn(xmlTextReaderPtr) -> *mut xmlChar,
+               ,
         ),
     );
 }
@@ -3703,7 +3693,7 @@ pub unsafe extern "C" fn zim_XMLReader_readString(
         return_value,
         Some(
             xmlTextReaderReadString
-                as unsafe extern "C" fn(xmlTextReaderPtr) -> *mut xmlChar,
+               ,
         ),
     );
 }
@@ -4166,74 +4156,42 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
     );
     xmlreader_object_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     xmlreader_object_handlers.free_obj = Some(
-        xmlreader_objects_free_storage as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as zend_object_free_obj_t;
+        xmlreader_objects_free_storage,
+    );
     xmlreader_object_handlers.has_property = Some(
         xmlreader_has_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-    ) as zend_object_has_property_t;
+           ,
+    );
     xmlreader_object_handlers.read_property = Some(
         xmlreader_read_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-                *mut zval,
-            ) -> *mut zval,
-    ) as zend_object_read_property_t;
+           ,
+    );
     xmlreader_object_handlers.write_property = Some(
         xmlreader_write_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut zval,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_write_property_t;
+           ,
+    );
     xmlreader_object_handlers.unset_property = Some(
         xmlreader_unset_property
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                *mut *mut ::core::ffi::c_void,
-            ) -> (),
-    ) as zend_object_unset_property_t;
+           ,
+    );
     xmlreader_object_handlers.get_property_ptr_ptr = Some(
         xmlreader_get_property_ptr_ptr
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut zend_string,
-                ::core::ffi::c_int,
-                *mut *mut ::core::ffi::c_void,
-            ) -> *mut zval,
-    ) as zend_object_get_property_ptr_ptr_t;
+           ,
+    );
     xmlreader_object_handlers.get_method = Some(
         xmlreader_get_method
-            as unsafe extern "C" fn(
-                *mut *mut zend_object,
-                *mut zend_string,
-                *const zval,
-            ) -> *mut zend_function,
-    ) as zend_object_get_method_t;
+           ,
+    );
     xmlreader_object_handlers.clone_obj = None;
     xmlreader_object_handlers.get_debug_info = Some(
         xmlreader_get_debug_info
-            as unsafe extern "C" fn(
-                *mut zend_object,
-                *mut ::core::ffi::c_int,
-            ) -> *mut HashTable,
-    ) as zend_object_get_debug_info_t;
+           ,
+    );
     xmlreader_class_entry = register_class_XMLReader();
     (*xmlreader_class_entry).c2rust_unnamed_0.create_object = Some(
         xmlreader_objects_new
-            as unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object,
-    ) as Option<unsafe extern "C" fn(*mut zend_class_entry) -> *mut zend_object>;
+           ,
+    );
     (*xmlreader_class_entry).default_object_handlers = &raw mut xmlreader_object_handlers;
     memcpy(
         &raw mut xmlreader_open_fn as *mut ::core::ffi::c_void,
@@ -4259,8 +4217,8 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
     xmlreader_xml_fn.fn_flags &= !ZEND_ACC_STATIC as uint32_t;
     prev_zend_post_startup_cb = zend_post_startup_cb;
     zend_post_startup_cb = Some(
-        xmlreader_fixup_temporaries as unsafe extern "C" fn() -> zend_result,
-    ) as Option<unsafe extern "C" fn() -> zend_result>;
+        xmlreader_fixup_temporaries,
+    );
     _zend_hash_init(
         &raw mut xmlreader_prop_handlers,
         14 as uint32_t,
@@ -4271,7 +4229,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderAttributeCount
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+                   ,
             ),
             read_char_func: None,
             type_0: 4 as ::core::ffi::c_int,
@@ -4289,7 +4247,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             read_int_func: None,
             read_char_func: Some(
                 xmlTextReaderConstBaseUri
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> *const xmlChar,
+                   ,
             ),
             type_0: 6 as ::core::ffi::c_int,
         }
@@ -4305,7 +4263,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderDepth
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+                   ,
             ),
             read_char_func: None,
             type_0: 4 as ::core::ffi::c_int,
@@ -4322,7 +4280,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderHasAttributes
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+                   ,
             ),
             read_char_func: None,
             type_0: 18 as ::core::ffi::c_int,
@@ -4339,7 +4297,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderHasValue
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+                   ,
             ),
             read_char_func: None,
             type_0: 18 as ::core::ffi::c_int,
@@ -4356,7 +4314,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderIsDefault
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+                   ,
             ),
             read_char_func: None,
             type_0: 18 as ::core::ffi::c_int,
@@ -4373,7 +4331,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderIsEmptyElement
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+                   ,
             ),
             read_char_func: None,
             type_0: 18 as ::core::ffi::c_int,
@@ -4391,7 +4349,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             read_int_func: None,
             read_char_func: Some(
                 xmlTextReaderConstLocalName
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> *const xmlChar,
+                   ,
             ),
             type_0: 6 as ::core::ffi::c_int,
         }
@@ -4408,7 +4366,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             read_int_func: None,
             read_char_func: Some(
                 xmlTextReaderConstName
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> *const xmlChar,
+                   ,
             ),
             type_0: 6 as ::core::ffi::c_int,
         }
@@ -4425,7 +4383,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             read_int_func: None,
             read_char_func: Some(
                 xmlTextReaderConstNamespaceUri
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> *const xmlChar,
+                   ,
             ),
             type_0: 6 as ::core::ffi::c_int,
         }
@@ -4441,7 +4399,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: Some(
                 xmlTextReaderNodeType
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> ::core::ffi::c_int,
+                   ,
             ),
             read_char_func: None,
             type_0: 4 as ::core::ffi::c_int,
@@ -4459,7 +4417,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             read_int_func: None,
             read_char_func: Some(
                 xmlTextReaderConstPrefix
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> *const xmlChar,
+                   ,
             ),
             type_0: 6 as ::core::ffi::c_int,
         }
@@ -4476,7 +4434,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             read_int_func: None,
             read_char_func: Some(
                 xmlTextReaderConstValue
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> *const xmlChar,
+                   ,
             ),
             type_0: 6 as ::core::ffi::c_int,
         }
@@ -4493,7 +4451,7 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
             read_int_func: None,
             read_char_func: Some(
                 xmlTextReaderConstXmlLang
-                    as unsafe extern "C" fn(xmlTextReaderPtr) -> *const xmlChar,
+                   ,
             ),
             type_0: 6 as ::core::ffi::c_int,
         }

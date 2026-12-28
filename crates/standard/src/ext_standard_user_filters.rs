@@ -1482,7 +1482,7 @@ pub unsafe extern "C" fn zm_startup_user_filters(
         module_number,
     );
     le_bucket = zend_register_list_destructors_ex(
-        Some(php_bucket_dtor as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        Some(php_bucket_dtor),
         None,
         PHP_STREAM_BUCKET_RES_NAME.as_ptr(),
         module_number,
@@ -1831,16 +1831,9 @@ static mut userfilter_ops: php_stream_filter_ops = unsafe {
     _php_stream_filter_ops {
         filter: Some(
             userfilter_filter
-                as unsafe extern "C" fn(
-                    *mut php_stream,
-                    *mut php_stream_filter,
-                    *mut php_stream_bucket_brigade,
-                    *mut php_stream_bucket_brigade,
-                    *mut size_t,
-                    ::core::ffi::c_int,
-                ) -> php_stream_filter_status_t,
+               ,
         ),
-        dtor: Some(userfilter_dtor as unsafe extern "C" fn(*mut php_stream_filter) -> ()),
+        dtor: Some(userfilter_dtor),
         label: b"user-filter\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
@@ -1980,11 +1973,7 @@ static mut user_filter_factory: php_stream_filter_factory = unsafe {
     _php_stream_filter_factory {
         create_filter: Some(
             user_filter_factory_create
-                as unsafe extern "C" fn(
-                    *const ::core::ffi::c_char,
-                    *mut zval,
-                    uint8_t,
-                ) -> *mut php_stream_filter,
+               ,
         ),
     }
 };
@@ -2834,7 +2823,7 @@ pub unsafe extern "C" fn zif_stream_filter_register(
             basic_globals.user_filter_map,
             8 as uint32_t,
             ::core::mem::transmute::<Option<unsafe extern "C" fn(*mut zval) -> ()>, dtor_func_t>(
-                Some(filter_item_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+                Some(filter_item_dtor),
             ),
             false,
         );

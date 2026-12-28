@@ -1270,11 +1270,11 @@ pub unsafe extern "C" fn xdebug_profiler_init(
         xdebug_globals.globals.profiler.active = true;
         xdebug_globals.globals.profiler.profile_filename_refs = xdebug_hash_alloc(
             128 as ::core::ffi::c_int,
-            Some(free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+            Some(free),
         );
         xdebug_globals.globals.profiler.profile_functionname_refs = xdebug_hash_alloc(
             128 as ::core::ffi::c_int,
-            Some(free as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()),
+            Some(free),
         );
         xdebug_globals.globals.profiler.profile_last_filename_ref = 1
             as ::core::ffi::c_int;
@@ -1561,10 +1561,7 @@ pub unsafe extern "C" fn xdebug_profiler_function_end(
         *fresh0 = xdebug_llist_alloc(
             Some(
                 xdebug_profile_call_entry_dtor
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         );
     }
@@ -1572,10 +1569,7 @@ pub unsafe extern "C" fn xdebug_profiler_function_end(
         (*fse).profile.call_list = xdebug_llist_alloc(
             Some(
                 xdebug_profile_call_entry_dtor
-                    as unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
+                   ,
             ),
         );
     }

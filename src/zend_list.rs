@@ -1211,7 +1211,7 @@ pub unsafe extern "C" fn zend_init_rsrc_list() {
     _zend_hash_init(
         &raw mut executor_globals.regular_list,
         8 as uint32_t,
-        Some(list_entry_destructor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(list_entry_destructor),
         false,
     );
     executor_globals.regular_list.nNextFreeElement = 0 as zend_long;
@@ -1221,7 +1221,7 @@ pub unsafe extern "C" fn zend_init_rsrc_plist() {
     _zend_hash_init(
         &raw mut executor_globals.persistent_list,
         8 as uint32_t,
-        Some(plist_entry_destructor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(plist_entry_destructor),
         true,
     );
 }
@@ -1314,10 +1314,7 @@ unsafe extern "C" fn zend_clean_module_rsrc_dtors_cb(
             &raw mut executor_globals.persistent_list,
             Some(
                 clean_module_resource
-                    as unsafe extern "C" fn(
-                        *mut zval,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
+                   ,
             ),
             &raw mut (*ld).resource_id as *mut ::core::ffi::c_void,
         );
@@ -1332,7 +1329,7 @@ pub unsafe extern "C" fn zend_clean_module_rsrc_dtors(mut module_number: ::core:
         &raw mut list_destructors,
         Some(
             zend_clean_module_rsrc_dtors_cb
-                as unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+               ,
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,
     );
@@ -1405,7 +1402,7 @@ pub unsafe extern "C" fn zend_init_rsrc_list_dtors() {
     _zend_hash_init(
         &raw mut list_destructors,
         64 as uint32_t,
-        Some(list_destructors_dtor as unsafe extern "C" fn(*mut zval) -> ()),
+        Some(list_destructors_dtor),
         true,
     );
     list_destructors.nNextFreeElement = 1 as zend_long;

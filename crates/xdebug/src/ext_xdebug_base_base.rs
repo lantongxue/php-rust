@@ -2776,7 +2776,7 @@ unsafe extern "C" fn xdebug_observer_init(
 ) -> zend_observer_fcall_handlers {
     return _zend_observer_fcall_handlers {
         begin: Some(
-            xdebug_execute_begin as unsafe extern "C" fn(*mut zend_execute_data) -> (),
+            xdebug_execute_begin,
         ),
         end: Some(
             xdebug_execute_end
@@ -2932,7 +2932,7 @@ unsafe extern "C" fn create_stack_for_fiber(
         ::core::mem::size_of::<function_stack_entry>() as size_t,
         Some(
             function_stack_entry_dtor
-                as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
+               ,
         ),
     );
     let mut entry: *mut xdebug_fiber_entry = xdebug_fiber_entry_ctor(tmp_stack);
@@ -3015,33 +3015,19 @@ pub unsafe extern "C" fn xdebug_base_minit(
     xdebug_old_error_cb = zend_error_cb;
     xdebug_new_error_cb = Some(
         xdebug_error_cb
-            as unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *mut zend_string,
-                ::core::ffi::c_uint,
-                *mut zend_string,
-            ) -> (),
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *mut zend_string,
-                uint32_t,
-                *mut zend_string,
-            ) -> (),
-        >;
+       ;
     zend_observer_fcall_register(
         Some(
             xdebug_observer_init
-                as unsafe extern "C" fn(
-                    *mut zend_execute_data,
-                ) -> zend_observer_fcall_handlers,
+               ,
         ),
     );
     xdebug_old_execute_ex = zend_execute_ex;
     zend_execute_ex = Some(
-        xdebug_execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> (),
-    ) as Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
+        xdebug_execute_ex,
+    );
     xdebug_globals.globals.base.error_reporting_override = 0 as zend_long;
     xdebug_globals.globals.base.error_reporting_overridden = 0 as ::core::ffi::c_int
         != 0;
@@ -3049,10 +3035,7 @@ pub unsafe extern "C" fn xdebug_base_minit(
     zend_observer_fiber_switch_register(
         Some(
             xdebug_fiber_switch_observer
-                as unsafe extern "C" fn(
-                    *mut zend_fiber_context,
-                    *mut zend_fiber_context,
-                ) -> (),
+               ,
         ),
     );
     xdebug_globals.globals.base.private_tmp = ::core::ptr::null_mut::<
@@ -3083,17 +3066,9 @@ pub unsafe extern "C" fn xdebug_base_post_startup() {
     old_compile_file = zend_compile_file;
     zend_compile_file = Some(
         xdebug_compile_file
-            as unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
+           ,
     )
-        as Option<
-            unsafe extern "C" fn(
-                *mut zend_file_handle,
-                ::core::ffi::c_int,
-            ) -> *mut zend_op_array,
-        >;
+       ;
 }
 
 extern "C" {
@@ -3127,7 +3102,7 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
                 xdebug_hash_dtor_t,
             >(Some(
                 xdebug_fiber_entry_dtor
-                    as unsafe extern "C" fn(*mut xdebug_fiber_entry) -> (),
+                   ,
             )),
         );
         xdebug_globals.globals.base.stack =
@@ -3146,12 +3121,7 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
     xdebug_globals.globals.base.in_var_serialisation = false;
     (*zend_ce_closure).serialize = Some(
         xdebug_closure_serialize_deny_wrapper
-            as unsafe extern "C" fn(
-                *mut zval,
-                *mut *mut ::core::ffi::c_uchar,
-                *mut size_t,
-                *mut zend_serialize_data,
-            ) -> ::core::ffi::c_int,
+           ,
     );
     if php_zend_type_core::value_is_zero(xdebug_globals.globals.base.working_tsc_clock) {
         if xdebug_globals.settings.base.control_socket_granularity
@@ -3192,24 +3162,15 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
     xdebug_globals.globals.base.filter_type_tracing = 0 as zend_long;
     xdebug_globals.globals.base.filters_code_coverage = xdebug_llist_alloc(Some(
         xdebug_llist_string_dtor
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> (),
+           ,
     ));
     xdebug_globals.globals.base.filters_stack = xdebug_llist_alloc(Some(
         xdebug_llist_string_dtor
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> (),
+           ,
     ));
     xdebug_globals.globals.base.filters_tracing = xdebug_llist_alloc(Some(
         xdebug_llist_string_dtor
-            as unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> (),
+           ,
     ));
     if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.private_tmp.is_null()) {
         xdebug_log_ex(
@@ -3445,8 +3406,8 @@ unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_base_use_xdebug_throw_exception_hook() {
     zend_throw_exception_hook = Some(
-        xdebug_throw_exception_hook as unsafe extern "C" fn(*mut zend_object) -> (),
-    ) as Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
+        xdebug_throw_exception_hook,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_set_time_limit(

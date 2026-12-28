@@ -411,80 +411,56 @@ pub unsafe extern "C" fn xdebug_init_develop_globals(
         &raw mut (*xg).server,
         Some(
             xdebug_superglobals_dump_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_llist_init(
         &raw mut (*xg).get,
         Some(
             xdebug_superglobals_dump_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_llist_init(
         &raw mut (*xg).post,
         Some(
             xdebug_superglobals_dump_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_llist_init(
         &raw mut (*xg).cookie,
         Some(
             xdebug_superglobals_dump_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_llist_init(
         &raw mut (*xg).files,
         Some(
             xdebug_superglobals_dump_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_llist_init(
         &raw mut (*xg).env,
         Some(
             xdebug_superglobals_dump_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_llist_init(
         &raw mut (*xg).request,
         Some(
             xdebug_superglobals_dump_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_llist_init(
         &raw mut (*xg).session,
         Some(
             xdebug_superglobals_dump_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
 }
@@ -510,14 +486,14 @@ pub unsafe extern "C" fn xdebug_develop_minit(
         ZEND_BEGIN_SILENCE,
         Some(
             xdebug_silence_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     xdebug_set_opcode_handler(
         ZEND_END_SILENCE,
         Some(
             xdebug_silence_handler
-                as unsafe extern "C" fn(*mut zend_execute_data) -> ::core::ffi::c_int,
+               ,
         ),
     );
     zend_register_long_constant(
@@ -538,10 +514,7 @@ pub unsafe extern "C" fn xdebug_develop_rinit() {
     xdebug_globals.globals.develop.collected_errors = xdebug_llist_alloc(
         Some(
             xdebug_llist_string_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_globals.globals.develop.do_monitor_functions = false;
@@ -551,10 +524,7 @@ pub unsafe extern "C" fn xdebug_develop_rinit() {
     xdebug_globals.globals.develop.monitored_functions_found = xdebug_llist_alloc(
         Some(
             xdebug_monitored_function_dtor
-                as unsafe extern "C" fn(
-                    *mut ::core::ffi::c_void,
-                    *mut ::core::ffi::c_void,
-                ) -> (),
+               ,
         ),
     );
     xdebug_globals.globals.develop.last_exception_trace.next_slot = 0
