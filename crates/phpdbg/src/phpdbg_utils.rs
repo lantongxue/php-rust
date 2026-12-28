@@ -768,23 +768,18 @@ pub unsafe extern "C" fn phpdbg_is_numeric(
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    while *str != 0 {
-        if *(*__ctype_b_loc())
-            .offset(*str as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int
-            & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort
-                as ::core::ffi::c_int != 0 || *str as ::core::ffi::c_int == '-' as i32
-        {
-            str = str.offset(1);
-        } else {
-            return *(*__ctype_b_loc())
-                .offset(*str as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_int
-                & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort
-                    as ::core::ffi::c_int
-        }
+    let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
+    if crate::phpdbg_core::is_numeric(
+        bytes,
+        |b| *(*__ctype_b_loc()).offset(b as isize) as ::core::ffi::c_int
+            & _ISspace as ::core::ffi::c_int != 0,
+        |b| *(*__ctype_b_loc()).offset(b as isize) as ::core::ffi::c_int
+            & _ISdigit as ::core::ffi::c_int != 0,
+    ) {
+        _ISdigit as ::core::ffi::c_int
+    } else {
+        0 as ::core::ffi::c_int
     }
-    return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_is_empty(
@@ -793,32 +788,18 @@ pub unsafe extern "C" fn phpdbg_is_empty(
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return 1 as ::core::ffi::c_int;
     }
-    while *str != 0 {
-        if *(*__ctype_b_loc())
-            .offset(*str as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int
-            & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort
-                as ::core::ffi::c_int != 0
-        {
-            str = str.offset(1);
-        } else {
-            return 0 as ::core::ffi::c_int
-        }
-    }
-    return 1 as ::core::ffi::c_int;
+    let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
+    crate::phpdbg_core::is_empty(bytes, |b| {
+        *(*__ctype_b_loc()).offset(b as isize) as ::core::ffi::c_int
+            & _ISspace as ::core::ffi::c_int != 0
+    }) as ::core::ffi::c_int
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_is_addr(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    return (php_zend_type_core::value_is_nonzero(*str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(*str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
-        && memcmp(
-            str as *const ::core::ffi::c_void,
-            b"0x\0" as *const u8 as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            2 as size_t,
-        ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
+    let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
+    crate::phpdbg_core::is_addr(bytes) as ::core::ffi::c_int
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_is_class_method(
@@ -827,20 +808,11 @@ pub unsafe extern "C" fn phpdbg_is_class_method(
     mut class: *mut *mut ::core::ffi::c_char,
     mut method: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    let mut sep: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if !strstr(str, b"#\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
+    let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
+    let Some(sep_idx) = crate::phpdbg_core::class_method_sep(bytes, len) else {
         return 0 as ::core::ffi::c_int;
-    }
-    if !strstr(str, b" \0" as *const u8 as *const ::core::ffi::c_char).is_null() {
-        return 0 as ::core::ffi::c_int;
-    }
-    sep = strstr(str, b"::\0" as *const u8 as *const ::core::ffi::c_char);
-    if php_zend_type_core::ptr_is_absent(sep.is_null()) || sep == str
-        || sep.offset(2 as ::core::ffi::c_int as isize)
-            == str.offset(len as isize).offset(-(1 as ::core::ffi::c_int as isize))
-    {
-        return 0 as ::core::ffi::c_int;
-    }
+    };
+    let sep: *const ::core::ffi::c_char = str.offset(sep_idx as isize);
     if php_zend_type_core::ptr_is_present(class.is_null()) {
         if *str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\\' as i32

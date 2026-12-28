@@ -15,6 +15,7 @@
 //! the translation carries the same configuration.
 #![allow(non_camel_case_types, non_snake_case, non_upper_case_globals, dead_code, unused_mut, unused_variables, unused_assignments, improper_ctypes)]
 
+pub mod phpdbg_core;
 pub mod valist;
 pub mod phpdbg;
 pub mod phpdbg_bp;
