@@ -3038,15 +3038,15 @@ pub unsafe extern "C" fn zif_hash_hkdf(
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
-    if php_zend_type_core::value_is_negative(length) {
+    if crate::hash_core::hkdf_length(length, (*ops).digest_size) == crate::hash_core::HkdfLength::Negative {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
-    } else if php_zend_type_core::value_is_zero(length) {
+    } else if crate::hash_core::hkdf_length(length, (*ops).digest_size) == crate::hash_core::HkdfLength::Default {
         length = (*ops).digest_size as zend_long;
-    } else if length > (*ops).digest_size.wrapping_mul(255 as size_t) as zend_long {
+    } else if crate::hash_core::hkdf_length(length, (*ops).digest_size) == crate::hash_core::HkdfLength::TooLarge {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be less than or equal to %zd\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3423,7 +3423,7 @@ pub unsafe extern "C" fn zif_hash_pbkdf2(
         );
         return;
     }
-    if salt_len > (INT_MAX - 4 as ::core::ffi::c_int) as size_t {
+    if !crate::hash_core::pbkdf2_salt_valid(salt_len) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be less than or equal to INT_MAX - 4 bytes\0" as *const u8
