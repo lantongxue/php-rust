@@ -119,23 +119,22 @@ pub unsafe extern "C" fn php_getopt(
     if *optind >= argc {
         return -(1 as ::core::ffi::c_int);
     }
-    if php_zend_type_core::value_is_zero(dash) {
-        if *(*argv.offset(*optind as isize)).offset(0 as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int
-            != '-' as i32
-        {
-            return -(1 as ::core::ffi::c_int);
-        } else if *(*argv.offset(*optind as isize)).offset(1 as ::core::ffi::c_int as isize) == 0 {
-            return -(1 as ::core::ffi::c_int);
-        }
-    }
-    if *(*argv.offset(*optind as isize)).offset(0 as ::core::ffi::c_int as isize)
-        as ::core::ffi::c_int
-        == '-' as i32
-        && *(*argv.offset(*optind as isize)).offset(1 as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int
-            == '-' as i32
+    let arg_first: u8 =
+        *(*argv.offset(*optind as isize)).offset(0 as ::core::ffi::c_int as isize) as u8;
+    let arg_kind: crate::main_core::ArgKind = crate::main_core::classify_arg(
+        arg_first,
+        if arg_first == b'-' {
+            *(*argv.offset(*optind as isize)).offset(1 as ::core::ffi::c_int as isize) as u8
+        } else {
+            0
+        },
+    );
+    if php_zend_type_core::value_is_zero(dash)
+        && arg_kind == crate::main_core::ArgKind::Stop
     {
+        return -(1 as ::core::ffi::c_int);
+    }
+    if arg_kind == crate::main_core::ArgKind::Long {
         let mut pos: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         let mut arg_end: size_t = strlen(*argv.offset(*optind as isize)).wrapping_sub(1 as size_t);
         if *(*argv.offset(*optind as isize)).offset(2 as ::core::ffi::c_int as isize)

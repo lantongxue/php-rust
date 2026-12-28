@@ -12,6 +12,7 @@
 //! main-line merges stay small.
 
 pub mod valist;
+pub mod main_core;
 pub mod zend_alloc_shim_generated;
 pub mod zend_API {
     pub use crate::valist::VaListImpl;
