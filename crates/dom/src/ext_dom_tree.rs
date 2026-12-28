@@ -373,14 +373,8 @@ use php_zend_helpers::zend_gc_refcount;
 
 use php_zend_helpers::zend_gc_addref;
 
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::instanceof_function;
+
 #[inline(always)]
 unsafe extern "C" fn php_libxml_invalidate_cache_tag(
     mut cache_tag: *mut php_libxml_cache_tag,

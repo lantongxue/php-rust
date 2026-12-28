@@ -262,22 +262,8 @@ pub const IS_TYPE_COLLECTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const IS_ARRAY_EX: ::core::ffi::c_int = IS_ARRAY
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
-#[inline(always)]
-unsafe extern "C" fn add_next_index_zval(
-    mut arg: *mut zval,
-    mut value: *mut zval,
-) -> zend_result {
-    return (if !zend_hash_next_index_insert(
-            (*arg).value.arr as *mut HashTable,
-            value as *mut zval,
-        )
-        .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::add_next_index_zval;
+
 #[inline]
 unsafe extern "C" fn php_imagick_fetch_object(
     mut obj: *mut zend_object,

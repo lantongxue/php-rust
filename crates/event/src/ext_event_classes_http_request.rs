@@ -391,14 +391,8 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_assoc_string_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_assoc_string;
+
 pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache {
     function_handler: ::core::ptr::null_mut::<zend_function>(),
     calling_scope: ::core::ptr::null_mut::<zend_class_entry>(),

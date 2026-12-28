@@ -565,14 +565,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zval_delref_p;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_assoc_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_assoc_double(
     mut arg: *mut zval,
@@ -590,38 +584,12 @@ unsafe extern "C" fn add_assoc_stringl(
 ) {
     add_assoc_stringl_ex(arg, key, strlen(key), str, length);
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_zval(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut value: *mut zval,
-) {
-    add_assoc_zval_ex(arg, key, strlen(key), value);
-}
-#[inline(always)]
-unsafe extern "C" fn add_next_index_zval(
-    mut arg: *mut zval,
-    mut value: *mut zval,
-) -> zend_result {
-    return (if !zend_hash_next_index_insert(
-            (*arg).value.arr as *mut HashTable,
-            value as *mut zval,
-        )
-        .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::add_assoc_zval;
+
+use php_zend_helpers::add_next_index_zval;
+
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
     return if php_zend_type_core::value_is_nonzero((*s).h) { (*s).h } else { zend_string_hash_func(s) };
@@ -10511,18 +10479,10 @@ unsafe extern "C" fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
         }
     }
 }
-#[inline(always)]
-unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
-        zend_string_release_ex((*str).s as *mut zend_string, persistent);
-        (*str).s = ::core::ptr::null_mut::<zend_string>();
-    }
-    (*str).a = 0 as size_t;
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
-    smart_str_free_ex(str, false_0 != 0);
-}
+use php_zend_helpers::smart_str_free_ex;
+
+use php_zend_helpers::smart_str_free;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

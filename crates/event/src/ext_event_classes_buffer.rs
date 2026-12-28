@@ -381,14 +381,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 #[inline(always)]
 unsafe extern "C" fn php_event_buffer_fetch_object(
     mut obj: *mut zend_object,

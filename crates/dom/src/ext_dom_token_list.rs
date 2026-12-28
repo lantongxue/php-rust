@@ -610,47 +610,14 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_exists(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> bool {
-    return !zend_hash_find(ht, key).is_null();
-}
+use php_zend_helpers::zend_hash_exists;
+
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn _zend_handle_numeric_str(
-    mut key: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut idx: *mut zend_ulong,
-) -> bool {
-    let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        return false
-    } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
-        if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return false;
-        }
-        tmp = tmp.offset(1);
-        if *tmp as ::core::ffi::c_int > '9' as i32
-            || (*tmp as ::core::ffi::c_int) < '0' as i32
-        {
-            return false;
-        }
-    }
-    return _zend_handle_numeric_str_ex(key, length, idx);
-}
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::_zend_handle_numeric_str;
+
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_long {
     // pure-Rust line: classification in forbid php-zend-numeric-core.

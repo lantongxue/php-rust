@@ -1482,14 +1482,8 @@ pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_in
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_assoc_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_assoc_bool(
     mut arg: *mut zval,
@@ -1498,14 +1492,8 @@ unsafe extern "C" fn add_assoc_bool(
 ) {
     add_assoc_bool_ex(arg, key, strlen(key), b);
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_string(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-) {
-    add_assoc_string_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_assoc_string;
+
 use php_zend_helpers::zend_str_has_nul_byte;
 
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1715,14 +1703,8 @@ unsafe extern "C" fn zend_get_gc_buffer_use(
     *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
         as ::core::ffi::c_int;
 }
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::instanceof_function;
+
 use php_zend_helpers::zval_get_long;
 
 #[inline(always)]
@@ -1734,139 +1716,10 @@ unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_doub
         zval_get_double_func(op)
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_properties_size(
-    mut ce: *mut zend_class_entry,
-) -> size_t {
-    return (::core::mem::size_of::<zval>() as size_t)
-        .wrapping_mul(
-            ((*ce).default_properties_count
-                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
-                    0 as ::core::ffi::c_int
-                } else {
-                    1 as ::core::ffi::c_int
-                })) as size_t,
-        );
-}
-#[inline(always)]
-unsafe extern "C" fn zend_object_alloc(
-    mut obj_size: size_t,
-    mut ce: *mut zend_class_entry,
-) -> *mut ::core::ffi::c_void {
-    let mut obj: *mut ::core::ffi::c_void = if false {
-        if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 8 as size_t {
-            _emalloc_8()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 16 as size_t
-        {
-            _emalloc_16()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 24 as size_t
-        {
-            _emalloc_24()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 32 as size_t
-        {
-            _emalloc_32()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 40 as size_t
-        {
-            _emalloc_40()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 48 as size_t
-        {
-            _emalloc_48()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 56 as size_t
-        {
-            _emalloc_56()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 64 as size_t
-        {
-            _emalloc_64()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 80 as size_t
-        {
-            _emalloc_80()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 96 as size_t
-        {
-            _emalloc_96()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 112 as size_t
-        {
-            _emalloc_112()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 128 as size_t
-        {
-            _emalloc_128()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 160 as size_t
-        {
-            _emalloc_160()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 192 as size_t
-        {
-            _emalloc_192()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 224 as size_t
-        {
-            _emalloc_224()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 256 as size_t
-        {
-            _emalloc_256()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 320 as size_t
-        {
-            _emalloc_320()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 384 as size_t
-        {
-            _emalloc_384()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 448 as size_t
-        {
-            _emalloc_448()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 512 as size_t
-        {
-            _emalloc_512()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 640 as size_t
-        {
-            _emalloc_640()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 768 as size_t
-        {
-            _emalloc_768()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce)) <= 896 as size_t
-        {
-            _emalloc_896()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce))
-            <= 1024 as size_t
-        {
-            _emalloc_1024()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce))
-            <= 1280 as size_t
-        {
-            _emalloc_1280()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce))
-            <= 1536 as size_t
-        {
-            _emalloc_1536()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce))
-            <= 1792 as size_t
-        {
-            _emalloc_1792()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce))
-            <= 2048 as size_t
-        {
-            _emalloc_2048()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce))
-            <= 2560 as size_t
-        {
-            _emalloc_2560()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce))
-            <= 3072 as size_t
-        {
-            _emalloc_3072()
-        } else if obj_size.wrapping_add(zend_object_properties_size(ce))
-            <= ZEND_MM_MAX_LARGE_SIZE
-        {
-            _emalloc_large(obj_size.wrapping_add(zend_object_properties_size(ce)))
-        } else {
-            _emalloc_huge(obj_size.wrapping_add(zend_object_properties_size(ce)))
-        }
-    } else {
-        _emalloc(obj_size.wrapping_add(zend_object_properties_size(ce)))
-    };
-    memset(
-        obj,
-        0 as ::core::ffi::c_int,
-        obj_size.wrapping_sub(::core::mem::size_of::<zend_object>() as size_t),
-    );
-    return obj;
-}
+use php_zend_helpers::zend_object_properties_size;
+
+use php_zend_helpers::zend_object_alloc;
+
 pub const LOG_WARNING: ::core::ffi::c_int = 4;
 pub const LOG_NOTICE: ::core::ffi::c_int = 5;
 pub const LOG_INFO: ::core::ffi::c_int = 6;

@@ -1450,32 +1450,10 @@ unsafe extern "C" fn zend_hash_add_mem(
 }
 use php_zend_helpers::zend_hash_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
-        zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
-                << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-    {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_object_properties_size(
-    mut ce: *mut zend_class_entry,
-) -> size_t {
-    return (::core::mem::size_of::<zval>() as size_t)
-        .wrapping_mul(
-            ((*ce).default_properties_count
-                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
-                    0 as ::core::ffi::c_int
-                } else {
-                    1 as ::core::ffi::c_int
-                })) as size_t,
-        );
-}
+use php_zend_helpers::zend_object_release;
+
+use php_zend_helpers::zend_object_properties_size;
+
 pub const LIBEVENT_VERSION: [::core::ffi::c_char; 14] = EVENT__VERSION;
 pub const CRYPTO_EX_INDEX_SSL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const OPENSSL_INIT_LOAD_CRYPTO_STRINGS: ::core::ffi::c_long = 0x2

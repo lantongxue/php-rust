@@ -1090,14 +1090,8 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     }
     return zv;
 }
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::instanceof_function;
+
 #[inline(always)]
 unsafe extern "C" fn zend_call_stack_overflowed(
     mut stack_limit: *mut ::core::ffi::c_void,

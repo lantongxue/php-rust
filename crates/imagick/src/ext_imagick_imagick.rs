@@ -2650,20 +2650,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_object_properties_size(
-    mut ce: *mut zend_class_entry,
-) -> size_t {
-    return (::core::mem::size_of::<zval>() as size_t)
-        .wrapping_mul(
-            ((*ce).default_properties_count
-                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
-                    0 as ::core::ffi::c_int
-                } else {
-                    1 as ::core::ffi::c_int
-                })) as size_t,
-        );
-}
+use php_zend_helpers::zend_object_properties_size;
+
 #[no_mangle]
 pub static mut imagick_globals: zend_imagick_globals = _zend_imagick_globals {
     locale_fix: false,
