@@ -10,6 +10,7 @@
 //! working and main-line merges stay small.
 
 pub mod ext_zlib_zlib;
+pub mod zlib_core;
 pub mod ext_zlib_zlib_filter;
 pub mod ext_zlib_zlib_fopen_wrapper;
 pub mod gzip_reader;

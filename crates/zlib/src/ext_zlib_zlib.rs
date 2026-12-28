@@ -5096,28 +5096,13 @@ pub unsafe extern "C" fn zif_ob_gzhandler(
         return;
     }
     if php_zend_type_core::flags_any_set(flags, PHP_OUTPUT_HANDLER_START as zend_long) {
-        match encoding {
-            PHP_ZLIB_ENCODING_GZIP => {
-                sapi_add_header_ex(
-                    b"Content-Encoding: gzip\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                    true,
-                    true,
-                );
-            }
-            PHP_ZLIB_ENCODING_DEFLATE => {
-                sapi_add_header_ex(
-                    b"Content-Encoding: deflate\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                    true,
-                    true,
-                );
-            }
-            _ => {}
+        if let Some(header) = crate::zlib_core::content_encoding_header(encoding) {
+            sapi_add_header_ex(
+                header.as_ptr() as *const ::core::ffi::c_char,
+                header.len() as size_t,
+                true,
+                true,
+            );
         }
         sapi_add_header_ex(
             b"Vary: Accept-Encoding\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5180,36 +5165,23 @@ pub unsafe extern "C" fn zif_zlib_get_coding_type(
     {
         return;
     }
-    match zlib_globals.compression_coding {
-        PHP_ZLIB_ENCODING_GZIP => {
+    match crate::zlib_core::coding_name(zlib_globals.compression_coding) {
+        Some(name) => {
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string = zend_string_init(
-                b"gzip\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                    .wrapping_sub(1 as size_t),
+                name.as_ptr() as *const ::core::ffi::c_char,
+                name.len() as size_t,
                 false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             return;
         }
-        PHP_ZLIB_ENCODING_DEFLATE => {
-            let mut __z_0: *mut zval = return_value;
-            let mut __s_0: *mut zend_string = zend_string_init(
-                b"deflate\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-                false,
-            ) as *mut zend_string;
-            (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-            (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-            return;
-        }
-        _ => {
+        None => {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-    };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_gzfile(
