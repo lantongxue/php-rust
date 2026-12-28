@@ -2970,7 +2970,7 @@ unsafe extern "C" fn OnUpdateSidLength(
         );
     }
     if php_zend_type_core::ptr_is_present(endptr.is_null()) && *endptr as ::core::ffi::c_int == '\0' as i32
-        && val >= 22 as zend_long && val <= PS_MAX_SID_LENGTH as zend_long
+        && crate::session_core::sid_length_valid(val)
     {
         ps_globals.sid_length = val;
         return SUCCESS as ::core::ffi::c_int;
@@ -3039,7 +3039,7 @@ unsafe extern "C" fn OnUpdateSidBits(
         );
     }
     if php_zend_type_core::ptr_is_present(endptr.is_null()) && *endptr as ::core::ffi::c_int == '\0' as i32
-        && val >= 4 as zend_long && val <= 6 as zend_long
+        && crate::session_core::sid_bits_valid(val)
     {
         ps_globals.sid_bits_per_character = val;
         return SUCCESS as ::core::ffi::c_int;
@@ -3169,7 +3169,11 @@ unsafe extern "C" fn OnUpdateRfc1867Freq(
     let mut tmp: ::core::ffi::c_int = atoll(
         &raw mut (*new_value).val as *mut ::core::ffi::c_char,
     ) as ::core::ffi::c_int;
-    if tmp < 0 as ::core::ffi::c_int {
+    let mut freq_percent: bool = php_zend_type_core::value_is_positive((*new_value).len)
+        && *(&raw mut (*new_value).val as *mut ::core::ffi::c_char)
+            .offset((*new_value).len.wrapping_sub(1 as size_t) as isize)
+            as ::core::ffi::c_int == '%' as i32;
+    if crate::session_core::upload_freq_class(tmp, freq_percent) == 1 {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3178,12 +3182,8 @@ unsafe extern "C" fn OnUpdateRfc1867Freq(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_positive((*new_value).len)
-        && *(&raw mut (*new_value).val as *mut ::core::ffi::c_char)
-            .offset((*new_value).len.wrapping_sub(1 as size_t) as isize)
-            as ::core::ffi::c_int == '%' as i32
-    {
-        if tmp > 100 as ::core::ffi::c_int {
+    if freq_percent {
+        if crate::session_core::upload_freq_class(tmp, freq_percent) == 2 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
