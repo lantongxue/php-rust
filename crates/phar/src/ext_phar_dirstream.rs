@@ -515,7 +515,7 @@ pub const HASH_FLAG_UNINITIALIZED: ::core::ffi::c_int = (1 as ::core::ffi::c_int
 use php_zend_helpers::zend_hash_has_more_elements_ex;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_has_more_elements(
+unsafe fn zend_hash_has_more_elements(
     mut ht: *const HashTable,
 ) -> zend_result {
     return zend_hash_has_more_elements_ex(ht, &raw const (*ht).nInternalPointer);
@@ -523,7 +523,7 @@ unsafe extern "C" fn zend_hash_has_more_elements(
 use php_zend_helpers::zend_hash_move_forward;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_key(
+unsafe fn zend_hash_get_current_key(
     mut ht: *const HashTable,
     mut str_index: *mut *mut zend_string,
     mut num_index: *mut zend_ulong,
@@ -775,7 +775,7 @@ unsafe extern "C" fn phar_compare_dir_name(
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn phar_make_dirstream(
+unsafe fn phar_make_dirstream(
     mut dir: *const ::core::ffi::c_char,
     mut dirlen: size_t,
     mut manifest: *const HashTable,

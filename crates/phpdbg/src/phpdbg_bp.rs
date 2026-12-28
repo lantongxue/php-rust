@@ -725,7 +725,7 @@ use php_zend_helpers::zend_hash_str_exists;
 use php_zend_helpers::zend_hash_index_exists;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_internal_pointer_end(mut ht: *mut HashTable) {
+unsafe fn zend_hash_internal_pointer_end(mut ht: *mut HashTable) {
     zend_hash_internal_pointer_end_ex(ht, &raw mut (*ht).nInternalPointer);
 }
 use php_zend_helpers::zend_hash_num_elements;
@@ -743,7 +743,7 @@ use php_zend_helpers::zend_hash_index_fupdate_ptr;
 use php_zend_helpers::zend_hash_index_update_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_index_add_mem(
+unsafe fn zend_hash_index_add_mem(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,
@@ -863,7 +863,7 @@ pub const PHPDBG_BREAK_METHOD_OPLINE: ::core::ffi::c_int = 8 as ::core::ffi::c_i
 pub const PHPDBG_BREAK_FILE_OPLINE: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const PHPDBG_BREAK_MAP: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn _phpdbg_break_mapping(
+unsafe fn _phpdbg_break_mapping(
     mut id: ::core::ffi::c_int,
     mut table: *mut HashTable,
 ) {
@@ -4034,7 +4034,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_opline_ex(
     };
 }
 #[inline]
-unsafe extern "C" fn phpdbg_create_conditional_break(
+unsafe fn phpdbg_create_conditional_break(
     mut brake: *mut phpdbg_breakcond_t,
     mut param: *const phpdbg_param_t,
     mut expr: *const ::core::ffi::c_char,
@@ -4305,7 +4305,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_at(mut param: *const phpdbg_param
     }
 }
 #[inline]
-unsafe extern "C" fn phpdbg_find_breakpoint_file(
+unsafe fn phpdbg_find_breakpoint_file(
     mut op_array: *mut zend_op_array,
 ) -> *mut phpdbg_breakbase_t {
     let mut breaks: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -4334,7 +4334,7 @@ unsafe extern "C" fn phpdbg_find_breakpoint_file(
     return ::core::ptr::null_mut::<phpdbg_breakbase_t>();
 }
 #[inline]
-unsafe extern "C" fn phpdbg_find_breakpoint_symbol(
+unsafe fn phpdbg_find_breakpoint_symbol(
     mut fbc: *mut zend_function,
 ) -> *mut phpdbg_breakbase_t {
     let mut ops: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
@@ -4368,7 +4368,7 @@ unsafe extern "C" fn phpdbg_find_breakpoint_symbol(
     };
 }
 #[inline]
-unsafe extern "C" fn phpdbg_find_breakpoint_method(
+unsafe fn phpdbg_find_breakpoint_method(
     mut ops: *mut zend_op_array,
 ) -> *mut phpdbg_breakbase_t {
     let mut class_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -4391,7 +4391,7 @@ unsafe extern "C" fn phpdbg_find_breakpoint_method(
     return brake;
 }
 #[inline]
-unsafe extern "C" fn phpdbg_find_breakpoint_opline(
+unsafe fn phpdbg_find_breakpoint_opline(
     mut opline: phpdbg_opline_ptr_t,
 ) -> *mut phpdbg_breakbase_t {
     let mut brake: *mut phpdbg_breakline_t = ::core::ptr::null_mut::<
@@ -4408,7 +4408,7 @@ unsafe extern "C" fn phpdbg_find_breakpoint_opline(
     return brake as *mut phpdbg_breakbase_t;
 }
 #[inline]
-unsafe extern "C" fn phpdbg_find_breakpoint_opcode(
+unsafe fn phpdbg_find_breakpoint_opcode(
     mut opcode: uint8_t,
 ) -> *mut phpdbg_breakbase_t {
     let mut opname: *const ::core::ffi::c_char = zend_get_opcode_name(opcode);
@@ -4422,7 +4422,7 @@ unsafe extern "C" fn phpdbg_find_breakpoint_opcode(
     ) as *mut phpdbg_breakbase_t;
 }
 #[inline]
-unsafe extern "C" fn phpdbg_find_breakpoint_param(
+unsafe fn phpdbg_find_breakpoint_param(
     mut param: *mut phpdbg_param_t,
     mut execute_data: *mut zend_execute_data,
 ) -> bool {
@@ -4528,7 +4528,7 @@ unsafe extern "C" fn phpdbg_find_breakpoint_param(
     return false;
 }
 #[inline]
-unsafe extern "C" fn phpdbg_find_conditional_breakpoint(
+unsafe fn phpdbg_find_conditional_breakpoint(
     mut execute_data: *mut zend_execute_data,
 ) -> *mut phpdbg_breakbase_t {
     let mut bp: *mut phpdbg_breakcond_t = ::core::ptr::null_mut::<phpdbg_breakcond_t>();

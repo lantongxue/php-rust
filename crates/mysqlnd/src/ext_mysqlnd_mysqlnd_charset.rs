@@ -84,7 +84,7 @@ pub const LOWEST_MB_UTF16: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LOWEST_MB_UTF32: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LOWEST_MB_CP932: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const LOWEST_MB_GB18030: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn check_mb_utf8mb3_sequence(
+unsafe fn check_mb_utf8mb3_sequence(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -133,7 +133,7 @@ unsafe extern "C" fn check_mb_utf8mb3_sequence(
     }
     return 0 as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_utf8_sequence(
+unsafe fn check_mb_utf8_sequence(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -210,7 +210,7 @@ unsafe extern "C" fn check_mb_utf8_sequence(
     }
     return 0 as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_utf8mb3_valid(
+unsafe fn check_mb_utf8mb3_valid(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -221,7 +221,7 @@ unsafe extern "C" fn check_mb_utf8mb3_valid(
         0 as ::core::ffi::c_uint
     };
 }
-unsafe extern "C" fn check_mb_utf8_valid(
+unsafe fn check_mb_utf8_valid(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -265,7 +265,7 @@ extern "C" fn mysqlnd_mbcharlen_utf8(utf8: ::core::ffi::c_uint) -> ::core::ffi::
     }
     return 0 as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_big5(
+unsafe fn check_mb_big5(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -297,7 +297,7 @@ extern "C" fn mysqlnd_mbcharlen_big5(big5: ::core::ffi::c_uint) -> ::core::ffi::
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_cp932(
+unsafe fn check_mb_cp932(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -337,7 +337,7 @@ extern "C" fn mysqlnd_mbcharlen_cp932(cp932: ::core::ffi::c_uint) -> ::core::ffi
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_euckr(
+unsafe fn check_mb_euckr(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -365,7 +365,7 @@ extern "C" fn mysqlnd_mbcharlen_euckr(kr: ::core::ffi::c_uint) -> ::core::ffi::c
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_eucjpms(
+unsafe fn check_mb_eucjpms(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -434,7 +434,7 @@ extern "C" fn mysqlnd_mbcharlen_eucjpms(jpms: ::core::ffi::c_uint) -> ::core::ff
     }
     return 1 as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_gb2312(
+unsafe fn check_mb_gb2312(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -466,7 +466,7 @@ extern "C" fn mysqlnd_mbcharlen_gb2312(gb: ::core::ffi::c_uint) -> ::core::ffi::
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_gbk(
+unsafe fn check_mb_gbk(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -500,7 +500,7 @@ extern "C" fn mysqlnd_mbcharlen_gbk(gbk: ::core::ffi::c_uint) -> ::core::ffi::c_
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_sjis(
+unsafe fn check_mb_sjis(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -549,7 +549,7 @@ extern "C" fn check_mb_ucs2(
 extern "C" fn mysqlnd_mbcharlen_ucs2(ucs2: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     return 2 as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_ujis(
+unsafe fn check_mb_ujis(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -609,7 +609,7 @@ extern "C" fn mysqlnd_mbcharlen_ujis(ujis: ::core::ffi::c_uint) -> ::core::ffi::
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn check_mb_utf16(
+unsafe fn check_mb_utf16(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -690,7 +690,7 @@ extern "C" fn mysqlnd_mbcharlen_gb18030(c: ::core::ffi::c_uint) -> ::core::ffi::
     }
     return 0 as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn my_ismbchar_gb18030(
+unsafe fn my_ismbchar_gb18030(
     mut start: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
@@ -768,7 +768,7 @@ extern "C" fn mysqlnd_mbcharlen_dispatch(
         _ => return mysqlnd_mbcharlen_null(c),
     };
 }
-unsafe extern "C" fn mysqlnd_mbvalid_dispatch(
+unsafe fn mysqlnd_mbvalid_dispatch(
     mut encoding: mysqlnd_encoding_valid,
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,

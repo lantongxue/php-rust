@@ -1117,7 +1117,7 @@ use php_zend_helpers::zend_get_gc_buffer_add_zval;
 use php_zend_helpers::zend_get_gc_buffer_add_obj;
 
 #[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_ht(
+unsafe fn zend_get_gc_buffer_add_ht(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut ht: *mut HashTable,
 ) {
@@ -1142,7 +1142,7 @@ use php_zend_helpers::zval_try_get_tmp_string;
 use php_zend_helpers::try_convert_to_string;
 
 #[inline(always)]
-unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
+unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
     // pure-Rust line: truthiness logic in forbid php-zend-type-core.
     use php_zend_type_core::{IsTrueDecision, IsTrueInput};
     loop {
@@ -1191,7 +1191,7 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
 use php_zend_helpers::zend_string_tolower;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_toupper(mut str: *mut zend_string) -> *mut zend_string {
+unsafe fn zend_string_toupper(mut str: *mut zend_string) -> *mut zend_string {
     return zend_string_toupper_ex(str, false_0 != 0);
 }
 use php_zend_helpers::zend_object_release;
@@ -1232,12 +1232,12 @@ unsafe extern "C" fn php_pdo_stmt_fetch_object(mut obj: *mut zend_object) -> *mu
         as *mut pdo_stmt_t;
 }
 #[inline]
-unsafe extern "C" fn php_pdo_row_fetch_object(mut obj: *mut zend_object) -> *mut pdo_row_t {
+unsafe fn php_pdo_row_fetch_object(mut obj: *mut zend_object) -> *mut pdo_row_t {
     return (obj as *mut ::core::ffi::c_char).offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_row_t;
 }
 #[inline]
-unsafe extern "C" fn rewrite_name_to_position(
+unsafe fn rewrite_name_to_position(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,
 ) -> bool {
@@ -1307,7 +1307,7 @@ unsafe extern "C" fn rewrite_name_to_position(
     }
     return true;
 }
-unsafe extern "C" fn pdo_stmt_disallow_reentrant_param_event(mut stmt: *mut pdo_stmt_t) -> bool {
+unsafe fn pdo_stmt_disallow_reentrant_param_event(mut stmt: *mut pdo_stmt_t) -> bool {
     if ((*stmt).in_param_event() != 0) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1318,7 +1318,7 @@ unsafe extern "C" fn pdo_stmt_disallow_reentrant_param_event(mut stmt: *mut pdo_
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn dispatch_param_event(
+unsafe fn dispatch_param_event(
     mut stmt: *mut pdo_stmt_t,
     mut event_type: pdo_param_event,
 ) -> bool {
@@ -1429,7 +1429,7 @@ pub unsafe extern "C" fn pdo_stmt_describe_columns(mut stmt: *mut pdo_stmt_t) ->
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn pdo_stmt_reset_columns(mut stmt: *mut pdo_stmt_t) {
+unsafe fn pdo_stmt_reset_columns(mut stmt: *mut pdo_stmt_t) {
     if php_zend_type_core::ptr_is_present((*stmt).columns.is_null()) {
         let mut i: ::core::ffi::c_int = 0;
         let mut cols: *mut pdo_column_data = (*stmt).columns;
@@ -1463,7 +1463,7 @@ pub unsafe extern "C" fn php_pdo_stmt_set_column_count(
     pdo_stmt_reset_columns(stmt);
     (*stmt).column_count = new_count as int32_t;
 }
-unsafe extern "C" fn pdo_get_lazy_object(mut stmt: *mut pdo_stmt_t, mut return_value: *mut zval) {
+unsafe fn pdo_get_lazy_object(mut stmt: *mut pdo_stmt_t, mut return_value: *mut zval) {
     if php_zend_type_core::ptr_is_absent((*stmt).lazy_object_ref.is_null()) {
         let mut row: *mut pdo_row_t =
             zend_object_alloc(::core::mem::size_of::<pdo_row_t>() as size_t, pdo_row_ce)
@@ -1503,7 +1503,7 @@ unsafe extern "C" fn param_dtor(mut el: *mut zval) {
     }
     _efree(param as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn really_register_bound_param(
+unsafe fn really_register_bound_param(
     mut param: *mut pdo_bound_param_data,
     mut stmt: *mut pdo_stmt_t,
     mut is_param: bool,
@@ -2097,7 +2097,7 @@ pub unsafe extern "C" fn zim_PDOStatement_execute(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn fetch_value(
+unsafe fn fetch_value(
     mut stmt: *mut pdo_stmt_t,
     mut dest: *mut zval,
     mut colno: ::core::ffi::c_int,
@@ -2210,7 +2210,7 @@ unsafe extern "C" fn fetch_value(
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
 }
-unsafe extern "C" fn do_fetch_common(
+unsafe fn do_fetch_common(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
@@ -2270,7 +2270,7 @@ unsafe extern "C" fn do_fetch_common(
     }
     return true;
 }
-unsafe extern "C" fn pdo_do_key_pair_fetch(
+unsafe fn pdo_do_key_pair_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
@@ -2323,7 +2323,7 @@ unsafe extern "C" fn pdo_do_key_pair_fetch(
     zval_ptr_dtor(&raw mut key);
     return true_0 != 0;
 }
-unsafe extern "C" fn pdo_call_fetch_object_constructor(
+unsafe fn pdo_call_fetch_object_constructor(
     mut constructor: *mut zend_function,
     mut ctor_args: *mut HashTable,
     mut return_value: *mut zval,
@@ -2363,7 +2363,7 @@ unsafe extern "C" fn pdo_call_fetch_object_constructor(
     zval_ptr_dtor(&raw mut retval_constructor_call);
     return failed;
 }
-unsafe extern "C" fn do_fetch(
+unsafe fn do_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut return_value: *mut zval,
     mut how: pdo_fetch_type,
@@ -2890,7 +2890,7 @@ unsafe extern "C" fn do_fetch(
     (*stmt).set_in_fetch(false_0 as uint16_t as uint16_t);
     return false_0 != 0;
 }
-unsafe extern "C" fn pdo_verify_fetch_mode(
+unsafe fn pdo_verify_fetch_mode(
     mut default_mode_and_flags: uint32_t,
     mut mode_and_flags: zend_long,
     mut mode_arg_num: uint32_t,
@@ -3467,7 +3467,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchColumn(
         ::core::ptr::null_mut::<pdo_param_type>(),
     );
 }
-unsafe extern "C" fn pdo_get_fcc_from_zval(
+unsafe fn pdo_get_fcc_from_zval(
     mut fcc: *mut zend_fcall_info_cache,
     mut callable: *mut zval,
 ) -> bool {
@@ -3904,7 +3904,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
         pdo_handle_error((*stmt).dbh, stmt);
     }
 }
-unsafe extern "C" fn register_bound_param(
+unsafe fn register_bound_param(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_param: ::core::ffi::c_int,
@@ -4673,7 +4673,7 @@ pub unsafe extern "C" fn zim_PDOStatement_setAttribute(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe extern "C" fn generic_stmt_attr_get(
+unsafe fn generic_stmt_attr_get(
     mut stmt: *mut pdo_stmt_t,
     mut return_value: *mut zval,
     mut attr: zend_long,
@@ -5329,7 +5329,7 @@ pub unsafe extern "C" fn zim_PDOStatement_setFetchMode(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn pdo_stmt_do_next_rowset(mut stmt: *mut pdo_stmt_t) -> bool {
+unsafe fn pdo_stmt_do_next_rowset(mut stmt: *mut pdo_stmt_t) -> bool {
     pdo_stmt_reset_columns(stmt);
     if (*(*stmt).methods)
         .next_rowset
@@ -6302,7 +6302,7 @@ pub unsafe extern "C" fn pdo_stmt_iter_get(
     }
     return &raw mut (*I).iter;
 }
-unsafe extern "C" fn row_read_column_name(
+unsafe fn row_read_column_name(
     mut stmt: *mut pdo_stmt_t,
     mut name: *mut zend_string,
     mut rv: *mut zval,
@@ -6317,7 +6317,7 @@ unsafe extern "C" fn row_read_column_name(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn row_read_column_number(
+unsafe fn row_read_column_number(
     mut stmt: *mut pdo_stmt_t,
     mut column: zend_long,
     mut rv: *mut zval,
@@ -6904,7 +6904,7 @@ static mut class_PDOStatement_methods: [zend_function_entry; 21] = [_zend_functi
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 21];
-unsafe extern "C" fn register_class_PDOStatement(
+unsafe fn register_class_PDOStatement(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -7090,7 +7090,7 @@ unsafe extern "C" fn register_class_PDOStatement(
     zend_string_release(property_queryString_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_PDORow() -> *mut zend_class_entry {
+unsafe fn register_class_PDORow() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

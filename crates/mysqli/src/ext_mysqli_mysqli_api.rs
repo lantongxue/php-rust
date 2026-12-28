@@ -1224,7 +1224,7 @@ use php_zend_helpers::add_index_zval;
 use php_zend_helpers::add_property_long;
 
 #[inline(always)]
-unsafe extern "C" fn add_property_str(
+unsafe fn add_property_str(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut str: *mut zend_string,
@@ -1234,7 +1234,7 @@ unsafe extern "C" fn add_property_str(
 use php_zend_helpers::add_property_string;
 
 #[inline(always)]
-unsafe extern "C" fn add_property_stringl(
+unsafe fn add_property_stringl(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
@@ -1246,7 +1246,7 @@ use php_zend_helpers::try_convert_to_string;
 
 pub const PTR_STACK_BLOCK_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_ptr_stack_push(
+unsafe fn zend_ptr_stack_push(
     mut stack: *mut zend_ptr_stack,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
@@ -1472,7 +1472,7 @@ pub unsafe extern "C" fn zif_mysqli_autocommit(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn mysqli_stmt_bind_param_do_bind(
+unsafe fn mysqli_stmt_bind_param_do_bind(
     mut stmt: *mut MY_STMT,
     mut num_vars: uint32_t,
     mut args: *mut zval,
@@ -1665,7 +1665,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_bind_param(
         );
     }
 }
-unsafe extern "C" fn mysqli_stmt_bind_result_do_bind(
+unsafe fn mysqli_stmt_bind_result_do_bind(
     mut stmt: *mut MY_STMT,
     mut args: *mut zval,
     mut argc: uint32_t,
@@ -3038,7 +3038,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_fetch(
 ) {
     mysqli_stmt_fetch_mysqlnd(execute_data, return_value);
 }
-unsafe extern "C" fn php_add_field_properties(
+unsafe fn php_add_field_properties(
     mut value: *mut zval,
     mut field: *const MYSQLND_FIELD,
 ) {

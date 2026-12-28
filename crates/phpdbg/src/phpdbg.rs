@@ -960,7 +960,7 @@ pub const SA_NODEFER: ::core::ffi::c_int = 0x40000000 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_string;
 
 #[inline(always)]
-unsafe extern "C" fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
+unsafe fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
     let mut arena: *mut zend_arena = (if false {
         if size <= 8 as size_t {
             _emalloc_8()
@@ -1453,7 +1453,7 @@ unsafe extern "C" fn php_phpdbg_destroy_file_source(mut data: *mut zval) {
     _efree(source as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn php_phpdbg_globals_ctor(mut pg: *mut zend_phpdbg_globals) {
+unsafe fn php_phpdbg_globals_ctor(mut pg: *mut zend_phpdbg_globals) {
     (*pg).prompt[0 as ::core::ffi::c_int as usize] = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2096,7 +2096,7 @@ extern "C" fn phpdbg_is_ignored_opcode(mut opcode: uint8_t) -> bool {
         || opcode as ::core::ffi::c_int == ZEND_BIND_GLOBAL
         || opcode as ::core::ffi::c_int == ZEND_BIND_INIT_STATIC_OR_JMP;
 }
-unsafe extern "C" fn phpdbg_oplog_fill_executable(
+unsafe fn phpdbg_oplog_fill_executable(
     mut op_array: *mut zend_op_array,
     mut insert_ht: *mut HashTable,
     mut by_opcode: bool,
@@ -2161,7 +2161,7 @@ unsafe extern "C" fn phpdbg_oplog_fill_executable(
     }
 }
 #[inline]
-unsafe extern "C" fn phpdbg_add_empty_array(
+unsafe fn phpdbg_add_empty_array(
     mut ht: *mut HashTable,
     mut name: *mut zend_string,
 ) -> *mut HashTable {
@@ -3382,7 +3382,7 @@ static mut OPTIONS: [opt_struct; 19] = [
 ];
 #[no_mangle]
 pub static mut phpdbg_ini_hardcoded: [::core::ffi::c_char; 139] = { const __S: &[u8; 139] = b"html_errors=Off\nimplicit_flush=On\ndisplay_errors=Off\nlog_errors=On\nmax_execution_time=0\nmax_input_time=-1\nerror_log=\noutput_buffering=off\n\0"; let mut __a = [0 as ::core::ffi::c_char; 139]; let mut __i = 0usize; while __i < 139 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn phpdbg_welcome(mut cleaning: bool) {
+unsafe fn phpdbg_welcome(mut cleaning: bool) {
     if !cleaning {
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
@@ -4893,7 +4893,7 @@ static mut ext_functions: [zend_function_entry; 12] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 12];
-unsafe extern "C" fn register_phpdbg_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_phpdbg_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"PHPDBG_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -4928,16 +4928,16 @@ unsafe extern "C" fn register_phpdbg_symbols(mut module_number: ::core::ffi::c_i
     );
 }
 #[inline]
-unsafe extern "C" fn php_ini_builder_init(mut b: *mut php_ini_builder) {
+unsafe fn php_ini_builder_init(mut b: *mut php_ini_builder) {
     (*b).value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*b).length = 0 as size_t;
 }
 #[inline]
-unsafe extern "C" fn php_ini_builder_deinit(mut b: *mut php_ini_builder) {
+unsafe fn php_ini_builder_deinit(mut b: *mut php_ini_builder) {
     free((*b).value as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn php_ini_builder_finish(
+unsafe fn php_ini_builder_finish(
     mut b: *mut php_ini_builder,
 ) -> *mut ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present((*b).value.is_null()) {

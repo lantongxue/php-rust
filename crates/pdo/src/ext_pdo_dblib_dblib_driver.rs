@@ -1007,7 +1007,7 @@ unsafe extern "C" fn dblib_handle_quoter(
     *q = '\0' as i32 as ::core::ffi::c_char;
     return quoted_str;
 }
-unsafe extern "C" fn pdo_dblib_transaction_cmd(
+unsafe fn pdo_dblib_transaction_cmd(
     mut cmd: *const ::core::ffi::c_char,
     mut dbh: *mut pdo_dbh_t,
 ) -> bool {
@@ -1155,7 +1155,7 @@ unsafe extern "C" fn dblib_set_attr(
         _ => return false_0 != 0,
     };
 }
-unsafe extern "C" fn dblib_get_tds_version(
+unsafe fn dblib_get_tds_version(
     mut return_value: *mut zval,
     mut tds: ::core::ffi::c_int,
 ) {

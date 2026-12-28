@@ -1023,7 +1023,7 @@ pub const PDO_FB_DEF_TIME_FMT: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] 
 pub const PDO_FIREBIRD_HANDLE_INITIALIZER: ::core::ffi::c_uint = 0
     as ::core::ffi::c_uint;
 #[inline(always)]
-unsafe extern "C" fn php_get_isc_int64_from_sqldata(
+unsafe fn php_get_isc_int64_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_INT64 {
     let mut ret: ISC_INT64 = 0;
@@ -1035,7 +1035,7 @@ unsafe extern "C" fn php_get_isc_int64_from_sqldata(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn php_get_isc_long_from_sqldata(
+unsafe fn php_get_isc_long_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_LONG {
     let mut ret: ISC_LONG = 0;
@@ -1047,7 +1047,7 @@ unsafe extern "C" fn php_get_isc_long_from_sqldata(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn php_get_double_from_sqldata(
+unsafe fn php_get_double_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ::core::ffi::c_double {
     let mut ret: ::core::ffi::c_double = 0.;
@@ -1059,7 +1059,7 @@ unsafe extern "C" fn php_get_double_from_sqldata(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn php_get_float_from_sqldata(
+unsafe fn php_get_float_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ::core::ffi::c_float {
     let mut ret: ::core::ffi::c_float = 0.;
@@ -1071,7 +1071,7 @@ unsafe extern "C" fn php_get_float_from_sqldata(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn php_get_isc_timestamp_from_sqldata(
+unsafe fn php_get_isc_timestamp_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_TIMESTAMP {
     let mut ret: ISC_TIMESTAMP = ISC_TIMESTAMP {
@@ -1086,7 +1086,7 @@ unsafe extern "C" fn php_get_isc_timestamp_from_sqldata(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn php_get_isc_quad_from_sqldata(
+unsafe fn php_get_isc_quad_from_sqldata(
     mut sqldata: *const ISC_SCHAR,
 ) -> ISC_QUAD {
     let mut ret: ISC_QUAD = GDS_QUAD_t {
@@ -1100,7 +1100,7 @@ unsafe extern "C" fn php_get_isc_quad_from_sqldata(
     );
     return ret;
 }
-unsafe extern "C" fn php_firebird_free_sqlda(mut sqlda: *const XSQLDA) {
+unsafe fn php_firebird_free_sqlda(mut sqlda: *const XSQLDA) {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*sqlda).sqld as ::core::ffi::c_int {
@@ -1582,7 +1582,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_column_meta(
     );
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_firebird_fetch_blob(
+unsafe fn php_firebird_fetch_blob(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut result: *mut zval,
@@ -2067,7 +2067,7 @@ unsafe extern "C" fn pdo_firebird_stmt_get_col(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_firebird_bind_blob(
+unsafe fn php_firebird_bind_blob(
     mut stmt: *mut pdo_stmt_t,
     mut blob_id: *mut ISC_QUAD,
     mut param: *mut zval,

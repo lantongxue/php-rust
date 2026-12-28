@@ -2223,7 +2223,7 @@ pub unsafe extern "C" fn php_openssl_pkey_object_curve_25519_448(
     OSSL_PARAM_free(params);
     OSSL_PARAM_BLD_free(bld);
 }
-unsafe extern "C" fn php_openssl_copy_bn_param(
+unsafe fn php_openssl_copy_bn_param(
     mut ary: *mut zval,
     mut pkey: *mut EVP_PKEY,
     mut param: *const ::core::ffi::c_char,
@@ -2235,7 +2235,7 @@ unsafe extern "C" fn php_openssl_copy_bn_param(
         BN_free(bn);
     }
 }
-unsafe extern "C" fn php_openssl_get_utf8_param(
+unsafe fn php_openssl_get_utf8_param(
     mut pkey: *mut EVP_PKEY,
     mut param: *const ::core::ffi::c_char,
     mut name: *const ::core::ffi::c_char,
@@ -2265,7 +2265,7 @@ unsafe extern "C" fn php_openssl_get_utf8_param(
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-unsafe extern "C" fn php_openssl_copy_octet_string_param(
+unsafe fn php_openssl_copy_octet_string_param(
     mut ary: *mut zval,
     mut pkey: *mut EVP_PKEY,
     mut param: *const ::core::ffi::c_char,
@@ -2295,7 +2295,7 @@ unsafe extern "C" fn php_openssl_copy_octet_string_param(
         add_assoc_str(ary, name, str);
     }
 }
-unsafe extern "C" fn php_openssl_copy_curve_25519_448_params(
+unsafe fn php_openssl_copy_curve_25519_448_params(
     mut return_value: *mut zval,
     mut assoc_name: *const ::core::ffi::c_char,
     mut pkey: *mut EVP_PKEY,

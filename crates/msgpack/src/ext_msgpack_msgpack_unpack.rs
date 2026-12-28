@@ -478,7 +478,7 @@ pub const ZEND_ACC_HAS_AST_CONSTANTS: ::core::ffi::c_int = (1 as ::core::ffi::c_
 pub const ZEND_ACC_PPP_MASK: ::core::ffi::c_int = ZEND_ACC_PUBLIC | ZEND_ACC_PROTECTED
     | ZEND_ACC_PRIVATE;
 #[inline(always)]
-unsafe extern "C" fn zend_class_constants_table(
+unsafe fn zend_class_constants_table(
     mut ce: *mut zend_class_entry,
 ) -> *mut HashTable {
     if (*ce).ce_flags & ZEND_ACC_HAS_AST_CONSTANTS as uint32_t != 0
@@ -528,7 +528,7 @@ use php_zend_helpers::zval_try_get_string;
 use php_zend_helpers::zend_object_release;
 
 pub const VAR_ENTRIES_MAX: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
-unsafe extern "C" fn msgpack_var_push(
+unsafe fn msgpack_var_push(
     mut var_hashx: *mut msgpack_var_hash,
 ) -> *mut zval {
     let mut var_hash: *mut var_entries = ::core::ptr::null_mut::<var_entries>();
@@ -627,7 +627,7 @@ unsafe extern "C" fn msgpack_var_push(
     return (&raw mut (*var_hash).data as *mut zval).offset(fresh2 as isize) as *mut zval;
 }
 #[inline]
-unsafe extern "C" fn msgpack_var_replace(mut old: *mut zval, mut new: *mut zval) {
+unsafe fn msgpack_var_replace(mut old: *mut zval, mut new: *mut zval) {
     if !((zval_get_type(old) as ::core::ffi::c_int) < IS_ARRAY)
         && zval_get_type(old) as ::core::ffi::c_int != IS_REFERENCE
     {
@@ -635,7 +635,7 @@ unsafe extern "C" fn msgpack_var_replace(mut old: *mut zval, mut new: *mut zval)
         (*old).u1.type_info = IS_INDIRECT as uint32_t;
     }
 }
-unsafe extern "C" fn msgpack_var_access(
+unsafe fn msgpack_var_access(
     mut var_hashx: *mut msgpack_var_hash,
     mut id: zend_long,
 ) -> *mut zval {
@@ -661,7 +661,7 @@ unsafe extern "C" fn msgpack_var_access(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn msgpack_stack_push(
+unsafe fn msgpack_stack_push(
     mut var_hashx: *mut msgpack_var_hash,
 ) -> *mut zval {
     let mut var_hash: *mut var_entries = ::core::ptr::null_mut::<var_entries>();
@@ -759,7 +759,7 @@ unsafe extern "C" fn msgpack_stack_push(
     (*var_hash).used_slots = (*var_hash).used_slots + 1;
     return (&raw mut (*var_hash).data as *mut zval).offset(fresh0 as isize) as *mut zval;
 }
-unsafe extern "C" fn msgpack_stack_pop(
+unsafe fn msgpack_stack_pop(
     mut var_hashx: *mut msgpack_var_hash,
     mut v: *mut zval,
 ) {
@@ -781,7 +781,7 @@ unsafe extern "C" fn msgpack_stack_pop(
     }
 }
 #[inline]
-unsafe extern "C" fn update_property(
+unsafe fn update_property(
     mut ce: *const zend_class_entry,
     mut props: *mut HashTable,
     mut mangled: *mut zend_string,
@@ -1189,7 +1189,7 @@ pub unsafe extern "C" fn msgpack_unserialize_uint32(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn print_u64_to_buf(
+unsafe fn print_u64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: uint64_t,
 ) -> *mut ::core::ffi::c_char {

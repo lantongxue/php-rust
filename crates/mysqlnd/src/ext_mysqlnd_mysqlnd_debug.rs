@@ -418,7 +418,7 @@ use php_zend_helpers::zend_hash_str_exists;
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_str_add_mem(
+unsafe fn zend_hash_str_add_mem(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,

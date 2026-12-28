@@ -893,7 +893,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::
     _efree(S as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_sqlite_stmt_step(mut S: *mut pdo_sqlite_stmt) -> ::core::ffi::c_int {
+unsafe fn pdo_sqlite_stmt_step(mut S: *mut pdo_sqlite_stmt) -> ::core::ffi::c_int {
     let mut return_code: ::core::ffi::c_int = 0;
     let mut bailout: bool = false_0 != 0;
     (*S).set_stepping(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);

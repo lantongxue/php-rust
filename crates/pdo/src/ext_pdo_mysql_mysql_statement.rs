@@ -1345,7 +1345,7 @@ extern "C" fn PDO_DBG_ERR(mut msg: *mut ::core::ffi::c_char) {}
 unsafe extern "C" fn PDO_DBG_INF_FMT(mut format: *mut ::core::ffi::c_char, mut args: ...) {}
 #[inline]
 extern "C" fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
-unsafe extern "C" fn pdo_mysql_free_result(mut S: *mut pdo_mysql_stmt) {
+unsafe fn pdo_mysql_free_result(mut S: *mut pdo_mysql_stmt) {
     if php_zend_type_core::ptr_is_present((*S).result.is_null()) {
         if php_zend_type_core::ptr_is_present((*S).current_row.is_null()) {
             let mut column_count: ::core::ffi::c_uint =
@@ -1422,7 +1422,7 @@ unsafe extern "C" fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::f
     _efree(S as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_mysql_stmt_set_row_count(mut stmt: *mut pdo_stmt_t) {
+unsafe fn pdo_mysql_stmt_set_row_count(mut stmt: *mut pdo_stmt_t) {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
     let mut row_count: zend_long = (*(*(*S).stmt).m)
         .get_affected_rows
@@ -1486,7 +1486,7 @@ unsafe extern "C" fn pdo_mysql_fill_stmt_from_result(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_mysql_stmt_after_execute_prepared(mut stmt: *mut pdo_stmt_t) -> bool {
+unsafe fn pdo_mysql_stmt_after_execute_prepared(mut stmt: *mut pdo_stmt_t) -> bool {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
     let mut H: *mut pdo_mysql_db_handle = (*S).H;
     php_pdo_stmt_set_column_count(

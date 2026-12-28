@@ -1175,7 +1175,7 @@ pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 pub const SOCK_ERR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
-unsafe extern "C" fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
+unsafe fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(timeouttv.is_null()) && php_zend_type_core::value_is_nonnegative((*timeouttv).tv_sec)
         && (*timeouttv).tv_sec
             <= ((INT_MAX - 1000 as ::core::ffi::c_int) / 1000 as ::core::ffi::c_int)
@@ -1187,7 +1187,7 @@ unsafe extern "C" fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_i
     return -(1 as ::core::ffi::c_int);
 }
 #[inline]
-unsafe extern "C" fn php_pollfd_for(
+unsafe fn php_pollfd_for(
     mut fd: php_socket_t,
     mut events: ::core::ffi::c_int,
     mut timeouttv: *mut timeval,
@@ -1303,7 +1303,7 @@ pub const STREAM_CRYPTO_METHOD_TLSv1_3: ::core::ffi::c_int = (1 as ::core::ffi::
     << 6 as ::core::ffi::c_int;
 pub const PHP_OPENSSL_MIN_PROTO_VERSION: ::core::ffi::c_int = STREAM_CRYPTO_METHOD_TLSv1_0;
 pub const PHP_OPENSSL_MAX_PROTO_VERSION: ::core::ffi::c_int = STREAM_CRYPTO_METHOD_TLSv1_3;
-unsafe extern "C" fn php_openssl_is_http_stream_talking_to_iis(
+unsafe fn php_openssl_is_http_stream_talking_to_iis(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     if zval_get_type(&raw mut (*stream).wrapperdata) as ::core::ffi::c_int == IS_ARRAY
@@ -1363,7 +1363,7 @@ unsafe extern "C" fn php_openssl_is_http_stream_talking_to_iis(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_openssl_handle_ssl_error(
+unsafe fn php_openssl_handle_ssl_error(
     mut stream: *mut php_stream,
     mut nr_bytes: ::core::ffi::c_int,
     mut is_init: bool,
@@ -1563,7 +1563,7 @@ unsafe extern "C" fn verify_callback(
     }
     return ret;
 }
-unsafe extern "C" fn php_openssl_x509_fingerprint_cmp(
+unsafe fn php_openssl_x509_fingerprint_cmp(
     mut peer: *mut X509,
     mut method: *const ::core::ffi::c_char,
     mut expected: *const ::core::ffi::c_char,
@@ -1587,7 +1587,7 @@ unsafe extern "C" fn php_openssl_x509_fingerprint_cmp(
     }
     return result;
 }
-unsafe extern "C" fn php_openssl_x509_fingerprint_match(
+unsafe fn php_openssl_x509_fingerprint_match(
     mut peer: *mut X509,
     mut val: *mut zval,
 ) -> bool {
@@ -1694,7 +1694,7 @@ unsafe extern "C" fn php_openssl_x509_fingerprint_match(
     }
     return false;
 }
-unsafe extern "C" fn php_openssl_matches_wildcard_name(
+unsafe fn php_openssl_matches_wildcard_name(
     mut subjectname: *const ::core::ffi::c_char,
     mut certname: *const ::core::ffi::c_char,
 ) -> bool {
@@ -1741,7 +1741,7 @@ unsafe extern "C" fn php_openssl_matches_wildcard_name(
     }
     return false;
 }
-unsafe extern "C" fn php_openssl_matches_san_list(
+unsafe fn php_openssl_matches_san_list(
     mut peer: *mut X509,
     mut subject_name: *const ::core::ffi::c_char,
     mut has_service_id: *mut bool,
@@ -2007,7 +2007,7 @@ unsafe extern "C" fn php_openssl_matches_san_list(
     );
     return false;
 }
-unsafe extern "C" fn php_openssl_matches_common_name(
+unsafe fn php_openssl_matches_common_name(
     mut peer: *mut X509,
     mut subject_name: *const ::core::ffi::c_char,
 ) -> bool {
@@ -2083,7 +2083,7 @@ unsafe extern "C" fn php_openssl_matches_common_name(
     _efree(cert_name as *mut ::core::ffi::c_void);
     return is_match;
 }
-unsafe extern "C" fn php_openssl_apply_peer_verification_policy(
+unsafe fn php_openssl_apply_peer_verification_policy(
     mut ssl: *mut SSL,
     mut peer: *mut X509,
     mut stream: *mut php_stream,
@@ -2331,7 +2331,7 @@ unsafe extern "C" fn php_openssl_passwd_callback(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_openssl_load_stream_cafile(
+unsafe fn php_openssl_load_stream_cafile(
     mut cert_store: *mut X509_STORE,
     mut cafile: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_long {
@@ -2448,7 +2448,7 @@ unsafe extern "C" fn php_openssl_load_stream_cafile(
     }
     return certs_added;
 }
-unsafe extern "C" fn php_openssl_enable_peer_verification(
+unsafe fn php_openssl_enable_peer_verification(
     mut ctx: *mut SSL_CTX,
     mut stream: *mut php_stream,
 ) -> zend_result {
@@ -2562,13 +2562,13 @@ unsafe extern "C" fn php_openssl_enable_peer_verification(
     );
     return SUCCESS;
 }
-unsafe extern "C" fn php_openssl_disable_peer_verification(
+unsafe fn php_openssl_disable_peer_verification(
     mut ctx: *mut SSL_CTX,
     mut stream: *mut php_stream,
 ) {
     SSL_CTX_set_verify(ctx, SSL_VERIFY_NONE, None);
 }
-unsafe extern "C" fn php_openssl_set_local_cert(
+unsafe fn php_openssl_set_local_cert(
     mut ctx: *mut SSL_CTX,
     mut stream: *mut php_stream,
 ) -> zend_result {
@@ -2778,7 +2778,7 @@ extern "C" fn php_openssl_get_proto_version_flags(
     }
     return flags;
 }
-unsafe extern "C" fn php_openssl_limit_handshake_reneg(mut ssl: *const SSL) {
+unsafe fn php_openssl_limit_handshake_reneg(mut ssl: *const SSL) {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut sslsock: *mut php_openssl_netstream_data_t = ::core::ptr::null_mut::<
         php_openssl_netstream_data_t,
@@ -2875,7 +2875,7 @@ unsafe extern "C" fn php_openssl_info_callback(
         php_openssl_limit_handshake_reneg(ssl);
     }
 }
-unsafe extern "C" fn php_openssl_init_server_reneg_limit(
+unsafe fn php_openssl_init_server_reneg_limit(
     mut stream: *mut php_stream,
     mut sslsock: *mut php_openssl_netstream_data_t,
 ) {
@@ -3065,7 +3065,7 @@ unsafe extern "C" fn php_openssl_init_server_reneg_limit(
         ),
     );
 }
-unsafe extern "C" fn php_openssl_set_server_dh_param(
+unsafe fn php_openssl_set_server_dh_param(
     mut stream: *mut php_stream,
     mut ctx: *mut SSL_CTX,
 ) -> zend_result {
@@ -3117,7 +3117,7 @@ unsafe extern "C" fn php_openssl_set_server_dh_param(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_openssl_set_server_specific_opts(
+unsafe fn php_openssl_set_server_specific_opts(
     mut stream: *mut php_stream,
     mut ctx: *mut SSL_CTX,
 ) -> zend_result {
@@ -3202,7 +3202,7 @@ unsafe extern "C" fn php_openssl_server_sni_callback(
     }
     return SSL_TLSEXT_ERR_NOACK;
 }
-unsafe extern "C" fn php_openssl_create_sni_server_ctx(
+unsafe fn php_openssl_create_sni_server_ctx(
     mut cert_path: *mut ::core::ffi::c_char,
     mut key_path: *mut ::core::ffi::c_char,
 ) -> *mut SSL_CTX {
@@ -3241,7 +3241,7 @@ unsafe extern "C" fn php_openssl_create_sni_server_ctx(
     }
     return ctx;
 }
-unsafe extern "C" fn php_openssl_enable_server_sni(
+unsafe fn php_openssl_enable_server_sni(
     mut stream: *mut php_stream,
     mut sslsock: *mut php_openssl_netstream_data_t,
     mut verify_peer: bool,
@@ -3540,7 +3540,7 @@ unsafe extern "C" fn php_openssl_enable_server_sni(
     );
     return SUCCESS;
 }
-unsafe extern "C" fn php_openssl_enable_client_sni(
+unsafe fn php_openssl_enable_client_sni(
     mut stream: *mut php_stream,
     mut sslsock: *mut php_openssl_netstream_data_t,
 ) {
@@ -3591,7 +3591,7 @@ unsafe extern "C" fn php_openssl_enable_client_sni(
         );
     }
 }
-unsafe extern "C" fn php_openssl_alpn_protos_parse(
+unsafe fn php_openssl_alpn_protos_parse(
     mut outlen: *mut ::core::ffi::c_ushort,
     mut in_0: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_uchar {
@@ -3715,7 +3715,7 @@ unsafe extern "C" fn php_openssl_server_alpn_callback(
     }
     return SSL_TLSEXT_ERR_OK;
 }
-unsafe extern "C" fn php_openssl_setup_crypto(
+unsafe fn php_openssl_setup_crypto(
     mut stream: *mut php_stream,
     mut sslsock: *mut php_openssl_netstream_data_t,
     mut cparam: *mut php_stream_xport_crypto_param,
@@ -4109,7 +4109,7 @@ unsafe extern "C" fn php_openssl_setup_crypto(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_openssl_capture_peer_certs(
+unsafe fn php_openssl_capture_peer_certs(
     mut stream: *mut php_stream,
     mut sslsock: *mut php_openssl_netstream_data_t,
     mut peer_cert: *mut X509,
@@ -4205,7 +4205,7 @@ unsafe extern "C" fn php_openssl_capture_peer_certs(
     }
     return cert_captured;
 }
-unsafe extern "C" fn php_openssl_set_blocking(
+unsafe fn php_openssl_set_blocking(
     mut sslsock: *mut php_openssl_netstream_data_t,
     mut block: ::core::ffi::c_int,
 ) -> zend_result {
@@ -4216,7 +4216,7 @@ unsafe extern "C" fn php_openssl_set_blocking(
     }
     return result;
 }
-unsafe extern "C" fn php_openssl_enable_crypto(
+unsafe fn php_openssl_enable_crypto(
     mut stream: *mut php_stream,
     mut sslsock: *mut php_openssl_netstream_data_t,
     mut cparam: *mut php_stream_xport_crypto_param,
@@ -4402,7 +4402,7 @@ unsafe extern "C" fn php_openssl_sockop_write(
         count,
     );
 }
-unsafe extern "C" fn php_openssl_sockop_io(
+unsafe fn php_openssl_sockop_io(
     mut read: ::core::ffi::c_int,
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
@@ -4803,7 +4803,7 @@ unsafe extern "C" fn php_openssl_sockop_stat(
     return php_stream_socket_ops.stat.expect("non-null function pointer")(stream, ssb);
 }
 #[inline]
-unsafe extern "C" fn php_openssl_tcp_sockop_accept(
+unsafe fn php_openssl_tcp_sockop_accept(
     mut stream: *mut php_stream,
     mut sock: *mut php_openssl_netstream_data_t,
     mut xparam: *mut php_stream_xport_param,
@@ -5510,7 +5510,7 @@ static mut php_openssl_socket_ops: php_stream_ops = {
         ),
     }
 };
-unsafe extern "C" fn php_openssl_get_crypto_method(
+unsafe fn php_openssl_get_crypto_method(
     mut ctx: *mut php_stream_context,
     mut crypto_method: zend_long,
 ) -> zend_long {
@@ -5530,7 +5530,7 @@ unsafe extern "C" fn php_openssl_get_crypto_method(
     }
     return crypto_method;
 }
-unsafe extern "C" fn php_openssl_get_url_name(
+unsafe fn php_openssl_get_url_name(
     mut resourcename: *const ::core::ffi::c_char,
     mut resourcenamelen: size_t,
     mut is_persistent: ::core::ffi::c_int,

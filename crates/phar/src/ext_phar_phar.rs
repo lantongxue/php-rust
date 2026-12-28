@@ -1260,7 +1260,7 @@ pub static mut cached_alias: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-unsafe extern "C" fn phar_split_cache_list() {
+unsafe fn phar_split_cache_list() {
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1650,7 +1650,7 @@ pub unsafe extern "C" fn phar_archive_delref(mut phar: *mut phar_archive_data) -
     }
     return false;
 }
-unsafe extern "C" fn destroy_phar_data_only(mut zv: *mut zval) {
+unsafe fn destroy_phar_data_only(mut zv: *mut zval) {
     let mut phar_data: *mut phar_archive_data = (*zv).value.ptr
         as *mut phar_archive_data;
     if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
@@ -1873,7 +1873,7 @@ pub unsafe extern "C" fn phar_fp_in_use(
         && zend_hash_index_exists((*phar).fp_refs, fp as uintptr_t as zend_ulong)
             as ::core::ffi::c_int != 0;
 }
-unsafe extern "C" fn phar_entry_data_release_fp(mut idata: *mut phar_entry_data) {
+unsafe fn phar_entry_data_release_fp(mut idata: *mut phar_entry_data) {
     let mut phar: *mut phar_archive_data = (*idata).phar;
     let mut fp: *mut php_stream = (*idata).fp;
     let mut count: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1943,7 +1943,7 @@ pub unsafe extern "C" fn phar_entry_remove(
         phar_flush(phar, error);
     }
 }
-unsafe extern "C" fn phar_open_parsed_phar(
+unsafe fn phar_open_parsed_phar(
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
     mut alias: *mut ::core::ffi::c_char,
@@ -2176,7 +2176,7 @@ pub unsafe extern "C" fn phar_parse_metadata_lazy(
     }
 }
 pub const MANIFEST_FIXED_LEN: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
-unsafe extern "C" fn phar_parse_pharfile(
+unsafe fn phar_parse_pharfile(
     mut fp: *mut php_stream,
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -4435,7 +4435,7 @@ pub unsafe extern "C" fn phar_open_from_filename(
     }
     return ret;
 }
-unsafe extern "C" fn phar_open_from_fp(
+unsafe fn phar_open_from_fp(
     mut fp: *mut php_stream,
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -4891,7 +4891,7 @@ unsafe extern "C" fn phar_open_from_fp(
     return FAILURE;
 }
 pub const MAX_WBITS: ::core::ffi::c_int = 15 as ::core::ffi::c_int;
-unsafe extern "C" fn phar_analyze_path(
+unsafe fn phar_analyze_path(
     mut fname: *const ::core::ffi::c_char,
     mut ext: *const ::core::ffi::c_char,
     mut ext_len: size_t,
@@ -5034,7 +5034,7 @@ unsafe extern "C" fn phar_analyze_path(
         return FAILURE;
     };
 }
-unsafe extern "C" fn phar_check_str(
+unsafe fn phar_check_str(
     mut fname: *const ::core::ffi::c_char,
     mut ext_str: *const ::core::ffi::c_char,
     mut ext_len: size_t,
@@ -5375,7 +5375,7 @@ pub unsafe extern "C" fn phar_detect_phar_fname_ext(
     }
     return FAILURE;
 }
-unsafe extern "C" fn php_check_dots(
+unsafe fn php_check_dots(
     mut element: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> bool {
@@ -6174,7 +6174,7 @@ pub unsafe extern "C" fn phar_postprocess_file(
     };
 }
 #[inline]
-unsafe extern "C" fn phar_set_32(
+unsafe fn phar_set_32(
     mut buffer: *mut ::core::ffi::c_char,
     mut var: uint32_t,
 ) {
@@ -8725,7 +8725,7 @@ use php_zend_helpers::smart_str_appendl_ex;
 use php_zend_helpers::smart_str_appendl;
 
 #[inline]
-unsafe extern "C" fn phar_get_stub(
+unsafe fn phar_get_stub(
     mut index_php: *const ::core::ffi::c_char,
     mut web: *const ::core::ffi::c_char,
     name_len: ::core::ffi::c_int,

@@ -1069,7 +1069,7 @@ pub unsafe extern "C" fn php_clear_warnings(mut w: *mut MYSQLI_WARNING) {
         _efree(n as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn php_new_warning(
+unsafe fn php_new_warning(
     mut reason: *mut zval,
     mut errorno: ::core::ffi::c_int,
 ) -> *mut MYSQLI_WARNING {

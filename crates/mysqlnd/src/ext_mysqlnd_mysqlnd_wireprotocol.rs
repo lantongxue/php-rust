@@ -4596,7 +4596,7 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
     );
     return FAIL;
 }
-unsafe extern "C" fn set_packet_error(
+unsafe fn set_packet_error(
     mut info: *mut MYSQLND_ERROR_INFO,
     mut err_no: ::core::ffi::c_uint,
     mut sqlstate: *const ::core::ffi::c_char,

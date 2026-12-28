@@ -1938,7 +1938,7 @@ static mut class_Pdo_Sqlite_methods: [zend_function_entry; 7] = [_zend_function_
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 7];
-unsafe extern "C" fn register_class_Pdo_Sqlite(
+unsafe fn register_class_Pdo_Sqlite(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

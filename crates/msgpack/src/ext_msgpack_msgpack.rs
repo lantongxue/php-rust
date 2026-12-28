@@ -592,7 +592,7 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
 pub const APC_SERIALIZER_ABI: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"0\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn apc_register_serializer(
+unsafe fn apc_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut serialize: apc_serialize_t,
     mut unserialize: apc_unserialize_t,

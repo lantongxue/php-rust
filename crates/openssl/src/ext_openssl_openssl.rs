@@ -12409,7 +12409,7 @@ pub unsafe extern "C" fn zif_openssl_cms_decrypt(
     }
     EVP_PKEY_free(key);
 }
-unsafe extern "C" fn php_openssl_set_rsa_padding_and_digest(
+unsafe fn php_openssl_set_rsa_padding_and_digest(
     mut ctx: *mut EVP_PKEY_CTX,
     mut padding: zend_long,
     mut digest_algo: *const ::core::ffi::c_char,
@@ -12966,7 +12966,7 @@ pub unsafe extern "C" fn zif_openssl_error_string(
         return;
     };
 }
-unsafe extern "C" fn php_openssl_setup_rsa_padding(
+unsafe fn php_openssl_setup_rsa_padding(
     mut pctx: *mut EVP_PKEY_CTX,
     mut pkey: *mut EVP_PKEY,
     mut padding: zend_long,
@@ -15234,7 +15234,7 @@ extern "C" fn ossl_check_X509_CRL_sk_type(
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_X509_CRL_freefunc_type(
+unsafe fn ossl_check_X509_CRL_freefunc_type(
     mut fr: sk_X509_CRL_freefunc,
 ) -> OPENSSL_sk_freefunc {
     return ::core::mem::transmute::<sk_X509_CRL_freefunc, OPENSSL_sk_freefunc>(fr);
@@ -15779,7 +15779,7 @@ pub static mut ext_functions: [zend_function_entry; 65] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 65];
-unsafe extern "C" fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"OPENSSL_VERSION_TEXT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
@@ -17020,7 +17020,7 @@ unsafe extern "C" fn register_openssl_symbols(mut module_number: ::core::ffi::c_
         0 as uint32_t,
     );
 }
-unsafe extern "C" fn register_class_OpenSSLCertificate() -> *mut zend_class_entry {
+unsafe fn register_class_OpenSSLCertificate() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -17180,7 +17180,7 @@ unsafe extern "C" fn register_class_OpenSSLCertificate() -> *mut zend_class_entr
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_OpenSSLCertificateSigningRequest() -> *mut zend_class_entry {
+unsafe fn register_class_OpenSSLCertificateSigningRequest() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -17343,7 +17343,7 @@ unsafe extern "C" fn register_class_OpenSSLCertificateSigningRequest() -> *mut z
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_OpenSSLAsymmetricKey() -> *mut zend_class_entry {
+unsafe fn register_class_OpenSSLAsymmetricKey() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

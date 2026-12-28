@@ -2059,7 +2059,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_connect_handshake_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_fast_is_ipv6_address(mut s: *const ::core::ffi::c_char) -> bool {
+unsafe fn mysqlnd_fast_is_ipv6_address(mut s: *const ::core::ffi::c_char) -> bool {
     let mut first_colon: *const ::core::ffi::c_char = strchr(s, ':' as i32);
     if php_zend_type_core::ptr_is_absent(first_colon.is_null()) {
         return false_0 != 0;
@@ -5249,7 +5249,7 @@ use php_zend_helpers::smart_str_appendl;
 
 pub const PHP_VERSION_ID: ::core::ffi::c_int = 80514 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn _php_check_fd_setsize(
+unsafe fn _php_check_fd_setsize(
     mut max_fd: *mut php_socket_t,
     mut setsize: ::core::ffi::c_int,
 ) -> bool {

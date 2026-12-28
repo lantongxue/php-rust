@@ -1427,7 +1427,7 @@ unsafe extern "C" fn odbc_handle_set_attr(
         }
     };
 }
-unsafe extern "C" fn pdo_odbc_get_info_string(
+unsafe fn pdo_odbc_get_info_string(
     mut dbh: *mut pdo_dbh_t,
     mut type_0: SQLUSMALLINT,
     mut val: *mut zval,

@@ -748,7 +748,7 @@ unsafe extern "C" fn phar_get_fp_type(
 }
 use php_zend_helpers::phar_path_is_magic_phar_ex;
 
-unsafe extern "C" fn phar_get_link_location(
+unsafe fn phar_get_link_location(
     mut entry: *mut phar_entry_info,
 ) -> *mut ::core::ffi::c_char {
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -787,7 +787,7 @@ unsafe extern "C" fn phar_get_link_location(
     }
     return (*entry).link;
 }
-unsafe extern "C" fn phar_follow_one_link(
+unsafe fn phar_follow_one_link(
     mut entry: *mut phar_entry_info,
 ) -> *mut phar_entry_info {
     let mut link_entry: *mut phar_entry_info = ::core::ptr::null_mut::<
@@ -848,7 +848,7 @@ pub unsafe extern "C" fn phar_get_link_source(
         }
     };
 }
-unsafe extern "C" fn phar_get_entrypufp(
+unsafe fn phar_get_entrypufp(
     mut entry: *const phar_entry_info,
 ) -> *mut php_stream {
     if (*entry).is_persistent() == 0 {
@@ -895,7 +895,7 @@ pub unsafe extern "C" fn phar_get_efp(
         return (*entry).fp;
     };
 }
-unsafe extern "C" fn phar_get_fp_offset(
+unsafe fn phar_get_fp_offset(
     mut entry: *const phar_entry_info,
 ) -> zend_off_t {
     if (*entry).is_persistent() == 0 {
@@ -1322,7 +1322,7 @@ pub unsafe extern "C" fn phar_find_in_include_path(
     }
     return ret;
 }
-unsafe extern "C" fn phar_create_writeable_entry(
+unsafe fn phar_create_writeable_entry(
     mut phar: *mut phar_archive_data,
     mut entry: *mut phar_entry_info,
     mut error: *mut *mut ::core::ffi::c_char,
@@ -1377,7 +1377,7 @@ unsafe extern "C" fn phar_create_writeable_entry(
     (*entry).offset = 0 as zend_long;
     return SUCCESS;
 }
-unsafe extern "C" fn phar_separate_entry_fp(
+unsafe fn phar_separate_entry_fp(
     mut entry: *mut phar_entry_info,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> zend_result {
@@ -2236,7 +2236,7 @@ pub unsafe extern "C" fn phar_get_or_create_entry_data(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn phar_set_pharfp(
+unsafe fn phar_set_pharfp(
     mut phar: *mut phar_archive_data,
     mut fp: *mut php_stream,
 ) {
@@ -2344,7 +2344,7 @@ pub unsafe extern "C" fn phar_copy_entry_fp(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn phar_set_entrypufp(
+unsafe fn phar_set_entrypufp(
     mut entry: *const phar_entry_info,
     mut fp: *mut php_stream,
 ) {
@@ -2358,7 +2358,7 @@ unsafe extern "C" fn phar_set_entrypufp(
         .ufp;
     *fresh1 = fp;
 }
-unsafe extern "C" fn phar_set_fp_type(
+unsafe fn phar_set_fp_type(
     mut entry: *mut phar_entry_info,
     mut type_0: phar_fp_type,
     mut offset: zend_off_t,
@@ -3351,7 +3351,7 @@ pub unsafe extern "C" fn phar_get_entry_info_dir(
     return ::core::ptr::null_mut::<phar_entry_info>();
 }
 static mut hexChars: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn phar_hex_str(
+unsafe fn phar_hex_str(
     mut digest: *const ::core::ffi::c_char,
     mut digest_len: size_t,
     mut signature: *mut *mut ::core::ffi::c_char,
@@ -4551,7 +4551,7 @@ unsafe extern "C" fn phar_manifest_copy_ctor(mut zv: *mut zval) {
     );
     (*zv).value.ptr = info as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_data) {
+unsafe fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_data) {
     let mut phar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     let mut newmanifest: HashTable = _zend_array {
         gc: _zend_refcounted_h {

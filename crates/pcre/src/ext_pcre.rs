@@ -864,7 +864,7 @@ use php_zend_helpers::zend_array_release;
 use php_zend_helpers::zend_hash_add_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_add_new_mem(
+unsafe fn zend_hash_add_new_mem(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut ::core::ffi::c_void,
@@ -1121,7 +1121,7 @@ unsafe extern "C" fn php_pcre_free_char_table(mut data: *mut zval) {
         _efree(ptr);
     };
 }
-unsafe extern "C" fn pcre_handle_exec_error(mut pcre_code: ::core::ffi::c_int) {
+unsafe fn pcre_handle_exec_error(mut pcre_code: ::core::ffi::c_int) {
     let mut preg_code: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     match pcre_code {
         PCRE2_ERROR_MATCHLIMIT => {
@@ -1355,7 +1355,7 @@ unsafe extern "C" fn php_pcre_efree(
     _efree(block);
 }
 pub const PHP_PCRE_PREALLOC_MDATA_SIZE: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-unsafe extern "C" fn php_pcre_init_pcre2(mut jit: uint8_t) {
+unsafe fn php_pcre_init_pcre2(mut jit: uint8_t) {
     if php_zend_type_core::ptr_is_absent(gctx.is_null()) {
         gctx = php_pcre2_general_context_create(
             Some(
@@ -1407,7 +1407,7 @@ unsafe extern "C" fn php_pcre_init_pcre2(mut jit: uint8_t) {
     }
     pcre2_init_ok = 1 as uint8_t;
 }
-unsafe extern "C" fn php_pcre_shutdown_pcre2() {
+unsafe fn php_pcre_shutdown_pcre2() {
     if php_zend_type_core::ptr_is_present(gctx.is_null()) {
         php_pcre2_general_context_free(gctx);
         gctx = ::core::ptr::null_mut::<pcre2_general_context_8>();
@@ -1512,7 +1512,7 @@ static mut ini_entries: [zend_ini_entry_def; 4] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 4];
-unsafe extern "C" fn _pcre2_config_str(mut what: uint32_t) -> *mut ::core::ffi::c_char {
+unsafe fn _pcre2_config_str(mut what: uint32_t) -> *mut ::core::ffi::c_char {
     let mut len: ::core::ffi::c_int = php_pcre2_config(what, NULL_0);
     let mut ret: *mut ::core::ffi::c_char =
         malloc((len + 1 as ::core::ffi::c_int) as size_t) as *mut ::core::ffi::c_char;
@@ -1695,7 +1695,7 @@ unsafe extern "C" fn pcre_clean_cache(
         return ZEND_HASH_APPLY_KEEP;
     };
 }
-unsafe extern "C" fn free_subpats_table(
+unsafe fn free_subpats_table(
     mut subpat_names: *mut *mut zend_string,
     mut num_subpats: uint32_t,
 ) {
@@ -1712,7 +1712,7 @@ unsafe extern "C" fn free_subpats_table(
     }
     _efree(subpat_names as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn make_subpats_table(
+unsafe fn make_subpats_table(
     mut name_cnt: uint32_t,
     mut pce: *mut pcre_cache_entry,
 ) -> *mut *mut zend_string {
@@ -1770,7 +1770,7 @@ unsafe extern "C" fn make_subpats_table(
     }
     return subpat_names;
 }
-unsafe extern "C" fn ensure_subpats_table(
+unsafe fn ensure_subpats_table(
     mut name_cnt: uint32_t,
     mut pce: *mut pcre_cache_entry,
 ) -> *mut *mut zend_string {
@@ -1780,7 +1780,7 @@ unsafe extern "C" fn ensure_subpats_table(
     return (*pce).subpats_table;
 }
 #[inline(always)]
-unsafe extern "C" fn calculate_unit_length(
+unsafe fn calculate_unit_length(
     mut pce: *mut pcre_cache_entry,
     mut start: *const ::core::ffi::c_char,
 ) -> size_t {
@@ -2303,7 +2303,7 @@ pub unsafe extern "C" fn php_pcre_free_match_data(mut match_data: *mut pcre2_mat
         mdata_used = false;
     };
 }
-unsafe extern "C" fn init_unmatched_null_pair(mut pair: *mut zval) {
+unsafe fn init_unmatched_null_pair(mut pair: *mut zval) {
     let mut val1: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2323,7 +2323,7 @@ unsafe extern "C" fn init_unmatched_null_pair(mut pair: *mut zval) {
     (*__z_0).value.arr = __arr as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-unsafe extern "C" fn init_unmatched_empty_pair(mut pair: *mut zval) {
+unsafe fn init_unmatched_empty_pair(mut pair: *mut zval) {
     let mut val1: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2347,7 +2347,7 @@ unsafe extern "C" fn init_unmatched_empty_pair(mut pair: *mut zval) {
     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
 #[inline(always)]
-unsafe extern "C" fn populate_match_value_str(
+unsafe fn populate_match_value_str(
     mut val: *mut zval,
     mut subject: *const ::core::ffi::c_char,
     mut start_offset: size_t,
@@ -2367,7 +2367,7 @@ unsafe extern "C" fn populate_match_value_str(
         }) as uint32_t;
 }
 #[inline(always)]
-unsafe extern "C" fn populate_match_value(
+unsafe fn populate_match_value(
     mut val: *mut zval,
     mut subject: *const ::core::ffi::c_char,
     mut start_offset: size_t,
@@ -2388,7 +2388,7 @@ unsafe extern "C" fn populate_match_value(
     };
 }
 #[inline]
-unsafe extern "C" fn add_named(
+unsafe fn add_named(
     subpats: *mut HashTable,
     mut name: *mut zend_string,
     mut val: *mut zval,
@@ -2405,7 +2405,7 @@ unsafe extern "C" fn add_named(
     }
 }
 #[inline]
-unsafe extern "C" fn add_offset_pair(
+unsafe fn add_offset_pair(
     result: *mut HashTable,
     mut subject: *const ::core::ffi::c_char,
     mut start_offset: size_t,
@@ -2515,7 +2515,7 @@ unsafe extern "C" fn add_offset_pair(
     }
     zend_hash_next_index_insert_new(result, &raw mut match_pair);
 }
-unsafe extern "C" fn populate_subpat_array(
+unsafe fn populate_subpat_array(
     mut subpats_ht: *mut HashTable,
     mut subject: *const ::core::ffi::c_char,
     mut offsets: *mut size_t,
@@ -2712,7 +2712,7 @@ unsafe extern "C" fn populate_subpat_array(
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
 }
-unsafe extern "C" fn php_do_pcre_match(
+unsafe fn php_do_pcre_match(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut global: bool,
@@ -2954,7 +2954,7 @@ unsafe extern "C" fn php_do_pcre_match(
     (*pce).refcount = (*pce).refcount.wrapping_sub(1);
 }
 #[inline(always)]
-unsafe extern "C" fn is_known_valid_utf8(
+unsafe fn is_known_valid_utf8(
     mut subject_str: *mut zend_string,
     mut start_offset: size_t,
 ) -> bool {
@@ -3727,7 +3727,7 @@ pub unsafe extern "C" fn zif_preg_match_all(
 ) {
     php_do_pcre_match(execute_data, return_value, true_0 != 0);
 }
-unsafe extern "C" fn preg_get_backref(
+unsafe fn preg_get_backref(
     mut str: *mut *mut ::core::ffi::c_char,
     mut backref: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -3768,7 +3768,7 @@ unsafe extern "C" fn preg_get_backref(
     *str = walk;
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn preg_do_repl_func(
+unsafe fn preg_do_repl_func(
     mut fci: *mut zend_fcall_info,
     mut fcc: *mut zend_fcall_info_cache,
     mut subject: *const ::core::ffi::c_char,
@@ -4278,7 +4278,7 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
     mdata_used = old_mdata_used;
     return result;
 }
-unsafe extern "C" fn php_pcre_replace_func_impl(
+unsafe fn php_pcre_replace_func_impl(
     mut pce: *mut pcre_cache_entry,
     mut subject_str: *mut zend_string,
     mut fci: *mut zend_fcall_info,
@@ -4608,7 +4608,7 @@ unsafe extern "C" fn php_pcre_replace_func_impl(
     return result;
 }
 #[inline(always)]
-unsafe extern "C" fn php_pcre_replace_func(
+unsafe fn php_pcre_replace_func(
     mut regex: *mut zend_string,
     mut subject_str: *mut zend_string,
     mut fci: *mut zend_fcall_info,
@@ -4628,7 +4628,7 @@ unsafe extern "C" fn php_pcre_replace_func(
     (*pce).refcount = (*pce).refcount.wrapping_sub(1);
     return result;
 }
-unsafe extern "C" fn php_pcre_replace_array(
+unsafe fn php_pcre_replace_array(
     mut regex: *mut HashTable,
     mut replace_str: *mut zend_string,
     mut replace_ht: *mut HashTable,
@@ -4767,7 +4767,7 @@ unsafe extern "C" fn php_pcre_replace_array(
     return subject_str;
 }
 #[inline(always)]
-unsafe extern "C" fn php_replace_in_subject(
+unsafe fn php_replace_in_subject(
     mut regex_str: *mut zend_string,
     mut regex_ht: *mut HashTable,
     mut replace_str: *mut zend_string,
@@ -4799,7 +4799,7 @@ unsafe extern "C" fn php_replace_in_subject(
     }
     return result;
 }
-unsafe extern "C" fn php_replace_in_subject_func(
+unsafe fn php_replace_in_subject_func(
     mut regex_str: *mut zend_string,
     mut regex_ht: *const HashTable,
     mut fci: *mut zend_fcall_info,
@@ -4859,7 +4859,7 @@ unsafe extern "C" fn php_replace_in_subject_func(
         return subject;
     };
 }
-unsafe extern "C" fn php_preg_replace_func_impl(
+unsafe fn php_preg_replace_func_impl(
     mut return_value: *mut zval,
     mut regex_str: *mut zend_string,
     mut regex_ht: *const HashTable,
@@ -5001,7 +5001,7 @@ unsafe extern "C" fn php_preg_replace_func_impl(
     }
     return replace_count;
 }
-unsafe extern "C" fn _preg_replace_common(
+unsafe fn _preg_replace_common(
     mut return_value: *mut zval,
     mut regex_ht: *mut HashTable,
     mut regex_str: *mut zend_string,
@@ -5186,7 +5186,7 @@ unsafe extern "C" fn _preg_replace_common(
         }
     }
 }
-unsafe extern "C" fn preg_replace_common(
+unsafe fn preg_replace_common(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_filter: bool,

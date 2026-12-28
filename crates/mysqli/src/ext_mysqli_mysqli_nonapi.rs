@@ -1275,7 +1275,7 @@ use php_zend_helpers::add_property_string;
 use php_zend_helpers::instanceof_function;
 
 #[inline(always)]
-unsafe extern "C" fn zend_ptr_stack_pop(
+unsafe fn zend_ptr_stack_pop(
     mut stack: *mut zend_ptr_stack,
 ) -> *mut ::core::ffi::c_void {
     (*stack).top -= 1;
@@ -1304,7 +1304,7 @@ pub const MYSQLI_NUM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const MYSQLI_BOTH: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const MYSQLI_REPORT_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MYSQLI_REPORT_INDEX: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-unsafe extern "C" fn php_mysqli_set_error(
+unsafe fn php_mysqli_set_error(
     mut mysql_errno: zend_long,
     mut mysql_err: *mut ::core::ffi::c_char,
 ) {
@@ -2925,7 +2925,7 @@ pub unsafe extern "C" fn zif_mysqli_query(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh3 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn mysqlnd_zval_array_to_mysqlnd_array(
+unsafe fn mysqlnd_zval_array_to_mysqlnd_array(
     mut in_array: *mut zval,
     mut out_array: *mut *mut *mut MYSQLND,
 ) -> zend_result {
@@ -2998,7 +2998,7 @@ unsafe extern "C" fn mysqlnd_zval_array_to_mysqlnd_array(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn mysqlnd_zval_array_from_mysqlnd_array(
+unsafe fn mysqlnd_zval_array_from_mysqlnd_array(
     mut in_array: *mut *mut MYSQLND,
     mut out_array: *mut zval,
 ) -> zend_result {
@@ -3077,7 +3077,7 @@ unsafe extern "C" fn mysqlnd_zval_array_from_mysqlnd_array(
     (*_z1).u1.type_info = _t;
     return SUCCESS;
 }
-unsafe extern "C" fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
+unsafe fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
     mut in_array: *mut *mut MYSQLND,
     mut in_zval_array: *mut zval,
     mut out_array: *mut zval,

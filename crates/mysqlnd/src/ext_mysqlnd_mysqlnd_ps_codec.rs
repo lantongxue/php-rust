@@ -1101,7 +1101,7 @@ pub static mut mysqlnd_ps_fetch_functions: [st_mysqlnd_perm_bind; 256] = [st_mys
 pub const MYSQLND_PS_SKIP_RESULT_W_LEN: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const MYSQLND_PS_SKIP_RESULT_STR: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 #[inline]
-unsafe extern "C" fn ps_fetch_over_read_error(mut row: *mut *const zend_uchar) {
+unsafe fn ps_fetch_over_read_error(mut row: *mut *const zend_uchar) {
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_WARNING,
@@ -1111,7 +1111,7 @@ unsafe extern "C" fn ps_fetch_over_read_error(mut row: *mut *const zend_uchar) {
     *row = ::core::ptr::null::<zend_uchar>();
 }
 #[inline]
-unsafe extern "C" fn ps_fetch_is_packet_over_read_with_variable_length(
+unsafe fn ps_fetch_is_packet_over_read_with_variable_length(
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
     mut p: *const zend_uchar,
@@ -1128,7 +1128,7 @@ unsafe extern "C" fn ps_fetch_is_packet_over_read_with_variable_length(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn ps_fetch_is_packet_over_read_with_static_length(
+unsafe fn ps_fetch_is_packet_over_read_with_static_length(
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
     mut length: ::core::ffi::c_uint,
@@ -1140,7 +1140,7 @@ unsafe extern "C" fn ps_fetch_is_packet_over_read_with_static_length(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn ps_fetch_is_length_too_short(
+unsafe fn ps_fetch_is_length_too_short(
     mut row: *mut *const zend_uchar,
     length: zend_ulong,
     min_length: ::core::ffi::c_uint,
@@ -2326,7 +2326,7 @@ pub unsafe extern "C" fn _mysqlnd_init_ps_fetch_subsystem() {
     mysqlnd_ps_fetch_functions[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn mysqlnd_stmt_copy_it(
+unsafe fn mysqlnd_stmt_copy_it(
     mut copies: *mut *mut zval,
     mut original: *mut zval,
     mut param_count: ::core::ffi::c_uint,
@@ -2354,7 +2354,7 @@ unsafe extern "C" fn mysqlnd_stmt_copy_it(
     }
     return FAIL;
 }
-unsafe extern "C" fn mysqlnd_stmt_free_copies(
+unsafe fn mysqlnd_stmt_free_copies(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies: *mut zval,
 ) {
@@ -2370,7 +2370,7 @@ unsafe extern "C" fn mysqlnd_stmt_free_copies(
             .expect("non-null function pointer")(copies as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn mysqlnd_stmt_execute_check_n_enlarge_buffer(
+unsafe fn mysqlnd_stmt_execute_check_n_enlarge_buffer(
     mut buf: *mut *mut zend_uchar,
     mut p: *mut *mut zend_uchar,
     mut buf_len: *mut size_t,
@@ -2485,7 +2485,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_prepare_param_types(
         _ => return PASS,
     };
 }
-unsafe extern "C" fn mysqlnd_stmt_execute_store_types(
+unsafe fn mysqlnd_stmt_execute_store_types(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies: *mut zval,
     mut p: *mut *mut zend_uchar,
@@ -3362,7 +3362,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
         _ => return PASS,
     };
 }
-unsafe extern "C" fn mysqlnd_stmt_execute_store_param_values(
+unsafe fn mysqlnd_stmt_execute_store_param_values(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies: *mut zval,
     mut buf: *mut zend_uchar,
@@ -3737,7 +3737,7 @@ pub unsafe extern "C" fn mysqlnd_stmt_execute_generate_request(
 }
 pub const MAX_CHAR_BUF_LEN: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn mysql_float_to_double(
+unsafe fn mysql_float_to_double(
     mut fp4: ::core::ffi::c_float,
     mut decimals: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {

@@ -979,7 +979,7 @@ pub const SYBEFCON: ::core::ffi::c_int = 20002;
 pub const SYBEMEM: ::core::ffi::c_int = 20010;
 pub const SYBEPWD: ::core::ffi::c_int = 20014;
 pub const SYBESEOF: ::core::ffi::c_int = 20017;
-unsafe extern "C" fn register_class_Pdo_Dblib(
+unsafe fn register_class_Pdo_Dblib(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

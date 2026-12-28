@@ -538,7 +538,7 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
+unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
     let mut result: bool = 0 as ::core::ffi::c_int != 0;
     loop {
         match zval_get_type(op) as ::core::ffi::c_int {
@@ -1551,14 +1551,14 @@ unsafe extern "C" fn msgpack_unserialize_execute(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn msgpack_base_fetch_object(
+unsafe fn msgpack_base_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_msgpack_base_t {
     return (obj as *mut ::core::ffi::c_char)
         .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_msgpack_base_t;
 }
 #[inline]
-unsafe extern "C" fn msgpack_unpacker_fetch_object(
+unsafe fn msgpack_unpacker_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_msgpack_unpacker_t {
     return (obj as *mut ::core::ffi::c_char)

@@ -1511,7 +1511,7 @@ static mut class_Pdo_Pgsql_methods: [zend_function_entry; 12] = [_zend_function_
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 12];
-unsafe extern "C" fn register_class_Pdo_Pgsql(
+unsafe fn register_class_Pdo_Pgsql(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

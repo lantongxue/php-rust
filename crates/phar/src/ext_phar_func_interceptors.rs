@@ -722,7 +722,7 @@ pub unsafe extern "C" fn zif_phar_opendir(
         .orig_opendir
         .expect("non-null function pointer")(execute_data, return_value);
 }
-unsafe extern "C" fn phar_get_name_for_relative_paths(
+unsafe fn phar_get_name_for_relative_paths(
     mut filename: *mut zend_string,
     mut using_include_path: bool,
 ) -> *mut zend_string {
@@ -1175,7 +1175,7 @@ pub unsafe extern "C" fn zif_phar_fopen(
         .orig_fopen
         .expect("non-null function pointer")(execute_data, return_value);
 }
-unsafe extern "C" fn phar_fancy_stat(
+unsafe fn phar_fancy_stat(
     mut stat_sb: *mut zend_stat_t,
     mut type_0: ::core::ffi::c_int,
     mut return_value: *mut zval,
@@ -1677,7 +1677,7 @@ unsafe extern "C" fn phar_fancy_stat(
     );
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe extern "C" fn phar_file_stat(
+unsafe fn phar_file_stat(
     mut filename: *const ::core::ffi::c_char,
     mut filename_length: size_t,
     mut type_0: ::core::ffi::c_int,

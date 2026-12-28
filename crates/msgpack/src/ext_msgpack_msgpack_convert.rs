@@ -552,7 +552,7 @@ unsafe extern "C" fn msgpack_convert_long_to_properties(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn msgpack_convert_string_to_properties(
+unsafe fn msgpack_convert_string_to_properties(
     mut object: *mut zval,
     mut key: *mut zend_string,
     mut val: *mut zval,

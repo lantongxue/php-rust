@@ -1107,7 +1107,7 @@ static mut classes_array: [::core::ffi::c_char; 128] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
 #[inline]
-unsafe extern "C" fn php_firebird_classes(
+unsafe fn php_firebird_classes(
     mut idx: ::core::ffi::c_char,
 ) -> ::core::ffi::c_char {
     let mut uidx: ::core::ffi::c_uchar = idx as ::core::ffi::c_uchar;
@@ -1116,7 +1116,7 @@ unsafe extern "C" fn php_firebird_classes(
     }
     return classes_array[uidx as usize];
 }
-unsafe extern "C" fn php_firebird_get_token(
+unsafe fn php_firebird_get_token(
     mut begin: *mut *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> FbTokenType {
@@ -1229,7 +1229,7 @@ unsafe extern "C" fn php_firebird_get_token(
     *begin = p;
     return ret;
 }
-unsafe extern "C" fn php_firebird_preprocess(
+unsafe fn php_firebird_preprocess(
     mut sql: *const zend_string,
     mut sql_out: *mut ::core::ffi::c_char,
     mut sql_out_len: *mut size_t,
@@ -2247,7 +2247,7 @@ unsafe extern "C" fn firebird_handle_quoter(
         .offset(quotedlen as isize) = '\0' as i32 as ::core::ffi::c_char;
     return quoted_str;
 }
-unsafe extern "C" fn php_firebird_begin_transaction(
+unsafe fn php_firebird_begin_transaction(
     mut dbh: *mut pdo_dbh_t,
     mut is_auto_commit_txn: bool,
 ) -> bool {
@@ -2383,7 +2383,7 @@ unsafe extern "C" fn firebird_handle_manually_commit(mut dbh: *mut pdo_dbh_t) ->
     (*H).in_manually_txn = false;
     return true_0 != 0;
 }
-unsafe extern "C" fn php_firebird_rollback_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+unsafe fn php_firebird_rollback_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if isc_rollback_transaction(
@@ -2417,7 +2417,7 @@ unsafe extern "C" fn firebird_handle_manually_rollback(mut dbh: *mut pdo_dbh_t) 
     (*H).in_manually_txn = false;
     return true_0 != 0;
 }
-unsafe extern "C" fn php_firebird_alloc_prepare_stmt(
+unsafe fn php_firebird_alloc_prepare_stmt(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,
     mut out_sqlda: *mut XSQLDA,

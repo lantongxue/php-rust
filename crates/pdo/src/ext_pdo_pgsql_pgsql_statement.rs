@@ -928,7 +928,7 @@ pub const FLOAT8OID: Oid = 701 as Oid;
 pub const FIN_DISCARD: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const FIN_CLOSE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const FIN_ABORT: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
-unsafe extern "C" fn pdo_pgsql_try_cmd(
+unsafe fn pdo_pgsql_try_cmd(
     mut cmd: *const ::core::ffi::c_char,
     mut ok_sqlstate: *const ::core::ffi::c_char,
     mut H: *mut pdo_pgsql_db_handle,
@@ -983,7 +983,7 @@ unsafe extern "C" fn pdo_pgsql_try_cmd(
     }
     return result;
 }
-unsafe extern "C" fn pgsql_stmt_finish(
+unsafe fn pgsql_stmt_finish(
     mut S: *mut pdo_pgsql_stmt,
     mut fin_mode: ::core::ffi::c_int,
 ) {
@@ -2056,7 +2056,7 @@ unsafe extern "C" fn pgsql_stmt_get_col(
     return 1 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn pdo_pgsql_translate_oid_to_table(
+unsafe fn pdo_pgsql_translate_oid_to_table(
     mut oid: Oid,
     mut conn: *mut PGconn,
 ) -> *mut ::core::ffi::c_char {

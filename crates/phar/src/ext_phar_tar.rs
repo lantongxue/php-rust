@@ -600,7 +600,7 @@ use php_zend_helpers::zend_gc_delref;
 use php_zend_helpers::add_assoc_long;
 
 #[inline(always)]
-unsafe extern "C" fn zend_strnlen(
+unsafe fn zend_strnlen(
     mut s: *const ::core::ffi::c_char,
     mut maxlen: size_t,
 ) -> size_t {
@@ -669,7 +669,7 @@ use php_zend_helpers::phar_set_inode;
 
 use php_zend_helpers::phar_entry_can_remove;
 
-unsafe extern "C" fn phar_tar_number(
+unsafe fn phar_tar_number(
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> uint32_t {
@@ -698,7 +698,7 @@ extern "C" fn phar_tar_type_has_data(mut typeflag: ::core::ffi::c_char) -> bool 
         _ => return true_0 != 0,
     };
 }
-unsafe extern "C" fn phar_tar_size(
+unsafe fn phar_tar_size(
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
     mut result: *mut uint32_t,
@@ -737,7 +737,7 @@ unsafe extern "C" fn phar_tar_size(
     *result = num as uint32_t;
     return true_0 != 0;
 }
-unsafe extern "C" fn phar_tar_octal(
+unsafe fn phar_tar_octal(
     mut buf: *mut ::core::ffi::c_char,
     mut val: uint32_t,
     mut len: size_t,
@@ -771,7 +771,7 @@ unsafe extern "C" fn phar_tar_octal(
     }
     return FAILURE;
 }
-unsafe extern "C" fn phar_tar_checksum(
+unsafe fn phar_tar_checksum(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> uint32_t {
@@ -892,7 +892,7 @@ pub unsafe extern "C" fn phar_open_or_create_tar(
     }
     return FAILURE;
 }
-unsafe extern "C" fn phar_tar_process_metadata(
+unsafe fn phar_tar_process_metadata(
     mut entry: *mut phar_entry_info,
     mut fp: *mut php_stream,
 ) -> zend_result {
@@ -1976,7 +1976,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn phar_tar_writeheaders_int(
+unsafe fn phar_tar_writeheaders_int(
     mut entry: *mut phar_entry_info,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -2311,7 +2311,7 @@ unsafe extern "C" fn phar_tar_writeheaders(
 ) -> ::core::ffi::c_int {
     return phar_tar_writeheaders_int((*zv).value.ptr as *mut phar_entry_info, argument);
 }
-unsafe extern "C" fn phar_tar_setmetadata(
+unsafe fn phar_tar_setmetadata(
     mut tracker: *const phar_metadata_tracker,
     mut entry: *mut phar_entry_info,
     mut error: *mut *mut ::core::ffi::c_char,

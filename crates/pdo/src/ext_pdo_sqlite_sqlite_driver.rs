@@ -1076,7 +1076,7 @@ unsafe extern "C" fn pdo_sqlite_fetch_error_func(
         add_next_index_string(info, (*einfo).errmsg);
     }
 }
-unsafe extern "C" fn pdo_sqlite_cleanup_callbacks(mut H: *mut pdo_sqlite_db_handle) {
+unsafe fn pdo_sqlite_cleanup_callbacks(mut H: *mut pdo_sqlite_db_handle) {
     let mut func: *mut pdo_sqlite_func = ::core::ptr::null_mut::<pdo_sqlite_func>();
     if php_zend_type_core::ptr_is_present((*H).authorizer_fcc.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*H).authorizer_fcc);
@@ -1432,7 +1432,7 @@ unsafe extern "C" fn pdo_sqlite_set_attr(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn do_callback(
+unsafe fn do_callback(
     mut fcc: *mut zend_fcall_info_cache,
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut sqlite3_value,
@@ -2562,7 +2562,7 @@ static mut sqlite_methods: pdo_dbh_methods = {
         ),
     }
 };
-unsafe extern "C" fn make_filename_safe(
+unsafe fn make_filename_safe(
     mut filename: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_absent(filename.is_null()) {

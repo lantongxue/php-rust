@@ -1287,7 +1287,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_free_result_pub(
         (*result).row_packet = ::core::ptr::null_mut::<st_mysqlnd_packet_row>();
     }
 }
-unsafe extern "C" fn mysqlnd_result_free_prev_data(mut result: *mut MYSQLND_RES) {
+unsafe fn mysqlnd_result_free_prev_data(mut result: *mut MYSQLND_RES) {
     if (*result).free_row_data {
         let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
         while i < (*result).field_count {

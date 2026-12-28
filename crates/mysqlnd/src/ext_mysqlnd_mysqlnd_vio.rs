@@ -1538,7 +1538,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_write_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_fixup_regular_list(mut net_stream: *mut php_stream) {
+unsafe fn mysqlnd_fixup_regular_list(mut net_stream: *mut php_stream) {
     let mut origin_dtor: dtor_func_t = executor_globals.regular_list.pDestructor;
     executor_globals.regular_list.pDestructor = None;
     zend_hash_index_del(

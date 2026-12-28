@@ -1466,7 +1466,7 @@ pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
 use php_zend_helpers::pdo_attr_lval;
 
 #[inline]
-unsafe extern "C" fn pdo_attr_strval(
+unsafe fn pdo_attr_strval(
     mut options: *mut zval,
     mut option_name: ::core::ffi::c_uint,
     mut defval: *mut zend_string,

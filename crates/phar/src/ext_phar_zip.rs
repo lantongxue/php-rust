@@ -643,7 +643,7 @@ use php_zend_helpers::zend_gc_delref;
 use php_zend_helpers::zend_memrchr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_memnrstr(
+unsafe fn zend_memnrstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
     mut needle_len: size_t,
@@ -764,7 +764,7 @@ use php_zend_helpers::phar_set_inode;
 use php_zend_helpers::phar_entry_can_remove;
 
 #[inline]
-unsafe extern "C" fn phar_write_32(
+unsafe fn phar_write_32(
     mut buffer: *mut ::core::ffi::c_char,
     mut value: uint32_t,
 ) {
@@ -778,7 +778,7 @@ unsafe extern "C" fn phar_write_32(
         as ::core::ffi::c_uchar as ::core::ffi::c_char;
 }
 #[inline]
-unsafe extern "C" fn phar_write_16(
+unsafe fn phar_write_16(
     mut buffer: *mut ::core::ffi::c_char,
     mut value: uint32_t,
 ) {
@@ -787,7 +787,7 @@ unsafe extern "C" fn phar_write_16(
     *buffer.offset(0 as ::core::ffi::c_int as isize) = (value & 0xff as uint32_t)
         as ::core::ffi::c_uchar as ::core::ffi::c_char;
 }
-unsafe extern "C" fn phar_zip_process_extra(
+unsafe fn phar_zip_process_extra(
     mut fp: *mut php_stream,
     mut entry: *mut phar_entry_info,
     mut extra_len: uint16_t,
@@ -940,7 +940,7 @@ unsafe extern "C" fn phar_zip_process_extra(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phar_zip_d2u_time(
+unsafe fn phar_zip_d2u_time(
     mut cdtime: *const ::core::ffi::c_char,
     mut cddate: *const ::core::ffi::c_char,
 ) -> time_t {
@@ -981,7 +981,7 @@ unsafe extern "C" fn phar_zip_d2u_time(
     (*tm).tm_sec = dtime << 1 as ::core::ffi::c_int & 62 as ::core::ffi::c_int;
     return mktime(tm);
 }
-unsafe extern "C" fn phar_zip_u2d_time(
+unsafe fn phar_zip_u2d_time(
     mut time_0: time_t,
     mut dtime: *mut ::core::ffi::c_char,
     mut ddate: *mut ::core::ffi::c_char,
@@ -1019,7 +1019,7 @@ unsafe extern "C" fn phar_zip_u2d_time(
     phar_write_16(dtime as *mut ::core::ffi::c_char, ctime as uint32_t);
     phar_write_16(ddate as *mut ::core::ffi::c_char, cdate as uint32_t);
 }
-unsafe extern "C" fn phar_find_eocd(
+unsafe fn phar_find_eocd(
     mut s: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -4006,7 +4006,7 @@ pub unsafe extern "C" fn phar_open_or_create_zip(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phar_zip_changed_apply_int(
+unsafe fn phar_zip_changed_apply_int(
     mut entry: *mut phar_entry_info,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -4798,7 +4798,7 @@ unsafe extern "C" fn phar_zip_changed_apply(
 ) -> ::core::ffi::c_int {
     return phar_zip_changed_apply_int((*zv).value.ptr as *mut phar_entry_info, arg);
 }
-unsafe extern "C" fn phar_zip_applysignature(
+unsafe fn phar_zip_applysignature(
     mut phar: *mut phar_archive_data,
     mut pass: *mut _phar_zip_pass,
 ) -> ::core::ffi::c_int {

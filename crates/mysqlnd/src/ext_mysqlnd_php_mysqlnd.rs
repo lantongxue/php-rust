@@ -1113,7 +1113,7 @@ unsafe extern "C" fn mysqlnd_minfo_dump_loaded_plugins(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) {
+unsafe fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) {
     let mut ht: *mut HashTable = mysqlnd_reverse_api_get_api_list();
     let mut ext: *mut MYSQLND_REVERSE_API = ::core::ptr::null_mut::<MYSQLND_REVERSE_API>();
     let mut __ht: *const HashTable = ht;

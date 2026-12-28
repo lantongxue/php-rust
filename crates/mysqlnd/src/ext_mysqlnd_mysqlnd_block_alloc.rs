@@ -50,7 +50,7 @@ pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as 
 use php_zend_helpers::zend_arena_create;
 
 #[inline(always)]
-unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
+unsafe fn zend_arena_destroy(mut arena: *mut zend_arena) {
     loop {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);

@@ -946,7 +946,7 @@ unsafe extern "C" fn pdo_dblib_stmt_dtor(
     _efree(S as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_dblib_stmt_next_rowset_no_cancel(
+unsafe fn pdo_dblib_stmt_next_rowset_no_cancel(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
@@ -1112,7 +1112,7 @@ unsafe extern "C" fn pdo_dblib_stmt_describe(
     (*col).maxlen = dbcollen((*H).link, colno + 1 as ::core::ffi::c_int) as size_t;
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_dblib_stmt_should_stringify_col(
+unsafe fn pdo_dblib_stmt_should_stringify_col(
     mut stmt: *mut pdo_stmt_t,
     mut coltype: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1153,7 +1153,7 @@ unsafe extern "C" fn pdo_dblib_stmt_should_stringify_col(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_dblib_stmt_stringify_col(
+unsafe fn pdo_dblib_stmt_stringify_col(
     mut coltype: ::core::ffi::c_int,
     mut data: LPBYTE,
     mut data_len: DBINT,

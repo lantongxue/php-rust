@@ -1006,7 +1006,7 @@ use php_zend_helpers::DBG_ERR_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-unsafe extern "C" fn php_mysqlnd_free_field_metadata(mut meta: *mut MYSQLND_FIELD) {
+unsafe fn php_mysqlnd_free_field_metadata(mut meta: *mut MYSQLND_FIELD) {
     if php_zend_type_core::ptr_is_present(meta.is_null()) {
         (*meta).root = ::core::ptr::null_mut::<::core::ffi::c_char>();
         (*meta).def = ::core::ptr::null_mut::<::core::ffi::c_char>();

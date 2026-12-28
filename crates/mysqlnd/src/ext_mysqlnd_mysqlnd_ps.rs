@@ -1314,7 +1314,7 @@ unsafe extern "C" fn mysqlnd_stmt_send_cursor_fetch_command(
     }
     return PASS;
 }
-unsafe extern "C" fn mysqlnd_stmt_check_state(mut stmt: *const MYSQLND_STMT_DATA) -> bool {
+unsafe fn mysqlnd_stmt_check_state(mut stmt: *const MYSQLND_STMT_DATA) -> bool {
     let mut conn: *const MYSQLND_CONN_DATA = (*stmt).conn;
     if (*stmt).state as ::core::ffi::c_uint
         != MYSQLND_STMT_WAITING_USE_OR_STORE as ::core::ffi::c_int as ::core::ffi::c_uint

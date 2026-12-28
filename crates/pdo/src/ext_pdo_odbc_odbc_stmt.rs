@@ -1055,7 +1055,7 @@ extern "C" fn pdo_odbc_ucs22utf8(
 ) -> ::core::ffi::c_int {
     return PDO_ODBC_CONV_NOT_REQUIRED as ::core::ffi::c_int;
 }
-unsafe extern "C" fn free_cols(mut stmt: *mut pdo_stmt_t, mut S: *mut pdo_odbc_stmt) {
+unsafe fn free_cols(mut stmt: *mut pdo_stmt_t, mut S: *mut pdo_odbc_stmt) {
     if php_zend_type_core::ptr_is_present((*S).cols.is_null()) {
         let mut i: ::core::ffi::c_int = 0;
         i = 0 as ::core::ffi::c_int;
@@ -1171,7 +1171,7 @@ unsafe extern "C" fn odbc_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c
     _efree(S as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_bind_param(
+unsafe fn odbc_bind_param(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,
 ) -> bool {

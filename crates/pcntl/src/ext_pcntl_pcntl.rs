@@ -967,7 +967,7 @@ pub const SYS_pidfd_open: ::core::ffi::c_int = __NR_pidfd_open;
 pub const SYS_waitid: ::core::ffi::c_int = __NR_waitid;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-unsafe extern "C" fn zend_atomic_bool_store_ex(
+unsafe fn zend_atomic_bool_store_ex(
     mut obj: *mut zend_atomic_bool,
     mut desired: bool,
 ) {
@@ -4198,7 +4198,7 @@ pub unsafe extern "C" fn zif_pcntl_signal_dispatch(
     pcntl_signal_dispatch();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_pcntl_set_user_signal_infos(
+unsafe fn php_pcntl_set_user_signal_infos(
     user_signals: *mut HashTable,
     set: *mut sigset_t,
     mut arg_num: size_t,
@@ -4862,7 +4862,7 @@ pub unsafe extern "C" fn zif_pcntl_sigtimedwait(
     (*__z_3).value.lval = signal_no as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn pcntl_siginfo_to_zval(
+unsafe fn pcntl_siginfo_to_zval(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut user_siginfo: *mut zval,
@@ -6720,7 +6720,7 @@ pub static mut ext_functions: [zend_function_entry; 30] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 30];
-unsafe extern "C" fn register_pcntl_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_pcntl_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"WNOHANG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -7770,7 +7770,7 @@ unsafe extern "C" fn register_pcntl_symbols(mut module_number: ::core::ffi::c_in
         module_number,
     );
 }
-unsafe extern "C" fn register_class_Pcntl_QosClass() -> *mut zend_class_entry {
+unsafe fn register_class_Pcntl_QosClass() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Pcntl\\QosClass\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,

@@ -1162,7 +1162,7 @@ unsafe extern "C" fn php_openssl_check_path_str_ex(
     );
 }
 #[inline]
-unsafe extern "C" fn php_openssl_check_path_str(
+unsafe fn php_openssl_check_path_str(
     mut file_path: *mut zend_string,
     mut real_path: *mut ::core::ffi::c_char,
     mut arg_num: uint32_t,
@@ -1233,7 +1233,7 @@ extern "C" fn ossl_check_X509_INFO_sk_type(
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_X509_INFO_freefunc_type(
+unsafe fn ossl_check_X509_INFO_freefunc_type(
     mut fr: sk_X509_INFO_freefunc,
 ) -> OPENSSL_sk_freefunc {
     return ::core::mem::transmute::<sk_X509_INFO_freefunc, OPENSSL_sk_freefunc>(fr);
@@ -4990,7 +4990,7 @@ pub unsafe extern "C" fn php_openssl_random_pseudo_bytes(
 }
 pub const MIN_KEY_LENGTH: ::core::ffi::c_int = 384 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_openssl_set_aead_flags(mut mode: *mut php_openssl_cipher_mode) {
+unsafe fn php_openssl_set_aead_flags(mut mode: *mut php_openssl_cipher_mode) {
     (*mode).is_aead = true_0 != 0;
     (*mode).aead_get_tag_flag = EVP_CTRL_AEAD_GET_TAG;
     (*mode).aead_set_tag_flag = EVP_CTRL_AEAD_SET_TAG;

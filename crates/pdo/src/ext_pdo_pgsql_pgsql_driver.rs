@@ -1197,7 +1197,7 @@ use php_zend_helpers::zend_string_release_ex;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_hash_index_add_ptr(
+unsafe fn zend_hash_index_add_ptr(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,
@@ -1229,7 +1229,7 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
     | PHP_STREAM_FREE_RELEASE_STREAM;
 pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
-unsafe extern "C" fn php_pollfd_for_ms(
+unsafe fn php_pollfd_for_ms(
     mut fd: php_socket_t,
     mut events: ::core::ffi::c_int,
     mut timeout: ::core::ffi::c_int,
@@ -1262,7 +1262,7 @@ unsafe extern "C" fn php_pdo_dbh_fetch_inner(
         .inner;
 }
 pub const InvalidOid: Oid = 0 as ::core::ffi::c_int as Oid;
-unsafe extern "C" fn _pdo_pgsql_trim_message(
+unsafe fn _pdo_pgsql_trim_message(
     mut message: *const ::core::ffi::c_char,
     mut persistent: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
@@ -1438,7 +1438,7 @@ unsafe extern "C" fn _pdo_pgsql_trim_message(
     *tmp.offset(i as isize) = '\0' as i32 as ::core::ffi::c_char;
     return tmp;
 }
-unsafe extern "C" fn _pdo_pgsql_escape_credentials(
+unsafe fn _pdo_pgsql_escape_credentials(
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut zend_string {
     if php_zend_type_core::ptr_is_present(str.is_null()) {
@@ -1507,7 +1507,7 @@ pub unsafe extern "C" fn _pdo_pgsql_error(
     }
     return errcode;
 }
-unsafe extern "C" fn pdo_pgsql_gc_active() -> bool {
+unsafe fn pdo_pgsql_gc_active() -> bool {
     let mut status: zend_gc_status = _zend_gc_status {
         active: false,
         gc_protected: false,
@@ -2376,7 +2376,7 @@ unsafe extern "C" fn pgsql_handle_in_transaction(mut dbh: *mut pdo_dbh_t) -> boo
     return PQtransactionStatus((*H).server) as ::core::ffi::c_uint
         > PQTRANS_IDLE as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn pdo_pgsql_transaction_cmd(
+unsafe fn pdo_pgsql_transaction_cmd(
     mut cmd: *const ::core::ffi::c_char,
     mut dbh: *mut pdo_dbh_t,
 ) -> bool {
@@ -2430,7 +2430,7 @@ unsafe extern "C" fn pgsql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
     }
     return php_zend_type_core::value_is_nonzero(ret);
 }
-unsafe extern "C" fn _pdo_pgsql_send_copy_data(
+unsafe fn _pdo_pgsql_send_copy_data(
     mut H: *mut pdo_pgsql_db_handle,
     mut line: *mut zval,
 ) -> bool {

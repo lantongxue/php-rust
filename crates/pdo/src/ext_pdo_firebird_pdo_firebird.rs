@@ -816,7 +816,7 @@ static mut class_Pdo_Firebird_methods: [zend_function_entry; 2] = [_zend_functio
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn register_class_Pdo_Firebird(
+unsafe fn register_class_Pdo_Firebird(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

@@ -445,7 +445,7 @@ pub type _phpdbg_btree_branch = php_zend_layout::PhpdbgBtreeBranch<phpdbg_btree_
 pub type phpdbg_btree_result = php_zend_layout::PhpdbgBtreeResult;
 pub type phpdbg_lexer_data = php_zend_layout::PhpdbgLexerData;
 #[inline]
-unsafe extern "C" fn phpdbg_command_name(
+unsafe fn phpdbg_command_name(
     mut command: *const phpdbg_command_t,
     mut buffer: *mut ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
@@ -2199,7 +2199,7 @@ pub unsafe extern "C" fn phpdbg_stack_resolve(
         return command
     };
 }
-unsafe extern "C" fn phpdbg_internal_stack_execute(
+unsafe fn phpdbg_internal_stack_execute(
     mut stack: *mut phpdbg_param_t,
     mut allow_async_unsafe: bool,
 ) -> ::core::ffi::c_int {

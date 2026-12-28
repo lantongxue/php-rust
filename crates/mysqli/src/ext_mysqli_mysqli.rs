@@ -4513,7 +4513,7 @@ static mut class_mysqli_sql_exception_methods: [zend_function_entry; 2] = [_zend
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"MYSQLI_READ_DEFAULT_GROUP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t).wrapping_sub(1 as size_t),
@@ -6478,7 +6478,7 @@ unsafe extern "C" fn register_mysqli_symbols(mut module_number: ::core::ffi::c_i
     *fresh43 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
-unsafe extern "C" fn register_class_mysqli_driver() -> *mut zend_class_entry {
+unsafe fn register_class_mysqli_driver() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -6726,7 +6726,7 @@ unsafe extern "C" fn register_class_mysqli_driver() -> *mut zend_class_entry {
     zend_string_release(property_report_mode_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
+unsafe fn register_class_mysqli() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -7641,7 +7641,7 @@ unsafe extern "C" fn register_class_mysqli() -> *mut zend_class_entry {
         as *mut zend_string;
     return class_entry;
 }
-unsafe extern "C" fn register_class_mysqli_result(
+unsafe fn register_class_mysqli_result(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -7918,7 +7918,7 @@ unsafe extern "C" fn register_class_mysqli_result(
     );
     return class_entry;
 }
-unsafe extern "C" fn register_class_mysqli_stmt() -> *mut zend_class_entry {
+unsafe fn register_class_mysqli_stmt() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -8310,7 +8310,7 @@ unsafe extern "C" fn register_class_mysqli_stmt() -> *mut zend_class_entry {
     zend_string_release(property_id_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_mysqli_warning() -> *mut zend_class_entry {
+unsafe fn register_class_mysqli_warning() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -8530,7 +8530,7 @@ unsafe extern "C" fn register_class_mysqli_warning() -> *mut zend_class_entry {
     zend_string_release(property_errno_name as *mut zend_string);
     return class_entry;
 }
-unsafe extern "C" fn register_class_mysqli_sql_exception(
+unsafe fn register_class_mysqli_sql_exception(
     mut class_entry_RuntimeException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

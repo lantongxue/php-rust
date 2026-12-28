@@ -2166,7 +2166,7 @@ pub unsafe extern "C" fn mysqlnd_auth_change_user(
     }
     return ret;
 }
-unsafe extern "C" fn php_mysqlnd_crypt(
+unsafe fn php_mysqlnd_crypt(
     mut buffer: *mut zend_uchar,
     mut s1: *const zend_uchar,
     mut s2: *const zend_uchar,
