@@ -316,12 +316,8 @@ extern "C" {
     fn php_info_print_table_start();
     fn php_info_print_table_end();
     fn php_header() -> bool;
-    static mut php_import_environment_variables: Option<
-        unsafe extern "C" fn(*mut zval) -> (),
-    >;
-    static mut php_load_environment_variables: Option<
-        unsafe extern "C" fn(*mut zval) -> (),
-    >;
+    static mut php_import_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()>;
+    static mut php_load_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()>;
     fn php_register_variable_safe(
         var: *const ::core::ffi::c_char,
         val: *const ::core::ffi::c_char,
@@ -347,9 +343,9 @@ extern "C" {
     );
     fn fcgi_init_request(
         listen_socket: ::core::ffi::c_int,
-        on_accept: Option<unsafe extern "C" fn() -> ()>,
-        on_read: Option<unsafe extern "C" fn() -> ()>,
-        on_close: Option<unsafe extern "C" fn() -> ()>,
+        on_accept: php_zend_layout::OptExternFn0<()>,
+        on_read: php_zend_layout::OptExternFn0<()>,
+        on_close: php_zend_layout::OptExternFn0<()>,
     ) -> *mut fcgi_request;
     fn fcgi_destroy_request(req: *mut fcgi_request);
     fn fcgi_accept_request(req: *mut fcgi_request) -> ::core::ffi::c_int;
@@ -425,13 +421,7 @@ extern "C" {
     fn fpm_php_limit_extensions(path: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn zlog_set_external_logger(
-        logger: Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *mut ::core::ffi::c_char,
-                size_t,
-            ) -> (),
-        >,
+        logger: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()>,
     );
     fn vzlog(
         function: *const ::core::ffi::c_char,
@@ -802,12 +792,8 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: Option<
-        unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub build_id_check: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char) -> ::core::ffi::c_int,
-    >,
+    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub build_id_check: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -1212,9 +1198,7 @@ static mut ext_functions: [zend_function_entry; 5] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 5];
-static mut php_php_import_environment_variables: Option<
-    unsafe extern "C" fn(*mut zval) -> (),
-> = None;
+static mut php_php_import_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()> = None;
 static mut parent: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 static mut request_body_fd: ::core::ffi::c_int = 0;
 static mut fpm_is_running: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1489,7 +1473,7 @@ unsafe extern "C" fn print_extensions() {
     zend_llist_apply(
         &raw mut sorted_exts,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_extension) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_extension, ()>,
             llist_apply_func_t,
         >(Some(print_extension_info)),
     );
@@ -5677,15 +5661,7 @@ unsafe extern "C" fn init_request_info() {
             true,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zval,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
                 zend_ini_parser_cb_t,
             >(
                 Some(
@@ -5758,15 +5734,7 @@ unsafe extern "C" fn init_request_info() {
             true,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zval,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
                 zend_ini_parser_cb_t,
             >(
                 Some(

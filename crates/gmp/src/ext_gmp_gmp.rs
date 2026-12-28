@@ -632,12 +632,8 @@ pub struct _gmp_object {
     pub num: mpz_t,
     pub std: zend_object,
 }
-pub type gmp_binary_op_t = Option<
-    unsafe extern "C" fn(mpz_ptr, mpz_srcptr, mpz_srcptr) -> (),
->;
-pub type gmp_binary_ui_op_t = Option<
-    unsafe extern "C" fn(mpz_ptr, mpz_srcptr, gmp_ulong) -> (),
->;
+pub type gmp_binary_op_t = php_zend_layout::OptExternFn3<mpz_ptr, mpz_srcptr, mpz_srcptr, ()>;
+pub type gmp_binary_ui_op_t = php_zend_layout::OptExternFn3<mpz_ptr, mpz_srcptr, gmp_ulong, ()>;
 pub type gmp_ulong = ::core::ffi::c_ulong;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
 pub type php_serialize_data_t = *mut php_serialize_data;
@@ -887,16 +883,16 @@ pub static mut gmp_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const gmp_globals as *mut zend_gmp_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_gmp_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_gmp_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_gmp,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_gmp_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_gmp_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_gmp,
@@ -1700,7 +1696,7 @@ unsafe extern "C" fn gmp_unserialize(
                     zend_std_get_properties(zobj),
                     (*zv).value.arr,
                     ::core::mem::transmute::<
-                        Option<unsafe extern "C" fn(*mut zval) -> ()>,
+                        php_zend_layout::OptExternFn1<*mut zval, ()>,
                         copy_ctor_func_t,
                     >(Some(zval_add_ref)),
                 );

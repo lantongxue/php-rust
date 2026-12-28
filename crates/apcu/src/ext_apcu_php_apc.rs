@@ -1236,7 +1236,7 @@ pub unsafe extern "C" fn zm_startup_apcu(
                 &raw mut apc_sma,
                 &raw mut apc_user_cache as *mut *mut ::core::ffi::c_void,
                 ::core::mem::transmute::<
-                    Option<unsafe extern "C" fn(*mut apc_cache_t, size_t) -> zend_bool>,
+                    php_zend_layout::OptExternFn2<*mut apc_cache_t, size_t, zend_bool>,
                     apc_sma_expunge_f,
                 >(
                     Some(
@@ -1259,14 +1259,7 @@ pub unsafe extern "C" fn zm_startup_apcu(
                 (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
                     .wrapping_sub(1 as size_t),
                 ::core::mem::transmute::<
-                    Option<
-                        unsafe extern "C" fn(
-                            *const ::core::ffi::c_char,
-                            apc_serialize_t,
-                            apc_unserialize_t,
-                            *mut ::core::ffi::c_void,
-                        ) -> ::core::ffi::c_int,
-                    >,
+                    php_zend_layout::OptExternFn4<*const ::core::ffi::c_char, apc_serialize_t, apc_unserialize_t, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
                     zend_long,
                 >(
                     Some(

@@ -967,14 +967,7 @@ pub struct _xmlDOMWrapCtxt {
     pub namespaceMap: *mut ::core::ffi::c_void,
     pub getNsForNodeFunc: xmlDOMWrapAcquireNsFunction,
 }
-pub type xmlDOMWrapAcquireNsFunction = Option<
-    unsafe extern "C" fn(
-        xmlDOMWrapCtxtPtr,
-        xmlNodePtr,
-        *const xmlChar,
-        *const xmlChar,
-    ) -> xmlNsPtr,
->;
+pub type xmlDOMWrapAcquireNsFunction = php_zend_layout::OptExternFn4<xmlDOMWrapCtxtPtr, xmlNodePtr, *const xmlChar, *const xmlChar, xmlNsPtr>;
 pub type xmlDOMWrapCtxtPtr = *mut xmlDOMWrapCtxt;
 pub type xmlDOMWrapCtxt = _xmlDOMWrapCtxt;
 pub type xmlValidCtxtPtr = *mut xmlValidCtxt;

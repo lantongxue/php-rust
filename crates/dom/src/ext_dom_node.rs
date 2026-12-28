@@ -853,13 +853,7 @@ pub type xmlXPathTypePtr = *mut xmlXPathType;
 pub type xmlXPathType = _xmlXPathType;
 pub type _xmlXPathType = php_xml_layout::Xmlxpathtype<xmlChar, xmlXPathConvertFunc>;
 pub type xmlXPathConvertFunc = php_zend_layout::XmlXPathConvertFunc<xmlXPathObjectPtr>;
-pub type xmlC14NIsVisibleCallback = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        xmlNodePtr,
-        xmlNodePtr,
-    ) -> ::core::ffi::c_int,
->;
+pub type xmlC14NIsVisibleCallback = php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, xmlNodePtr, xmlNodePtr, ::core::ffi::c_int>;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type libxml_doc_props = _libxml_doc_props;
 pub type php_libxml_cache_tag = php_xml_layout::PhpLibxmlCacheTag;
@@ -907,30 +901,11 @@ pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_dom_obj_map_handler {
-    pub length: Option<unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long>,
-    pub get_item: Option<
-        unsafe extern "C" fn(*mut dom_nnodemap_object, zend_long, *mut zval) -> (),
-    >,
-    pub get_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut dom_nnodemap_object,
-            *const zend_string,
-            *const ::core::ffi::c_char,
-        ) -> xmlNodePtr,
-    >,
-    pub has_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut dom_nnodemap_object,
-            *const zend_string,
-            *const ::core::ffi::c_char,
-        ) -> bool,
-    >,
-    pub collection_named_item_iter: Option<
-        unsafe extern "C" fn(
-            *mut dom_nnodemap_object,
-            *mut php_dom_obj_map_collection_iter,
-        ) -> (),
-    >,
+    pub length: php_zend_layout::OptExternFn1<*mut dom_nnodemap_object, zend_long>,
+    pub get_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
+    pub get_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
+    pub has_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
+    pub collection_named_item_iter: php_zend_layout::OptExternFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }

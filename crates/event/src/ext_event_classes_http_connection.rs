@@ -108,9 +108,7 @@ extern "C" {
     );
     fn evhttp_connection_set_closecb(
         evcon: *mut evhttp_connection,
-        _: Option<
-            unsafe extern "C" fn(*mut evhttp_connection, *mut ::core::ffi::c_void) -> (),
-        >,
+        _: php_zend_layout::OptExternFn2<*mut evhttp_connection, *mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     );
     fn evhttp_connection_get_peer(

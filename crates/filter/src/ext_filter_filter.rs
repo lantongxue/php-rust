@@ -328,16 +328,8 @@ extern "C" {
         charset: *mut ::core::ffi::c_char,
     ) -> zend_result;
     fn sapi_register_input_filter(
-        input_filter: Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *const ::core::ffi::c_char,
-                *mut *mut ::core::ffi::c_char,
-                size_t,
-                *mut size_t,
-            ) -> ::core::ffi::c_uint,
-        >,
-        input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
+        input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
+        input_filter_init: php_zend_layout::OptExternFn0<::core::ffi::c_uint>,
     ) -> ::core::ffi::c_int;
     fn php_register_variable_ex(
         var: *const ::core::ffi::c_char,
@@ -719,14 +711,7 @@ pub struct _zend_filter_globals {
 pub struct filter_list_entry {
     pub name: *const ::core::ffi::c_char,
     pub id: ::core::ffi::c_int,
-    pub function: Option<
-        unsafe extern "C" fn(
-            *mut zval,
-            zend_long,
-            *mut zval,
-            *mut ::core::ffi::c_char,
-        ) -> zend_result,
-    >,
+    pub function: php_zend_layout::OptExternFn4<*mut zval, zend_long, *mut zval, *mut ::core::ffi::c_char, zend_result>,
 }
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;

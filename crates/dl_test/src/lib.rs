@@ -991,8 +991,8 @@ pub static mut dl_test_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const dl_test_globals as *mut zend_dl_test_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_dl_test_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_dl_test_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_dl_test
@@ -1041,7 +1041,7 @@ static mut frameless_function_infos_dl_test_frameless: [zend_frameless_function_
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ()>,
+                php_zend_layout::OptExternFn2<*mut zval, *mut zval, ()>,
                 *mut ::core::ffi::c_void,
             >(
                 Some(

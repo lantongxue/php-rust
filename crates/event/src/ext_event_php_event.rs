@@ -203,9 +203,7 @@ extern "C" {
     fn evhttp_connection_free(evcon: *mut evhttp_connection);
     fn evhttp_connection_set_closecb(
         evcon: *mut evhttp_connection,
-        _: Option<
-            unsafe extern "C" fn(*mut evhttp_connection, *mut ::core::ffi::c_void) -> (),
-        >,
+        _: php_zend_layout::OptExternFn2<*mut evhttp_connection, *mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     );
     fn CONF_modules_unload(all: ::core::ffi::c_int);
@@ -1126,10 +1124,8 @@ pub const EVENT_BASE_FLAG_NO_CACHE_TIME: event_base_config_flag = 8;
 pub const EVENT_BASE_FLAG_STARTUP_IOCP: event_base_config_flag = 4;
 pub const EVENT_BASE_FLAG_IGNORE_ENV: event_base_config_flag = 2;
 pub const EVENT_BASE_FLAG_NOLOCK: event_base_config_flag = 1;
-pub type event_log_cb = Option<
-    unsafe extern "C" fn(::core::ffi::c_int, *const ::core::ffi::c_char) -> (),
->;
-pub type event_fatal_cb = Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;
+pub type event_log_cb = php_zend_layout::OptExternFn2<::core::ffi::c_int, *const ::core::ffi::c_char, ()>;
+pub type event_fatal_cb = php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>;
 pub type bufferevent_options = ::core::ffi::c_uint;
 pub const BEV_OPT_UNLOCK_CALLBACKS: bufferevent_options = 8;
 pub const BEV_OPT_DEFER_CALLBACKS: bufferevent_options = 4;

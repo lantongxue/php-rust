@@ -1990,12 +1990,8 @@ pub struct dom_prop_handler {
     pub read_func: dom_read_t,
     pub write_func: dom_write_t,
 }
-pub type dom_write_t = Option<
-    unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
->;
-pub type dom_read_t = Option<
-    unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
->;
+pub type dom_write_t = php_zend_layout::OptExternFn2<*mut dom_object, *mut zval, zend_result>;
+pub type dom_read_t = php_zend_layout::OptExternFn2<*mut dom_object, *mut zval, zend_result>;
 pub type dom_token_list_object = php_zend_layout::DomTokenListObject<HashTable, php_libxml_cache_tag, dom_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2014,30 +2010,11 @@ pub const PHP_DOM_REG_FUNC_MODE_NONE: php_dom_register_functions_mode = 0;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_dom_obj_map_handler {
-    pub length: Option<unsafe extern "C" fn(*mut dom_nnodemap_object) -> zend_long>,
-    pub get_item: Option<
-        unsafe extern "C" fn(*mut dom_nnodemap_object, zend_long, *mut zval) -> (),
-    >,
-    pub get_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut dom_nnodemap_object,
-            *const zend_string,
-            *const ::core::ffi::c_char,
-        ) -> xmlNodePtr,
-    >,
-    pub has_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut dom_nnodemap_object,
-            *const zend_string,
-            *const ::core::ffi::c_char,
-        ) -> bool,
-    >,
-    pub collection_named_item_iter: Option<
-        unsafe extern "C" fn(
-            *mut dom_nnodemap_object,
-            *mut php_dom_obj_map_collection_iter,
-        ) -> (),
-    >,
+    pub length: php_zend_layout::OptExternFn1<*mut dom_nnodemap_object, zend_long>,
+    pub get_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
+    pub get_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
+    pub has_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
+    pub collection_named_item_iter: php_zend_layout::OptExternFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }
@@ -4578,8 +4555,8 @@ pub static mut dom_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const dom_globals as *mut zend_dom_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_dom_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_dom_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_dom,

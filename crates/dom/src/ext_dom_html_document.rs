@@ -1096,13 +1096,7 @@ pub struct dom_character_encoding_data {
     pub encoding_data: *const lxb_encoding_data_t,
     pub bom_shift: size_t,
 }
-pub type dom_write_output = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        *const ::core::ffi::c_char,
-        size_t,
-    ) -> zend_result,
->;
+pub type dom_write_output = php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, size_t, zend_result>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct dom_output_ctx {
@@ -3668,7 +3662,7 @@ pub unsafe extern "C" fn dom_html_document_encoding_write(
 }
 unsafe extern "C" fn dom_html_document_element_read_raw(
     mut docp: *const xmlDoc,
-    mut accept: Option<unsafe extern "C" fn(*const xmlChar) -> bool>,
+    mut accept: php_zend_layout::OptExternFn1<*const xmlChar, bool>,
 ) -> xmlNodePtr {
     let mut root: *const xmlNode = xmlDocGetRootElement(docp) as *const xmlNode;
     if php_zend_type_core::ptr_is_absent(root.is_null())
@@ -3700,7 +3694,7 @@ unsafe extern "C" fn dom_html_document_element_read_raw(
 pub unsafe extern "C" fn dom_html_document_element_read_helper(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
-    mut accept: Option<unsafe extern "C" fn(*const xmlChar) -> bool>,
+    mut accept: php_zend_layout::OptExternFn1<*const xmlChar, bool>,
 ) -> zend_result {
     let mut docp: *const xmlDoc = dom_object_get_node(obj) as *const xmlDoc;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {

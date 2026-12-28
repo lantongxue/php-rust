@@ -562,16 +562,8 @@ pub struct bz_stream {
     pub total_out_lo32: ::core::ffi::c_uint,
     pub total_out_hi32: ::core::ffi::c_uint,
     pub state: *mut ::core::ffi::c_void,
-    pub bzalloc: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub bzfree: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
-    >,
+    pub bzalloc: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_void>,
+    pub bzfree: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
     pub opaque: *mut ::core::ffi::c_void,
 }
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;

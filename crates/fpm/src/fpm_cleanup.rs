@@ -30,9 +30,7 @@ pub struct fpm_array_s {
 #[repr(C)]
 pub struct cleanup_s {
     pub type_0: ::core::ffi::c_int,
-    pub cleanup: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> (),
-    >,
+    pub cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     pub arg: *mut ::core::ffi::c_void,
 }
 static mut cleanups: fpm_array_s = fpm_array_s {
@@ -44,9 +42,7 @@ static mut cleanups: fpm_array_s = fpm_array_s {
 #[no_mangle]
 pub unsafe extern "C" fn fpm_cleanup_add(
     mut type_0: ::core::ffi::c_int,
-    mut cleanup: Option<
-        unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> (),
-    >,
+    mut cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     let mut c: *mut cleanup_s = ::core::ptr::null_mut::<cleanup_s>();

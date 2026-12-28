@@ -153,12 +153,7 @@ extern "C" {
     fn zend_llist_del_element(
         l: *mut zend_llist,
         element: *mut ::core::ffi::c_void,
-        compare: Option<
-            unsafe extern "C" fn(
-                *mut ::core::ffi::c_void,
-                *mut ::core::ffi::c_void,
-            ) -> ::core::ffi::c_int,
-        >,
+        compare: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
     fn zend_llist_clean(l: *mut zend_llist);
     fn zend_llist_count(l: *mut zend_llist) -> size_t;
@@ -1228,13 +1223,8 @@ pub unsafe extern "C" fn zif_curl_multi_remove_handle(
             &raw mut (*mh).easyh,
             z_ch as *mut ::core::ffi::c_void,
             ::core::mem::transmute::<
-                Option<unsafe extern "C" fn(*mut zval, *mut zval) -> ::core::ffi::c_int>,
-                Option<
-                    unsafe extern "C" fn(
-                        *mut ::core::ffi::c_void,
-                        *mut ::core::ffi::c_void,
-                    ) -> ::core::ffi::c_int,
-                >,
+                php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
+                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
             >(
                 Some(
                     curl_compare_objects

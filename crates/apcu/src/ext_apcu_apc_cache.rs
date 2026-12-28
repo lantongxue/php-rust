@@ -166,13 +166,8 @@ extern "C" {
     fn scandir(
         __dir: *const ::core::ffi::c_char,
         __namelist: *mut *mut *mut dirent,
-        __selector: Option<unsafe extern "C" fn(*const dirent) -> ::core::ffi::c_int>,
-        __cmp: Option<
-            unsafe extern "C" fn(
-                *mut *const dirent,
-                *mut *const dirent,
-            ) -> ::core::ffi::c_int,
-        >,
+        __selector: php_zend_layout::OptExternFn1<*const dirent, ::core::ffi::c_int>,
+        __cmp: php_zend_layout::OptExternFn2<*mut *const dirent, *mut *const dirent, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn alphasort(
         __e1: *mut *const dirent,
@@ -516,13 +511,7 @@ pub type _apc_cache_header_t = php_zend_layout::ApcCacheHeader<apc_lock_t, time_
 pub type apc_cache_slam_key_t = php_zend_layout::ApcCacheSlamKey<time_t, pid_t>;
 pub type apc_cache_entry_t = php_zend_layout::ApcCacheEntry<zend_string, zval, uintptr_t, time_t>;
 pub type apc_cache_t = _apc_cache_t;
-pub type apc_cache_updater_t = Option<
-    unsafe extern "C" fn(
-        *mut apc_cache_t,
-        *mut apc_cache_entry_t,
-        *mut ::core::ffi::c_void,
-    ) -> zend_bool,
->;
+pub type apc_cache_updater_t = php_zend_layout::OptExternFn3<*mut apc_cache_t, *mut apc_cache_entry_t, *mut ::core::ffi::c_void, zend_bool>;
 pub type apc_cache_atomic_updater_t = php_zend_layout::ApcCacheAtomicUpdaterT<apc_cache_t, zend_bool>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -9702,13 +9691,7 @@ pub unsafe extern "C" fn apc_cache_default_expunge(
                 (*cache).sma,
                 cache as *mut ::core::ffi::c_void,
                 ::core::mem::transmute::<
-                    Option<
-                        unsafe extern "C" fn(
-                            *mut apc_cache_t,
-                            *mut apc_cache_entry_t,
-                            *mut apc_cache_entry_t,
-                        ) -> zend_bool,
-                    >,
+                    php_zend_layout::OptExternFn3<*mut apc_cache_t, *mut apc_cache_entry_t, *mut apc_cache_entry_t, zend_bool>,
                     apc_sma_move_f,
                 >(
                     Some(

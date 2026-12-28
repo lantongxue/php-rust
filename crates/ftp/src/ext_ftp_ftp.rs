@@ -258,9 +258,7 @@ extern "C" {
     fn SSL_CTX_set_options(ctx: *mut SSL_CTX, op: uint64_t) -> uint64_t;
     fn SSL_CTX_sess_set_new_cb(
         ctx: *mut SSL_CTX,
-        new_session_cb: Option<
-            unsafe extern "C" fn(*mut ssl_st, *mut SSL_SESSION) -> ::core::ffi::c_int,
-        >,
+        new_session_cb: php_zend_layout::OptExternFn2<*mut ssl_st, *mut SSL_SESSION, ::core::ffi::c_int>,
     );
     fn SSL_CTX_new(meth: *const SSL_METHOD) -> *mut SSL_CTX;
     fn SSL_CTX_free(_: *mut SSL_CTX);

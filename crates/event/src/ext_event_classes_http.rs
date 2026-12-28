@@ -63,26 +63,17 @@ extern "C" {
     fn evhttp_set_cb(
         http: *mut evhttp,
         path: *const ::core::ffi::c_char,
-        cb: Option<
-            unsafe extern "C" fn(*mut evhttp_request, *mut ::core::ffi::c_void) -> (),
-        >,
+        cb: php_zend_layout::OptExternFn2<*mut evhttp_request, *mut ::core::ffi::c_void, ()>,
         cb_arg: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn evhttp_set_gencb(
         http: *mut evhttp,
-        cb: Option<
-            unsafe extern "C" fn(*mut evhttp_request, *mut ::core::ffi::c_void) -> (),
-        >,
+        cb: php_zend_layout::OptExternFn2<*mut evhttp_request, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,
     );
     fn evhttp_set_bevcb(
         http: *mut evhttp,
-        cb: Option<
-            unsafe extern "C" fn(
-                *mut event_base,
-                *mut ::core::ffi::c_void,
-            ) -> *mut bufferevent,
-        >,
+        cb: php_zend_layout::OptExternFn2<*mut event_base, *mut ::core::ffi::c_void, *mut bufferevent>,
         arg: *mut ::core::ffi::c_void,
     );
     fn evhttp_add_server_alias(

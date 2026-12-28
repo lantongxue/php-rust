@@ -516,23 +516,8 @@ pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attr
 pub type zend_attribute = _zend_attribute;
 pub type EnchantBroker = str_enchant_broker;
 pub type EnchantDict = str_enchant_dict;
-pub type EnchantBrokerDescribeFn = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        *const ::core::ffi::c_char,
-        *const ::core::ffi::c_char,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
-pub type EnchantDictDescribeFn = Option<
-    unsafe extern "C" fn(
-        *const ::core::ffi::c_char,
-        *const ::core::ffi::c_char,
-        *const ::core::ffi::c_char,
-        *const ::core::ffi::c_char,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type EnchantBrokerDescribeFn = php_zend_layout::OptExternFn4<*const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_void, ()>;
+pub type EnchantDictDescribeFn = php_zend_layout::OptExternFn5<*const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_void, ()>;
 pub type enchant_dict = _dict_struct;
 #[derive(Copy, Clone)]
 #[repr(C)]

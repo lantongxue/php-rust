@@ -1325,12 +1325,7 @@ pub struct gdImageStruct {
     pub interpolation_id: gdInterpolationMethod,
     pub interpolation: interpolation_method,
 }
-pub type interpolation_method = Option<
-    unsafe extern "C" fn(
-        ::core::ffi::c_double,
-        ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double,
->;
+pub type interpolation_method = php_zend_layout::OptExternFn2<::core::ffi::c_double, ::core::ffi::c_double, ::core::ffi::c_double>;
 pub type gdInterpolationMethod = ::core::ffi::c_uint;
 pub const GD_METHOD_COUNT: gdInterpolationMethod = 30;
 pub const GD_WELSH: gdInterpolationMethod = 30;
@@ -1353,9 +1348,7 @@ pub struct gdRect {
     pub width: ::core::ffi::c_int,
     pub height: ::core::ffi::c_int,
 }
-pub type image_filter = Option<
-    unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
->;
+pub type image_filter = php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct gdFTStringExtra {
@@ -1378,27 +1371,13 @@ pub struct gdPoint {
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct gdIOCtx {
-    pub getC: Option<unsafe extern "C" fn(gdIOCtxPtr) -> ::core::ffi::c_int>,
-    pub getBuf: Option<
-        unsafe extern "C" fn(
-            gdIOCtxPtr,
-            *mut ::core::ffi::c_void,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub putC: Option<unsafe extern "C" fn(gdIOCtxPtr, ::core::ffi::c_int) -> ()>,
-    pub putBuf: Option<
-        unsafe extern "C" fn(
-            gdIOCtxPtr,
-            *const ::core::ffi::c_void,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub seek: Option<
-        unsafe extern "C" fn(gdIOCtxPtr, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub tell: Option<unsafe extern "C" fn(gdIOCtxPtr) -> ::core::ffi::c_long>,
-    pub gd_free: Option<unsafe extern "C" fn(gdIOCtxPtr) -> ()>,
+    pub getC: php_zend_layout::OptExternFn1<gdIOCtxPtr, ::core::ffi::c_int>,
+    pub getBuf: php_zend_layout::OptExternFn3<gdIOCtxPtr, *mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub putC: php_zend_layout::OptExternFn2<gdIOCtxPtr, ::core::ffi::c_int, ()>,
+    pub putBuf: php_zend_layout::OptExternFn3<gdIOCtxPtr, *const ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub seek: php_zend_layout::OptExternFn2<gdIOCtxPtr, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub tell: php_zend_layout::OptExternFn1<gdIOCtxPtr, ::core::ffi::c_long>,
+    pub gd_free: php_zend_layout::OptExternFn1<gdIOCtxPtr, ()>,
     pub data: *mut ::core::ffi::c_void,
 }
 pub type gdIOCtxPtr = *mut gdIOCtx;
@@ -6832,7 +6811,7 @@ unsafe extern "C" fn _php_image_type(mut data: *mut zend_string) -> ::core::ffi:
 unsafe extern "C" fn _php_image_create_from_string(
     mut data: *mut zend_string,
     mut tn: *const ::core::ffi::c_char,
-    mut ioctx_func_p: Option<unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr>,
+    mut ioctx_func_p: php_zend_layout::OptExternFn1<gdIOCtxPtr, gdImagePtr>,
 ) -> gdImagePtr {
     let mut im: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     let mut io_ctx: *mut gdIOCtx = ::core::ptr::null_mut::<gdIOCtx>();
@@ -7053,8 +7032,8 @@ unsafe extern "C" fn _php_image_create_from(
     mut return_value: *mut zval,
     mut image_type: ::core::ffi::c_int,
     mut tn: *const ::core::ffi::c_char,
-    mut func_p: Option<unsafe extern "C" fn(*mut FILE) -> gdImagePtr>,
-    mut ioctx_func_p: Option<unsafe extern "C" fn(gdIOCtxPtr) -> gdImagePtr>,
+    mut func_p: php_zend_layout::OptExternFn1<*mut FILE, gdImagePtr>,
+    mut ioctx_func_p: php_zend_layout::OptExternFn1<gdIOCtxPtr, gdImagePtr>,
 ) {
     let mut current_block: u64;
     let mut file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

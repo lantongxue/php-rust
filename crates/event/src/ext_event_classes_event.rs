@@ -259,13 +259,7 @@ pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_funct
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type zend_bool = bool;
 pub type php_socket_t = ::core::ffi::c_int;
-pub type event_callback_fn = Option<
-    unsafe extern "C" fn(
-        ::core::ffi::c_int,
-        ::core::ffi::c_short,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type event_callback_fn = php_zend_layout::OptExternFn3<::core::ffi::c_int, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>;
 pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_callback_t = _php_event_callback_t;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;

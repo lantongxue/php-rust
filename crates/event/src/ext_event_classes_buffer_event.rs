@@ -414,16 +414,8 @@ pub type sockaddr_storage = php_zend_layout::SockaddrStorage<sa_family_t>;
 pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type zend_bool = bool;
 pub type php_socket_t = ::core::ffi::c_int;
-pub type bufferevent_data_cb = Option<
-    unsafe extern "C" fn(*mut bufferevent, *mut ::core::ffi::c_void) -> (),
->;
-pub type bufferevent_event_cb = Option<
-    unsafe extern "C" fn(
-        *mut bufferevent,
-        ::core::ffi::c_short,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type bufferevent_data_cb = php_zend_layout::OptExternFn2<*mut bufferevent, *mut ::core::ffi::c_void, ()>;
+pub type bufferevent_event_cb = php_zend_layout::OptExternFn3<*mut bufferevent, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>;
 pub type bufferevent_options = ::core::ffi::c_uint;
 pub const BEV_OPT_UNLOCK_CALLBACKS: bufferevent_options = 8;
 pub const BEV_OPT_DEFER_CALLBACKS: bufferevent_options = 4;

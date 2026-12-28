@@ -146,12 +146,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: Option<
-            unsafe extern "C" fn(
-                *const ::core::ffi::c_char,
-                ::core::ffi::c_int,
-            ) -> ::core::ffi::c_int,
-        >,
+        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
@@ -167,9 +162,7 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     fn fpm_cleanup_add(
         type_0: ::core::ffi::c_int,
-        cleanup: Option<
-            unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> (),
-        >,
+        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn fpm_sockets_domain_from_address(
@@ -484,13 +477,7 @@ pub type fpm_worker_pool_config_s = php_zend_layout::FpmWorkerPoolConfigS<key_va
 #[repr(C)]
 pub struct ini_value_parser_s {
     pub name: *mut ::core::ffi::c_char,
-    pub parser: Option<
-        unsafe extern "C" fn(
-            *mut zval,
-            *mut *mut ::core::ffi::c_void,
-            intptr_t,
-        ) -> *mut ::core::ffi::c_char,
-    >,
+    pub parser: php_zend_layout::OptExternFn3<*mut zval, *mut *mut ::core::ffi::c_void, intptr_t, *mut ::core::ffi::c_char>,
     pub offset: intptr_t,
 }
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
@@ -3923,15 +3910,7 @@ unsafe extern "C" fn fpm_conf_load_ini_file(
             true,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        *mut zval,
-                        *mut zval,
-                        *mut zval,
-                        ::core::ffi::c_int,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
                 zend_ini_parser_cb_t,
             >(
                 Some(

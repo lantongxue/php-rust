@@ -313,13 +313,7 @@ unsafe extern "C" fn apc_rehandle_signal(
                 Some(
                         ::core::mem::transmute::<
                             *mut ::core::ffi::c_void,
-                            Option<
-                                unsafe extern "C" fn(
-                                    ::core::ffi::c_int,
-                                    *mut siginfo_t,
-                                    *mut ::core::ffi::c_void,
-                                ) -> (),
-                            >,
+                            php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                         >(p_sig.handler)
                             .expect("non-null function pointer"),
                     )
@@ -328,7 +322,7 @@ unsafe extern "C" fn apc_rehandle_signal(
                 Some(
                         ::core::mem::transmute::<
                             *mut ::core::ffi::c_void,
-                            Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>,
+                            php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
                         >(p_sig.handler)
                             .expect("non-null function pointer"),
                     )
@@ -340,13 +334,7 @@ unsafe extern "C" fn apc_rehandle_signal(
 }
 unsafe extern "C" fn apc_register_signal(
     mut signo: ::core::ffi::c_int,
-    mut handler: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut siginfo_t,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
+    mut handler: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
 ) -> ::core::ffi::c_int {
     let mut sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_25 {
@@ -369,13 +357,7 @@ unsafe extern "C" fn apc_register_signal(
             *mut ::core::ffi::c_void,
         >(sa.__sigaction_handler.sa_handler)
             == ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut siginfo_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                 *mut ::core::ffi::c_void,
             >(handler)
         {
@@ -567,13 +549,7 @@ unsafe extern "C" fn apc_register_signal(
             __sighandler_t,
         >(
             ::core::mem::transmute::<
-                Option<
-                    unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        *mut siginfo_t,
-                        *mut ::core::ffi::c_void,
-                    ) -> (),
-                >,
+                php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                 *mut ::core::ffi::c_void,
             >(handler),
         );

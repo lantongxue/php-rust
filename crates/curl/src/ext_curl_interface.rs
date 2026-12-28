@@ -984,24 +984,9 @@ pub struct curl_slist {
     pub data: *mut ::core::ffi::c_char,
     pub next: *mut curl_slist,
 }
-pub type curl_seek_callback = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_void,
-        curl_off_t,
-        ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int,
->;
-pub type curl_read_callback = Option<
-    unsafe extern "C" fn(
-        *mut ::core::ffi::c_char,
-        size_t,
-        size_t,
-        *mut ::core::ffi::c_void,
-    ) -> size_t,
->;
-pub type curl_free_callback = Option<
-    unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
->;
+pub type curl_seek_callback = php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, curl_off_t, ::core::ffi::c_int, ::core::ffi::c_int>;
+pub type curl_read_callback = php_zend_layout::OptExternFn4<*mut ::core::ffi::c_char, size_t, size_t, *mut ::core::ffi::c_void, size_t>;
+pub type curl_free_callback = php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>;
 pub type curl_infotype = ::core::ffi::c_uint;
 pub const CURLINFO_END: curl_infotype = 7;
 pub const CURLINFO_SSL_DATA_OUT: curl_infotype = 6;
@@ -2449,8 +2434,8 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const curl_globals as *mut zend_curl_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_curl_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_curl_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_curl
@@ -2458,8 +2443,8 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zend_curl_globals) -> ()>,
-            Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zend_curl_globals, ()>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_curl
@@ -4205,7 +4190,7 @@ pub unsafe extern "C" fn init_curl_handle(mut ch: *mut php_curl) {
         &raw mut (*(*ch).to_free).post,
         ::core::mem::size_of::<*mut curl_httppost>() as size_t,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_void, ()>,
             llist_dtor_func_t,
         >(
             Some(
@@ -4219,7 +4204,7 @@ pub unsafe extern "C" fn init_curl_handle(mut ch: *mut php_curl) {
         &raw mut (*(*ch).to_free).stream,
         ::core::mem::size_of::<*mut mime_data_cb_arg>() as size_t,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> ()>,
+            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_void, ()>,
             llist_dtor_func_t,
         >(
             Some(

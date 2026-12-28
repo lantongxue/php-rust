@@ -100,9 +100,7 @@ extern "C" {
     );
     fn fpm_cleanup_add(
         type_0: ::core::ffi::c_int,
-        cleanup: Option<
-            unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> (),
-        >,
+        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zlog_ex(

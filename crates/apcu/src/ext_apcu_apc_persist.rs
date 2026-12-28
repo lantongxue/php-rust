@@ -1115,7 +1115,7 @@ pub unsafe extern "C" fn apc_persist(
         sma,
         ctxt.size,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut apc_cache_entry_t) -> ()>,
+            php_zend_layout::OptExternFn1<*mut apc_cache_entry_t, ()>,
             apc_sma_malloc_init_f,
         >(
             Some(

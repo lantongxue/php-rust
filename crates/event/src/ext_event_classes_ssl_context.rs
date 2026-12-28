@@ -1065,7 +1065,7 @@ pub unsafe extern "C" fn zim_EventSslContext___construct(
         (*ectx).ht,
         ht_options,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(*mut zval) -> ()>,
+            php_zend_layout::OptExternFn1<*mut zval, ()>,
             copy_ctor_func_t,
         >(Some(zval_add_ref)),
     );

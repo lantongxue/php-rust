@@ -19,9 +19,7 @@ extern "C" {
     fn fpm_scoreboard_free(wp: *mut fpm_worker_pool_s);
     fn fpm_cleanup_add(
         type_0: ::core::ffi::c_int,
-        cleanup: Option<
-            unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> (),
-        >,
+        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn fpm_unix_free_socket_permissions(
@@ -73,7 +71,7 @@ pub struct fpm_child_s {
     pub shm_slot_i: ::core::ffi::c_int,
     pub fd_stdout: ::core::ffi::c_int,
     pub fd_stderr: ::core::ffi::c_int,
-    pub tracer: Option<unsafe extern "C" fn(*mut fpm_child_s) -> ()>,
+    pub tracer: php_zend_layout::OptExternFn1<*mut fpm_child_s, ()>,
     pub slow_logged: timeval,
     pub idle_kill: bool,
     pub postponed_free: bool,
