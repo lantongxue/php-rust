@@ -11,6 +11,7 @@
 //! (`php_c2rust_ext::ext_calendar_*`) keep working and main-line
 //! merges stay small.
 
+pub mod calendar_core;
 pub mod ext_calendar_calendar;
 pub mod ext_calendar_cal_unix;
 pub mod ext_calendar_dow;

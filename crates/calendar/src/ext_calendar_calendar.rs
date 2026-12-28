@@ -924,8 +924,7 @@ pub unsafe extern "C" fn zif_cal_from_jd(
             return_value,
             b"abbrevmonth\0" as *const u8 as *const ::core::ffi::c_char,
             if year > 0 as ::core::ffi::c_int {
-                *if monthsPerYear[((year - 1 as ::core::ffi::c_int)
-                    % 19 as ::core::ffi::c_int) as usize] == 13 as ::core::ffi::c_int
+                *if crate::calendar_core::jewish_leap(year, &monthsPerYear)
                 {
                     &raw const JewishMonthNameLeap as *const *const ::core::ffi::c_char
                 } else {
@@ -940,8 +939,7 @@ pub unsafe extern "C" fn zif_cal_from_jd(
             return_value,
             b"monthname\0" as *const u8 as *const ::core::ffi::c_char,
             if year > 0 as ::core::ffi::c_int {
-                *if monthsPerYear[((year - 1 as ::core::ffi::c_int)
-                    % 19 as ::core::ffi::c_int) as usize] == 13 as ::core::ffi::c_int
+                *if crate::calendar_core::jewish_leap(year, &monthsPerYear)
                 {
                     &raw const JewishMonthNameLeap as *const *const ::core::ffi::c_char
                 } else {
@@ -1131,8 +1129,7 @@ pub unsafe extern "C" fn zif_jdtojewish(
             0 as size_t,
             b"%s %s %s\0" as *const u8 as *const ::core::ffi::c_char,
             day_text.as_ptr(),
-            *if monthsPerYear[((year - 1 as ::core::ffi::c_int)
-                % 19 as ::core::ffi::c_int) as usize] == 13 as ::core::ffi::c_int
+            *if crate::calendar_core::jewish_leap(year, &monthsPerYear)
             {
                 &raw const JewishMonthHebNameLeap as *const *const ::core::ffi::c_char
             } else {
@@ -1263,7 +1260,7 @@ pub unsafe extern "C" fn zif_jddayofweek(
     day = i32::from(day_of_week(julday));
     daynamel = DayNameLong[day as usize];
     daynames = DayNameShort[day as usize];
-    match mode {
+    match crate::calendar_core::dow_mode(mode) {
         1 => {
             let mut _s: *const ::core::ffi::c_char = daynamel;
             let mut __z: *mut zval = return_value;
@@ -1318,7 +1315,7 @@ pub unsafe extern "C" fn zif_jdmonthname(
     {
         return;
     }
-    match mode {
+    match crate::calendar_core::month_mode(mode) {
         1 => {
             (year, month, day) = sdn_to_gregorian(julday).unwrap_or_default();
             monthname = MonthNameLong[month as usize];
@@ -1334,8 +1331,7 @@ pub unsafe extern "C" fn zif_jdmonthname(
         4 => {
             (year, month, day) = sdn_to_hebrew(julday).unwrap_or_default();
             monthname = if year > 0 as ::core::ffi::c_int {
-                *if monthsPerYear[((year - 1 as ::core::ffi::c_int)
-                    % 19 as ::core::ffi::c_int) as usize] == 13 as ::core::ffi::c_int
+                *if crate::calendar_core::jewish_leap(year, &monthsPerYear)
                 {
                     &raw const JewishMonthNameLeap as *const *const ::core::ffi::c_char
                 } else {
