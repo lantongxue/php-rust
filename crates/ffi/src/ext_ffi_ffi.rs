@@ -765,15 +765,7 @@ pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
-pub type zend_ini_parser_cb_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut zval,
-        *mut zval,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type zend_ini_parser_cb_t = php_zend_layout::ZendIniParserCbT<zval>;
 pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zend_array, HashTable, _zend_execute_data, zend_class_entry, zend_object, zend_op, _zend_module_entry, zend_ini_entry, zend_string, zend_error_info, zend_fiber_context, zend_fiber, zend_function, zend_strtod_bigint>;
 pub type zend_call_stack = _zend_call_stack;
 pub type _zend_call_stack = php_zend_layout::ZendCallStack;
@@ -800,10 +792,8 @@ pub const ZEND_FIBER_STATUS_SUSPENDED: zend_fiber_status = 2;
 pub const ZEND_FIBER_STATUS_RUNNING: zend_fiber_status = 1;
 pub const ZEND_FIBER_STATUS_INIT: zend_fiber_status = 0;
 pub type zend_fiber_stack = _zend_fiber_stack;
-pub type zend_fiber_clean = Option<unsafe extern "C" fn(*mut zend_fiber_context) -> ()>;
-pub type zend_fiber_coroutine = Option<
-    unsafe extern "C" fn(*mut zend_fiber_transfer) -> (),
->;
+pub type zend_fiber_clean = php_zend_layout::ZendFiberClean<zend_fiber_context>;
+pub type zend_fiber_coroutine = php_zend_layout::ZendFiberCoroutine<zend_fiber_transfer>;
 pub type zend_fiber_transfer = _zend_fiber_transfer;
 pub type _zend_fiber_transfer = php_zend_layout::ZendFiberTransfer<zval, zend_fiber_context>;
 pub type zend_objects_store = _zend_objects_store;

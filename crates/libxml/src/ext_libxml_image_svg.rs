@@ -357,7 +357,7 @@ pub type xmlInputReadCallback = Option<
     ) -> ::core::ffi::c_int,
 >;
 pub type xmlChar = ::core::ffi::c_uchar;
-pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
+pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub const XML_READER_TYPE_ELEMENT: C2RustUnnamed_16 = 1;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const XML_PARSE_BIG_LINES: C2RustUnnamed_15 = 4194304;

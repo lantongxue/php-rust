@@ -181,16 +181,8 @@ pub struct lxb_html_tree {
     pub status: lxb_status_t,
     pub ref_count: size_t,
 }
-pub type lxb_html_tree_append_attr_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tree_t,
-        *mut lxb_dom_attr_t,
-        *mut ::core::ffi::c_void,
-    ) -> lxb_status_t,
->;
-pub type lxb_html_tree_insertion_mode_f = Option<
-    unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_html_token_t) -> bool,
->;
+pub type lxb_html_tree_append_attr_f = php_zend_layout::LxbHtmlTreeAppendAttrF<lxb_html_tree_t, lxb_dom_attr_t, lxb_status_t>;
+pub type lxb_html_tree_insertion_mode_f = php_zend_layout::LxbHtmlTreeInsertionModeF<lxb_html_tree_t, lxb_html_token_t>;
 pub type lxb_html_token_t = php_lexbor_layout::LxbHtmlToken<lxb_html_token_attr_t>;
 pub type lxb_html_token_type_t = ::core::ffi::c_int;
 pub type lxb_html_token_attr_t = lxb_html_token_attr;
@@ -212,20 +204,8 @@ pub type lxb_html_document_parse_cb_t = php_lexbor_layout::LxbHtmlDocumentParseC
 pub type lxb_html_document_parse_cb_f = php_zend_layout::LxbHtmlDocumentParseCbF<lxb_html_tree_t, lxb_dom_node_t, lxb_status_t>;
 pub type lxb_html_body_element_t = lxb_html_body_element;
 pub type lxb_html_head_element_t = lxb_html_head_element;
-pub type lxb_html_tokenizer_token_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tokenizer_t,
-        *mut lxb_html_token_t,
-        *mut ::core::ffi::c_void,
-    ) -> *mut lxb_html_token_t,
->;
-pub type lxb_html_tokenizer_state_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tokenizer_t,
-        *const lxb_char_t,
-        *const lxb_char_t,
-    ) -> *const lxb_char_t,
->;
+pub type lxb_html_tokenizer_token_f = php_zend_layout::LxbHtmlTokenizerTokenF<lxb_html_tokenizer_t, lxb_html_token_t>;
+pub type lxb_html_tokenizer_state_f = php_zend_layout::LxbHtmlTokenizerStateF<lxb_html_tokenizer_t, lxb_char_t>;
 pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_element_t = lxb_html_element;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

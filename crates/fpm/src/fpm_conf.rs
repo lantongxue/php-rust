@@ -460,15 +460,7 @@ pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
 pub type zend_stat_t = stat;
-pub type zend_ini_parser_cb_t = Option<
-    unsafe extern "C" fn(
-        *mut zval,
-        *mut zval,
-        *mut zval,
-        ::core::ffi::c_int,
-        *mut ::core::ffi::c_void,
-    ) -> (),
->;
+pub type zend_ini_parser_cb_t = php_zend_layout::ZendIniParserCbT<zval>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const _ISalnum: C2RustUnnamed_15 = 8;
 pub const _ISpunct: C2RustUnnamed_15 = 4;

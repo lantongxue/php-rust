@@ -117,20 +117,8 @@ pub type lexbor_bst_entry_t = lexbor_bst_entry;
 pub type lexbor_bst_entry = php_lexbor_layout::LexborBstEntry;
 pub type lexbor_hash_t = lexbor_hash;
 pub type lexbor_hash = php_lexbor_layout::LexborHash;
-pub type lxb_html_tokenizer_token_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tokenizer_t,
-        *mut lxb_html_token_t,
-        *mut ::core::ffi::c_void,
-    ) -> *mut lxb_html_token_t,
->;
-pub type lxb_html_tokenizer_state_f = Option<
-    unsafe extern "C" fn(
-        *mut lxb_html_tokenizer_t,
-        *const lxb_char_t,
-        *const lxb_char_t,
-    ) -> *const lxb_char_t,
->;
+pub type lxb_html_tokenizer_token_f = php_zend_layout::LxbHtmlTokenizerTokenF<lxb_html_tokenizer_t, lxb_html_token_t>;
+pub type lxb_html_tokenizer_state_f = php_zend_layout::LxbHtmlTokenizerStateF<lxb_html_tokenizer_t, lxb_char_t>;
 pub type C2RustUnnamed_1 = ::core::ffi::c_uint;
 pub const LXB_TAG__LAST_ENTRY: C2RustUnnamed_1 = 198;
 pub const LXB_TAG_XMP: C2RustUnnamed_1 = 197;

@@ -22733,3 +22733,35 @@ pub type LxbDomInterfaceCreateF<LxbDomDocumentT, LxbTagIdT, LxbNsIdT> = Option<u
 pub type ZendStringInitInternedFuncT<ZendString> = Option<unsafe extern "C" fn(*const core::ffi::c_char, usize, bool) -> *mut ZendString>;
 pub type LxbHtmlDocumentDoneCbF<LxbHtmlDocumentT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbHtmlDocumentT) -> LxbStatusT>;
 pub type LxbHtmlDocumentParseCbF<LxbHtmlTreeT, LxbDomNodeT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbHtmlTreeT, *mut LxbDomNodeT) -> LxbStatusT>;
+
+/// Fn-typedef nominal cluster (round 109): duplicated
+/// callback typedefs, anchored types as parameters.
+pub type PhpStreamNotificationFunc<PhpStreamContext> = Option<unsafe extern "C" fn(*mut PhpStreamContext, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_char, core::ffi::c_int, usize, usize, *mut core::ffi::c_void,) -> ()>;
+pub type LlistDtorFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
+
+/// Fn-typedef nominal cluster (round 109): duplicated
+/// callback typedefs, anchored types as parameters.
+pub type ZendIniParserCbT<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut Zval, *mut Zval, core::ffi::c_int, *mut core::ffi::c_void,) -> ()>;
+pub type ZendStreamFsizerT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> usize>;
+pub type ZendStreamCloserT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
+pub type LxbHtmlTokenizerTokenF<LxbHtmlTokenizerT, LxbHtmlTokenT> = Option<unsafe extern "C" fn(*mut LxbHtmlTokenizerT, *mut LxbHtmlTokenT, *mut core::ffi::c_void,) -> *mut LxbHtmlTokenT>;
+pub type LxbHtmlTokenizerStateF<LxbHtmlTokenizerT, LxbCharT> = Option<unsafe extern "C" fn(*mut LxbHtmlTokenizerT, *const LxbCharT, *const LxbCharT,) -> *const LxbCharT>;
+pub type XdebugLlistDtor = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void) -> ()>;
+pub type UserOpcodeHandlerT<ZendExecuteData> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> core::ffi::c_int>;
+pub type XdebugHashDtorT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
+pub type XdebugHashApplySorterT = Option<unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void,) -> core::ffi::c_int>;
+pub type XdebugVectorDtor = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
+pub type LxbHtmlTreeAppendAttrF<LxbHtmlTreeT, LxbDomAttrT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbHtmlTreeT, *mut LxbDomAttrT, *mut core::ffi::c_void,) -> LxbStatusT>;
+pub type LxbHtmlTreeInsertionModeF<LxbHtmlTreeT, LxbHtmlTokenT> = Option<unsafe extern "C" fn(*mut LxbHtmlTreeT, *mut LxbHtmlTokenT) -> bool>;
+pub type XmlFreeFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
+pub type ZendFiberClean<ZendFiberContext> = Option<unsafe extern "C" fn(*mut ZendFiberContext) -> ()>;
+pub type ZendFiberCoroutine<ZendFiberTransfer> = Option<unsafe extern "C" fn(*mut ZendFiberTransfer) -> ()>;
+pub type MbCutFn<ZendString> = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, usize, usize, *mut core::ffi::c_uchar,) -> *mut ZendString>;
+pub type MbCheckFn = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, usize) -> bool>;
+pub type MbFromWcharFn<MbConvertBuf> = Option<unsafe extern "C" fn(*mut u32, usize, *mut MbConvertBuf, bool) -> ()>;
+pub type MbToWcharFn = Option<unsafe extern "C" fn(*mut *mut core::ffi::c_uchar, *mut usize, *mut u32, usize, *mut core::ffi::c_uint,) -> usize>;
+pub type FlushFunctionT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> core::ffi::c_int>;
+pub type OutputFunctionT = Option<unsafe extern "C" fn(core::ffi::c_int, *mut core::ffi::c_void) -> core::ffi::c_int>;
+pub type FilterFlushT<MbflConvertFilter> = Option<unsafe extern "C" fn(*mut MbflConvertFilter) -> core::ffi::c_int>;
+pub type SighandlerT = Option<unsafe extern "C" fn(core::ffi::c_int) -> ()>;
+pub type ZendStreamReaderT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_char, usize,) -> isize>;
