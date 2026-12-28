@@ -16,6 +16,7 @@
 //! by ~20k upstream lines in later stages.
 
 pub mod ext_intl_php_intl;
+pub mod intl_core;
 pub mod ext_intl_intl_convert;
 pub mod ext_intl_intl_convertcpp;
 pub mod ext_intl_intl_error;

@@ -1,0 +1,64 @@
+#![forbid(unsafe_code)]
+//! Pure intl UTF-16 offset adjustment (ICU calls stay in the adapter).
+
+/// True when a UTF-8 byte offset is out of range for conversion:
+/// negative or past the string length (upstream returns success
+/// unchanged in that case).
+pub fn utf8_offset_out_of_range(position: i32, str_len: usize) -> bool {
+    position < 0 || position as usize > str_len
+}
+
+/// True when a UTF-16 code-unit offset is out of range.
+pub fn utf16_offset_out_of_range(position: i32, str_len: i32) -> bool {
+    position < 0 || position > str_len
+}
+
+/// Adjust a UTF-16 offset that falls between a high and a low
+/// surrogate back by one, so conversion does not split the pair.
+/// `prev`/`cur` are the code units at position-1 and position,
+/// only consulted when 0 < position < str_len (upstream guard).
+pub fn adjust_surrogate_split(position: i32, str_len: i32, prev: u16, cur: u16) -> i32 {
+    if position > 0
+        && position < str_len
+        && (prev as u32 & 0xfffffc00) == 0xd800
+        && (cur as u32 & 0xfffffc00) == 0xdc00
+    {
+        position - 1
+    } else {
+        position
+    }
+}
+
+/// ICU status is a real error when it is positive and not the
+/// expected buffer-overflow from a length-probe call. Values are
+/// passed in (U_ZERO_ERROR / U_BUFFER_OVERFLOW_ERROR) by the adapter.
+pub fn icu_probe_failed(status: i32, zero_error: i32, buffer_overflow: i32) -> bool {
+    status != buffer_overflow && status > zero_error
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn intl_core_vectors() {
+        assert!(utf8_offset_out_of_range(-1, 10));
+        assert!(utf8_offset_out_of_range(11, 10));
+        assert!(!utf8_offset_out_of_range(10, 10));
+        assert!(!utf8_offset_out_of_range(0, 0));
+        assert!(utf16_offset_out_of_range(-1, 5));
+        assert!(utf16_offset_out_of_range(6, 5));
+        assert!(!utf16_offset_out_of_range(5, 5));
+        // Split pair: high surrogate before, low at position.
+        assert_eq!(adjust_surrogate_split(2, 4, 0xd83d, 0xde00), 1);
+        assert_eq!(adjust_surrogate_split(2, 4, 0x0041, 0xde00), 2);
+        assert_eq!(adjust_surrogate_split(2, 4, 0xd83d, 0x0041), 2);
+        assert_eq!(adjust_surrogate_split(0, 4, 0xd83d, 0xde00), 0);
+        assert_eq!(adjust_surrogate_split(4, 4, 0xd83d, 0xde00), 4);
+        // U_BUFFER_OVERFLOW_ERROR = 15, U_ZERO_ERROR = 0.
+        assert!(!icu_probe_failed(15, 0, 15));
+        assert!(!icu_probe_failed(0, 0, 15));
+        assert!(!icu_probe_failed(-1, 0, 15));
+        assert!(icu_probe_failed(1, 0, 15));
+    }
+}

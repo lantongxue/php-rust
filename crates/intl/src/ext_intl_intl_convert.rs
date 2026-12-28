@@ -430,7 +430,7 @@ pub unsafe extern "C" fn intl_convert_utf8_offset_to_utf16(
     mut status: *mut UErrorCode,
 ) -> bool {
     let mut utf16_position: int32_t = 0;
-    if *position < 0 as int32_t || *position as size_t > str_len {
+    if crate::intl_core::utf8_offset_out_of_range(*position, str_len) {
         return true_0 != 0;
     }
     *status = U_ZERO_ERROR;
@@ -442,9 +442,11 @@ pub unsafe extern "C" fn intl_convert_utf8_offset_to_utf16(
         *position,
         status,
     );
-    if *status as ::core::ffi::c_int != U_BUFFER_OVERFLOW_ERROR as ::core::ffi::c_int
-        && *status as ::core::ffi::c_int > U_ZERO_ERROR as ::core::ffi::c_int
-    {
+    if crate::intl_core::icu_probe_failed(
+        *status as ::core::ffi::c_int,
+        U_ZERO_ERROR as ::core::ffi::c_int,
+        U_BUFFER_OVERFLOW_ERROR as ::core::ffi::c_int,
+    ) {
         return false_0 != 0;
     }
     *status = U_ZERO_ERROR;
@@ -459,16 +461,16 @@ pub unsafe extern "C" fn intl_convert_utf16_offset_to_utf8(
 ) -> int32_t {
     let mut utf8_position: int32_t = 0;
     let mut status: UErrorCode = U_ZERO_ERROR;
-    if php_zend_type_core::value_is_negative(position) || position > str_len {
+    if crate::intl_core::utf16_offset_out_of_range(position, str_len) {
         return position;
     }
-    if php_zend_type_core::value_is_positive(position) && position < str_len
-        && *str.offset((position - 1 as int32_t) as isize) as ::core::ffi::c_uint
-            & 0xfffffc00 as ::core::ffi::c_uint == 0xd800 as ::core::ffi::c_uint
-        && *str.offset(position as isize) as ::core::ffi::c_uint
-            & 0xfffffc00 as ::core::ffi::c_uint == 0xdc00 as ::core::ffi::c_uint
-    {
-        position -= 1;
+    if php_zend_type_core::value_is_positive(position) && position < str_len {
+        position = crate::intl_core::adjust_surrogate_split(
+            position,
+            str_len,
+            *str.offset((position - 1 as int32_t) as isize) as u16,
+            *str.offset(position as isize) as u16,
+        );
     }
     u_strToUTF8_74(
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -478,9 +480,11 @@ pub unsafe extern "C" fn intl_convert_utf16_offset_to_utf8(
         position,
         &raw mut status,
     );
-    if status as ::core::ffi::c_int != U_BUFFER_OVERFLOW_ERROR as ::core::ffi::c_int
-        && status as ::core::ffi::c_int > U_ZERO_ERROR as ::core::ffi::c_int
-    {
+    if crate::intl_core::icu_probe_failed(
+        status as ::core::ffi::c_int,
+        U_ZERO_ERROR as ::core::ffi::c_int,
+        U_BUFFER_OVERFLOW_ERROR as ::core::ffi::c_int,
+    ) {
         return position;
     }
     return utf8_position;
