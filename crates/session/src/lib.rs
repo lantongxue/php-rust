@@ -9,6 +9,7 @@
 //! stay small.
 
 pub mod ext_session_mod_files;
+pub mod session_core;
 pub mod ext_session_mod_mm;
 pub mod ext_session_mod_user;
 pub mod ext_session_mod_user_class;

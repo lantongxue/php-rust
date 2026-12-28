@@ -5512,104 +5512,34 @@ pub unsafe extern "C" fn zif_session_set_cookie_params(
                     {
                         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
                     }
-                    if (*key).len
-                        == (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                            .wrapping_sub(1 as usize)
-                        && zend_binary_strcasecmp(
-                            &raw mut (*key).val as *mut ::core::ffi::c_char,
-                            (*key).len,
-                            b"lifetime\0" as *const u8 as *const ::core::ffi::c_char,
-                            (::core::mem::size_of::<[::core::ffi::c_char; 9]>()
-                                as size_t)
-                                .wrapping_sub(1 as size_t),
-                        ) == 0
+                    if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(0)
                     {
                         lifetime = zval_get_string(value as *mut zval);
                         found += 1;
-                    } else if (*key).len
-                        == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                            .wrapping_sub(1 as usize)
-                        && zend_binary_strcasecmp(
-                            &raw mut (*key).val as *mut ::core::ffi::c_char,
-                            (*key).len,
-                            b"path\0" as *const u8 as *const ::core::ffi::c_char,
-                            (::core::mem::size_of::<[::core::ffi::c_char; 5]>()
-                                as size_t)
-                                .wrapping_sub(1 as size_t),
-                        ) == 0
+                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(1)
                     {
                         path = zval_get_string(value as *mut zval);
                         found += 1;
-                    } else if (*key).len
-                        == (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                            .wrapping_sub(1 as usize)
-                        && zend_binary_strcasecmp(
-                            &raw mut (*key).val as *mut ::core::ffi::c_char,
-                            (*key).len,
-                            b"domain\0" as *const u8 as *const ::core::ffi::c_char,
-                            (::core::mem::size_of::<[::core::ffi::c_char; 7]>()
-                                as size_t)
-                                .wrapping_sub(1 as size_t),
-                        ) == 0
+                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(2)
                     {
                         domain = zval_get_string(value as *mut zval);
                         found += 1;
-                    } else if (*key).len
-                        == (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                            .wrapping_sub(1 as usize)
-                        && zend_binary_strcasecmp(
-                            &raw mut (*key).val as *mut ::core::ffi::c_char,
-                            (*key).len,
-                            b"secure\0" as *const u8 as *const ::core::ffi::c_char,
-                            (::core::mem::size_of::<[::core::ffi::c_char; 7]>()
-                                as size_t)
-                                .wrapping_sub(1 as size_t),
-                        ) == 0
+                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(3)
                     {
                         secure = zend_is_true(value);
                         secure_null = false;
                         found += 1;
-                    } else if (*key).len
-                        == (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
-                            .wrapping_sub(1 as usize)
-                        && zend_binary_strcasecmp(
-                            &raw mut (*key).val as *mut ::core::ffi::c_char,
-                            (*key).len,
-                            b"partitioned\0" as *const u8 as *const ::core::ffi::c_char,
-                            (::core::mem::size_of::<[::core::ffi::c_char; 12]>()
-                                as size_t)
-                                .wrapping_sub(1 as size_t),
-                        ) == 0
+                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(4)
                     {
                         partitioned = zend_is_true(value);
                         partitioned_null = false;
                         found += 1;
-                    } else if (*key).len
-                        == (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                            .wrapping_sub(1 as usize)
-                        && zend_binary_strcasecmp(
-                            &raw mut (*key).val as *mut ::core::ffi::c_char,
-                            (*key).len,
-                            b"httponly\0" as *const u8 as *const ::core::ffi::c_char,
-                            (::core::mem::size_of::<[::core::ffi::c_char; 9]>()
-                                as size_t)
-                                .wrapping_sub(1 as size_t),
-                        ) == 0
+                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(5)
                     {
                         httponly = zend_is_true(value);
                         httponly_null = false;
                         found += 1;
-                    } else if (*key).len
-                        == (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                            .wrapping_sub(1 as usize)
-                        && zend_binary_strcasecmp(
-                            &raw mut (*key).val as *mut ::core::ffi::c_char,
-                            (*key).len,
-                            b"samesite\0" as *const u8 as *const ::core::ffi::c_char,
-                            (::core::mem::size_of::<[::core::ffi::c_char; 9]>()
-                                as size_t)
-                                .wrapping_sub(1 as size_t),
-                        ) == 0
+                    } else if crate::session_core::cookie_key(::core::slice::from_raw_parts(&raw const (*key).val as *const u8, (*key).len)) == Some(6)
                     {
                         samesite = zval_get_string(value as *mut zval);
                         found += 1;
