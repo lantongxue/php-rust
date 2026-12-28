@@ -9,4 +9,5 @@
 //! stay small.
 
 pub mod ext_readline_readline;
+pub mod readline_core;
 pub mod ext_readline_readline_cli;
