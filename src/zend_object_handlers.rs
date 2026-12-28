@@ -732,16 +732,7 @@ pub const ZEND_DYNAMIC_PROPERTY_OFFSET: uintptr_t =
     -(1 as ::core::ffi::c_int) as intptr_t as uintptr_t;
 pub const ZEND_PROPERTY_NOT_EMPTY: ::core::ffi::c_int = ZEND_ISEMPTY;
 pub const ZEND_PROPERTY_EXISTS: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) {
-        return zend_lazy_object_get_properties(object);
-    }
-    if crate::zend_type_core::ptr_is_absent((*object).properties.is_null()) {
-        return rebuild_object_properties_internal(object);
-    }
-    return (*object).properties;
-}
+use crate::zend_API::zend_std_get_properties_ex as zend_std_get_properties_ex;
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ACC_PROTECTED: ::core::ffi::c_int =
@@ -849,27 +840,7 @@ pub const HASH_FLAG_HAS_EMPTY_IND: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_add_new_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_add_new(ht, key, &raw mut tmp);
-    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use crate::zend_inheritance::zend_hash_add_new_ptr as zend_hash_add_new_ptr;
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::_zend_hash_append_ex;
@@ -6182,140 +6153,7 @@ use php_zend_helpers::zend_string_tolower;
 
 use php_zend_helpers::zend_unwrap_reference;
 
-#[inline(always)]
-unsafe extern "C" fn zend_copy_to_variable(
-    mut variable_ptr: *mut zval,
-    mut value: *mut zval,
-    mut value_type: uint8_t,
-) {
-    let mut ref_0: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
-    if (if false {
-        value_type as ::core::ffi::c_int
-            & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
-    {
-        ref_0 = (*value).value.counted;
-        value = &raw mut (*(*value).value.ref_0).val as *mut zval;
-    }
-    let mut _z1: *mut zval = variable_ptr;
-    let mut _z2: *const zval = value;
-    let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-    let mut _t: uint32_t = (*_z2).u1.type_info;
-    (*_z1).value.counted = _gc;
-    (*_z1).u1.type_info = _t;
-    if if false {
-        (value_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int
-    } else {
-        0 as ::core::ffi::c_int
-    } != 0
-    {
-        if (crate::zend_type_core::TypeInfo::new((*variable_ptr).u1.type_info).type_flags() != 0)
-        {
-            zval_addref_p(variable_ptr as *mut zval);
-        }
-    } else if value_type as ::core::ffi::c_int & (IS_CONST | IS_CV) != 0 {
-        if crate::zend_type_core::flags_any_set((*variable_ptr).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zval_addref_p(variable_ptr as *mut zval);
-        }
-    } else if (if false {
-        (value_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-            as ::core::ffi::c_int
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && crate::zend_type_core::ptr_is_present(ref_0.is_null())
-    {
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
-            if false {
-                if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
-                    _efree_8(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
-                    _efree_16(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 24 as usize {
-                    _efree_24(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 32 as usize {
-                    _efree_32(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 40 as usize {
-                    _efree_40(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 48 as usize {
-                    _efree_48(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 56 as usize {
-                    _efree_56(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 64 as usize {
-                    _efree_64(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 80 as usize {
-                    _efree_80(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 96 as usize {
-                    _efree_96(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 112 as usize {
-                    _efree_112(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 128 as usize {
-                    _efree_128(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 160 as usize {
-                    _efree_160(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 192 as usize {
-                    _efree_192(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 224 as usize {
-                    _efree_224(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 256 as usize {
-                    _efree_256(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 320 as usize {
-                    _efree_320(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 384 as usize {
-                    _efree_384(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 448 as usize {
-                    _efree_448(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 512 as usize {
-                    _efree_512(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 640 as usize {
-                    _efree_640(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 768 as usize {
-                    _efree_768(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 896 as usize {
-                    _efree_896(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 1024 as usize {
-                    _efree_1024(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 1280 as usize {
-                    _efree_1280(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 1536 as usize {
-                    _efree_1536(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 1792 as usize {
-                    _efree_1792(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 2048 as usize {
-                    _efree_2048(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 2560 as usize {
-                    _efree_2560(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 3072 as usize {
-                    _efree_3072(ref_0 as *mut ::core::ffi::c_void);
-                } else if ::core::mem::size_of::<zend_reference>() as usize
-                    <= ZEND_MM_MAX_LARGE_SIZE
-                {
-                    _efree_large(
-                        ref_0 as *mut ::core::ffi::c_void,
-                        ::core::mem::size_of::<zend_reference>() as size_t,
-                    );
-                } else {
-                    _efree_huge(
-                        ref_0 as *mut ::core::ffi::c_void,
-                        ::core::mem::size_of::<zend_reference>() as size_t,
-                    );
-                }
-            } else {
-                _efree(ref_0 as *mut ::core::ffi::c_void);
-            }
-        } else if crate::zend_type_core::flags_any_set((*variable_ptr).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zval_addref_p(variable_ptr as *mut zval);
-        }
-    }
-}
+use crate::zend_API::zend_copy_to_variable as zend_copy_to_variable;
 #[inline(always)]
 unsafe extern "C" fn zend_assign_to_variable_ex(
     mut variable_ptr: *mut zval,

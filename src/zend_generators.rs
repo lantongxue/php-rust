@@ -640,7 +640,7 @@ use php_zend_helpers::zend_parse_arg_zval_deref;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_hash_index_add_new_ptr(
+pub(crate) unsafe extern "C" fn zend_hash_index_add_new_ptr(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,
@@ -2789,7 +2789,7 @@ unsafe extern "C" fn zend_generator_get_current(
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_observer_fcall_end(
+pub(crate) unsafe extern "C" fn zend_observer_fcall_end(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -3084,7 +3084,7 @@ unsafe extern "C" fn zend_worklist_stack_peek(
         .offset(((*stack).len - 1 as ::core::ffi::c_int) as isize);
 }
 #[inline]
-unsafe extern "C" fn zend_worklist_stack_pop(
+pub(crate) unsafe extern "C" fn zend_worklist_stack_pop(
     mut stack: *mut zend_worklist_stack,
 ) -> ::core::ffi::c_int {
     (*stack).len -= 1;
@@ -3114,13 +3114,7 @@ unsafe fn zend_worklist_peek(mut worklist: *const zend_worklist) -> ::core::ffi:
 unsafe fn zend_worklist_pop(mut worklist: *mut zend_worklist) -> ::core::ffi::c_int {
     return zend_worklist_stack_pop(&raw mut (*worklist).stack);
 }
-#[inline]
-unsafe extern "C" fn zend_optimizer_is_loop_var_free(mut opline: *const zend_op) -> bool {
-    return (*opline).opcode as ::core::ffi::c_int == ZEND_FE_FREE
-        && (*opline).extended_value != ZEND_FREE_ON_RETURN as uint32_t
-        || (*opline).opcode as ::core::ffi::c_int == ZEND_FREE
-            && (*opline).extended_value == ZEND_FREE_SWITCH as uint32_t;
-}
+use crate::scdf::zend_optimizer_is_loop_var_free as zend_optimizer_is_loop_var_free;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const ZEND_BB_START: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_BB_FOLLOW: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;

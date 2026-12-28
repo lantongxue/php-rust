@@ -1567,7 +1567,7 @@ pub const ZEND_ENCAPS_VAR_DOLLAR_CURLY_VAR_VAR: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE: ::core::ffi::c_int = 0x800 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_check_arg_send_type(
+pub(crate) unsafe extern "C" fn zend_check_arg_send_type(
     mut zf: *const zend_function,
     mut arg_num: uint32_t,
     mut mask: uint32_t,
@@ -1646,16 +1646,7 @@ pub const ZEND_COMPILE_NO_JUMPTABLES: ::core::ffi::c_int =
 pub const ZEND_AST_SPECIAL_SHIFT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const ZEND_AST_IS_LIST_SHIFT: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const ZEND_AST_NUM_CHILDREN_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_ast_create_ex_1(
-    mut kind: zend_ast_kind,
-    mut attr: zend_ast_attr,
-    mut child: *mut zend_ast,
-) -> *mut zend_ast {
-    let mut ast: *mut zend_ast = zend_ast_create_1(kind, child);
-    (*ast).attr = attr;
-    return ast;
-}
+use crate::zend_language_parser::zend_ast_create_ex_1 as zend_ast_create_ex_1;
 use php_zend_helpers::zend_ast_is_special;
 
 use php_zend_helpers::zend_ast_is_list;
@@ -1668,18 +1659,7 @@ use php_zend_helpers::zend_ast_get_str;
 
 use php_zend_helpers::zend_ast_get_num_children;
 
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_lineno(mut ast: *mut zend_ast) -> uint32_t {
-    if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int {
-        let mut zv: *const zval = zend_ast_get_zval(ast);
-        return (*zv).u2.lineno;
-    } else if (*ast).kind as ::core::ffi::c_int == ZEND_AST_CONSTANT as ::core::ffi::c_int {
-        let mut zv_0: *const zval = &raw const (*(ast as *const zend_ast_zval)).val;
-        return (*zv_0).u2.lineno;
-    } else {
-        return (*ast).lineno;
-    };
-}
+use crate::zend_ast::zend_ast_get_lineno as zend_ast_get_lineno;
 pub const ZEND_NOP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_ADD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_SUB: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -23480,16 +23460,7 @@ pub const CONST_NO_FILE_CACHE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const CONST_DEPRECATED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_special_const(
-    mut name: *const ::core::ffi::c_char,
-    mut name_len: size_t,
-) -> *mut zend_constant {
-    if name_len == 4 as size_t || name_len == 5 as size_t {
-        return _zend_get_special_const(name, name_len);
-    }
-    return ::core::ptr::null_mut::<zend_constant>();
-}
+use crate::block_pass::zend_get_special_const as zend_get_special_const;
 pub const ZEND_ATTRIBUTE_TARGET_CLASS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_TARGET_FUNCTION: ::core::ffi::c_int =
@@ -23552,15 +23523,7 @@ unsafe fn zend_observer_function_declared_notify(
         _zend_observer_function_declared_notify(op_array, name);
     }
 }
-#[inline]
-unsafe extern "C" fn zend_observer_class_linked_notify(
-    mut ce: *mut zend_class_entry,
-    mut name: *mut zend_string,
-) {
-    if zend_observer_class_linked_observed {
-        _zend_observer_class_linked_notify(ce, name);
-    }
-}
+use crate::zend_API::zend_observer_class_linked_notify as zend_observer_class_linked_notify;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

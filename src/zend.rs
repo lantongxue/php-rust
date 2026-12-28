@@ -4074,17 +4074,7 @@ use php_zend_helpers::smart_str_append;
 
 use php_zend_helpers::smart_str_appendc;
 
-#[inline]
-unsafe extern "C" fn zend_observer_error_notify(
-    mut type_0: ::core::ffi::c_int,
-    mut error_filename: *mut zend_string,
-    mut error_lineno: uint32_t,
-    mut message: *mut zend_string,
-) {
-    if zend_observer_errors_observed {
-        _zend_observer_error_notify(type_0, error_filename, error_lineno, message);
-    }
-}
+use crate::zend_exceptions::zend_observer_error_notify as zend_observer_error_notify;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

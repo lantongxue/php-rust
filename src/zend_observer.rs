@@ -1163,7 +1163,7 @@ pub unsafe extern "C" fn zend_observer_fiber_destroy_notify(
 pub const ZEND_OBSERVER_NONE_OBSERVED: *mut ::core::ffi::c_void =
     3 as ::core::ffi::c_int as *mut ::core::ffi::c_void;
 #[inline(always)]
-unsafe extern "C" fn zend_observer_handler_is_unobserved(
+pub(crate) unsafe extern "C" fn zend_observer_handler_is_unobserved(
     mut handler: *mut zend_observer_fcall_begin_handler,
 ) -> bool {
     return *handler

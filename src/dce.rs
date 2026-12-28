@@ -550,7 +550,7 @@ use php_zend_helpers::zend_bitset_excl;
 use php_zend_helpers::zend_bitset_empty;
 
 #[inline]
-unsafe extern "C" fn zend_bitset_first(
+pub(crate) unsafe extern "C" fn zend_bitset_first(
     mut set: zend_bitset,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
@@ -569,7 +569,7 @@ unsafe extern "C" fn zend_bitset_first(
     return -(1 as ::core::ffi::c_int);
 }
 #[inline]
-unsafe extern "C" fn zend_bitset_pop_first(
+pub(crate) unsafe extern "C" fn zend_bitset_pop_first(
     mut set: zend_bitset,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
@@ -589,7 +589,7 @@ use php_zend_helpers::_const_op_type;
 use php_zend_helpers::get_ssa_var_info;
 
 #[inline(always)]
-unsafe extern "C" fn _ssa_op1_info(
+pub(crate) unsafe extern "C" fn _ssa_op1_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,
@@ -616,7 +616,7 @@ unsafe extern "C" fn _ssa_op1_info(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn _ssa_op2_info(
+pub(crate) unsafe extern "C" fn _ssa_op2_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,

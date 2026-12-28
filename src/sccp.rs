@@ -795,40 +795,17 @@ pub const ZEND_DUMP_SCCP: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 29 as ::core::ffi::c_int;
 use php_zend_helpers::_zend_ssa_remove_def;
 
+use crate::dfa_pass::zend_ssa_remove_result_def as zend_ssa_remove_result_def;
 #[inline(always)]
-unsafe extern "C" fn zend_ssa_remove_result_def(
-    mut ssa: *mut zend_ssa,
-    mut ssa_op: *mut zend_ssa_op,
-) {
-    let mut var: *mut zend_ssa_var =
-        (*ssa).vars.offset((*ssa_op).result_def as isize) as *mut zend_ssa_var;
-    _zend_ssa_remove_def(var);
-    (*ssa_op).result_def = -(1 as ::core::ffi::c_int);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
+pub(crate) unsafe extern "C" fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
     let mut var: *mut zend_ssa_var =
         (*ssa).vars.offset((*ssa_op).op1_def as isize) as *mut zend_ssa_var;
     _zend_ssa_remove_def(var);
     (*ssa_op).op1_def = -(1 as ::core::ffi::c_int);
 }
+use crate::dfa_pass::zend_ssa_next_use as zend_ssa_next_use;
 #[inline(always)]
-unsafe extern "C" fn zend_ssa_next_use(
-    mut ssa_op: *const zend_ssa_op,
-    mut var: ::core::ffi::c_int,
-    mut use_0: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    ssa_op = ssa_op.offset(use_0 as isize);
-    if (*ssa_op).op1_use == var {
-        return (*ssa_op).op1_use_chain;
-    } else if (*ssa_op).op2_use == var {
-        return (*ssa_op).op2_use_chain;
-    } else {
-        return (*ssa_op).res_use_chain;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ssa_next_use_phi(
+pub(crate) unsafe extern "C" fn zend_ssa_next_use_phi(
     mut ssa: *const zend_ssa,
     mut var: ::core::ffi::c_int,
     mut p: *const zend_ssa_phi,
@@ -4851,7 +4828,7 @@ unsafe fn scdf_add_to_worklist(
     }
 }
 #[inline]
-unsafe extern "C" fn scdf_edge(
+pub(crate) unsafe extern "C" fn scdf_edge(
     mut cfg: *const zend_cfg,
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,

@@ -591,33 +591,7 @@ use php_zend_helpers::_const_op_type;
 
 use php_zend_helpers::get_ssa_var_info;
 
-#[inline(always)]
-unsafe extern "C" fn _ssa_op1_info(
-    mut op_array: *const zend_op_array,
-    mut ssa: *const zend_ssa,
-    mut opline: *const zend_op,
-    mut ssa_op: *const zend_ssa_op,
-) -> uint32_t {
-    if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
-        return _const_op_type(
-            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
-                (opline as *mut ::core::ffi::c_char)
-                    .offset((*opline).op1.constant as int32_t as isize) as *mut zval
-            } else {
-                (*op_array).literals.offset((*opline).op1.constant as isize)
-            },
-        );
-    } else {
-        return get_ssa_var_info(
-            ssa,
-            if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
-                (*ssa_op).op1_use
-            } else {
-                -(1 as ::core::ffi::c_int)
-            },
-        );
-    };
-}
+use crate::dce::_ssa_op1_info as _ssa_op1_info;
 static mut func_infos: [func_info_t; 522] = [_func_info_t {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     name_len: 0,

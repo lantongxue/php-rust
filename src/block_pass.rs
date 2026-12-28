@@ -646,13 +646,7 @@ pub const ZEND_BB_PROTECTED: ::core::ffi::c_int = ZEND_BB_ENTRY
     | ZEND_BB_FINALLY
     | ZEND_BB_FINALLY_END
     | ZEND_BB_UNREACHABLE_FREE;
-#[inline]
-unsafe extern "C" fn zend_optimizer_is_loop_var_free(mut opline: *const zend_op) -> bool {
-    return (*opline).opcode as ::core::ffi::c_int == ZEND_FE_FREE
-        && (*opline).extended_value != ZEND_FREE_ON_RETURN as uint32_t
-        || (*opline).opcode as ::core::ffi::c_int == ZEND_FREE
-            && (*opline).extended_value == ZEND_FREE_SWITCH as uint32_t;
-}
+use crate::scdf::zend_optimizer_is_loop_var_free as zend_optimizer_is_loop_var_free;
 pub const CONST_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const CONST_NO_FILE_CACHE: ::core::ffi::c_int =
@@ -660,7 +654,7 @@ pub const CONST_NO_FILE_CACHE: ::core::ffi::c_int =
 pub const CONST_DEPRECATED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_get_special_const(
+pub(crate) unsafe extern "C" fn zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {
@@ -694,18 +688,7 @@ unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
 }
 use php_zend_helpers::zend_bitset_clear;
 
-#[inline]
-unsafe extern "C" fn zend_bitset_copy(
-    mut set1: zend_bitset,
-    mut set2: zend_bitset,
-    mut len: uint32_t,
-) {
-    memcpy(
-        set1 as *mut ::core::ffi::c_void,
-        set2 as *const ::core::ffi::c_void,
-        (len as size_t).wrapping_mul(ZEND_BITSET_ELM_SIZE as size_t),
-    );
-}
+use crate::zend_dfg::zend_bitset_copy as zend_bitset_copy;
 use php_zend_helpers::zend_bitset_union;
 
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;

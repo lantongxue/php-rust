@@ -808,17 +808,7 @@ use php_zend_helpers::zval_ptr_dtor_str;
 pub const ZEND_MMAP_AHEAD: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 use php_zend_helpers::zend_arena_create;
 
-#[inline(always)]
-unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
-    loop {
-        let mut prev: *mut zend_arena = (*arena).prev;
-        _efree(arena as *mut ::core::ffi::c_void);
-        arena = prev;
-        if crate::zend_type_core::ptr_is_absent(arena.is_null()) {
-            break;
-        }
-    }
-}
+use crate::zend_API::zend_arena_destroy as zend_arena_destroy;
 pub const PTR_STACK_BLOCK_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe fn zend_ptr_stack_push(

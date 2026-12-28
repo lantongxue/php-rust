@@ -589,12 +589,7 @@ use php_zend_helpers::zend_call_known_instance_method;
 
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
-#[inline(always)]
-unsafe extern "C" fn zend_get_object_type_uc(
-    mut ce: *const zend_class_entry,
-) -> *const ::core::ffi::c_char {
-    return zend_get_object_type_case(ce, true_0 != 0);
-}
+use crate::zend_exceptions::zend_get_object_type_uc as zend_get_object_type_uc;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 use php_zend_helpers::zend_string_falloc;
 

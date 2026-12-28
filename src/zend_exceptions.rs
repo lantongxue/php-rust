@@ -630,7 +630,7 @@ use php_zend_helpers::zend_call_known_instance_method;
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
 #[inline(always)]
-unsafe extern "C" fn zend_get_object_type_uc(
+pub(crate) unsafe extern "C" fn zend_get_object_type_uc(
     mut ce: *const zend_class_entry,
 ) -> *const ::core::ffi::c_char {
     return zend_get_object_type_case(ce, true_0 != 0);
@@ -5691,7 +5691,7 @@ use php_zend_helpers::smart_str_appendc;
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 #[inline]
-unsafe extern "C" fn zend_observer_error_notify(
+pub(crate) unsafe extern "C" fn zend_observer_error_notify(
     mut type_0: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     mut error_lineno: uint32_t,

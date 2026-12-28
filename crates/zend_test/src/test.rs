@@ -1689,17 +1689,7 @@ unsafe extern "C" fn zif_zend_trigger_bailout(
     }
     zend_error(E_ERROR, b"Bailout\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn zif_zend_test_array_return(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-}
+use crate::iterators::zim_ZendTest_Iterators_TraversableTest___construct as zif_zend_test_array_return;
 unsafe extern "C" fn zif_zend_test_nullable_array_return(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

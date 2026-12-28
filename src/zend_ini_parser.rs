@@ -2124,7 +2124,7 @@ unsafe fn yytnamerr(
         return strlen(yystr) as ::core::ffi::c_long;
     };
 }
-unsafe extern "C" fn yy_syntax_error_arguments(
+pub(crate) unsafe extern "C" fn yy_syntax_error_arguments(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,

@@ -955,13 +955,7 @@ unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
         | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))
         as zend_ulong;
 }
-#[inline]
-unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
-    let ref mut fresh1 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
-    *fresh1 = (*fresh1 as ::core::ffi::c_ulong
-        & !((1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong)))
-        as zend_ulong;
-}
+use crate::optimize_temp_vars_5::zend_bitset_excl as zend_bitset_excl;
 use php_zend_helpers::zend_bitset_clear;
 
 use php_zend_helpers::zend_bitset_empty;
@@ -979,7 +973,7 @@ unsafe fn zend_bitset_equal(
     ) == 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn zend_bitset_copy(
+pub(crate) unsafe extern "C" fn zend_bitset_copy(
     mut set1: zend_bitset,
     mut set2: zend_bitset,
     mut len: uint32_t,

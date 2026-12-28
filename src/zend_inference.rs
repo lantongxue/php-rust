@@ -44465,13 +44465,7 @@ unsafe extern "C" fn zend_worklist_stack_peek(
 ) -> ::core::ffi::c_int {
     return *(*stack).buf.offset(((*stack).len - 1 as ::core::ffi::c_int) as isize);
 }
-#[inline]
-unsafe extern "C" fn zend_worklist_stack_pop(
-    mut stack: *mut zend_worklist_stack,
-) -> ::core::ffi::c_int {
-    (*stack).len -= 1;
-    return *(*stack).buf.offset((*stack).len as isize);
-}
+use crate::zend_cfg::zend_worklist_stack_pop as zend_worklist_stack_pop;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

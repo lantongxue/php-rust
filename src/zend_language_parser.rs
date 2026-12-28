@@ -1201,7 +1201,7 @@ unsafe fn zend_ast_create_ex_0(
     return ast;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ast_create_ex_1(
+pub(crate) unsafe extern "C" fn zend_ast_create_ex_1(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
     mut child: *mut zend_ast,

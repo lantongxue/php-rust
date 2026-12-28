@@ -978,18 +978,8 @@ use php_zend_helpers::zend_ast_get_constant_name;
 pub const ZEND_RECV: ::core::ffi::c_int = 63 as ::core::ffi::c_int;
 pub const ZEND_RECV_INIT: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const MODULE_PERSISTENT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_object_type(
-    mut ce: *const zend_class_entry,
-) -> *const ::core::ffi::c_char {
-    return zend_get_object_type_case(ce, false_0 != 0);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_get_object_type_uc(
-    mut ce: *const zend_class_entry,
-) -> *const ::core::ffi::c_char {
-    return zend_get_object_type_case(ce, true_0 != 0);
-}
+use crate::zend_API::zend_get_object_type as zend_get_object_type;
+use crate::zend_exceptions::zend_get_object_type_uc as zend_get_object_type_uc;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 use php_zend_helpers::zend_string_hash_val;
 
@@ -1018,7 +1008,7 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::zend_hash_add_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_add_new_ptr(
+pub(crate) unsafe extern "C" fn zend_hash_add_new_ptr(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut ::core::ffi::c_void,
@@ -1040,23 +1030,7 @@ unsafe extern "C" fn zend_hash_add_new_ptr(
 }
 use php_zend_helpers::zend_hash_update_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_add_new_ptr(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if crate::zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
-}
+use crate::zend_generators::zend_hash_index_add_new_ptr as zend_hash_index_add_new_ptr;
 use php_zend_helpers::zend_hash_next_index_insert_ptr;
 
 use php_zend_helpers::zend_hash_find_ptr;
@@ -11902,13 +11876,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
     }
     return ::core::ptr::null_mut::<zend_class_entry>();
 }
-#[inline(always)]
-unsafe extern "C" fn zend_do_inheritance(
-    mut ce: *mut zend_class_entry,
-    mut parent_ce: *mut zend_class_entry,
-) {
-    zend_do_inheritance_ex(ce, parent_ce, false);
-}
+use crate::zend_API::zend_do_inheritance as zend_do_inheritance;
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;
@@ -11942,15 +11910,7 @@ pub const E_COMPILE_ERROR: ::core::ffi::c_int =
 pub const E_COMPILE_WARNING: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_long;
 pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 13 as ::core::ffi::c_long;
-#[inline]
-unsafe extern "C" fn zend_observer_class_linked_notify(
-    mut ce: *mut zend_class_entry,
-    mut name: *mut zend_string,
-) {
-    if zend_observer_class_linked_observed {
-        _zend_observer_class_linked_notify(ce, name);
-    }
-}
+use crate::zend_API::zend_observer_class_linked_notify as zend_observer_class_linked_notify;
 pub const ZEND_MM_CHUNK_SIZE: size_t =
     (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
 pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =

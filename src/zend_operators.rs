@@ -7751,7 +7751,7 @@ use php_zend_helpers::zend_tmp_string_release;
 use php_zend_helpers::i_zend_is_true;
 
 #[inline(always)]
-unsafe extern "C" fn fast_long_increment_function(mut op1: *mut zval) {
+pub(crate) unsafe extern "C" fn fast_long_increment_function(mut op1: *mut zval) {
     // pure-Rust line: overflow logic in forbid zend_arith_core.
     match crate::zend_arith_core::inc_long((*op1).value.lval) {
         crate::zend_arith_core::ArithResult::Long(v) => {
@@ -7765,7 +7765,7 @@ unsafe extern "C" fn fast_long_increment_function(mut op1: *mut zval) {
     };
 }
 #[inline(always)]
-unsafe extern "C" fn fast_long_decrement_function(mut op1: *mut zval) {
+pub(crate) unsafe extern "C" fn fast_long_decrement_function(mut op1: *mut zval) {
     // pure-Rust line: overflow logic in forbid zend_arith_core.
     match crate::zend_arith_core::dec_long((*op1).value.lval) {
         crate::zend_arith_core::ArithResult::Long(v) => {
@@ -7779,7 +7779,7 @@ unsafe extern "C" fn fast_long_decrement_function(mut op1: *mut zval) {
     };
 }
 #[inline(always)]
-unsafe extern "C" fn fast_long_add_function(
+pub(crate) unsafe extern "C" fn fast_long_add_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -7799,7 +7799,7 @@ unsafe extern "C" fn fast_long_add_function(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn fast_long_sub_function(
+pub(crate) unsafe extern "C" fn fast_long_sub_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -7819,7 +7819,7 @@ unsafe extern "C" fn fast_long_sub_function(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn fast_is_not_identical_function(
+pub(crate) unsafe extern "C" fn fast_is_not_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> bool {

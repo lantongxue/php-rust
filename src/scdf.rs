@@ -301,7 +301,7 @@ pub const ZEND_BB_REACHABLE: ::core::ffi::c_uint =
 pub const ZEND_FUNC_FREE_LOOP_VAR: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn zend_optimizer_is_loop_var_free(mut opline: *const zend_op) -> bool {
+pub(crate) unsafe extern "C" fn zend_optimizer_is_loop_var_free(mut opline: *const zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_FE_FREE
         && (*opline).extended_value != ZEND_FREE_ON_RETURN as uint32_t
         || (*opline).opcode as ::core::ffi::c_int == ZEND_FREE
@@ -320,36 +320,8 @@ use php_zend_helpers::zend_bitset_excl;
 
 use php_zend_helpers::zend_bitset_empty;
 
-#[inline]
-unsafe extern "C" fn zend_bitset_first(
-    mut set: zend_bitset,
-    mut len: uint32_t,
-) -> ::core::ffi::c_int {
-    let mut i: uint32_t = 0;
-    i = 0 as uint32_t;
-    while i < len {
-        if *set.offset(i as isize) != 0 {
-            return (ZEND_BITSET_ELM_SIZE as usize)
-                .wrapping_mul(8 as usize)
-                .wrapping_mul(i as usize)
-                .wrapping_add(zend_ulong_ntz(*set.offset(i as isize)) as usize)
-                as ::core::ffi::c_int;
-        }
-        i = i.wrapping_add(1);
-    }
-    return -(1 as ::core::ffi::c_int);
-}
-#[inline]
-unsafe extern "C" fn zend_bitset_pop_first(
-    mut set: zend_bitset,
-    mut len: uint32_t,
-) -> ::core::ffi::c_int {
-    let mut i: ::core::ffi::c_int = zend_bitset_first(set, len);
-    if i >= 0 as ::core::ffi::c_int {
-        zend_bitset_excl(set, i as uint32_t);
-    }
-    return i;
-}
+use crate::dce::zend_bitset_first as zend_bitset_first;
+use crate::dce::zend_bitset_pop_first as zend_bitset_pop_first;
 #[no_mangle]
 pub unsafe extern "C" fn scdf_mark_edge_feasible(
     mut scdf: *mut scdf_ctx,
@@ -677,24 +649,7 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-#[inline]
-unsafe extern "C" fn scdf_edge(
-    mut cfg: *const zend_cfg,
-    mut from: ::core::ffi::c_int,
-    mut to: ::core::ffi::c_int,
-) -> uint32_t {
-    let mut to_block: *const zend_basic_block = (*cfg).blocks.offset(to as isize);
-    let mut i: ::core::ffi::c_int = 0;
-    i = 0 as ::core::ffi::c_int;
-    while i < (*to_block).predecessors_count {
-        let mut edge: uint32_t = ((*to_block).predecessor_offset + i) as uint32_t;
-        if *(*cfg).predecessors.offset(edge as isize) == from {
-            return edge;
-        }
-        i += 1;
-    }
-    unreachable!();
-}
+use crate::sccp::scdf_edge as scdf_edge;
 pub const ZEND_MM_CHUNK_SIZE: size_t =
     (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
 pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =

@@ -418,23 +418,8 @@ pub const ZEND_SSA_USE_CV_RESULTS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int;
 use php_zend_helpers::_zend_ssa_remove_def;
 
-#[inline(always)]
-unsafe extern "C" fn zend_ssa_remove_result_def(
-    mut ssa: *mut zend_ssa,
-    mut ssa_op: *mut zend_ssa_op,
-) {
-    let mut var: *mut zend_ssa_var =
-        (*ssa).vars.offset((*ssa_op).result_def as isize) as *mut zend_ssa_var;
-    _zend_ssa_remove_def(var);
-    (*ssa_op).result_def = -(1 as ::core::ffi::c_int);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
-    let mut var: *mut zend_ssa_var =
-        (*ssa).vars.offset((*ssa_op).op1_def as isize) as *mut zend_ssa_var;
-    _zend_ssa_remove_def(var);
-    (*ssa_op).op1_def = -(1 as ::core::ffi::c_int);
-}
+use crate::dfa_pass::zend_ssa_remove_result_def as zend_ssa_remove_result_def;
+use crate::sccp::zend_ssa_remove_op1_def as zend_ssa_remove_op1_def;
 #[inline(always)]
 unsafe fn zend_ssa_remove_op2_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
     let mut var: *mut zend_ssa_var =
@@ -442,41 +427,8 @@ unsafe fn zend_ssa_remove_op2_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_
     _zend_ssa_remove_def(var);
     (*ssa_op).op2_def = -(1 as ::core::ffi::c_int);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ssa_next_use(
-    mut ssa_op: *const zend_ssa_op,
-    mut var: ::core::ffi::c_int,
-    mut use_0: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    ssa_op = ssa_op.offset(use_0 as isize);
-    if (*ssa_op).op1_use == var {
-        return (*ssa_op).op1_use_chain;
-    } else if (*ssa_op).op2_use == var {
-        return (*ssa_op).op2_use_chain;
-    } else {
-        return (*ssa_op).res_use_chain;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ssa_next_use_phi(
-    mut ssa: *const zend_ssa,
-    mut var: ::core::ffi::c_int,
-    mut p: *const zend_ssa_phi,
-) -> *mut zend_ssa_phi {
-    if (*p).pi >= 0 as ::core::ffi::c_int {
-        return *(*p).use_chains.offset(0 as ::core::ffi::c_int as isize);
-    } else {
-        let mut j: ::core::ffi::c_int = 0;
-        j = 0 as ::core::ffi::c_int;
-        while j < (*(*ssa).cfg.blocks.offset((*p).block as isize)).predecessors_count {
-            if *(*p).sources.offset(j as isize) == var {
-                return *(*p).use_chains.offset(j as isize);
-            }
-            j += 1;
-        }
-    }
-    return ::core::ptr::null_mut::<zend_ssa_phi>();
-}
+use crate::dfa_pass::zend_ssa_next_use as zend_ssa_next_use;
+use crate::sccp::zend_ssa_next_use_phi as zend_ssa_next_use_phi;
 unsafe extern "C" fn dominates(
     mut blocks: *const zend_basic_block,
     mut a: ::core::ffi::c_int,
@@ -6856,13 +6808,7 @@ unsafe extern "C" fn zend_worklist_stack_push(
     (*stack).len = (*stack).len + 1;
     *(*stack).buf.offset(fresh10 as isize) = i;
 }
-#[inline]
-unsafe extern "C" fn zend_worklist_stack_pop(
-    mut stack: *mut zend_worklist_stack,
-) -> ::core::ffi::c_int {
-    (*stack).len -= 1;
-    return *(*stack).buf.offset((*stack).len as isize);
-}
+use crate::zend_cfg::zend_worklist_stack_pop as zend_worklist_stack_pop;
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;
 use php_zend_helpers::zend_bitset_len;
 

@@ -999,7 +999,7 @@ pub const ZEND_AST_SPECIAL_SHIFT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const ZEND_AST_IS_LIST_SHIFT: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const ZEND_AST_NUM_CHILDREN_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_ast_create_ex_2(
+pub(crate) unsafe extern "C" fn zend_ast_create_ex_2(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
     mut child1: *mut zend_ast,
@@ -1035,7 +1035,7 @@ use php_zend_helpers::zend_ast_get_constant_name;
 use php_zend_helpers::zend_ast_get_num_children;
 
 #[inline(always)]
-unsafe extern "C" fn zend_ast_get_lineno(mut ast: *mut zend_ast) -> uint32_t {
+pub(crate) unsafe extern "C" fn zend_ast_get_lineno(mut ast: *mut zend_ast) -> uint32_t {
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int {
         let mut zv: *const zval = zend_ast_get_zval(ast);
         return (*zv).u2.lineno;
@@ -1047,7 +1047,7 @@ unsafe extern "C" fn zend_ast_get_lineno(mut ast: *mut zend_ast) -> uint32_t {
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ast_create_binary_op(
+pub(crate) unsafe extern "C" fn zend_ast_create_binary_op(
     mut opcode: uint32_t,
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,

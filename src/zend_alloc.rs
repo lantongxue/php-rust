@@ -5999,7 +5999,7 @@ use php_zend_helpers::zend_ulong_ntz;
 pub const PR_SET_VMA: ::core::ffi::c_int = 0x53564d41 as ::core::ffi::c_int;
 pub const PR_SET_VMA_ANON_NAME: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_mmap_set_name(
+pub(crate) unsafe extern "C" fn zend_mmap_set_name(
     mut start: *const ::core::ffi::c_void,
     mut len: size_t,
     mut name: *const ::core::ffi::c_char,

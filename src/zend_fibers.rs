@@ -2154,20 +2154,7 @@ pub const MAP_FAILED: *mut ::core::ffi::c_void =
 pub const PR_SET_VMA: ::core::ffi::c_int = 0x53564d41 as ::core::ffi::c_int;
 pub const PR_SET_VMA_ANON_NAME: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-#[inline(always)]
-unsafe extern "C" fn zend_mmap_set_name(
-    mut start: *const ::core::ffi::c_void,
-    mut len: size_t,
-    mut name: *const ::core::ffi::c_char,
-) {
-    prctl(
-        PR_SET_VMA,
-        PR_SET_VMA_ANON_NAME,
-        start as ::core::ffi::c_ulong,
-        len,
-        name as ::core::ffi::c_ulong,
-    );
-}
+use crate::zend_alloc::zend_mmap_set_name as zend_mmap_set_name;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;

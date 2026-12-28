@@ -983,7 +983,7 @@ use php_zend_helpers::zend_gc_try_delref;
 use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
-unsafe extern "C" fn zval_set_refcount_p(mut pz: *mut zval, mut rc: uint32_t) -> uint32_t {
+pub(crate) unsafe extern "C" fn zval_set_refcount_p(mut pz: *mut zval, mut rc: uint32_t) -> uint32_t {
     return zend_gc_set_refcount(&raw mut (*(*pz).value.counted).gc, rc);
 }
 use php_zend_helpers::zval_addref_p;
@@ -996,7 +996,7 @@ pub const IS_PROP_REINITABLE: ::core::ffi::c_int =
 pub const ZEND_WRONG_PROPERTY_INFO: *mut _zend_property_info =
     -(1 as ::core::ffi::c_int) as intptr_t as *mut _zend_property_info;
 #[inline(always)]
-unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
+pub(crate) unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
     if zend_lazy_object_must_init(object) {
         return zend_lazy_object_get_properties(object);
     }
@@ -1142,7 +1142,7 @@ use php_zend_helpers::zend_class_constants_table;
 use php_zend_helpers::zend_class_default_properties_table;
 
 #[inline(always)]
-unsafe extern "C" fn zend_get_object_type(
+pub(crate) unsafe extern "C" fn zend_get_object_type(
     mut ce: *const zend_class_entry,
 ) -> *const ::core::ffi::c_char {
     return zend_get_object_type_case(ce, false_0 != 0);
@@ -11827,7 +11827,7 @@ pub unsafe extern "C" fn zend_get_default_from_internal_arg_info(
 use php_zend_helpers::zend_safe_address;
 
 #[inline(always)]
-unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
+pub(crate) unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
     loop {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);
@@ -11842,7 +11842,7 @@ use php_zend_helpers::zend_arena_alloc;
 use php_zend_helpers::zend_arena_calloc;
 
 #[inline(always)]
-unsafe extern "C" fn zend_copy_to_variable(
+pub(crate) unsafe extern "C" fn zend_copy_to_variable(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
     mut value_type: uint8_t,
@@ -12085,7 +12085,7 @@ use php_zend_helpers::zend_object_release;
 use php_zend_helpers::zend_check_method_accessible;
 
 #[inline(always)]
-unsafe extern "C" fn zend_do_inheritance(
+pub(crate) unsafe extern "C" fn zend_do_inheritance(
     mut ce: *mut zend_class_entry,
     mut parent_ce: *mut zend_class_entry,
 ) {
@@ -12094,7 +12094,7 @@ unsafe extern "C" fn zend_do_inheritance(
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn zend_observer_class_linked_notify(
+pub(crate) unsafe extern "C" fn zend_observer_class_linked_notify(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) {

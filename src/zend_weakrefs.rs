@@ -647,23 +647,7 @@ use php_zend_helpers::zend_hash_has_more_elements_ex;
 
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_add_new_ptr(
-    mut ht: *mut HashTable,
-    mut h: zend_ulong,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if crate::zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
-}
+use crate::zend_generators::zend_hash_index_add_new_ptr as zend_hash_index_add_new_ptr;
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 use php_zend_helpers::zend_get_gc_buffer_add_zval;

@@ -964,7 +964,7 @@ pub const EG_FLAGS_IN_RESOURCE_SHUTDOWN: ::core::ffi::c_int =
 use php_zend_helpers::zend_vm_init_call_frame;
 
 #[inline(always)]
-unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
+pub(crate) unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
     mut used_stack: uint32_t,
     mut call_info: uint32_t,
     mut func: *mut zend_function,
@@ -1040,7 +1040,7 @@ unsafe extern "C" fn zend_vm_stack_free_args(mut call: *mut zend_execute_data) {
     }
 }
 #[inline(always)]
-unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
+pub(crate) unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
     mut call_info: uint32_t,
     mut call: *mut zend_execute_data,
 ) {
@@ -1060,7 +1060,7 @@ unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
 use php_zend_helpers::zend_vm_stack_free_call_frame;
 
 #[inline(always)]
-unsafe extern "C" fn zend_vm_stack_extend_call_frame(
+pub(crate) unsafe extern "C" fn zend_vm_stack_extend_call_frame(
     mut call: *mut *mut zend_execute_data,
     mut passed_args: uint32_t,
     mut additional_args: uint32_t,
