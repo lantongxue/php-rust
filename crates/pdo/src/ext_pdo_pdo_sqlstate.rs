@@ -206,20 +206,8 @@ unsafe extern "C" fn zend_hash_str_add_ptr(
         return NULL;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_find_ptr(
-    mut ht: *const HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_str_find(ht, str, len);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) {
-        return (*zv).value.ptr;
-    } else {
-        return NULL;
-    };
-}
+use php_zend_helpers::zend_hash_str_find_ptr;
+
 static mut err_hash: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
