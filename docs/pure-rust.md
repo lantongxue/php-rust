@@ -5016,3 +5016,52 @@ crate safe 化抽 forbid 核心；
 批次边界合并主线维护提交。
 standard offset 2560。php-test
 不刷新。
+
+## 第 110 轮（2026-12-28，safe 化阶段）
+
+剩余 fn typedef 副本续名义化：
+重抽 2,884 处/450 组，>=2 副本
+2,755 处全收敛到 zend-layout
+泛型 typedef（b1 stream/pdo
+723 处、b2 css/uri/hash 498、
+b3 362、b4 297、b5 389、
+b6 234、b7 252），单例 129 处
+保留（收敛无收益）。推送每段
+至多 60 文件分段（layout 先行）。
+b7 首查 layout 失败如实保留：
+::core::ffi::VaList 被生成器误作
+泛型参数 Core/Ffi/VaList，手工
+修正两 typedef 与四处别名后重验。
+b5 验证中服务重启丢锁，树完整、
+远端仍 b4，重拿锁只重跑 b5
+（构建 7 秒为重启前 VPS 已构建
+的增量），未重复推送、未 reset。
+
+验证：单测 239/15/2/1；各批冒烟
+逐字节一致；standard offset2600
+37/3 跳、2640 38/2、2680
+37/1 双边同败/2、2720 同、
+2760 35/4 双边同败/1、2800 40、
+2840 37/3 双边同败，Rust 独有
+失败 0；php -m Rust 79 行差仅
+oracle 缺 PECL。构建 7-228 秒、
+等锁 0；VPS 剩 15G、target 2.9G。
+主线仍 R630，无维护提交可合并，
+零落后、领先 1068（docs 前）。
+
+度量拆分（grep -raIo）：unsafe
+本身 47,245→44,778（-2,467，
+typedef 副本消除净 layout 新增
+约 288）、extern "C"
+44,223→41,756；去重 *mut
+322,357→318,020（签名内含）。
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：unsafe extern fn 定义与
+字段 fn 型为大头，叶子 crate
+safe 化抽 forbid 核心
+（skeleton/sysvsem/gettext/ctype/
+shmop/sysvshm/sysvmsg/tokenizer）；
+批次边界合并主线维护提交。
+standard offset 2880。php-test
+不刷新。
