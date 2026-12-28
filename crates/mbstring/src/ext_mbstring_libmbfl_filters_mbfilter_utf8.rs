@@ -524,7 +524,7 @@ unsafe fn mbfilter_conv_r_map_tbl(
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-static mut mbfl_docomo2uni_pua: [[::core::ffi::c_ushort; 3]; 4] = [
+static mbfl_docomo2uni_pua: [[::core::ffi::c_ushort; 3]; 4] = [
     [
         0x28c2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x292f as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -546,7 +546,7 @@ static mut mbfl_docomo2uni_pua: [[::core::ffi::c_ushort; 3]; 4] = [
         0xe6ce as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut mbfl_kddi2uni_pua: [[::core::ffi::c_ushort; 3]; 7] = [
+static mbfl_kddi2uni_pua: [[::core::ffi::c_ushort; 3]; 7] = [
     [
         0x26ec as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x2838 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -583,7 +583,7 @@ static mut mbfl_kddi2uni_pua: [[::core::ffi::c_ushort; 3]; 7] = [
         0xeb89 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut mbfl_kddi2uni_pua_b: [[::core::ffi::c_ushort; 3]; 8] = [
+static mbfl_kddi2uni_pua_b: [[::core::ffi::c_ushort; 3]; 8] = [
     [
         0x24b8 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x24f6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -625,7 +625,7 @@ static mut mbfl_kddi2uni_pua_b: [[::core::ffi::c_ushort; 3]; 8] = [
         0xf080 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut mbfl_sb2uni_pua: [[::core::ffi::c_ushort; 3]; 6] = [
+static mbfl_sb2uni_pua: [[::core::ffi::c_ushort; 3]; 6] = [
     [
         0x27a9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x2802 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -1992,7 +1992,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_utf8_mobile(
     }
     return 0 as ::core::ffi::c_int;
 }
-static mut nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
+static nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
     [
         { const __S: &[u8; 2] = b"CN"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -2006,7 +2006,7 @@ static mut nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
         { const __S: &[u8; 2] = b"US"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
     ]
 };
-static mut nflags_code_kddi: [::core::ffi::c_int; 10] = [
+static nflags_code_kddi: [::core::ffi::c_int; 10] = [
     0x2549 as ::core::ffi::c_int,
     0x2546 as ::core::ffi::c_int,
     0x24c0 as ::core::ffi::c_int,
@@ -2018,7 +2018,7 @@ static mut nflags_code_kddi: [::core::ffi::c_int; 10] = [
     0x24c1 as ::core::ffi::c_int,
     0x27f7 as ::core::ffi::c_int,
 ];
-static mut nflags_code_sb: [::core::ffi::c_int; 10] = [
+static nflags_code_sb: [::core::ffi::c_int; 10] = [
     0x2b0a as ::core::ffi::c_int,
     0x2b05 as ::core::ffi::c_int,
     0x2b08 as ::core::ffi::c_int,
@@ -3067,9 +3067,9 @@ unsafe extern "C" fn mb_wchar_to_utf8_sb(
     (*buf).limit = limit;
 }
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code2_min: ::core::ffi::c_int = 0x203c as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code2_key: [::core::ffi::c_ushort; 63] = [
+static mb_tbl_uni_docomo2code2_min: ::core::ffi::c_int = 0x203c as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code2_key: [::core::ffi::c_ushort; 63] = [
     0x203c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2049 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2122 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3134,7 +3134,7 @@ static mut mb_tbl_uni_docomo2code2_key: [::core::ffi::c_ushort; 63] = [
     0x3030 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3299 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code2_value: [::core::ffi::c_ushort; 63] = [
+static mb_tbl_uni_docomo2code2_value: [::core::ffi::c_ushort; 63] = [
     0x2988 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2987 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x29b6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3200,9 +3200,9 @@ static mut mb_tbl_uni_docomo2code2_value: [::core::ffi::c_ushort; 63] = [
     0x29b8 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_docomo2code2_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_docomo2code3_min: ::core::ffi::c_int = 0x1f17f as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code3_max: ::core::ffi::c_int = 0x1f6bb as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code3_key: [::core::ffi::c_ushort; 169] = [
+static mb_tbl_uni_docomo2code3_min: ::core::ffi::c_int = 0x1f17f as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code3_max: ::core::ffi::c_int = 0x1f6bb as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code3_key: [::core::ffi::c_ushort; 169] = [
     0xf17f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf191 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf193 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3373,7 +3373,7 @@ static mut mb_tbl_uni_docomo2code3_key: [::core::ffi::c_ushort; 169] = [
     0xf6b2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf6bb as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code3_value: [::core::ffi::c_ushort; 169] = [
+static mb_tbl_uni_docomo2code3_value: [::core::ffi::c_ushort; 169] = [
     0x28f0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x295f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x295b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3545,9 +3545,9 @@ static mut mb_tbl_uni_docomo2code3_value: [::core::ffi::c_ushort; 169] = [
     0x28f2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_docomo2code3_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_kddi2code2_min: ::core::ffi::c_int = 0x2002 as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code2_key: [::core::ffi::c_ushort; 112] = [
+static mb_tbl_uni_kddi2code2_min: ::core::ffi::c_int = 0x2002 as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code2_key: [::core::ffi::c_ushort; 112] = [
     0x2002 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2003 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2005 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3661,7 +3661,7 @@ static mut mb_tbl_uni_kddi2code2_key: [::core::ffi::c_ushort; 112] = [
     0x3297 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3299 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_kddi2code2_value: [::core::ffi::c_ushort; 112] = [
+static mb_tbl_uni_kddi2code2_value: [::core::ffi::c_ushort; 112] = [
     0x2811 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2810 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2812 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3776,9 +3776,9 @@ static mut mb_tbl_uni_kddi2code2_value: [::core::ffi::c_ushort; 112] = [
     0x2775 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_kddi2code2_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_kddi2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code3_key: [::core::ffi::c_ushort; 508] = [
+static mb_tbl_uni_kddi2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code3_key: [::core::ffi::c_ushort; 508] = [
     0xf004 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf0cf as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf170 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4288,7 +4288,7 @@ static mut mb_tbl_uni_kddi2code3_key: [::core::ffi::c_ushort; 508] = [
     0xf6bb as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf6c0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_kddi2code3_value: [::core::ffi::c_ushort; 508] = [
+static mb_tbl_uni_kddi2code3_value: [::core::ffi::c_ushort; 508] = [
     0x24bc as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x25a7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x255e as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4799,9 +4799,9 @@ static mut mb_tbl_uni_kddi2code3_value: [::core::ffi::c_ushort; 508] = [
     0x24c3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_kddi2code3_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_sb2code2_min: ::core::ffi::c_int = 0x2122 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code2_key: [::core::ffi::c_ushort; 70] = [
+static mb_tbl_uni_sb2code2_min: ::core::ffi::c_int = 0x2122 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code2_key: [::core::ffi::c_ushort; 70] = [
     0x2122 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2196 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2197 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4873,7 +4873,7 @@ static mut mb_tbl_uni_sb2code2_key: [::core::ffi::c_ushort; 70] = [
     0x3297 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3299 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_sb2code2_value: [::core::ffi::c_ushort; 70] = [
+static mb_tbl_uni_sb2code2_value: [::core::ffi::c_ushort; 70] = [
     0x2b2e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x283e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x283d as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4946,9 +4946,9 @@ static mut mb_tbl_uni_sb2code2_value: [::core::ffi::c_ushort; 70] = [
     0x2994 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_sb2code2_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_sb2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code3_key: [::core::ffi::c_ushort; 387] = [
+static mb_tbl_uni_sb2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code3_key: [::core::ffi::c_ushort; 387] = [
     0xf004 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf170 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf171 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5337,7 +5337,7 @@ static mut mb_tbl_uni_sb2code3_key: [::core::ffi::c_ushort; 387] = [
     0xf6be as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf6c0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_sb2code3_value: [::core::ffi::c_ushort; 387] = [
+static mb_tbl_uni_sb2code3_value: [::core::ffi::c_ushort; 387] = [
     0x27d5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b29 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b2a as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5727,9 +5727,9 @@ static mut mb_tbl_uni_sb2code3_value: [::core::ffi::c_ushort; 387] = [
     0x27e7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_sb2code3_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_docomo2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code5_max: ::core::ffi::c_int = 0xfee33 as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code5_key: [::core::ffi::c_ushort; 37] = [
+static mb_tbl_uni_docomo2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code5_max: ::core::ffi::c_int = 0xfee33 as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code5_key: [::core::ffi::c_ushort; 37] = [
     0xe82d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee10 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee11 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5768,7 +5768,7 @@ static mut mb_tbl_uni_docomo2code5_key: [::core::ffi::c_ushort; 37] = [
     0xee32 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee33 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code5_val: [::core::ffi::c_ushort; 37] = [
+static mb_tbl_uni_docomo2code5_val: [::core::ffi::c_ushort; 37] = [
     0x2965 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2955 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2956 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5808,9 +5808,9 @@ static mut mb_tbl_uni_docomo2code5_val: [::core::ffi::c_ushort; 37] = [
     0x2951 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_docomo2code5_len: ::core::ffi::c_ushort = 0;
-static mut mb_tbl_uni_kddi2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code5_max: ::core::ffi::c_int = 0xfee4a as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code5_key: [::core::ffi::c_ushort; 14] = [
+static mb_tbl_uni_kddi2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code5_max: ::core::ffi::c_int = 0xfee4a as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code5_key: [::core::ffi::c_ushort; 14] = [
     0xe82d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe83c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xeb89 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5826,7 +5826,7 @@ static mut mb_tbl_uni_kddi2code5_key: [::core::ffi::c_ushort; 14] = [
     0xee49 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee4a as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_kddi2code5_val: [::core::ffi::c_ushort; 14] = [
+static mb_tbl_uni_kddi2code5_val: [::core::ffi::c_ushort; 14] = [
     0x27b0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x280a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2839 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5843,9 +5843,9 @@ static mut mb_tbl_uni_kddi2code5_val: [::core::ffi::c_ushort; 14] = [
     0x25c6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_kddi2code5_len: ::core::ffi::c_ushort = 0;
-static mut mb_tbl_uni_sb2code5_min: ::core::ffi::c_int = 0xfe4c5 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code5_max: ::core::ffi::c_int = 0xfee7d as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code5_key: [::core::ffi::c_ushort; 15] = [
+static mb_tbl_uni_sb2code5_min: ::core::ffi::c_int = 0xfe4c5 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code5_max: ::core::ffi::c_int = 0xfee7d as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code5_key: [::core::ffi::c_ushort; 15] = [
     0xe4c5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee70 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee71 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5862,7 +5862,7 @@ static mut mb_tbl_uni_sb2code5_key: [::core::ffi::c_ushort; 15] = [
     0xee7c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee7d as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_sb2code5_val: [::core::ffi::c_ushort; 15] = [
+static mb_tbl_uni_sb2code5_val: [::core::ffi::c_ushort; 15] = [
     0x2b01 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b2f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b30 as ::core::ffi::c_int as ::core::ffi::c_ushort,

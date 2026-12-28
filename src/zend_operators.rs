@@ -1008,7 +1008,7 @@ pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
 pub const ZEND_LONG_MIN: ::core::ffi::c_long = INT64_MIN;
 pub const MAX_LENGTH_OF_LONG: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
 pub const LONG_MIN_DIGITS: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"9223372036854775808\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut long_min_digits: [::core::ffi::c_char; 20] = LONG_MIN_DIGITS;
+static long_min_digits: [::core::ffi::c_char; 20] = LONG_MIN_DIGITS;
 pub const HT_MIN_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1;

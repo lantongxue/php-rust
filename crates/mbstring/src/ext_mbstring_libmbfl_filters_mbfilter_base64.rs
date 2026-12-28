@@ -243,7 +243,7 @@ pub static mut vtbl_b64_8bit: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
+static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x42 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x43 as ::core::ffi::c_int as ::core::ffi::c_uchar,

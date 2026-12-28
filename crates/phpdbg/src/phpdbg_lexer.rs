@@ -411,7 +411,7 @@ pub unsafe extern "C" fn phpdbg_lex(
 ) -> ::core::ffi::c_int {
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
-    static mut yybm_NORMAL: [::core::ffi::c_uchar; 512] = [
+    static yybm_NORMAL: [::core::ffi::c_uchar; 512] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         62 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         62 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -925,7 +925,7 @@ pub unsafe extern "C" fn phpdbg_lex(
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_PRE_RAW: [::core::ffi::c_uchar; 256] = [
+    static yybm_PRE_RAW: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1183,7 +1183,7 @@ pub unsafe extern "C" fn phpdbg_lex(
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_RAW: [::core::ffi::c_uchar; 256] = [
+    static yybm_RAW: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         247 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         247 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1441,7 +1441,7 @@ pub unsafe extern "C" fn phpdbg_lex(
         247 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         247 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_INITIAL: [::core::ffi::c_uchar; 256] = [
+    static yybm_INITIAL: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,

@@ -2765,11 +2765,11 @@ pub unsafe extern "C" fn zend_register_generator_ce() {
     );
     zend_ce_ClosedGeneratorException = register_class_ClosedGeneratorException(zend_ce_exception);
 }
-static mut ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
-static mut ZEND_GENERATOR_FORCED_CLOSE: uint8_t = 0x2 as uint8_t;
-static mut ZEND_GENERATOR_AT_FIRST_YIELD: uint8_t = 0x4 as uint8_t;
-static mut ZEND_GENERATOR_DO_INIT: uint8_t = 0x8 as uint8_t;
-static mut ZEND_GENERATOR_IN_FIBER: uint8_t = 0x10 as uint8_t;
+static ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
+static ZEND_GENERATOR_FORCED_CLOSE: uint8_t = 0x2 as uint8_t;
+static ZEND_GENERATOR_AT_FIRST_YIELD: uint8_t = 0x4 as uint8_t;
+static ZEND_GENERATOR_DO_INIT: uint8_t = 0x8 as uint8_t;
+static ZEND_GENERATOR_IN_FIBER: uint8_t = 0x10 as uint8_t;
 #[inline(always)]
 unsafe extern "C" fn zend_generator_get_current(
     mut generator: *mut zend_generator,

@@ -456,7 +456,7 @@ pub(crate) unsafe extern "C" fn mb_convert_buf_result(
     return ret;
 }
 
-static mut mbfl_hexchar_table: [::core::ffi::c_char; 16] = [
+static mbfl_hexchar_table: [::core::ffi::c_char; 16] = [
     0x30 as ::core::ffi::c_int as ::core::ffi::c_char,
     0x31 as ::core::ffi::c_int as ::core::ffi::c_char,
     0x32 as ::core::ffi::c_int as ::core::ffi::c_char,

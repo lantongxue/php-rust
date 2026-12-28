@@ -618,7 +618,7 @@ static mut iso8859_2_aliases: [*const ::core::ffi::c_char; 3] = [
     b"latin2\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_2_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_2_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x104 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2d8 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -908,7 +908,7 @@ static mut iso8859_3_aliases: [*const ::core::ffi::c_char; 3] = [
     b"latin3\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_3_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_3_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x126 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2d8 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -1198,7 +1198,7 @@ static mut iso8859_4_aliases: [*const ::core::ffi::c_char; 3] = [
     b"latin4\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_4_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_4_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x104 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x138 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -1488,7 +1488,7 @@ static mut iso8859_5_aliases: [*const ::core::ffi::c_char; 3] = [
     b"cyrillic\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_5_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_5_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x401 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x402 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -1778,7 +1778,7 @@ static mut iso8859_6_aliases: [*const ::core::ffi::c_char; 3] = [
     b"arabic\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_6_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_6_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -2068,7 +2068,7 @@ static mut iso8859_7_aliases: [*const ::core::ffi::c_char; 3] = [
     b"greek\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_7_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_7_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2018 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2019 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -2358,7 +2358,7 @@ static mut iso8859_8_aliases: [*const ::core::ffi::c_char; 3] = [
     b"hebrew\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_8_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_8_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -2648,7 +2648,7 @@ static mut iso8859_9_aliases: [*const ::core::ffi::c_char; 3] = [
     b"latin5\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_9_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_9_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -2938,7 +2938,7 @@ static mut iso8859_10_aliases: [*const ::core::ffi::c_char; 3] = [
     b"latin6\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_10_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_10_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x104 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x112 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3228,7 +3228,7 @@ static mut iso8859_13_aliases: [*const ::core::ffi::c_char; 2] = [
     b"ISO8859-13\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_13_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_13_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x201d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3519,7 +3519,7 @@ static mut iso8859_14_aliases: [*const ::core::ffi::c_char; 3] = [
     b"latin8\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_14_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_14_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1e02 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1e03 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3809,7 +3809,7 @@ static mut iso8859_15_aliases: [*const ::core::ffi::c_char; 2] = [
     b"ISO8859-15\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_15_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_15_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4099,7 +4099,7 @@ static mut iso8859_16_aliases: [*const ::core::ffi::c_char; 2] = [
     b"ISO8859-16\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut iso8859_16_ucs_table: [::core::ffi::c_ushort; 96] = [
+static iso8859_16_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x104 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x105 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4391,7 +4391,7 @@ static mut cp1251_aliases: [*const ::core::ffi::c_char; 4] = [
     b"WINDOWS-1251\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut cp1251_ucs_table: [::core::ffi::c_ushort; 128] = [
+static cp1251_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x402 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x403 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x201a as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4712,7 +4712,7 @@ static mut cp1252_aliases: [*const ::core::ffi::c_char; 2] = [
     b"cp1252\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut cp1252_ucs_table: [::core::ffi::c_ushort; 32] = [
+static cp1252_ucs_table: [::core::ffi::c_ushort; 32] = [
     0x20ac as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x81 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x201a as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5026,7 +5026,7 @@ static mut cp1254_aliases: [*const ::core::ffi::c_char; 4] = [
     b"WINDOWS-1254\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut cp1254_ucs_table: [::core::ffi::c_ushort; 128] = [
+static cp1254_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x20ac as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x201a as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5349,7 +5349,7 @@ static mut cp866_aliases: [*const ::core::ffi::c_char; 4] = [
     b"IBM-866\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut cp866_ucs_table: [::core::ffi::c_ushort; 128] = [
+static cp866_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x410 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x411 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x412 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5672,7 +5672,7 @@ static mut cp850_aliases: [*const ::core::ffi::c_char; 4] = [
     b"IBM-850\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut cp850_ucs_table: [::core::ffi::c_ushort; 128] = [
+static cp850_ucs_table: [::core::ffi::c_ushort; 128] = [
     0xc7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfc as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5993,7 +5993,7 @@ static mut koi8r_aliases: [*const ::core::ffi::c_char; 2] = [
     b"KOI8R\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut koi8r_ucs_table: [::core::ffi::c_ushort; 128] = [
+static koi8r_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x2500 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2502 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x250c as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -6314,7 +6314,7 @@ static mut koi8u_aliases: [*const ::core::ffi::c_char; 2] = [
     b"KOI8U\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut koi8u_ucs_table: [::core::ffi::c_ushort; 128] = [
+static koi8u_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x2500 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2502 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x250c as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -6637,7 +6637,7 @@ static mut armscii8_aliases: [*const ::core::ffi::c_char; 4] = [
     b"ARMSCII8\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-static mut armscii8_ucs_table: [::core::ffi::c_ushort; 96] = [
+static armscii8_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x587 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -6735,7 +6735,7 @@ static mut armscii8_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x55a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_armscii8_table: [::core::ffi::c_uchar; 8] = [
+static ucs_armscii8_table: [::core::ffi::c_uchar; 8] = [
     0xa5 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xa4 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x2a as ::core::ffi::c_int as ::core::ffi::c_uchar,

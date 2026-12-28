@@ -739,7 +739,7 @@ pub type zend_syntax_highlighter_ini = _zend_syntax_highlighter_ini;
 pub const SIZEOF_ZEND_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const MAX_LENGTH_OF_LONG: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
 pub const LONG_MIN_DIGITS: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"9223372036854775808\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut long_min_digits: [::core::ffi::c_char; 20] = LONG_MIN_DIGITS;
+static long_min_digits: [::core::ffi::c_char; 20] = LONG_MIN_DIGITS;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
@@ -3087,7 +3087,7 @@ pub unsafe extern "C" fn lex_scan(
     let mut doc_com: ::core::ffi::c_int = 0;
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
-    static mut yybm_ST_IN_SCRIPTING: [::core::ffi::c_uchar; 512] = [
+    static yybm_ST_IN_SCRIPTING: [::core::ffi::c_uchar; 512] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         134 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         134 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -3601,7 +3601,7 @@ pub unsafe extern "C" fn lex_scan(
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_LOOKING_FOR_PROPERTY: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_LOOKING_FOR_PROPERTY: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -3859,7 +3859,7 @@ pub unsafe extern "C" fn lex_scan(
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_BACKQUOTE: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_BACKQUOTE: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -4117,7 +4117,7 @@ pub unsafe extern "C" fn lex_scan(
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_DOUBLE_QUOTES: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_DOUBLE_QUOTES: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -4375,7 +4375,7 @@ pub unsafe extern "C" fn lex_scan(
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_HEREDOC: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_HEREDOC: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -4633,7 +4633,7 @@ pub unsafe extern "C" fn lex_scan(
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_LOOKING_FOR_VARNAME: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_LOOKING_FOR_VARNAME: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -4891,7 +4891,7 @@ pub unsafe extern "C" fn lex_scan(
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_VAR_OFFSET: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_VAR_OFFSET: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -5149,7 +5149,7 @@ pub unsafe extern "C" fn lex_scan(
         16 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         16 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_SHEBANG: [::core::ffi::c_uchar; 256] = [
+    static yybm_SHEBANG: [::core::ffi::c_uchar; 256] = [
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,

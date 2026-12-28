@@ -177350,7 +177350,7 @@ unsafe fn zend_vm_get_opcode_handler_idx(
     mut spec: uint32_t,
     mut op: *const zend_op,
 ) -> uint32_t {
-    static mut zend_vm_decode: [::core::ffi::c_int; 9] = [
+    static zend_vm_decode: [::core::ffi::c_int; 9] = [
         _UNUSED_CODE,
         _CONST_CODE,
         _TMP_CODE,
@@ -177982,7 +177982,7 @@ unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_
     }
 }
 
-static mut ZEND_GENERATOR_FORCED_CLOSE: uint8_t = 0x2 as uint8_t;
+static ZEND_GENERATOR_FORCED_CLOSE: uint8_t = 0x2 as uint8_t;
 #[inline(always)]
 unsafe extern "C" fn zend_generator_get_current(
     mut generator: *mut zend_generator,

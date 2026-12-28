@@ -2438,7 +2438,7 @@ pub unsafe extern "C" fn xdebug_add_variable_attributes(
         );
     };
 }
-static mut xml_encode_count: [::core::ffi::c_char; 256] = [
+static xml_encode_count: [::core::ffi::c_char; 256] = [
     4 as ::core::ffi::c_int as ::core::ffi::c_char,
     1 as ::core::ffi::c_int as ::core::ffi::c_char,
     1 as ::core::ffi::c_int as ::core::ffi::c_char,

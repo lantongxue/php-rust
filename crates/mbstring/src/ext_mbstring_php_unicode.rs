@@ -1141,7 +1141,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
 }
 pub const UC_CASED: ::core::ffi::c_int = 35 as ::core::ffi::c_int;
 pub const UC_CASE_IGNORABLE: ::core::ffi::c_int = 36 as ::core::ffi::c_int;
-static mut _ucprop_offsets: [::core::ffi::c_ushort; 40] = [
+static _ucprop_offsets: [::core::ffi::c_ushort; 40] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2da as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x45c as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -1183,7 +1183,7 @@ static mut _ucprop_offsets: [::core::ffi::c_ushort; 40] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut _ucprop_ranges: [::core::ffi::c_uint; 10788] = [
+static _ucprop_ranges: [::core::ffi::c_uint; 10788] = [
     0x300 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x36f as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x483 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -11973,8 +11973,8 @@ static mut _ucprop_ranges: [::core::ffi::c_uint; 10788] = [
     0xe0100 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0xe01ef as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut _uccase_upper_g_size: ::core::ffi::c_uint = 296 as ::core::ffi::c_uint;
-static mut _uccase_upper_g: [::core::ffi::c_short; 296] = [
+static _uccase_upper_g_size: ::core::ffi::c_uint = 296 as ::core::ffi::c_uint;
+static _uccase_upper_g: [::core::ffi::c_short; 296] = [
     5173 as ::core::ffi::c_int as ::core::ffi::c_short,
     1327 as ::core::ffi::c_int as ::core::ffi::c_short,
     662 as ::core::ffi::c_int as ::core::ffi::c_short,
@@ -12272,8 +12272,8 @@ static mut _uccase_upper_g: [::core::ffi::c_short; 296] = [
     3076 as ::core::ffi::c_int as ::core::ffi::c_short,
     1 as ::core::ffi::c_int as ::core::ffi::c_short,
 ];
-static mut _uccase_upper_table_size: ::core::ffi::c_uint = 1580 as ::core::ffi::c_uint;
-static mut _uccase_upper_table: [::core::ffi::c_uint; 3160] = [
+static _uccase_upper_table_size: ::core::ffi::c_uint = 1580 as ::core::ffi::c_uint;
+static _uccase_upper_table: [::core::ffi::c_uint; 3160] = [
     0x7a as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x5a as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x105a0 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -15435,8 +15435,8 @@ static mut _uccase_upper_table: [::core::ffi::c_uint; 3160] = [
     0x71 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x51 as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut _uccase_lower_g_size: ::core::ffi::c_uint = 339 as ::core::ffi::c_uint;
-static mut _uccase_lower_g: [::core::ffi::c_short; 339] = [
+static _uccase_lower_g_size: ::core::ffi::c_uint = 339 as ::core::ffi::c_uint;
+static _uccase_lower_g: [::core::ffi::c_short; 339] = [
     2657 as ::core::ffi::c_int as ::core::ffi::c_short,
     182 as ::core::ffi::c_int as ::core::ffi::c_short,
     11 as ::core::ffi::c_int as ::core::ffi::c_short,
@@ -15777,8 +15777,8 @@ static mut _uccase_lower_g: [::core::ffi::c_short; 339] = [
     1005 as ::core::ffi::c_int as ::core::ffi::c_short,
     10 as ::core::ffi::c_int as ::core::ffi::c_short,
 ];
-static mut _uccase_lower_table_size: ::core::ffi::c_uint = 1488 as ::core::ffi::c_uint;
-static mut _uccase_lower_table: [::core::ffi::c_uint; 2976] = [
+static _uccase_lower_table_size: ::core::ffi::c_uint = 1488 as ::core::ffi::c_uint;
+static _uccase_lower_table: [::core::ffi::c_uint; 2976] = [
     0x50 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x70 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x4a8 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -18756,8 +18756,8 @@ static mut _uccase_lower_table: [::core::ffi::c_uint; 2976] = [
     0x10d5d as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x10d7d as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut _uccase_title_g_size: ::core::ffi::c_uint = 35 as ::core::ffi::c_uint;
-static mut _uccase_title_g: [::core::ffi::c_short; 35] = [
+static _uccase_title_g_size: ::core::ffi::c_uint = 35 as ::core::ffi::c_uint;
+static _uccase_title_g: [::core::ffi::c_short; 35] = [
     -(15 as ::core::ffi::c_int) as ::core::ffi::c_short,
     -(10 as ::core::ffi::c_int) as ::core::ffi::c_short,
     537 as ::core::ffi::c_int as ::core::ffi::c_short,
@@ -18794,8 +18794,8 @@ static mut _uccase_title_g: [::core::ffi::c_short; 35] = [
     1350 as ::core::ffi::c_int as ::core::ffi::c_short,
     -(117 as ::core::ffi::c_int) as ::core::ffi::c_short,
 ];
-static mut _uccase_title_table_size: ::core::ffi::c_uint = 135 as ::core::ffi::c_uint;
-static mut _uccase_title_table: [::core::ffi::c_uint; 270] = [
+static _uccase_title_table_size: ::core::ffi::c_uint = 135 as ::core::ffi::c_uint;
+static _uccase_title_table: [::core::ffi::c_uint; 270] = [
     0x1fbc as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x1fbc as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x10d6 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -19067,8 +19067,8 @@ static mut _uccase_title_table: [::core::ffi::c_uint; 270] = [
     0x1f93 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x1f9b as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut _uccase_fold_g_size: ::core::ffi::c_uint = 298 as ::core::ffi::c_uint;
-static mut _uccase_fold_g: [::core::ffi::c_short; 298] = [
+static _uccase_fold_g_size: ::core::ffi::c_uint = 298 as ::core::ffi::c_uint;
+static _uccase_fold_g: [::core::ffi::c_short; 298] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_short,
     400 as ::core::ffi::c_int as ::core::ffi::c_short,
     2 as ::core::ffi::c_int as ::core::ffi::c_short,
@@ -19368,8 +19368,8 @@ static mut _uccase_fold_g: [::core::ffi::c_short; 298] = [
     66 as ::core::ffi::c_int as ::core::ffi::c_short,
     -(1368 as ::core::ffi::c_int) as ::core::ffi::c_short,
 ];
-static mut _uccase_fold_table_size: ::core::ffi::c_uint = 1585 as ::core::ffi::c_uint;
-static mut _uccase_fold_table: [::core::ffi::c_uint; 3170] = [
+static _uccase_fold_table_size: ::core::ffi::c_uint = 1585 as ::core::ffi::c_uint;
+static _uccase_fold_table: [::core::ffi::c_uint; 3170] = [
     0x10d53 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x10d73 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x118b4 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -22541,7 +22541,7 @@ static mut _uccase_fold_table: [::core::ffi::c_uint; 3170] = [
     0xa7d0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0xa7d1 as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut _uccase_extra_table: [::core::ffi::c_uint; 727] = [
+static _uccase_extra_table: [::core::ffi::c_uint; 727] = [
     0x1f88 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x1f08 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x399 as ::core::ffi::c_int as ::core::ffi::c_uint,

@@ -2661,7 +2661,7 @@ unsafe fn php_var_unserialize_internal(
     }
     start = cursor;
     let mut yych: ::core::ffi::c_uchar = 0;
-    static mut yybm: [::core::ffi::c_uchar; 256] = [
+    static yybm: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,

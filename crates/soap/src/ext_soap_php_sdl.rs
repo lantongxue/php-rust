@@ -14586,7 +14586,7 @@ pub unsafe extern "C" fn get_sdl(
         } else {
             0 as size_t
         };
-        static mut ids: [::core::ffi::c_char; 2] = [
+        static ids: [::core::ffi::c_char; 2] = [
             SIZEOF_ZEND_LONG as ::core::ffi::c_char,
             SOAP_BIG_ENDIAN as ::core::ffi::c_char,
         ];

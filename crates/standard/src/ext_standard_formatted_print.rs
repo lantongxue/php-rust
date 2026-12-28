@@ -562,8 +562,8 @@ pub const ADJ_PRECISION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const NUM_BUF_SIZE: ::core::ffi::c_int = 500 as ::core::ffi::c_int;
 pub const FLOAT_PRECISION: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const MAX_FLOAT_PRECISION: ::core::ffi::c_int = 53 as ::core::ffi::c_int;
-static mut hexchars: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut HEXCHARS: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static hexchars: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static HEXCHARS: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
 unsafe fn php_sprintf_appendchar(
     mut buffer: *mut *mut zend_string,

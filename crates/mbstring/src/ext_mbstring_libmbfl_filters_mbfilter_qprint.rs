@@ -394,7 +394,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_qprintenc_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-static mut hex2code_map: [::core::ffi::c_int; 256] = [
+static hex2code_map: [::core::ffi::c_int; 256] = [
     -(1 as ::core::ffi::c_int),
     -(1 as ::core::ffi::c_int),
     -(1 as ::core::ffi::c_int),

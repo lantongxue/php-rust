@@ -15776,7 +15776,7 @@ pub unsafe extern "C" fn zim_RedisCluster_digest(
         1 as ::core::ffi::c_int,
     );
 }
-static mut gperf_downcase: [::core::ffi::c_uchar; 256] = [
+static gperf_downcase: [::core::ffi::c_uchar; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -16061,7 +16061,7 @@ unsafe fn redis_readonly_hash(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_uint {
-    static mut asso_values: [::core::ffi::c_uchar; 256] = [
+    static asso_values: [::core::ffi::c_uchar; 256] = [
         219 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         219 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         219 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -16358,7 +16358,7 @@ unsafe fn redis_readonly_command(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *const ::core::ffi::c_char {
-    static mut lengthtable: [::core::ffi::c_uchar; 219] = [
+    static lengthtable: [::core::ffi::c_uchar; 219] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,

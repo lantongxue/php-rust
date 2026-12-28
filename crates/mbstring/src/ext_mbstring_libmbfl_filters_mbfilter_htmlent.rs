@@ -207,7 +207,7 @@ use php_zend_helpers::mb_convert_buf_ensure;
 
 use php_zend_helpers::mb_convert_buf_add;
 
-static mut htmlentitifieds: [::core::ffi::c_int; 256] = [
+static htmlentitifieds: [::core::ffi::c_int; 256] = [
     0 as ::core::ffi::c_int,
     0 as ::core::ffi::c_int,
     0 as ::core::ffi::c_int,
@@ -678,7 +678,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_enc_flush(
     return 0 as ::core::ffi::c_int;
 }
 pub const html_enc_buffer_size: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-static mut html_entity_chars: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static html_entity_chars: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {
     (*filter).status = 0 as ::core::ffi::c_int;

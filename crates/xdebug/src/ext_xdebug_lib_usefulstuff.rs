@@ -559,7 +559,7 @@ pub unsafe extern "C" fn xdebug_raw_url_decode(
     *dest = '\0' as i32 as ::core::ffi::c_char;
     return dest.offset_from(str) as ::core::ffi::c_long as ::core::ffi::c_int;
 }
-static mut hexchars: [::core::ffi::c_uchar; 17] = unsafe {
+static hexchars: [::core::ffi::c_uchar; 17] = unsafe {
     ::core::mem::transmute::<
         [u8; 17],
         [::core::ffi::c_uchar; 17],

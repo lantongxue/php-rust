@@ -803,7 +803,7 @@ static mut lexbor_idna: lxb_unicode_idna_t = lxb_unicode_idna_t {
         flush_cp: 0,
     },
 };
-static mut lexbor_mraw_byte_size: size_t = 8192 as size_t;
+static lexbor_mraw_byte_size: size_t = 8192 as size_t;
 #[inline(always)]
 unsafe fn zval_string_or_null_to_lexbor_str(
     mut value: *mut zval,

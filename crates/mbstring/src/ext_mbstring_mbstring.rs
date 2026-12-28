@@ -15341,7 +15341,7 @@ unsafe extern "C" fn php_mb_gpc_get_detect_order(
 unsafe extern "C" fn php_mb_gpc_set_input_encoding(mut encoding: *const zend_encoding) {
     mbstring_globals.http_input_identify = encoding as *const mbfl_encoding;
 }
-static mut base64_table: [::core::ffi::c_uchar; 65] = [
+static base64_table: [::core::ffi::c_uchar; 65] = [
     0x41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x42 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x43 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -17681,7 +17681,7 @@ static mut mbfl_eaw_table: [C2RustUnnamed_17; 123] = [
         end: 0x3fffd as ::core::ffi::c_int,
     },
 ];
-static mut mime_char_needs_qencode: [::core::ffi::c_uchar; 128] = [
+static mime_char_needs_qencode: [::core::ffi::c_uchar; 128] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,

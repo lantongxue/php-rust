@@ -4169,7 +4169,7 @@ pub unsafe extern "C" fn ra_rehash(
     }
 }
 pub const PARSE_STRING: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-static mut crc32tab: [::core::ffi::c_uint; 256] = [
+static crc32tab: [::core::ffi::c_uint; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x77073096 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0xee0e612c as ::core::ffi::c_uint,

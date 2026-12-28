@@ -492,8 +492,8 @@ use php_zend_helpers::zval_get_tmp_string;
 use php_zend_helpers::zend_tmp_string_release;
 
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut rot13_from: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut rot13_to: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rot13_from: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rot13_to: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn strfilter_rot13_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
@@ -550,8 +550,8 @@ static mut strfilter_rot13_factory: php_stream_filter_factory = {
         ),
     }
 };
-static mut lowercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"abcdefghijklmnopqrstuvwxyz\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut uppercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static lowercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"abcdefghijklmnopqrstuvwxyz\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static uppercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn strfilter_toupper_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
@@ -664,7 +664,7 @@ static mut strfilter_tolower_factory: php_stream_filter_factory = {
         ),
     }
 };
-static mut b64_tbl_enc: [::core::ffi::c_uchar; 256] = [
+static b64_tbl_enc: [::core::ffi::c_uchar; 256] = [
     'A' as i32 as ::core::ffi::c_uchar,
     'B' as i32 as ::core::ffi::c_uchar,
     'C' as i32 as ::core::ffi::c_uchar,
@@ -1320,7 +1320,7 @@ unsafe extern "C" fn php_conv_base64_encode_convert(
     (*inst).line_ccnt = line_ccnt;
     return err;
 }
-static mut b64_tbl_dec: [::core::ffi::c_uint; 256] = [
+static b64_tbl_dec: [::core::ffi::c_uint; 256] = [
     64 as ::core::ffi::c_int as ::core::ffi::c_uint,
     64 as ::core::ffi::c_int as ::core::ffi::c_uint,
     64 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -1615,7 +1615,7 @@ unsafe extern "C" fn php_conv_base64_decode_convert(
     let mut icnt: size_t = 0;
     let mut ocnt: size_t = 0;
     let mut ustat: ::core::ffi::c_uint = 0;
-    static mut nbitsof_pack: ::core::ffi::c_uint = 8 as ::core::ffi::c_uint;
+    static nbitsof_pack: ::core::ffi::c_uint = 8 as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(in_pp.is_null()) || php_zend_type_core::ptr_is_absent(in_left_p.is_null()) {
         if php_zend_type_core::value_is_nonzero((*inst).eos) || (*inst).urem_nbits == 0 as ::core::ffi::c_uint {
             return PHP_CONV_ERR_SUCCESS;

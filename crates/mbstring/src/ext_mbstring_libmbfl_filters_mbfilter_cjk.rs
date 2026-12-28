@@ -188,7 +188,7 @@ use php_zend_helpers::mb_convert_buf_add3;
 
 use php_zend_helpers::mb_convert_buf_add4;
 
-static mut nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
+static nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
     [
         { const __S: &[u8; 2] = b"CN"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -202,7 +202,7 @@ static mut nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
         { const __S: &[u8; 2] = b"US"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
     ]
 };
-static mut nflags_code_kddi: [::core::ffi::c_int; 10] = [
+static nflags_code_kddi: [::core::ffi::c_int; 10] = [
     0x2549 as ::core::ffi::c_int,
     0x2546 as ::core::ffi::c_int,
     0x24c0 as ::core::ffi::c_int,
@@ -214,7 +214,7 @@ static mut nflags_code_kddi: [::core::ffi::c_int; 10] = [
     0x24c1 as ::core::ffi::c_int,
     0x27f7 as ::core::ffi::c_int,
 ];
-static mut nflags_code_sb: [::core::ffi::c_int; 10] = [
+static nflags_code_sb: [::core::ffi::c_int; 10] = [
     0x2b0a as ::core::ffi::c_int,
     0x2b05 as ::core::ffi::c_int,
     0x2b08 as ::core::ffi::c_int,
@@ -226,7 +226,7 @@ static mut nflags_code_sb: [::core::ffi::c_int; 10] = [
     0x2b09 as ::core::ffi::c_int,
     0x2b03 as ::core::ffi::c_int,
 ];
-static mut nflags_kddi: [[::core::ffi::c_char; 2]; 6] = unsafe {
+static nflags_kddi: [[::core::ffi::c_char; 2]; 6] = unsafe {
     [
         { const __S: &[u8; 2] = b"FR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         { const __S: &[u8; 2] = b"DE"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -236,7 +236,7 @@ static mut nflags_kddi: [[::core::ffi::c_char; 2]; 6] = unsafe {
         { const __S: &[u8; 2] = b"KR"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
     ]
 };
-static mut nflags_sb: [[::core::ffi::c_char; 2]; 10] = unsafe {
+static nflags_sb: [[::core::ffi::c_char; 2]; 10] = unsafe {
     [
         { const __S: &[u8; 2] = b"JP"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         { const __S: &[u8; 2] = b"US"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -5418,7 +5418,7 @@ unsafe extern "C" fn mbfl_filt_conv_cp5022x_wchar(
     return 0 as ::core::ffi::c_int;
 }
 use self::mbfl_filt_conv_jis_wchar_flush as mbfl_filt_conv_cp5022x_wchar_flush;
-static mut hankana2zenkana_table: [::core::ffi::c_uchar; 64] = [
+static hankana2zenkana_table: [::core::ffi::c_uchar; 64] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xc as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -5484,7 +5484,7 @@ static mut hankana2zenkana_table: [::core::ffi::c_uchar; 64] = [
     0x9b as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x9c as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut hankana2zenhira_table: [::core::ffi::c_uchar; 64] = [
+static hankana2zenhira_table: [::core::ffi::c_uchar; 64] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xc as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -5550,7 +5550,7 @@ static mut hankana2zenhira_table: [::core::ffi::c_uchar; 64] = [
     0x9b as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x9c as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut zenkana2hankana_table: [[::core::ffi::c_uchar; 2]; 84] = [
+static zenkana2hankana_table: [[::core::ffi::c_uchar; 2]; 84] = [
     [
         0x67 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -10451,7 +10451,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_sjis(
     }
     return 0 as ::core::ffi::c_int;
 }
-static mut sjis_decode_tbl1: [::core::ffi::c_ushort; 256] = [
+static sjis_decode_tbl1: [::core::ffi::c_ushort; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -10709,7 +10709,7 @@ static mut sjis_decode_tbl1: [::core::ffi::c_ushort; 256] = [
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut sjis_decode_tbl2: [::core::ffi::c_ushort; 256] = [
+static sjis_decode_tbl2: [::core::ffi::c_ushort; 256] = [
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -12665,7 +12665,7 @@ unsafe fn process_s_form(
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-static mut transcoding_hint_cp_width: [::core::ffi::c_int; 3] = [
+static transcoding_hint_cp_width: [::core::ffi::c_int; 3] = [
     3 as ::core::ffi::c_int,
     4 as ::core::ffi::c_int,
     5 as ::core::ffi::c_int,
@@ -14169,7 +14169,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_sjis_mobile_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-static mut sjis_mobile_decode_tbl1: [::core::ffi::c_ushort; 256] = [
+static sjis_mobile_decode_tbl1: [::core::ffi::c_ushort; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -17284,7 +17284,7 @@ unsafe extern "C" fn mb_wchar_to_sjiswin(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut mblen_table_sjis: [::core::ffi::c_uchar; 256] = [
+static mblen_table_sjis: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -17542,7 +17542,7 @@ static mut mblen_table_sjis: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut mblen_table_sjismac: [::core::ffi::c_uchar; 256] = [
+static mblen_table_sjismac: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -17800,7 +17800,7 @@ static mut mblen_table_sjismac: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut mblen_table_sjis_mobile: [::core::ffi::c_uchar; 256] = [
+static mblen_table_sjis_mobile: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -18457,7 +18457,7 @@ pub static mut mbfl_encoding_sjis2004: mbfl_encoding = {
         cut: None,
     }
 };
-static mut mblen_table_sjiswin: [::core::ffi::c_uchar; 256] = [
+static mblen_table_sjiswin: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -22814,7 +22814,7 @@ unsafe extern "C" fn mb_wchar_to_uhc(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut mblen_table_eucjp: [::core::ffi::c_uchar; 256] = [
+static mblen_table_eucjp: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -23336,7 +23336,7 @@ pub static mut mbfl_encoding_cp51932: mbfl_encoding = {
         cut: None,
     }
 };
-static mut mblen_table_euccn: [::core::ffi::c_uchar; 256] = [
+static mblen_table_euccn: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -23797,7 +23797,7 @@ pub static mut mbfl_encoding_euc_kr: mbfl_encoding = {
         cut: None,
     }
 };
-static mut mblen_table_81_to_fe: [::core::ffi::c_uchar; 256] = [
+static mblen_table_81_to_fe: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -24696,7 +24696,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_gb18030(
     }
     return 0 as ::core::ffi::c_int;
 }
-static mut gb18030_pua_tbl3: [::core::ffi::c_ushort; 81] = [
+static gb18030_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe816 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe817 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -25934,7 +25934,7 @@ unsafe extern "C" fn mb_wchar_to_cp936(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut gb18030_2022_pua_tbl3: [::core::ffi::c_ushort; 81] = [
+static gb18030_2022_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe816 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe817 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -26858,7 +26858,7 @@ pub static mut mbfl_encoding_gb18030_2022: mbfl_encoding = {
         ),
     }
 };
-static mut cp950_pua_tbl: [[::core::ffi::c_ushort; 4]; 5] = [
+static cp950_pua_tbl: [[::core::ffi::c_ushort; 4]; 5] = [
     [
         0xe000 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xe310 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -70449,7 +70449,7 @@ pub static mut ucs_r_jis_table: [::core::ffi::c_ushort; 230] = [
 pub static mut ucs_r_jis_table_min: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut ucs_r_jis_table_max: ::core::ffi::c_int = 0;
-static mut jisx0213_ucs_table: [::core::ffi::c_ushort; 11280] = [
+static jisx0213_ucs_table: [::core::ffi::c_ushort; 11280] = [
     0x3000 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3001 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3002 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -81732,7 +81732,7 @@ static mut jisx0213_ucs_table: [::core::ffi::c_ushort; 11280] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut jisx0213_ucs_table_size: ::core::ffi::c_int = 0;
-static mut ucs_a1_jisx0213_table: [::core::ffi::c_ushort; 1120] = [
+static ucs_a1_jisx0213_table: [::core::ffi::c_ushort; 1120] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -82854,7 +82854,7 @@ static mut ucs_a1_jisx0213_table: [::core::ffi::c_ushort; 1120] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_hk_jisx0213_table: [::core::ffi::c_ushort; 256] = [
+static ucs_hk_jisx0213_table: [::core::ffi::c_ushort; 256] = [
     0x2121 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2122 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2123 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -83112,7 +83112,7 @@ static mut ucs_hk_jisx0213_table: [::core::ffi::c_ushort; 256] = [
     0x2134 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2238 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_i_jisx0213_table: [::core::ffi::c_ushort; 20992] = [
+static ucs_i_jisx0213_table: [::core::ffi::c_ushort; 20992] = [
     0x306c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x437a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x7f22 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -104106,7 +104106,7 @@ static mut ucs_i_jisx0213_table: [::core::ffi::c_ushort; 20992] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_r_jisx0213_table: [::core::ffi::c_ushort; 230] = [
+static ucs_r_jisx0213_table: [::core::ffi::c_ushort; 230] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x212a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2230 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -104338,7 +104338,7 @@ static mut ucs_r_jisx0213_table: [::core::ffi::c_ushort; 230] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x216f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_r2_jisx0213_table: [::core::ffi::c_ushort; 92] = [
+static ucs_r2_jisx0213_table: [::core::ffi::c_ushort; 92] = [
     0x2f4b as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2f57 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4f72 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -104432,7 +104432,7 @@ static mut ucs_r2_jisx0213_table: [::core::ffi::c_ushort; 92] = [
     0x7d76 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x7d7b as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_r2b_jisx0213_cmap_key: [::core::ffi::c_ushort; 7] = [
+static ucs_r2b_jisx0213_cmap_key: [::core::ffi::c_ushort; 7] = [
     0xf91d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf928 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf929 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -104441,7 +104441,7 @@ static mut ucs_r2b_jisx0213_cmap_key: [::core::ffi::c_ushort; 7] = [
     0xf9d0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf9dc as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_r2b_jisx0213_cmap_val: [::core::ffi::c_ushort; 7] = [
+static ucs_r2b_jisx0213_cmap_val: [::core::ffi::c_ushort; 7] = [
     0x763b as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x742e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x754e as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -104451,7 +104451,7 @@ static mut ucs_r2b_jisx0213_cmap_val: [::core::ffi::c_ushort; 7] = [
     0x7d5d as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut ucs_r2b_jisx0213_cmap_len: ::core::ffi::c_int = 0;
-static mut ucs_c1_jisx0213_tbl: [::core::ffi::c_ushort; 818] = [
+static ucs_c1_jisx0213_tbl: [::core::ffi::c_ushort; 818] = [
     0x1e3e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1e3f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1f70 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -105271,7 +105271,7 @@ static mut ucs_c1_jisx0213_tbl: [::core::ffi::c_ushort; 818] = [
     0x4d77 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4d77 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_c1_jisx0213_ofst: [::core::ffi::c_ushort; 409] = [
+static ucs_c1_jisx0213_ofst: [::core::ffi::c_ushort; 409] = [
     0x2872 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b46 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b50 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -105683,9 +105683,9 @@ static mut ucs_c1_jisx0213_ofst: [::core::ffi::c_ushort; 409] = [
     0x9860 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut ucs_c1_jisx0213_tbl_len: ::core::ffi::c_int = 0;
-static mut ucs_c1_jisx0213_min: ::core::ffi::c_int = 0x1e00 as ::core::ffi::c_int;
-static mut ucs_c1_jisx0213_max: ::core::ffi::c_int = 0x4dff as ::core::ffi::c_int;
-static mut jisx0213_jis_u5_tbl: [::core::ffi::c_ushort; 303] = [
+static ucs_c1_jisx0213_min: ::core::ffi::c_int = 0x1e00 as ::core::ffi::c_int;
+static ucs_c1_jisx0213_max: ::core::ffi::c_int = 0x4dff as ::core::ffi::c_int;
+static jisx0213_jis_u5_tbl: [::core::ffi::c_ushort; 303] = [
     0xb as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x123d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x131b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -105990,7 +105990,7 @@ static mut jisx0213_jis_u5_tbl: [::core::ffi::c_ushort; 303] = [
     0xa61a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa6b2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut jisx0213_jis_u5_key: [::core::ffi::c_ushort; 303] = [
+static jisx0213_jis_u5_key: [::core::ffi::c_ushort; 303] = [
     0x4c7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x545 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x54f as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -106295,7 +106295,7 @@ static mut jisx0213_jis_u5_key: [::core::ffi::c_ushort; 303] = [
     0x2c03 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2c07 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut jisx0213_u5_jis_tbl: [::core::ffi::c_ushort; 303] = [
+static jisx0213_u5_jis_tbl: [::core::ffi::c_ushort; 303] = [
     0x2e22 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x7f21 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x7f2b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -106600,7 +106600,7 @@ static mut jisx0213_u5_jis_tbl: [::core::ffi::c_ushort; 303] = [
     0x9872 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x9876 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut jisx0213_u5_jis_key: [::core::ffi::c_ushort; 303] = [
+static jisx0213_u5_jis_key: [::core::ffi::c_ushort; 303] = [
     0xb as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x89 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -106905,10 +106905,10 @@ static mut jisx0213_u5_jis_key: [::core::ffi::c_ushort; 303] = [
     0xa61a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa6b2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut jisx0213_u5_tbl_min: ::core::ffi::c_int = 0x2000b as ::core::ffi::c_int;
-static mut jisx0213_u5_tbl_max: ::core::ffi::c_int = 0x2a6b2 as ::core::ffi::c_int;
+static jisx0213_u5_tbl_min: ::core::ffi::c_int = 0x2000b as ::core::ffi::c_int;
+static jisx0213_u5_tbl_max: ::core::ffi::c_int = 0x2a6b2 as ::core::ffi::c_int;
 static mut jisx0213_u5_tbl_len: ::core::ffi::c_int = 0;
-static mut jisx0213_u2_key: [::core::ffi::c_ushort; 25] = [
+static jisx0213_u2_key: [::core::ffi::c_ushort; 25] = [
     0x2477 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2478 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2479 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -106935,7 +106935,7 @@ static mut jisx0213_u2_key: [::core::ffi::c_ushort; 25] = [
     0x2b65 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b66 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut jisx0213_u2_key_b: [::core::ffi::c_ushort; 25] = [
+static jisx0213_u2_key_b: [::core::ffi::c_ushort; 25] = [
     0x170 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x171 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x172 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -106962,7 +106962,7 @@ static mut jisx0213_u2_key_b: [::core::ffi::c_ushort; 25] = [
     0x3f0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3f1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut jisx0213_u2_tbl: [::core::ffi::c_ushort; 50] = [
+static jisx0213_u2_tbl: [::core::ffi::c_ushort; 50] = [
     0x304b as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x309a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x304d as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -107014,7 +107014,7 @@ static mut jisx0213_u2_tbl: [::core::ffi::c_ushort; 50] = [
     0x2e5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2e9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut jisx0213_u2_fb_tbl: [::core::ffi::c_ushort; 25] = [
+static jisx0213_u2_fb_tbl: [::core::ffi::c_ushort; 25] = [
     0x242b as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x242d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x242f as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -107042,7 +107042,7 @@ static mut jisx0213_u2_fb_tbl: [::core::ffi::c_ushort; 25] = [
     0x2b60 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut jisx0213_u2_tbl_len: ::core::ffi::c_int = 0;
-static mut jisx0213_p2_ofst: [::core::ffi::c_ushort; 26] = [
+static jisx0213_p2_ofst: [::core::ffi::c_ushort; 26] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -107071,7 +107071,7 @@ static mut jisx0213_p2_ofst: [::core::ffi::c_ushort; 26] = [
     93 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut jisx0213_p2_ofst_len: ::core::ffi::c_int = 0;
-static mut uni2jis_tbl_range: [[::core::ffi::c_int; 2]; 5] = [
+static uni2jis_tbl_range: [[::core::ffi::c_int; 2]; 5] = [
     [0 as ::core::ffi::c_int, 0x45f as ::core::ffi::c_int],
     [0x3000 as ::core::ffi::c_int, 0x30ff as ::core::ffi::c_int],
     [0x4e00 as ::core::ffi::c_int, 0x9fff as ::core::ffi::c_int],
@@ -107088,7 +107088,7 @@ static mut uni2jis_tbl: [*const ::core::ffi::c_ushort; 5] = {
     ]
 };
 static mut uni2jis_tbl_len: ::core::ffi::c_int = 0;
-static mut big5_ucs_table: [::core::ffi::c_ushort; 13973] = [
+static big5_ucs_table: [::core::ffi::c_ushort; 13973] = [
     0x3000 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xff0c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3001 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -121064,7 +121064,7 @@ static mut big5_ucs_table: [::core::ffi::c_ushort; 13973] = [
     0x2593 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut big5_ucs_table_size: ::core::ffi::c_int = 0;
-static mut ucs_a1_big5_table: [::core::ffi::c_ushort; 1106] = [
+static ucs_a1_big5_table: [::core::ffi::c_ushort; 1106] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -122172,9 +122172,9 @@ static mut ucs_a1_big5_table: [::core::ffi::c_ushort; 1106] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xc7ce as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_a1_big5_table_min: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static ucs_a1_big5_table_min: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut ucs_a1_big5_table_max: ::core::ffi::c_int = 0;
-static mut ucs_a2_big5_table: [::core::ffi::c_ushort; 1603] = [
+static ucs_a2_big5_table: [::core::ffi::c_ushort; 1603] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -123779,9 +123779,9 @@ static mut ucs_a2_big5_table: [::core::ffi::c_ushort; 1603] = [
     0xa1f2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1f1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_a2_big5_table_min: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_int;
+static ucs_a2_big5_table_min: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_int;
 static mut ucs_a2_big5_table_max: ::core::ffi::c_int = 0;
-static mut ucs_a3_big5_table: [::core::ffi::c_ushort; 1238] = [
+static ucs_a3_big5_table: [::core::ffi::c_ushort; 1238] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -125021,9 +125021,9 @@ static mut ucs_a3_big5_table: [::core::ffi::c_ushort; 1238] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa24f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_a3_big5_table_min: ::core::ffi::c_int = 0x2f00 as ::core::ffi::c_int;
+static ucs_a3_big5_table_min: ::core::ffi::c_int = 0x2f00 as ::core::ffi::c_int;
 static mut ucs_a3_big5_table_max: ::core::ffi::c_int = 0;
-static mut ucs_i_big5_table: [::core::ffi::c_ushort; 21157] = [
+static ucs_i_big5_table: [::core::ffi::c_ushort; 21157] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -146182,9 +146182,9 @@ static mut ucs_i_big5_table: [::core::ffi::c_ushort; 21157] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf9a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_i_big5_table_min: ::core::ffi::c_int = 0x4d00 as ::core::ffi::c_int;
+static ucs_i_big5_table_min: ::core::ffi::c_int = 0x4d00 as ::core::ffi::c_int;
 static mut ucs_i_big5_table_max: ::core::ffi::c_int = 0;
-static mut ucs_r1_big5_table: [::core::ffi::c_ushort; 14] = [
+static ucs_r1_big5_table: [::core::ffi::c_ushort; 14] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -146200,9 +146200,9 @@ static mut ucs_r1_big5_table: [::core::ffi::c_ushort; 14] = [
     0xc94a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xddfc as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_r1_big5_table_min: ::core::ffi::c_int = 0xfa00 as ::core::ffi::c_int;
+static ucs_r1_big5_table_min: ::core::ffi::c_int = 0xfa00 as ::core::ffi::c_int;
 static mut ucs_r1_big5_table_max: ::core::ffi::c_int = 0;
-static mut ucs_r2_big5_table: [::core::ffi::c_ushort; 486] = [
+static ucs_r2_big5_table: [::core::ffi::c_ushort; 486] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -146690,7 +146690,7 @@ static mut ucs_r2_big5_table: [::core::ffi::c_ushort; 486] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa244 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut ucs_r2_big5_table_min: ::core::ffi::c_int = 0xfe00 as ::core::ffi::c_int;
+static ucs_r2_big5_table_min: ::core::ffi::c_int = 0xfe00 as ::core::ffi::c_int;
 static mut ucs_r2_big5_table_max: ::core::ffi::c_int = 0;
 #[no_mangle]
 pub static mut cp932ext1_ucs_table: [::core::ffi::c_ushort; 94] = [
@@ -149468,7 +149468,7 @@ pub static mut cp932ext3_ucs_table_paired_sorted: [[::core::ffi::c_ushort; 2]; 3
         21 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut cns11643_1_ucs_table: [::core::ffi::c_ushort; 8691] = [
+static cns11643_1_ucs_table: [::core::ffi::c_ushort; 8691] = [
     0x3000 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xff0c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3001 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -158162,7 +158162,7 @@ static mut cns11643_1_ucs_table: [::core::ffi::c_ushort; 8691] = [
     0x7c72 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut cns11643_1_ucs_table_size: ::core::ffi::c_int = 0;
-static mut cns11643_2_ucs_table: [::core::ffi::c_ushort; 7650] = [
+static cns11643_2_ucs_table: [::core::ffi::c_ushort; 7650] = [
     0x4e42 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4e5c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x51f5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -165815,7 +165815,7 @@ static mut cns11643_2_ucs_table: [::core::ffi::c_ushort; 7650] = [
     0x9f98 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut cns11643_2_ucs_table_size: ::core::ffi::c_int = 0;
-static mut cns11643_14_ucs_table: [::core::ffi::c_ushort; 6590] = [
+static cns11643_14_ucs_table: [::core::ffi::c_ushort; 6590] = [
     0x4e28 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4e36 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4e3f as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -172408,7 +172408,7 @@ static mut cns11643_14_ucs_table: [::core::ffi::c_ushort; 6590] = [
     0x92b0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut cns11643_14_ucs_table_size: ::core::ffi::c_int = 0;
-static mut ucs_a1_cns11643_table: [::core::ffi::c_uint; 970] = [
+static ucs_a1_cns11643_table: [::core::ffi::c_uint; 970] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -173380,9 +173380,9 @@ static mut ucs_a1_cns11643_table: [::core::ffi::c_uint; 970] = [
     0x12545 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x12546 as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut ucs_a1_cns11643_table_min: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static ucs_a1_cns11643_table_min: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut ucs_a1_cns11643_table_max: ::core::ffi::c_int = 0;
-static mut ucs_a2_cns11643_table: [::core::ffi::c_uint; 1603] = [
+static ucs_a2_cns11643_table: [::core::ffi::c_uint; 1603] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -174987,9 +174987,9 @@ static mut ucs_a2_cns11643_table: [::core::ffi::c_uint; 1603] = [
     0x12253 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x12252 as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut ucs_a2_cns11643_table_min: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_int;
+static ucs_a2_cns11643_table_min: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_int;
 static mut ucs_a2_cns11643_table_max: ::core::ffi::c_int = 0;
-static mut ucs_a3_cns11643_table: [::core::ffi::c_uint; 1238] = [
+static ucs_a3_cns11643_table: [::core::ffi::c_uint; 1238] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -176229,9 +176229,9 @@ static mut ucs_a3_cns11643_table: [::core::ffi::c_uint; 1238] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x1226f as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut ucs_a3_cns11643_table_min: ::core::ffi::c_int = 0x2f00 as ::core::ffi::c_int;
+static ucs_a3_cns11643_table_min: ::core::ffi::c_int = 0x2f00 as ::core::ffi::c_int;
 static mut ucs_a3_cns11643_table_max: ::core::ffi::c_int = 0;
-static mut ucs_i_cns11643_table: [::core::ffi::c_uint; 21158] = [
+static ucs_i_cns11643_table: [::core::ffi::c_uint; 21158] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -197391,9 +197391,9 @@ static mut ucs_i_cns11643_table: [::core::ffi::c_uint; 21158] = [
     0x2716f as ::core::ffi::c_int as ::core::ffi::c_uint,
     0xe6177 as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut ucs_i_cns11643_table_min: ::core::ffi::c_int = 0x4d00 as ::core::ffi::c_int;
+static ucs_i_cns11643_table_min: ::core::ffi::c_int = 0x4d00 as ::core::ffi::c_int;
 static mut ucs_i_cns11643_table_max: ::core::ffi::c_int = 0;
-static mut ucs_r_cns11643_table: [::core::ffi::c_uint; 486] = [
+static ucs_r_cns11643_table: [::core::ffi::c_uint; 486] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -197881,7 +197881,7 @@ static mut ucs_r_cns11643_table: [::core::ffi::c_uint; 486] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x12264 as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-static mut ucs_r_cns11643_table_min: ::core::ffi::c_int = 0xfe00 as ::core::ffi::c_int;
+static ucs_r_cns11643_table_min: ::core::ffi::c_int = 0xfe00 as ::core::ffi::c_int;
 static mut ucs_r_cns11643_table_max: ::core::ffi::c_int = 0;
 #[no_mangle]
 pub static mut cp936_ucs_table: [::core::ffi::c_ushort; 24096] = [
@@ -248219,7 +248219,7 @@ pub static mut ucs_i_cp936_table: [::core::ffi::c_ushort; 20992] = [
 pub static mut ucs_i_cp936_table_min: ::core::ffi::c_int = 0x4e00 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut ucs_i_cp936_table_max: ::core::ffi::c_int = 0;
-static mut ucs_ci_cp936_table: [::core::ffi::c_ushort; 304] = [
+static ucs_ci_cp936_table: [::core::ffi::c_ushort; 304] = [
     0xd84d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xb8fc as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xdc87 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248653,7 +248653,7 @@ pub static mut ucs_hff_s_cp936_table: [::core::ffi::c_ushort; 6] = [
 pub static mut ucs_hff_cp936_table_min: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut ucs_hff_cp936_table_max: ::core::ffi::c_int = 0xffff as ::core::ffi::c_int;
-static mut mbfl_cp936_pua_tbl: [[::core::ffi::c_ushort; 3]; 27] = [
+static mbfl_cp936_pua_tbl: [[::core::ffi::c_ushort; 3]; 27] = [
     [
         0xe766 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xe76b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248791,7 +248791,7 @@ static mut mbfl_cp936_pua_tbl: [[::core::ffi::c_ushort; 3]; 27] = [
     ],
 ];
 static mut mbfl_cp936_pua_tbl_max: ::core::ffi::c_int = 0;
-static mut mbfl_gb18030_c_tbl_val: [::core::ffi::c_ushort; 79] = [
+static mbfl_gb18030_c_tbl_val: [::core::ffi::c_ushort; 79] = [
     0xfe50 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfe54 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfe57 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248872,7 +248872,7 @@ static mut mbfl_gb18030_c_tbl_val: [::core::ffi::c_ushort; 79] = [
     0xfe9e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfe9f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mbfl_gb18030_c_tbl_key: [::core::ffi::c_ushort; 79] = [
+static mbfl_gb18030_c_tbl_key: [::core::ffi::c_ushort; 79] = [
     0x2e81 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2e84 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2e88 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248954,7 +248954,7 @@ static mut mbfl_gb18030_c_tbl_key: [::core::ffi::c_ushort; 79] = [
     0x4dae as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mbfl_gb18030_c_tbl_max: ::core::ffi::c_int = 0;
-static mut mbfl_gb18030_pua_tbl: [[::core::ffi::c_ushort; 3]; 32] = [
+static mbfl_gb18030_pua_tbl: [[::core::ffi::c_ushort; 3]; 32] = [
     [
         0xe766 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xe76b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -249117,7 +249117,7 @@ static mut mbfl_gb18030_pua_tbl: [[::core::ffi::c_ushort; 3]; 32] = [
     ],
 ];
 static mut mbfl_gb18030_pua_tbl_max: ::core::ffi::c_int = 0;
-static mut mbfl_gb18030_2022_pua_tbl: [[::core::ffi::c_ushort; 3]; 23] = [
+static mbfl_gb18030_2022_pua_tbl: [[::core::ffi::c_ushort; 3]; 23] = [
     [
         0xe766 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xe76b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -249235,7 +249235,7 @@ static mut mbfl_gb18030_2022_pua_tbl: [[::core::ffi::c_ushort; 3]; 23] = [
     ],
 ];
 static mut mbfl_gb18030_2022_pua_tbl_max: ::core::ffi::c_int = 0;
-static mut mbfl_gb2uni_tbl: [::core::ffi::c_ushort; 412] = [
+static mbfl_gb2uni_tbl: [::core::ffi::c_ushort; 412] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x23 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x24 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -249649,7 +249649,7 @@ static mut mbfl_gb2uni_tbl: [::core::ffi::c_ushort; 412] = [
     0x99e2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x99fb as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mbfl_uni2gb_tbl: [::core::ffi::c_ushort; 412] = [
+static mbfl_uni2gb_tbl: [::core::ffi::c_ushort; 412] = [
     0x80 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -250063,7 +250063,7 @@ static mut mbfl_uni2gb_tbl: [::core::ffi::c_ushort; 412] = [
     0xffe6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mbfl_gb_uni_ofst: [::core::ffi::c_ushort; 206] = [
+static mbfl_gb_uni_ofst: [::core::ffi::c_ushort; 206] = [
     128 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     129 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     131 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -250272,7 +250272,7 @@ static mut mbfl_gb_uni_ofst: [::core::ffi::c_ushort; 206] = [
     26116 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mbfl_gb_uni_max: ::core::ffi::c_int = 0;
-static mut mbfl_uni2gb2022_tbl: [::core::ffi::c_ushort; 436] = [
+static mbfl_uni2gb2022_tbl: [::core::ffi::c_ushort; 436] = [
     0x80 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -250710,7 +250710,7 @@ static mut mbfl_uni2gb2022_tbl: [::core::ffi::c_ushort; 436] = [
     0xffe6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mbfl_gb2022_uni_ofst: [::core::ffi::c_ushort; 218] = [
+static mbfl_gb2022_uni_ofst: [::core::ffi::c_ushort; 218] = [
     128 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     129 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     131 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329133,7 +329133,7 @@ pub static mut ucs_r2_uhc_table: [::core::ffi::c_ushort; 231] = [
 pub static mut ucs_r2_uhc_table_min: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut ucs_r2_uhc_table_max: ::core::ffi::c_int = 0;
-static mut sjis_mac2wchar1: [::core::ffi::c_ushort; 30] = [
+static sjis_mac2wchar1: [::core::ffi::c_ushort; 30] = [
     0x339c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x339f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x339d as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329165,7 +329165,7 @@ static mut sjis_mac2wchar1: [::core::ffi::c_ushort; 30] = [
     0x3387 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf860 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut sjis_mac2wchar2: [::core::ffi::c_ushort; 27] = [
+static sjis_mac2wchar2: [::core::ffi::c_ushort; 27] = [
     0x2116 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x33cd as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2121 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329194,7 +329194,7 @@ static mut sjis_mac2wchar2: [::core::ffi::c_ushort; 27] = [
     0x260e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3004 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut sjis_mac2wchar3: [::core::ffi::c_ushort; 16] = [
+static sjis_mac2wchar3: [::core::ffi::c_ushort; 16] = [
     0x261e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x261c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x261d as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329212,7 +329212,7 @@ static mut sjis_mac2wchar3: [::core::ffi::c_ushort; 16] = [
     0x21e7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x21e9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut sjis_mac2wchar4: [::core::ffi::c_ushort; 25] = [
+static sjis_mac2wchar4: [::core::ffi::c_ushort; 25] = [
     0x3230 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x322a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x322b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329239,7 +329239,7 @@ static mut sjis_mac2wchar4: [::core::ffi::c_ushort; 25] = [
     0x323f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3238 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut sjis_mac2wchar5: [::core::ffi::c_ushort; 49] = [
+static sjis_mac2wchar5: [::core::ffi::c_ushort; 49] = [
     0x5927 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x5c0f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x32a4 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329290,7 +329290,7 @@ static mut sjis_mac2wchar5: [::core::ffi::c_ushort; 49] = [
     0x3331 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3347 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut sjis_mac2wchar6: [::core::ffi::c_ushort; 70] = [
+static sjis_mac2wchar6: [::core::ffi::c_ushort; 70] = [
     0x337e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x337d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x337c as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329362,7 +329362,7 @@ static mut sjis_mac2wchar6: [::core::ffi::c_ushort; 70] = [
     0x30f9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x30fa as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut sjis_mac2wchar7: [::core::ffi::c_ushort; 64] = [
+static sjis_mac2wchar7: [::core::ffi::c_ushort; 64] = [
     0x3001 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3002 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329428,7 +329428,7 @@ static mut sjis_mac2wchar7: [::core::ffi::c_ushort; 64] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xff1d as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut sjis_mac2wchar8: [::core::ffi::c_ushort; 180] = [
+static sjis_mac2wchar8: [::core::ffi::c_ushort; 180] = [
     0x3041 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3043 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329610,7 +329610,7 @@ static mut sjis_mac2wchar8: [::core::ffi::c_ushort; 180] = [
     0x30f5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x30f6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut wchar2sjis_mac4: [::core::ffi::c_ushort; 8] = [
+static wchar2sjis_mac4: [::core::ffi::c_ushort; 8] = [
     0x40e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x40c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x40d as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329620,7 +329620,7 @@ static mut wchar2sjis_mac4: [::core::ffi::c_ushort; 8] = [
     0x411 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x40b as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut wchar2sjis_mac7: [::core::ffi::c_ushort; 26] = [
+static wchar2sjis_mac7: [::core::ffi::c_ushort; 26] = [
     0x469 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x46a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x46b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329648,7 +329648,7 @@ static mut wchar2sjis_mac7: [::core::ffi::c_ushort; 26] = [
     0x471 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x472 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut wchar2sjis_mac8: [::core::ffi::c_ushort; 9] = [
+static wchar2sjis_mac8: [::core::ffi::c_ushort; 9] = [
     0x4c0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4c2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329659,7 +329659,7 @@ static mut wchar2sjis_mac8: [::core::ffi::c_ushort; 9] = [
     0x4c1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4c3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut wchar2sjis_mac9: [::core::ffi::c_ushort; 213] = [
+static wchar2sjis_mac9: [::core::ffi::c_ushort; 213] = [
     0x4e4 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329874,7 +329874,7 @@ static mut wchar2sjis_mac9: [::core::ffi::c_ushort; 213] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3c3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut wchar2sjis_mac10: [::core::ffi::c_ushort; 21] = [
+static wchar2sjis_mac10: [::core::ffi::c_ushort; 21] = [
     0x1efc as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1ef4 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329897,7 +329897,7 @@ static mut wchar2sjis_mac10: [::core::ffi::c_ushort; 21] = [
     0x1f0f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1f10 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut code_tbl: [[::core::ffi::c_ushort; 3]; 7] = [
+static code_tbl: [[::core::ffi::c_ushort; 3]; 7] = [
     [
         0x2f0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x303 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329934,7 +329934,7 @@ static mut code_tbl: [[::core::ffi::c_ushort; 3]; 7] = [
         0x249c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut code_ofst_tbl: [[::core::ffi::c_ushort; 2]; 8] = [
+static code_ofst_tbl: [[::core::ffi::c_ushort; 2]; 8] = [
     [
         0x3ac as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x3c9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329980,7 +329980,7 @@ static mut code_map: [*const ::core::ffi::c_ushort; 8] = {
         &raw const sjis_mac2wchar8 as *const ::core::ffi::c_ushort,
     ]
 };
-static mut code_tbl_m: [[::core::ffi::c_ushort; 6]; 12] = [
+static code_tbl_m: [[::core::ffi::c_ushort; 6]; 12] = [
     [
         0x340 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xf860 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330079,7 +330079,7 @@ static mut code_tbl_m: [[::core::ffi::c_ushort; 6]; 12] = [
     ],
 ];
 static mut code_tbl_m_len: ::core::ffi::c_int = 0;
-static mut s_form_tbl: [::core::ffi::c_ushort; 44] = [
+static s_form_tbl: [::core::ffi::c_ushort; 44] = [
     0x2010 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2016 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2026 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330126,7 +330126,7 @@ static mut s_form_tbl: [::core::ffi::c_ushort; 44] = [
     0x21e9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut s_form_tbl_len: ::core::ffi::c_int = 0;
-static mut s_form_sjis_tbl: [::core::ffi::c_ushort; 44] = [
+static s_form_sjis_tbl: [::core::ffi::c_ushort; 44] = [
     0xeb5d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xeb61 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xeb63 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330172,7 +330172,7 @@ static mut s_form_sjis_tbl: [::core::ffi::c_ushort; 44] = [
     0x86d3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x86d6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut s_form_sjis_fallback_tbl: [::core::ffi::c_ushort; 44] = [
+static s_form_sjis_fallback_tbl: [::core::ffi::c_ushort; 44] = [
     0x815d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x8161 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x8163 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330218,7 +330218,7 @@ static mut s_form_sjis_fallback_tbl: [::core::ffi::c_ushort; 44] = [
     0x86cf as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x86d2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut wchar2sjis_mac_r_tbl: [[::core::ffi::c_ushort; 3]; 9] = [
+static wchar2sjis_mac_r_tbl: [[::core::ffi::c_ushort; 3]; 9] = [
     [
         0x2160 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x216b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330266,7 +330266,7 @@ static mut wchar2sjis_mac_r_tbl: [[::core::ffi::c_ushort; 3]; 9] = [
     ],
 ];
 static mut wchar2sjis_mac_r_tbl_len: ::core::ffi::c_int = 0;
-static mut wchar2sjis_mac_r_map: [[::core::ffi::c_ushort; 2]; 5] = [
+static wchar2sjis_mac_r_map: [[::core::ffi::c_ushort; 2]; 5] = [
     [
         0x2660 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x2667 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330298,7 +330298,7 @@ static mut wchar2sjis_mac_code_map: [*const ::core::ffi::c_ushort; 5] = {
         &raw const wchar2sjis_mac10 as *const ::core::ffi::c_ushort,
     ]
 };
-static mut wchar2sjis_mac_wchar_tbl: [[::core::ffi::c_ushort; 2]; 24] = [
+static wchar2sjis_mac_wchar_tbl: [[::core::ffi::c_ushort; 2]; 24] = [
     [
         0x2109 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x3c2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330397,9 +330397,9 @@ static mut wchar2sjis_mac_wchar_tbl: [[::core::ffi::c_ushort; 2]; 24] = [
     ],
 ];
 static mut wchar2sjis_mac_wchar_tbl_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_code2uni_docomo1_min: ::core::ffi::c_int = 0x28c2 as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_docomo1_max: ::core::ffi::c_int = 0x29db as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_docomo1: [::core::ffi::c_ushort; 282] = [
+static mb_tbl_code2uni_docomo1_min: ::core::ffi::c_int = 0x28c2 as ::core::ffi::c_int;
+static mb_tbl_code2uni_docomo1_max: ::core::ffi::c_int = 0x29db as ::core::ffi::c_int;
+static mb_tbl_code2uni_docomo1: [::core::ffi::c_ushort; 282] = [
     0x2600 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2601 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2614 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330683,9 +330683,9 @@ static mut mb_tbl_code2uni_docomo1: [::core::ffi::c_ushort; 282] = [
     0xf377 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf631 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_code2uni_kddi1_min: ::core::ffi::c_int = 0x24b8 as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_kddi1_max: ::core::ffi::c_int = 0x25c6 as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_kddi1: [::core::ffi::c_ushort; 271] = [
+static mb_tbl_code2uni_kddi1_min: ::core::ffi::c_int = 0x24b8 as ::core::ffi::c_int;
+static mb_tbl_code2uni_kddi1_max: ::core::ffi::c_int = 0x25c6 as ::core::ffi::c_int;
+static mb_tbl_code2uni_kddi1: [::core::ffi::c_ushort; 271] = [
     0xf342 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf4bc as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x26f2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330958,9 +330958,9 @@ static mut mb_tbl_code2uni_kddi1: [::core::ffi::c_ushort; 271] = [
     0xee49 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee4a as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_code2uni_kddi2_min: ::core::ffi::c_int = 0x26ec as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_kddi2_max: ::core::ffi::c_int = 0x2863 as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_kddi2: [::core::ffi::c_ushort; 376] = [
+static mb_tbl_code2uni_kddi2_min: ::core::ffi::c_int = 0x26ec as ::core::ffi::c_int;
+static mb_tbl_code2uni_kddi2_max: ::core::ffi::c_int = 0x2863 as ::core::ffi::c_int;
+static mb_tbl_code2uni_kddi2: [::core::ffi::c_ushort; 376] = [
     0xf320 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf300 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf6a5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -331338,9 +331338,9 @@ static mut mb_tbl_code2uni_kddi2: [::core::ffi::c_ushort; 376] = [
     0xf528 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf386 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_code2uni_sb1_min: ::core::ffi::c_int = 0x27a9 as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_sb1_max: ::core::ffi::c_int = 0x2861 as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_sb1: [::core::ffi::c_ushort; 185] = [
+static mb_tbl_code2uni_sb1_min: ::core::ffi::c_int = 0x27a9 as ::core::ffi::c_int;
+static mb_tbl_code2uni_sb1_max: ::core::ffi::c_int = 0x2861 as ::core::ffi::c_int;
+static mb_tbl_code2uni_sb1: [::core::ffi::c_ushort; 185] = [
     0xf4eb as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf4ee as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf4e9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -331527,9 +331527,9 @@ static mut mb_tbl_code2uni_sb1: [::core::ffi::c_ushort; 185] = [
     0xee7c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee7d as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_code2uni_sb2_min: ::core::ffi::c_int = 0x2921 as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_sb2_max: ::core::ffi::c_int = 0x29cc as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_sb2: [::core::ffi::c_ushort; 172] = [
+static mb_tbl_code2uni_sb2_min: ::core::ffi::c_int = 0x2921 as ::core::ffi::c_int;
+static mb_tbl_code2uni_sb2_max: ::core::ffi::c_int = 0x29cc as ::core::ffi::c_int;
+static mb_tbl_code2uni_sb2: [::core::ffi::c_ushort; 172] = [
     0xf466 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf467 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf48b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -331703,9 +331703,9 @@ static mut mb_tbl_code2uni_sb2: [::core::ffi::c_ushort; 172] = [
     0xf371 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf372 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_code2uni_sb3_min: ::core::ffi::c_int = 0x2a99 as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_sb3_max: ::core::ffi::c_int = 0x2b35 as ::core::ffi::c_int;
-static mut mb_tbl_code2uni_sb3: [::core::ffi::c_ushort; 157] = [
+static mb_tbl_code2uni_sb3_min: ::core::ffi::c_int = 0x2a99 as ::core::ffi::c_int;
+static mb_tbl_code2uni_sb3_max: ::core::ffi::c_int = 0x2b35 as ::core::ffi::c_int;
+static mb_tbl_code2uni_sb3: [::core::ffi::c_ushort; 157] = [
     0xf625 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf60f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf614 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -331864,9 +331864,9 @@ static mut mb_tbl_code2uni_sb3: [::core::ffi::c_ushort; 157] = [
     0xee75 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee76 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code2_min: ::core::ffi::c_int = 0x203c as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code2_key: [::core::ffi::c_ushort; 63] = [
+static mb_tbl_uni_docomo2code2_min: ::core::ffi::c_int = 0x203c as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code2_key: [::core::ffi::c_ushort; 63] = [
     0x203c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2049 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2122 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -331931,7 +331931,7 @@ static mut mb_tbl_uni_docomo2code2_key: [::core::ffi::c_ushort; 63] = [
     0x3030 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3299 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code2_value: [::core::ffi::c_ushort; 63] = [
+static mb_tbl_uni_docomo2code2_value: [::core::ffi::c_ushort; 63] = [
     0x2988 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2987 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x29b6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -331997,9 +331997,9 @@ static mut mb_tbl_uni_docomo2code2_value: [::core::ffi::c_ushort; 63] = [
     0x29b8 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_docomo2code2_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_docomo2code3_min: ::core::ffi::c_int = 0x1f17f as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code3_max: ::core::ffi::c_int = 0x1f6bb as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code3_key: [::core::ffi::c_ushort; 169] = [
+static mb_tbl_uni_docomo2code3_min: ::core::ffi::c_int = 0x1f17f as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code3_max: ::core::ffi::c_int = 0x1f6bb as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code3_key: [::core::ffi::c_ushort; 169] = [
     0xf17f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf191 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf193 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -332170,7 +332170,7 @@ static mut mb_tbl_uni_docomo2code3_key: [::core::ffi::c_ushort; 169] = [
     0xf6b2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf6bb as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code3_value: [::core::ffi::c_ushort; 169] = [
+static mb_tbl_uni_docomo2code3_value: [::core::ffi::c_ushort; 169] = [
     0x28f0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x295f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x295b as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -332342,9 +332342,9 @@ static mut mb_tbl_uni_docomo2code3_value: [::core::ffi::c_ushort; 169] = [
     0x28f2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_docomo2code3_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_kddi2code2_min: ::core::ffi::c_int = 0x2002 as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code2_key: [::core::ffi::c_ushort; 112] = [
+static mb_tbl_uni_kddi2code2_min: ::core::ffi::c_int = 0x2002 as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code2_key: [::core::ffi::c_ushort; 112] = [
     0x2002 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2003 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2005 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -332458,7 +332458,7 @@ static mut mb_tbl_uni_kddi2code2_key: [::core::ffi::c_ushort; 112] = [
     0x3297 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3299 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_kddi2code2_value: [::core::ffi::c_ushort; 112] = [
+static mb_tbl_uni_kddi2code2_value: [::core::ffi::c_ushort; 112] = [
     0x2811 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2810 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2812 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -332573,9 +332573,9 @@ static mut mb_tbl_uni_kddi2code2_value: [::core::ffi::c_ushort; 112] = [
     0x2775 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_kddi2code2_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_kddi2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code3_key: [::core::ffi::c_ushort; 508] = [
+static mb_tbl_uni_kddi2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code3_key: [::core::ffi::c_ushort; 508] = [
     0xf004 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf0cf as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf170 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -333085,7 +333085,7 @@ static mut mb_tbl_uni_kddi2code3_key: [::core::ffi::c_ushort; 508] = [
     0xf6bb as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf6c0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_kddi2code3_value: [::core::ffi::c_ushort; 508] = [
+static mb_tbl_uni_kddi2code3_value: [::core::ffi::c_ushort; 508] = [
     0x24bc as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x25a7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x255e as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -333596,9 +333596,9 @@ static mut mb_tbl_uni_kddi2code3_value: [::core::ffi::c_ushort; 508] = [
     0x24c3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_kddi2code3_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_sb2code2_min: ::core::ffi::c_int = 0x2122 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code2_key: [::core::ffi::c_ushort; 70] = [
+static mb_tbl_uni_sb2code2_min: ::core::ffi::c_int = 0x2122 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code2_key: [::core::ffi::c_ushort; 70] = [
     0x2122 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2196 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2197 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -333670,7 +333670,7 @@ static mut mb_tbl_uni_sb2code2_key: [::core::ffi::c_ushort; 70] = [
     0x3297 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3299 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_sb2code2_value: [::core::ffi::c_ushort; 70] = [
+static mb_tbl_uni_sb2code2_value: [::core::ffi::c_ushort; 70] = [
     0x2b2e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x283e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x283d as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -333743,9 +333743,9 @@ static mut mb_tbl_uni_sb2code2_value: [::core::ffi::c_ushort; 70] = [
     0x2994 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_sb2code2_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_sb2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code3_key: [::core::ffi::c_ushort; 387] = [
+static mb_tbl_uni_sb2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code3_key: [::core::ffi::c_ushort; 387] = [
     0xf004 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf170 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf171 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -334134,7 +334134,7 @@ static mut mb_tbl_uni_sb2code3_key: [::core::ffi::c_ushort; 387] = [
     0xf6be as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf6c0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_sb2code3_value: [::core::ffi::c_ushort; 387] = [
+static mb_tbl_uni_sb2code3_value: [::core::ffi::c_ushort; 387] = [
     0x27d5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b29 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b2a as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -334524,9 +334524,9 @@ static mut mb_tbl_uni_sb2code3_value: [::core::ffi::c_ushort; 387] = [
     0x27e7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_sb2code3_len: ::core::ffi::c_int = 0;
-static mut mb_tbl_uni_docomo2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code5_max: ::core::ffi::c_int = 0xfee33 as ::core::ffi::c_int;
-static mut mb_tbl_uni_docomo2code5_key: [::core::ffi::c_ushort; 37] = [
+static mb_tbl_uni_docomo2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code5_max: ::core::ffi::c_int = 0xfee33 as ::core::ffi::c_int;
+static mb_tbl_uni_docomo2code5_key: [::core::ffi::c_ushort; 37] = [
     0xe82d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee10 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee11 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -334565,7 +334565,7 @@ static mut mb_tbl_uni_docomo2code5_key: [::core::ffi::c_ushort; 37] = [
     0xee32 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee33 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code5_val: [::core::ffi::c_ushort; 37] = [
+static mb_tbl_uni_docomo2code5_val: [::core::ffi::c_ushort; 37] = [
     0x2965 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2955 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2956 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -334605,9 +334605,9 @@ static mut mb_tbl_uni_docomo2code5_val: [::core::ffi::c_ushort; 37] = [
     0x2951 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_docomo2code5_len: ::core::ffi::c_ushort = 0;
-static mut mb_tbl_uni_kddi2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code5_max: ::core::ffi::c_int = 0xfee4a as ::core::ffi::c_int;
-static mut mb_tbl_uni_kddi2code5_key: [::core::ffi::c_ushort; 14] = [
+static mb_tbl_uni_kddi2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code5_max: ::core::ffi::c_int = 0xfee4a as ::core::ffi::c_int;
+static mb_tbl_uni_kddi2code5_key: [::core::ffi::c_ushort; 14] = [
     0xe82d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe83c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xeb89 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -334623,7 +334623,7 @@ static mut mb_tbl_uni_kddi2code5_key: [::core::ffi::c_ushort; 14] = [
     0xee49 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee4a as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_kddi2code5_val: [::core::ffi::c_ushort; 14] = [
+static mb_tbl_uni_kddi2code5_val: [::core::ffi::c_ushort; 14] = [
     0x27b0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x280a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2839 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -334640,9 +334640,9 @@ static mut mb_tbl_uni_kddi2code5_val: [::core::ffi::c_ushort; 14] = [
     0x25c6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_kddi2code5_len: ::core::ffi::c_ushort = 0;
-static mut mb_tbl_uni_sb2code5_min: ::core::ffi::c_int = 0xfe4c5 as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code5_max: ::core::ffi::c_int = 0xfee7d as ::core::ffi::c_int;
-static mut mb_tbl_uni_sb2code5_key: [::core::ffi::c_ushort; 15] = [
+static mb_tbl_uni_sb2code5_min: ::core::ffi::c_int = 0xfe4c5 as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code5_max: ::core::ffi::c_int = 0xfee7d as ::core::ffi::c_int;
+static mb_tbl_uni_sb2code5_key: [::core::ffi::c_ushort; 15] = [
     0xe4c5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee70 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee71 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -334659,7 +334659,7 @@ static mut mb_tbl_uni_sb2code5_key: [::core::ffi::c_ushort; 15] = [
     0xee7c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xee7d as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_sb2code5_val: [::core::ffi::c_ushort; 15] = [
+static mb_tbl_uni_sb2code5_val: [::core::ffi::c_ushort; 15] = [
     0x2b01 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b2f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2b30 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -334677,7 +334677,7 @@ static mut mb_tbl_uni_sb2code5_val: [::core::ffi::c_ushort; 15] = [
     0x2861 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 static mut mb_tbl_uni_sb2code5_len: ::core::ffi::c_ushort = 0;
-static mut cp932ext3_eucjp_table: [::core::ffi::c_ushort; 388] = [
+static cp932ext3_eucjp_table: [::core::ffi::c_ushort; 388] = [
     0xf3f3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf3f4 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xf3f5 as ::core::ffi::c_int as ::core::ffi::c_ushort,

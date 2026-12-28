@@ -344,7 +344,7 @@ pub unsafe extern "C" fn xdebug_str_to_str(
     zend_string_release(new_str as *mut zend_string);
     return retval;
 }
-static mut base64_table: [::core::ffi::c_char; 65] = [
+static base64_table: [::core::ffi::c_char; 65] = [
     'A' as i32 as ::core::ffi::c_char,
     'B' as i32 as ::core::ffi::c_char,
     'C' as i32 as ::core::ffi::c_char,
@@ -411,8 +411,8 @@ static mut base64_table: [::core::ffi::c_char; 65] = [
     '/' as i32 as ::core::ffi::c_char,
     '\0' as i32 as ::core::ffi::c_char,
 ];
-static mut base64_pad: ::core::ffi::c_char = '=' as i32 as ::core::ffi::c_char;
-static mut base64_reverse_table: [::core::ffi::c_short; 256] = [
+static base64_pad: ::core::ffi::c_char = '=' as i32 as ::core::ffi::c_char;
+static base64_reverse_table: [::core::ffi::c_short; 256] = [
     -(2 as ::core::ffi::c_int) as ::core::ffi::c_short,
     -(2 as ::core::ffi::c_int) as ::core::ffi::c_short,
     -(2 as ::core::ffi::c_int) as ::core::ffi::c_short,

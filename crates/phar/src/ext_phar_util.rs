@@ -3339,7 +3339,7 @@ pub unsafe extern "C" fn phar_get_entry_info_dir(
     }
     return ::core::ptr::null_mut::<phar_entry_info>();
 }
-static mut hexChars: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static hexChars: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn phar_hex_str(
     mut digest: *const ::core::ffi::c_char,
     mut digest_len: size_t,

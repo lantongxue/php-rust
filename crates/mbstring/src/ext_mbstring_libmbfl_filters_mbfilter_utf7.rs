@@ -155,7 +155,7 @@ use php_zend_helpers::mb_convert_buf_ensure;
 
 use php_zend_helpers::mb_convert_buf_add;
 
-static mut mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
+static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x42 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x43 as ::core::ffi::c_int as ::core::ffi::c_uchar,

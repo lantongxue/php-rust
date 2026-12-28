@@ -608,7 +608,7 @@ unsafe fn zend_ini_escape_string(
 pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
-    static mut yybm_INITIAL: [::core::ffi::c_uchar; 256] = [
+    static yybm_INITIAL: [::core::ffi::c_uchar; 256] = [
         128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         144 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         144 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -866,7 +866,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
         144 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         144 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_OFFSET: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_OFFSET: [::core::ffi::c_uchar; 256] = [
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1124,7 +1124,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_SECTION_VALUE: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_SECTION_VALUE: [::core::ffi::c_uchar; 256] = [
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1382,7 +1382,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_VALUE: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_VALUE: [::core::ffi::c_uchar; 256] = [
         80 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         82 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         82 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1640,7 +1640,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
         82 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         82 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_SECTION_RAW: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_SECTION_RAW: [::core::ffi::c_uchar; 256] = [
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1898,7 +1898,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_DOUBLE_QUOTES: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_DOUBLE_QUOTES: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -2156,7 +2156,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_VAR_FALLBACK: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_VAR_FALLBACK: [::core::ffi::c_uchar; 256] = [
         8 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         8 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         8 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -2414,7 +2414,7 @@ pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int 
         8 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         8 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut yybm_ST_RAW: [::core::ffi::c_uchar; 256] = [
+    static yybm_ST_RAW: [::core::ffi::c_uchar; 256] = [
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         64 as ::core::ffi::c_int as ::core::ffi::c_uchar,

@@ -1377,7 +1377,7 @@ unsafe extern "C" fn php_sockop_set_option(
                     return PHP_STREAM_OPTION_RETURN_OK;
                 }
                 9 => {
-                    static mut shutdown_how: [::core::ffi::c_int; 3] = [
+                    static shutdown_how: [::core::ffi::c_int; 3] = [
                         SHUT_RD as ::core::ffi::c_int,
                         SHUT_WR as ::core::ffi::c_int,
                         SHUT_RDWR as ::core::ffi::c_int,

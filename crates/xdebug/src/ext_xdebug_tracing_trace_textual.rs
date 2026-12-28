@@ -341,7 +341,7 @@ use php_zend_helpers::zend_gc_delref;
 use php_zend_helpers::zend_string_release;
 
 pub const XFUNC_EVAL: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
-static mut ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
+static ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_textual_init(

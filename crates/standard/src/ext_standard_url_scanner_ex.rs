@@ -1417,7 +1417,7 @@ unsafe fn xx_mainloop(
             14605391761684890006 => {
                 start = xp;
                 let mut yych_3: ::core::ffi::c_uchar = 0;
-                static mut yybm_3: [::core::ffi::c_uchar; 256] = [
+                static yybm_3: [::core::ffi::c_uchar; 256] = [
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1741,7 +1741,7 @@ unsafe fn xx_mainloop(
             8422678990547607061 => {
                 start = xp;
                 let mut yych_2: ::core::ffi::c_uchar = 0;
-                static mut yybm_2: [::core::ffi::c_uchar; 256] = [
+                static yybm_2: [::core::ffi::c_uchar; 256] = [
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -2048,7 +2048,7 @@ unsafe fn xx_mainloop(
             5385736284885552985 => {
                 start = xp;
                 let mut yych_1: ::core::ffi::c_uchar = 0;
-                static mut yybm_1: [::core::ffi::c_uchar; 256] = [
+                static yybm_1: [::core::ffi::c_uchar; 256] = [
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -2398,7 +2398,7 @@ unsafe fn xx_mainloop(
             1972192835606065978 => {
                 start = xp;
                 let mut yych_0: ::core::ffi::c_uchar = 0;
-                static mut yybm_0: [::core::ffi::c_uchar; 256] = [
+                static yybm_0: [::core::ffi::c_uchar; 256] = [
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -2699,7 +2699,7 @@ unsafe fn xx_mainloop(
             6323853937642322574 => {
                 start = xp;
                 let mut yych: ::core::ffi::c_uchar = 0;
-                static mut yybm: [::core::ffi::c_uchar; 256] = [
+                static yybm: [::core::ffi::c_uchar; 256] = [
                     128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -2994,7 +2994,7 @@ unsafe fn xx_mainloop(
             _ => {
                 start = xp;
                 let mut yych_4: ::core::ffi::c_uchar = 0;
-                static mut yybm_4: [::core::ffi::c_uchar; 256] = [
+                static yybm_4: [::core::ffi::c_uchar; 256] = [
                     224 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     224 as ::core::ffi::c_int as ::core::ffi::c_uchar,
                     224 as ::core::ffi::c_int as ::core::ffi::c_uchar,

@@ -413,7 +413,7 @@ unsafe fn mbfl_name2encoding_perfect_hash(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_uint {
-    static mut asso_values: [::core::ffi::c_uchar; 256] = [
+    static asso_values: [::core::ffi::c_uchar; 256] = [
         109 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         109 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         109 as ::core::ffi::c_int as ::core::ffi::c_uchar,

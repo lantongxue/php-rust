@@ -8452,7 +8452,7 @@ pub unsafe extern "C" fn cluster_cache_clear(mut c: *const redisCluster) {
         );
     }
 }
-static mut crc16tab: [uint16_t; 256] = [
+static crc16tab: [uint16_t; 256] = [
     0 as ::core::ffi::c_int as uint16_t,
     0x1021 as ::core::ffi::c_int as uint16_t,
     0x2042 as ::core::ffi::c_int as uint16_t,

@@ -4088,7 +4088,7 @@ unsafe extern "C" fn to_xml_hexbin(
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
-    static mut hexconvtab: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static hexconvtab: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut text: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut str: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<

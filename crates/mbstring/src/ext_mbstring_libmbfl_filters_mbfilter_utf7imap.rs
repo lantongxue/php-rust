@@ -563,7 +563,7 @@ pub(crate) unsafe extern "C" fn mbfl_filt_conv_utf7imap_wchar_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-static mut mbfl_utf7imap_base64_table: [::core::ffi::c_uchar; 65] = [
+static mbfl_utf7imap_base64_table: [::core::ffi::c_uchar; 65] = [
     0x41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x42 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x43 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1499,7 +1499,7 @@ unsafe extern "C" fn mb_utf7imap_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
+static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x42 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x43 as ::core::ffi::c_int as ::core::ffi::c_uchar,

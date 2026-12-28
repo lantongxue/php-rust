@@ -1920,7 +1920,7 @@ unsafe fn php_session_decode(mut data: *mut zend_string) -> zend_result {
     executor_globals.bailout = __orig_bailout;
     return result;
 }
-static mut hexconvtab: [::core::ffi::c_char; 65] = { const __S: &[u8; 65] = b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ,-\0"; let mut __a = [0 as ::core::ffi::c_char; 65]; let mut __i = 0usize; while __i < 65 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static hexconvtab: [::core::ffi::c_char; 65] = { const __S: &[u8; 65] = b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ,-\0"; let mut __a = [0 as ::core::ffi::c_char; 65]; let mut __i = 0usize; while __i < 65 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn bin_to_readable(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut inlen: size_t,

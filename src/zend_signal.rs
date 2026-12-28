@@ -98,7 +98,7 @@ pub static mut zend_signal_globals: zend_signal_globals_t = _zend_signal_globals
     pavail: ::core::ptr::null::<zend_signal_queue_t>() as *mut zend_signal_queue_t,
 };
 pub const TIMEOUT_SIG: ::core::ffi::c_int = SIGPROF;
-static mut zend_sigs: [::core::ffi::c_int; 7] = [
+static zend_sigs: [::core::ffi::c_int; 7] = [
     TIMEOUT_SIG,
     SIGHUP,
     SIGINT,

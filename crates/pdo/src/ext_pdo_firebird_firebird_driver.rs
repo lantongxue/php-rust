@@ -976,7 +976,7 @@ pub static mut CHR_WHITE: ::core::ffi::c_char = 16 as ::core::ffi::c_char;
 pub static mut CHR_HEX: ::core::ffi::c_char = 32 as ::core::ffi::c_char;
 #[no_mangle]
 pub static mut CHR_INTRODUCER: ::core::ffi::c_char = 64 as ::core::ffi::c_char;
-static mut classes_array: [::core::ffi::c_char; 128] = [
+static classes_array: [::core::ffi::c_char; 128] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
@@ -1701,7 +1701,7 @@ unsafe extern "C" fn firebird_handle_preparer(
             aliasname: [0; 32],
         }; 1],
     };
-    static mut info: [::core::ffi::c_char; 1] = [
+    static info: [::core::ffi::c_char; 1] = [
         isc_info_sql_stmt_type as ::core::ffi::c_char,
     ];
     let mut result: [::core::ffi::c_char; 8] = [0; 8];
@@ -1988,7 +1988,7 @@ unsafe extern "C" fn firebird_handle_doer(
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     let mut stmt: isc_stmt_handle = PDO_FIREBIRD_HANDLE_INITIALIZER;
-    static mut info_count: [::core::ffi::c_char; 1] = [
+    static info_count: [::core::ffi::c_char; 1] = [
         isc_info_sql_records as ::core::ffi::c_char,
     ];
     let mut result: [::core::ffi::c_char; 64] = [0; 64];
@@ -3111,7 +3111,7 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
         );
         ret = 0 as ::core::ffi::c_int;
     }
-    static mut dpb_flags: [::core::ffi::c_char; 4] = [
+    static dpb_flags: [::core::ffi::c_char; 4] = [
         isc_dpb_user_name as ::core::ffi::c_char,
         isc_dpb_password as ::core::ffi::c_char,
         isc_dpb_lc_ctype as ::core::ffi::c_char,

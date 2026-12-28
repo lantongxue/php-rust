@@ -1159,7 +1159,7 @@ use php_zend_helpers::zend_object_release;
 
 use php_zend_helpers::zend_call_stack_overflowed;
 
-static mut ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
+static ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 #[inline(always)]
 unsafe fn zend_generator_get_current(
     mut generator: *mut zend_generator,

@@ -1,4 +1,4 @@
-static mut xdebug_crc32tab: [::core::ffi::c_uint; 256] = [
+static xdebug_crc32tab: [::core::ffi::c_uint; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x77073096 as ::core::ffi::c_int as ::core::ffi::c_uint,
     0xee0e612c as ::core::ffi::c_uint,

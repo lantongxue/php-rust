@@ -474,19 +474,19 @@ pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 unsafe extern "C" fn TRACE_ALLOC_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
 #[inline]
 extern "C" fn TRACE_ALLOC_ENTER(func_name: *const ::core::ffi::c_char) {}
-static mut mysqlnd_emalloc_name: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"_mysqlnd_emalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_pemalloc_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pemalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_ecalloc_name: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"_mysqlnd_ecalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_pecalloc_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pecalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_erealloc_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_erealloc\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_perealloc_name: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"_mysqlnd_perealloc\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_efree_name: [::core::ffi::c_char; 15] =
+static mysqlnd_emalloc_name: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"_mysqlnd_emalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mysqlnd_pemalloc_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pemalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mysqlnd_ecalloc_name: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"_mysqlnd_ecalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mysqlnd_pecalloc_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pecalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mysqlnd_erealloc_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_erealloc\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mysqlnd_perealloc_name: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"_mysqlnd_perealloc\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mysqlnd_efree_name: [::core::ffi::c_char; 15] =
     { const __S: &[u8; 15] = b"_mysqlnd_efree\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_pefree_name: [::core::ffi::c_char; 16] =
+static mysqlnd_pefree_name: [::core::ffi::c_char; 16] =
     { const __S: &[u8; 16] = b"_mysqlnd_pefree\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_pememdup_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pememdup\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_pestrndup_name: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"_mysqlnd_pestrndup\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mysqlnd_pestrdup_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pestrdup\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mysqlnd_pememdup_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pememdup\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mysqlnd_pestrndup_name: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"_mysqlnd_pestrndup\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mysqlnd_pestrdup_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pestrdup\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub static mut mysqlnd_debug_std_no_trace_funcs: [*const ::core::ffi::c_char; 12] = {
     [

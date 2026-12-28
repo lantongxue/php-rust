@@ -644,7 +644,7 @@ unsafe fn pow5mult(
         _zend_strtod_bigint,
     >();
     let mut i: ::core::ffi::c_int = 0;
-    static mut p05: [::core::ffi::c_int; 3] = [
+    static p05: [::core::ffi::c_int; 3] = [
         5 as ::core::ffi::c_int,
         25 as ::core::ffi::c_int,
         125 as ::core::ffi::c_int,

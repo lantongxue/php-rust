@@ -2534,8 +2534,8 @@ pub unsafe extern "C" fn phar_tar_flush(
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
-    static mut newstub: [::core::ffi::c_char; 61] = { const __S: &[u8; 61] = b"<?php // tar-based phar archive stub file\n__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 61]; let mut __i = 0usize; while __i < 61 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    static mut halt_stub: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static newstub: [::core::ffi::c_char; 61] = { const __S: &[u8; 61] = b"<?php // tar-based phar archive stub file\n__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 61]; let mut __i = 0usize; while __i < 61 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static halt_stub: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut entry: phar_entry_info = {
         let mut init = _phar_entry_info {
             is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent: [0; 2],

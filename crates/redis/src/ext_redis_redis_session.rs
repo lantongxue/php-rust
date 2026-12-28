@@ -1195,7 +1195,7 @@ unsafe fn set_session_lock_key(
     };
 }
 unsafe fn generate_lock_key(mut status: *mut redis_session_lock_status) {
-    static mut suffix: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"_LOCK\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static suffix: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"_LOCK\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     if php_zend_type_core::ptr_is_present((*status).lock_key.is_null()) {
         zend_string_release((*status).lock_key as *mut zend_string);
     }
