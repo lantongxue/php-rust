@@ -1035,20 +1035,8 @@ use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals_cstr(
-    mut s1: *const zend_string,
-    mut s2: *const ::core::ffi::c_char,
-    mut s2_length: size_t,
-) -> bool {
-    return (*s1).len == s2_length
-        && memcmp(
-            &raw const (*s1).val as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            s2 as *const ::core::ffi::c_void,
-            s2_length,
-        ) == 0;
-}
+use php_zend_helpers::zend_string_equals_cstr;
+
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 pub const HASH_NOMEM: *mut zval = -(1 as ::core::ffi::c_int) as *mut zval;
@@ -1150,12 +1138,8 @@ unsafe extern "C" fn zval_get_tmp_string(
         return *tmp;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
-        zend_string_release_ex(tmp as *mut zend_string, false);
-    }
-}
+use php_zend_helpers::zend_tmp_string_release;
+
 #[inline(always)]
 unsafe extern "C" fn smart_str_falloc(
     mut str: *mut smart_str,

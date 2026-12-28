@@ -502,25 +502,12 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
-    _efree(s as *mut ::core::ffi::c_void);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equal_content(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return (*s1).len == (*s2).len
-        && zend_string_equal_val(s1, s2) as ::core::ffi::c_int != 0;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return s1 == s2 || zend_string_equal_content(s1, s2) as ::core::ffi::c_int != 0;
-}
+use php_zend_helpers::zend_string_efree;
+
+use php_zend_helpers::zend_string_equal_content;
+
+use php_zend_helpers::zend_string_equals;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_starts_with_cstr(
     mut str: *const zend_string,

@@ -1145,64 +1145,8 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_safe_falloc(
-    mut n: size_t,
-    mut m: size_t,
-    mut l: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-        _safe_malloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
-        _safe_femalloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else {
-        _safe_emalloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    }) as *mut zend_string;
-    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        return ret;
-    }
-    zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
-    (*ret).gc.u.type_info = (GC_STRING
-        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            IS_STR_PERSISTENT
-        } else {
-            0 as ::core::ffi::c_int
-        }) << GC_FLAGS_SHIFT) as uint32_t;
-    (*ret).h = 0 as zend_ulong;
-    (*ret).len = n.wrapping_mul(m).wrapping_add(l);
-    return ret;
-}
+use php_zend_helpers::zend_string_safe_falloc;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_alloc(
     mut n: size_t,
@@ -1585,15 +1529,8 @@ unsafe extern "C" fn is_numeric_string(
         ::core::ptr::null_mut::<bool>(),
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        (*op).value.lval
-    } else {
-        zval_get_long_func(op, php_zend_type_core::value_is_nonzero(false_0))
-    };
-}
+use php_zend_helpers::zval_get_long;
+
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
@@ -1626,12 +1563,8 @@ unsafe extern "C" fn zval_get_tmp_string(
         return *tmp;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
-        zend_string_release_ex(tmp as *mut zend_string, false);
-    }
-}
+use php_zend_helpers::zend_tmp_string_release;
+
 #[inline(always)]
 unsafe extern "C" fn zend_print_ulong_to_buf(
     mut buf: *mut ::core::ffi::c_char,

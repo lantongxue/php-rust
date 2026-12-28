@@ -1180,13 +1180,8 @@ unsafe extern "C" fn zend_parse_arg_func(
     }
     return true;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return zend_gc_addref(&raw mut (*s).gc);
-    }
-    return 1 as uint32_t;
-}
+use php_zend_helpers::zend_string_addref;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

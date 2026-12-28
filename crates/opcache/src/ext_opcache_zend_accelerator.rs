@@ -1334,79 +1334,14 @@ unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong
         zend_string_hash_func(s)
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return zend_gc_addref(&raw mut (*s).gc);
-    }
-    return 1 as uint32_t;
-}
+use php_zend_helpers::zend_string_addref;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_safe_falloc(
-    mut n: size_t,
-    mut m: size_t,
-    mut l: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-        _safe_malloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
-        _safe_femalloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else {
-        _safe_emalloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    }) as *mut zend_string;
-    if (if false {
-        fallible as ::core::ffi::c_int
-    } else {
-        1 as ::core::ffi::c_int
-    }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        return ret;
-    }
-    zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
-    (*ret).gc.u.type_info = (GC_STRING
-        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            IS_STR_PERSISTENT
-        } else {
-            0 as ::core::ffi::c_int
-        }) << GC_FLAGS_SHIFT) as uint32_t;
-    (*ret).h = 0 as zend_ulong;
-    (*ret).len = n.wrapping_mul(m).wrapping_add(l);
-    return ret;
-}
+use php_zend_helpers::zend_string_safe_falloc;
+
 use php_zend_helpers::zend_string_init;
 
 #[inline(always)]
@@ -1455,33 +1390,12 @@ use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals_cstr(
-    mut s1: *const zend_string,
-    mut s2: *const ::core::ffi::c_char,
-    mut s2_length: size_t,
-) -> bool {
-    return (*s1).len == s2_length
-        && memcmp(
-            &raw const (*s1).val as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-            s2 as *const ::core::ffi::c_void,
-            s2_length,
-        ) == 0;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equal_content(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return (*s1).len == (*s2).len && php_zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return s1 == s2 || php_zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
-}
+use php_zend_helpers::zend_string_equals_cstr;
+
+use php_zend_helpers::zend_string_equal_content;
+
+use php_zend_helpers::zend_string_equals;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_starts_with_cstr(
     mut str: *const zend_string,

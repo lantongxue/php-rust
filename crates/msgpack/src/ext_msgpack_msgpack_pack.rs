@@ -567,16 +567,8 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     }
     return 1 as ::core::ffi::c_int != 0;
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        (*op).value.lval
-    } else {
-        zval_get_long_func(op, false_0 != 0)
-    };
-}
+use php_zend_helpers::zval_get_long;
+
 #[inline(always)]
 unsafe extern "C" fn zend_print_ulong_to_buf(
     mut buf: *mut ::core::ffi::c_char,

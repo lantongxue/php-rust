@@ -907,64 +907,8 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_safe_falloc(
-    mut n: size_t,
-    mut m: size_t,
-    mut l: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-        _safe_malloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
-        _safe_femalloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else {
-        _safe_emalloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    }) as *mut zend_string;
-    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        return ret;
-    }
-    zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
-    (*ret).gc.u.type_info = (GC_STRING
-        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            IS_STR_PERSISTENT
-        } else {
-            0 as ::core::ffi::c_int
-        }) << GC_FLAGS_SHIFT) as uint32_t;
-    (*ret).h = 0 as zend_ulong;
-    (*ret).len = n.wrapping_mul(m).wrapping_add(l);
-    return ret;
-}
+use php_zend_helpers::zend_string_safe_falloc;
+
 use php_zend_helpers::zend_string_init;
 
 #[inline(always)]
