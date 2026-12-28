@@ -75,6 +75,6 @@ pub(super) fn wait<'a>(
     #[cfg(unix)]
     let rc = unsafe { libc::poll(fds.as_mut_ptr(), count, -1) };
     #[cfg(windows)]
-    let rc = unsafe { WSAPoll(fds.as_mut_ptr(), count, -1) };
+    let rc = { WSAPoll(fds.as_mut_ptr(), count, -1) };
     (crate::zend_type_core::value_is_nonnegative(rc)).then_some(Ready(fds))
 }

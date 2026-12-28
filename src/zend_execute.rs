@@ -4448,7 +4448,7 @@ unsafe extern "C" fn zend_binary_op(
     mut op2: *mut zval,
     mut opline: *const zend_op,
 ) -> ::core::ffi::c_int {
-    static mut zend_binary_ops: [binary_op_type; 12] = unsafe {
+    static mut zend_binary_ops: [binary_op_type; 12] = {
         [
             Some(
                 add_function
@@ -163399,7 +163399,7 @@ pub unsafe extern "C" fn zend_execute(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_vm_init() {
-    static mut funcs: [zend_vm_opcode_handler_func_t; 3494] = unsafe {
+    static mut funcs: [zend_vm_opcode_handler_func_t; 3494] = {
         [
             Some(
                 ZEND_NOP_SPEC_HANDLER

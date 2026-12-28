@@ -6087,7 +6087,7 @@ pub unsafe extern "C" fn zend_get_properties_for(
     return zend_std_get_properties_for(zobj, purpose);
 }
 #[no_mangle]
-pub static mut std_object_handlers: zend_object_handlers = unsafe {
+pub static mut std_object_handlers: zend_object_handlers = {
     _zend_object_handlers {
         offset: 0 as ::core::ffi::c_int,
         free_obj: Some(zend_object_std_dtor),

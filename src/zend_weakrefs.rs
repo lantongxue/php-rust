@@ -2229,7 +2229,7 @@ unsafe extern "C" fn zend_weakmap_iterator_rewind(mut obj_iter: *mut zend_object
     let mut pos: *mut HashPosition = zend_weakmap_iterator_get_pos_ptr(iter);
     zend_hash_internal_pointer_reset_ex(&raw mut (*wm).ht, pos);
 }
-static mut zend_weakmap_iterator_funcs: zend_object_iterator_funcs = unsafe {
+static mut zend_weakmap_iterator_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(
             zend_weakmap_iterator_dtor,

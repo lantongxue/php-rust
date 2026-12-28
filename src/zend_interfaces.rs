@@ -888,7 +888,7 @@ pub unsafe extern "C" fn zend_user_it_get_gc(
     }
     return ::core::ptr::null_mut::<HashTable>();
 }
-static mut zend_interface_iterator_funcs_iterator: zend_object_iterator_funcs = unsafe {
+static mut zend_interface_iterator_funcs_iterator: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(zend_user_it_dtor),
         valid: Some(

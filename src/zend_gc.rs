@@ -3193,7 +3193,7 @@ unsafe extern "C" fn zif_gc_destructor_fiber(
         }
     }
 }
-static mut gc_destructor_fiber: zend_internal_function = unsafe {
+static mut gc_destructor_fiber: zend_internal_function = {
     _zend_internal_function {
         type_0: ZEND_INTERNAL_FUNCTION as uint8_t,
         arg_flags: [0; 3],

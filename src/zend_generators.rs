@@ -2595,7 +2595,7 @@ unsafe extern "C" fn zend_generator_iterator_get_gc(
     *n = 1 as ::core::ffi::c_int;
     return ::core::ptr::null_mut::<HashTable>();
 }
-static mut zend_generator_iterator_functions: zend_object_iterator_funcs = unsafe {
+static mut zend_generator_iterator_functions: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(
             zend_generator_iterator_dtor,

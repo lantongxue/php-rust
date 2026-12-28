@@ -1337,7 +1337,7 @@ unsafe extern "C" fn zho_it_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
 }
-static mut zend_hooked_object_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut zend_hooked_object_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(zho_it_dtor),
         valid: Some(zho_it_valid),

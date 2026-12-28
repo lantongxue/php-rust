@@ -697,7 +697,7 @@ pub unsafe extern "C" fn sapi_header_op(
 unsafe fn sapi_run_header_callback(
     callback: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
-    let mut fci: crate::zend_API::zend_fcall_info = unsafe { ::core::mem::zeroed() };
+    let mut fci: crate::zend_API::zend_fcall_info = { ::core::mem::zeroed() };
     let mut callback_error: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     let fcc_ptr = std::mem::transmute::<
@@ -713,7 +713,7 @@ unsafe fn sapi_run_header_callback(
         &raw mut callback_error,
     ) == crate::zend::SUCCESS
     {
-        let mut retval: crate::zend_API::zval = unsafe { ::core::mem::zeroed() };
+        let mut retval: crate::zend_API::zval = { ::core::mem::zeroed() };
         fci.retval = &raw mut retval;
         let error = zend_call_function(&raw mut fci, fcc_ptr);
         if error == crate::zend::FAILURE {
@@ -1461,7 +1461,7 @@ pub unsafe extern "C" fn sapi_read_post_data() {
     if crate::zend_type_core::ptr_is_absent(content_type.is_null()) {
         return;
     }
-    let full = unsafe { ::std::ffi::CStr::from_ptr(content_type) }.to_bytes();
+    let full = { ::std::ffi::CStr::from_ptr(content_type) }.to_bytes();
     let mut cut = full.len();
     for (i, &b) in full.iter().enumerate() {
         if b == b';' || b == b',' || b == b' ' {

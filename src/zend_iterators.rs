@@ -320,7 +320,7 @@ static mut zend_iterator_class_entry: zend_class_entry = _zend_class_entry {
         },
     },
 };
-static mut iterator_object_handlers: zend_object_handlers = unsafe {
+static mut iterator_object_handlers: zend_object_handlers = {
     _zend_object_handlers {
         offset: 0 as ::core::ffi::c_int,
         free_obj: Some(iter_wrapper_free),

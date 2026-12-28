@@ -854,20 +854,20 @@ static mut interned_strings_permanent: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-static mut interned_string_request_handler: zend_new_interned_string_func_t = unsafe {
+static mut interned_string_request_handler: zend_new_interned_string_func_t = {
     Some(
         zend_new_interned_string_request
            ,
     )
 };
-static mut interned_string_init_request_handler: zend_string_init_interned_func_t = unsafe {
+static mut interned_string_init_request_handler: zend_string_init_interned_func_t = {
     Some(
         zend_string_init_interned_request
            ,
     )
 };
 static mut interned_string_init_existing_request_handler:
-    zend_string_init_existing_interned_func_t = unsafe {
+    zend_string_init_existing_interned_func_t = {
     Some(
         zend_string_init_existing_interned_request
            ,

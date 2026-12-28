@@ -1169,7 +1169,7 @@ pub unsafe extern "C" fn zm_startup_core(
     zend_standard_class_def = register_class_stdClass() as *mut zend_class_entry;
     return SUCCESS;
 }
-static mut zend_builtin_module: zend_module_entry = unsafe {
+static mut zend_builtin_module: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

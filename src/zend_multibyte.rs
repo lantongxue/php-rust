@@ -433,7 +433,7 @@ static mut multibyte_functions_dummy: zend_multibyte_functions = _zend_multibyte
     internal_encoding_getter: None,
     internal_encoding_setter: None,
 };
-static mut multibyte_functions: zend_multibyte_functions = unsafe {
+static mut multibyte_functions: zend_multibyte_functions = {
     _zend_multibyte_functions {
         provider_name: ::core::ptr::null::<::core::ffi::c_char>(),
         encoding_fetcher: Some(

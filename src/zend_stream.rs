@@ -600,7 +600,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
         // stdin under the CLI would leave ENOTTY in C but not
         // here — unobservable: no access log outside -S, and
         // under -S no FP compiles happen.)
-        let saved_errno = unsafe { *libc::__errno_location() };
+        let saved_errno = { *libc::__errno_location() };
         (*file_handle).handle.stream.isatty =
             isatty(fileno((*file_handle).handle.stream.handle as *mut FILE));
         unsafe { *libc::__errno_location() = saved_errno; }

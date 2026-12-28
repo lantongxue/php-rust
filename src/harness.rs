@@ -379,7 +379,7 @@ unsafe extern "C" fn capture_write(s: *const c_char, len: usize) -> usize {
             write(s, len);
         }
     }
-    let bytes = unsafe { std::slice::from_raw_parts(s as *const u8, len) };
+    let bytes = { std::slice::from_raw_parts(s as *const u8, len) };
     output_write(bytes);
     len
 }
@@ -1283,7 +1283,7 @@ unsafe fn cli_register_file_handles() {
             6usize,
         ),
     ] {
-        let mut zv: zc::zval = unsafe { ::core::mem::zeroed() };
+        let mut zv: zc::zval = { ::core::mem::zeroed() };
         zv.u1.type_info = dr::IS_RESOURCE as u32;
         zv.value.res = std::mem::transmute::<
             *mut ms::zend_resource,
@@ -1919,7 +1919,7 @@ pub unsafe fn request_startup() {
     crate::zend_string::zend_interned_strings_switch_storage(false);
     // Round 60: save the real thread errno for the server-mode
     // restore after the startup Onces below (see there).
-    let saved_errno = unsafe { *libc::__errno_location() };
+    let saved_errno = { *libc::__errno_location() };
     // Round 54: clear the previous request's last error (see
     // clear_last_error) before anything in this request can raise
     // one — C clears it at the previous request's shutdown, so a
@@ -3162,7 +3162,7 @@ pub unsafe fn request_startup() {
     for name in ["url_rewriter.tags", "session.trans_sid_tags"] {
         let v = zi::zend_ini_string(name.as_ptr() as *const c_char, name.len(), 0);
         if crate::zend_type_core::ptr_is_present(v.is_null()) {
-            let s = unsafe { std::ffi::CStr::from_ptr(v) }.to_str().unwrap_or("");
+            let s = { std::ffi::CStr::from_ptr(v) }.to_str().unwrap_or("");
             apply_ini_entry(name, s);
         }
     }
@@ -5223,17 +5223,17 @@ pub unsafe fn request_startup() {
             *mut crate::zend_execute::zend_execute_data,
             *mut crate::zend::zval,
         );
-        let child_term: CgiZif = unsafe {
+        let child_term: CgiZif = {
             std::mem::transmute::<CgiSrcZif, CgiZif>(
                 crate::cgi::zif_apache_child_terminate,
             )
         };
-        let req_headers: CgiZif = unsafe {
+        let req_headers: CgiZif = {
             std::mem::transmute::<CgiSrcZif, CgiZif>(
                 crate::cgi::zif_apache_request_headers_cgi,
             )
         };
-        let resp_headers: CgiZif = unsafe {
+        let resp_headers: CgiZif = {
             std::mem::transmute::<CgiSrcZif, CgiZif>(
                 crate::zend_alloc_shim::zif_apache_response_headers,
             )
@@ -5487,18 +5487,18 @@ pub unsafe fn request_startup() {
         *mut crate::zend_execute::zend_execute_data,
         *mut crate::zend::zval,
     );
-    let set_title_handler: Zif = unsafe {
+    let set_title_handler: Zif = {
         std::mem::transmute::<SrcZif, Zif>(crate::zend_alloc_shim::zif_cli_set_process_title)
     };
-    let get_title_handler: Zif = unsafe {
+    let get_title_handler: Zif = {
         std::mem::transmute::<SrcZif, Zif>(crate::zend_alloc_shim::zif_cli_get_process_title)
     };
-    let req_headers_handler: Zif = unsafe {
+    let req_headers_handler: Zif = {
         std::mem::transmute::<SrcZif, Zif>(
             crate::zend_alloc_shim::zif_apache_request_headers_cli,
         )
     };
-    let resp_headers_handler: Zif = unsafe {
+    let resp_headers_handler: Zif = {
         std::mem::transmute::<SrcZif, Zif>(
             crate::zend_alloc_shim::zif_apache_response_headers,
         )
@@ -7986,7 +7986,7 @@ pub unsafe fn request_startup() {
     // printed "Invalid argument" instead of the oracle's
     // "Success" (probed). Saving errno here makes the first
     // statement see the post-INI_INIT value, like C.
-    let saved_errno = unsafe { *libc::__errno_location() };
+    let saved_errno = { *libc::__errno_location() };
     SIGNAL_STARTUP.call_once(|| zsig::zend_signal_startup());
     unsafe {
         *libc::__errno_location() = saved_errno;
@@ -8490,8 +8490,8 @@ unsafe fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
     if la != lb {
         return false;
     }
-    let sa = unsafe { std::slice::from_raw_parts((*a).val.as_ptr() as *const u8, la) };
-    let sb = unsafe { std::slice::from_raw_parts((*b).val.as_ptr() as *const u8, lb) };
+    let sa = { std::slice::from_raw_parts((*a).val.as_ptr() as *const u8, la) };
+    let sb = { std::slice::from_raw_parts((*b).val.as_ptr() as *const u8, lb) };
     sa == sb
 }
 
@@ -10471,7 +10471,7 @@ unsafe fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
         if crate::zend_type_core::ptr_is_absent(p.is_null()) {
             return None;
         }
-        let b = unsafe { ::std::ffi::CStr::from_ptr(p) }.to_bytes();
+        let b = { ::std::ffi::CStr::from_ptr(p) }.to_bytes();
         if b.is_empty() {
             None
         } else {
@@ -11516,7 +11516,7 @@ unsafe fn run_script_inner(
         let n = CString::new(*name).unwrap();
         let cur = zi::zend_ini_string(n.as_ptr(), name.len(), 0);
         if crate::zend_type_core::ptr_is_present(cur.is_null()) {
-            let cur_s = unsafe { std::ffi::CStr::from_ptr(cur) };
+            let cur_s = { std::ffi::CStr::from_ptr(cur) };
             if cur_s.to_bytes() == value.as_bytes() {
                 continue;
             }
@@ -11882,7 +11882,7 @@ unsafe fn run_script_inner(
         // Round 547: cgi main never materializes $_SERVER
         // (php_hash_environment's auto-global activation is what
         // puts it in get_defined_vars there, like C).
-        let _ = unsafe {
+        let _ = {
             c::zend_is_auto_global_str(
                 b"_SERVER\0" as *const u8 as *const c_char,
                 7,
