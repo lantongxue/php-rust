@@ -627,6 +627,12 @@ pub fn intval_str_base(s: &[u8], base: i64, isspace: impl Fn(u8) -> bool) -> i64
     strtoll_base(s, base as i32, isspace)
 }
 
+/// Upstream base-conversion range shared by base_convert
+/// and the _php_math_*tobase/basetolong helpers: 2..=36.
+pub fn base_valid(base: i64) -> bool {
+    (2..=36).contains(&base)
+}
+
 #[cfg(test)]
 mod intval_tests {
     use super::*;
@@ -659,5 +665,11 @@ mod intval_tests {
         );
         assert_eq!(intval_str_base(b"", 10, isspace), 0);
         assert_eq!(intval_str_base(b"12\0 34", 10, isspace), 12);
+        assert!(base_valid(2));
+        assert!(base_valid(36));
+        assert!(!base_valid(1));
+        assert!(!base_valid(37));
+        assert!(!base_valid(0));
+        assert!(!base_valid(-2));
     }
 }

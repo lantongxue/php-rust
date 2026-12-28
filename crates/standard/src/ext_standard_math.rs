@@ -3126,8 +3126,7 @@ pub unsafe extern "C" fn _php_math_basetolong(
     base: ::core::ffi::c_int,
 ) -> zend_long {
     if zval_get_type(arg) as ::core::ffi::c_int != IS_STRING
-        || base < 2 as ::core::ffi::c_int
-        || base > 36 as ::core::ffi::c_int
+        || !crate::math_core::base_valid(base as i64)
     {
         return 0 as zend_long;
     }
@@ -3191,7 +3190,7 @@ pub unsafe extern "C" fn _php_math_longtobase(
     arg: zend_long,
     base: ::core::ffi::c_int,
 ) -> *mut zend_string {
-    if base < 2 as ::core::ffi::c_int || base > 36 as ::core::ffi::c_int {
+    if !crate::math_core::base_valid(base as i64) {
         return zend_empty_string as *mut zend_string;
     }
     let mut buf = [0u8; 64];
@@ -3220,8 +3219,7 @@ pub unsafe extern "C" fn _php_math_zvaltobase(
 ) -> *mut zend_string {
     if zval_get_type(arg) as ::core::ffi::c_int != IS_LONG
         && zval_get_type(arg) as ::core::ffi::c_int != IS_DOUBLE
-        || base < 2 as ::core::ffi::c_int
-        || base > 36 as ::core::ffi::c_int
+        || !crate::math_core::base_valid(base as i64)
     {
         return zend_empty_string as *mut zend_string;
     }
@@ -3845,14 +3843,14 @@ pub unsafe extern "C" fn zif_base_convert(
         }
         return;
     }
-    if frombase < 2 as zend_long || frombase > 36 as zend_long {
+    if !crate::math_core::base_valid(frombase) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 2 and 36 (inclusive)\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if tobase < 2 as zend_long || tobase > 36 as zend_long {
+    if !crate::math_core::base_valid(tobase) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 2 and 36 (inclusive)\0" as *const u8 as *const ::core::ffi::c_char,
