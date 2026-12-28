@@ -1087,16 +1087,16 @@ pub const CLIENT_SSL_VERIFY_SERVER_CERT: ::core::ffi::c_ulong =
     (1 as ::core::ffi::c_ulong) << 30 as ::core::ffi::c_int;
 pub const CLIENT_REMEMBER_OPTIONS: ::core::ffi::c_ulong =
     (1 as ::core::ffi::c_ulong) << 31 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn DBG_INF(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF;
+
 #[inline]
 unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ERR_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ERR_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 unsafe extern "C" fn mysqlnd_mysqlnd_command_set_option_pub(
     conn: *mut MYSQLND_CONN_DATA,
     option: enum_mysqlnd_server_option,

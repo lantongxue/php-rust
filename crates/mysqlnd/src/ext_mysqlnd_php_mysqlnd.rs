@@ -1041,14 +1041,8 @@ pub type _zend_mysqlnd_globals = php_zend_layout::ZendMysqlndGlobals<MYSQLND_DEB
 pub type zend_mysqlnd_globals = _zend_mysqlnd_globals;
 pub type st_mysqlnd_reverse_api = php_zend_layout::StMysqlndReverseApi<zval, zend_module_entry, MYSQLND>;
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
-#[inline]
-unsafe extern "C" fn atoll(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoll;
+
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;

@@ -1153,14 +1153,8 @@ pub type virtual_cwd_globals = _virtual_cwd_globals;
 pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_18>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V25;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V19;
-#[inline]
-unsafe extern "C" fn atoll(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoll;
+
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
     unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.14-dev\0") };
 pub const PHP_VERSION_ID: ::core::ffi::c_int = 80514 as ::core::ffi::c_int;

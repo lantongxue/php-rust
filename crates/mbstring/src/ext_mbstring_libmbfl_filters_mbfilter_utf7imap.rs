@@ -206,30 +206,10 @@ unsafe extern "C" fn mb_convert_buf_ensure(
     }
     return SUCCESS;
 }
-#[inline]
-unsafe extern "C" fn mb_convert_buf_add(
-    mut out: *mut ::core::ffi::c_uchar,
-    mut c: ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_uchar {
-    let fresh0 = out;
-    out = out.offset(1);
-    *fresh0 = c as ::core::ffi::c_uchar;
-    return out;
-}
-#[inline]
-unsafe extern "C" fn mb_convert_buf_add2(
-    mut out: *mut ::core::ffi::c_uchar,
-    mut c1: ::core::ffi::c_char,
-    mut c2: ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_uchar {
-    let fresh1 = out;
-    out = out.offset(1);
-    *fresh1 = c1 as ::core::ffi::c_uchar;
-    let fresh2 = out;
-    out = out.offset(1);
-    *fresh2 = c2 as ::core::ffi::c_uchar;
-    return out;
-}
+use php_zend_helpers::mb_convert_buf_add;
+
+use php_zend_helpers::mb_convert_buf_add2;
+
 static mut mbfl_encoding_utf7imap_aliases: [*const ::core::ffi::c_char; 2] = [
     b"mUTF-7\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),

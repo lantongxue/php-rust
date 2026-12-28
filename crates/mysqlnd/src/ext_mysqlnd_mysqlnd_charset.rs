@@ -64,10 +64,10 @@ pub struct st_mysqlnd_plugin_charsets {
     pub methods: C2RustUnnamed_1,
 }
 pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V14<MYSQLND_CHARSET>;
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
 pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const LOWEST_MB_BIG5: ::core::ffi::c_int = 0xa1 as ::core::ffi::c_int;

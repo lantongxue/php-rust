@@ -1289,14 +1289,8 @@ pub type MYSQLND_PACKET_CHANGE_AUTH_RESPONSE = st_mysqlnd_packet_change_auth_res
 pub type MYSQLND_PACKET_AUTH_RESPONSE = st_mysqlnd_packet_auth_response;
 pub type MYSQLND_PACKET_AUTH = st_mysqlnd_packet_auth;
 pub type MYSQLND_PACKET_GREET = st_mysqlnd_packet_greet;
-#[inline]
-unsafe extern "C" fn atoll(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoll;
+
 pub const SIZEOF_ZEND_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
@@ -1364,16 +1358,16 @@ pub const NUM_FLAG: ::core::ffi::c_int = 32768 as ::core::ffi::c_int;
 pub const MYSQLND_HEADER_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const MYSQLND_NULL_LENGTH: zend_ulong = !(0 as ::core::ffi::c_int) as zend_ulong;
 pub const MYSQLND_INVALID_NET_FIELD_LENGTH: zend_ulong = -(2 as ::core::ffi::c_int) as zend_ulong;
-#[inline]
-unsafe extern "C" fn DBG_INF(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF;
+
 #[inline]
 unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ERR_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ERR_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 static mut unknown_sqlstate: *const ::core::ffi::c_char =
     b"HY000\0" as *const u8 as *const ::core::ffi::c_char;
 #[no_mangle]

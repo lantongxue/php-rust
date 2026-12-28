@@ -1084,14 +1084,8 @@ pub struct php_openssl_pem_password {
     pub key: *mut ::core::ffi::c_char,
     pub len: ::core::ffi::c_int,
 }
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;

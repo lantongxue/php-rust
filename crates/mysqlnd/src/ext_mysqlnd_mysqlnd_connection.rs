@@ -1421,16 +1421,16 @@ pub const TRANS_COR_AND_CHAIN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const TRANS_COR_AND_NO_CHAIN: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const TRANS_COR_RELEASE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const TRANS_COR_NO_RELEASE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn DBG_INF(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF;
+
 #[inline]
 unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ERR_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ERR_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
 #[no_mangle]
 pub static mut mysqlnd_server_gone: *const ::core::ffi::c_char =

@@ -536,13 +536,8 @@ pub const MSGPACK_SERIALIZE_TYPE_REFERENCE: msgpack_serialize_type = 1;
 pub type C2RustUnnamed_19 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_21 = ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {
-    return (__bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int
-        & 0xff as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
-            << 8 as ::core::ffi::c_int) as __uint16_t;
-}
+use php_zend_helpers::__bswap_16;
+
 #[inline]
 unsafe extern "C" fn __bswap_32(mut __bsx: __uint32_t) -> __uint32_t {
     return (__bsx & 0xff000000 as __uint32_t) >> 24 as ::core::ffi::c_int

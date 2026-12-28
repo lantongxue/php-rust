@@ -367,21 +367,10 @@ pub const FPM_CLEANUP_PARENT: C2RustUnnamed_4 = 14;
 pub const FPM_CLEANUP_PARENT_EXIT: C2RustUnnamed_4 = 2;
 pub const FPM_CLEANUP_CHILD: C2RustUnnamed_4 = 1;
 pub type C2RustUnnamed_5 = ::core::ffi::c_uint;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
-#[inline]
-unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {
-    return (__bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int
-        & 0xff as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
-            << 8 as ::core::ffi::c_int) as __uint16_t;
-}
+use php_zend_helpers::atoi;
+
+use php_zend_helpers::__bswap_16;
+
 pub const PF_UNSPEC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PF_LOCAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PF_UNIX: ::core::ffi::c_int = PF_LOCAL;

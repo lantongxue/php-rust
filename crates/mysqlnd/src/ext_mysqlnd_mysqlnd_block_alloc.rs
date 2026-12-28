@@ -286,8 +286,8 @@ unsafe extern "C" fn zend_arena_release(
     }
     (*arena).ptr = checkpoint as *mut ::core::ffi::c_char;
 }
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_ENTER;
+
 unsafe extern "C" fn mysqlnd_mempool_get_chunk(
     mut pool: *mut MYSQLND_MEMORY_POOL,
     mut size: size_t,

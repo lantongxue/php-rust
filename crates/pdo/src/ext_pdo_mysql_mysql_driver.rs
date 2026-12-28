@@ -1401,14 +1401,8 @@ pub const PDO_MYSQL_ATTR_IGNORE_SPACE: C2RustUnnamed_21 = 1005;
 pub const PDO_MYSQL_ATTR_FOUND_ROWS: C2RustUnnamed_21 = 1004;
 pub const PDO_MYSQL_ATTR_MULTI_STATEMENTS: C2RustUnnamed_21 = 1012;
 pub type C2RustUnnamed_21 = ::core::ffi::c_uint;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

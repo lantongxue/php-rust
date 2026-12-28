@@ -998,14 +998,14 @@ use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::_zend_handle_numeric_str;
 
-#[inline]
-unsafe extern "C" fn DBG_INF(msg: *const ::core::ffi::c_char) {}
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ERR_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF;
+
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ERR_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 unsafe extern "C" fn php_mysqlnd_free_field_metadata(mut meta: *mut MYSQLND_FIELD) {
     if php_zend_type_core::ptr_is_present(meta.is_null()) {
         (*meta).root = ::core::ptr::null_mut::<::core::ffi::c_char>();

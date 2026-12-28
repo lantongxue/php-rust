@@ -359,13 +359,8 @@ pub struct php_event_listener_cb_cleanup {
     pub fd: ::core::ffi::c_int,
     pub listener: *mut evconnlistener,
 }
-#[inline]
-unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {
-    return (__bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int
-        & 0xff as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
-            << 8 as ::core::ffi::c_int) as __uint16_t;
-}
+use php_zend_helpers::__bswap_16;
+
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

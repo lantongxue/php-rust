@@ -1029,10 +1029,10 @@ pub type st_mnd_result_xetters = php_zend_layout::StMndResultXetters<st_mysqlnd_
 pub type st_mnd_connection_data_xetters = php_zend_layout::StMndConnectionDataXetters<st_mysqlnd_conn_data_methods>;
 pub type st_mnd_connection_xetters = php_zend_layout::StMndConnectionXetters<st_mysqlnd_conn_methods>;
 pub type st_mnd_object_factory_xetters = php_zend_layout::StMndObjectFactoryXetters<st_mysqlnd_object_factory_methods>;
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 static mut mysqlnd_conn_methods: *mut st_mysqlnd_conn_methods =
     ::core::ptr::null::<st_mysqlnd_conn_methods>() as *mut st_mysqlnd_conn_methods;
 static mut mysqlnd_conn_data_methods: *mut st_mysqlnd_conn_data_methods =

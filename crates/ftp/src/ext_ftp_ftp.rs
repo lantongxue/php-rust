@@ -743,23 +743,10 @@ pub union ipbox {
     pub s: [::core::ffi::c_ushort; 4],
     pub c: [::core::ffi::c_uchar; 8],
 }
-#[inline]
-unsafe extern "C" fn atoll(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
-#[inline]
-unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {
-    return (__bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int
-        & 0xff as ::core::ffi::c_int
-        | (__bsx as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
-            << 8 as ::core::ffi::c_int) as __uint16_t;
-}
+use php_zend_helpers::atoll;
+
+use php_zend_helpers::__bswap_16;
+
 pub const POLLIN: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const POLLPRI: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const POLLOUT: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;

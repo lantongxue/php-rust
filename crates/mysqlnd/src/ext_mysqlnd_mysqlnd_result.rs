@@ -1250,16 +1250,16 @@ pub const SERVER_QUERY_WAS_SLOW: ::core::ffi::c_int = 2048 as ::core::ffi::c_int
 pub const CR_SERVER_GONE_ERROR: ::core::ffi::c_int = 2006 as ::core::ffi::c_int;
 pub const CR_CLIENT_INTERACTION_TIMEOUT: ::core::ffi::c_int = 4031 as ::core::ffi::c_int;
 pub const MYSQLND_NULL_LENGTH: zend_ulong = 18446744073709551615;
-#[inline]
-unsafe extern "C" fn DBG_INF(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF;
+
 #[inline]
 unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ERR_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ERR_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_free_result_pub(
     result: *mut MYSQLND_RES_UNBUFFERED,
     global_stats: *mut MYSQLND_STATS,

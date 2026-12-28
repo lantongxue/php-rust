@@ -13,8 +13,8 @@ pub type st_mysqlnd_read_buffer = php_zend_layout::StMysqlndReadBuffer;
 pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_ENTER;
+
 unsafe extern "C" fn mysqlnd_read_buffer_is_empty(buffer: *const MYSQLND_READ_BUFFER) -> bool {
     return if php_zend_type_core::value_is_nonzero((*buffer).len) { FALSE } else { TRUE } != 0;
 }

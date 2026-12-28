@@ -1241,14 +1241,14 @@ pub const MYSQLND_STMT_ID_LENGTH: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const SERVER_MORE_RESULTS_EXISTS: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const SERVER_STATUS_CURSOR_EXISTS: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const SERVER_PS_OUT_PARAMS: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn DBG_INF(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF;
+
 #[inline]
 unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 #[no_mangle]
 pub static mut mysqlnd_not_bound_as_blob: *const ::core::ffi::c_char =
     b"Can't send long data for non-string/non-binary data types\0" as *const u8

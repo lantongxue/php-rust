@@ -725,14 +725,8 @@ pub type _zend_jit_globals = php_zend_layout::ZendJitGlobals<zend_sym_node, zend
 pub type zend_jit_trace_stack_frame = _zend_jit_trace_stack_frame;
 pub type zend_jit_trace_rec = _zend_jit_trace_rec;
 pub type zend_sym_node = _sym_node;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
 pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;

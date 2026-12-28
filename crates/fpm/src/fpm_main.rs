@@ -895,14 +895,8 @@ pub const EX_CONFIG: ::core::ffi::c_int = 78 as ::core::ffi::c_int;
 pub const PHP_PREFIX: [::core::ffi::c_char; 11] = unsafe {
     ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"/usr/local\0")
 };
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 #[inline]
 unsafe extern "C" fn atol(
     mut __nptr: *const ::core::ffi::c_char,

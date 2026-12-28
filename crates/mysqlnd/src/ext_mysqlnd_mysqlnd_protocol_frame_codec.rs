@@ -1173,14 +1173,14 @@ pub const MYSQLND_NET_CMD_BUFFER_MIN_SIZE: ::core::ffi::c_int = 4096 as ::core::
 pub const MYSQLND_PROTOCOL_FLAG_USE_COMPRESSION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MYSQLND_HEADER_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const COMPRESSED_HEADER_SIZE: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn DBG_INF(msg: *const ::core::ffi::c_char) {}
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ERR_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF;
+
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ERR_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 unsafe extern "C" fn mysqlnd_mysqlnd_pfc_reset_pub(
     pfc: *mut MYSQLND_PFC,
     conn_stats: *mut MYSQLND_STATS,

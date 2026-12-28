@@ -258,16 +258,8 @@ unsafe extern "C" fn mb_convert_buf_ensure(
     }
     return SUCCESS;
 }
-#[inline]
-unsafe extern "C" fn mb_convert_buf_add(
-    mut out: *mut ::core::ffi::c_uchar,
-    mut c: ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_uchar {
-    let fresh0 = out;
-    out = out.offset(1);
-    *fresh0 = c as ::core::ffi::c_uchar;
-    return out;
-}
+use php_zend_helpers::mb_convert_buf_add;
+
 static mut htmlentitifieds: [::core::ffi::c_int; 256] = [
     0 as ::core::ffi::c_int,
     0 as ::core::ffi::c_int,

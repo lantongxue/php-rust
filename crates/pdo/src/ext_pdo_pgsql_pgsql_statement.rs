@@ -828,16 +828,8 @@ pub struct pdo_pgsql_lob_self {
 }
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const PDO_PGSQL_ATTR_DISABLE_PREPARES: C2RustUnnamed_18 = 1000;
-#[inline]
-unsafe extern "C" fn atoll(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoll;
+
 #[inline]
 unsafe extern "C" fn __bswap_32(mut __bsx: __uint32_t) -> __uint32_t {
     return (__bsx & 0xff000000 as __uint32_t) >> 24 as ::core::ffi::c_int

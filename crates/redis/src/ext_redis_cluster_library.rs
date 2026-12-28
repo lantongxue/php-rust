@@ -900,14 +900,8 @@ pub type clusterReply = php_zend_layout::Clusterreply<REDIS_REPLY_TYPE>;
 pub type subscribeCallback = php_zend_layout::Subscribecallback<zend_fcall_info, zend_fcall_info_cache>;
 pub type subscribeContext = php_zend_layout::Subscribecontext<subscribeCallback>;
 pub const RAND_MAX: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 #[inline]
 unsafe extern "C" fn atof(
     mut __nptr: *const ::core::ffi::c_char,

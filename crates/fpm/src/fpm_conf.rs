@@ -516,14 +516,8 @@ pub const FPM_CLEANUP_PARENT_EXIT_MAIN: C2RustUnnamed_17 = 4;
 pub const FPM_CLEANUP_PARENT_EXIT: C2RustUnnamed_17 = 2;
 pub const FPM_CLEANUP_CHILD: C2RustUnnamed_17 = 1;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const O_RDONLY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const O_WRONLY: ::core::ffi::c_int = 0o1 as ::core::ffi::c_int;
 pub const O_CREAT: ::core::ffi::c_int = 0o100 as ::core::ffi::c_int;

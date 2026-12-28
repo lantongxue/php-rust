@@ -1112,14 +1112,8 @@ pub const IMAGICK_RW_OPEN_BASEDIR_ERROR: _php_imagick_rw_result_t = 2;
 pub const IMAGICK_RW_SAFE_MODE_ERROR: _php_imagick_rw_result_t = 1;
 pub const IMAGICK_RW_OK: _php_imagick_rw_result_t = 0;
 pub type php_imagick_rw_result_t = _php_imagick_rw_result_t;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_DOUBLE: ::core::ffi::c_int = 5;

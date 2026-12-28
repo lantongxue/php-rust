@@ -1026,12 +1026,12 @@ pub const MYSQLND_EE_FILENOTFOUND: ::core::ffi::c_int = 7890 as ::core::ffi::c_i
 pub const UNKNOWN_SQLSTATE: [::core::ffi::c_char; 6] =
     unsafe { ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"HY000\0") };
 pub const MYSQLND_HEADER_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ERR_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ERR_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 unsafe extern "C" fn mysqlnd_local_infile_init(
     mut ptr: *mut *mut ::core::ffi::c_void,
     filename: *const ::core::ffi::c_char,

@@ -1414,16 +1414,16 @@ pub const STREAM_XPORT_CONNECT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CR_CONNECTION_ERROR: ::core::ffi::c_int = 2002 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn DBG_INF(msg: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF;
+
 #[inline]
 unsafe extern "C" fn DBG_ERR(msg: *const ::core::ffi::c_char) {}
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ERR_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ERR_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 unsafe extern "C" fn mysqlnd_set_sock_no_delay(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     let mut socketd: ::core::ffi::c_int =
         (*((*stream).abstract_0 as *mut php_netstream_data_t)).socket as ::core::ffi::c_int;

@@ -1086,12 +1086,12 @@ use php_zend_helpers::try_convert_to_string;
 
 pub const UNSIGNED_FLAG: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const ZEROFILL_FLAG: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn DBG_INF(msg: *const ::core::ffi::c_char) {}
-#[inline]
-unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_INF;
+
+use php_zend_helpers::DBG_INF_FMT;
+
+use php_zend_helpers::DBG_ENTER;
+
 #[no_mangle]
 pub static mut mysqlnd_ps_fetch_functions: [st_mysqlnd_perm_bind; 256] = [st_mysqlnd_perm_bind {
     func: None,

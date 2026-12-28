@@ -367,14 +367,8 @@ pub const PHPDBG_UNDEF: phpdbg_tokentype = 257;
 pub const PHPDBG_error: phpdbg_tokentype = 256;
 pub const END: phpdbg_tokentype = 0;
 pub const PHPDBG_EMPTY: phpdbg_tokentype = -2;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_init_lexer(
     mut stack: *mut phpdbg_param_t,

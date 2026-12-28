@@ -217,8 +217,8 @@ unsafe extern "C" fn zend_safe_address_guarded(
     }
     return ret;
 }
-#[inline]
-unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
+use php_zend_helpers::DBG_ENTER;
+
 #[no_mangle]
 pub static mut mysqlnd_stats_values_names: [MYSQLND_STRING; 163] = [st_mysqlnd_string {
     s: ::core::ptr::null_mut::<::core::ffi::c_char>(),

@@ -1073,16 +1073,8 @@ pub struct pdo_pgsql_lob_self {
 pub const PDO_PGSQL_ATTR_DISABLE_PREPARES: C2RustUnnamed_19 = 1000;
 pub type C2RustUnnamed_19 = ::core::ffi::c_uint;
 pub const PDO_PGSQL_ATTR_RESULT_MEMORY_SIZE: C2RustUnnamed_19 = 1001;
-#[inline]
-unsafe extern "C" fn atoll(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_longlong {
-    return strtoll(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atoll;
+
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

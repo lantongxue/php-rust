@@ -403,14 +403,8 @@ pub const PARSER_WAIT_COLON: mysqlnd_debug_parser_state = 1;
 pub type mysqlnd_debug_parser_state = ::core::ffi::c_uint;
 pub const PARSER_WAIT_VALUE: mysqlnd_debug_parser_state = 2;
 pub const PARSER_WAIT_MODIFIER: mysqlnd_debug_parser_state = 0;
-#[inline]
-unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int;
-}
+use php_zend_helpers::atoi;
+
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;

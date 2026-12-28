@@ -2181,3 +2181,64 @@ pub unsafe extern "C" fn zend_string_starts_with_cstr(
             prefix_length,
         ) == 0
 }
+
+// ---- round 112 b3: libc/mysqlnd-debug/mb primitive helpers ----
+pub type __uint16_t = u16;
+extern "C" {
+    fn strtol(
+        nptr: *const ::core::ffi::c_char,
+        endptr: *mut *mut ::core::ffi::c_char,
+        base: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_long;
+    fn strtoll(
+        nptr: *const ::core::ffi::c_char,
+        endptr: *mut *mut ::core::ffi::c_char,
+        base: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_longlong;
+}
+#[inline]
+pub unsafe extern "C" fn atoi(nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
+    strtol(nptr, ::core::ptr::null_mut(), 10 as ::core::ffi::c_int) as ::core::ffi::c_int
+}
+#[inline]
+pub unsafe extern "C" fn atoll(nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_longlong {
+    strtoll(nptr, ::core::ptr::null_mut(), 10 as ::core::ffi::c_int)
+}
+#[inline]
+pub unsafe extern "C" fn __bswap_16(bsx: __uint16_t) -> __uint16_t {
+    (bsx as ::core::ffi::c_int >> 8 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int
+        | (bsx as ::core::ffi::c_int & 0xff as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
+        as __uint16_t
+}
+#[inline]
+pub unsafe extern "C" fn DBG_ENTER(_func_name: *const ::core::ffi::c_char) {}
+#[inline]
+pub unsafe extern "C" fn DBG_INF_FMT(_format: *const ::core::ffi::c_char, mut _args: ...) {}
+#[inline]
+pub unsafe extern "C" fn DBG_INF(_msg: *const ::core::ffi::c_char) {}
+#[inline]
+pub unsafe extern "C" fn DBG_ERR_FMT(_format: *const ::core::ffi::c_char, mut _args: ...) {}
+#[inline]
+pub unsafe extern "C" fn mb_convert_buf_add(
+    mut out: *mut ::core::ffi::c_uchar,
+    c: ::core::ffi::c_char,
+) -> *mut ::core::ffi::c_uchar {
+    let fresh = out;
+    out = out.offset(1);
+    *fresh = c as ::core::ffi::c_uchar;
+    out
+}
+#[inline]
+pub unsafe extern "C" fn mb_convert_buf_add2(
+    mut out: *mut ::core::ffi::c_uchar,
+    c1: ::core::ffi::c_char,
+    c2: ::core::ffi::c_char,
+) -> *mut ::core::ffi::c_uchar {
+    let fresh1 = out;
+    out = out.offset(1);
+    *fresh1 = c1 as ::core::ffi::c_uchar;
+    let fresh2 = out;
+    out = out.offset(1);
+    *fresh2 = c2 as ::core::ffi::c_uchar;
+    out
+}
