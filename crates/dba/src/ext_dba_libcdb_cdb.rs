@@ -283,20 +283,10 @@ pub unsafe extern "C" fn cdb_hash(
     mut buf: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
 ) -> uint32 {
-    let mut h: uint32 = 0;
-    let mut b: *const ::core::ffi::c_uchar = buf as *mut ::core::ffi::c_uchar;
-    h = CDB_HASHSTART as uint32;
-    loop {
-        let fresh0 = len;
-        len = len.wrapping_sub(1);
-        if !(php_zend_type_core::value_is_nonzero(fresh0)) {
-            break;
-        }
-        let fresh1 = b;
-        b = b.offset(1);
-        h = h.wrapping_add(h << 5 as ::core::ffi::c_int) ^ *fresh1 as uint32;
-    }
-    return h;
+    crate::dba_core::cdb_hash(::core::slice::from_raw_parts(
+        buf as *const u8,
+        len as usize,
+    ))
 }
 #[no_mangle]
 pub extern "C" fn cdb_free(mut c: *mut cdb) {}

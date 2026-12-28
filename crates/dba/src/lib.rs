@@ -8,6 +8,7 @@
 //! modules so existing paths keep working and main-line merges
 //! stay small.
 
+pub mod dba_core;
 pub mod ext_dba_dba;
 pub mod ext_dba_dba_cdb;
 pub mod ext_dba_dba_db1;
