@@ -9,6 +9,7 @@
 //! stay small.
 
 pub mod ext_pdo_dblib_dblib_driver;
+pub mod pdo_core;
 pub mod ext_pdo_dblib_dblib_stmt;
 pub mod ext_pdo_dblib_pdo_dblib;
 pub mod ext_pdo_firebird_firebird_driver;

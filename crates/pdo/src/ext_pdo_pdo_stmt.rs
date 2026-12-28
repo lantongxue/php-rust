@@ -2383,8 +2383,8 @@ unsafe fn do_fetch(
     {
         how = (*stmt).default_fetch_type;
     }
-    flags = (how as ::core::ffi::c_uint & PDO_FETCH_FLAGS) as ::core::ffi::c_int;
-    how = (how as ::core::ffi::c_uint & !PDO_FETCH_FLAGS) as pdo_fetch_type;
+    flags = crate::pdo_core::fetch_flags(how as u64) as ::core::ffi::c_int;
+    how = crate::pdo_core::fetch_type(how as u64) as pdo_fetch_type;
     if !do_fetch_common(stmt, ori, offset) {
         return false_0 != 0;
     }
@@ -2904,15 +2904,13 @@ unsafe fn pdo_verify_fetch_mode(
         );
         return false_0 != 0;
     }
-    let mut flags: uint32_t =
-        (mode_and_flags as zend_ulong & PDO_FETCH_FLAGS as zend_ulong) as uint32_t;
-    let mut mode: pdo_fetch_type =
-        (mode_and_flags as zend_ulong & !PDO_FETCH_FLAGS as zend_ulong) as pdo_fetch_type;
+    let mut flags: uint32_t = crate::pdo_core::fetch_flags(mode_and_flags as u64);
+    let mut mode: pdo_fetch_type = crate::pdo_core::fetch_type(mode_and_flags as u64) as pdo_fetch_type;
     if mode as ::core::ffi::c_uint
         == PDO_FETCH_USE_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        flags = default_mode_and_flags & PDO_FETCH_FLAGS as uint32_t;
-        mode = (default_mode_and_flags & !(PDO_FETCH_FLAGS as uint32_t)) as pdo_fetch_type;
+        flags = crate::pdo_core::fetch_flags(default_mode_and_flags as u64);
+        mode = crate::pdo_core::fetch_type(default_mode_and_flags as u64) as pdo_fetch_type;
     }
     if php_zend_type_core::value_is_nonzero(flags) {
         let mut has_class_flags: bool = flags
@@ -3160,7 +3158,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetch(
         return;
     }
     let mut fetch_mode: ::core::ffi::c_int =
-        (how & !PDO_FETCH_FLAGS as zend_long) as ::core::ffi::c_int;
+        crate::pdo_core::fetch_type(how as u64) as ::core::ffi::c_int;
     if fetch_mode == PDO_FETCH_KEY_PAIR as ::core::ffi::c_int {
         let mut __arr_2: *mut zend_array = if false {
             if 1 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -3657,8 +3655,8 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
         return;
     }
     let mut fetch_mode: ::core::ffi::c_int =
-        (how & !PDO_FETCH_FLAGS as zend_long) as ::core::ffi::c_int;
-    let mut flags: ::core::ffi::c_int = (how & PDO_FETCH_FLAGS as zend_long) as ::core::ffi::c_int;
+        crate::pdo_core::fetch_type(how as u64) as ::core::ffi::c_int;
+    let mut flags: ::core::ffi::c_int = crate::pdo_core::fetch_flags(how as u64) as ::core::ffi::c_int;
     old_ce = (*stmt).fetch.cls.ce;
     old_ctor_args = (*stmt).fetch.cls.ctor_args;
     match fetch_mode {
@@ -3773,8 +3771,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
         flags = (flags as ::core::ffi::c_uint
             | (*stmt).default_fetch_type as ::core::ffi::c_uint & PDO_FETCH_FLAGS)
             as ::core::ffi::c_int;
-        fetch_mode = ((*stmt).default_fetch_type as ::core::ffi::c_uint & !PDO_FETCH_FLAGS)
-            as ::core::ffi::c_int;
+        fetch_mode = crate::pdo_core::fetch_type((*stmt).default_fetch_type as u64) as ::core::ffi::c_int;
         how = (fetch_mode | flags) as zend_long;
     }
     memcpy(
@@ -5034,14 +5031,14 @@ pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
     let mut arg1_arg_num: uint32_t = mode_arg_num.wrapping_add(1 as uint32_t);
     let mut constructor_arg_num: uint32_t = mode_arg_num.wrapping_add(2 as uint32_t);
     let mut total_num_args: uint32_t = mode_arg_num.wrapping_add(variadic_num_args);
-    let mut fetch_type: zend_long = mode & !PDO_FETCH_FLAGS as zend_long;
+    let mut fetch_type: zend_long = crate::pdo_core::fetch_type(mode as u64) as zend_long;
     let mut fetch_column: zend_long = 0 as zend_long;
     let mut fetch_class: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut fetch_ctor_args: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut fetch_into: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut old_into: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut old_ctor_args: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    flags = (mode & PDO_FETCH_FLAGS as zend_long) as ::core::ffi::c_int;
+    flags = crate::pdo_core::fetch_flags(mode as u64) as ::core::ffi::c_int;
     if !pdo_verify_fetch_mode(
         (*(*stmt).dbh).default_fetch_type as uint32_t,
         mode,
