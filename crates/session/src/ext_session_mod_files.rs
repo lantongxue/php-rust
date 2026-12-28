@@ -201,21 +201,10 @@ use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_equal_content(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return (*s1).len == (*s2).len
-        && php_zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return s1 == s2 || php_zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
-}
+use php_zend_helpers::zend_string_equal_content;
+
+use php_zend_helpers::zend_string_equals;
+
 pub const PHP_DIR_SEPARATOR: ::core::ffi::c_int = '/' as i32;
 pub const F_SETFD: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const FD_CLOEXEC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

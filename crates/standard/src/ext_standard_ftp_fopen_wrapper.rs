@@ -559,28 +559,16 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
-    _efree(s as *mut ::core::ffi::c_void);
-}
+use php_zend_helpers::zend_string_efree;
+
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_equal_content(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return (*s1).len == (*s2).len && php_zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return s1 == s2 || php_zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
-}
+use php_zend_helpers::zend_string_equal_content;
+
+use php_zend_helpers::zend_string_equals;
+
 pub const PHP_STREAM_NOTIFIER_PROGRESS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_NOTIFY_FILE_SIZE_IS: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const PHP_STREAM_NOTIFY_PROGRESS: ::core::ffi::c_int = 7 as ::core::ffi::c_int;

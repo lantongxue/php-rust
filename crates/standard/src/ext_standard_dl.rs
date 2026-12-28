@@ -371,62 +371,12 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str_ex(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zend_string,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-    mut frameless: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
-        *dest = ::core::ptr::null_mut::<zend_string>();
-    } else if frameless {
-        return zend_flf_parse_arg_str_slow(arg, dest, arg_num);
-    } else {
-        return zend_parse_arg_str_slow(arg, dest, arg_num);
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zend_string,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_string(
-    mut arg: *mut zval,
-    mut dest: *mut *mut ::core::ffi::c_char,
-    mut dest_len: *mut size_t,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
-        return false;
-    }
-    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null())
-    {
-        *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        *dest_len = 0 as size_t;
-    } else {
-        *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
-        *dest_len = (*str).len;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_str_ex;
+
+use php_zend_helpers::zend_parse_arg_str;
+
+use php_zend_helpers::zend_parse_arg_string;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_exists(
     mut ht: *const HashTable,

@@ -680,15 +680,8 @@ unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zen
     }
     return l;
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        (*op).value.lval
-    } else {
-        zval_get_long_func(op, false_0 != 0)
-    };
-}
+use php_zend_helpers::zval_get_long;
+
 #[inline(always)]
 unsafe extern "C" fn zend_safe_assign_to_variable_noref(
     mut variable_ptr: *mut zval,

@@ -740,48 +740,10 @@ pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_CALLBACK: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_CALLBACK_OR_NULL: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_bool_ex(
-    mut arg: *const zval,
-    mut dest: *mut bool,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-    mut frameless: bool,
-) -> bool {
-    if check_null {
-        *is_null = false;
-    }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = true;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-    {
-        *dest = false;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
-        *is_null = true;
-        *dest = false;
-    } else if frameless {
-        return zend_flf_parse_arg_bool_slow(arg, dest, arg_num);
-    } else {
-        return zend_parse_arg_bool_slow(arg, dest, arg_num);
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_bool(
-    mut arg: *const zval,
-    mut dest: *mut bool,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
-}
+use php_zend_helpers::zend_parse_arg_bool_ex;
+
+use php_zend_helpers::zend_parse_arg_bool;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_obj(
     mut arg: *const zval,
@@ -840,13 +802,8 @@ unsafe extern "C" fn zend_parse_arg_func(
     }
     return true;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return zend_gc_addref(&raw mut (*s).gc);
-    }
-    return 1 as uint32_t;
-}
+use php_zend_helpers::zend_string_addref;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -859,33 +816,12 @@ use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals_cstr(
-    mut s1: *const zend_string,
-    mut s2: *const ::core::ffi::c_char,
-    mut s2_length: size_t,
-) -> bool {
-    return (*s1).len == s2_length
-        && memcmp(
-            &raw const (*s1).val as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-            s2 as *const ::core::ffi::c_void,
-            s2_length,
-        ) == 0;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equal_content(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return (*s1).len == (*s2).len && php_zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return s1 == s2 || php_zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
-}
+use php_zend_helpers::zend_string_equals_cstr;
+
+use php_zend_helpers::zend_string_equal_content;
+
+use php_zend_helpers::zend_string_equals;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_exists(mut ht: *const HashTable, mut key: *mut zend_string) -> bool {
     return !zend_hash_find(ht, key).is_null();

@@ -1053,11 +1053,8 @@ pub const ZSTR_MAX_OVERHEAD: size_t = (24 as size_t)
     .wrapping_add(ZEND_MM_ALIGNMENT)
     .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK;
 pub const ZSTR_MAX_LEN: size_t = (SIZE_MAX as size_t).wrapping_sub(ZSTR_MAX_OVERHEAD);
-#[inline(always)]
-unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
-    (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_bits_cleared(1 << 9).bits();
-}
+use php_zend_helpers::zend_string_forget_hash_val;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -1076,10 +1073,8 @@ unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
         };
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
-    _efree(s as *mut ::core::ffi::c_void);
-}
+use php_zend_helpers::zend_string_efree;
+
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_str_find_ptr;

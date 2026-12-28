@@ -251,48 +251,10 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_bool_ex(
-    mut arg: *const zval,
-    mut dest: *mut bool,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-    mut frameless: bool,
-) -> bool {
-    if check_null {
-        *is_null = false;
-    }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = true;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-    {
-        *dest = false;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
-        *is_null = true;
-        *dest = false;
-    } else if frameless {
-        return zend_flf_parse_arg_bool_slow(arg, dest, arg_num);
-    } else {
-        return zend_parse_arg_bool_slow(arg, dest, arg_num);
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_bool(
-    mut arg: *const zval,
-    mut dest: *mut bool,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
-}
+use php_zend_helpers::zend_parse_arg_bool_ex;
+
+use php_zend_helpers::zend_parse_arg_bool;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hrtime() -> zend_hrtime_t {
     let mut ts: timespec = timespec {

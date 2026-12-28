@@ -520,44 +520,8 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array_ht(
-    mut arg: *const zval,
-    mut dest: *mut *mut HashTable,
-    mut check_null: bool,
-    mut or_object: bool,
-    mut separate: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-    {
-        *dest = (*arg).value.arr as *mut HashTable;
-    } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
-        && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-    {
-        let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
-            && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-        {
-            if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0)
-            {
-                zend_gc_delref(&raw mut (*(*zobj).properties).gc);
-            }
-            (*zobj).properties = zend_array_dup((*zobj).properties);
-        }
-        *dest = (*(*zobj).handlers)
-            .get_properties
-            .expect("non-null function pointer")(zobj);
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<HashTable>();
-    } else {
-        return false
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_array_ht;
+
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_hash_str_find_ptr;

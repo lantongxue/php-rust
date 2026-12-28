@@ -324,15 +324,8 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        (*op).value.lval
-    } else {
-        zval_get_long_func(op, false_0 != 0)
-    };
-}
+use php_zend_helpers::zval_get_long;
+
 pub const PHP_PASSWORD_ARGON2_MEMORY_COST: ::core::ffi::c_int = (64
     as ::core::ffi::c_int) << 10 as ::core::ffi::c_int;
 pub const PHP_PASSWORD_ARGON2_TIME_COST: ::core::ffi::c_int = 4 as ::core::ffi::c_int;

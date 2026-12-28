@@ -434,263 +434,22 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_bool_ex(
-    mut arg: *const zval,
-    mut dest: *mut bool,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-    mut frameless: bool,
-) -> bool {
-    let mut current_block_1: u64;
-    if check_null {
-        current_block_1 = 18088007599891946824;
-    } else {
-        current_block_1 = 6239978542346980191;
-    }
-    match current_block_1 {
-        18088007599891946824 => {
-            *is_null = false;
-        }
-        _ => {}
-    }
-    let mut current_block_17: u64;
-    if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-    {
-        current_block_17 = 14916268686031723178;
-    } else {
-        current_block_17 = 14155750587950065367;
-    }
-    match current_block_17 {
-        14155750587950065367 => {
-            let mut current_block_16: u64;
-            if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-            {
-                current_block_16 = 735147466149431745;
-            } else {
-                current_block_16 = 7502529970979898288;
-            }
-            match current_block_16 {
-                7502529970979898288 => {
-                    let mut current_block_15: u64;
-                    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-                        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-                    {
-                        current_block_15 = 2473556513754201174;
-                    } else {
-                        current_block_15 = 4906268039856690917;
-                    }
-                    match current_block_15 {
-                        4906268039856690917 => {
-                            let mut current_block_13: u64;
-                            if frameless {
-                                current_block_13 = 13183875560443969876;
-                            } else {
-                                current_block_13 = 1394248824506584008;
-                            }
-                            match current_block_13 {
-                                1394248824506584008 => {
-                                    return zend_parse_arg_bool_slow(arg, dest, arg_num);
-                                }
-                                _ => return zend_flf_parse_arg_bool_slow(arg, dest, arg_num),
-                            }
-                        }
-                        _ => {
-                            *is_null = true;
-                            *dest = false;
-                        }
-                    }
-                }
-                _ => {
-                    *dest = false;
-                }
-            }
-        }
-        _ => {
-            *dest = true;
-        }
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_bool(
-    mut arg: *const zval,
-    mut dest: *mut bool,
-    mut is_null: *mut bool,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str_ex(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zend_string,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-    mut frameless: bool,
-) -> bool {
-    let mut current_block_10: u64;
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        current_block_10 = 18088007599891946824;
-    } else {
-        current_block_10 = 9188997750422900590;
-    }
-    match current_block_10 {
-        9188997750422900590 => {
-            let mut current_block_9: u64;
-            if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-                && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-            {
-                current_block_9 = 8258075665625361029;
-            } else {
-                current_block_9 = 4988723283678924448;
-            }
-            match current_block_9 {
-                4988723283678924448 => {
-                    let mut current_block_7: u64;
-                    if frameless {
-                        current_block_7 = 715039052867723359;
-                    } else {
-                        current_block_7 = 735147466149431745;
-                    }
-                    match current_block_7 {
-                        735147466149431745 => {
-                            return zend_parse_arg_str_slow(arg, dest, arg_num);
-                        }
-                        _ => return zend_flf_parse_arg_str_slow(arg, dest, arg_num),
-                    }
-                }
-                _ => {
-                    *dest = ::core::ptr::null_mut::<zend_string>();
-                }
-            }
-        }
-        _ => {
-            *dest = (*arg).value.str_0 as *mut zend_string;
-        }
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zend_string,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_string(
-    mut arg: *mut zval,
-    mut dest: *mut *mut ::core::ffi::c_char,
-    mut dest_len: *mut size_t,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut current_block_1: u64;
-    if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
-        current_block_1 = 792017965103506125;
-    } else {
-        current_block_1 = 6239978542346980191;
-    }
-    match current_block_1 {
-        6239978542346980191 => {}
-        _ => return false,
-    }
-    let mut current_block_8: u64;
-    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null())
-    {
-        current_block_8 = 14916268686031723178;
-    } else {
-        current_block_8 = 14155750587950065367;
-    }
-    match current_block_8 {
-        14155750587950065367 => {
-            *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
-            *dest_len = (*str).len;
-        }
-        _ => {
-            *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
-            *dest_len = 0 as size_t;
-        }
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_bool_ex;
+
+use php_zend_helpers::zend_parse_arg_bool;
+
+use php_zend_helpers::zend_parse_arg_str_ex;
+
+use php_zend_helpers::zend_parse_arg_str;
+
+use php_zend_helpers::zend_parse_arg_string;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_safe_falloc(
-    mut n: size_t,
-    mut m: size_t,
-    mut l: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-        _safe_malloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
-        _safe_femalloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    } else {
-        _safe_emalloc(
-            n,
-            m,
-            (24 as size_t)
-                .wrapping_add(l)
-                .wrapping_add(1 as size_t)
-                .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                .wrapping_sub(1 as size_t)
-                & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-        )
-    }) as *mut zend_string;
-    let mut current_block_1: u64;
-    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
-    {
-        current_block_1 = 792017965103506125;
-    } else {
-        current_block_1 = 6239978542346980191;
-    }
-    match current_block_1 {
-        6239978542346980191 => {}
-        _ => return ret,
-    }
-    zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
-    (*ret).gc.u.type_info = (GC_STRING
-        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            IS_STR_PERSISTENT
-        } else {
-            0 as ::core::ffi::c_int
-        }) << GC_FLAGS_SHIFT) as uint32_t;
-    (*ret).h = 0 as zend_ulong;
-    (*ret).len = n.wrapping_mul(m).wrapping_add(l);
-    return ret;
-}
+use php_zend_helpers::zend_string_safe_falloc;
+
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_alloc(
     mut n: size_t,
@@ -700,10 +459,8 @@ unsafe extern "C" fn zend_string_safe_alloc(
 ) -> *mut zend_string {
     return zend_string_safe_falloc(n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
-    _efree(s as *mut ::core::ffi::c_void);
-}
+use php_zend_helpers::zend_string_efree;
+
 // Pure-Rust line: scalar encode/decode logic lives in the
 // forbid(unsafe_code) base64_core; these adapters keep the original
 // signatures for the SIMD tails and the default path.

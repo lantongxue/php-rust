@@ -499,15 +499,8 @@ unsafe extern "C" fn zend_mempcpy(
 ) -> *mut ::core::ffi::c_void {
     return mempcpy(dest, src, n);
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-    {
-        (*op).value.lval
-    } else {
-        zval_get_long_func(op, php_zend_type_core::value_is_nonzero(false_0))
-    };
-}
+use php_zend_helpers::zval_get_long;
+
 #[inline(always)]
 unsafe extern "C" fn zval_get_tmp_string(
     mut op: *mut zval,
@@ -524,12 +517,8 @@ unsafe extern "C" fn zval_get_tmp_string(
         return *tmp;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
-        zend_string_release_ex(tmp as *mut zend_string, false);
-    }
-}
+use php_zend_helpers::zend_tmp_string_release;
+
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static mut rot13_from: [::core::ffi::c_char; 53] = unsafe {
     ::core::mem::transmute::<[u8; 53], [::core::ffi::c_char; 53]>(
