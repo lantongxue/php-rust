@@ -1364,40 +1364,16 @@ unsafe fn php_zip_make_relative_path(
     mut path: *mut ::core::ffi::c_char,
     mut path_len: size_t,
 ) -> *mut ::core::ffi::c_char {
-    let mut path_begin: *mut ::core::ffi::c_char = path;
-    let mut i: size_t = 0;
-    if path_len < 1 as size_t || php_zend_type_core::ptr_is_absent(path.is_null()) {
+    if php_zend_type_core::ptr_is_absent(path.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
-    {
-        return path
-            .offset(0 as ::core::ffi::c_int as isize)
-            .offset(1 as ::core::ffi::c_int as isize);
+    match crate::zip_core::relative_path_offset(::core::slice::from_raw_parts(
+        path as *const u8,
+        path_len,
+    )) {
+        Some(off) => path.offset(off as isize),
+        None => ::core::ptr::null_mut::<::core::ffi::c_char>(),
     }
-    i = path_len;
-    loop {
-        while php_zend_type_core::value_is_positive(i)
-            && !(*path.offset(i as isize) as ::core::ffi::c_int == '/' as i32)
-        {
-            i = i.wrapping_sub(1);
-        }
-        if php_zend_type_core::value_is_zero(i) {
-            return path;
-        }
-        if i >= 2 as size_t
-            && *path.offset(i.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-                == '.' as i32
-        {
-            path_begin = path
-                .offset(i as isize)
-                .offset(1 as ::core::ffi::c_int as isize);
-            break;
-        } else {
-            i = i.wrapping_sub(1);
-        }
-    }
-    return path_begin;
 }
 unsafe fn php_zip_file_error(
     mut zf: *mut zip_file,

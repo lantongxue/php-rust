@@ -9,4 +9,5 @@
 //! existing paths keep working and main-line merges stay small.
 
 pub mod ext_zip_php_zip;
+pub mod zip_core;
 pub mod ext_zip_zip_stream;
