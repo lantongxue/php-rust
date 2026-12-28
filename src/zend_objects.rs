@@ -491,29 +491,8 @@ unsafe extern "C" fn zend_get_property_info_for_slot_self(
         return zend_get_property_info_for_slot_slow(obj, slot);
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_check_method_accessible(
-    mut fn_0: *const zend_function,
-    mut scope: *const zend_class_entry,
-) -> bool {
-    if crate::zend_type_core::flags_are_clear((*fn_0).common.fn_flags, ZEND_ACC_PUBLIC as uint32_t)
-        && (*fn_0).common.scope != scope as *mut zend_class_entry
-        && (((*fn_0).common.fn_flags
-            & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-            != 0)
-            || !zend_check_protected(
-                (if crate::zend_type_core::ptr_is_present((*fn_0).common.prototype.is_null()) {
-                    (*(*fn_0).common.prototype).common.scope
-                } else {
-                    (*fn_0).common.scope
-                }),
-                scope,
-            ))
-    {
-        return false_0 != 0;
-    }
-    return true_0 != 0;
-}
+use php_zend_helpers::zend_check_method_accessible;
+
 #[inline(always)]
 unsafe extern "C" fn _zend_object_std_init(
     mut object: *mut zend_object,
@@ -1442,13 +1421,8 @@ pub unsafe extern "C" fn zend_objects_clone_obj(
     zend_objects_clone_members(new_object, old_object);
     return new_object;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
-    if (*(*execute_data).opline).opcode as ::core::ffi::c_int != ZEND_HANDLE_EXCEPTION {
-        executor_globals.opline_before_exception = (*execute_data).opline;
-        (*execute_data).opline = &raw mut executor_globals.exception_op as *mut zend_op;
-    }
-}
+use php_zend_helpers::zend_rethrow_exception;
+
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;
 pub const E_CORE_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_long;

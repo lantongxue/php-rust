@@ -605,30 +605,8 @@ pub unsafe extern "C" fn zend_finalize_system_id() {
     );
     finalized = 1 as ::core::ffi::c_int;
 }
-#[inline]
-unsafe extern "C" fn php_hash_bin2hex(
-    mut out: *mut ::core::ffi::c_char,
-    mut in_0: *const ::core::ffi::c_uchar,
-    mut in_len: size_t,
-) {
-    static mut hexits: [::core::ffi::c_char; 17] = unsafe {
-        ::core::mem::transmute::<
-            [u8; 17],
-            [::core::ffi::c_char; 17],
-        >(*b"0123456789abcdef\0")
-    };
-    let mut i: size_t = 0;
-    i = 0 as size_t;
-    while i < in_len {
-        *out.offset(i.wrapping_mul(2 as size_t) as isize) = hexits[(*in_0
-            .offset(i as isize) as ::core::ffi::c_int >> 4 as ::core::ffi::c_int)
-            as usize];
-        *out.offset(i.wrapping_mul(2 as size_t).wrapping_add(1 as size_t) as isize) = hexits[(*in_0
-            .offset(i as isize) as ::core::ffi::c_int & 0xf as ::core::ffi::c_int)
-            as usize];
-        i = i.wrapping_add(1);
-    }
-}
+use php_zend_helpers::php_hash_bin2hex;
+
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
     ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.14-dev\0")
 };

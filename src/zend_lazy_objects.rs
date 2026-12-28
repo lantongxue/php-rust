@@ -455,10 +455,8 @@ use php_zend_helpers::zend_object_is_lazy;
 
 use php_zend_helpers::zend_object_is_lazy_proxy;
 
-#[inline(always)]
-unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
-    return crate::zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
-}
+use php_zend_helpers::zend_lazy_object_initialized;
+
 use php_zend_helpers::zend_lazy_object_must_init;
 
 #[inline(always)]

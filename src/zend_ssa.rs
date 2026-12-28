@@ -6837,28 +6837,8 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
     }
     (*old_var).phi_use_chain = ::core::ptr::null_mut::<zend_ssa_phi>();
 }
-#[inline(always)]
-unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
-    if zval_get_type(zv) as ::core::ffi::c_int == IS_CONSTANT_AST {
-        return MAY_BE_RC1 as uint32_t
-            | MAY_BE_RCN as uint32_t
-            | MAY_BE_ANY as uint32_t
-            | MAY_BE_ARRAY_KEY_ANY as uint32_t
-            | MAY_BE_ARRAY_OF_ANY as uint32_t;
-    } else if zval_get_type(zv) as ::core::ffi::c_int == IS_ARRAY {
-        return zend_array_type_info(zv);
-    } else {
-        let mut tmp: uint32_t =
-            ((1 as ::core::ffi::c_int) << zval_get_type(zv) as ::core::ffi::c_int) as uint32_t;
-        if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
-            tmp = (tmp as ::core::ffi::c_uint | (MAY_BE_RC1 as ::core::ffi::c_uint | MAY_BE_RCN))
-                as uint32_t;
-        } else if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {
-            tmp = (tmp as ::core::ffi::c_uint | MAY_BE_RCN) as uint32_t;
-        }
-        return tmp;
-    };
-}
+use php_zend_helpers::_const_op_type;
+
 #[inline(always)]
 unsafe extern "C" fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a > ZEND_LONG_MAX as zend_long - b
@@ -6890,21 +6870,10 @@ use php_zend_helpers::zend_bitset_len;
 
 use php_zend_helpers::zend_bitset_in;
 
-#[inline]
-unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
-    let ref mut fresh6 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
-    *fresh6 = (*fresh6 as ::core::ffi::c_ulong
-        | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))
-        as zend_ulong;
-}
-#[inline]
-unsafe extern "C" fn zend_bitset_clear(mut set: zend_bitset, mut len: uint32_t) {
-    memset(
-        set as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        (len as size_t).wrapping_mul(ZEND_BITSET_ELM_SIZE as size_t),
-    );
-}
+use php_zend_helpers::zend_bitset_incl;
+
+use php_zend_helpers::zend_bitset_clear;
+
 #[inline]
 unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) -> bool {
     let mut i: uint32_t = 0;

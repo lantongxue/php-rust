@@ -389,20 +389,8 @@ pub const ZEND_ACC_VIRTUAL: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
 pub const ZEND_ACC_RETURN_REFERENCE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_get_unmangled_property_name(
-    mut mangled_prop: *const zend_string,
-) -> *const ::core::ffi::c_char {
-    let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    zend_unmangle_property_name_ex(
-        mangled_prop,
-        &raw mut class_name,
-        &raw mut prop_name,
-        ::core::ptr::null_mut::<size_t>(),
-    );
-    return prop_name;
-}
+use php_zend_helpers::zend_get_unmangled_property_name;
+
 use php_zend_helpers::zend_object_is_lazy;
 
 use php_zend_helpers::zend_lazy_object_must_init;
@@ -427,10 +415,8 @@ unsafe extern "C" fn zend_hash_has_more_elements(mut ht: *const HashTable) -> ze
 }
 use php_zend_helpers::zend_hash_move_forward;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_data(mut ht: *const HashTable) -> *mut zval {
-    return zend_hash_get_current_data_ex(ht, &raw const (*ht).nInternalPointer);
-}
+use php_zend_helpers::zend_hash_get_current_data;
+
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
 use php_zend_helpers::zend_hash_num_elements;

@@ -1225,11 +1225,8 @@ use php_zend_helpers::zend_ast_get_list;
 
 use php_zend_helpers::zend_ast_get_zval;
 
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
-    let mut zv: *const zval = zend_ast_get_zval(ast);
-    return (*zv).value.str_0 as *mut zend_string;
-}
+use php_zend_helpers::zend_ast_get_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_create_binary_op(
     mut opcode: uint32_t,

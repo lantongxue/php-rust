@@ -686,53 +686,8 @@ use php_zend_helpers::zend_get_gc_buffer_use;
 
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
-    // pure-Rust line: truthiness logic in forbid php-zend-type-core.
-    use crate::zend_type_core::{IsTrueDecision, IsTrueInput};
-    loop {
-        let input = match zval_get_type(op) as ::core::ffi::c_int {
-            IS_TRUE => IsTrueInput::True,
-            IS_LONG => IsTrueInput::Long((*op).value.lval),
-            IS_DOUBLE => IsTrueInput::Double((*op).value.dval),
-            IS_STRING => IsTrueInput::Str {
-                len: (*(*op).value.str_0).len as usize,
-                first: if (*(*op).value.str_0).len == 0 {
-                    0
-                } else {
-                    *(&raw mut (*(*op).value.str_0).val as *mut u8)
-                },
-            },
-            IS_ARRAY => IsTrueInput::Array(zend_hash_num_elements((*op).value.arr)),
-            IS_OBJECT => IsTrueInput::Object,
-            IS_RESOURCE => IsTrueInput::Resource((*(*op).value.res).handle),
-            IS_REFERENCE => IsTrueInput::Reference,
-            _ => IsTrueInput::Other,
-        };
-        match crate::zend_type_core::is_true_value(input) {
-            IsTrueDecision::Bool(b) => return b,
-            IsTrueDecision::NanBool(b) => {
-                zend_nan_coerced_to_type_warning(_IS_BOOL as uint8_t);
-                return b;
-            }
-            IsTrueDecision::Object => {
-                if ((*(*(*op).value.obj).handlers).cast_object
-                    == Some(
-                        zend_std_cast_object_tostring
-                           ,
-                    ))
-                {
-                    return true;
-                } else {
-                    return zend_object_is_true(op);
-                }
-            }
-            IsTrueDecision::Reference => {
-                op = &raw mut (*(*op).value.ref_0).val;
-            }
-        }
-    }
-}
+use php_zend_helpers::i_zend_is_true;
+
 use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
