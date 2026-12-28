@@ -557,14 +557,14 @@ pub const ZEND_ACC_HAS_AST_CONSTANTS: ::core::ffi::c_int =
 pub const ZEND_FETCH_CLASS_SILENT: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
 pub const ZEND_USER_CLASS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE: ::core::ffi::c_int = 0x800 as ::core::ffi::c_int;
-static mut zend_vm_kind_name: [*const ::core::ffi::c_char; 6] = [
+static zend_vm_kind_name: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 6]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"ZEND_VM_KIND_CALL\0" as *const u8 as *const ::core::ffi::c_char,
     b"ZEND_VM_KIND_SWITCH\0" as *const u8 as *const ::core::ffi::c_char,
     b"ZEND_VM_KIND_GOTO\0" as *const u8 as *const ::core::ffi::c_char,
     b"ZEND_VM_KIND_HYBRID\0" as *const u8 as *const ::core::ffi::c_char,
     b"ZEND_VM_KIND_TAILCALL\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 use php_zend_helpers::zend_class_constants_table;
 
 use php_zend_helpers::zend_string_falloc;

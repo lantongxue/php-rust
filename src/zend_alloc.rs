@@ -833,7 +833,7 @@ pub const ZEND_MM_LIMIT_MAX: size_t = -(1 as ::core::ffi::c_long) as size_t
     >> 1 as ::core::ffi::c_int;
 static mut zend_mm_use_huge_pages: bool = false_0 != 0;
 static mut zend_mm_max_allocs_reached: bool = false_0 != 0;
-static mut bin_data_size: [uint32_t; 30] = [
+static bin_data_size: php_zend_helpers::SyncStatic<[uint32_t; 30]> = php_zend_helpers::SyncStatic([
     8 as ::core::ffi::c_int as uint32_t,
     16 as ::core::ffi::c_int as uint32_t,
     24 as ::core::ffi::c_int as uint32_t,
@@ -864,8 +864,8 @@ static mut bin_data_size: [uint32_t; 30] = [
     2048 as ::core::ffi::c_int as uint32_t,
     2560 as ::core::ffi::c_int as uint32_t,
     3072 as ::core::ffi::c_int as uint32_t,
-];
-static mut bin_elements: [uint32_t; 30] = [
+]);
+static bin_elements: php_zend_helpers::SyncStatic<[uint32_t; 30]> = php_zend_helpers::SyncStatic([
     512 as ::core::ffi::c_int as uint32_t,
     256 as ::core::ffi::c_int as uint32_t,
     170 as ::core::ffi::c_int as uint32_t,
@@ -896,8 +896,8 @@ static mut bin_elements: [uint32_t; 30] = [
     8 as ::core::ffi::c_int as uint32_t,
     8 as ::core::ffi::c_int as uint32_t,
     4 as ::core::ffi::c_int as uint32_t,
-];
-static mut bin_pages: [uint32_t; 30] = [
+]);
+static bin_pages: php_zend_helpers::SyncStatic<[uint32_t; 30]> = php_zend_helpers::SyncStatic([
     1 as ::core::ffi::c_int as uint32_t,
     1 as ::core::ffi::c_int as uint32_t,
     1 as ::core::ffi::c_int as uint32_t,
@@ -928,7 +928,7 @@ static mut bin_pages: [uint32_t; 30] = [
     4 as ::core::ffi::c_int as uint32_t,
     5 as ::core::ffi::c_int as uint32_t,
     3 as ::core::ffi::c_int as uint32_t,
-];
+]);
 unsafe fn zend_mm_panic(mut message: *const ::core::ffi::c_char) -> ! {
     fprintf(stderr, b"%s\n\0" as *const u8 as *const ::core::ffi::c_char, message);
     abort();

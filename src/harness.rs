@@ -864,7 +864,7 @@ pub unsafe fn cli_server_color() -> bool {
 /// PHP_INI_ALL, OnUpdateBool into CLI_SERVER_GLOBALS.color, boolean
 /// displayer. The trailing all-zero entry is the terminator, like
 /// every translated table.
-static mut CLI_SERVER_INI_ENTRIES: [zi::zend_ini_entry_def; 2] = [
+static CLI_SERVER_INI_ENTRIES: php_zend_helpers::SyncStatic<[zi::zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
     zi::zend_ini_entry_def {
         name: b"cli_server.color\0" as *const u8 as *const c_char,
         on_modify: Some(zi::OnUpdateBool),
@@ -889,7 +889,7 @@ static mut CLI_SERVER_INI_ENTRIES: [zi::zend_ini_entry_def; 2] = [
         name_length: 0,
         modifiable: 0,
     },
-];
+]);
 
 /// Round 35: MINFO for cli_server — C's PHP_MINFO_FUNCTION(cli_server)
 /// is just DISPLAY_INI_ENTRIES (php_cli_server.c:483-486). Cross-module

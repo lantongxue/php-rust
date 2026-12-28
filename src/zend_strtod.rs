@@ -1012,7 +1012,7 @@ unsafe fn ratio(
     }
     return da.d / db.d;
 }
-static mut tens: [::core::ffi::c_double; 23] = [
+static tens: php_zend_helpers::SyncStatic<[::core::ffi::c_double; 23]> = php_zend_helpers::SyncStatic([
     1e0f64,
     1e1f64,
     1e2f64,
@@ -1036,21 +1036,21 @@ static mut tens: [::core::ffi::c_double; 23] = [
     1e20f64,
     1e21f64,
     1e22f64,
-];
-static mut bigtens: [::core::ffi::c_double; 5] = [
+]);
+static bigtens: php_zend_helpers::SyncStatic<[::core::ffi::c_double; 5]> = php_zend_helpers::SyncStatic([
     1e16f64,
     1e32f64,
     1e64f64,
     1e128f64,
     1e256f64,
-];
-static mut tinytens: [::core::ffi::c_double; 5] = [
+]);
+static tinytens: php_zend_helpers::SyncStatic<[::core::ffi::c_double; 5]> = php_zend_helpers::SyncStatic([
     1e-16f64,
     1e-32f64,
     1e-64f64,
     1e-128f64,
     9007199254740992.0f64 * 9007199254740992.0e-256f64,
-];
+]);
 pub const Scale_Bit: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const n_bigtens: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const kmask: ::core::ffi::c_int = 31 as ::core::ffi::c_int;

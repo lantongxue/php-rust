@@ -509,7 +509,7 @@ pub unsafe extern "C" fn _str_dtor(mut zv: *mut zval) {
         _efree(str as *mut ::core::ffi::c_void);
     };
 }
-static mut known_strings: [*const ::core::ffi::c_char; 89] = [
+static known_strings: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 89]> = php_zend_helpers::SyncStatic([
     b"file\0" as *const u8 as *const ::core::ffi::c_char,
     b"line\0" as *const u8 as *const ::core::ffi::c_char,
     b"function\0" as *const u8 as *const ::core::ffi::c_char,
@@ -599,7 +599,7 @@ static mut known_strings: [*const ::core::ffi::c_char; 89] = [
     b"8.4\0" as *const u8 as *const ::core::ffi::c_char,
     b"8.5\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[inline(always)]
 pub unsafe fn zend_init_interned_strings_ht(
     mut interned_strings: *mut HashTable,

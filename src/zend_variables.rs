@@ -310,7 +310,7 @@ use php_zend_helpers::zend_string_dup;
 
 use php_zend_helpers::i_zval_ptr_dtor;
 
-static mut zend_rc_dtor_func: [zend_rc_dtor_func_t; 12] = unsafe {
+static zend_rc_dtor_func: php_zend_helpers::SyncStatic<[zend_rc_dtor_func_t; 12]> = php_zend_helpers::SyncStatic(unsafe {
     [
         ::core::mem::transmute::<
             php_zend_layout::OptExternFn1<*mut zend_reference, ()>,
@@ -365,7 +365,7 @@ static mut zend_rc_dtor_func: [zend_rc_dtor_func_t; 12] = unsafe {
             zend_rc_dtor_func_t,
         >(Some(zend_ast_ref_destroy)),
     ]
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn rc_dtor_func(mut p: *mut zend_refcounted) {
     zend_rc_dtor_func[zval_gc_type((*p).gc.u.type_info) as usize]

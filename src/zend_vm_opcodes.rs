@@ -20,7 +20,7 @@ pub type uint8_t = __uint8_t;
 pub type uint32_t = __uint32_t;
 pub const ZEND_NOP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_VM_LAST_OPCODE: ::core::ffi::c_int = 210 as ::core::ffi::c_int;
-static mut zend_vm_opcodes_names: [*const ::core::ffi::c_char; 211] = [
+static zend_vm_opcodes_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 211]> = php_zend_helpers::SyncStatic([
     b"ZEND_NOP\0" as *const u8 as *const ::core::ffi::c_char,
     b"ZEND_ADD\0" as *const u8 as *const ::core::ffi::c_char,
     b"ZEND_SUB\0" as *const u8 as *const ::core::ffi::c_char,
@@ -232,8 +232,8 @@ static mut zend_vm_opcodes_names: [*const ::core::ffi::c_char; 211] = [
     b"ZEND_JMP_FRAMELESS\0" as *const u8 as *const ::core::ffi::c_char,
     b"ZEND_INIT_PARENT_PROPERTY_HOOK_CALL\0" as *const u8 as *const ::core::ffi::c_char,
     b"ZEND_DECLARE_ATTRIBUTED_CONST\0" as *const u8 as *const ::core::ffi::c_char,
-];
-static mut zend_vm_opcodes_flags: [uint32_t; 211] = [
+]);
+static zend_vm_opcodes_flags: php_zend_helpers::SyncStatic<[uint32_t; 211]> = php_zend_helpers::SyncStatic([
     0 as ::core::ffi::c_int as uint32_t,
     0xb0b as ::core::ffi::c_int as uint32_t,
     0xb0b as ::core::ffi::c_int as uint32_t,
@@ -445,7 +445,7 @@ static mut zend_vm_opcodes_flags: [uint32_t; 211] = [
     0x1042003 as ::core::ffi::c_int as uint32_t,
     0x1001103 as ::core::ffi::c_int as uint32_t,
     0x303 as ::core::ffi::c_int as uint32_t,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_opcode_name(mut opcode: uint8_t) -> *const ::core::ffi::c_char {
     if (opcode as ::core::ffi::c_int > 210 as ::core::ffi::c_int) as ::core::ffi::c_int
