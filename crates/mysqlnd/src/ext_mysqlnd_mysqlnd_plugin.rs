@@ -200,10 +200,8 @@ pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V18<enum_func_status
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V20<MYSQLND_STATS, MYSQLND_STRING>;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
-    return (*pz).u1.v.type_0;
-}
+use php_zend_helpers::zval_get_type;
+
 pub const ZEND_HASH_APPLY_REMOVE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_HASH_APPLY_STOP: ::core::ffi::c_int =

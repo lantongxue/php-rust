@@ -183,14 +183,8 @@ pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
 pub const GC_STRING: ::core::ffi::c_int = IS_STRING | GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT;
-#[inline(always)]
-unsafe extern "C" fn zend_gc_set_refcount(
-    mut p: *mut zend_refcounted_h,
-    mut rc: uint32_t,
-) -> uint32_t {
-    (*p).refcount = rc;
-    return (*p).refcount;
-}
+use php_zend_helpers::zend_gc_set_refcount;
+
 #[inline]
 unsafe extern "C" fn mb_convert_buf_init(
     mut buf: *mut mb_convert_buf,
