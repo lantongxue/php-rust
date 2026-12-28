@@ -451,59 +451,17 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<
     as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_str_has_nul_byte(mut str: *const zend_string) -> bool {
-    return (*str).len != strlen(&raw const (*str).val as *const ::core::ffi::c_char);
-}
+use php_zend_helpers::zend_str_has_nul_byte;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str_ex(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zend_string,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-    mut frameless: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
-        *dest = ::core::ptr::null_mut::<zend_string>();
-    } else if frameless {
-        return zend_flf_parse_arg_str_slow(arg, dest, arg_num)
-    } else {
-        return zend_parse_arg_str_slow(arg, dest, arg_num)
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_str(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zend_string,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_path_str(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zend_string,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest)
-    {
-        return false;
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_str_ex;
+
+use php_zend_helpers::zend_parse_arg_str;
+
+use php_zend_helpers::zend_parse_arg_path_str;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

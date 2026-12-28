@@ -343,20 +343,8 @@ unsafe extern "C" fn zend_parse_arg_object(
     }
     return 1 as ::core::ffi::c_int != 0;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_zval_deref(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-) {
-    *dest = if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
-    {
-        ::core::ptr::null_mut::<zval>()
-    } else {
-        arg
-    };
-}
+use php_zend_helpers::zend_parse_arg_zval_deref;
+
 #[inline(always)]
 unsafe extern "C" fn instanceof_function(
     mut instance_ce: *const zend_class_entry,

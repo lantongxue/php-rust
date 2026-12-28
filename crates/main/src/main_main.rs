@@ -1217,10 +1217,8 @@ pub const ZEND_INI_STAGE_HTACCESS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 pub const EG_FLAGS_IN_SHUTDOWN: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_str_has_nul_byte(mut str: *const zend_string) -> bool {
-    return (*str).len != strlen(&raw const (*str).val as *const ::core::ffi::c_char);
-}
+use php_zend_helpers::zend_str_has_nul_byte;
+
 pub const ZEND_MM_MAX_ALLOCS_EXIT_STATUS: ::core::ffi::c_int = 121 as ::core::ffi::c_int;
 use php_zend_helpers::zend_string_falloc;
 
@@ -1247,33 +1245,12 @@ use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals_cstr(
-    mut s1: *const zend_string,
-    mut s2: *const ::core::ffi::c_char,
-    mut s2_length: size_t,
-) -> bool {
-    return (*s1).len == s2_length
-        && memcmp(
-            &raw const (*s1).val as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-            s2 as *const ::core::ffi::c_void,
-            s2_length,
-        ) == 0;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equal_content(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return (*s1).len == (*s2).len && php_zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_equals(
-    mut s1: *const zend_string,
-    mut s2: *const zend_string,
-) -> bool {
-    return s1 == s2 || php_zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
-}
+use php_zend_helpers::zend_string_equals_cstr;
+
+use php_zend_helpers::zend_string_equal_content;
+
+use php_zend_helpers::zend_string_equals;
+
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 #[inline(always)]

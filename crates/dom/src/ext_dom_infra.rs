@@ -104,11 +104,8 @@ use php_zend_helpers::zend_gc_set_refcount;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
-    (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_bits_cleared(1 << 9).bits();
-}
+use php_zend_helpers::zend_string_forget_hash_val;
+
 use php_zend_helpers::zend_string_falloc;
 
 #[inline(always)]

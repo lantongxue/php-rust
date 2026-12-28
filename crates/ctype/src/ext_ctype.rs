@@ -280,20 +280,8 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_zval_deref(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-) {
-    *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        ::core::ptr::null_mut::<zval>()
-    } else {
-        arg
-    };
-}
+use php_zend_helpers::zend_parse_arg_zval_deref;
+
 #[no_mangle]
 pub static mut ctype_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
