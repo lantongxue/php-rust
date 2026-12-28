@@ -1318,13 +1318,9 @@ use php_zend_helpers::zend_add_parameter_attribute;
 use php_zend_helpers::zend_add_class_constant_attribute;
 
 static mut le_zip_dir: ::core::ffi::c_int = 0;
-pub const le_zip_dir_name: [::core::ffi::c_char; 14] = unsafe {
-    ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"Zip Directory\0")
-};
+pub const le_zip_dir_name: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"Zip Directory\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut le_zip_entry: ::core::ffi::c_int = 0;
-pub const le_zip_entry_name: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"Zip Entry\0")
-};
+pub const le_zip_entry_name: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Zip Entry\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn php_zip_set_file_comment(
     mut za: *mut zip,
     mut index: zip_uint64_t,
@@ -7750,9 +7746,7 @@ pub unsafe extern "C" fn zm_info_zip(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub const LIBZIP_VERSION: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"1.7.3\0")
-};
+pub const LIBZIP_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"1.7.3\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZIP_TRUNCATE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const ZIP_RDONLY: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const ZIP_FL_UNCHANGED: ::core::ffi::c_uint = 8 as ::core::ffi::c_uint;
@@ -7766,9 +7760,7 @@ pub const ZIP_EM_AES_192: ::core::ffi::c_int = 0x102 as ::core::ffi::c_int;
 pub const ZIP_EM_AES_256: ::core::ffi::c_int = 0x103 as ::core::ffi::c_int;
 pub const ZIP_FL_OPEN_FILE_NOW: ::core::ffi::c_uint = (1 as ::core::ffi::c_uint)
     << 30 as ::core::ffi::c_int;
-pub const PHP_ZIP_VERSION: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"1.22.8\0")
-};
+pub const PHP_ZIP_VERSION: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"1.22.8\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
 unsafe extern "C" fn php_zip_fetch_object(
     mut obj: *mut zend_object,

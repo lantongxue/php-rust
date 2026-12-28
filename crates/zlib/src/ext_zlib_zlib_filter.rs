@@ -422,9 +422,7 @@ pub const PSFS_FLAG_FLUSH_INC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const MAX_MEM_LEVEL: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const MAX_WBITS: ::core::ffi::c_int = 15 as ::core::ffi::c_int;
-pub const ZLIB_VERSION: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"1.3\0")
-};
+pub const ZLIB_VERSION: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"1.3\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const Z_NO_FLUSH: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const Z_SYNC_FLUSH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const Z_FULL_FLUSH: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

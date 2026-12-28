@@ -1206,11 +1206,7 @@ pub static mut zend_dtrace_enabled: bool = false;
 pub static mut zend_version_info: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
 pub static mut zend_version_info_length: uint32_t = 0;
-pub const ZEND_CORE_VERSION_INFO: [::core::ffi::c_char; 58] = unsafe {
-    ::core::mem::transmute::<[u8; 58], [::core::ffi::c_char; 58]>(
-        *b"Zend Engine v4.5.14-dev, Copyright (c) Zend Technologies\n\0",
-    )
-};
+pub const ZEND_CORE_VERSION_INFO: [::core::ffi::c_char; 58] = { const __S: &[u8; 58] = b"Zend Engine v4.5.14-dev, Copyright (c) Zend Technologies\n\0"; let mut __a = [0 as ::core::ffi::c_char; 58]; let mut __i = 0usize; while __i < 58 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PRINT_ZVAL_INDENT: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut zend_standard_class_def: *mut zend_class_entry =
@@ -3612,7 +3608,7 @@ pub unsafe extern "C" fn zend_execute_scripts(
     SUCCESS
 }
 pub const COMPILED_STRING_DESCRIPTION_FORMAT: [::core::ffi::c_char; 12] =
-    unsafe { ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"%s(%d) : %s\0") };
+    { const __S: &[u8; 12] = b"%s(%d) : %s\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn zend_make_compiled_string_description(
     mut name: *const ::core::ffi::c_char,

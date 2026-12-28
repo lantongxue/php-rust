@@ -895,7 +895,7 @@ use php_zend_helpers::zval_addref_p;
 
 pub const ZEND_PROPERTY_EXISTS: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const ZEND_VERSION: [::core::ffi::c_char; 11] =
-    unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"4.5.14-dev\0") };
+    { const __S: &[u8; 11] = b"4.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DEBUG_BACKTRACE_PROVIDE_OBJECT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const DEBUG_BACKTRACE_IGNORE_ARGS: ::core::ffi::c_int =

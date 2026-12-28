@@ -928,11 +928,7 @@ unsafe extern "C" fn zend_get_halt_offset_constant(
     mut name_len: size_t,
 ) -> *mut zend_constant {
     let mut c: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
-    static mut haltoff: [::core::ffi::c_char; 25] = unsafe {
-        ::core::mem::transmute::<[u8; 25], [::core::ffi::c_char; 25]>(
-            *b"__COMPILER_HALT_OFFSET__\0",
-        )
-    };
+    static mut haltoff: [::core::ffi::c_char; 25] = { const __S: &[u8; 25] = b"__COMPILER_HALT_OFFSET__\0"; let mut __a = [0 as ::core::ffi::c_char; 25]; let mut __i = 0usize; while __i < 25 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     if crate::zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
         return ::core::ptr::null_mut::<zend_constant>();
     } else if crate::zend_type_core::is_halt_offset_name(

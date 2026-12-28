@@ -738,9 +738,7 @@ pub type _zend_syntax_highlighter_ini = php_zend_layout::ZendSyntaxHighlighterIn
 pub type zend_syntax_highlighter_ini = _zend_syntax_highlighter_ini;
 pub const SIZEOF_ZEND_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const MAX_LENGTH_OF_LONG: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
-pub const LONG_MIN_DIGITS: [::core::ffi::c_char; 20] = unsafe {
-    ::core::mem::transmute::<[u8; 20], [::core::ffi::c_char; 20]>(*b"9223372036854775808\0")
-};
+pub const LONG_MIN_DIGITS: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"9223372036854775808\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut long_min_digits: [::core::ffi::c_char; 20] = LONG_MIN_DIGITS;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -1193,15 +1191,15 @@ pub unsafe extern "C" fn zend_lex_tstring(
     return SUCCESS;
 }
 pub const BOM_UTF32_BE: [::core::ffi::c_char; 5] =
-    unsafe { ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"\0\0\xFE\xFF\0") };
+    { const __S: &[u8; 5] = b"\0\0\xFE\xFF\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const BOM_UTF32_LE: [::core::ffi::c_char; 5] =
-    unsafe { ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"\xFF\xFE\0\0\0") };
+    { const __S: &[u8; 5] = b"\xFF\xFE\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const BOM_UTF16_BE: [::core::ffi::c_char; 3] =
-    unsafe { ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"\xFE\xFF\0") };
+    { const __S: &[u8; 3] = b"\xFE\xFF\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const BOM_UTF16_LE: [::core::ffi::c_char; 3] =
-    unsafe { ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"\xFF\xFE\0") };
+    { const __S: &[u8; 3] = b"\xFF\xFE\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const BOM_UTF8: [::core::ffi::c_char; 4] =
-    unsafe { ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"\xEF\xBB\xBF\0") };
+    { const __S: &[u8; 4] = b"\xEF\xBB\xBF\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn zend_multibyte_detect_utf_encoding(
     mut script: *const ::core::ffi::c_uchar,
     mut script_size: size_t,

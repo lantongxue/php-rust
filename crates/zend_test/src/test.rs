@@ -9367,9 +9367,7 @@ unsafe extern "C" fn zif_zend_test_gh19792(
         b"an exception\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub const PHP_ZEND_TEST_VERSION: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"0.1.0\0")
-};
+pub const PHP_ZEND_TEST_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"0.1.0\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_ATTRIBUTE_TARGET_CLASS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
