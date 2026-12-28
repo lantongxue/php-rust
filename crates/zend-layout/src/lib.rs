@@ -10,6 +10,26 @@
 //! (zend_types.h: zval is 16 bytes, u1/u2 at offsets 8/12,
 //! zend_refcounted_h is 8 bytes).
 
+
+/// Generic optional C callback types (round 113): the translated
+/// TUs spelled the optional unsafe-extern fn type inline
+/// 5,978 times (field types, transmute targets, typedef bodies);
+/// they now name these aliases instead. The alias is the identical
+/// type, so layout and calling convention are unchanged. Variadic
+/// signatures cannot be expressed generically and stay inline.
+pub type OptExternFn0<R> = Option<unsafe extern "C" fn() -> R>;
+pub type OptExternFn1<A, R> = Option<unsafe extern "C" fn(A) -> R>;
+pub type OptExternFn2<A, B, R> = Option<unsafe extern "C" fn(A, B) -> R>;
+pub type OptExternFn3<A, B, C, R> = Option<unsafe extern "C" fn(A, B, C) -> R>;
+pub type OptExternFn4<A, B, C, D, R> = Option<unsafe extern "C" fn(A, B, C, D) -> R>;
+pub type OptExternFn5<A, B, C, D, E, R> = Option<unsafe extern "C" fn(A, B, C, D, E) -> R>;
+pub type OptExternFn6<A, B, C, D, E, F, R> = Option<unsafe extern "C" fn(A, B, C, D, E, F) -> R>;
+pub type OptExternFn7<A, B, C, D, E, F, G, R> = Option<unsafe extern "C" fn(A, B, C, D, E, F, G) -> R>;
+pub type OptExternFn8<A, B, C, D, E, F, G, H, R> = Option<unsafe extern "C" fn(A, B, C, D, E, F, G, H) -> R>;
+pub type OptExternFn9<A, B, C, D, E, F, G, H, I, R> = Option<unsafe extern "C" fn(A, B, C, D, E, F, G, H, I) -> R>;
+pub type OptExternFn10<A, B, C, D, E, F, G, H, I, J, R> = Option<unsafe extern "C" fn(A, B, C, D, E, F, G, H, I, J) -> R>;
+pub type OptExternFn11<A, B, C, D, E, F, G, H, I, J, K, R> = Option<unsafe extern "C" fn(A, B, C, D, E, F, G, H, I, J, K) -> R>;
+
 /// zval u2 union (zend_types.h).
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -274,7 +294,7 @@ pub struct ZendArray<Bucket, Zv> {
     pub nTableSize: u32,
     pub nInternalPointer: u32,
     pub nNextFreeElement: i64,
-    pub pDestructor: Option<unsafe extern "C" fn(*mut Zv)>,
+    pub pDestructor: OptExternFn1<*mut Zv, ()>,
 }
 impl<B, Z> Copy for ZendArray<B, Z> {}
 impl<B, Z> Clone for ZendArray<B, Z> {
@@ -626,17 +646,17 @@ pub struct ZendModuleEntry<IniEntry, ModuleDep, FunctionEntry, Result> {
     pub deps: *const ModuleDep,
     pub name: *const core::ffi::c_char,
     pub functions: *const FunctionEntry,
-    pub module_startup_func: Option<unsafe extern "C" fn(core::ffi::c_int, core::ffi::c_int) -> Result>,
-    pub module_shutdown_func: Option<unsafe extern "C" fn(core::ffi::c_int, core::ffi::c_int) -> Result>,
-    pub request_startup_func: Option<unsafe extern "C" fn(core::ffi::c_int, core::ffi::c_int) -> Result>,
-    pub request_shutdown_func: Option<unsafe extern "C" fn(core::ffi::c_int, core::ffi::c_int) -> Result>,
-    pub info_func: Option<unsafe extern "C" fn(*mut Self)>,
+    pub module_startup_func: OptExternFn2<core::ffi::c_int, core::ffi::c_int, Result>,
+    pub module_shutdown_func: OptExternFn2<core::ffi::c_int, core::ffi::c_int, Result>,
+    pub request_startup_func: OptExternFn2<core::ffi::c_int, core::ffi::c_int, Result>,
+    pub request_shutdown_func: OptExternFn2<core::ffi::c_int, core::ffi::c_int, Result>,
+    pub info_func: OptExternFn1<*mut Self, ()>,
     pub version: *const core::ffi::c_char,
     pub globals_size: usize,
     pub globals_ptr: *mut core::ffi::c_void,
-    pub globals_ctor: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
-    pub globals_dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
-    pub post_deactivate_func: Option<unsafe extern "C" fn() -> Result>,
+    pub globals_ctor: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub globals_dtor: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub post_deactivate_func: OptExternFn0<Result>,
     pub module_started: core::ffi::c_int,
     pub type_0: core::ffi::c_uchar,
     pub handle: *mut core::ffi::c_void,
@@ -654,9 +674,9 @@ pub union ZendClassParent<Ce, Str> {
 /// zend_class_entry create_object union.
 #[repr(C)]
 pub union ZendClassCreateObject<Ce, Obj> {
-    pub create_object: Option<unsafe extern "C" fn(*mut Ce) -> *mut Obj>,
+    pub create_object: OptExternFn1<*mut Ce, *mut Obj>,
     pub interface_gets_implemented:
-        Option<unsafe extern "C" fn(*mut Ce, *mut Ce) -> core::ffi::c_int>,
+        OptExternFn2<*mut Ce, *mut Ce, core::ffi::c_int>,
 }
 
 /// zend_class_entry interfaces union.
@@ -729,36 +749,11 @@ pub struct ZendClassEntry<
     pub iterator_funcs_ptr: *mut IteratorFuncs,
     pub arrayaccess_funcs_ptr: *mut ArrayAccessFuncs,
     pub c2rust_unnamed_0: ZendClassCreateObject<Self, ZendObject<Self, Handlers, Hash, Zv>>,
-    pub get_iterator: Option<
-        unsafe extern "C" fn(
-            *mut Self,
-            *mut Zv,
-            core::ffi::c_int,
-        ) -> *mut ZendObjectIterator<
-            ZendObject<Self, Handlers, Hash, Zv>,
-            Zv,
-            ZendObjectIteratorFuncs<ZendObject<Self, Handlers, Hash, Zv>, Zv, Hash, Res>,
-        >,
-    >,
+    pub get_iterator: OptExternFn3<*mut Self, *mut Zv, core::ffi::c_int, *mut ZendObjectIterator< ZendObject<Self, Handlers, Hash, Zv>, Zv, ZendObjectIteratorFuncs<ZendObject<Self, Handlers, Hash, Zv>, Zv, Hash, Res>, >>,
     pub get_static_method:
-        Option<unsafe extern "C" fn(*mut Self, *mut Str) -> *mut Func>,
-    pub serialize: Option<
-        unsafe extern "C" fn(
-            *mut Zv,
-            *mut *mut core::ffi::c_uchar,
-            *mut usize,
-            *mut SerializeData,
-        ) -> core::ffi::c_int,
-    >,
-    pub unserialize: Option<
-        unsafe extern "C" fn(
-            *mut Zv,
-            *mut Self,
-            *const core::ffi::c_uchar,
-            usize,
-            *mut UnserializeData,
-        ) -> core::ffi::c_int,
-    >,
+        OptExternFn2<*mut Self, *mut Str, *mut Func>,
+    pub serialize: OptExternFn4<*mut Zv, *mut *mut core::ffi::c_uchar, *mut usize, *mut SerializeData, core::ffi::c_int>,
+    pub unserialize: OptExternFn5<*mut Zv, *mut Self, *const core::ffi::c_uchar, usize, *mut UnserializeData, core::ffi::c_int>,
     pub num_interfaces: u32,
     pub num_traits: u32,
     pub num_hooked_props: u32,
@@ -901,23 +896,17 @@ pub struct ZendObjectIterator<Obj, Zv, Funcs> {
 /// zend_object_iterator_funcs (zend_types.h).
 #[repr(C)]
 pub struct ZendObjectIteratorFuncs<Obj, Zv, Hash, Res> {
-    pub dtor: Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>)>,
-    pub valid: Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>) -> Res>,
+    pub dtor: OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
+    pub valid: OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, Res>,
     pub get_current_data:
-        Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>) -> *mut Zv>,
+        OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, *mut Zv>,
     pub get_current_key:
-        Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>, *mut Zv)>,
-    pub move_forward: Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>)>,
-    pub rewind: Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>)>,
+        OptExternFn2<*mut ZendObjectIterator<Obj, Zv, Self>, *mut Zv, ()>,
+    pub move_forward: OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
+    pub rewind: OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
     pub invalidate_current:
-        Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>)>,
-    pub get_gc: Option<
-        unsafe extern "C" fn(
-            *mut ZendObjectIterator<Obj, Zv, Self>,
-            *mut *mut Zv,
-            *mut core::ffi::c_int,
-        ) -> *mut Hash,
-    >,
+        OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
+    pub get_gc: OptExternFn3<*mut ZendObjectIterator<Obj, Zv, Self>, *mut *mut Zv, *mut core::ffi::c_int, *mut Hash>,
 }
 
 /// zend_internal_arg_info (zend_types.h).
@@ -932,22 +921,13 @@ pub struct ZendInternalArgInfo<Type> {
 #[repr(C)]
 pub struct ZendIniEntry<Str> {
     pub name: *mut Str,
-    pub on_modify: Option<
-        unsafe extern "C" fn(
-            *mut Self,
-            *mut Str,
-            *mut core::ffi::c_void,
-            *mut core::ffi::c_void,
-            *mut core::ffi::c_void,
-            core::ffi::c_int,
-        ) -> core::ffi::c_int,
-    >,
+    pub on_modify: OptExternFn6<*mut Self, *mut Str, *mut core::ffi::c_void, *mut core::ffi::c_void, *mut core::ffi::c_void, core::ffi::c_int, core::ffi::c_int>,
     pub mh_arg1: *mut core::ffi::c_void,
     pub mh_arg2: *mut core::ffi::c_void,
     pub mh_arg3: *mut core::ffi::c_void,
     pub value: *mut Str,
     pub orig_value: *mut Str,
-    pub displayer: Option<unsafe extern "C" fn(*mut Self, core::ffi::c_int)>,
+    pub displayer: OptExternFn2<*mut Self, core::ffi::c_int, ()>,
     pub module_number: core::ffi::c_int,
     pub modifiable: u8,
     pub orig_modifiable: u8,
@@ -1096,21 +1076,12 @@ mod mid_family_layout_tests {
 #[repr(C)]
 pub struct ZendIniEntryDef<IniEntry, Str> {
     pub name: *const core::ffi::c_char,
-    pub on_modify: Option<
-        unsafe extern "C" fn(
-            *mut IniEntry,
-            *mut Str,
-            *mut core::ffi::c_void,
-            *mut core::ffi::c_void,
-            *mut core::ffi::c_void,
-            core::ffi::c_int,
-        ) -> core::ffi::c_int,
-    >,
+    pub on_modify: OptExternFn6<*mut IniEntry, *mut Str, *mut core::ffi::c_void, *mut core::ffi::c_void, *mut core::ffi::c_void, core::ffi::c_int, core::ffi::c_int>,
     pub mh_arg1: *mut core::ffi::c_void,
     pub mh_arg2: *mut core::ffi::c_void,
     pub mh_arg3: *mut core::ffi::c_void,
     pub value: *const core::ffi::c_char,
-    pub displayer: Option<unsafe extern "C" fn(*mut IniEntry, core::ffi::c_int)>,
+    pub displayer: OptExternFn2<*mut IniEntry, core::ffi::c_int, ()>,
     pub value_length: u32,
     pub name_length: u16,
     pub modifiable: u8,
@@ -1529,7 +1500,7 @@ pub struct PhpStreamNotifier<Zv, Res, Ssize> {
             *mut core::ffi::c_void,
         ),
     >,
-    pub dtor: Option<unsafe extern "C" fn(*mut PhpStreamNotifier<Zv, Res, Ssize>)>,
+    pub dtor: OptExternFn1<*mut PhpStreamNotifier<Zv, Res, Ssize>, ()>,
     pub ptr: *mut core::ffi::c_void,
     pub mask: core::ffi::c_int,
     pub progress: usize,
@@ -1547,92 +1518,17 @@ pub struct PhpStreamWrapper<Zv, Res, Str, Ssize> {
 /// php_stream_wrapper_ops (php_streams.h).
 #[repr(C)]
 pub struct PhpStreamWrapperOps<Zv, Res, Str, Ssize> {
-    pub stream_opener: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *const core::ffi::c_char,
-            *const core::ffi::c_char,
-            core::ffi::c_int,
-            *mut *mut Str,
-            *mut PhpStreamContext<Zv, Res, Ssize>,
-        ) -> *mut PhpStream<Zv, Res, Str, Ssize>,
-    >,
-    pub stream_closer: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *mut PhpStream<Zv, Res, Str, Ssize>,
-        ) -> core::ffi::c_int,
-    >,
-    pub stream_stat: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *mut PhpStream<Zv, Res, Str, Ssize>,
-            *mut PhpStreamStatbuf,
-        ) -> core::ffi::c_int,
-    >,
-    pub url_stat: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *const core::ffi::c_char,
-            core::ffi::c_int,
-            *mut PhpStreamStatbuf,
-            *mut PhpStreamContext<Zv, Res, Ssize>,
-        ) -> core::ffi::c_int,
-    >,
-    pub dir_opener: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *const core::ffi::c_char,
-            *const core::ffi::c_char,
-            core::ffi::c_int,
-            *mut *mut Str,
-            *mut PhpStreamContext<Zv, Res, Ssize>,
-        ) -> *mut PhpStream<Zv, Res, Str, Ssize>,
-    >,
+    pub stream_opener: OptExternFn6<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_int, *mut *mut Str, *mut PhpStreamContext<Zv, Res, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>>,
+    pub stream_closer: OptExternFn2<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int>,
+    pub stream_stat: OptExternFn3<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>, *mut PhpStreamStatbuf, core::ffi::c_int>,
+    pub url_stat: OptExternFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamStatbuf, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub dir_opener: OptExternFn6<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_int, *mut *mut Str, *mut PhpStreamContext<Zv, Res, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>>,
     pub label: *const core::ffi::c_char,
-    pub unlink: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *const core::ffi::c_char,
-            core::ffi::c_int,
-            *mut PhpStreamContext<Zv, Res, Ssize>,
-        ) -> core::ffi::c_int,
-    >,
-    pub rename: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *const core::ffi::c_char,
-            *const core::ffi::c_char,
-            core::ffi::c_int,
-            *mut PhpStreamContext<Zv, Res, Ssize>,
-        ) -> core::ffi::c_int,
-    >,
-    pub stream_mkdir: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *const core::ffi::c_char,
-            core::ffi::c_int,
-            core::ffi::c_int,
-            *mut PhpStreamContext<Zv, Res, Ssize>,
-        ) -> core::ffi::c_int,
-    >,
-    pub stream_rmdir: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *const core::ffi::c_char,
-            core::ffi::c_int,
-            *mut PhpStreamContext<Zv, Res, Ssize>,
-        ) -> core::ffi::c_int,
-    >,
-    pub stream_metadata: Option<
-        unsafe extern "C" fn(
-            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
-            *const core::ffi::c_char,
-            core::ffi::c_int,
-            *mut core::ffi::c_void,
-            *mut PhpStreamContext<Zv, Res, Ssize>,
-        ) -> core::ffi::c_int,
-    >,
+    pub unlink: OptExternFn4<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub rename: OptExternFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub stream_mkdir: OptExternFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub stream_rmdir: OptExternFn4<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub stream_metadata: OptExternFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut core::ffi::c_void, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
 }
 
 /// php_stream_filter_chain (php_streams.h).
@@ -1681,17 +1577,8 @@ pub struct PhpStreamBucket {
 /// php_stream_filter_ops (php_streams.h).
 #[repr(C)]
 pub struct PhpStreamFilterOps<Zv, Res, Str, Ssize> {
-    pub filter: Option<
-        unsafe extern "C" fn(
-            *mut PhpStream<Zv, Res, Str, Ssize>,
-            *mut PhpStreamFilter<Zv, Res, Str, Ssize>,
-            *mut PhpStreamBucketBrigade,
-            *mut PhpStreamBucketBrigade,
-            *mut usize,
-            core::ffi::c_int,
-        ) -> core::ffi::c_uint,
-    >,
-    pub dtor: Option<unsafe extern "C" fn(*mut PhpStreamFilter<Zv, Res, Str, Ssize>)>,
+    pub filter: OptExternFn6<*mut PhpStream<Zv, Res, Str, Ssize>, *mut PhpStreamFilter<Zv, Res, Str, Ssize>, *mut PhpStreamBucketBrigade, *mut PhpStreamBucketBrigade, *mut usize, core::ffi::c_int, core::ffi::c_uint>,
+    pub dtor: OptExternFn1<*mut PhpStreamFilter<Zv, Res, Str, Ssize>, ()>,
     pub label: *const core::ffi::c_char,
 }
 
@@ -1724,54 +1611,15 @@ pub struct PhpStream<Zv, Res, Str, Ssize> {
 /// php_stream_ops (php_streams.h).
 #[repr(C)]
 pub struct PhpStreamOps<Zv, Res, Str, Ssize> {
-    pub write: Option<
-        unsafe extern "C" fn(
-            *mut PhpStream<Zv, Res, Str, Ssize>,
-            *const core::ffi::c_char,
-            usize,
-        ) -> Ssize,
-    >,
-    pub read: Option<
-        unsafe extern "C" fn(
-            *mut PhpStream<Zv, Res, Str, Ssize>,
-            *mut core::ffi::c_char,
-            usize,
-        ) -> Ssize,
-    >,
-    pub close: Option<
-        unsafe extern "C" fn(*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int) -> core::ffi::c_int,
-    >,
-    pub flush: Option<unsafe extern "C" fn(*mut PhpStream<Zv, Res, Str, Ssize>) -> core::ffi::c_int>,
+    pub write: OptExternFn3<*mut PhpStream<Zv, Res, Str, Ssize>, *const core::ffi::c_char, usize, Ssize>,
+    pub read: OptExternFn3<*mut PhpStream<Zv, Res, Str, Ssize>, *mut core::ffi::c_char, usize, Ssize>,
+    pub close: OptExternFn2<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int, core::ffi::c_int>,
+    pub flush: OptExternFn1<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int>,
     pub label: *const core::ffi::c_char,
-    pub seek: Option<
-        unsafe extern "C" fn(
-            *mut PhpStream<Zv, Res, Str, Ssize>,
-            i64,
-            core::ffi::c_int,
-            *mut i64,
-        ) -> core::ffi::c_int,
-    >,
-    pub cast: Option<
-        unsafe extern "C" fn(
-            *mut PhpStream<Zv, Res, Str, Ssize>,
-            core::ffi::c_int,
-            *mut *mut core::ffi::c_void,
-        ) -> core::ffi::c_int,
-    >,
-    pub stat: Option<
-        unsafe extern "C" fn(
-            *mut PhpStream<Zv, Res, Str, Ssize>,
-            *mut PhpStreamStatbuf,
-        ) -> core::ffi::c_int,
-    >,
-    pub set_option: Option<
-        unsafe extern "C" fn(
-            *mut PhpStream<Zv, Res, Str, Ssize>,
-            core::ffi::c_int,
-            core::ffi::c_int,
-            *mut core::ffi::c_void,
-        ) -> core::ffi::c_int,
-    >,
+    pub seek: OptExternFn4<*mut PhpStream<Zv, Res, Str, Ssize>, i64, core::ffi::c_int, *mut i64, core::ffi::c_int>,
+    pub cast: OptExternFn3<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int, *mut *mut core::ffi::c_void, core::ffi::c_int>,
+    pub stat: OptExternFn2<*mut PhpStream<Zv, Res, Str, Ssize>, *mut PhpStreamStatbuf, core::ffi::c_int>,
+    pub set_option: OptExternFn4<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>,
 }
 
 /// zend_llist_element (zend_llist.h).
@@ -1790,7 +1638,7 @@ pub struct ZendLlist {
     pub tail: *mut ZendLlistElement,
     pub count: usize,
     pub size: usize,
-    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
+    pub dtor: OptExternFn1<*mut core::ffi::c_void, ()>,
     pub persistent: core::ffi::c_uchar,
     pub traverse_ptr: *mut ZendLlistElement,
 }
@@ -2353,8 +2201,8 @@ impl<Llist: Copy> Clone for SapiHeaders<Llist> {
 pub struct SapiPostEntry {
     pub content_type: *mut core::ffi::c_char,
     pub content_type_len: u32,
-    pub post_reader: Option<unsafe extern "C" fn()>,
-    pub post_handler: Option<unsafe extern "C" fn(*mut core::ffi::c_char, *mut core::ffi::c_void)>,
+    pub post_reader: OptExternFn0<()>,
+    pub post_handler: OptExternFn2<*mut core::ffi::c_char, *mut core::ffi::c_void, ()>,
 }
 
 /// sapi_request_info (main/SAPI.h).
@@ -2464,11 +2312,9 @@ impl<Zval: Copy, Str, HashTable, Ce, Type: Copy> Clone
 pub struct ZendStream {
     pub handle: *mut core::ffi::c_void,
     pub isatty: core::ffi::c_int,
-    pub reader: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_char, usize) -> isize,
-    >,
-    pub fsizer: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> usize>,
-    pub closer: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
+    pub reader: OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, usize, isize>,
+    pub fsizer: OptExternFn1<*mut core::ffi::c_void, usize>,
+    pub closer: OptExternFn1<*mut core::ffi::c_void, ()>,
 }
 
 /// _zend_file_handle (Zend/zend_types.h).
@@ -2520,7 +2366,7 @@ impl Clone for XdebugLlistElement {
 pub struct XdebugLlist<Element> {
     pub head: *mut Element,
     pub tail: *mut Element,
-    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void)>,
+    pub dtor: OptExternFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>,
     pub size: usize,
 }
 impl<Element> Copy for XdebugLlist<Element> {}
@@ -2534,10 +2380,8 @@ impl<Element> Clone for XdebugLlist<Element> {
 #[repr(C)]
 pub struct XdebugHash<Llist> {
     pub table: *mut *mut Llist,
-    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
-    pub sorter: Option<
-        unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void) -> core::ffi::c_int,
-    >,
+    pub dtor: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub sorter: OptExternFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>,
     pub slots: core::ffi::c_int,
     pub size: usize,
 }
@@ -2594,7 +2438,7 @@ pub struct XdebugVector {
     pub count: usize,
     pub element_size: usize,
     pub data: *mut core::ffi::c_void,
-    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
+    pub dtor: OptExternFn1<*mut core::ffi::c_void, ()>,
 }
 
 /// xdebug_path_maps (xdebug src/lib/maps.h).
@@ -2892,14 +2736,7 @@ pub struct FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, Va
     pub profile: XdebugProfile<Llist>,
     pub profiler: Un,
     pub op_array: *mut OpArray,
-    pub soap_error_cb: Option<
-        unsafe extern "C" fn(
-            core::ffi::c_int,
-            *mut Str,
-            u32,
-            *mut Str,
-        ) -> (),
-    >,
+    pub soap_error_cb: OptExternFn4<core::ffi::c_int, *mut Str, u32, *mut Str, ()>,
 }
 impl<Un: Copy, Str, Zv: Copy, Hash, ExecuteData, OpArray, Llist: Copy, VarName> Copy for FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> {}
 impl<Un: Copy, Str, Zv: Copy, Hash, ExecuteData, OpArray, Llist: Copy, VarName> Clone for FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> {
@@ -3089,78 +2926,16 @@ impl<Str> Clone for XdebugDebugList<Str> {
 /// _xdebug_remote_handler (shared layout, round 80).
 #[repr(C)]
 pub struct XdebugRemoteHandler<Str, Zv, BrkInfo, StackEntry, Con> {
-    pub remote_init: Option<
-        unsafe extern "C" fn(*mut Con, core::ffi::c_int) -> core::ffi::c_int,
-    >,
-    pub remote_deinit: Option<
-        unsafe extern "C" fn(*mut Con) -> core::ffi::c_int,
-    >,
-    pub remote_error: Option<
-        unsafe extern "C" fn(
-            *mut Con,
-            core::ffi::c_int,
-            *mut core::ffi::c_char,
-            *mut core::ffi::c_char,
-            *const core::ffi::c_char,
-            core::ffi::c_uint,
-            *mut XdebugVector,
-        ) -> core::ffi::c_int,
-    >,
-    pub break_on_line: Option<
-        unsafe extern "C" fn(
-            *mut Con,
-            *mut BrkInfo,
-            *mut Str,
-            core::ffi::c_int,
-        ) -> core::ffi::c_int,
-    >,
-    pub remote_breakpoint: Option<
-        unsafe extern "C" fn(
-            *mut Con,
-            *mut XdebugVector,
-            *mut XdebugStr,
-            core::ffi::c_long,
-            core::ffi::c_int,
-            *mut core::ffi::c_char,
-            *mut core::ffi::c_char,
-            *const core::ffi::c_char,
-            *mut BrkInfo,
-            *mut Zv,
-        ) -> core::ffi::c_int,
-    >,
-    pub resolve_breakpoints: Option<
-        unsafe extern "C" fn(*mut Con, *mut Str) -> core::ffi::c_int,
-    >,
-    pub remote_stream_output: Option<
-        unsafe extern "C" fn(
-            *const core::ffi::c_char,
-            core::ffi::c_uint,
-        ) -> core::ffi::c_int,
-    >,
-    pub remote_notification: Option<
-        unsafe extern "C" fn(
-            *mut Con,
-            *mut XdebugStr,
-            core::ffi::c_long,
-            core::ffi::c_int,
-            *mut core::ffi::c_char,
-            *mut core::ffi::c_char,
-        ) -> core::ffi::c_int,
-    >,
-    pub user_notification: Option<
-        unsafe extern "C" fn(
-            *mut Con,
-            *mut Str,
-            core::ffi::c_long,
-            *mut Zv,
-        ) -> core::ffi::c_int,
-    >,
-    pub register_eval_id: Option<
-        unsafe extern "C" fn(
-            *mut Con,
-            *mut StackEntry,
-        ) -> core::ffi::c_int,
-    >,
+    pub remote_init: OptExternFn2<*mut Con, core::ffi::c_int, core::ffi::c_int>,
+    pub remote_deinit: OptExternFn1<*mut Con, core::ffi::c_int>,
+    pub remote_error: OptExternFn7<*mut Con, core::ffi::c_int, *mut core::ffi::c_char, *mut core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_uint, *mut XdebugVector, core::ffi::c_int>,
+    pub break_on_line: OptExternFn4<*mut Con, *mut BrkInfo, *mut Str, core::ffi::c_int, core::ffi::c_int>,
+    pub remote_breakpoint: OptExternFn10<*mut Con, *mut XdebugVector, *mut XdebugStr, core::ffi::c_long, core::ffi::c_int, *mut core::ffi::c_char, *mut core::ffi::c_char, *const core::ffi::c_char, *mut BrkInfo, *mut Zv, core::ffi::c_int>,
+    pub resolve_breakpoints: OptExternFn2<*mut Con, *mut Str, core::ffi::c_int>,
+    pub remote_stream_output: OptExternFn2<*const core::ffi::c_char, core::ffi::c_uint, core::ffi::c_int>,
+    pub remote_notification: OptExternFn6<*mut Con, *mut XdebugStr, core::ffi::c_long, core::ffi::c_int, *mut core::ffi::c_char, *mut core::ffi::c_char, core::ffi::c_int>,
+    pub user_notification: OptExternFn4<*mut Con, *mut Str, core::ffi::c_long, *mut Zv, core::ffi::c_int>,
+    pub register_eval_id: OptExternFn2<*mut Con, *mut StackEntry, core::ffi::c_int>,
 }
 impl<Str, Zv: Copy, BrkInfo, StackEntry, Con: Copy> Copy for XdebugRemoteHandler<Str, Zv, BrkInfo, StackEntry, Con> {}
 impl<Str, Zv: Copy, BrkInfo, StackEntry, Con: Copy> Clone for XdebugRemoteHandler<Str, Zv, BrkInfo, StackEntry, Con> {
@@ -3340,51 +3115,16 @@ impl Clone for XdebugProfilerSettings {
 /// xdebug_trace_handler_t (shared layout, round 80).
 #[repr(C)]
 pub struct XdebugTraceHandler<Str, Zv, Generator, StackEntry> {
-    pub init: Option<
-        unsafe extern "C" fn(
-            *mut core::ffi::c_char,
-            *mut Str,
-            core::ffi::c_long,
-        ) -> *mut core::ffi::c_void,
-    >,
-    pub deinit: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
-    pub write_header: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
-    pub write_footer: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
-    pub get_filename: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void) -> *mut core::ffi::c_char,
-    >,
-    pub function_entry: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void, *mut StackEntry) -> (),
-    >,
-    pub function_exit: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void, *mut StackEntry) -> (),
-    >,
-    pub return_value: Option<
-        unsafe extern "C" fn(
-            *mut core::ffi::c_void,
-            *mut StackEntry,
-            *mut Zv,
-        ) -> (),
-    >,
-    pub generator_return_value: Option<
-        unsafe extern "C" fn(
-            *mut core::ffi::c_void,
-            *mut StackEntry,
-            *mut Generator,
-        ) -> (),
-    >,
-    pub assignment: Option<
-        unsafe extern "C" fn(
-            *mut core::ffi::c_void,
-            *mut StackEntry,
-            *mut core::ffi::c_char,
-            *mut Zv,
-            *mut core::ffi::c_char,
-            *const core::ffi::c_char,
-            *mut core::ffi::c_char,
-            core::ffi::c_int,
-        ) -> (),
-    >,
+    pub init: OptExternFn3<*mut core::ffi::c_char, *mut Str, core::ffi::c_long, *mut core::ffi::c_void>,
+    pub deinit: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub write_header: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub write_footer: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub get_filename: OptExternFn1<*mut core::ffi::c_void, *mut core::ffi::c_char>,
+    pub function_entry: OptExternFn2<*mut core::ffi::c_void, *mut StackEntry, ()>,
+    pub function_exit: OptExternFn2<*mut core::ffi::c_void, *mut StackEntry, ()>,
+    pub return_value: OptExternFn3<*mut core::ffi::c_void, *mut StackEntry, *mut Zv, ()>,
+    pub generator_return_value: OptExternFn3<*mut core::ffi::c_void, *mut StackEntry, *mut Generator, ()>,
+    pub assignment: OptExternFn8<*mut core::ffi::c_void, *mut StackEntry, *mut core::ffi::c_char, *mut Zv, *mut core::ffi::c_char, *const core::ffi::c_char, *mut core::ffi::c_char, core::ffi::c_int, ()>,
 }
 impl<Str, Zv: Copy, Generator, StackEntry> Copy for XdebugTraceHandler<Str, Zv, Generator, StackEntry> {}
 impl<Str, Zv: Copy, Generator, StackEntry> Clone for XdebugTraceHandler<Str, Zv, Generator, StackEntry> {
@@ -3557,11 +3297,11 @@ pub struct StMysqlndReadBuffer {
     pub offset: usize,
     pub size: usize,
     pub len: usize,
-    pub is_empty: Option<unsafe extern "C" fn(*const Self) -> bool>,
+    pub is_empty: OptExternFn1<*const Self, bool>,
     pub read:
-        Option<unsafe extern "C" fn(*mut Self, usize, *mut u8) -> ()>,
-    pub bytes_left: Option<unsafe extern "C" fn(*const Self) -> usize>,
-    pub free_buffer: Option<unsafe extern "C" fn(*mut *mut Self) -> ()>,
+        OptExternFn3<*mut Self, usize, *mut u8, ()>,
+    pub bytes_left: OptExternFn1<*const Self, usize>,
+    pub free_buffer: OptExternFn1<*mut *mut Self, ()>,
 }
 impl Copy for StMysqlndReadBuffer {}
 impl Clone for StMysqlndReadBuffer {
@@ -3576,7 +3316,7 @@ pub struct StMysqlndMemoryPool<ZendArena, MysqlndMemoryPool> {
     pub arena: *mut ZendArena,
     pub checkpoint: *mut core::ffi::c_void,
     pub get_chunk:
-        Option<unsafe extern "C" fn(*mut MysqlndMemoryPool, usize) -> *mut core::ffi::c_void>,
+        OptExternFn2<*mut MysqlndMemoryPool, usize, *mut core::ffi::c_void>,
 }
 impl<ZendArena, MysqlndMemoryPool> Copy for StMysqlndMemoryPool<ZendArena, MysqlndMemoryPool> {}
 impl<ZendArena, MysqlndMemoryPool> Clone for StMysqlndMemoryPool<ZendArena, MysqlndMemoryPool> {
@@ -4511,12 +4251,10 @@ impl<FuncMysqlndLocalInfileInit: Copy, FuncMysqlndLocalInfileRead: Copy, FuncMys
 /// _mbfl_convert_filter (shared layout, round 80).
 #[repr(C)]
 pub struct MbflConvertFilter<FilterFlush, OutputFunction, FlushFunction, MbflEncoding> {
-    pub filter_dtor: Option<unsafe extern "C" fn(*mut Self) -> ()>,
+    pub filter_dtor: OptExternFn1<*mut Self, ()>,
     pub filter_copy:
-        Option<unsafe extern "C" fn(*mut Self, *mut Self) -> ()>,
-    pub filter_function: Option<
-        unsafe extern "C" fn(core::ffi::c_int, *mut Self) -> core::ffi::c_int,
-    >,
+        OptExternFn2<*mut Self, *mut Self, ()>,
+    pub filter_function: OptExternFn2<core::ffi::c_int, *mut Self, core::ffi::c_int>,
     pub filter_flush: FilterFlush,
     pub output_function: OutputFunction,
     pub flush_function: FlushFunction,
@@ -4583,14 +4321,12 @@ impl<Str> Clone for MbConvertBuf<Str> {
 pub struct MbflConvertVtbl<MbflNoEncoding, MbflConvertFilter> {
     pub from: MbflNoEncoding,
     pub to: MbflNoEncoding,
-    pub filter_ctor: Option<unsafe extern "C" fn(*mut MbflConvertFilter) -> ()>,
-    pub filter_dtor: Option<unsafe extern "C" fn(*mut MbflConvertFilter) -> ()>,
-    pub filter_function: Option<
-        unsafe extern "C" fn(core::ffi::c_int, *mut MbflConvertFilter) -> core::ffi::c_int,
-    >,
-    pub filter_flush: Option<unsafe extern "C" fn(*mut MbflConvertFilter) -> core::ffi::c_int>,
+    pub filter_ctor: OptExternFn1<*mut MbflConvertFilter, ()>,
+    pub filter_dtor: OptExternFn1<*mut MbflConvertFilter, ()>,
+    pub filter_function: OptExternFn2<core::ffi::c_int, *mut MbflConvertFilter, core::ffi::c_int>,
+    pub filter_flush: OptExternFn1<*mut MbflConvertFilter, core::ffi::c_int>,
     pub filter_copy:
-        Option<unsafe extern "C" fn(*mut MbflConvertFilter, *mut MbflConvertFilter) -> ()>,
+        OptExternFn2<*mut MbflConvertFilter, *mut MbflConvertFilter, ()>,
 }
 impl<MbflNoEncoding: Copy, MbflConvertFilter> Copy for MbflConvertVtbl<MbflNoEncoding, MbflConvertFilter> {}
 impl<MbflNoEncoding: Copy, MbflConvertFilter> Clone for MbflConvertVtbl<MbflNoEncoding, MbflConvertFilter> {
@@ -4604,86 +4340,43 @@ impl<MbflNoEncoding: Copy, MbflConvertFilter> Clone for MbflConvertVtbl<MbflNoEn
 pub struct SapiModuleStruct<Zv, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> {
     pub name: *mut core::ffi::c_char,
     pub pretty_name: *mut core::ffi::c_char,
-    pub startup: Option<
-        unsafe extern "C" fn(*mut Self) -> core::ffi::c_int,
-    >,
-    pub shutdown: Option<
-        unsafe extern "C" fn(*mut Self) -> core::ffi::c_int,
-    >,
-    pub activate: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
-    pub deactivate: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
-    pub ub_write: Option<
-        unsafe extern "C" fn(*const core::ffi::c_char, usize) -> usize,
-    >,
-    pub flush: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
-    pub get_stat: Option<unsafe extern "C" fn() -> *mut ZendStat>,
-    pub getenv: Option<
-        unsafe extern "C" fn(
-            *const core::ffi::c_char,
-            usize,
-        ) -> *mut core::ffi::c_char,
-    >,
+    pub startup: OptExternFn1<*mut Self, core::ffi::c_int>,
+    pub shutdown: OptExternFn1<*mut Self, core::ffi::c_int>,
+    pub activate: OptExternFn0<core::ffi::c_int>,
+    pub deactivate: OptExternFn0<core::ffi::c_int>,
+    pub ub_write: OptExternFn2<*const core::ffi::c_char, usize, usize>,
+    pub flush: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub get_stat: OptExternFn0<*mut ZendStat>,
+    pub getenv: OptExternFn2<*const core::ffi::c_char, usize, *mut core::ffi::c_char>,
     pub sapi_error: Option<
         unsafe extern "C" fn(core::ffi::c_int, *const core::ffi::c_char, ...) -> (),
     >,
-    pub header_handler: Option<
-        unsafe extern "C" fn(
-            *mut SapiHeaderStruct,
-            SapiHeaderOpEnum,
-            *mut SapiHeadersStruct,
-        ) -> core::ffi::c_int,
-    >,
-    pub send_headers: Option<
-        unsafe extern "C" fn(*mut SapiHeadersStruct) -> core::ffi::c_int,
-    >,
-    pub send_header: Option<
-        unsafe extern "C" fn(*mut SapiHeaderStruct, *mut core::ffi::c_void) -> (),
-    >,
-    pub read_post: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_char, usize) -> usize,
-    >,
-    pub read_cookies: Option<unsafe extern "C" fn() -> *mut core::ffi::c_char>,
-    pub register_server_variables: Option<unsafe extern "C" fn(*mut Zv) -> ()>,
-    pub log_message: Option<
-        unsafe extern "C" fn(*const core::ffi::c_char, core::ffi::c_int) -> (),
-    >,
-    pub get_request_time: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_double) -> ZendResult,
-    >,
-    pub terminate_process: Option<unsafe extern "C" fn() -> ()>,
+    pub header_handler: OptExternFn3<*mut SapiHeaderStruct, SapiHeaderOpEnum, *mut SapiHeadersStruct, core::ffi::c_int>,
+    pub send_headers: OptExternFn1<*mut SapiHeadersStruct, core::ffi::c_int>,
+    pub send_header: OptExternFn2<*mut SapiHeaderStruct, *mut core::ffi::c_void, ()>,
+    pub read_post: OptExternFn2<*mut core::ffi::c_char, usize, usize>,
+    pub read_cookies: OptExternFn0<*mut core::ffi::c_char>,
+    pub register_server_variables: OptExternFn1<*mut Zv, ()>,
+    pub log_message: OptExternFn2<*const core::ffi::c_char, core::ffi::c_int, ()>,
+    pub get_request_time: OptExternFn1<*mut core::ffi::c_double, ZendResult>,
+    pub terminate_process: OptExternFn0<()>,
     pub php_ini_path_override: *mut core::ffi::c_char,
-    pub default_post_reader: Option<unsafe extern "C" fn() -> ()>,
-    pub treat_data: Option<
-        unsafe extern "C" fn(
-            core::ffi::c_int,
-            *mut core::ffi::c_char,
-            *mut Zv,
-        ) -> (),
-    >,
+    pub default_post_reader: OptExternFn0<()>,
+    pub treat_data: OptExternFn3<core::ffi::c_int, *mut core::ffi::c_char, *mut Zv, ()>,
     pub executable_location: *mut core::ffi::c_char,
     pub php_ini_ignore: core::ffi::c_int,
     pub php_ini_ignore_cwd: core::ffi::c_int,
-    pub get_fd: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_int) -> core::ffi::c_int,
-    >,
-    pub force_http_10: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
-    pub get_target_uid: Option<unsafe extern "C" fn(*mut Uid) -> core::ffi::c_int>,
-    pub get_target_gid: Option<unsafe extern "C" fn(*mut Gid) -> core::ffi::c_int>,
-    pub input_filter: Option<
-        unsafe extern "C" fn(
-            core::ffi::c_int,
-            *const core::ffi::c_char,
-            *mut *mut core::ffi::c_char,
-            usize,
-            *mut usize,
-        ) -> core::ffi::c_uint,
-    >,
-    pub ini_defaults: Option<unsafe extern "C" fn(*mut Hash) -> ()>,
+    pub get_fd: OptExternFn1<*mut core::ffi::c_int, core::ffi::c_int>,
+    pub force_http_10: OptExternFn0<core::ffi::c_int>,
+    pub get_target_uid: OptExternFn1<*mut Uid, core::ffi::c_int>,
+    pub get_target_gid: OptExternFn1<*mut Gid, core::ffi::c_int>,
+    pub input_filter: OptExternFn5<core::ffi::c_int, *const core::ffi::c_char, *mut *mut core::ffi::c_char, usize, *mut usize, core::ffi::c_uint>,
+    pub ini_defaults: OptExternFn1<*mut Hash, ()>,
     pub phpinfo_as_text: core::ffi::c_int,
     pub ini_entries: *const core::ffi::c_char,
     pub additional_functions: *const ZendFunctionEntry,
-    pub input_filter_init: Option<unsafe extern "C" fn() -> core::ffi::c_uint>,
-    pub pre_request_init: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
+    pub input_filter_init: OptExternFn0<core::ffi::c_uint>,
+    pub pre_request_init: OptExternFn0<core::ffi::c_int>,
 }
 impl<Zv: Copy, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> Copy for SapiModuleStruct<Zv, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> {}
 impl<Zv: Copy, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> Clone for SapiModuleStruct<Zv, Hash, ZendStat, SapiHeaderStruct, SapiHeaderOpEnum, SapiHeadersStruct, ZendResult, Uid, Gid, ZendFunctionEntry> {
@@ -4838,7 +4531,7 @@ pub struct Sigaction<Un, Sigset> {
     pub __sigaction_handler: Un,
     pub sa_mask: Sigset,
     pub sa_flags: core::ffi::c_int,
-    pub sa_restorer: Option<unsafe extern "C" fn() -> ()>,
+    pub sa_restorer: OptExternFn0<()>,
 }
 impl<Un: Copy, Sigset: Copy> Copy for Sigaction<Un, Sigset> {}
 impl<Un: Copy, Sigset: Copy> Clone for Sigaction<Un, Sigset> {
@@ -4996,9 +4689,7 @@ pub struct PdoDriver<Zv, PdoDbh> {
     pub driver_name: *const core::ffi::c_char,
     pub driver_name_len: usize,
     pub api_version: u64,
-    pub db_handle_factory: Option<
-        unsafe extern "C" fn(*mut PdoDbh, *mut Zv) -> core::ffi::c_int,
-    >,
+    pub db_handle_factory: OptExternFn2<*mut PdoDbh, *mut Zv, core::ffi::c_int>,
 }
 impl<Zv: Copy, PdoDbh> Copy for PdoDriver<Zv, PdoDbh> {}
 impl<Zv: Copy, PdoDbh> Clone for PdoDriver<Zv, PdoDbh> {
@@ -5605,27 +5296,21 @@ impl Clone for StMysqlndPacketGreet {
 /// st_mysqlnd_allocator_methods (shared layout, round 81).
 #[repr(C)]
 pub struct StMysqlndAllocatorMethods {
-    pub m_emalloc: Option<unsafe extern "C" fn(usize) -> *mut core::ffi::c_void>,
-    pub m_pemalloc: Option<unsafe extern "C" fn(usize, bool) -> *mut core::ffi::c_void>,
+    pub m_emalloc: OptExternFn1<usize, *mut core::ffi::c_void>,
+    pub m_pemalloc: OptExternFn2<usize, bool, *mut core::ffi::c_void>,
     pub m_ecalloc:
-        Option<unsafe extern "C" fn(core::ffi::c_uint, usize) -> *mut core::ffi::c_void>,
+        OptExternFn2<core::ffi::c_uint, usize, *mut core::ffi::c_void>,
     pub m_pecalloc:
-        Option<unsafe extern "C" fn(core::ffi::c_uint, usize, bool) -> *mut core::ffi::c_void>,
+        OptExternFn3<core::ffi::c_uint, usize, bool, *mut core::ffi::c_void>,
     pub m_erealloc:
-        Option<unsafe extern "C" fn(*mut core::ffi::c_void, usize) -> *mut core::ffi::c_void>,
-    pub m_perealloc: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void, usize, bool) -> *mut core::ffi::c_void,
-    >,
-    pub m_efree: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
-    pub m_pefree: Option<unsafe extern "C" fn(*mut core::ffi::c_void, bool) -> ()>,
-    pub m_pememdup: Option<
-        unsafe extern "C" fn(*const core::ffi::c_char, usize, bool) -> *mut core::ffi::c_char,
-    >,
-    pub m_pestrndup: Option<
-        unsafe extern "C" fn(*const core::ffi::c_char, usize, bool) -> *mut core::ffi::c_char,
-    >,
+        OptExternFn2<*mut core::ffi::c_void, usize, *mut core::ffi::c_void>,
+    pub m_perealloc: OptExternFn3<*mut core::ffi::c_void, usize, bool, *mut core::ffi::c_void>,
+    pub m_efree: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub m_pefree: OptExternFn2<*mut core::ffi::c_void, bool, ()>,
+    pub m_pememdup: OptExternFn3<*const core::ffi::c_char, usize, bool, *mut core::ffi::c_char>,
+    pub m_pestrndup: OptExternFn3<*const core::ffi::c_char, usize, bool, *mut core::ffi::c_char>,
     pub m_pestrdup:
-        Option<unsafe extern "C" fn(*const core::ffi::c_char, bool) -> *mut core::ffi::c_char>,
+        OptExternFn2<*const core::ffi::c_char, bool, *mut core::ffi::c_char>,
 }
 impl Copy for StMysqlndAllocatorMethods {}
 impl Clone for StMysqlndAllocatorMethods {
@@ -5651,12 +5336,10 @@ impl<MysqlndPacketMethods> Clone for StMysqlndPacketHeader<MysqlndPacketMethods>
 /// st_mysqlnd_packet_methods (shared layout, round 81).
 #[repr(C)]
 pub struct StMysqlndPacketMethods<MysqlndConnData, EnumFuncStatus> {
-    pub read_from_net: Option<
-        unsafe extern "C" fn(*mut MysqlndConnData, *mut core::ffi::c_void) -> EnumFuncStatus,
-    >,
+    pub read_from_net: OptExternFn2<*mut MysqlndConnData, *mut core::ffi::c_void, EnumFuncStatus>,
     pub write_to_net:
-        Option<unsafe extern "C" fn(*mut MysqlndConnData, *mut core::ffi::c_void) -> usize>,
-    pub free_mem: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+        OptExternFn2<*mut MysqlndConnData, *mut core::ffi::c_void, usize>,
+    pub free_mem: OptExternFn1<*mut core::ffi::c_void, ()>,
 }
 impl<MysqlndConnData, EnumFuncStatus> Copy for StMysqlndPacketMethods<MysqlndConnData, EnumFuncStatus> {}
 impl<MysqlndConnData, EnumFuncStatus> Clone for StMysqlndPacketMethods<MysqlndConnData, EnumFuncStatus> {
@@ -5909,9 +5592,7 @@ pub struct ZendPhpdbgGlobals<Un1, Un2, Str, Zv, Hash, ExecuteData, OpArray, File
     pub original_watchlist_mem: *mut Hash,
     pub watchlist_mem_backup: *mut Hash,
     pub watchpoint_hit: bool,
-    pub original_free_function: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void) -> (),
-    >,
+    pub original_free_function: OptExternFn1<*mut core::ffi::c_void, ()>,
     pub watch_tmp: *mut PhpdbgWatchElement,
     pub exec: *mut core::ffi::c_char,
     pub exec_len: usize,
@@ -5921,37 +5602,15 @@ pub struct ZendPhpdbgGlobals<Un1, Un2, Str, Zv, Hash, ExecuteData, OpArray, File
     pub vmret: core::ffi::c_int,
     pub in_execution: bool,
     pub unclean_eval: bool,
-    pub compile_file: Option<
-        unsafe extern "C" fn(
-            *mut ZendFileHandle,
-            core::ffi::c_int,
-        ) -> *mut OpArray,
-    >,
-    pub init_compile_file: Option<
-        unsafe extern "C" fn(
-            *mut ZendFileHandle,
-            core::ffi::c_int,
-        ) -> *mut OpArray,
-    >,
-    pub compile_string: Option<
-        unsafe extern "C" fn(
-            *mut Str,
-            *const core::ffi::c_char,
-            ZendCompilePosition,
-        ) -> *mut OpArray,
-    >,
+    pub compile_file: OptExternFn2<*mut ZendFileHandle, core::ffi::c_int, *mut OpArray>,
+    pub init_compile_file: OptExternFn2<*mut ZendFileHandle, core::ffi::c_int, *mut OpArray>,
+    pub compile_string: OptExternFn3<*mut Str, *const core::ffi::c_char, ZendCompilePosition, *mut OpArray>,
     pub file_sources: Hash,
     pub oplog_arena: *mut ZendArena,
     pub oplog_list: *mut PhpdbgOplogList,
     pub oplog_cur: *mut PhpdbgOplogEntry,
     pub io: [Un1; 3],
-    pub php_stdiop_write: Option<
-        unsafe extern "C" fn(
-            *mut PhpStream,
-            *const core::ffi::c_char,
-            usize,
-        ) -> isize,
-    >,
+    pub php_stdiop_write: OptExternFn3<*mut PhpStream, *const core::ffi::c_char, usize, isize>,
     pub err_buf: Un2,
     pub req_id: u64,
     pub prompt: [*mut core::ffi::c_char; 2],
@@ -5981,13 +5640,7 @@ pub struct FpmEventS<Timeval> {
     pub fd: core::ffi::c_int,
     pub timeout: Timeval,
     pub frequency: Timeval,
-    pub callback: Option<
-        unsafe extern "C" fn(
-            *mut Self,
-            core::ffi::c_short,
-            *mut core::ffi::c_void,
-        ) -> (),
-    >,
+    pub callback: OptExternFn3<*mut Self, core::ffi::c_short, *mut core::ffi::c_void, ()>,
     pub arg: *mut core::ffi::c_void,
     pub flags: core::ffi::c_int,
     pub index: core::ffi::c_int,
@@ -6044,7 +5697,7 @@ pub struct FpmChildS<Timeval, FpmWorkerPoolS, FpmEventS, Pid, ZlogStream> {
     pub shm_slot_i: core::ffi::c_int,
     pub fd_stdout: core::ffi::c_int,
     pub fd_stderr: core::ffi::c_int,
-    pub tracer: Option<unsafe extern "C" fn(*mut Self) -> ()>,
+    pub tracer: OptExternFn1<*mut Self, ()>,
     pub slow_logged: Timeval,
     pub idle_kill: bool,
     pub postponed_free: bool,
@@ -6652,12 +6305,8 @@ pub struct ZendExtension<StartupFunc, ShutdownFunc, ActivateFunc, DeactivateFunc
     pub fcall_end_handler: FcallEndHandlerFunc,
     pub op_array_ctor: OpArrayCtorFunc,
     pub op_array_dtor: OpArrayDtorFunc,
-    pub api_no_check: Option<
-        unsafe extern "C" fn(core::ffi::c_int) -> core::ffi::c_int,
-    >,
-    pub build_id_check: Option<
-        unsafe extern "C" fn(*const core::ffi::c_char) -> core::ffi::c_int,
-    >,
+    pub api_no_check: OptExternFn1<core::ffi::c_int, core::ffi::c_int>,
+    pub build_id_check: OptExternFn1<*const core::ffi::c_char, core::ffi::c_int>,
     pub op_array_persist_calc: OpArrayPersistCalcFunc,
     pub op_array_persist: OpArrayPersistFunc,
     pub reserved5: *mut core::ffi::c_void,
@@ -6838,18 +6487,10 @@ impl Clone for PhpRandomResult {
 #[repr(C)]
 pub struct PhpRandomAlgo<Hash, PhpRandomResult> {
     pub state_size: usize,
-    pub generate: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void) -> PhpRandomResult,
-    >,
-    pub range: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void, i64, i64) -> i64,
-    >,
-    pub serialize: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void, *mut Hash) -> bool,
-    >,
-    pub unserialize: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void, *mut Hash) -> bool,
-    >,
+    pub generate: OptExternFn1<*mut core::ffi::c_void, PhpRandomResult>,
+    pub range: OptExternFn3<*mut core::ffi::c_void, i64, i64, i64>,
+    pub serialize: OptExternFn2<*mut core::ffi::c_void, *mut Hash, bool>,
+    pub unserialize: OptExternFn2<*mut core::ffi::c_void, *mut Hash, bool>,
 }
 impl<Hash: Copy, PhpRandomResult> Copy for PhpRandomAlgo<Hash, PhpRandomResult> {}
 impl<Hash: Copy, PhpRandomResult> Clone for PhpRandomAlgo<Hash, PhpRandomResult> {
@@ -7027,44 +6668,17 @@ impl<Str, DbaMode: Copy, PhpStream, DbaHandler, DbaLock: Copy> Clone for DbaInfo
 pub struct DbaHandler<Str, DbaInfo, ZendResult> {
     pub name: *const core::ffi::c_char,
     pub flags: core::ffi::c_int,
-    pub open: Option<
-        unsafe extern "C" fn(
-            *mut DbaInfo,
-            *mut *const core::ffi::c_char,
-        ) -> ZendResult,
-    >,
-    pub close: Option<unsafe extern "C" fn(*mut DbaInfo) -> ()>,
-    pub fetch: Option<
-        unsafe extern "C" fn(
-            *mut DbaInfo,
-            *mut Str,
-            core::ffi::c_int,
-        ) -> *mut Str,
-    >,
-    pub update: Option<
-        unsafe extern "C" fn(
-            *mut DbaInfo,
-            *mut Str,
-            *mut Str,
-            core::ffi::c_int,
-        ) -> ZendResult,
-    >,
-    pub exists: Option<
-        unsafe extern "C" fn(*mut DbaInfo, *mut Str) -> ZendResult,
-    >,
-    pub delete: Option<
-        unsafe extern "C" fn(*mut DbaInfo, *mut Str) -> ZendResult,
-    >,
-    pub firstkey: Option<unsafe extern "C" fn(*mut DbaInfo) -> *mut Str>,
-    pub nextkey: Option<unsafe extern "C" fn(*mut DbaInfo) -> *mut Str>,
-    pub optimize: Option<unsafe extern "C" fn(*mut DbaInfo) -> ZendResult>,
-    pub sync: Option<unsafe extern "C" fn(*mut DbaInfo) -> ZendResult>,
-    pub info: Option<
-        unsafe extern "C" fn(
-            *const Self,
-            *mut DbaInfo,
-        ) -> *mut core::ffi::c_char,
-    >,
+    pub open: OptExternFn2<*mut DbaInfo, *mut *const core::ffi::c_char, ZendResult>,
+    pub close: OptExternFn1<*mut DbaInfo, ()>,
+    pub fetch: OptExternFn3<*mut DbaInfo, *mut Str, core::ffi::c_int, *mut Str>,
+    pub update: OptExternFn4<*mut DbaInfo, *mut Str, *mut Str, core::ffi::c_int, ZendResult>,
+    pub exists: OptExternFn2<*mut DbaInfo, *mut Str, ZendResult>,
+    pub delete: OptExternFn2<*mut DbaInfo, *mut Str, ZendResult>,
+    pub firstkey: OptExternFn1<*mut DbaInfo, *mut Str>,
+    pub nextkey: OptExternFn1<*mut DbaInfo, *mut Str>,
+    pub optimize: OptExternFn1<*mut DbaInfo, ZendResult>,
+    pub sync: OptExternFn1<*mut DbaInfo, ZendResult>,
+    pub info: OptExternFn2<*const Self, *mut DbaInfo, *mut core::ffi::c_char>,
 }
 impl<Str, DbaInfo, ZendResult> Copy for DbaHandler<Str, DbaInfo, ZendResult> {}
 impl<Str, DbaInfo, ZendResult> Clone for DbaHandler<Str, DbaInfo, ZendResult> {
@@ -7177,26 +6791,10 @@ impl<Hash: Copy, Xmlnsptr: Copy> Clone for PhpDomLibxmlNsMapper<Hash, Xmlnsptr> 
 #[repr(C)]
 pub struct PhpUriParser<Un, Str, Zv, PhpUriRecompositionMode> {
     pub name: *const core::ffi::c_char,
-    pub parse: Option<
-        unsafe extern "C" fn(
-            *const core::ffi::c_char,
-            usize,
-            *const core::ffi::c_void,
-            *mut Zv,
-            bool,
-        ) -> *mut core::ffi::c_void,
-    >,
-    pub clone: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void) -> *mut core::ffi::c_void,
-    >,
-    pub to_string: Option<
-        unsafe extern "C" fn(
-            *mut core::ffi::c_void,
-            PhpUriRecompositionMode,
-            bool,
-        ) -> *mut Str,
-    >,
-    pub destroy: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub parse: OptExternFn5<*const core::ffi::c_char, usize, *const core::ffi::c_void, *mut Zv, bool, *mut core::ffi::c_void>,
+    pub clone: OptExternFn1<*mut core::ffi::c_void, *mut core::ffi::c_void>,
+    pub to_string: OptExternFn3<*mut core::ffi::c_void, PhpUriRecompositionMode, bool, *mut Str>,
+    pub destroy: OptExternFn1<*mut core::ffi::c_void, ()>,
     pub property_handler: Un,
 }
 impl<Un: Copy, Str, Zv: Copy, PhpUriRecompositionMode> Copy for PhpUriParser<Un, Str, Zv, PhpUriRecompositionMode> {}
@@ -7256,30 +6854,11 @@ impl<Un: Copy, DomObject, PhpLibxmlCacheTag: Copy, Xmldictptr: Copy, PhpDomObjMa
 /// php_dom_obj_map_handler (shared layout, round 81).
 #[repr(C)]
 pub struct PhpDomObjMapHandler<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {
-    pub length: Option<unsafe extern "C" fn(*mut DomNnodemapObject) -> i64>,
-    pub get_item: Option<
-        unsafe extern "C" fn(*mut DomNnodemapObject, i64, *mut Zv) -> (),
-    >,
-    pub get_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut DomNnodemapObject,
-            *const Str,
-            *const core::ffi::c_char,
-        ) -> Xmlnodeptr,
-    >,
-    pub has_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut DomNnodemapObject,
-            *const Str,
-            *const core::ffi::c_char,
-        ) -> bool,
-    >,
-    pub collection_named_item_iter: Option<
-        unsafe extern "C" fn(
-            *mut DomNnodemapObject,
-            *mut PhpDomObjMapCollectionIter,
-        ) -> (),
-    >,
+    pub length: OptExternFn1<*mut DomNnodemapObject, i64>,
+    pub get_item: OptExternFn3<*mut DomNnodemapObject, i64, *mut Zv, ()>,
+    pub get_ns_named_item: OptExternFn3<*mut DomNnodemapObject, *const Str, *const core::ffi::c_char, Xmlnodeptr>,
+    pub has_ns_named_item: OptExternFn3<*mut DomNnodemapObject, *const Str, *const core::ffi::c_char, bool>,
+    pub collection_named_item_iter: OptExternFn2<*mut DomNnodemapObject, *mut PhpDomObjMapCollectionIter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }
@@ -7874,62 +7453,15 @@ impl<Redissock, SmartString: Copy, Rediscmdctx: Copy> Clone for Rediscmd<Redisso
 #[repr(C)]
 pub struct PsModuleStruct<Str, ZendResult> {
     pub s_name: *const core::ffi::c_char,
-    pub s_open: Option<
-        unsafe extern "C" fn(
-            *mut *mut core::ffi::c_void,
-            *const core::ffi::c_char,
-            *const core::ffi::c_char,
-        ) -> ZendResult,
-    >,
-    pub s_close: Option<
-        unsafe extern "C" fn(*mut *mut core::ffi::c_void) -> ZendResult,
-    >,
-    pub s_read: Option<
-        unsafe extern "C" fn(
-            *mut *mut core::ffi::c_void,
-            *mut Str,
-            *mut *mut Str,
-            i64,
-        ) -> ZendResult,
-    >,
-    pub s_write: Option<
-        unsafe extern "C" fn(
-            *mut *mut core::ffi::c_void,
-            *mut Str,
-            *mut Str,
-            i64,
-        ) -> ZendResult,
-    >,
-    pub s_destroy: Option<
-        unsafe extern "C" fn(
-            *mut *mut core::ffi::c_void,
-            *mut Str,
-        ) -> ZendResult,
-    >,
-    pub s_gc: Option<
-        unsafe extern "C" fn(
-            *mut *mut core::ffi::c_void,
-            i64,
-            *mut i64,
-        ) -> i64,
-    >,
-    pub s_create_sid: Option<
-        unsafe extern "C" fn(*mut *mut core::ffi::c_void) -> *mut Str,
-    >,
-    pub s_validate_sid: Option<
-        unsafe extern "C" fn(
-            *mut *mut core::ffi::c_void,
-            *mut Str,
-        ) -> ZendResult,
-    >,
-    pub s_update_timestamp: Option<
-        unsafe extern "C" fn(
-            *mut *mut core::ffi::c_void,
-            *mut Str,
-            *mut Str,
-            i64,
-        ) -> ZendResult,
-    >,
+    pub s_open: OptExternFn3<*mut *mut core::ffi::c_void, *const core::ffi::c_char, *const core::ffi::c_char, ZendResult>,
+    pub s_close: OptExternFn1<*mut *mut core::ffi::c_void, ZendResult>,
+    pub s_read: OptExternFn4<*mut *mut core::ffi::c_void, *mut Str, *mut *mut Str, i64, ZendResult>,
+    pub s_write: OptExternFn4<*mut *mut core::ffi::c_void, *mut Str, *mut Str, i64, ZendResult>,
+    pub s_destroy: OptExternFn2<*mut *mut core::ffi::c_void, *mut Str, ZendResult>,
+    pub s_gc: OptExternFn3<*mut *mut core::ffi::c_void, i64, *mut i64, i64>,
+    pub s_create_sid: OptExternFn1<*mut *mut core::ffi::c_void, *mut Str>,
+    pub s_validate_sid: OptExternFn2<*mut *mut core::ffi::c_void, *mut Str, ZendResult>,
+    pub s_update_timestamp: OptExternFn4<*mut *mut core::ffi::c_void, *mut Str, *mut Str, i64, ZendResult>,
 }
 impl<Str, ZendResult> Copy for PsModuleStruct<Str, ZendResult> {}
 impl<Str, ZendResult> Clone for PsModuleStruct<Str, ZendResult> {
@@ -7941,13 +7473,7 @@ impl<Str, ZendResult> Clone for PsModuleStruct<Str, ZendResult> {
 /// _php_stream_filter_factory (shared layout, round 81).
 #[repr(C)]
 pub struct PhpStreamFilterFactory<Zv, PhpStreamFilter> {
-    pub create_filter: Option<
-        unsafe extern "C" fn(
-            *const core::ffi::c_char,
-            *mut Zv,
-            u8,
-        ) -> *mut PhpStreamFilter,
-    >,
+    pub create_filter: OptExternFn3<*const core::ffi::c_char, *mut Zv, u8, *mut PhpStreamFilter>,
 }
 impl<Zv: Copy, PhpStreamFilter> Copy for PhpStreamFilterFactory<Zv, PhpStreamFilter> {}
 impl<Zv: Copy, PhpStreamFilter> Clone for PhpStreamFilterFactory<Zv, PhpStreamFilter> {
@@ -8238,16 +7764,7 @@ pub struct ZendPhpScannerGlobals<ZendFileHandle, ZendStack, ZendPtrStack, ZendEn
     pub output_filter: ZendEncodingFilter,
     pub script_encoding: *const ZendEncoding,
     pub scanned_string_len: core::ffi::c_int,
-    pub on_event: Option<
-        unsafe extern "C" fn(
-            ZendPhpScannerEvent,
-            core::ffi::c_int,
-            core::ffi::c_int,
-            *const core::ffi::c_char,
-            usize,
-            *mut core::ffi::c_void,
-        ) -> (),
-    >,
+    pub on_event: OptExternFn6<ZendPhpScannerEvent, core::ffi::c_int, core::ffi::c_int, *const core::ffi::c_char, usize, *mut core::ffi::c_void, ()>,
     pub on_event_context: *mut core::ffi::c_void,
 }
 impl<ZendFileHandle, ZendStack: Copy, ZendPtrStack: Copy, ZendEncodingFilter: Copy, ZendEncoding, ZendPhpScannerEvent> Copy for ZendPhpScannerGlobals<ZendFileHandle, ZendStack, ZendPtrStack, ZendEncodingFilter, ZendEncoding, ZendPhpScannerEvent> {}
@@ -9051,19 +8568,10 @@ impl<Hash: Copy, PhpStream, ZendStack: Copy, StMysqlndDebugMethods> Clone for St
 /// st_mysqlnd_debug_methods (shared layout, round 83).
 #[repr(C)]
 pub struct StMysqlndDebugMethods<MysqlndDebug, EnumFuncStatus> {
-    pub open: Option<unsafe extern "C" fn(*mut MysqlndDebug, bool) -> EnumFuncStatus>,
+    pub open: OptExternFn2<*mut MysqlndDebug, bool, EnumFuncStatus>,
     pub set_mode:
-        Option<unsafe extern "C" fn(*mut MysqlndDebug, *const core::ffi::c_char) -> ()>,
-    pub log: Option<
-        unsafe extern "C" fn(
-            *mut MysqlndDebug,
-            core::ffi::c_uint,
-            *const core::ffi::c_char,
-            core::ffi::c_uint,
-            *const core::ffi::c_char,
-            *const core::ffi::c_char,
-        ) -> EnumFuncStatus,
-    >,
+        OptExternFn2<*mut MysqlndDebug, *const core::ffi::c_char, ()>,
+    pub log: OptExternFn6<*mut MysqlndDebug, core::ffi::c_uint, *const core::ffi::c_char, core::ffi::c_uint, *const core::ffi::c_char, *const core::ffi::c_char, EnumFuncStatus>,
     pub log_va: Option<
         unsafe extern "C" fn(
             *mut MysqlndDebug,
@@ -9075,25 +8583,10 @@ pub struct StMysqlndDebugMethods<MysqlndDebug, EnumFuncStatus> {
             ...
         ) -> EnumFuncStatus,
     >,
-    pub func_enter: Option<
-        unsafe extern "C" fn(
-            *mut MysqlndDebug,
-            core::ffi::c_uint,
-            *const core::ffi::c_char,
-            *const core::ffi::c_char,
-            core::ffi::c_uint,
-        ) -> bool,
-    >,
-    pub func_leave: Option<
-        unsafe extern "C" fn(
-            *mut MysqlndDebug,
-            core::ffi::c_uint,
-            *const core::ffi::c_char,
-            u64,
-        ) -> EnumFuncStatus,
-    >,
-    pub close: Option<unsafe extern "C" fn(*mut MysqlndDebug) -> EnumFuncStatus>,
-    pub free_handle: Option<unsafe extern "C" fn(*mut MysqlndDebug) -> EnumFuncStatus>,
+    pub func_enter: OptExternFn5<*mut MysqlndDebug, core::ffi::c_uint, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_uint, bool>,
+    pub func_leave: OptExternFn4<*mut MysqlndDebug, core::ffi::c_uint, *const core::ffi::c_char, u64, EnumFuncStatus>,
+    pub close: OptExternFn1<*mut MysqlndDebug, EnumFuncStatus>,
+    pub free_handle: OptExternFn1<*mut MysqlndDebug, EnumFuncStatus>,
 }
 impl<MysqlndDebug, EnumFuncStatus> Copy for StMysqlndDebugMethods<MysqlndDebug, EnumFuncStatus> {}
 impl<MysqlndDebug, EnumFuncStatus> Clone for StMysqlndDebugMethods<MysqlndDebug, EnumFuncStatus> {
@@ -9136,31 +8629,12 @@ pub struct PhpGlob<ZendStat, Dirent> {
     pub gl_flags: core::ffi::c_int,
     pub gl_pathv: *mut *mut core::ffi::c_char,
     pub gl_statv: *mut *mut ZendStat,
-    pub gl_errfunc: Option<
-        unsafe extern "C" fn(
-            *const core::ffi::c_char,
-            core::ffi::c_int,
-        ) -> core::ffi::c_int,
-    >,
-    pub gl_closedir: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
-    pub gl_readdir: Option<
-        unsafe extern "C" fn(*mut core::ffi::c_void) -> *mut Dirent,
-    >,
-    pub gl_opendir: Option<
-        unsafe extern "C" fn(*const core::ffi::c_char) -> *mut core::ffi::c_void,
-    >,
-    pub gl_lstat: Option<
-        unsafe extern "C" fn(
-            *const core::ffi::c_char,
-            *mut ZendStat,
-        ) -> core::ffi::c_int,
-    >,
-    pub gl_stat: Option<
-        unsafe extern "C" fn(
-            *const core::ffi::c_char,
-            *mut ZendStat,
-        ) -> core::ffi::c_int,
-    >,
+    pub gl_errfunc: OptExternFn2<*const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int>,
+    pub gl_closedir: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub gl_readdir: OptExternFn1<*mut core::ffi::c_void, *mut Dirent>,
+    pub gl_opendir: OptExternFn1<*const core::ffi::c_char, *mut core::ffi::c_void>,
+    pub gl_lstat: OptExternFn2<*const core::ffi::c_char, *mut ZendStat, core::ffi::c_int>,
+    pub gl_stat: OptExternFn2<*const core::ffi::c_char, *mut ZendStat, core::ffi::c_int>,
 }
 impl<ZendStat, Dirent> Copy for PhpGlob<ZendStat, Dirent> {}
 impl<ZendStat, Dirent> Clone for PhpGlob<ZendStat, Dirent> {
@@ -9391,16 +8865,11 @@ impl<FpmEventS> Clone for FpmEventQueueS<FpmEventS> {
 pub struct FpmEventModuleS<FpmEventQueueS, FpmEventS> {
     pub name: *const core::ffi::c_char,
     pub support_edge_trigger: core::ffi::c_int,
-    pub init: Option<unsafe extern "C" fn(core::ffi::c_int) -> core::ffi::c_int>,
-    pub clean: Option<unsafe extern "C" fn() -> core::ffi::c_int>,
-    pub wait: Option<
-        unsafe extern "C" fn(
-            *mut FpmEventQueueS,
-            core::ffi::c_ulong,
-        ) -> core::ffi::c_int,
-    >,
-    pub add: Option<unsafe extern "C" fn(*mut FpmEventS) -> core::ffi::c_int>,
-    pub remove: Option<unsafe extern "C" fn(*mut FpmEventS) -> core::ffi::c_int>,
+    pub init: OptExternFn1<core::ffi::c_int, core::ffi::c_int>,
+    pub clean: OptExternFn0<core::ffi::c_int>,
+    pub wait: OptExternFn2<*mut FpmEventQueueS, core::ffi::c_ulong, core::ffi::c_int>,
+    pub add: OptExternFn1<*mut FpmEventS, core::ffi::c_int>,
+    pub remove: OptExternFn1<*mut FpmEventS, core::ffi::c_int>,
 }
 impl<FpmEventQueueS, FpmEventS> Copy for FpmEventModuleS<FpmEventQueueS, FpmEventS> {}
 impl<FpmEventQueueS, FpmEventS> Clone for FpmEventModuleS<FpmEventQueueS, FpmEventS> {
@@ -9501,7 +8970,7 @@ pub struct PhpOutputHandler<Un, Str, PhpOutputBuffer> {
     pub size: usize,
     pub buffer: PhpOutputBuffer,
     pub opaq: *mut core::ffi::c_void,
-    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub dtor: OptExternFn1<*mut core::ffi::c_void, ()>,
     pub func: Un,
 }
 impl<Un: Copy, Str, PhpOutputBuffer: Copy> Copy for PhpOutputHandler<Un, Str, PhpOutputBuffer> {}
@@ -10095,17 +9564,8 @@ impl<Un: Copy, Sdlcontentkind: Copy> Clone for Sdlcontentmodel<Un, Sdlcontentkin
 #[repr(C)]
 pub struct Encode<Zv, Encodetype, Encodetypeptr, Xmlnodeptr> {
     pub details: Encodetype,
-    pub to_zval: Option<
-        unsafe extern "C" fn(*mut Zv, Encodetypeptr, Xmlnodeptr) -> *mut Zv,
-    >,
-    pub to_xml: Option<
-        unsafe extern "C" fn(
-            Encodetypeptr,
-            *mut Zv,
-            core::ffi::c_int,
-            Xmlnodeptr,
-        ) -> Xmlnodeptr,
-    >,
+    pub to_zval: OptExternFn3<*mut Zv, Encodetypeptr, Xmlnodeptr, *mut Zv>,
+    pub to_xml: OptExternFn4<Encodetypeptr, *mut Zv, core::ffi::c_int, Xmlnodeptr, Xmlnodeptr>,
 }
 impl<Zv: Copy, Encodetype: Copy, Encodetypeptr, Xmlnodeptr> Copy for Encode<Zv, Encodetype, Encodetypeptr, Xmlnodeptr> {}
 impl<Zv: Copy, Encodetype: Copy, Encodetypeptr, Xmlnodeptr> Clone for Encode<Zv, Encodetype, Encodetypeptr, Xmlnodeptr> {
@@ -10269,10 +9729,8 @@ impl<Un: Copy, Str, Zv: Copy, PsModule, PhpSessionStatus: Copy, PhpRandomStatusS
 #[repr(C)]
 pub struct PsSerializerStruct<Str, ZendResult> {
     pub name: *const core::ffi::c_char,
-    pub encode: Option<unsafe extern "C" fn() -> *mut Str>,
-    pub decode: Option<
-        unsafe extern "C" fn(*const core::ffi::c_char, usize) -> ZendResult,
-    >,
+    pub encode: OptExternFn0<*mut Str>,
+    pub decode: OptExternFn2<*const core::ffi::c_char, usize, ZendResult>,
 }
 impl<Str, ZendResult> Copy for PsSerializerStruct<Str, ZendResult> {}
 impl<Str, ZendResult> Clone for PsSerializerStruct<Str, ZendResult> {
@@ -10458,13 +9916,7 @@ impl<Pid: Copy, Uid: Copy> Clone for C2rustunnamed25<Pid, Uid> {
 #[repr(C)]
 pub union C2rustunnamed26<Sighandler: Copy, Siginfo> {
     pub sa_handler: Sighandler,
-    pub sa_sigaction: Option<
-        unsafe extern "C" fn(
-            core::ffi::c_int,
-            *mut Siginfo,
-            *mut core::ffi::c_void,
-        ) -> (),
-    >,
+    pub sa_sigaction: OptExternFn3<core::ffi::c_int, *mut Siginfo, *mut core::ffi::c_void, ()>,
 }
 impl<Sighandler: Copy, Siginfo> Copy for C2rustunnamed26<Sighandler, Siginfo> {}
 impl<Sighandler: Copy, Siginfo> Clone for C2rustunnamed26<Sighandler, Siginfo> {
@@ -10537,7 +9989,7 @@ impl<Str> Clone for C2rustunnamed15V2<Str> {
 /// C2RustUnnamed_16 (shared layout, round 83).
 #[repr(C)]
 pub struct C2rustunnamed16V2<EnumFuncStatus> {
-    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> EnumFuncStatus>,
+    pub plugin_shutdown: OptExternFn1<*mut core::ffi::c_void, EnumFuncStatus>,
 }
 impl<EnumFuncStatus> Copy for C2rustunnamed16V2<EnumFuncStatus> {}
 impl<EnumFuncStatus> Clone for C2rustunnamed16V2<EnumFuncStatus> {
@@ -11059,13 +10511,7 @@ impl<Pid: Copy, Uid: Copy> Clone for C2rustunnamed8<Pid, Uid> {
 #[repr(C)]
 pub union C2rustunnamed9<Sighandler: Copy, Siginfo> {
     pub sa_handler: Sighandler,
-    pub sa_sigaction: Option<
-        unsafe extern "C" fn(
-            core::ffi::c_int,
-            *mut Siginfo,
-            *mut core::ffi::c_void,
-        ) -> (),
-    >,
+    pub sa_sigaction: OptExternFn3<core::ffi::c_int, *mut Siginfo, *mut core::ffi::c_void, ()>,
 }
 impl<Sighandler: Copy, Siginfo> Copy for C2rustunnamed9<Sighandler, Siginfo> {}
 impl<Sighandler: Copy, Siginfo> Clone for C2rustunnamed9<Sighandler, Siginfo> {
@@ -11341,13 +10787,7 @@ impl<LxbCssValueNumber: Copy, LxbCssValueAngle: Copy> Clone for C2rustunnamed4V2
 #[repr(C)]
 pub union C2rustunnamed25V3<Sighandler: Copy, Siginfo> {
     pub sa_handler: Sighandler,
-    pub sa_sigaction: Option<
-        unsafe extern "C" fn(
-            core::ffi::c_int,
-            *mut Siginfo,
-            *mut core::ffi::c_void,
-        ) -> (),
-    >,
+    pub sa_sigaction: OptExternFn3<core::ffi::c_int, *mut Siginfo, *mut core::ffi::c_void, ()>,
 }
 impl<Sighandler: Copy, Siginfo> Copy for C2rustunnamed25V3<Sighandler, Siginfo> {}
 impl<Sighandler: Copy, Siginfo> Clone for C2rustunnamed25V3<Sighandler, Siginfo> {
@@ -11855,7 +11295,7 @@ impl Clone for C2rustunnamed18V6 {
 /// C2RustUnnamed_19 (shared layout, round 83).
 #[repr(C)]
 pub struct C2rustunnamed19V6<EnumFuncStatus> {
-    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> EnumFuncStatus>,
+    pub plugin_shutdown: OptExternFn1<*mut core::ffi::c_void, EnumFuncStatus>,
 }
 impl<EnumFuncStatus> Copy for C2rustunnamed19V6<EnumFuncStatus> {}
 impl<EnumFuncStatus> Clone for C2rustunnamed19V6<EnumFuncStatus> {
@@ -13607,7 +13047,7 @@ impl<Un: Copy> Clone for C2rustunnamed16V14<Un> {
 /// C2RustUnnamed_17 (shared layout, round 83).
 #[repr(C)]
 pub struct C2rustunnamed17V14<EnumFuncStatus> {
-    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> EnumFuncStatus>,
+    pub plugin_shutdown: OptExternFn1<*mut core::ffi::c_void, EnumFuncStatus>,
 }
 impl<EnumFuncStatus> Copy for C2rustunnamed17V14<EnumFuncStatus> {}
 impl<EnumFuncStatus> Clone for C2rustunnamed17V14<EnumFuncStatus> {
@@ -14099,8 +13539,8 @@ impl<Generator> Clone for C2rustunnamed22V16<Generator> {
 /// st_mnd_error_info_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndErrorInfoXetters<StMysqlndErrorInfoMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndErrorInfoMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndErrorInfoMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndErrorInfoMethods>,
+    pub set: OptExternFn1<*mut StMysqlndErrorInfoMethods, ()>,
 }
 impl<StMysqlndErrorInfoMethods> Copy for StMndErrorInfoXetters<StMysqlndErrorInfoMethods> {}
 impl<StMysqlndErrorInfoMethods> Clone for StMndErrorInfoXetters<StMysqlndErrorInfoMethods> {
@@ -14135,8 +13575,8 @@ impl<StMndObjectFactoryXetters: Copy, StMndConnectionXetters: Copy, StMndConnect
 /// st_mnd_command_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndCommandXetters<StMysqlndCommandMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndCommandMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndCommandMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndCommandMethods>,
+    pub set: OptExternFn1<*mut StMysqlndCommandMethods, ()>,
 }
 impl<StMysqlndCommandMethods> Copy for StMndCommandXetters<StMysqlndCommandMethods> {}
 impl<StMysqlndCommandMethods> Clone for StMndCommandXetters<StMysqlndCommandMethods> {
@@ -14148,8 +13588,8 @@ impl<StMysqlndCommandMethods> Clone for StMndCommandXetters<StMysqlndCommandMeth
 /// st_mnd_vio_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndVioXetters<StMysqlndVioMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndVioMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndVioMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndVioMethods>,
+    pub set: OptExternFn1<*mut StMysqlndVioMethods, ()>,
 }
 impl<StMysqlndVioMethods> Copy for StMndVioXetters<StMysqlndVioMethods> {}
 impl<StMysqlndVioMethods> Clone for StMndVioXetters<StMysqlndVioMethods> {
@@ -14161,9 +13601,9 @@ impl<StMysqlndVioMethods> Clone for StMndVioXetters<StMysqlndVioMethods> {
 /// st_mnd_pfc_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndPfcXetters<StMysqlndProtocolPacketFrameCodecMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndProtocolPacketFrameCodecMethods>,
+    pub get: OptExternFn0<*mut StMysqlndProtocolPacketFrameCodecMethods>,
     pub set:
-        Option<unsafe extern "C" fn(*mut StMysqlndProtocolPacketFrameCodecMethods) -> ()>,
+        OptExternFn1<*mut StMysqlndProtocolPacketFrameCodecMethods, ()>,
 }
 impl<StMysqlndProtocolPacketFrameCodecMethods> Copy for StMndPfcXetters<StMysqlndProtocolPacketFrameCodecMethods> {}
 impl<StMysqlndProtocolPacketFrameCodecMethods> Clone for StMndPfcXetters<StMysqlndProtocolPacketFrameCodecMethods> {
@@ -14176,10 +13616,8 @@ impl<StMysqlndProtocolPacketFrameCodecMethods> Clone for StMndPfcXetters<StMysql
 #[repr(C)]
 pub struct StMndProtocolXetters<StMysqlndProtocolPayloadDecoderFactoryMethods> {
     pub get:
-        Option<unsafe extern "C" fn() -> *mut StMysqlndProtocolPayloadDecoderFactoryMethods>,
-    pub set: Option<
-        unsafe extern "C" fn(*mut StMysqlndProtocolPayloadDecoderFactoryMethods) -> (),
-    >,
+        OptExternFn0<*mut StMysqlndProtocolPayloadDecoderFactoryMethods>,
+    pub set: OptExternFn1<*mut StMysqlndProtocolPayloadDecoderFactoryMethods, ()>,
 }
 impl<StMysqlndProtocolPayloadDecoderFactoryMethods> Copy for StMndProtocolXetters<StMysqlndProtocolPayloadDecoderFactoryMethods> {}
 impl<StMysqlndProtocolPayloadDecoderFactoryMethods> Clone for StMndProtocolXetters<StMysqlndProtocolPayloadDecoderFactoryMethods> {
@@ -14191,8 +13629,8 @@ impl<StMysqlndProtocolPayloadDecoderFactoryMethods> Clone for StMndProtocolXette
 /// st_mnd_stmt_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndStmtXetters<StMysqlndStmtMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndStmtMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndStmtMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndStmtMethods>,
+    pub set: OptExternFn1<*mut StMysqlndStmtMethods, ()>,
 }
 impl<StMysqlndStmtMethods> Copy for StMndStmtXetters<StMysqlndStmtMethods> {}
 impl<StMysqlndStmtMethods> Clone for StMndStmtXetters<StMysqlndStmtMethods> {
@@ -14204,8 +13642,8 @@ impl<StMysqlndStmtMethods> Clone for StMndStmtXetters<StMysqlndStmtMethods> {
 /// st_mnd_buffered_result_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndBufferedResultXetters<StMysqlndResultBufferedMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndResultBufferedMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndResultBufferedMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndResultBufferedMethods>,
+    pub set: OptExternFn1<*mut StMysqlndResultBufferedMethods, ()>,
 }
 impl<StMysqlndResultBufferedMethods> Copy for StMndBufferedResultXetters<StMysqlndResultBufferedMethods> {}
 impl<StMysqlndResultBufferedMethods> Clone for StMndBufferedResultXetters<StMysqlndResultBufferedMethods> {
@@ -14217,8 +13655,8 @@ impl<StMysqlndResultBufferedMethods> Clone for StMndBufferedResultXetters<StMysq
 /// st_mnd_unbuffered_result_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndUnbufferedResultXetters<StMysqlndResultUnbufferedMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndResultUnbufferedMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndResultUnbufferedMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndResultUnbufferedMethods>,
+    pub set: OptExternFn1<*mut StMysqlndResultUnbufferedMethods, ()>,
 }
 impl<StMysqlndResultUnbufferedMethods> Copy for StMndUnbufferedResultXetters<StMysqlndResultUnbufferedMethods> {}
 impl<StMysqlndResultUnbufferedMethods> Clone for StMndUnbufferedResultXetters<StMysqlndResultUnbufferedMethods> {
@@ -14230,8 +13668,8 @@ impl<StMysqlndResultUnbufferedMethods> Clone for StMndUnbufferedResultXetters<St
 /// st_mnd_result_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndResultXetters<StMysqlndResMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndResMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndResMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndResMethods>,
+    pub set: OptExternFn1<*mut StMysqlndResMethods, ()>,
 }
 impl<StMysqlndResMethods> Copy for StMndResultXetters<StMysqlndResMethods> {}
 impl<StMysqlndResMethods> Clone for StMndResultXetters<StMysqlndResMethods> {
@@ -14243,8 +13681,8 @@ impl<StMysqlndResMethods> Clone for StMndResultXetters<StMysqlndResMethods> {
 /// st_mnd_connection_data_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndConnectionDataXetters<StMysqlndConnDataMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndConnDataMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndConnDataMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndConnDataMethods>,
+    pub set: OptExternFn1<*mut StMysqlndConnDataMethods, ()>,
 }
 impl<StMysqlndConnDataMethods> Copy for StMndConnectionDataXetters<StMysqlndConnDataMethods> {}
 impl<StMysqlndConnDataMethods> Clone for StMndConnectionDataXetters<StMysqlndConnDataMethods> {
@@ -14256,8 +13694,8 @@ impl<StMysqlndConnDataMethods> Clone for StMndConnectionDataXetters<StMysqlndCon
 /// st_mnd_connection_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndConnectionXetters<StMysqlndConnMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndConnMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndConnMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndConnMethods>,
+    pub set: OptExternFn1<*mut StMysqlndConnMethods, ()>,
 }
 impl<StMysqlndConnMethods> Copy for StMndConnectionXetters<StMysqlndConnMethods> {}
 impl<StMysqlndConnMethods> Clone for StMndConnectionXetters<StMysqlndConnMethods> {
@@ -14269,8 +13707,8 @@ impl<StMysqlndConnMethods> Clone for StMndConnectionXetters<StMysqlndConnMethods
 /// st_mnd_object_factory_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndObjectFactoryXetters<StMysqlndObjectFactoryMethods> {
-    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndObjectFactoryMethods>,
-    pub set: Option<unsafe extern "C" fn(*mut StMysqlndObjectFactoryMethods) -> ()>,
+    pub get: OptExternFn0<*mut StMysqlndObjectFactoryMethods>,
+    pub set: OptExternFn1<*mut StMysqlndObjectFactoryMethods, ()>,
 }
 impl<StMysqlndObjectFactoryMethods> Copy for StMndObjectFactoryXetters<StMysqlndObjectFactoryMethods> {}
 impl<StMysqlndObjectFactoryMethods> Clone for StMndObjectFactoryXetters<StMysqlndObjectFactoryMethods> {
@@ -15093,8 +14531,8 @@ impl<PharArchiveData, PhpStream, ZendOff: Copy, PharEntryInfo> Clone for PharEnt
 pub struct MysqliPropertyEntry<Zv, MysqliObject, ZendResult> {
     pub pname: *const core::ffi::c_char,
     pub pname_length: usize,
-    pub r_func: Option<unsafe extern "C" fn(*mut MysqliObject, *mut Zv, bool) -> ZendResult>,
-    pub w_func: Option<unsafe extern "C" fn(*mut MysqliObject, *mut Zv) -> ZendResult>,
+    pub r_func: OptExternFn3<*mut MysqliObject, *mut Zv, bool, ZendResult>,
+    pub w_func: OptExternFn2<*mut MysqliObject, *mut Zv, ZendResult>,
 }
 impl<Zv: Copy, MysqliObject, ZendResult> Copy for MysqliPropertyEntry<Zv, MysqliObject, ZendResult> {}
 impl<Zv: Copy, MysqliObject, ZendResult> Clone for MysqliPropertyEntry<Zv, MysqliObject, ZendResult> {
@@ -15107,7 +14545,7 @@ impl<Zv: Copy, MysqliObject, ZendResult> Clone for MysqliPropertyEntry<Zv, Mysql
 #[repr(C)]
 pub struct StMysqlndReverseApi<Zv, ZendModuleEntry, Mysqlnd> {
     pub module: *mut ZendModuleEntry,
-    pub conversion_cb: Option<unsafe extern "C" fn(*mut Zv) -> *mut Mysqlnd>,
+    pub conversion_cb: OptExternFn1<*mut Zv, *mut Mysqlnd>,
 }
 impl<Zv: Copy, ZendModuleEntry, Mysqlnd> Copy for StMysqlndReverseApi<Zv, ZendModuleEntry, Mysqlnd> {}
 impl<Zv: Copy, ZendModuleEntry, Mysqlnd> Clone for StMysqlndReverseApi<Zv, ZendModuleEntry, Mysqlnd> {
@@ -15212,7 +14650,7 @@ impl<MbflEncoding> Clone for MbflString<MbflEncoding> {
 pub struct ZendSharedMemoryHandlers<CreateSegments, DetachSegment> {
     pub create_segments: CreateSegments,
     pub detach_segment: DetachSegment,
-    pub segment_type_size: Option<unsafe extern "C" fn() -> usize>,
+    pub segment_type_size: OptExternFn0<usize>,
 }
 impl<CreateSegments: Copy, DetachSegment: Copy> Copy for ZendSharedMemoryHandlers<CreateSegments, DetachSegment> {}
 impl<CreateSegments: Copy, DetachSegment: Copy> Clone for ZendSharedMemoryHandlers<CreateSegments, DetachSegment> {
@@ -15366,13 +14804,7 @@ impl<YyState, YysymbolKind: Copy> Clone for Yypcontext<YyState, YysymbolKind> {
 pub struct ZendInternalAttribute<Str, ZendClassEntry, ZendAttribute> {
     pub ce: *mut ZendClassEntry,
     pub flags: u32,
-    pub validator: Option<
-        unsafe extern "C" fn(
-            *mut ZendAttribute,
-            u32,
-            *mut ZendClassEntry,
-        ) -> *mut Str,
-    >,
+    pub validator: OptExternFn3<*mut ZendAttribute, u32, *mut ZendClassEntry, *mut Str>,
 }
 impl<Str, ZendClassEntry, ZendAttribute> Copy for ZendInternalAttribute<Str, ZendClassEntry, ZendAttribute> {}
 impl<Str, ZendClassEntry, ZendAttribute> Clone for ZendInternalAttribute<Str, ZendClassEntry, ZendAttribute> {
@@ -15477,16 +14909,7 @@ pub struct ZendLexState<Str, ZendStack, ZendPtrStack, ZendFileHandle, ZendEncodi
     pub input_filter: ZendEncodingFilter,
     pub output_filter: ZendEncodingFilter,
     pub script_encoding: *const ZendEncoding,
-    pub on_event: Option<
-        unsafe extern "C" fn(
-            ZendPhpScannerEvent,
-            core::ffi::c_int,
-            core::ffi::c_int,
-            *const core::ffi::c_char,
-            usize,
-            *mut core::ffi::c_void,
-        ) -> (),
-    >,
+    pub on_event: OptExternFn6<ZendPhpScannerEvent, core::ffi::c_int, core::ffi::c_int, *const core::ffi::c_char, usize, *mut core::ffi::c_void, ()>,
     pub on_event_context: *mut core::ffi::c_void,
     pub ast: *mut ZendAst,
     pub ast_arena: *mut ZendArena,
@@ -15559,16 +14982,11 @@ pub struct ZendZendTestGlobals<Str, Hash, ZendArray, ZendMmHeap, ZendTestFiber> 
     pub not_empty_str_test: *mut Str,
     pub zend_mm_custom_handlers_enabled: core::ffi::c_int,
     pub original_heap: *mut ZendMmHeap,
-    pub custom_malloc: Option<unsafe extern "C" fn(usize) -> *mut core::ffi::c_void>,
-    pub custom_free: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
-    pub custom_realloc: Option<
-        unsafe extern "C" fn(
-            *mut core::ffi::c_void,
-            usize,
-        ) -> *mut core::ffi::c_void,
-    >,
-    pub custom_gc: Option<unsafe extern "C" fn() -> usize>,
-    pub custom_shutdown: Option<unsafe extern "C" fn(bool, bool) -> ()>,
+    pub custom_malloc: OptExternFn1<usize, *mut core::ffi::c_void>,
+    pub custom_free: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub custom_realloc: OptExternFn2<*mut core::ffi::c_void, usize, *mut core::ffi::c_void>,
+    pub custom_gc: OptExternFn0<usize>,
+    pub custom_shutdown: OptExternFn2<bool, bool, ()>,
     pub observed_heap: *mut ZendMmHeap,
 }
 impl<Str, Hash: Copy, ZendArray, ZendMmHeap, ZendTestFiber> Copy for ZendZendTestGlobals<Str, Hash, ZendArray, ZendMmHeap, ZendTestFiber> {}
@@ -15942,31 +15360,15 @@ impl Clone for LhConfValueDummy {
 #[repr(C)]
 pub struct ConfMethodSt<ConfMethod, Conf, Bio> {
     pub name: *const core::ffi::c_char,
-    pub create: Option<unsafe extern "C" fn(*mut Self) -> *mut Conf>,
-    pub init: Option<unsafe extern "C" fn(*mut Conf) -> core::ffi::c_int>,
-    pub destroy: Option<unsafe extern "C" fn(*mut Conf) -> core::ffi::c_int>,
-    pub destroy_data: Option<unsafe extern "C" fn(*mut Conf) -> core::ffi::c_int>,
-    pub load_bio: Option<
-        unsafe extern "C" fn(
-            *mut Conf,
-            *mut Bio,
-            *mut core::ffi::c_long,
-        ) -> core::ffi::c_int,
-    >,
-    pub dump: Option<unsafe extern "C" fn(*const Conf, *mut Bio) -> core::ffi::c_int>,
-    pub is_number: Option<
-        unsafe extern "C" fn(*const Conf, core::ffi::c_char) -> core::ffi::c_int,
-    >,
-    pub to_int: Option<
-        unsafe extern "C" fn(*const Conf, core::ffi::c_char) -> core::ffi::c_int,
-    >,
-    pub load: Option<
-        unsafe extern "C" fn(
-            *mut Conf,
-            *const core::ffi::c_char,
-            *mut core::ffi::c_long,
-        ) -> core::ffi::c_int,
-    >,
+    pub create: OptExternFn1<*mut Self, *mut Conf>,
+    pub init: OptExternFn1<*mut Conf, core::ffi::c_int>,
+    pub destroy: OptExternFn1<*mut Conf, core::ffi::c_int>,
+    pub destroy_data: OptExternFn1<*mut Conf, core::ffi::c_int>,
+    pub load_bio: OptExternFn3<*mut Conf, *mut Bio, *mut core::ffi::c_long, core::ffi::c_int>,
+    pub dump: OptExternFn2<*const Conf, *mut Bio, core::ffi::c_int>,
+    pub is_number: OptExternFn2<*const Conf, core::ffi::c_char, core::ffi::c_int>,
+    pub to_int: OptExternFn2<*const Conf, core::ffi::c_char, core::ffi::c_int>,
+    pub load: OptExternFn3<*mut Conf, *const core::ffi::c_char, *mut core::ffi::c_long, core::ffi::c_int>,
 }
 impl<ConfMethod, Conf, Bio> Copy for ConfMethodSt<ConfMethod, Conf, Bio> {}
 impl<ConfMethod, Conf, Bio> Clone for ConfMethodSt<ConfMethod, Conf, Bio> {
@@ -16676,14 +16078,7 @@ impl<Hash: Copy, Generator> Clone for C2rustunnamed18V17<Hash, Generator> {
 pub struct C2rustunnamed19V17<MagicSet, MagicEntry> {
     pub name: *const core::ffi::c_char,
     pub len: usize,
-    pub fun: Option<
-        unsafe extern "C" fn(
-            *mut MagicSet,
-            *mut MagicEntry,
-            *const core::ffi::c_char,
-            usize,
-        ) -> core::ffi::c_int,
-    >,
+    pub fun: OptExternFn4<*mut MagicSet, *mut MagicEntry, *const core::ffi::c_char, usize, core::ffi::c_int>,
 }
 impl<MagicSet, MagicEntry> Copy for C2rustunnamed19V17<MagicSet, MagicEntry> {}
 impl<MagicSet, MagicEntry> Clone for C2rustunnamed19V17<MagicSet, MagicEntry> {
@@ -17051,19 +16446,8 @@ impl Clone for ZendDomGlobals {
 /// dom_html5_serialize_context (shared layout, round 83).
 #[repr(C)]
 pub struct DomHtml5SerializeContext<ZendResult, PhpDomPrivateData> {
-    pub write_string: Option<
-        unsafe extern "C" fn(
-            *mut core::ffi::c_void,
-            *const core::ffi::c_char,
-        ) -> ZendResult,
-    >,
-    pub write_string_len: Option<
-        unsafe extern "C" fn(
-            *mut core::ffi::c_void,
-            *const core::ffi::c_char,
-            usize,
-        ) -> ZendResult,
-    >,
+    pub write_string: OptExternFn2<*mut core::ffi::c_void, *const core::ffi::c_char, ZendResult>,
+    pub write_string_len: OptExternFn3<*mut core::ffi::c_void, *const core::ffi::c_char, usize, ZendResult>,
     pub application_data: *mut core::ffi::c_void,
     pub private_data: *mut PhpDomPrivateData,
 }
@@ -17983,30 +17367,11 @@ impl<Str, Hash: Copy, Redissocktype: Copy, PhpStream, Redisbackoff: Copy, RedisS
 /// php_dom_obj_map_handler (shared layout, round 83).
 #[repr(C)]
 pub struct PhpDomObjMapHandlerV2<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {
-    pub length: Option<unsafe extern "C" fn(*mut DomNnodemapObject) -> i64>,
-    pub get_item: Option<
-        unsafe extern "C" fn(*mut DomNnodemapObject, i64, *mut Zv) -> (),
-    >,
-    pub get_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut DomNnodemapObject,
-            *const Str,
-            *const core::ffi::c_char,
-        ) -> Xmlnodeptr,
-    >,
-    pub has_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut DomNnodemapObject,
-            *const Str,
-            *const core::ffi::c_char,
-        ) -> bool,
-    >,
-    pub collection_named_item_iter: Option<
-        unsafe extern "C" fn(
-            *mut DomNnodemapObject,
-            *mut PhpDomObjMapCollectionIter,
-        ) -> (),
-    >,
+    pub length: OptExternFn1<*mut DomNnodemapObject, i64>,
+    pub get_item: OptExternFn3<*mut DomNnodemapObject, i64, *mut Zv, ()>,
+    pub get_ns_named_item: OptExternFn3<*mut DomNnodemapObject, *const Str, *const core::ffi::c_char, Xmlnodeptr>,
+    pub has_ns_named_item: OptExternFn3<*mut DomNnodemapObject, *const Str, *const core::ffi::c_char, bool>,
+    pub collection_named_item_iter: OptExternFn2<*mut DomNnodemapObject, *mut PhpDomObjMapCollectionIter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }
@@ -18048,7 +17413,7 @@ impl Clone for PhpOutputBufferV2 {
 /// C2RustUnnamed_15 (shared layout, round 83).
 #[repr(C)]
 pub struct C2rustunnamed15V18<EnumFuncStatus> {
-    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> EnumFuncStatus>,
+    pub plugin_shutdown: OptExternFn1<*mut core::ffi::c_void, EnumFuncStatus>,
 }
 impl<EnumFuncStatus> Copy for C2rustunnamed15V18<EnumFuncStatus> {}
 impl<EnumFuncStatus> Clone for C2rustunnamed15V18<EnumFuncStatus> {
@@ -18535,30 +17900,11 @@ impl Clone for C2rustunnamed17V20 {
 /// php_dom_obj_map_handler (shared layout, round 83).
 #[repr(C)]
 pub struct PhpDomObjMapHandlerV3<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {
-    pub length: Option<unsafe extern "C" fn(*mut DomNnodemapObject) -> i64>,
-    pub get_item: Option<
-        unsafe extern "C" fn(*mut DomNnodemapObject, i64, *mut Zv) -> (),
-    >,
-    pub get_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut DomNnodemapObject,
-            *const Str,
-            *const core::ffi::c_char,
-        ) -> Xmlnodeptr,
-    >,
-    pub has_ns_named_item: Option<
-        unsafe extern "C" fn(
-            *mut DomNnodemapObject,
-            *const Str,
-            *const core::ffi::c_char,
-        ) -> bool,
-    >,
-    pub collection_named_item_iter: Option<
-        unsafe extern "C" fn(
-            *mut DomNnodemapObject,
-            *mut PhpDomObjMapCollectionIter,
-        ) -> (),
-    >,
+    pub length: OptExternFn1<*mut DomNnodemapObject, i64>,
+    pub get_item: OptExternFn3<*mut DomNnodemapObject, i64, *mut Zv, ()>,
+    pub get_ns_named_item: OptExternFn3<*mut DomNnodemapObject, *const Str, *const core::ffi::c_char, Xmlnodeptr>,
+    pub has_ns_named_item: OptExternFn3<*mut DomNnodemapObject, *const Str, *const core::ffi::c_char, bool>,
+    pub collection_named_item_iter: OptExternFn2<*mut DomNnodemapObject, *mut PhpDomObjMapCollectionIter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }
@@ -18673,7 +18019,7 @@ pub struct ZendClassEntryV2<Str, ZendFunctionEntry> {
     pub default_object_handlers: *const core::ffi::c_void,
     pub _pad2: [u8; 384 - 368],
     pub create_object:
-        Option<unsafe extern "C" fn(*mut Self) -> *mut core::ffi::c_void>,
+        OptExternFn1<*mut Self, *mut core::ffi::c_void>,
     pub _pad3: [u8; 504 - 392],
     pub builtin_functions: *const ZendFunctionEntry,
     pub _pad4: [u8; 8],
@@ -18777,17 +18123,9 @@ impl<Zv: Copy, ZendRefcounted, Bucket> Clone for C2rustunnamed35V5<Zv, ZendRefco
 #[repr(C)]
 pub struct C2rustunnamed15V21<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> {
     pub visit_instr:
-        Option<unsafe extern "C" fn(*mut ScdfCtx, *mut ZendOp, *mut ZendSsaOp) -> ()>,
-    pub visit_phi: Option<unsafe extern "C" fn(*mut ScdfCtx, *mut ZendSsaPhi) -> ()>,
-    pub mark_feasible_successors: Option<
-        unsafe extern "C" fn(
-            *mut ScdfCtx,
-            core::ffi::c_int,
-            *mut ZendBasicBlock,
-            *mut ZendOp,
-            *mut ZendSsaOp,
-        ) -> (),
-    >,
+        OptExternFn3<*mut ScdfCtx, *mut ZendOp, *mut ZendSsaOp, ()>,
+    pub visit_phi: OptExternFn2<*mut ScdfCtx, *mut ZendSsaPhi, ()>,
+    pub mark_feasible_successors: OptExternFn5<*mut ScdfCtx, core::ffi::c_int, *mut ZendBasicBlock, *mut ZendOp, *mut ZendSsaOp, ()>,
 }
 impl<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> Copy for C2rustunnamed15V21<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> {}
 impl<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> Clone for C2rustunnamed15V21<ScdfCtx, ZendOp, ZendSsaOp, ZendSsaPhi, ZendBasicBlock> {
@@ -19064,25 +18402,11 @@ impl<Str, Hash: Copy> Clone for C2rustunnamed19V22<Str, Hash> {
 #[repr(C)]
 pub struct C2rustunnamed1V14<MysqlndCharset> {
     pub find_charset_by_nr:
-        Option<unsafe extern "C" fn(core::ffi::c_uint) -> *const MysqlndCharset>,
+        OptExternFn1<core::ffi::c_uint, *const MysqlndCharset>,
     pub find_charset_by_name:
-        Option<unsafe extern "C" fn(*const core::ffi::c_char) -> *const MysqlndCharset>,
-    pub escape_quotes: Option<
-        unsafe extern "C" fn(
-            *const MysqlndCharset,
-            *mut core::ffi::c_char,
-            *const core::ffi::c_char,
-            usize,
-        ) -> u64,
-    >,
-    pub escape_slashes: Option<
-        unsafe extern "C" fn(
-            *const MysqlndCharset,
-            *mut core::ffi::c_char,
-            *const core::ffi::c_char,
-            usize,
-        ) -> u64,
-    >,
+        OptExternFn1<*const core::ffi::c_char, *const MysqlndCharset>,
+    pub escape_quotes: OptExternFn4<*const MysqlndCharset, *mut core::ffi::c_char, *const core::ffi::c_char, usize, u64>,
+    pub escape_slashes: OptExternFn4<*const MysqlndCharset, *mut core::ffi::c_char, *const core::ffi::c_char, usize, u64>,
 }
 impl<MysqlndCharset> Copy for C2rustunnamed1V14<MysqlndCharset> {}
 impl<MysqlndCharset> Clone for C2rustunnamed1V14<MysqlndCharset> {
@@ -19251,13 +18575,7 @@ impl Clone for C2rustunnamed25V11 {
 #[repr(C)]
 pub union C2rustunnamed27V7<Sighandler: Copy, Siginfo> {
     pub sa_handler: Sighandler,
-    pub sa_sigaction: Option<
-        unsafe extern "C" fn(
-            core::ffi::c_int,
-            *mut Siginfo,
-            *mut core::ffi::c_void,
-        ) -> (),
-    >,
+    pub sa_sigaction: OptExternFn3<core::ffi::c_int, *mut Siginfo, *mut core::ffi::c_void, ()>,
 }
 impl<Sighandler: Copy, Siginfo> Copy for C2rustunnamed27V7<Sighandler, Siginfo> {}
 impl<Sighandler: Copy, Siginfo> Clone for C2rustunnamed27V7<Sighandler, Siginfo> {
@@ -20573,7 +19891,7 @@ impl<Str, PhpStream, Sockaddr, Socklen: Copy> Clone for C2rustunnamed16V36<Str, 
 #[repr(C)]
 pub struct C2rustunnamed17V35<MysqlndDebug> {
     pub trace_instance_init:
-        Option<unsafe extern "C" fn(*mut *const core::ffi::c_char) -> *mut MysqlndDebug>,
+        OptExternFn1<*mut *const core::ffi::c_char, *mut MysqlndDebug>,
 }
 impl<MysqlndDebug> Copy for C2rustunnamed17V35<MysqlndDebug> {}
 impl<MysqlndDebug> Clone for C2rustunnamed17V35<MysqlndDebug> {
@@ -20653,7 +19971,7 @@ impl<Str, PhpStream, ZendFunction, PhpStreamDirent: Copy> Clone for C2rustunname
 /// C2RustUnnamed (shared layout, round 83).
 #[repr(C)]
 pub struct C2rustunnamedV12<EnumFuncStatus> {
-    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> EnumFuncStatus>,
+    pub plugin_shutdown: OptExternFn1<*mut core::ffi::c_void, EnumFuncStatus>,
 }
 impl<EnumFuncStatus> Copy for C2rustunnamedV12<EnumFuncStatus> {}
 impl<EnumFuncStatus> Clone for C2rustunnamedV12<EnumFuncStatus> {
@@ -21448,16 +20766,11 @@ impl<Str> Clone for C2rustunnamed16V50<Str> {
 /// C2RustUnnamed_17 (shared layout, round 83).
 #[repr(C)]
 pub struct C2rustunnamed17V49 {
-    pub _malloc: Option<unsafe extern "C" fn(usize) -> *mut core::ffi::c_void>,
-    pub _free: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
-    pub _realloc: Option<
-        unsafe extern "C" fn(
-            *mut core::ffi::c_void,
-            usize,
-        ) -> *mut core::ffi::c_void,
-    >,
-    pub _gc: Option<unsafe extern "C" fn() -> usize>,
-    pub _shutdown: Option<unsafe extern "C" fn(bool, bool) -> ()>,
+    pub _malloc: OptExternFn1<usize, *mut core::ffi::c_void>,
+    pub _free: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub _realloc: OptExternFn2<*mut core::ffi::c_void, usize, *mut core::ffi::c_void>,
+    pub _gc: OptExternFn0<usize>,
+    pub _shutdown: OptExternFn2<bool, bool, ()>,
 }
 impl Copy for C2rustunnamed17V49 {}
 impl Clone for C2rustunnamed17V49 {
@@ -22081,7 +21394,7 @@ pub struct NominalArray {
     pub nTableSize: u32,
     pub nInternalPointer: u32,
     pub nNextFreeElement: i64,
-    pub pDestructor: Option<unsafe extern "C" fn(*mut NominalZval)>,
+    pub pDestructor: OptExternFn1<*mut NominalZval, ()>,
 }
 /// zend_object, nominal form.
 #[derive(Copy, Clone)]
@@ -22136,8 +21449,8 @@ pub type NominalOp = ZendOp<*const core::ffi::c_void, ZnodeOp>;
 pub type NominalExecuteData =
     ZendExecuteData<NominalOp, NominalZval, NominalFunction, NominalArray>;
 pub type NominalZifHandler =
-    Option<unsafe extern "C" fn(*mut NominalExecuteData, *mut NominalZval)>;
-pub type NominalDtorFunc = Option<unsafe extern "C" fn(*mut NominalZval)>;
+    OptExternFn2<*mut NominalExecuteData, *mut NominalZval, ()>;
+pub type NominalDtorFunc = OptExternFn1<*mut NominalZval, ()>;
 pub type NominalFunctionCommon = ZendFunctionCommon<
     ZendString, NominalClassEntry, NominalFunction, NominalArgInfo,
     NominalArray, NominalPropertyInfo,
@@ -22200,32 +21513,11 @@ pub struct NominalClassEntry {
     pub iterator_funcs_ptr: *mut NominalClassIteratorFuncs,
     pub arrayaccess_funcs_ptr: *mut NominalClassArrayAccessFuncs,
     pub c2rust_unnamed_0: NominalClassCreateObject,
-    pub get_iterator: Option<
-        unsafe extern "C" fn(
-            *mut Self,
-            *mut NominalZval,
-            core::ffi::c_int,
-        ) -> *mut NominalObjectIterator,
-    >,
+    pub get_iterator: OptExternFn3<*mut Self, *mut NominalZval, core::ffi::c_int, *mut NominalObjectIterator>,
     pub get_static_method:
-        Option<unsafe extern "C" fn(*mut Self, *mut ZendString) -> *mut NominalFunction>,
-    pub serialize: Option<
-        unsafe extern "C" fn(
-            *mut NominalZval,
-            *mut *mut core::ffi::c_uchar,
-            *mut usize,
-            *mut ZendSerializeData,
-        ) -> core::ffi::c_int,
-    >,
-    pub unserialize: Option<
-        unsafe extern "C" fn(
-            *mut NominalZval,
-            *mut Self,
-            *const core::ffi::c_uchar,
-            usize,
-            *mut ZendUnserializeData,
-        ) -> core::ffi::c_int,
-    >,
+        OptExternFn2<*mut Self, *mut ZendString, *mut NominalFunction>,
+    pub serialize: OptExternFn4<*mut NominalZval, *mut *mut core::ffi::c_uchar, *mut usize, *mut ZendSerializeData, core::ffi::c_int>,
+    pub unserialize: OptExternFn5<*mut NominalZval, *mut Self, *const core::ffi::c_uchar, usize, *mut ZendUnserializeData, core::ffi::c_int>,
     pub num_interfaces: u32,
     pub num_traits: u32,
     pub num_hooked_props: u32,
@@ -22253,43 +21545,15 @@ pub union NominalFunction {
 }
 
 pub type NominalObjectFreeObj =
-    Option<unsafe extern "C" fn(*mut NominalObject)>;
+    OptExternFn1<*mut NominalObject, ()>;
 pub type NominalObjectDtorObj =
-    Option<unsafe extern "C" fn(*mut NominalObject)>;
+    OptExternFn1<*mut NominalObject, ()>;
 pub type NominalObjectCloneObj =
-    Option<unsafe extern "C" fn(*mut NominalObject) -> *mut NominalObject>;
-pub type NominalObjectCloneObjWith = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *const NominalClassEntry,
-        *const NominalArray,
-    ) -> *mut NominalObject,
->;
-pub type NominalObjectReadProperty = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut ZendString,
-        core::ffi::c_int,
-        *mut *mut core::ffi::c_void,
-        *mut NominalZval,
-    ) -> *mut NominalZval,
->;
-pub type NominalObjectWriteProperty = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut ZendString,
-        *mut NominalZval,
-        *mut *mut core::ffi::c_void,
-    ) -> *mut NominalZval,
->;
-pub type NominalObjectReadDimension = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut NominalZval,
-        core::ffi::c_int,
-        *mut NominalZval,
-    ) -> *mut NominalZval,
->;
+    OptExternFn1<*mut NominalObject, *mut NominalObject>;
+pub type NominalObjectCloneObjWith = OptExternFn3<*mut NominalObject, *const NominalClassEntry, *const NominalArray, *mut NominalObject>;
+pub type NominalObjectReadProperty = OptExternFn5<*mut NominalObject, *mut ZendString, core::ffi::c_int, *mut *mut core::ffi::c_void, *mut NominalZval, *mut NominalZval>;
+pub type NominalObjectWriteProperty = OptExternFn4<*mut NominalObject, *mut ZendString, *mut NominalZval, *mut *mut core::ffi::c_void, *mut NominalZval>;
+pub type NominalObjectReadDimension = OptExternFn4<*mut NominalObject, *mut NominalZval, core::ffi::c_int, *mut NominalZval, *mut NominalZval>;
 pub type NominalObjectWriteDimension = Option<
     unsafe extern "C" fn(
         *mut NominalObject,
@@ -22297,22 +21561,8 @@ pub type NominalObjectWriteDimension = Option<
         *mut NominalZval,
     ),
 >;
-pub type NominalObjectGetPropertyPtrPtr = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut ZendString,
-        core::ffi::c_int,
-        *mut *mut core::ffi::c_void,
-    ) -> *mut NominalZval,
->;
-pub type NominalObjectHasProperty = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut ZendString,
-        core::ffi::c_int,
-        *mut *mut core::ffi::c_void,
-    ) -> core::ffi::c_int,
->;
+pub type NominalObjectGetPropertyPtrPtr = OptExternFn4<*mut NominalObject, *mut ZendString, core::ffi::c_int, *mut *mut core::ffi::c_void, *mut NominalZval>;
+pub type NominalObjectHasProperty = OptExternFn4<*mut NominalObject, *mut ZendString, core::ffi::c_int, *mut *mut core::ffi::c_void, core::ffi::c_int>;
 pub type NominalObjectUnsetProperty = Option<
     unsafe extern "C" fn(
         *mut NominalObject,
@@ -22320,75 +21570,25 @@ pub type NominalObjectUnsetProperty = Option<
         *mut *mut core::ffi::c_void,
     ),
 >;
-pub type NominalObjectHasDimension = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut NominalZval,
-        core::ffi::c_int,
-    ) -> core::ffi::c_int,
->;
+pub type NominalObjectHasDimension = OptExternFn3<*mut NominalObject, *mut NominalZval, core::ffi::c_int, core::ffi::c_int>;
 pub type NominalObjectUnsetDimension = Option<
     unsafe extern "C" fn(*mut NominalObject, *mut NominalZval),
 >;
 pub type NominalObjectGetProperties =
-    Option<unsafe extern "C" fn(*mut NominalObject) -> *mut NominalArray>;
-pub type NominalObjectGetMethod = Option<
-    unsafe extern "C" fn(
-        *mut *mut NominalObject,
-        *mut ZendString,
-        *const NominalZval,
-    ) -> *mut NominalFunction,
->;
+    OptExternFn1<*mut NominalObject, *mut NominalArray>;
+pub type NominalObjectGetMethod = OptExternFn3<*mut *mut NominalObject, *mut ZendString, *const NominalZval, *mut NominalFunction>;
 pub type NominalObjectGetConstructor =
-    Option<unsafe extern "C" fn(*mut NominalObject) -> *mut NominalFunction>;
+    OptExternFn1<*mut NominalObject, *mut NominalFunction>;
 pub type NominalObjectGetClassName =
-    Option<unsafe extern "C" fn(*const NominalObject) -> *mut ZendString>;
-pub type NominalObjectCastObject = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut NominalZval,
-        core::ffi::c_int,
-    ) -> core::ffi::c_int,
->;
-pub type NominalObjectCountElements = Option<
-    unsafe extern "C" fn(*mut NominalObject, *mut i64) -> core::ffi::c_int,
->;
-pub type NominalObjectGetDebugInfo = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut core::ffi::c_int,
-    ) -> *mut NominalArray,
->;
-pub type NominalObjectGetClosure = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut *mut NominalClassEntry,
-        *mut *mut NominalFunction,
-        *mut *mut NominalObject,
-        bool,
-    ) -> core::ffi::c_int,
->;
-pub type NominalObjectGetGc = Option<
-    unsafe extern "C" fn(
-        *mut NominalObject,
-        *mut *mut NominalZval,
-        *mut core::ffi::c_int,
-    ) -> *mut NominalArray,
->;
-pub type NominalObjectDoOperation = Option<
-    unsafe extern "C" fn(
-        u8,
-        *mut NominalZval,
-        *mut NominalZval,
-        *mut NominalZval,
-    ) -> core::ffi::c_int,
->;
-pub type NominalObjectCompare = Option<
-    unsafe extern "C" fn(*mut NominalZval, *mut NominalZval) -> core::ffi::c_int,
->;
-pub type NominalObjectGetPropertiesFor = Option<
-    unsafe extern "C" fn(*mut NominalObject, core::ffi::c_uint) -> *mut NominalArray,
->;
+    OptExternFn1<*const NominalObject, *mut ZendString>;
+pub type NominalObjectCastObject = OptExternFn3<*mut NominalObject, *mut NominalZval, core::ffi::c_int, core::ffi::c_int>;
+pub type NominalObjectCountElements = OptExternFn2<*mut NominalObject, *mut i64, core::ffi::c_int>;
+pub type NominalObjectGetDebugInfo = OptExternFn2<*mut NominalObject, *mut core::ffi::c_int, *mut NominalArray>;
+pub type NominalObjectGetClosure = OptExternFn5<*mut NominalObject, *mut *mut NominalClassEntry, *mut *mut NominalFunction, *mut *mut NominalObject, bool, core::ffi::c_int>;
+pub type NominalObjectGetGc = OptExternFn3<*mut NominalObject, *mut *mut NominalZval, *mut core::ffi::c_int, *mut NominalArray>;
+pub type NominalObjectDoOperation = OptExternFn4<u8, *mut NominalZval, *mut NominalZval, *mut NominalZval, core::ffi::c_int>;
+pub type NominalObjectCompare = OptExternFn2<*mut NominalZval, *mut NominalZval, core::ffi::c_int>;
+pub type NominalObjectGetPropertiesFor = OptExternFn2<*mut NominalObject, core::ffi::c_uint, *mut NominalArray>;
 
 /// zend_object_handlers, nominal form.
 #[derive(Copy, Clone)]
@@ -22427,12 +21627,7 @@ pub struct NominalHandlers {
 /// pointers instead of the c_void handler field used by
 /// every other TU, so its op/execute_data get VM nominal
 /// forms with identical layout.
-pub type NominalVmOpcodeHandler = Option<
-    unsafe extern "C" fn(
-        *mut NominalVmExecuteData,
-        *const NominalVmOp,
-    ) -> *const NominalVmOp,
->;
+pub type NominalVmOpcodeHandler = OptExternFn2<*mut NominalVmExecuteData, *const NominalVmOp, *const NominalVmOp>;
 /// zend_op, VM nominal form (fn-pointer handler).
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -22470,607 +21665,607 @@ const _: () = {
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type FuncMysqlndConnClose<MYSQLND, EnumConnectionCloseType, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLND, EnumConnectionCloseType) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDtor<MYSQLND> = Option<unsafe extern "C" fn(*mut MYSQLND) -> ()>;
-pub type FuncMysqlndConnCloneObject<MYSQLND> = Option<unsafe extern "C" fn(*mut MYSQLND) -> *mut MYSQLND>;
-pub type FuncMysqlndDataConnect<MYSQLND, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLND, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, core::ffi::c_uint, MYSQLNDCSTRING, core::ffi::c_uint,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataGetScheme<MYSQLNDCONNDATA, MYSQLNDCSTRING, MYSQLNDSTRING> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, *mut MYSQLNDCSTRING, core::ffi::c_uint, *mut bool, *mut bool,) -> MYSQLNDSTRING>;
-pub type FuncMysqlndConnDataGetClientApiCapabilities<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> usize>;
-pub type FuncMysqlndConnDataNegotiateClientApiCapabilities<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, usize) -> usize>;
-pub type FuncMysqlndConnDataSetClientOption2d<MYSQLNDCONNDATA, EnumMysqlndClientOption, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, EnumMysqlndClientOption, *const core::ffi::c_char, *const core::ffi::c_char,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataFetchAuthPluginByName<StMysqlndAuthenticationPlugin> = Option<unsafe extern "C" fn(*const core::ffi::c_char) -> *mut StMysqlndAuthenticationPlugin>;
-pub type FuncAuthPluginHandleServerResponse<StMysqlndAuthenticationPlugin, MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut StMysqlndAuthenticationPlugin, *mut MYSQLNDCONNDATA, *const core::ffi::c_uchar, usize, *const core::ffi::c_char, usize, *mut *mut core::ffi::c_char, *mut usize, *mut *mut core::ffi::c_uchar, *mut usize,) -> EnumFuncStatus>;
-pub type FuncAuthPluginGetAuthData<StMysqlndAuthenticationPlugin, MYSQLNDCONNDATA, MYSQLNDSESSIONOPTIONS, MYSQLNDPFCDATA> = Option<unsafe extern "C" fn(*mut StMysqlndAuthenticationPlugin, *mut usize, *mut MYSQLNDCONNDATA, *const core::ffi::c_char, *const core::ffi::c_char, usize, *mut core::ffi::c_uchar, usize, *const MYSQLNDSESSIONOPTIONS, *const MYSQLNDPFCDATA, u64,) -> *mut core::ffi::c_uchar>;
-pub type FuncMysqlndPfcFreeContents<MYSQLNDPFC> = Option<unsafe extern "C" fn(*mut MYSQLNDPFC) -> ()>;
-pub type FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer<MYSQLNDPFC, MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDPFC, *mut MYSQLNDVIO, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO,) -> EnumFuncStatus>;
-pub type FuncMysqlndErrorInfoSetClientError<MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDERRORINFO, core::ffi::c_uint, *const core::ffi::c_char, *const core::ffi::c_char,) -> ()>;
-pub type FuncMysqlndErrorInfoReset<MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDERRORINFO) -> ()>;
-pub type FuncMysqlndVioFreeContents<MYSQLNDVIO> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO) -> ()>;
-pub type FuncMysqlndVioConsumeUneatenData<MYSQLNDVIO, PhpMysqlndServerCommand> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, PhpMysqlndServerCommand) -> usize>;
-pub type FuncMysqlndVioNetworkWrite<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, *const core::ffi::c_uchar, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO,) -> isize>;
-pub type FuncMysqlndVioNetworkRead<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, *mut core::ffi::c_uchar, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO,) -> EnumFuncStatus>;
-pub type FuncMysqlndVioDisableSsl<MYSQLNDVIO, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO) -> EnumFuncStatus>;
-pub type FuncMysqlndVioEnableSsl<MYSQLNDVIO, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO) -> EnumFuncStatus>;
-pub type FuncMysqlndVioPostConnectSetOpt<MYSQLNDVIO, MYSQLNDCSTRING, MYSQLNDSTATS, MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, MYSQLNDCSTRING, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO,) -> ()>;
-pub type FuncMysqlndVioSetClientOption<MYSQLNDVIO, EnumMysqlndClientOption, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, EnumMysqlndClientOption, *const core::ffi::c_char,) -> EnumFuncStatus>;
-pub type FuncMysqlndVioGetOpenStream<MYSQLNDVIO, MYSQLNDCSTRING, MYSQLNDERRORINFO, FuncMysqlndVioOpenStream> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, MYSQLNDCSTRING, *mut MYSQLNDERRORINFO,) -> FuncMysqlndVioOpenStream>;
-pub type FuncMysqlndVioOpenStream<MYSQLNDVIO, MYSQLNDCSTRING, MYSQLNDSTATS, MYSQLNDERRORINFO, PhpStream> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, MYSQLNDCSTRING, bool, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO,) -> *mut PhpStream>;
-pub type FuncMysqlndVioHasValidStream<MYSQLNDVIO> = Option<unsafe extern "C" fn(*const MYSQLNDVIO) -> bool>;
-pub type FuncMysqlndVioSetStream<MYSQLNDVIO, PhpStream, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, *mut PhpStream) -> EnumFuncStatus>;
-pub type FuncMysqlndVioGetStream<MYSQLNDVIO, PhpStream> = Option<unsafe extern "C" fn(*const MYSQLNDVIO) -> *mut PhpStream>;
-pub type FuncMysqlndVioCloseStream<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO) -> ()>;
-pub type FuncMysqlndVioConnect<MYSQLNDVIO, MYSQLNDCSTRING, MYSQLNDSTATS, MYSQLNDERRORINFO, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, MYSQLNDCSTRING, bool, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO,) -> EnumFuncStatus>;
-pub type FuncMysqlndVioDtor<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO) -> ()>;
-pub type FuncMysqlndVioInit<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDVIO, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO) -> ()>;
-pub type FuncMysqlndPfcReceive<MYSQLNDPFC, MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDPFC, *mut MYSQLNDVIO, *mut core::ffi::c_uchar, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO,) -> EnumFuncStatus>;
-pub type FuncMysqlndPfcSend<MYSQLNDPFC, MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDPFC, *mut MYSQLNDVIO, *mut core::ffi::c_uchar, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO,) -> usize>;
-pub type FuncMysqlndPfcEncode<EnumFuncStatus> = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, *mut usize, *const core::ffi::c_uchar, usize,) -> EnumFuncStatus>;
-pub type FuncMysqlndPfcDecode<EnumFuncStatus> = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, usize, *const core::ffi::c_uchar, usize) -> EnumFuncStatus>;
-pub type FuncMysqlndPfcSetClientOption<MYSQLNDPFC, EnumMysqlndClientOption, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDPFC, EnumMysqlndClientOption, *const core::ffi::c_char,) -> EnumFuncStatus>;
-pub type FuncMysqlndPfcReset<MYSQLNDPFC, MYSQLNDSTATS, MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDPFC, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO) -> ()>;
-pub type FuncMysqlndPfcDtor<MYSQLNDPFC, MYSQLNDSTATS, MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDPFC, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO) -> ()>;
-pub type FuncMysqlndPfcInit<MYSQLNDPFC, MYSQLNDSTATS, MYSQLNDERRORINFO> = Option<unsafe extern "C" fn(*mut MYSQLNDPFC, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO) -> ()>;
-pub type FuncMysqlndConnDataConnectHandshake<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const MYSQLNDCSTRING, *const MYSQLNDCSTRING, *const MYSQLNDCSTRING, *const MYSQLNDCSTRING, core::ffi::c_uint,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataGetUpdatedConnectFlags<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, core::ffi::c_uint) -> core::ffi::c_uint>;
-pub type FuncMysqlndConnDataExecuteInitCommands<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataTxSavepointRelease<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const core::ffi::c_char) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataTxSavepoint<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const core::ffi::c_char) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataTxCorOptionsToString<MYSQLNDCONNDATA, SmartStr> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA, *mut SmartStr, core::ffi::c_uint) -> ()>;
-pub type FuncMysqlndConnDataTxCommitOrRollback<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, bool, core::ffi::c_uint, *const core::ffi::c_char,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataTxBegin<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, core::ffi::c_uint, *const core::ffi::c_char,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataTxRollback<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataTxCommit<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataSetAutocommit<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, core::ffi::c_uint) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataResultInit<MYSQLNDRES> = Option<unsafe extern "C" fn(core::ffi::c_uint) -> *mut MYSQLNDRES>;
-pub type FuncMysqlndResResultMetaInit<MYSQLNDRES, MYSQLNDRESMETADATA> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, core::ffi::c_uint) -> *mut MYSQLNDRESMETADATA>;
-pub type FuncMysqlndResMetaFreeMetadata<MYSQLNDRESMETADATA> = Option<unsafe extern "C" fn(*mut MYSQLNDRESMETADATA) -> ()>;
-pub type FuncMysqlndResMetaCloneMetadata<MYSQLNDRES, MYSQLNDRESMETADATA> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, *const MYSQLNDRESMETADATA,) -> *mut MYSQLNDRESMETADATA>;
-pub type FuncMysqlndResMetaReadMetadata<MYSQLNDRESMETADATA, MYSQLNDCONNDATA, MYSQLNDRES, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDRESMETADATA, *mut MYSQLNDCONNDATA, *mut MYSQLNDRES,) -> EnumFuncStatus>;
-pub type FuncMysqlndResMetaFieldSeek<MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET> = Option<unsafe extern "C" fn(*mut MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET) -> MYSQLNDFIELDOFFSET>;
-pub type FuncMysqlndResMetaFieldTell<MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET> = Option<unsafe extern "C" fn(*const MYSQLNDRESMETADATA) -> MYSQLNDFIELDOFFSET>;
-pub type FuncMysqlndResMetaFetchFields<MYSQLNDRESMETADATA, MYSQLNDFIELD> = Option<unsafe extern "C" fn(*mut MYSQLNDRESMETADATA) -> *const MYSQLNDFIELD>;
-pub type FuncMysqlndResMetaFetchFieldDirect<MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET, MYSQLNDFIELD> = Option<unsafe extern "C" fn(*const MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET) -> *const MYSQLNDFIELD>;
-pub type FuncMysqlndResMetaFetchField<MYSQLNDRESMETADATA, MYSQLNDFIELD> = Option<unsafe extern "C" fn(*mut MYSQLNDRESMETADATA) -> *const MYSQLNDFIELD>;
-pub type FuncMysqlndResFreeResultContents<MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDRES) -> ()>;
-pub type FuncMysqlndResFreeResult<MYSQLNDRES, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, bool) -> EnumFuncStatus>;
-pub type FuncMysqlndResFreeResultBuffers<MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDRES) -> ()>;
-pub type FuncMysqlndResStoreResultFetchData<MYSQLNDCONNDATA, MYSQLNDRES, MYSQLNDRESMETADATA, MYSQLNDROWBUFFER, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *mut MYSQLNDRES, *mut MYSQLNDRESMETADATA, *mut *mut MYSQLNDROWBUFFER, bool,) -> EnumFuncStatus>;
-pub type FuncMysqlndResFetchLengths<MYSQLNDRES> = Option<unsafe extern "C" fn(*const MYSQLNDRES) -> *const usize>;
-pub type FuncMysqlndResReadResultMetadata<MYSQLNDRES, MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, *mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndResFetchFields<MYSQLNDRES, MYSQLNDFIELD> = Option<unsafe extern "C" fn(*mut MYSQLNDRES) -> *const MYSQLNDFIELD>;
-pub type FuncMysqlndResFetchFieldDirect<MYSQLNDRES, MYSQLNDFIELDOFFSET, MYSQLNDFIELD> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, MYSQLNDFIELDOFFSET) -> *const MYSQLNDFIELD>;
-pub type FuncMysqlndResFetchField<MYSQLNDRES, MYSQLNDFIELD> = Option<unsafe extern "C" fn(*mut MYSQLNDRES) -> *const MYSQLNDFIELD>;
-pub type FuncMysqlndResFieldTell<MYSQLNDRES, MYSQLNDFIELDOFFSET> = Option<unsafe extern "C" fn(*const MYSQLNDRES) -> MYSQLNDFIELDOFFSET>;
-pub type FuncMysqlndResSeekField<MYSQLNDRES, MYSQLNDFIELDOFFSET> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, MYSQLNDFIELDOFFSET) -> MYSQLNDFIELDOFFSET>;
-pub type FuncMysqlndResSeekData<MYSQLNDRES, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, u64) -> EnumFuncStatus>;
-pub type FuncMysqlndResSkipResult<MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDRES) -> ()>;
-pub type FuncMysqlndResNumFields<MYSQLNDRES> = Option<unsafe extern "C" fn(*const MYSQLNDRES) -> core::ffi::c_uint>;
-pub type FuncMysqlndResNumRows<MYSQLNDRES> = Option<unsafe extern "C" fn(*const MYSQLNDRES) -> u64>;
-pub type FuncMysqlndResFetchRowC<MYSQLNDRES, MYSQLNDROWC> = Option<unsafe extern "C" fn(*mut MYSQLNDRES) -> MYSQLNDROWC>;
-pub type FuncMysqlndResFetchInto<MYSQLNDRES, Zval> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, core::ffi::c_uint, *mut Zval) -> ()>;
-pub type FuncMysqlndResStoreResult<MYSQLNDRES, MYSQLNDCONNDATA, MYSQLNDSTMTDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, *mut MYSQLNDCONNDATA, *mut MYSQLNDSTMTDATA,) -> *mut MYSQLNDRES>;
-pub type MysqlndStmtUseOrStoreFunc<MYSQLNDSTMT, MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> *mut MYSQLNDRES>;
-pub type FuncMysqlndStmtFreeStmtResult<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> ()>;
-pub type FuncMysqlndStmtFlush<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtFreeStmtContent<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> ()>;
-pub type FuncMysqlndStmtParseExecuteResponse<MYSQLNDSTMT, EnumMysqlndParseExecResponseType, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, EnumMysqlndParseExecResponseType,) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtGenerateExecuteRequest<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, *mut *mut core::ffi::c_uchar, *mut usize, *mut bool,) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtServerStatus<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> core::ffi::c_uint>;
-pub type FuncMysqlndStmtFreeResultBind<MYSQLNDSTMT, MYSQLNDRESULTBIND> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, *mut MYSQLNDRESULTBIND) -> ()>;
-pub type FuncMysqlndStmtFreeParameterBind<MYSQLNDSTMT, MYSQLNDPARAMBIND> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, *mut MYSQLNDPARAMBIND) -> ()>;
-pub type FuncMysqlndStmtAllocResultBind<MYSQLNDSTMT, MYSQLNDRESULTBIND> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> *mut MYSQLNDRESULTBIND>;
-pub type FuncMysqlndStmtAllocParamBind<MYSQLNDSTMT, MYSQLNDPARAMBIND> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> *mut MYSQLNDPARAMBIND>;
-pub type FuncMysqlndStmtSetAttribute<MYSQLNDSTMT, MysqlndStmtAttr, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, MysqlndStmtAttr, *const core::ffi::c_void,) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtGetAttribute<MYSQLNDSTMT, MysqlndStmtAttr, EnumFuncStatus> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT, MysqlndStmtAttr, *mut core::ffi::c_void,) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtGetSqlstate<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> *const core::ffi::c_char>;
-pub type FuncMysqlndStmtGetErrorStr<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> *const core::ffi::c_char>;
-pub type FuncMysqlndStmtGetErrorNo<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> core::ffi::c_uint>;
-pub type FuncMysqlndStmtGetWarningCount<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> core::ffi::c_uint>;
-pub type FuncMysqlndStmtGetFieldCount<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> core::ffi::c_uint>;
-pub type FuncMysqlndStmtGetParamCount<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> core::ffi::c_uint>;
-pub type FuncMysqlndStmtGetNumRows<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> u64>;
-pub type FuncMysqlndStmtGetAffectedRows<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> u64>;
-pub type FuncMysqlndStmtGetLastInsertId<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> u64>;
-pub type FuncMysqlndStmtGetResultMetadata<MYSQLNDSTMT, MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> *mut MYSQLNDRES>;
-pub type FuncMysqlndStmtSendLongData<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, core::ffi::c_uint, *const core::ffi::c_char, u64,) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtBindOneResult<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, core::ffi::c_uint) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtBindResult<MYSQLNDSTMT, MYSQLNDRESULTBIND, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, *mut MYSQLNDRESULTBIND) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtRefreshBindParam<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtBindOneParameter<MYSQLNDSTMT, Zval, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, core::ffi::c_uint, *mut Zval, core::ffi::c_uchar,) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtBindParameters<MYSQLNDSTMT, MYSQLNDPARAMBIND, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, *mut MYSQLNDPARAMBIND) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtFetch<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, *mut bool) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtDtor<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, bool) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtCloseOnServer<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, bool) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtReset<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtSeekData<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT, u64) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtFreeResult<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtNextResult<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtMoreResults<MYSQLNDSTMT> = Option<unsafe extern "C" fn(*const MYSQLNDSTMT) -> bool>;
-pub type FuncMysqlndStmtGetResult<MYSQLNDSTMT, MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> *mut MYSQLNDRES>;
-pub type FuncMysqlndStmtStoreResult<MYSQLNDSTMT, MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> *mut MYSQLNDRES>;
-pub type FuncMysqlndStmtUseResult<MYSQLNDSTMT, MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> *mut MYSQLNDRES>;
-pub type FuncMysqlndStmtExecute<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtSendExecute<MYSQLNDSTMT, EnumMysqlndSendExecuteType, Zval, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, EnumMysqlndSendExecuteType, *mut Zval, *mut Zval,) -> EnumFuncStatus>;
-pub type FuncMysqlndStmtPrepare<MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDSTMT, *const core::ffi::c_char, usize) -> EnumFuncStatus>;
+pub type FuncMysqlndConnClose<MYSQLND, EnumConnectionCloseType, EnumFuncStatus> = OptExternFn2<*mut MYSQLND, EnumConnectionCloseType, EnumFuncStatus>;
+pub type FuncMysqlndConnDtor<MYSQLND> = OptExternFn1<*mut MYSQLND, ()>;
+pub type FuncMysqlndConnCloneObject<MYSQLND> = OptExternFn1<*mut MYSQLND, *mut MYSQLND>;
+pub type FuncMysqlndDataConnect<MYSQLND, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn8<*mut MYSQLND, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, core::ffi::c_uint, MYSQLNDCSTRING, core::ffi::c_uint, EnumFuncStatus>;
+pub type FuncMysqlndConnDataGetScheme<MYSQLNDCONNDATA, MYSQLNDCSTRING, MYSQLNDSTRING> = OptExternFn6<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, *mut MYSQLNDCSTRING, core::ffi::c_uint, *mut bool, *mut bool, MYSQLNDSTRING>;
+pub type FuncMysqlndConnDataGetClientApiCapabilities<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, usize>;
+pub type FuncMysqlndConnDataNegotiateClientApiCapabilities<MYSQLNDCONNDATA> = OptExternFn2<*mut MYSQLNDCONNDATA, usize, usize>;
+pub type FuncMysqlndConnDataSetClientOption2d<MYSQLNDCONNDATA, EnumMysqlndClientOption, EnumFuncStatus> = OptExternFn4<*mut MYSQLNDCONNDATA, EnumMysqlndClientOption, *const core::ffi::c_char, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndConnDataFetchAuthPluginByName<StMysqlndAuthenticationPlugin> = OptExternFn1<*const core::ffi::c_char, *mut StMysqlndAuthenticationPlugin>;
+pub type FuncAuthPluginHandleServerResponse<StMysqlndAuthenticationPlugin, MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn10<*mut StMysqlndAuthenticationPlugin, *mut MYSQLNDCONNDATA, *const core::ffi::c_uchar, usize, *const core::ffi::c_char, usize, *mut *mut core::ffi::c_char, *mut usize, *mut *mut core::ffi::c_uchar, *mut usize, EnumFuncStatus>;
+pub type FuncAuthPluginGetAuthData<StMysqlndAuthenticationPlugin, MYSQLNDCONNDATA, MYSQLNDSESSIONOPTIONS, MYSQLNDPFCDATA> = OptExternFn11<*mut StMysqlndAuthenticationPlugin, *mut usize, *mut MYSQLNDCONNDATA, *const core::ffi::c_char, *const core::ffi::c_char, usize, *mut core::ffi::c_uchar, usize, *const MYSQLNDSESSIONOPTIONS, *const MYSQLNDPFCDATA, u64, *mut core::ffi::c_uchar>;
+pub type FuncMysqlndPfcFreeContents<MYSQLNDPFC> = OptExternFn1<*mut MYSQLNDPFC, ()>;
+pub type FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer<MYSQLNDPFC, MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO, EnumFuncStatus> = OptExternFn5<*mut MYSQLNDPFC, *mut MYSQLNDVIO, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, EnumFuncStatus>;
+pub type FuncMysqlndErrorInfoSetClientError<MYSQLNDERRORINFO> = OptExternFn4<*mut MYSQLNDERRORINFO, core::ffi::c_uint, *const core::ffi::c_char, *const core::ffi::c_char, ()>;
+pub type FuncMysqlndErrorInfoReset<MYSQLNDERRORINFO> = OptExternFn1<*mut MYSQLNDERRORINFO, ()>;
+pub type FuncMysqlndVioFreeContents<MYSQLNDVIO> = OptExternFn1<*mut MYSQLNDVIO, ()>;
+pub type FuncMysqlndVioConsumeUneatenData<MYSQLNDVIO, PhpMysqlndServerCommand> = OptExternFn2<*mut MYSQLNDVIO, PhpMysqlndServerCommand, usize>;
+pub type FuncMysqlndVioNetworkWrite<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = OptExternFn5<*mut MYSQLNDVIO, *const core::ffi::c_uchar, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, isize>;
+pub type FuncMysqlndVioNetworkRead<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO, EnumFuncStatus> = OptExternFn5<*mut MYSQLNDVIO, *mut core::ffi::c_uchar, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, EnumFuncStatus>;
+pub type FuncMysqlndVioDisableSsl<MYSQLNDVIO, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDVIO, EnumFuncStatus>;
+pub type FuncMysqlndVioEnableSsl<MYSQLNDVIO, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDVIO, EnumFuncStatus>;
+pub type FuncMysqlndVioPostConnectSetOpt<MYSQLNDVIO, MYSQLNDCSTRING, MYSQLNDSTATS, MYSQLNDERRORINFO> = OptExternFn4<*mut MYSQLNDVIO, MYSQLNDCSTRING, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, ()>;
+pub type FuncMysqlndVioSetClientOption<MYSQLNDVIO, EnumMysqlndClientOption, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDVIO, EnumMysqlndClientOption, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndVioGetOpenStream<MYSQLNDVIO, MYSQLNDCSTRING, MYSQLNDERRORINFO, FuncMysqlndVioOpenStream> = OptExternFn3<*mut MYSQLNDVIO, MYSQLNDCSTRING, *mut MYSQLNDERRORINFO, FuncMysqlndVioOpenStream>;
+pub type FuncMysqlndVioOpenStream<MYSQLNDVIO, MYSQLNDCSTRING, MYSQLNDSTATS, MYSQLNDERRORINFO, PhpStream> = OptExternFn5<*mut MYSQLNDVIO, MYSQLNDCSTRING, bool, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, *mut PhpStream>;
+pub type FuncMysqlndVioHasValidStream<MYSQLNDVIO> = OptExternFn1<*const MYSQLNDVIO, bool>;
+pub type FuncMysqlndVioSetStream<MYSQLNDVIO, PhpStream, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDVIO, *mut PhpStream, EnumFuncStatus>;
+pub type FuncMysqlndVioGetStream<MYSQLNDVIO, PhpStream> = OptExternFn1<*const MYSQLNDVIO, *mut PhpStream>;
+pub type FuncMysqlndVioCloseStream<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = OptExternFn3<*mut MYSQLNDVIO, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, ()>;
+pub type FuncMysqlndVioConnect<MYSQLNDVIO, MYSQLNDCSTRING, MYSQLNDSTATS, MYSQLNDERRORINFO, EnumFuncStatus> = OptExternFn5<*mut MYSQLNDVIO, MYSQLNDCSTRING, bool, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, EnumFuncStatus>;
+pub type FuncMysqlndVioDtor<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = OptExternFn3<*mut MYSQLNDVIO, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, ()>;
+pub type FuncMysqlndVioInit<MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = OptExternFn3<*mut MYSQLNDVIO, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, ()>;
+pub type FuncMysqlndPfcReceive<MYSQLNDPFC, MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO, EnumFuncStatus> = OptExternFn6<*mut MYSQLNDPFC, *mut MYSQLNDVIO, *mut core::ffi::c_uchar, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, EnumFuncStatus>;
+pub type FuncMysqlndPfcSend<MYSQLNDPFC, MYSQLNDVIO, MYSQLNDSTATS, MYSQLNDERRORINFO> = OptExternFn6<*mut MYSQLNDPFC, *mut MYSQLNDVIO, *mut core::ffi::c_uchar, usize, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, usize>;
+pub type FuncMysqlndPfcEncode<EnumFuncStatus> = OptExternFn4<*mut core::ffi::c_uchar, *mut usize, *const core::ffi::c_uchar, usize, EnumFuncStatus>;
+pub type FuncMysqlndPfcDecode<EnumFuncStatus> = OptExternFn4<*mut core::ffi::c_uchar, usize, *const core::ffi::c_uchar, usize, EnumFuncStatus>;
+pub type FuncMysqlndPfcSetClientOption<MYSQLNDPFC, EnumMysqlndClientOption, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDPFC, EnumMysqlndClientOption, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndPfcReset<MYSQLNDPFC, MYSQLNDSTATS, MYSQLNDERRORINFO> = OptExternFn3<*mut MYSQLNDPFC, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, ()>;
+pub type FuncMysqlndPfcDtor<MYSQLNDPFC, MYSQLNDSTATS, MYSQLNDERRORINFO> = OptExternFn3<*mut MYSQLNDPFC, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, ()>;
+pub type FuncMysqlndPfcInit<MYSQLNDPFC, MYSQLNDSTATS, MYSQLNDERRORINFO> = OptExternFn3<*mut MYSQLNDPFC, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, ()>;
+pub type FuncMysqlndConnDataConnectHandshake<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn6<*mut MYSQLNDCONNDATA, *const MYSQLNDCSTRING, *const MYSQLNDCSTRING, *const MYSQLNDCSTRING, *const MYSQLNDCSTRING, core::ffi::c_uint, EnumFuncStatus>;
+pub type FuncMysqlndConnDataGetUpdatedConnectFlags<MYSQLNDCONNDATA> = OptExternFn2<*mut MYSQLNDCONNDATA, core::ffi::c_uint, core::ffi::c_uint>;
+pub type FuncMysqlndConnDataExecuteInitCommands<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndConnDataTxSavepointRelease<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndConnDataTxSavepoint<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndConnDataTxCorOptionsToString<MYSQLNDCONNDATA, SmartStr> = OptExternFn3<*const MYSQLNDCONNDATA, *mut SmartStr, core::ffi::c_uint, ()>;
+pub type FuncMysqlndConnDataTxCommitOrRollback<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn4<*mut MYSQLNDCONNDATA, bool, core::ffi::c_uint, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndConnDataTxBegin<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDCONNDATA, core::ffi::c_uint, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndConnDataTxRollback<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndConnDataTxCommit<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndConnDataSetAutocommit<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, core::ffi::c_uint, EnumFuncStatus>;
+pub type FuncMysqlndConnDataResultInit<MYSQLNDRES> = OptExternFn1<core::ffi::c_uint, *mut MYSQLNDRES>;
+pub type FuncMysqlndResResultMetaInit<MYSQLNDRES, MYSQLNDRESMETADATA> = OptExternFn2<*mut MYSQLNDRES, core::ffi::c_uint, *mut MYSQLNDRESMETADATA>;
+pub type FuncMysqlndResMetaFreeMetadata<MYSQLNDRESMETADATA> = OptExternFn1<*mut MYSQLNDRESMETADATA, ()>;
+pub type FuncMysqlndResMetaCloneMetadata<MYSQLNDRES, MYSQLNDRESMETADATA> = OptExternFn2<*mut MYSQLNDRES, *const MYSQLNDRESMETADATA, *mut MYSQLNDRESMETADATA>;
+pub type FuncMysqlndResMetaReadMetadata<MYSQLNDRESMETADATA, MYSQLNDCONNDATA, MYSQLNDRES, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDRESMETADATA, *mut MYSQLNDCONNDATA, *mut MYSQLNDRES, EnumFuncStatus>;
+pub type FuncMysqlndResMetaFieldSeek<MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET> = OptExternFn2<*mut MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET, MYSQLNDFIELDOFFSET>;
+pub type FuncMysqlndResMetaFieldTell<MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET> = OptExternFn1<*const MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET>;
+pub type FuncMysqlndResMetaFetchFields<MYSQLNDRESMETADATA, MYSQLNDFIELD> = OptExternFn1<*mut MYSQLNDRESMETADATA, *const MYSQLNDFIELD>;
+pub type FuncMysqlndResMetaFetchFieldDirect<MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET, MYSQLNDFIELD> = OptExternFn2<*const MYSQLNDRESMETADATA, MYSQLNDFIELDOFFSET, *const MYSQLNDFIELD>;
+pub type FuncMysqlndResMetaFetchField<MYSQLNDRESMETADATA, MYSQLNDFIELD> = OptExternFn1<*mut MYSQLNDRESMETADATA, *const MYSQLNDFIELD>;
+pub type FuncMysqlndResFreeResultContents<MYSQLNDRES> = OptExternFn1<*mut MYSQLNDRES, ()>;
+pub type FuncMysqlndResFreeResult<MYSQLNDRES, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDRES, bool, EnumFuncStatus>;
+pub type FuncMysqlndResFreeResultBuffers<MYSQLNDRES> = OptExternFn1<*mut MYSQLNDRES, ()>;
+pub type FuncMysqlndResStoreResultFetchData<MYSQLNDCONNDATA, MYSQLNDRES, MYSQLNDRESMETADATA, MYSQLNDROWBUFFER, EnumFuncStatus> = OptExternFn5<*mut MYSQLNDCONNDATA, *mut MYSQLNDRES, *mut MYSQLNDRESMETADATA, *mut *mut MYSQLNDROWBUFFER, bool, EnumFuncStatus>;
+pub type FuncMysqlndResFetchLengths<MYSQLNDRES> = OptExternFn1<*const MYSQLNDRES, *const usize>;
+pub type FuncMysqlndResReadResultMetadata<MYSQLNDRES, MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDRES, *mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndResFetchFields<MYSQLNDRES, MYSQLNDFIELD> = OptExternFn1<*mut MYSQLNDRES, *const MYSQLNDFIELD>;
+pub type FuncMysqlndResFetchFieldDirect<MYSQLNDRES, MYSQLNDFIELDOFFSET, MYSQLNDFIELD> = OptExternFn2<*mut MYSQLNDRES, MYSQLNDFIELDOFFSET, *const MYSQLNDFIELD>;
+pub type FuncMysqlndResFetchField<MYSQLNDRES, MYSQLNDFIELD> = OptExternFn1<*mut MYSQLNDRES, *const MYSQLNDFIELD>;
+pub type FuncMysqlndResFieldTell<MYSQLNDRES, MYSQLNDFIELDOFFSET> = OptExternFn1<*const MYSQLNDRES, MYSQLNDFIELDOFFSET>;
+pub type FuncMysqlndResSeekField<MYSQLNDRES, MYSQLNDFIELDOFFSET> = OptExternFn2<*mut MYSQLNDRES, MYSQLNDFIELDOFFSET, MYSQLNDFIELDOFFSET>;
+pub type FuncMysqlndResSeekData<MYSQLNDRES, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDRES, u64, EnumFuncStatus>;
+pub type FuncMysqlndResSkipResult<MYSQLNDRES> = OptExternFn1<*mut MYSQLNDRES, ()>;
+pub type FuncMysqlndResNumFields<MYSQLNDRES> = OptExternFn1<*const MYSQLNDRES, core::ffi::c_uint>;
+pub type FuncMysqlndResNumRows<MYSQLNDRES> = OptExternFn1<*const MYSQLNDRES, u64>;
+pub type FuncMysqlndResFetchRowC<MYSQLNDRES, MYSQLNDROWC> = OptExternFn1<*mut MYSQLNDRES, MYSQLNDROWC>;
+pub type FuncMysqlndResFetchInto<MYSQLNDRES, Zval> = OptExternFn3<*mut MYSQLNDRES, core::ffi::c_uint, *mut Zval, ()>;
+pub type FuncMysqlndResStoreResult<MYSQLNDRES, MYSQLNDCONNDATA, MYSQLNDSTMTDATA> = OptExternFn3<*mut MYSQLNDRES, *mut MYSQLNDCONNDATA, *mut MYSQLNDSTMTDATA, *mut MYSQLNDRES>;
+pub type MysqlndStmtUseOrStoreFunc<MYSQLNDSTMT, MYSQLNDRES> = OptExternFn1<*mut MYSQLNDSTMT, *mut MYSQLNDRES>;
+pub type FuncMysqlndStmtFreeStmtResult<MYSQLNDSTMT> = OptExternFn1<*mut MYSQLNDSTMT, ()>;
+pub type FuncMysqlndStmtFlush<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDSTMT, EnumFuncStatus>;
+pub type FuncMysqlndStmtFreeStmtContent<MYSQLNDSTMT> = OptExternFn1<*mut MYSQLNDSTMT, ()>;
+pub type FuncMysqlndStmtParseExecuteResponse<MYSQLNDSTMT, EnumMysqlndParseExecResponseType, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDSTMT, EnumMysqlndParseExecResponseType, EnumFuncStatus>;
+pub type FuncMysqlndStmtGenerateExecuteRequest<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn4<*mut MYSQLNDSTMT, *mut *mut core::ffi::c_uchar, *mut usize, *mut bool, EnumFuncStatus>;
+pub type FuncMysqlndStmtServerStatus<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, core::ffi::c_uint>;
+pub type FuncMysqlndStmtFreeResultBind<MYSQLNDSTMT, MYSQLNDRESULTBIND> = OptExternFn2<*mut MYSQLNDSTMT, *mut MYSQLNDRESULTBIND, ()>;
+pub type FuncMysqlndStmtFreeParameterBind<MYSQLNDSTMT, MYSQLNDPARAMBIND> = OptExternFn2<*mut MYSQLNDSTMT, *mut MYSQLNDPARAMBIND, ()>;
+pub type FuncMysqlndStmtAllocResultBind<MYSQLNDSTMT, MYSQLNDRESULTBIND> = OptExternFn1<*mut MYSQLNDSTMT, *mut MYSQLNDRESULTBIND>;
+pub type FuncMysqlndStmtAllocParamBind<MYSQLNDSTMT, MYSQLNDPARAMBIND> = OptExternFn1<*mut MYSQLNDSTMT, *mut MYSQLNDPARAMBIND>;
+pub type FuncMysqlndStmtSetAttribute<MYSQLNDSTMT, MysqlndStmtAttr, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDSTMT, MysqlndStmtAttr, *const core::ffi::c_void, EnumFuncStatus>;
+pub type FuncMysqlndStmtGetAttribute<MYSQLNDSTMT, MysqlndStmtAttr, EnumFuncStatus> = OptExternFn3<*const MYSQLNDSTMT, MysqlndStmtAttr, *mut core::ffi::c_void, EnumFuncStatus>;
+pub type FuncMysqlndStmtGetSqlstate<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, *const core::ffi::c_char>;
+pub type FuncMysqlndStmtGetErrorStr<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, *const core::ffi::c_char>;
+pub type FuncMysqlndStmtGetErrorNo<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, core::ffi::c_uint>;
+pub type FuncMysqlndStmtGetWarningCount<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, core::ffi::c_uint>;
+pub type FuncMysqlndStmtGetFieldCount<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, core::ffi::c_uint>;
+pub type FuncMysqlndStmtGetParamCount<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, core::ffi::c_uint>;
+pub type FuncMysqlndStmtGetNumRows<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, u64>;
+pub type FuncMysqlndStmtGetAffectedRows<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, u64>;
+pub type FuncMysqlndStmtGetLastInsertId<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, u64>;
+pub type FuncMysqlndStmtGetResultMetadata<MYSQLNDSTMT, MYSQLNDRES> = OptExternFn1<*mut MYSQLNDSTMT, *mut MYSQLNDRES>;
+pub type FuncMysqlndStmtSendLongData<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn4<*mut MYSQLNDSTMT, core::ffi::c_uint, *const core::ffi::c_char, u64, EnumFuncStatus>;
+pub type FuncMysqlndStmtBindOneResult<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDSTMT, core::ffi::c_uint, EnumFuncStatus>;
+pub type FuncMysqlndStmtBindResult<MYSQLNDSTMT, MYSQLNDRESULTBIND, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDSTMT, *mut MYSQLNDRESULTBIND, EnumFuncStatus>;
+pub type FuncMysqlndStmtRefreshBindParam<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDSTMT, EnumFuncStatus>;
+pub type FuncMysqlndStmtBindOneParameter<MYSQLNDSTMT, Zval, EnumFuncStatus> = OptExternFn4<*mut MYSQLNDSTMT, core::ffi::c_uint, *mut Zval, core::ffi::c_uchar, EnumFuncStatus>;
+pub type FuncMysqlndStmtBindParameters<MYSQLNDSTMT, MYSQLNDPARAMBIND, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDSTMT, *mut MYSQLNDPARAMBIND, EnumFuncStatus>;
+pub type FuncMysqlndStmtFetch<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDSTMT, *mut bool, EnumFuncStatus>;
+pub type FuncMysqlndStmtDtor<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDSTMT, bool, EnumFuncStatus>;
+pub type FuncMysqlndStmtCloseOnServer<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDSTMT, bool, EnumFuncStatus>;
+pub type FuncMysqlndStmtReset<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDSTMT, EnumFuncStatus>;
+pub type FuncMysqlndStmtSeekData<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn2<*const MYSQLNDSTMT, u64, EnumFuncStatus>;
+pub type FuncMysqlndStmtFreeResult<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDSTMT, EnumFuncStatus>;
+pub type FuncMysqlndStmtNextResult<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDSTMT, EnumFuncStatus>;
+pub type FuncMysqlndStmtMoreResults<MYSQLNDSTMT> = OptExternFn1<*const MYSQLNDSTMT, bool>;
+pub type FuncMysqlndStmtGetResult<MYSQLNDSTMT, MYSQLNDRES> = OptExternFn1<*mut MYSQLNDSTMT, *mut MYSQLNDRES>;
+pub type FuncMysqlndStmtStoreResult<MYSQLNDSTMT, MYSQLNDRES> = OptExternFn1<*mut MYSQLNDSTMT, *mut MYSQLNDRES>;
+pub type FuncMysqlndStmtUseResult<MYSQLNDSTMT, MYSQLNDRES> = OptExternFn1<*mut MYSQLNDSTMT, *mut MYSQLNDRES>;
+pub type FuncMysqlndStmtExecute<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDSTMT, EnumFuncStatus>;
+pub type FuncMysqlndStmtSendExecute<MYSQLNDSTMT, EnumMysqlndSendExecuteType, Zval, EnumFuncStatus> = OptExternFn4<*mut MYSQLNDSTMT, EnumMysqlndSendExecuteType, *mut Zval, *mut Zval, EnumFuncStatus>;
+pub type FuncMysqlndStmtPrepare<MYSQLNDSTMT, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDSTMT, *const core::ffi::c_char, usize, EnumFuncStatus>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type FuncMysqlndUpsertStatusSetAffectedRowsToError<MYSQLNDUPSERTSTATUS> = Option<unsafe extern "C" fn(*mut MYSQLNDUPSERTSTATUS) -> ()>;
-pub type FuncMysqlndUpsertStatusReset<MYSQLNDUPSERTSTATUS> = Option<unsafe extern "C" fn(*mut MYSQLNDUPSERTSTATUS) -> ()>;
-pub type FuncMysqlndResUseResult<MYSQLNDRES, MYSQLNDSTMTDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, *mut MYSQLNDSTMTDATA) -> *mut MYSQLNDRES>;
-pub type MysqlndFetchRowFunc<MYSQLNDRES, Zval, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDRES, *mut *mut Zval, core::ffi::c_uint, *mut bool,) -> EnumFuncStatus>;
-pub type FuncMysqlndResultUnbufferedFreeResult<MYSQLNDRESUNBUFFERED, MYSQLNDSTATS> = Option<unsafe extern "C" fn(*mut MYSQLNDRESUNBUFFERED, *mut MYSQLNDSTATS) -> ()>;
-pub type FuncMysqlndResultUnbufferedFetchLengths<MYSQLNDRESUNBUFFERED> = Option<unsafe extern "C" fn(*const MYSQLNDRESUNBUFFERED) -> *const usize>;
-pub type FuncMysqlndResultUnbufferedNumRows<MYSQLNDRESUNBUFFERED> = Option<unsafe extern "C" fn(*const MYSQLNDRESUNBUFFERED) -> u64>;
-pub type FuncMysqlndResRowDecoder<MYSQLNDROWBUFFER, Zval, MYSQLNDFIELD, MYSQLNDSTATS, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDROWBUFFER, *mut Zval, core::ffi::c_uint, *const MYSQLNDFIELD, bool, *mut MYSQLNDSTATS,) -> EnumFuncStatus>;
-pub type FuncMysqlndResultBufferedFreeResult<MYSQLNDRESBUFFERED> = Option<unsafe extern "C" fn(*mut MYSQLNDRESBUFFERED) -> ()>;
-pub type FuncMysqlndResultBufferedDataSeek<MYSQLNDRESBUFFERED, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDRESBUFFERED, u64) -> EnumFuncStatus>;
-pub type FuncMysqlndResultBufferedFetchLengths<MYSQLNDRESBUFFERED> = Option<unsafe extern "C" fn(*const MYSQLNDRESBUFFERED) -> *const usize>;
-pub type FuncMysqlndResultBufferedNumRows<MYSQLNDRESBUFFERED> = Option<unsafe extern "C" fn(*const MYSQLNDRESBUFFERED) -> u64>;
-pub type FuncMysqlndConnDataSslSet<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataSendClose<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataEndPsession<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> ()>;
-pub type FuncMysqlndConnDataRestartPsession<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> ()>;
-pub type FuncMysqlndConnDataFreeReference<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataGetReference<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> *mut MYSQLNDCONNDATA>;
-pub type FuncMysqlndConnDataQueryReadResultSetHeader<MYSQLNDCONNDATA, MYSQLNDSTMT, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *mut MYSQLNDSTMT) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataDtor<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> ()>;
-pub type FuncMysqlndConnDataFreeOptions<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> ()>;
-pub type FuncMysqlndConnDataFreeContents<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> ()>;
-pub type FuncMysqlndConnDataSetClientOption<MYSQLNDCONNDATA, EnumMysqlndClientOption, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, EnumMysqlndClientOption, *const core::ffi::c_char,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataSetServerOption<MYSQLNDCONNDATA, EnumMysqlndServerOption, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, EnumMysqlndServerOption) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataGetServerStatus<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> core::ffi::c_uint>;
-pub type FuncMysqlndConnDataGetFieldCount<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> core::ffi::c_uint>;
-pub type FuncMysqlndConnDataGetWarningCount<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> core::ffi::c_uint>;
-pub type FuncMysqlndConnDataGetAffectedRows<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> u64>;
-pub type FuncMysqlndConnDataGetLastInsertId<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> u64>;
-pub type FuncMysqlndConnDataListMethod<MYSQLNDCONNDATA, MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char,) -> *mut MYSQLNDRES>;
-pub type FuncMysqlndConnDataCharsetName<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> *const core::ffi::c_char>;
-pub type FuncMysqlndConnDataGetLastMessage<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> *const core::ffi::c_char>;
-pub type FuncMysqlndConnDataGetProtocolInformation<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> core::ffi::c_uint>;
-pub type FuncMysqlndConnDataGetHostInformation<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> *const core::ffi::c_char>;
-pub type FuncMysqlndConnDataGetServerStatistics<MYSQLNDCONNDATA, ZendString, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *mut *mut ZendString) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataGetServerInformation<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> *const core::ffi::c_char>;
-pub type FuncMysqlndConnDataGetServerVersion<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> u64>;
-pub type FuncMysqlndConnDataGetStatistics<MYSQLNDCONNDATA, Zval> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA, *mut Zval) -> ()>;
-pub type FuncMysqlndConnDataGetThreadId<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> u64>;
-pub type FuncMysqlndConnDataGetSqlstate<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> *const core::ffi::c_char>;
-pub type FuncMysqlndConnDataGetErrorStr<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> *const core::ffi::c_char>;
-pub type FuncMysqlndConnDataGetErrorNo<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> core::ffi::c_uint>;
-pub type FuncMysqlndConnDataChangeUser<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char, bool, usize,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataServerDumpDebugInformation<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataSelectDb<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const core::ffi::c_char, usize,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataKillConnection<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, core::ffi::c_uint) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataPing<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataRefreshServer<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, u8) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataStmtInit<MYSQLNDCONNDATA, MYSQLNDSTMT> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> *mut MYSQLNDSTMT>;
-pub type FuncMysqlndConnDataMoreResults<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*const MYSQLNDCONNDATA) -> bool>;
-pub type FuncMysqlndConnDataNextResult<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataStoreResult<MYSQLNDCONNDATA, MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> *mut MYSQLNDRES>;
-pub type FuncMysqlndConnDataUseResult<MYSQLNDCONNDATA, MYSQLNDRES> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> *mut MYSQLNDRES>;
-pub type FuncMysqlndConnDataReapQuery<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataSendQuery<MYSQLNDCONNDATA, Zval, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const core::ffi::c_char, usize, *mut Zval, *mut Zval,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataQuery<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const core::ffi::c_char, usize,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataSetCharset<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *const core::ffi::c_char) -> EnumFuncStatus>;
-pub type FuncMysqlndConnDataEscapeString<MYSQLNDCONNDATA> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *mut core::ffi::c_char, *const core::ffi::c_char, usize,) -> u64>;
-pub type FuncMysqlndConnDataConnect<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, core::ffi::c_uint, MYSQLNDCSTRING, core::ffi::c_uint,) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComHandshake<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, usize,) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComEnableSsl<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, usize, usize, core::ffi::c_uint,) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComStmtClose<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, u64) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComStmtSendLongData<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComStmtReset<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, u64) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComStmtFetch<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComStmtExecute<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComStmtPrepare<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComReapResult<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComChangeUser<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, bool) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComQuery<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComQuit<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComRefresh<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, u8) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComProcessKill<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, core::ffi::c_uint, bool) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComStatistics<MYSQLNDCONNDATA, ZendString, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, *mut *mut ZendString) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComPing<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComInitDb<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, MYSQLNDCSTRING) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComDebug<MYSQLNDCONNDATA, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> EnumFuncStatus>;
-pub type FuncMysqlndExecuteComSetOption<MYSQLNDCONNDATA, EnumMysqlndServerOption, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, EnumMysqlndServerOption) -> EnumFuncStatus>;
-pub type FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory<MYSQLNDCONNDATA, MYSQLNDPROTOCOLPAYLOADDECODERFACTORY> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA, bool,) -> *mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY>;
-pub type FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEOF<MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, MYSQLNDERRORINFO, MYSQLNDUPSERTSTATUS, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, *mut MYSQLNDERRORINFO, *mut MYSQLNDUPSERTSTATUS,) -> EnumFuncStatus>;
-pub type FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOK<MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, MYSQLNDERRORINFO, MYSQLNDUPSERTSTATUS, MYSQLNDSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, *mut MYSQLNDERRORINFO, *mut MYSQLNDUPSERTSTATUS, bool, *mut MYSQLNDSTRING,) -> EnumFuncStatus>;
-pub type FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse<MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, MysqlndPacketType, PhpMysqlndServerCommand, MYSQLNDERRORINFO, MYSQLNDUPSERTSTATUS, MYSQLNDSTRING, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, MysqlndPacketType, bool, PhpMysqlndServerCommand, bool, *mut MYSQLNDERRORINFO, *mut MYSQLNDUPSERTSTATUS, *mut MYSQLNDSTRING,) -> EnumFuncStatus>;
-pub type FuncMysqlndProtocolPayloadDecoderFactorySendCommand<MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, PhpMysqlndServerCommand, MYSQLNDCONNECTIONSTATE, MYSQLNDERRORINFO, MYSQLNDUPSERTSTATUS, MYSQLNDSTATS, FuncMysqlndConnDataSendClose, EnumFuncStatus> = Option<unsafe extern "C" fn(*mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, PhpMysqlndServerCommand, *const core::ffi::c_uchar, usize, bool, *mut MYSQLNDCONNECTIONSTATE, *mut MYSQLNDERRORINFO, *mut MYSQLNDUPSERTSTATUS, *mut MYSQLNDSTATS, FuncMysqlndConnDataSendClose, *mut core::ffi::c_void,) -> EnumFuncStatus>;
-pub type FuncMysqlndConnectionStateSet<MYSQLNDCONNECTIONSTATE, MysqlndConnectionState> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNECTIONSTATE, MysqlndConnectionState) -> ()>;
-pub type FuncMysqlndConnectionStateGet<MYSQLNDCONNECTIONSTATE, MysqlndConnectionState> = Option<unsafe extern "C" fn(*const MYSQLNDCONNECTIONSTATE) -> MysqlndConnectionState>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket<StMysqlndPacketCachedSha2Result> = Option<unsafe extern "C" fn(*mut StMysqlndPacketCachedSha2Result) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket<StMysqlndPacketSha256PkRequestResponse> = Option<unsafe extern "C" fn(*mut StMysqlndPacketSha256PkRequestResponse) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket<StMysqlndPacketSha256PkRequest> = Option<unsafe extern "C" fn(*mut StMysqlndPacketSha256PkRequest) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket<StMysqlndPacketChgUserResp> = Option<unsafe extern "C" fn(*mut StMysqlndPacketChgUserResp) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket<StMysqlndPacketPrepareResponse> = Option<unsafe extern "C" fn(*mut StMysqlndPacketPrepareResponse) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket<StMysqlndPacketStats> = Option<unsafe extern "C" fn(*mut StMysqlndPacketStats) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket<StMysqlndPacketRow> = Option<unsafe extern "C" fn(*mut StMysqlndPacketRow) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket<StMysqlndPacketResField> = Option<unsafe extern "C" fn(*mut StMysqlndPacketResField) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket<StMysqlndPacketRsetHeader> = Option<unsafe extern "C" fn(*mut StMysqlndPacketRsetHeader) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket<StMysqlndPacketEof> = Option<unsafe extern "C" fn(*mut StMysqlndPacketEof) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket<StMysqlndPacketCommand> = Option<unsafe extern "C" fn(*mut StMysqlndPacketCommand) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket<StMysqlndPacketOk> = Option<unsafe extern "C" fn(*mut StMysqlndPacketOk) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket<StMysqlndPacketChangeAuthResponse> = Option<unsafe extern "C" fn(*mut StMysqlndPacketChangeAuthResponse) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket<StMysqlndPacketAuthResponse> = Option<unsafe extern "C" fn(*mut StMysqlndPacketAuthResponse) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket<StMysqlndPacketAuth> = Option<unsafe extern "C" fn(*mut StMysqlndPacketAuth) -> ()>;
-pub type FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket<StMysqlndPacketGreet> = Option<unsafe extern "C" fn(*mut StMysqlndPacketGreet) -> ()>;
-pub type FuncMysqlndObjectFactoryGetVio<MYSQLNDSTATS, MYSQLNDERRORINFO, MYSQLNDVIO> = Option<unsafe extern "C" fn(bool, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO) -> *mut MYSQLNDVIO>;
-pub type FuncMysqlndObjectFactoryGetPfc<MYSQLNDSTATS, MYSQLNDERRORINFO, MYSQLNDPFC> = Option<unsafe extern "C" fn(bool, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO) -> *mut MYSQLNDPFC>;
-pub type FuncMysqlndObjectFactoryGetPreparedStatement<MYSQLNDCONNDATA, MYSQLNDSTMT> = Option<unsafe extern "C" fn(*mut MYSQLNDCONNDATA) -> *mut MYSQLNDSTMT>;
-pub type FuncMysqlndObjectFactoryCloneConnectionObject<MYSQLND> = Option<unsafe extern "C" fn(*mut MYSQLND) -> *mut MYSQLND>;
-pub type FuncMysqlndObjectFactoryGetConnection<StMysqlndObjectFactoryMethods, MYSQLND> = Option<unsafe extern "C" fn(*mut StMysqlndObjectFactoryMethods, bool) -> *mut MYSQLND>;
-pub type FuncMysqlndLocalInfileEnd = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type FuncMysqlndLocalInfileError = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_char, core::ffi::c_uint,) -> core::ffi::c_int>;
-pub type FuncMysqlndLocalInfileRead = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_uchar, core::ffi::c_uint,) -> core::ffi::c_int>;
-pub type FuncMysqlndLocalInfileInit = Option<unsafe extern "C" fn(*mut *mut core::ffi::c_void, *const core::ffi::c_char,) -> core::ffi::c_int>;
+pub type FuncMysqlndUpsertStatusSetAffectedRowsToError<MYSQLNDUPSERTSTATUS> = OptExternFn1<*mut MYSQLNDUPSERTSTATUS, ()>;
+pub type FuncMysqlndUpsertStatusReset<MYSQLNDUPSERTSTATUS> = OptExternFn1<*mut MYSQLNDUPSERTSTATUS, ()>;
+pub type FuncMysqlndResUseResult<MYSQLNDRES, MYSQLNDSTMTDATA> = OptExternFn2<*mut MYSQLNDRES, *mut MYSQLNDSTMTDATA, *mut MYSQLNDRES>;
+pub type MysqlndFetchRowFunc<MYSQLNDRES, Zval, EnumFuncStatus> = OptExternFn4<*mut MYSQLNDRES, *mut *mut Zval, core::ffi::c_uint, *mut bool, EnumFuncStatus>;
+pub type FuncMysqlndResultUnbufferedFreeResult<MYSQLNDRESUNBUFFERED, MYSQLNDSTATS> = OptExternFn2<*mut MYSQLNDRESUNBUFFERED, *mut MYSQLNDSTATS, ()>;
+pub type FuncMysqlndResultUnbufferedFetchLengths<MYSQLNDRESUNBUFFERED> = OptExternFn1<*const MYSQLNDRESUNBUFFERED, *const usize>;
+pub type FuncMysqlndResultUnbufferedNumRows<MYSQLNDRESUNBUFFERED> = OptExternFn1<*const MYSQLNDRESUNBUFFERED, u64>;
+pub type FuncMysqlndResRowDecoder<MYSQLNDROWBUFFER, Zval, MYSQLNDFIELD, MYSQLNDSTATS, EnumFuncStatus> = OptExternFn6<*mut MYSQLNDROWBUFFER, *mut Zval, core::ffi::c_uint, *const MYSQLNDFIELD, bool, *mut MYSQLNDSTATS, EnumFuncStatus>;
+pub type FuncMysqlndResultBufferedFreeResult<MYSQLNDRESBUFFERED> = OptExternFn1<*mut MYSQLNDRESBUFFERED, ()>;
+pub type FuncMysqlndResultBufferedDataSeek<MYSQLNDRESBUFFERED, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDRESBUFFERED, u64, EnumFuncStatus>;
+pub type FuncMysqlndResultBufferedFetchLengths<MYSQLNDRESBUFFERED> = OptExternFn1<*const MYSQLNDRESBUFFERED, *const usize>;
+pub type FuncMysqlndResultBufferedNumRows<MYSQLNDRESBUFFERED> = OptExternFn1<*const MYSQLNDRESBUFFERED, u64>;
+pub type FuncMysqlndConnDataSslSet<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn6<*mut MYSQLNDCONNDATA, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndConnDataSendClose<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndConnDataEndPsession<MYSQLNDCONNDATA> = OptExternFn1<*mut MYSQLNDCONNDATA, ()>;
+pub type FuncMysqlndConnDataRestartPsession<MYSQLNDCONNDATA> = OptExternFn1<*mut MYSQLNDCONNDATA, ()>;
+pub type FuncMysqlndConnDataFreeReference<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndConnDataGetReference<MYSQLNDCONNDATA> = OptExternFn1<*mut MYSQLNDCONNDATA, *mut MYSQLNDCONNDATA>;
+pub type FuncMysqlndConnDataQueryReadResultSetHeader<MYSQLNDCONNDATA, MYSQLNDSTMT, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, *mut MYSQLNDSTMT, EnumFuncStatus>;
+pub type FuncMysqlndConnDataDtor<MYSQLNDCONNDATA> = OptExternFn1<*mut MYSQLNDCONNDATA, ()>;
+pub type FuncMysqlndConnDataFreeOptions<MYSQLNDCONNDATA> = OptExternFn1<*mut MYSQLNDCONNDATA, ()>;
+pub type FuncMysqlndConnDataFreeContents<MYSQLNDCONNDATA> = OptExternFn1<*mut MYSQLNDCONNDATA, ()>;
+pub type FuncMysqlndConnDataSetClientOption<MYSQLNDCONNDATA, EnumMysqlndClientOption, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDCONNDATA, EnumMysqlndClientOption, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndConnDataSetServerOption<MYSQLNDCONNDATA, EnumMysqlndServerOption, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, EnumMysqlndServerOption, EnumFuncStatus>;
+pub type FuncMysqlndConnDataGetServerStatus<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, core::ffi::c_uint>;
+pub type FuncMysqlndConnDataGetFieldCount<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, core::ffi::c_uint>;
+pub type FuncMysqlndConnDataGetWarningCount<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, core::ffi::c_uint>;
+pub type FuncMysqlndConnDataGetAffectedRows<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, u64>;
+pub type FuncMysqlndConnDataGetLastInsertId<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, u64>;
+pub type FuncMysqlndConnDataListMethod<MYSQLNDCONNDATA, MYSQLNDRES> = OptExternFn4<*mut MYSQLNDCONNDATA, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char, *mut MYSQLNDRES>;
+pub type FuncMysqlndConnDataCharsetName<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, *const core::ffi::c_char>;
+pub type FuncMysqlndConnDataGetLastMessage<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, *const core::ffi::c_char>;
+pub type FuncMysqlndConnDataGetProtocolInformation<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, core::ffi::c_uint>;
+pub type FuncMysqlndConnDataGetHostInformation<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, *const core::ffi::c_char>;
+pub type FuncMysqlndConnDataGetServerStatistics<MYSQLNDCONNDATA, ZendString, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, *mut *mut ZendString, EnumFuncStatus>;
+pub type FuncMysqlndConnDataGetServerInformation<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, *const core::ffi::c_char>;
+pub type FuncMysqlndConnDataGetServerVersion<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, u64>;
+pub type FuncMysqlndConnDataGetStatistics<MYSQLNDCONNDATA, Zval> = OptExternFn2<*const MYSQLNDCONNDATA, *mut Zval, ()>;
+pub type FuncMysqlndConnDataGetThreadId<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, u64>;
+pub type FuncMysqlndConnDataGetSqlstate<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, *const core::ffi::c_char>;
+pub type FuncMysqlndConnDataGetErrorStr<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, *const core::ffi::c_char>;
+pub type FuncMysqlndConnDataGetErrorNo<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, core::ffi::c_uint>;
+pub type FuncMysqlndConnDataChangeUser<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn6<*mut MYSQLNDCONNDATA, *const core::ffi::c_char, *const core::ffi::c_char, *const core::ffi::c_char, bool, usize, EnumFuncStatus>;
+pub type FuncMysqlndConnDataServerDumpDebugInformation<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndConnDataSelectDb<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDCONNDATA, *const core::ffi::c_char, usize, EnumFuncStatus>;
+pub type FuncMysqlndConnDataKillConnection<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, core::ffi::c_uint, EnumFuncStatus>;
+pub type FuncMysqlndConnDataPing<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndConnDataRefreshServer<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, u8, EnumFuncStatus>;
+pub type FuncMysqlndConnDataStmtInit<MYSQLNDCONNDATA, MYSQLNDSTMT> = OptExternFn1<*mut MYSQLNDCONNDATA, *mut MYSQLNDSTMT>;
+pub type FuncMysqlndConnDataMoreResults<MYSQLNDCONNDATA> = OptExternFn1<*const MYSQLNDCONNDATA, bool>;
+pub type FuncMysqlndConnDataNextResult<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndConnDataStoreResult<MYSQLNDCONNDATA, MYSQLNDRES> = OptExternFn1<*mut MYSQLNDCONNDATA, *mut MYSQLNDRES>;
+pub type FuncMysqlndConnDataUseResult<MYSQLNDCONNDATA, MYSQLNDRES> = OptExternFn1<*mut MYSQLNDCONNDATA, *mut MYSQLNDRES>;
+pub type FuncMysqlndConnDataReapQuery<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndConnDataSendQuery<MYSQLNDCONNDATA, Zval, EnumFuncStatus> = OptExternFn5<*mut MYSQLNDCONNDATA, *const core::ffi::c_char, usize, *mut Zval, *mut Zval, EnumFuncStatus>;
+pub type FuncMysqlndConnDataQuery<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDCONNDATA, *const core::ffi::c_char, usize, EnumFuncStatus>;
+pub type FuncMysqlndConnDataSetCharset<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, *const core::ffi::c_char, EnumFuncStatus>;
+pub type FuncMysqlndConnDataEscapeString<MYSQLNDCONNDATA> = OptExternFn4<*mut MYSQLNDCONNDATA, *mut core::ffi::c_char, *const core::ffi::c_char, usize, u64>;
+pub type FuncMysqlndConnDataConnect<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn8<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, core::ffi::c_uint, MYSQLNDCSTRING, core::ffi::c_uint, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComHandshake<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn5<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, MYSQLNDCSTRING, MYSQLNDCSTRING, usize, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComEnableSsl<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn4<*mut MYSQLNDCONNDATA, usize, usize, core::ffi::c_uint, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComStmtClose<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, u64, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComStmtSendLongData<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComStmtReset<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, u64, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComStmtFetch<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComStmtExecute<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComStmtPrepare<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComReapResult<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComChangeUser<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, bool, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComQuery<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComQuit<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComRefresh<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, u8, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComProcessKill<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDCONNDATA, core::ffi::c_uint, bool, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComStatistics<MYSQLNDCONNDATA, ZendString, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, *mut *mut ZendString, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComPing<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComInitDb<MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, MYSQLNDCSTRING, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComDebug<MYSQLNDCONNDATA, EnumFuncStatus> = OptExternFn1<*mut MYSQLNDCONNDATA, EnumFuncStatus>;
+pub type FuncMysqlndExecuteComSetOption<MYSQLNDCONNDATA, EnumMysqlndServerOption, EnumFuncStatus> = OptExternFn2<*mut MYSQLNDCONNDATA, EnumMysqlndServerOption, EnumFuncStatus>;
+pub type FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory<MYSQLNDCONNDATA, MYSQLNDPROTOCOLPAYLOADDECODERFACTORY> = OptExternFn2<*mut MYSQLNDCONNDATA, bool, *mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY>;
+pub type FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEOF<MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, MYSQLNDERRORINFO, MYSQLNDUPSERTSTATUS, EnumFuncStatus> = OptExternFn3<*mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, *mut MYSQLNDERRORINFO, *mut MYSQLNDUPSERTSTATUS, EnumFuncStatus>;
+pub type FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOK<MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, MYSQLNDERRORINFO, MYSQLNDUPSERTSTATUS, MYSQLNDSTRING, EnumFuncStatus> = OptExternFn5<*mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, *mut MYSQLNDERRORINFO, *mut MYSQLNDUPSERTSTATUS, bool, *mut MYSQLNDSTRING, EnumFuncStatus>;
+pub type FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse<MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, MysqlndPacketType, PhpMysqlndServerCommand, MYSQLNDERRORINFO, MYSQLNDUPSERTSTATUS, MYSQLNDSTRING, EnumFuncStatus> = OptExternFn8<*mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, MysqlndPacketType, bool, PhpMysqlndServerCommand, bool, *mut MYSQLNDERRORINFO, *mut MYSQLNDUPSERTSTATUS, *mut MYSQLNDSTRING, EnumFuncStatus>;
+pub type FuncMysqlndProtocolPayloadDecoderFactorySendCommand<MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, PhpMysqlndServerCommand, MYSQLNDCONNECTIONSTATE, MYSQLNDERRORINFO, MYSQLNDUPSERTSTATUS, MYSQLNDSTATS, FuncMysqlndConnDataSendClose, EnumFuncStatus> = OptExternFn11<*mut MYSQLNDPROTOCOLPAYLOADDECODERFACTORY, PhpMysqlndServerCommand, *const core::ffi::c_uchar, usize, bool, *mut MYSQLNDCONNECTIONSTATE, *mut MYSQLNDERRORINFO, *mut MYSQLNDUPSERTSTATUS, *mut MYSQLNDSTATS, FuncMysqlndConnDataSendClose, *mut core::ffi::c_void, EnumFuncStatus>;
+pub type FuncMysqlndConnectionStateSet<MYSQLNDCONNECTIONSTATE, MysqlndConnectionState> = OptExternFn2<*mut MYSQLNDCONNECTIONSTATE, MysqlndConnectionState, ()>;
+pub type FuncMysqlndConnectionStateGet<MYSQLNDCONNECTIONSTATE, MysqlndConnectionState> = OptExternFn1<*const MYSQLNDCONNECTIONSTATE, MysqlndConnectionState>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket<StMysqlndPacketCachedSha2Result> = OptExternFn1<*mut StMysqlndPacketCachedSha2Result, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket<StMysqlndPacketSha256PkRequestResponse> = OptExternFn1<*mut StMysqlndPacketSha256PkRequestResponse, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket<StMysqlndPacketSha256PkRequest> = OptExternFn1<*mut StMysqlndPacketSha256PkRequest, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket<StMysqlndPacketChgUserResp> = OptExternFn1<*mut StMysqlndPacketChgUserResp, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket<StMysqlndPacketPrepareResponse> = OptExternFn1<*mut StMysqlndPacketPrepareResponse, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket<StMysqlndPacketStats> = OptExternFn1<*mut StMysqlndPacketStats, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket<StMysqlndPacketRow> = OptExternFn1<*mut StMysqlndPacketRow, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket<StMysqlndPacketResField> = OptExternFn1<*mut StMysqlndPacketResField, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket<StMysqlndPacketRsetHeader> = OptExternFn1<*mut StMysqlndPacketRsetHeader, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket<StMysqlndPacketEof> = OptExternFn1<*mut StMysqlndPacketEof, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket<StMysqlndPacketCommand> = OptExternFn1<*mut StMysqlndPacketCommand, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket<StMysqlndPacketOk> = OptExternFn1<*mut StMysqlndPacketOk, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket<StMysqlndPacketChangeAuthResponse> = OptExternFn1<*mut StMysqlndPacketChangeAuthResponse, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket<StMysqlndPacketAuthResponse> = OptExternFn1<*mut StMysqlndPacketAuthResponse, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket<StMysqlndPacketAuth> = OptExternFn1<*mut StMysqlndPacketAuth, ()>;
+pub type FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket<StMysqlndPacketGreet> = OptExternFn1<*mut StMysqlndPacketGreet, ()>;
+pub type FuncMysqlndObjectFactoryGetVio<MYSQLNDSTATS, MYSQLNDERRORINFO, MYSQLNDVIO> = OptExternFn3<bool, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, *mut MYSQLNDVIO>;
+pub type FuncMysqlndObjectFactoryGetPfc<MYSQLNDSTATS, MYSQLNDERRORINFO, MYSQLNDPFC> = OptExternFn3<bool, *mut MYSQLNDSTATS, *mut MYSQLNDERRORINFO, *mut MYSQLNDPFC>;
+pub type FuncMysqlndObjectFactoryGetPreparedStatement<MYSQLNDCONNDATA, MYSQLNDSTMT> = OptExternFn1<*mut MYSQLNDCONNDATA, *mut MYSQLNDSTMT>;
+pub type FuncMysqlndObjectFactoryCloneConnectionObject<MYSQLND> = OptExternFn1<*mut MYSQLND, *mut MYSQLND>;
+pub type FuncMysqlndObjectFactoryGetConnection<StMysqlndObjectFactoryMethods, MYSQLND> = OptExternFn2<*mut StMysqlndObjectFactoryMethods, bool, *mut MYSQLND>;
+pub type FuncMysqlndLocalInfileEnd = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type FuncMysqlndLocalInfileError = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, core::ffi::c_uint, core::ffi::c_int>;
+pub type FuncMysqlndLocalInfileRead = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_uchar, core::ffi::c_uint, core::ffi::c_int>;
+pub type FuncMysqlndLocalInfileInit = OptExternFn2<*mut *mut core::ffi::c_void, *const core::ffi::c_char, core::ffi::c_int>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type ZendObjectGetPropertiesForT<ZendObject, ZendArray> = Option<unsafe extern "C" fn(*mut ZendObject, core::ffi::c_uint) -> *mut ZendArray>;
-pub type ZendObjectCompareT<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut Zval) -> core::ffi::c_int>;
-pub type ZendObjectDoOperationT<Zval> = Option<unsafe extern "C" fn(u8, *mut Zval, *mut Zval, *mut Zval) -> core::ffi::c_int>;
-pub type ZendObjectGetDebugInfoT<ZendObject, HashTable> = Option<unsafe extern "C" fn(*mut ZendObject, *mut core::ffi::c_int) -> *mut HashTable>;
-pub type ZendObjectCountElementsT<ZendObject> = Option<unsafe extern "C" fn(*mut ZendObject, *mut i64) -> core::ffi::c_int>;
-pub type ZendObjectCastT<ZendObject, Zval> = Option<unsafe extern "C" fn(*mut ZendObject, *mut Zval, core::ffi::c_int) -> core::ffi::c_int>;
-pub type ZendObjectGetClassNameT<ZendObject, ZendString> = Option<unsafe extern "C" fn(*const ZendObject) -> *mut ZendString>;
-pub type ZendObjectGetConstructorT<ZendObject, ZendFunction> = Option<unsafe extern "C" fn(*mut ZendObject) -> *mut ZendFunction>;
-pub type ZendObjectGetPropertiesT<ZendObject, HashTable> = Option<unsafe extern "C" fn(*mut ZendObject) -> *mut HashTable>;
-pub type ZendObjectUnsetDimensionT<ZendObject, Zval> = Option<unsafe extern "C" fn(*mut ZendObject, *mut Zval) -> ()>;
-pub type ZendObjectWriteDimensionT<ZendObject, Zval> = Option<unsafe extern "C" fn(*mut ZendObject, *mut Zval, *mut Zval) -> ()>;
-pub type ZendObjectCloneObjT<ZendObject> = Option<unsafe extern "C" fn(*mut ZendObject) -> *mut ZendObject>;
+pub type ZendObjectGetPropertiesForT<ZendObject, ZendArray> = OptExternFn2<*mut ZendObject, core::ffi::c_uint, *mut ZendArray>;
+pub type ZendObjectCompareT<Zval> = OptExternFn2<*mut Zval, *mut Zval, core::ffi::c_int>;
+pub type ZendObjectDoOperationT<Zval> = OptExternFn4<u8, *mut Zval, *mut Zval, *mut Zval, core::ffi::c_int>;
+pub type ZendObjectGetDebugInfoT<ZendObject, HashTable> = OptExternFn2<*mut ZendObject, *mut core::ffi::c_int, *mut HashTable>;
+pub type ZendObjectCountElementsT<ZendObject> = OptExternFn2<*mut ZendObject, *mut i64, core::ffi::c_int>;
+pub type ZendObjectCastT<ZendObject, Zval> = OptExternFn3<*mut ZendObject, *mut Zval, core::ffi::c_int, core::ffi::c_int>;
+pub type ZendObjectGetClassNameT<ZendObject, ZendString> = OptExternFn1<*const ZendObject, *mut ZendString>;
+pub type ZendObjectGetConstructorT<ZendObject, ZendFunction> = OptExternFn1<*mut ZendObject, *mut ZendFunction>;
+pub type ZendObjectGetPropertiesT<ZendObject, HashTable> = OptExternFn1<*mut ZendObject, *mut HashTable>;
+pub type ZendObjectUnsetDimensionT<ZendObject, Zval> = OptExternFn2<*mut ZendObject, *mut Zval, ()>;
+pub type ZendObjectWriteDimensionT<ZendObject, Zval> = OptExternFn3<*mut ZendObject, *mut Zval, *mut Zval, ()>;
+pub type ZendObjectCloneObjT<ZendObject> = OptExternFn1<*mut ZendObject, *mut ZendObject>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type LxbDomNodeCbSetValueF<LxbDomNodeT, LxbCharT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbDomNodeT, *const LxbCharT, usize) -> LxbStatusT>;
-pub type LxbDomNodeCbDestroyF<LxbDomNodeT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbDomNodeT) -> LxbStatusT>;
-pub type LxbDomNodeCbRemoveF<LxbDomNodeT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbDomNodeT) -> LxbStatusT>;
-pub type LxbDomNodeCbInsertF<LxbDomNodeT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbDomNodeT) -> LxbStatusT>;
-pub type LxbDomInterfaceDestroyF = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> *mut core::ffi::c_void>;
-pub type LxbDomInterfaceCloneF<LxbDomDocumentT> = Option<unsafe extern "C" fn(*mut LxbDomDocumentT, *const core::ffi::c_void,) -> *mut core::ffi::c_void>;
-pub type LxbDomInterfaceCreateF<LxbDomDocumentT, LxbTagIdT, LxbNsIdT> = Option<unsafe extern "C" fn(*mut LxbDomDocumentT, LxbTagIdT, LxbNsIdT,) -> *mut core::ffi::c_void>;
-pub type ZendStringInitInternedFuncT<ZendString> = Option<unsafe extern "C" fn(*const core::ffi::c_char, usize, bool) -> *mut ZendString>;
-pub type LxbHtmlDocumentDoneCbF<LxbHtmlDocumentT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbHtmlDocumentT) -> LxbStatusT>;
-pub type LxbHtmlDocumentParseCbF<LxbHtmlTreeT, LxbDomNodeT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbHtmlTreeT, *mut LxbDomNodeT) -> LxbStatusT>;
+pub type LxbDomNodeCbSetValueF<LxbDomNodeT, LxbCharT, LxbStatusT> = OptExternFn3<*mut LxbDomNodeT, *const LxbCharT, usize, LxbStatusT>;
+pub type LxbDomNodeCbDestroyF<LxbDomNodeT, LxbStatusT> = OptExternFn1<*mut LxbDomNodeT, LxbStatusT>;
+pub type LxbDomNodeCbRemoveF<LxbDomNodeT, LxbStatusT> = OptExternFn1<*mut LxbDomNodeT, LxbStatusT>;
+pub type LxbDomNodeCbInsertF<LxbDomNodeT, LxbStatusT> = OptExternFn1<*mut LxbDomNodeT, LxbStatusT>;
+pub type LxbDomInterfaceDestroyF = OptExternFn1<*mut core::ffi::c_void, *mut core::ffi::c_void>;
+pub type LxbDomInterfaceCloneF<LxbDomDocumentT> = OptExternFn2<*mut LxbDomDocumentT, *const core::ffi::c_void, *mut core::ffi::c_void>;
+pub type LxbDomInterfaceCreateF<LxbDomDocumentT, LxbTagIdT, LxbNsIdT> = OptExternFn3<*mut LxbDomDocumentT, LxbTagIdT, LxbNsIdT, *mut core::ffi::c_void>;
+pub type ZendStringInitInternedFuncT<ZendString> = OptExternFn3<*const core::ffi::c_char, usize, bool, *mut ZendString>;
+pub type LxbHtmlDocumentDoneCbF<LxbHtmlDocumentT, LxbStatusT> = OptExternFn1<*mut LxbHtmlDocumentT, LxbStatusT>;
+pub type LxbHtmlDocumentParseCbF<LxbHtmlTreeT, LxbDomNodeT, LxbStatusT> = OptExternFn2<*mut LxbHtmlTreeT, *mut LxbDomNodeT, LxbStatusT>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type PhpStreamNotificationFunc<PhpStreamContext> = Option<unsafe extern "C" fn(*mut PhpStreamContext, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_char, core::ffi::c_int, usize, usize, *mut core::ffi::c_void,) -> ()>;
-pub type LlistDtorFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
+pub type PhpStreamNotificationFunc<PhpStreamContext> = OptExternFn8<*mut PhpStreamContext, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_char, core::ffi::c_int, usize, usize, *mut core::ffi::c_void, ()>;
+pub type LlistDtorFuncT = OptExternFn1<*mut core::ffi::c_void, ()>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type ZendIniParserCbT<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut Zval, *mut Zval, core::ffi::c_int, *mut core::ffi::c_void,) -> ()>;
-pub type ZendStreamFsizerT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> usize>;
-pub type ZendStreamCloserT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type LxbHtmlTokenizerTokenF<LxbHtmlTokenizerT, LxbHtmlTokenT> = Option<unsafe extern "C" fn(*mut LxbHtmlTokenizerT, *mut LxbHtmlTokenT, *mut core::ffi::c_void,) -> *mut LxbHtmlTokenT>;
-pub type LxbHtmlTokenizerStateF<LxbHtmlTokenizerT, LxbCharT> = Option<unsafe extern "C" fn(*mut LxbHtmlTokenizerT, *const LxbCharT, *const LxbCharT,) -> *const LxbCharT>;
-pub type XdebugLlistDtor = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void) -> ()>;
-pub type UserOpcodeHandlerT<ZendExecuteData> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> core::ffi::c_int>;
-pub type XdebugHashDtorT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type XdebugHashApplySorterT = Option<unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void,) -> core::ffi::c_int>;
-pub type XdebugVectorDtor = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type LxbHtmlTreeAppendAttrF<LxbHtmlTreeT, LxbDomAttrT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbHtmlTreeT, *mut LxbDomAttrT, *mut core::ffi::c_void,) -> LxbStatusT>;
-pub type LxbHtmlTreeInsertionModeF<LxbHtmlTreeT, LxbHtmlTokenT> = Option<unsafe extern "C" fn(*mut LxbHtmlTreeT, *mut LxbHtmlTokenT) -> bool>;
-pub type XmlFreeFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type ZendFiberClean<ZendFiberContext> = Option<unsafe extern "C" fn(*mut ZendFiberContext) -> ()>;
-pub type ZendFiberCoroutine<ZendFiberTransfer> = Option<unsafe extern "C" fn(*mut ZendFiberTransfer) -> ()>;
-pub type MbCutFn<ZendString> = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, usize, usize, *mut core::ffi::c_uchar,) -> *mut ZendString>;
-pub type MbCheckFn = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, usize) -> bool>;
-pub type MbFromWcharFn<MbConvertBuf> = Option<unsafe extern "C" fn(*mut u32, usize, *mut MbConvertBuf, bool) -> ()>;
-pub type MbToWcharFn = Option<unsafe extern "C" fn(*mut *mut core::ffi::c_uchar, *mut usize, *mut u32, usize, *mut core::ffi::c_uint,) -> usize>;
-pub type FlushFunctionT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> core::ffi::c_int>;
-pub type OutputFunctionT = Option<unsafe extern "C" fn(core::ffi::c_int, *mut core::ffi::c_void) -> core::ffi::c_int>;
-pub type FilterFlushT<MbflConvertFilter> = Option<unsafe extern "C" fn(*mut MbflConvertFilter) -> core::ffi::c_int>;
-pub type SighandlerT = Option<unsafe extern "C" fn(core::ffi::c_int) -> ()>;
-pub type ZendStreamReaderT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_char, usize,) -> isize>;
+pub type ZendIniParserCbT<Zval> = OptExternFn5<*mut Zval, *mut Zval, *mut Zval, core::ffi::c_int, *mut core::ffi::c_void, ()>;
+pub type ZendStreamFsizerT = OptExternFn1<*mut core::ffi::c_void, usize>;
+pub type ZendStreamCloserT = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type LxbHtmlTokenizerTokenF<LxbHtmlTokenizerT, LxbHtmlTokenT> = OptExternFn3<*mut LxbHtmlTokenizerT, *mut LxbHtmlTokenT, *mut core::ffi::c_void, *mut LxbHtmlTokenT>;
+pub type LxbHtmlTokenizerStateF<LxbHtmlTokenizerT, LxbCharT> = OptExternFn3<*mut LxbHtmlTokenizerT, *const LxbCharT, *const LxbCharT, *const LxbCharT>;
+pub type XdebugLlistDtor = OptExternFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
+pub type UserOpcodeHandlerT<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, core::ffi::c_int>;
+pub type XdebugHashDtorT = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type XdebugHashApplySorterT = OptExternFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
+pub type XdebugVectorDtor = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type LxbHtmlTreeAppendAttrF<LxbHtmlTreeT, LxbDomAttrT, LxbStatusT> = OptExternFn3<*mut LxbHtmlTreeT, *mut LxbDomAttrT, *mut core::ffi::c_void, LxbStatusT>;
+pub type LxbHtmlTreeInsertionModeF<LxbHtmlTreeT, LxbHtmlTokenT> = OptExternFn2<*mut LxbHtmlTreeT, *mut LxbHtmlTokenT, bool>;
+pub type XmlFreeFunc = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type ZendFiberClean<ZendFiberContext> = OptExternFn1<*mut ZendFiberContext, ()>;
+pub type ZendFiberCoroutine<ZendFiberTransfer> = OptExternFn1<*mut ZendFiberTransfer, ()>;
+pub type MbCutFn<ZendString> = OptExternFn4<*mut core::ffi::c_uchar, usize, usize, *mut core::ffi::c_uchar, *mut ZendString>;
+pub type MbCheckFn = OptExternFn2<*mut core::ffi::c_uchar, usize, bool>;
+pub type MbFromWcharFn<MbConvertBuf> = OptExternFn4<*mut u32, usize, *mut MbConvertBuf, bool, ()>;
+pub type MbToWcharFn = OptExternFn5<*mut *mut core::ffi::c_uchar, *mut usize, *mut u32, usize, *mut core::ffi::c_uint, usize>;
+pub type FlushFunctionT = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
+pub type OutputFunctionT = OptExternFn2<core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>;
+pub type FilterFlushT<MbflConvertFilter> = OptExternFn1<*mut MbflConvertFilter, core::ffi::c_int>;
+pub type SighandlerT = OptExternFn1<core::ffi::c_int, ()>;
+pub type ZendStreamReaderT = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, usize, isize>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type PdoStmtCursorCloserFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT) -> core::ffi::c_int>;
-pub type PdoStmtNextRowsetFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT) -> core::ffi::c_int>;
-pub type PdoStmtGetColumnMetaFunc<PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoStmtT, i64, *mut Zval) -> core::ffi::c_int>;
-pub type PdoStmtGetAttrFunc<PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoStmtT, i64, *mut Zval) -> core::ffi::c_int>;
-pub type PdoStmtSetAttrFunc<PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoStmtT, i64, *mut Zval) -> core::ffi::c_int>;
-pub type PdoStmtParamHookFunc<PdoStmtT, PdoBoundParamData, PdoParamEvent> = Option<unsafe extern "C" fn(*mut PdoStmtT, *mut PdoBoundParamData, PdoParamEvent,) -> core::ffi::c_int>;
-pub type PdoStmtGetColDataFunc<PdoStmtT, Zval, PdoParamType> = Option<unsafe extern "C" fn(*mut PdoStmtT, core::ffi::c_int, *mut Zval, *mut PdoParamType,) -> core::ffi::c_int>;
-pub type PdoStmtDescribeColFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT, core::ffi::c_int) -> core::ffi::c_int>;
-pub type PdoStmtExecuteFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT) -> core::ffi::c_int>;
-pub type PdoStmtDtorFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT) -> core::ffi::c_int>;
-pub type PdoDbhSqlScanner<PdoScannerT> = Option<unsafe extern "C" fn(*mut PdoScannerT) -> core::ffi::c_int>;
-pub type PdoDbhGetGcFunc<PdoDbhT, ZendGetGcBuffer> = Option<unsafe extern "C" fn(*mut PdoDbhT, *mut ZendGetGcBuffer) -> ()>;
-pub type PdoDbhTxnFunc<PdoDbhT> = Option<unsafe extern "C" fn(*mut PdoDbhT) -> bool>;
-pub type PdoDbhRequestShutdown<PdoDbhT> = Option<unsafe extern "C" fn(*mut PdoDbhT) -> ()>;
-pub type PdoDbhCheckLivenessFunc<PdoDbhT> = Option<unsafe extern "C" fn(*mut PdoDbhT) -> core::ffi::c_int>;
-pub type PdoDbhGetAttrFunc<PdoDbhT, Zval> = Option<unsafe extern "C" fn(*mut PdoDbhT, i64, *mut Zval) -> core::ffi::c_int>;
-pub type PdoDbhFetchErrorFunc<PdoDbhT, PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoDbhT, *mut PdoStmtT, *mut Zval) -> ()>;
-pub type PdoDbhLastIdFunc<PdoDbhT, ZendString> = Option<unsafe extern "C" fn(*mut PdoDbhT, *const ZendString) -> *mut ZendString>;
-pub type PdoDbhSetAttrFunc<PdoDbhT, Zval> = Option<unsafe extern "C" fn(*mut PdoDbhT, i64, *mut Zval) -> bool>;
-pub type PdoDbhDoFunc<PdoDbhT, ZendString> = Option<unsafe extern "C" fn(*mut PdoDbhT, *const ZendString) -> i64>;
-pub type PdoDbhCloseFunc<PdoDbhT> = Option<unsafe extern "C" fn(*mut PdoDbhT) -> ()>;
+pub type PdoStmtCursorCloserFunc<PdoStmtT> = OptExternFn1<*mut PdoStmtT, core::ffi::c_int>;
+pub type PdoStmtNextRowsetFunc<PdoStmtT> = OptExternFn1<*mut PdoStmtT, core::ffi::c_int>;
+pub type PdoStmtGetColumnMetaFunc<PdoStmtT, Zval> = OptExternFn3<*mut PdoStmtT, i64, *mut Zval, core::ffi::c_int>;
+pub type PdoStmtGetAttrFunc<PdoStmtT, Zval> = OptExternFn3<*mut PdoStmtT, i64, *mut Zval, core::ffi::c_int>;
+pub type PdoStmtSetAttrFunc<PdoStmtT, Zval> = OptExternFn3<*mut PdoStmtT, i64, *mut Zval, core::ffi::c_int>;
+pub type PdoStmtParamHookFunc<PdoStmtT, PdoBoundParamData, PdoParamEvent> = OptExternFn3<*mut PdoStmtT, *mut PdoBoundParamData, PdoParamEvent, core::ffi::c_int>;
+pub type PdoStmtGetColDataFunc<PdoStmtT, Zval, PdoParamType> = OptExternFn4<*mut PdoStmtT, core::ffi::c_int, *mut Zval, *mut PdoParamType, core::ffi::c_int>;
+pub type PdoStmtDescribeColFunc<PdoStmtT> = OptExternFn2<*mut PdoStmtT, core::ffi::c_int, core::ffi::c_int>;
+pub type PdoStmtExecuteFunc<PdoStmtT> = OptExternFn1<*mut PdoStmtT, core::ffi::c_int>;
+pub type PdoStmtDtorFunc<PdoStmtT> = OptExternFn1<*mut PdoStmtT, core::ffi::c_int>;
+pub type PdoDbhSqlScanner<PdoScannerT> = OptExternFn1<*mut PdoScannerT, core::ffi::c_int>;
+pub type PdoDbhGetGcFunc<PdoDbhT, ZendGetGcBuffer> = OptExternFn2<*mut PdoDbhT, *mut ZendGetGcBuffer, ()>;
+pub type PdoDbhTxnFunc<PdoDbhT> = OptExternFn1<*mut PdoDbhT, bool>;
+pub type PdoDbhRequestShutdown<PdoDbhT> = OptExternFn1<*mut PdoDbhT, ()>;
+pub type PdoDbhCheckLivenessFunc<PdoDbhT> = OptExternFn1<*mut PdoDbhT, core::ffi::c_int>;
+pub type PdoDbhGetAttrFunc<PdoDbhT, Zval> = OptExternFn3<*mut PdoDbhT, i64, *mut Zval, core::ffi::c_int>;
+pub type PdoDbhFetchErrorFunc<PdoDbhT, PdoStmtT, Zval> = OptExternFn3<*mut PdoDbhT, *mut PdoStmtT, *mut Zval, ()>;
+pub type PdoDbhLastIdFunc<PdoDbhT, ZendString> = OptExternFn2<*mut PdoDbhT, *const ZendString, *mut ZendString>;
+pub type PdoDbhSetAttrFunc<PdoDbhT, Zval> = OptExternFn3<*mut PdoDbhT, i64, *mut Zval, bool>;
+pub type PdoDbhDoFunc<PdoDbhT, ZendString> = OptExternFn2<*mut PdoDbhT, *const ZendString, i64>;
+pub type PdoDbhCloseFunc<PdoDbhT> = OptExternFn1<*mut PdoDbhT, ()>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type LxbCssParserStateF<LxbCssParserT, LxbCssSyntaxTokenT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void,) -> bool>;
-pub type LxbCssSyntaxCbDoneF<LxbCssParserT, LxbCssSyntaxTokenT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, bool,) -> LxbStatusT>;
-pub type LxbCssSyntaxBeginQualifiedRuleF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbQualifiedRuleT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> *const LxbCssSyntaxCbQualifiedRuleT>;
-pub type LxbCssSyntaxBeginBlockF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbBlockT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> *const LxbCssSyntaxCbBlockT>;
-pub type LxbCssSyntaxBeginDeclarationsF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbDeclarationsT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> *const LxbCssSyntaxCbDeclarationsT>;
-pub type LxbCssSyntaxDeclarationEndF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxDeclarationOffsetT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *mut core::ffi::c_void, *mut core::ffi::c_void, *const LxbCssSyntaxTokenT, *mut LxbCssSyntaxDeclarationOffsetT, bool, bool,) -> LxbStatusT>;
-pub type LxbCssSyntaxDeclarationNameF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssParserStateF> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> LxbCssParserStateF>;
-pub type LxbCssSyntaxBeginAtRuleF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbAtRuleT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void,) -> *const LxbCssSyntaxCbAtRuleT>;
-pub type LxbCssSyntaxStateF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxRuleT> = Option<unsafe extern "C" fn(*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut LxbCssSyntaxRuleT,) -> *const LxbCssSyntaxTokenT>;
-pub type UriFuncFree<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, *mut core::ffi::c_void) -> ()>;
-pub type UriFuncReallocarray<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, *mut core::ffi::c_void, usize, usize,) -> *mut core::ffi::c_void>;
-pub type UriFuncRealloc<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, *mut core::ffi::c_void, usize,) -> *mut core::ffi::c_void>;
-pub type UriFuncMalloc<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, usize) -> *mut core::ffi::c_void>;
-pub type CopyCtorFuncT<Zval> = Option<unsafe extern "C" fn(*mut Zval) -> ()>;
-pub type UriFuncCalloc<UriMemoryManagerStruct> = Option<unsafe extern "C" fn(*mut UriMemoryManagerStruct, usize, usize,) -> *mut core::ffi::c_void>;
-pub type PhpHashSerializeFuncT<PhpHashcontextObject, Zval, HashSpecResult> = Option<unsafe extern "C" fn(*const PhpHashcontextObject, *mut i64, *mut Zval,) -> HashSpecResult>;
-pub type PhpHashCopyFuncT = Option<unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void, *mut core::ffi::c_void,) -> core::ffi::c_int>;
-pub type PhpHashFinalFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, *mut core::ffi::c_void) -> ()>;
-pub type PhpHashInitFuncT<HashTable> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut HashTable) -> ()>;
-pub type CompareFuncT = Option<unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void,) -> core::ffi::c_int>;
+pub type LxbCssParserStateF<LxbCssParserT, LxbCssSyntaxTokenT> = OptExternFn3<*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, bool>;
+pub type LxbCssSyntaxCbDoneF<LxbCssParserT, LxbCssSyntaxTokenT, LxbStatusT> = OptExternFn4<*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, bool, LxbStatusT>;
+pub type LxbCssSyntaxBeginQualifiedRuleF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbQualifiedRuleT> = OptExternFn4<*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void, *const LxbCssSyntaxCbQualifiedRuleT>;
+pub type LxbCssSyntaxBeginBlockF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbBlockT> = OptExternFn4<*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void, *const LxbCssSyntaxCbBlockT>;
+pub type LxbCssSyntaxBeginDeclarationsF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbDeclarationsT> = OptExternFn4<*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void, *const LxbCssSyntaxCbDeclarationsT>;
+pub type LxbCssSyntaxDeclarationEndF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxDeclarationOffsetT, LxbStatusT> = OptExternFn7<*mut LxbCssParserT, *mut core::ffi::c_void, *mut core::ffi::c_void, *const LxbCssSyntaxTokenT, *mut LxbCssSyntaxDeclarationOffsetT, bool, bool, LxbStatusT>;
+pub type LxbCssSyntaxDeclarationNameF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssParserStateF> = OptExternFn4<*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void, LxbCssParserStateF>;
+pub type LxbCssSyntaxBeginAtRuleF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxCbAtRuleT> = OptExternFn4<*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut core::ffi::c_void, *mut *mut core::ffi::c_void, *const LxbCssSyntaxCbAtRuleT>;
+pub type LxbCssSyntaxStateF<LxbCssParserT, LxbCssSyntaxTokenT, LxbCssSyntaxRuleT> = OptExternFn3<*mut LxbCssParserT, *const LxbCssSyntaxTokenT, *mut LxbCssSyntaxRuleT, *const LxbCssSyntaxTokenT>;
+pub type UriFuncFree<UriMemoryManagerStruct> = OptExternFn2<*mut UriMemoryManagerStruct, *mut core::ffi::c_void, ()>;
+pub type UriFuncReallocarray<UriMemoryManagerStruct> = OptExternFn4<*mut UriMemoryManagerStruct, *mut core::ffi::c_void, usize, usize, *mut core::ffi::c_void>;
+pub type UriFuncRealloc<UriMemoryManagerStruct> = OptExternFn3<*mut UriMemoryManagerStruct, *mut core::ffi::c_void, usize, *mut core::ffi::c_void>;
+pub type UriFuncMalloc<UriMemoryManagerStruct> = OptExternFn2<*mut UriMemoryManagerStruct, usize, *mut core::ffi::c_void>;
+pub type CopyCtorFuncT<Zval> = OptExternFn1<*mut Zval, ()>;
+pub type UriFuncCalloc<UriMemoryManagerStruct> = OptExternFn3<*mut UriMemoryManagerStruct, usize, usize, *mut core::ffi::c_void>;
+pub type PhpHashSerializeFuncT<PhpHashcontextObject, Zval, HashSpecResult> = OptExternFn3<*const PhpHashcontextObject, *mut i64, *mut Zval, HashSpecResult>;
+pub type PhpHashCopyFuncT = OptExternFn3<*const core::ffi::c_void, *const core::ffi::c_void, *mut core::ffi::c_void, core::ffi::c_int>;
+pub type PhpHashFinalFuncT = OptExternFn2<*mut core::ffi::c_uchar, *mut core::ffi::c_void, ()>;
+pub type PhpHashInitFuncT<HashTable> = OptExternFn2<*mut core::ffi::c_void, *mut HashTable, ()>;
+pub type CompareFuncT = OptExternFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type ApplyFuncArgT<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut core::ffi::c_void) -> core::ffi::c_int>;
-pub type XmlCharEncodingOutputFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, *mut core::ffi::c_int, *const core::ffi::c_uchar, *mut core::ffi::c_int,) -> core::ffi::c_int>;
-pub type XmlCharEncodingInputFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_uchar, *mut core::ffi::c_int, *const core::ffi::c_uchar, *mut core::ffi::c_int,) -> core::ffi::c_int>;
-pub type PhpHashUnserializeFuncT<PhpHashcontextObject, Zval, HashSpecResult> = Option<unsafe extern "C" fn(*mut PhpHashcontextObject, i64, *const Zval) -> HashSpecResult>;
-pub type PhpHashUpdateFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_uchar, usize) -> ()>;
-pub type RsrcDtorFuncT<ZendResource> = Option<unsafe extern "C" fn(*mut ZendResource) -> ()>;
-pub type LexborSerializeCbF<LxbCharT, LxbStatusT> = Option<unsafe extern "C" fn(*const LxbCharT, usize, *mut core::ffi::c_void,) -> LxbStatusT>;
-pub type SwapFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void) -> ()>;
-pub type XmlStructuredErrorFunc<XmlErrorPtr> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, XmlErrorPtr) -> ()>;
-pub type OpArrayPersistFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray, *mut core::ffi::c_void) -> usize>;
-pub type OpArrayPersistCalcFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray) -> usize>;
-pub type OpArrayDtorFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray) -> ()>;
-pub type OpArrayCtorFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray) -> ()>;
-pub type FcallEndHandlerFuncT<ZendExecuteData> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> ()>;
-pub type FcallBeginHandlerFuncT<ZendExecuteData> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> ()>;
-pub type StatementHandlerFuncT<ZendExecuteData> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> ()>;
-pub type OpArrayHandlerFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray) -> ()>;
-pub type MessageHandlerFuncT = Option<unsafe extern "C" fn(core::ffi::c_int, *mut core::ffi::c_void) -> ()>;
-pub type DeactivateFuncT = Option<unsafe extern "C" fn() -> ()>;
+pub type ApplyFuncArgT<Zval> = OptExternFn2<*mut Zval, *mut core::ffi::c_void, core::ffi::c_int>;
+pub type XmlCharEncodingOutputFunc = OptExternFn4<*mut core::ffi::c_uchar, *mut core::ffi::c_int, *const core::ffi::c_uchar, *mut core::ffi::c_int, core::ffi::c_int>;
+pub type XmlCharEncodingInputFunc = OptExternFn4<*mut core::ffi::c_uchar, *mut core::ffi::c_int, *const core::ffi::c_uchar, *mut core::ffi::c_int, core::ffi::c_int>;
+pub type PhpHashUnserializeFuncT<PhpHashcontextObject, Zval, HashSpecResult> = OptExternFn3<*mut PhpHashcontextObject, i64, *const Zval, HashSpecResult>;
+pub type PhpHashUpdateFuncT = OptExternFn3<*mut core::ffi::c_void, *const core::ffi::c_uchar, usize, ()>;
+pub type RsrcDtorFuncT<ZendResource> = OptExternFn1<*mut ZendResource, ()>;
+pub type LexborSerializeCbF<LxbCharT, LxbStatusT> = OptExternFn3<*const LxbCharT, usize, *mut core::ffi::c_void, LxbStatusT>;
+pub type SwapFuncT = OptExternFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
+pub type XmlStructuredErrorFunc<XmlErrorPtr> = OptExternFn2<*mut core::ffi::c_void, XmlErrorPtr, ()>;
+pub type OpArrayPersistFuncT<ZendOpArray> = OptExternFn2<*mut ZendOpArray, *mut core::ffi::c_void, usize>;
+pub type OpArrayPersistCalcFuncT<ZendOpArray> = OptExternFn1<*mut ZendOpArray, usize>;
+pub type OpArrayDtorFuncT<ZendOpArray> = OptExternFn1<*mut ZendOpArray, ()>;
+pub type OpArrayCtorFuncT<ZendOpArray> = OptExternFn1<*mut ZendOpArray, ()>;
+pub type FcallEndHandlerFuncT<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, ()>;
+pub type FcallBeginHandlerFuncT<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, ()>;
+pub type StatementHandlerFuncT<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, ()>;
+pub type OpArrayHandlerFuncT<ZendOpArray> = OptExternFn1<*mut ZendOpArray, ()>;
+pub type MessageHandlerFuncT = OptExternFn2<core::ffi::c_int, *mut core::ffi::c_void, ()>;
+pub type DeactivateFuncT = OptExternFn0<()>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type ActivateFuncT = Option<unsafe extern "C" fn() -> ()>;
-pub type ShutdownFuncT<ZendExtension> = Option<unsafe extern "C" fn(*mut ZendExtension) -> ()>;
-pub type StartupFuncT<ZendExtension> = Option<unsafe extern "C" fn(*mut ZendExtension) -> core::ffi::c_int>;
-pub type PhpUriPropertyHandlerWrite<Zval> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut Zval, *mut Zval) -> core::ffi::c_int>;
-pub type PhpUriPropertyHandlerRead<PhpUriComponentReadMode, Zval> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, PhpUriComponentReadMode, *mut Zval,) -> core::ffi::c_int>;
-pub type PdoStmtFetchFunc<PdoStmtT, PdoFetchOrientation> = Option<unsafe extern "C" fn(*mut PdoStmtT, PdoFetchOrientation, i64,) -> core::ffi::c_int>;
-pub type PdoDbhGetDriverMethodsFunc<PdoDbhT, ZendFunctionEntry> = Option<unsafe extern "C" fn(*mut PdoDbhT, core::ffi::c_int,) -> *const ZendFunctionEntry>;
-pub type PdoDbhQuoteFunc<PdoDbhT, ZendString, PdoParamType> = Option<unsafe extern "C" fn(*mut PdoDbhT, *const ZendString, PdoParamType,) -> *mut ZendString>;
-pub type PdoDbhPrepareFunc<PdoDbhT, ZendString, PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoDbhT, *mut ZendString, *mut PdoStmtT, *mut Zval,) -> bool>;
-pub type ApplyFuncT<Zval> = Option<unsafe extern "C" fn(*mut Zval) -> core::ffi::c_int>;
-pub type LxbEncodingDecodeSingleF<LxbEncodingDecodeT, LxbCharT, LxbCodepointT> = Option<unsafe extern "C" fn(*mut LxbEncodingDecodeT, *mut *const LxbCharT, *const LxbCharT,) -> LxbCodepointT>;
-pub type LxbEncodingEncodeSingleF<LxbEncodingEncodeT, LxbCharT, LxbCodepointT> = Option<unsafe extern "C" fn(*mut LxbEncodingEncodeT, *mut *mut LxbCharT, *const LxbCharT, LxbCodepointT,) -> i8>;
-pub type LxbEncodingDecodeF<LxbEncodingDecodeT, LxbCharT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbEncodingDecodeT, *mut *const LxbCharT, *const LxbCharT,) -> LxbStatusT>;
-pub type LxbEncodingEncodeF<LxbEncodingEncodeT, LxbCodepointT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LxbEncodingEncodeT, *mut *const LxbCodepointT, *const LxbCodepointT,) -> LxbStatusT>;
-pub type SortFuncT<CompareFuncT, SwapFuncT> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, usize, usize, CompareFuncT, SwapFuncT,) -> ()>;
+pub type ActivateFuncT = OptExternFn0<()>;
+pub type ShutdownFuncT<ZendExtension> = OptExternFn1<*mut ZendExtension, ()>;
+pub type StartupFuncT<ZendExtension> = OptExternFn1<*mut ZendExtension, core::ffi::c_int>;
+pub type PhpUriPropertyHandlerWrite<Zval> = OptExternFn3<*mut core::ffi::c_void, *mut Zval, *mut Zval, core::ffi::c_int>;
+pub type PhpUriPropertyHandlerRead<PhpUriComponentReadMode, Zval> = OptExternFn3<*mut core::ffi::c_void, PhpUriComponentReadMode, *mut Zval, core::ffi::c_int>;
+pub type PdoStmtFetchFunc<PdoStmtT, PdoFetchOrientation> = OptExternFn3<*mut PdoStmtT, PdoFetchOrientation, i64, core::ffi::c_int>;
+pub type PdoDbhGetDriverMethodsFunc<PdoDbhT, ZendFunctionEntry> = OptExternFn2<*mut PdoDbhT, core::ffi::c_int, *const ZendFunctionEntry>;
+pub type PdoDbhQuoteFunc<PdoDbhT, ZendString, PdoParamType> = OptExternFn3<*mut PdoDbhT, *const ZendString, PdoParamType, *mut ZendString>;
+pub type PdoDbhPrepareFunc<PdoDbhT, ZendString, PdoStmtT, Zval> = OptExternFn4<*mut PdoDbhT, *mut ZendString, *mut PdoStmtT, *mut Zval, bool>;
+pub type ApplyFuncT<Zval> = OptExternFn1<*mut Zval, core::ffi::c_int>;
+pub type LxbEncodingDecodeSingleF<LxbEncodingDecodeT, LxbCharT, LxbCodepointT> = OptExternFn3<*mut LxbEncodingDecodeT, *mut *const LxbCharT, *const LxbCharT, LxbCodepointT>;
+pub type LxbEncodingEncodeSingleF<LxbEncodingEncodeT, LxbCharT, LxbCodepointT> = OptExternFn4<*mut LxbEncodingEncodeT, *mut *mut LxbCharT, *const LxbCharT, LxbCodepointT, i8>;
+pub type LxbEncodingDecodeF<LxbEncodingDecodeT, LxbCharT, LxbStatusT> = OptExternFn3<*mut LxbEncodingDecodeT, *mut *const LxbCharT, *const LxbCharT, LxbStatusT>;
+pub type LxbEncodingEncodeF<LxbEncodingEncodeT, LxbCodepointT, LxbStatusT> = OptExternFn3<*mut LxbEncodingEncodeT, *mut *const LxbCodepointT, *const LxbCodepointT, LxbStatusT>;
+pub type SortFuncT<CompareFuncT, SwapFuncT> = OptExternFn5<*mut core::ffi::c_void, usize, usize, CompareFuncT, SwapFuncT, ()>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type BucketCompareFuncT<Bucket> = Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> core::ffi::c_int>;
+pub type BucketCompareFuncT<Bucket> = OptExternFn2<*mut Bucket, *mut Bucket, core::ffi::c_int>;
 pub type RedisCmdCtxDtor = unsafe extern "C" fn(*mut core::ffi::c_void) -> ();
-pub type FailableResultCallback<ZendExecuteData, Zval, RedisSock, RedisCmdCtx> = Option<unsafe extern "C" fn(*mut ZendExecuteData, *mut Zval, *mut RedisSock, *mut Zval, RedisCmdCtx,) -> core::ffi::c_int>;
-pub type ZendNewInternedStringFuncT<ZendString> = Option<unsafe extern "C" fn(*mut ZendString) -> *mut ZendString>;
-pub type XmlInputCloseCallback = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> core::ffi::c_int>;
-pub type XmlInputReadCallback = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_char, core::ffi::c_int,) -> core::ffi::c_int>;
-pub type ZendWriteFuncT = Option<unsafe extern "C" fn(*const core::ffi::c_char, usize) -> usize>;
-pub type PhpdbgCommandHandlerT<PhpdbgParamT> = Option<unsafe extern "C" fn(*const PhpdbgParamT) -> core::ffi::c_int>;
-pub type ApcSerializeT<Zval> = Option<unsafe extern "C" fn(*mut *mut core::ffi::c_uchar, *mut usize, *const Zval, *mut core::ffi::c_void,) -> core::ffi::c_int>;
-pub type ApcUnserializeT<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut core::ffi::c_uchar, usize, *mut core::ffi::c_void,) -> core::ffi::c_int>;
-pub type XmlOutputCloseCallback = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> core::ffi::c_int>;
-pub type XmlOutputWriteCallback = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, core::ffi::c_int,) -> core::ffi::c_int>;
-pub type ZendEncodingFilter = Option<unsafe extern "C" fn(*mut *mut core::ffi::c_uchar, *mut usize, *const core::ffi::c_uchar, usize,) -> usize>;
-pub type XmlParserInputDeallocate<XmlChar> = Option<unsafe extern "C" fn(*mut XmlChar) -> ()>;
+pub type FailableResultCallback<ZendExecuteData, Zval, RedisSock, RedisCmdCtx> = OptExternFn5<*mut ZendExecuteData, *mut Zval, *mut RedisSock, *mut Zval, RedisCmdCtx, core::ffi::c_int>;
+pub type ZendNewInternedStringFuncT<ZendString> = OptExternFn1<*mut ZendString, *mut ZendString>;
+pub type XmlInputCloseCallback = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
+pub type XmlInputReadCallback = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, core::ffi::c_int, core::ffi::c_int>;
+pub type ZendWriteFuncT = OptExternFn2<*const core::ffi::c_char, usize, usize>;
+pub type PhpdbgCommandHandlerT<PhpdbgParamT> = OptExternFn1<*const PhpdbgParamT, core::ffi::c_int>;
+pub type ApcSerializeT<Zval> = OptExternFn4<*mut *mut core::ffi::c_uchar, *mut usize, *const Zval, *mut core::ffi::c_void, core::ffi::c_int>;
+pub type ApcUnserializeT<Zval> = OptExternFn4<*mut Zval, *mut core::ffi::c_uchar, usize, *mut core::ffi::c_void, core::ffi::c_int>;
+pub type XmlOutputCloseCallback = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
+pub type XmlOutputWriteCallback = OptExternFn3<*mut core::ffi::c_void, *const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int>;
+pub type ZendEncodingFilter = OptExternFn4<*mut *mut core::ffi::c_uchar, *mut usize, *const core::ffi::c_uchar, usize, usize>;
+pub type XmlParserInputDeallocate<XmlChar> = OptExternFn1<*mut XmlChar, ()>;
 pub type XmlValidityWarningFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
 pub type XmlValidityErrorFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
-pub type EndElementNsSAX2Func<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar,) -> ()>;
-pub type StartElementNsSAX2Func<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar, core::ffi::c_int, *mut *const XmlChar, core::ffi::c_int, core::ffi::c_int, *mut *const XmlChar,) -> ()>;
-pub type ExternalSubsetSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar,) -> ()>;
-pub type CdataBlockSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int,) -> ()>;
-pub type GetParameterEntitySAXFunc<XmlChar, XmlEntityPtr> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar) -> XmlEntityPtr>;
+pub type EndElementNsSAX2Func<XmlChar> = OptExternFn4<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar, ()>;
+pub type StartElementNsSAX2Func<XmlChar> = OptExternFn9<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar, core::ffi::c_int, *mut *const XmlChar, core::ffi::c_int, core::ffi::c_int, *mut *const XmlChar, ()>;
+pub type ExternalSubsetSAXFunc<XmlChar> = OptExternFn4<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar, ()>;
+pub type CdataBlockSAXFunc<XmlChar> = OptExternFn3<*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int, ()>;
+pub type GetParameterEntitySAXFunc<XmlChar, XmlEntityPtr> = OptExternFn2<*mut core::ffi::c_void, *const XmlChar, XmlEntityPtr>;
 pub type FatalErrorSAXFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
 pub type ErrorSAXFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
 pub type WarningSAXFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
-pub type CommentSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar) -> ()>;
-pub type ProcessingInstructionSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar) -> ()>;
-pub type IgnorableWhitespaceSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int,) -> ()>;
-pub type CharactersSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int,) -> ()>;
-pub type ReferenceSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar) -> ()>;
-pub type EndElementSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar) -> ()>;
-pub type StartElementSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *mut *const XmlChar,) -> ()>;
-pub type EndDocumentSAXFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type StartDocumentSAXFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type SetDocumentLocatorSAXFunc<XmlSAXLocatorPtr> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, XmlSAXLocatorPtr) -> ()>;
-pub type UnparsedEntityDeclSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar, *const XmlChar,) -> ()>;
-pub type ElementDeclSAXFunc<XmlChar, XmlElementContentPtr> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int, XmlElementContentPtr,) -> ()>;
-pub type AttributeDeclSAXFunc<XmlChar, XmlEnumerationPtr> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar, core::ffi::c_int, core::ffi::c_int, *const XmlChar, XmlEnumerationPtr,) -> ()>;
-pub type NotationDeclSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar,) -> ()>;
-pub type EntityDeclSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int, *const XmlChar, *const XmlChar, *mut XmlChar,) -> ()>;
-pub type GetEntitySAXFunc<XmlChar, XmlEntityPtr> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar) -> XmlEntityPtr>;
-pub type ResolveEntitySAXFunc<XmlChar, XmlParserInputPtr> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar,) -> XmlParserInputPtr>;
-pub type HasExternalSubsetSAXFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> core::ffi::c_int>;
-pub type HasInternalSubsetSAXFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> core::ffi::c_int>;
-pub type IsStandaloneSAXFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> core::ffi::c_int>;
-pub type InternalSubsetSAXFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar,) -> ()>;
+pub type CommentSAXFunc<XmlChar> = OptExternFn2<*mut core::ffi::c_void, *const XmlChar, ()>;
+pub type ProcessingInstructionSAXFunc<XmlChar> = OptExternFn3<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, ()>;
+pub type IgnorableWhitespaceSAXFunc<XmlChar> = OptExternFn3<*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int, ()>;
+pub type CharactersSAXFunc<XmlChar> = OptExternFn3<*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int, ()>;
+pub type ReferenceSAXFunc<XmlChar> = OptExternFn2<*mut core::ffi::c_void, *const XmlChar, ()>;
+pub type EndElementSAXFunc<XmlChar> = OptExternFn2<*mut core::ffi::c_void, *const XmlChar, ()>;
+pub type StartElementSAXFunc<XmlChar> = OptExternFn3<*mut core::ffi::c_void, *const XmlChar, *mut *const XmlChar, ()>;
+pub type EndDocumentSAXFunc = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type StartDocumentSAXFunc = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type SetDocumentLocatorSAXFunc<XmlSAXLocatorPtr> = OptExternFn2<*mut core::ffi::c_void, XmlSAXLocatorPtr, ()>;
+pub type UnparsedEntityDeclSAXFunc<XmlChar> = OptExternFn5<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar, *const XmlChar, ()>;
+pub type ElementDeclSAXFunc<XmlChar, XmlElementContentPtr> = OptExternFn4<*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int, XmlElementContentPtr, ()>;
+pub type AttributeDeclSAXFunc<XmlChar, XmlEnumerationPtr> = OptExternFn7<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, core::ffi::c_int, core::ffi::c_int, *const XmlChar, XmlEnumerationPtr, ()>;
+pub type NotationDeclSAXFunc<XmlChar> = OptExternFn4<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar, ()>;
+pub type EntityDeclSAXFunc<XmlChar> = OptExternFn6<*mut core::ffi::c_void, *const XmlChar, core::ffi::c_int, *const XmlChar, *const XmlChar, *mut XmlChar, ()>;
+pub type GetEntitySAXFunc<XmlChar, XmlEntityPtr> = OptExternFn2<*mut core::ffi::c_void, *const XmlChar, XmlEntityPtr>;
+pub type ResolveEntitySAXFunc<XmlChar, XmlParserInputPtr> = OptExternFn3<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, XmlParserInputPtr>;
+pub type HasExternalSubsetSAXFunc = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
+pub type HasInternalSubsetSAXFunc = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
+pub type IsStandaloneSAXFunc = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
+pub type InternalSubsetSAXFunc<XmlChar> = OptExternFn4<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, *const XmlChar, ()>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type LlistApplyFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type LlistApplyWithArgFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void) -> ()>;
-pub type BinaryOpType<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut Zval, *mut Zval) -> core::ffi::c_int>;
-pub type ApcSmaExpungeF<ZendBool> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, usize) -> ZendBool>;
-pub type XmlMallocFunc = Option<unsafe extern "C" fn(usize) -> *mut core::ffi::c_void>;
-pub type XmlXPathFuncLookupFunc<XmlChar, XmlXPathFunction> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar,) -> XmlXPathFunction>;
-pub type XmlXPathFunction<XmlXPathParserContextPtr> = Option<unsafe extern "C" fn(XmlXPathParserContextPtr, core::ffi::c_int) -> ()>;
-pub type XmlXPathVariableLookupFunc<XmlChar, XmlXPathObjectPtr> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar, *const XmlChar,) -> XmlXPathObjectPtr>;
-pub type XmlXPathAxisFunc<XmlXPathParserContextPtr, XmlXPathObjectPtr> = Option<unsafe extern "C" fn(XmlXPathParserContextPtr, XmlXPathObjectPtr,) -> XmlXPathObjectPtr>;
-pub type XmlXPathConvertFunc<XmlXPathObjectPtr> = Option<unsafe extern "C" fn(XmlXPathObjectPtr, core::ffi::c_int) -> core::ffi::c_int>;
-pub type PhpEventBreakLoopCleanup = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
+pub type LlistApplyFuncT = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type LlistApplyWithArgFuncT = OptExternFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
+pub type BinaryOpType<Zval> = OptExternFn3<*mut Zval, *mut Zval, *mut Zval, core::ffi::c_int>;
+pub type ApcSmaExpungeF<ZendBool> = OptExternFn2<*mut core::ffi::c_void, usize, ZendBool>;
+pub type XmlMallocFunc = OptExternFn1<usize, *mut core::ffi::c_void>;
+pub type XmlXPathFuncLookupFunc<XmlChar, XmlXPathFunction> = OptExternFn3<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, XmlXPathFunction>;
+pub type XmlXPathFunction<XmlXPathParserContextPtr> = OptExternFn2<XmlXPathParserContextPtr, core::ffi::c_int, ()>;
+pub type XmlXPathVariableLookupFunc<XmlChar, XmlXPathObjectPtr> = OptExternFn3<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, XmlXPathObjectPtr>;
+pub type XmlXPathAxisFunc<XmlXPathParserContextPtr, XmlXPathObjectPtr> = OptExternFn2<XmlXPathParserContextPtr, XmlXPathObjectPtr, XmlXPathObjectPtr>;
+pub type XmlXPathConvertFunc<XmlXPathObjectPtr> = OptExternFn2<XmlXPathObjectPtr, core::ffi::c_int, core::ffi::c_int>;
+pub type PhpEventBreakLoopCleanup = OptExternFn1<*mut core::ffi::c_void, ()>;
 pub type PemPasswordCb = unsafe extern "C" fn(*mut core::ffi::c_char, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_void,) -> core::ffi::c_int;
-pub type LxbCssStyleSerializeF<LexborSerializeCbF, LxbStatusT> = Option<unsafe extern "C" fn(*const core::ffi::c_void, LexborSerializeCbF, *mut core::ffi::c_void,) -> LxbStatusT>;
-pub type VerifyPathFunc<CwdState> = Option<unsafe extern "C" fn(*const CwdState) -> core::ffi::c_int>;
-pub type ZendAutoGlobalCallback<ZendString> = Option<unsafe extern "C" fn(*mut ZendString) -> bool>;
-pub type ComparFnT = Option<unsafe extern "C" fn(*const core::ffi::c_void, *const core::ffi::c_void,) -> core::ffi::c_int>;
-pub type PhpOutputHandlerContextFuncT<PhpOutputContext> = Option<unsafe extern "C" fn(*mut *mut core::ffi::c_void, *mut PhpOutputContext,) -> core::ffi::c_int>;
-pub type LexborHashCmpF<LxbCharT> = Option<unsafe extern "C" fn(*const LxbCharT, *const LxbCharT, usize) -> bool>;
-pub type LexborHashIdF<LxbCharT> = Option<unsafe extern "C" fn(*const LxbCharT, usize) -> u32>;
-pub type LexborHashCopyF<LexborHashT, LexborHashEntryT, LxbCharT, LxbStatusT> = Option<unsafe extern "C" fn(*mut LexborHashT, *mut LexborHashEntryT, *const LxbCharT, usize,) -> LxbStatusT>;
-pub type LxbCssStyleCreateF<LxbCssMemoryT> = Option<unsafe extern "C" fn(*mut LxbCssMemoryT) -> *mut core::ffi::c_void>;
-pub type LxbCssStyleDestroyF<LxbCssMemoryT> = Option<unsafe extern "C" fn(*mut LxbCssMemoryT, *mut core::ffi::c_void, bool,) -> *mut core::ffi::c_void>;
+pub type LxbCssStyleSerializeF<LexborSerializeCbF, LxbStatusT> = OptExternFn3<*const core::ffi::c_void, LexborSerializeCbF, *mut core::ffi::c_void, LxbStatusT>;
+pub type VerifyPathFunc<CwdState> = OptExternFn1<*const CwdState, core::ffi::c_int>;
+pub type ZendAutoGlobalCallback<ZendString> = OptExternFn1<*mut ZendString, bool>;
+pub type ComparFnT = OptExternFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
+pub type PhpOutputHandlerContextFuncT<PhpOutputContext> = OptExternFn2<*mut *mut core::ffi::c_void, *mut PhpOutputContext, core::ffi::c_int>;
+pub type LexborHashCmpF<LxbCharT> = OptExternFn3<*const LxbCharT, *const LxbCharT, usize, bool>;
+pub type LexborHashIdF<LxbCharT> = OptExternFn2<*const LxbCharT, usize, u32>;
+pub type LexborHashCopyF<LexborHashT, LexborHashEntryT, LxbCharT, LxbStatusT> = OptExternFn4<*mut LexborHashT, *mut LexborHashEntryT, *const LxbCharT, usize, LxbStatusT>;
+pub type LxbCssStyleCreateF<LxbCssMemoryT> = OptExternFn1<*mut LxbCssMemoryT, *mut core::ffi::c_void>;
+pub type LxbCssStyleDestroyF<LxbCssMemoryT> = OptExternFn3<*mut LxbCssMemoryT, *mut core::ffi::c_void, bool, *mut core::ffi::c_void>;
 pub type PhpStreamTransportFactoryFunc<Timeval, PhpStreamContext, PhpStream> = unsafe extern "C" fn(*const core::ffi::c_char, usize, *const core::ffi::c_char, usize, *const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int, *mut Timeval, *mut PhpStreamContext,) -> *mut PhpStream;
-pub type ClusterCb<ZendExecuteData, Zval, RedisCluster, RedisCmdCtx> = Option<unsafe extern "C" fn(*mut ZendExecuteData, *mut Zval, *mut RedisCluster, RedisCmdCtx,) -> ()>;
-pub type TimelibTzGetWrapper<TimelibTzdb, TimelibTzinfo> = Option<unsafe extern "C" fn(*const core::ffi::c_char, *const TimelibTzdb, *mut core::ffi::c_int,) -> *mut TimelibTzinfo>;
+pub type ClusterCb<ZendExecuteData, Zval, RedisCluster, RedisCmdCtx> = OptExternFn4<*mut ZendExecuteData, *mut Zval, *mut RedisCluster, RedisCmdCtx, ()>;
+pub type TimelibTzGetWrapper<TimelibTzdb, TimelibTzinfo> = OptExternFn3<*const core::ffi::c_char, *const TimelibTzdb, *mut core::ffi::c_int, *mut TimelibTzinfo>;
 pub type XmlGenericErrorFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
-pub type PhpOutputHandlerAliasCtorT<PhpOutputHandler> = Option<unsafe extern "C" fn(*const core::ffi::c_char, usize, usize, core::ffi::c_int,) -> *mut PhpOutputHandler>;
-pub type LxbUnicodeCoHandlerF<LxbUnicodeBufferT> = Option<unsafe extern "C" fn(*mut LxbUnicodeBufferT, *mut LxbUnicodeBufferT, *mut LxbUnicodeBufferT,) -> ()>;
-pub type LxbUnicodeDeHandlerF<LxbUnicodeNormalizerT, LxbCodepointT, LxbUnicodeBufferT> = Option<unsafe extern "C" fn(*mut LxbUnicodeNormalizerT, LxbCodepointT, *mut *mut LxbUnicodeBufferT, *mut *const LxbUnicodeBufferT,) -> *mut LxbUnicodeBufferT>;
-pub type ZendEncodingFetcher<ZendEncoding> = Option<unsafe extern "C" fn(*const core::ffi::c_char) -> *const ZendEncoding>;
-pub type ZendEncodingNameGetter<ZendEncoding> = Option<unsafe extern "C" fn(*const ZendEncoding) -> *const core::ffi::c_char>;
-pub type ZendEncodingLexerCompatibilityChecker<ZendEncoding> = Option<unsafe extern "C" fn(*const ZendEncoding) -> bool>;
-pub type ZendEncodingDetector<ZendEncoding> = Option<unsafe extern "C" fn(*const core::ffi::c_uchar, usize, *mut *const ZendEncoding, usize,) -> *const ZendEncoding>;
-pub type ZendEncodingConverter<ZendEncoding> = Option<unsafe extern "C" fn(*mut *mut core::ffi::c_uchar, *mut usize, *const core::ffi::c_uchar, usize, *const ZendEncoding, *const ZendEncoding,) -> usize>;
-pub type ZendEncodingListParser<ZendEncoding> = Option<unsafe extern "C" fn(*const core::ffi::c_char, usize, *mut *mut *const ZendEncoding, *mut usize, bool,) -> core::ffi::c_int>;
-pub type ZendEncodingInternalEncodingGetter<ZendEncoding> = Option<unsafe extern "C" fn() -> *const ZendEncoding>;
-pub type ZendEncodingInternalEncodingSetter<ZendEncoding> = Option<unsafe extern "C" fn(*const ZendEncoding) -> core::ffi::c_int>;
-pub type CreateSegmentsT<ZendSharedSegment> = Option<unsafe extern "C" fn(usize, *mut *mut *mut ZendSharedSegment, *mut core::ffi::c_int, *mut *const core::ffi::c_char,) -> core::ffi::c_int>;
-pub type DetachSegmentT<ZendSharedSegment> = Option<unsafe extern "C" fn(*mut ZendSharedSegment) -> core::ffi::c_int>;
-pub type ZendObserverFcallBeginHandler<ZendExecuteData> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> ()>;
-pub type ZendObserverFiberSwitchHandler<ZendFiberContext> = Option<unsafe extern "C" fn(*mut ZendFiberContext, *mut ZendFiberContext) -> ()>;
-pub type UnaryOpType<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut Zval) -> core::ffi::c_int>;
-pub type ApcSmaMallocInitF = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type PhpLibxmlExportNode<Zval> = Option<unsafe extern "C" fn(*mut Zval) -> *mut core::ffi::c_void>;
-pub type PhpDomXpathCallbacksProxyFactory<XmlNodePtr, Zval, DomObject, XmlXPathParserContextPtr> = Option<unsafe extern "C" fn(XmlNodePtr, *mut Zval, *mut DomObject, XmlXPathParserContextPtr,) -> ()>;
-pub type PhpDomXpathCallbacksRegisterFuncCtx<ZendString> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const ZendString, *const ZendString,) -> ()>;
-pub type PhpOutputHandlerConflictCheckT = Option<unsafe extern "C" fn(*const core::ffi::c_char, usize) -> core::ffi::c_int>;
-pub type ZendStringInitExistingInternedFuncT<ZendString> = Option<unsafe extern "C" fn(*const core::ffi::c_char, usize, bool) -> *mut ZendString>;
-pub type ZifHandler<ZendExecuteData, Zval> = Option<unsafe extern "C" fn(*mut ZendExecuteData, *mut Zval)>;
-pub type LxbDomNodeSimpleWalkerF<LxbDomNodeT, LexborActionT> = Option<unsafe extern "C" fn(*mut LxbDomNodeT, *mut core::ffi::c_void,) -> LexborActionT>;
+pub type PhpOutputHandlerAliasCtorT<PhpOutputHandler> = OptExternFn4<*const core::ffi::c_char, usize, usize, core::ffi::c_int, *mut PhpOutputHandler>;
+pub type LxbUnicodeCoHandlerF<LxbUnicodeBufferT> = OptExternFn3<*mut LxbUnicodeBufferT, *mut LxbUnicodeBufferT, *mut LxbUnicodeBufferT, ()>;
+pub type LxbUnicodeDeHandlerF<LxbUnicodeNormalizerT, LxbCodepointT, LxbUnicodeBufferT> = OptExternFn4<*mut LxbUnicodeNormalizerT, LxbCodepointT, *mut *mut LxbUnicodeBufferT, *mut *const LxbUnicodeBufferT, *mut LxbUnicodeBufferT>;
+pub type ZendEncodingFetcher<ZendEncoding> = OptExternFn1<*const core::ffi::c_char, *const ZendEncoding>;
+pub type ZendEncodingNameGetter<ZendEncoding> = OptExternFn1<*const ZendEncoding, *const core::ffi::c_char>;
+pub type ZendEncodingLexerCompatibilityChecker<ZendEncoding> = OptExternFn1<*const ZendEncoding, bool>;
+pub type ZendEncodingDetector<ZendEncoding> = OptExternFn4<*const core::ffi::c_uchar, usize, *mut *const ZendEncoding, usize, *const ZendEncoding>;
+pub type ZendEncodingConverter<ZendEncoding> = OptExternFn6<*mut *mut core::ffi::c_uchar, *mut usize, *const core::ffi::c_uchar, usize, *const ZendEncoding, *const ZendEncoding, usize>;
+pub type ZendEncodingListParser<ZendEncoding> = OptExternFn5<*const core::ffi::c_char, usize, *mut *mut *const ZendEncoding, *mut usize, bool, core::ffi::c_int>;
+pub type ZendEncodingInternalEncodingGetter<ZendEncoding> = OptExternFn0<*const ZendEncoding>;
+pub type ZendEncodingInternalEncodingSetter<ZendEncoding> = OptExternFn1<*const ZendEncoding, core::ffi::c_int>;
+pub type CreateSegmentsT<ZendSharedSegment> = OptExternFn4<usize, *mut *mut *mut ZendSharedSegment, *mut core::ffi::c_int, *mut *const core::ffi::c_char, core::ffi::c_int>;
+pub type DetachSegmentT<ZendSharedSegment> = OptExternFn1<*mut ZendSharedSegment, core::ffi::c_int>;
+pub type ZendObserverFcallBeginHandler<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, ()>;
+pub type ZendObserverFiberSwitchHandler<ZendFiberContext> = OptExternFn2<*mut ZendFiberContext, *mut ZendFiberContext, ()>;
+pub type UnaryOpType<Zval> = OptExternFn2<*mut Zval, *mut Zval, core::ffi::c_int>;
+pub type ApcSmaMallocInitF = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type PhpLibxmlExportNode<Zval> = OptExternFn1<*mut Zval, *mut core::ffi::c_void>;
+pub type PhpDomXpathCallbacksProxyFactory<XmlNodePtr, Zval, DomObject, XmlXPathParserContextPtr> = OptExternFn4<XmlNodePtr, *mut Zval, *mut DomObject, XmlXPathParserContextPtr, ()>;
+pub type PhpDomXpathCallbacksRegisterFuncCtx<ZendString> = OptExternFn3<*mut core::ffi::c_void, *const ZendString, *const ZendString, ()>;
+pub type PhpOutputHandlerConflictCheckT = OptExternFn2<*const core::ffi::c_char, usize, core::ffi::c_int>;
+pub type ZendStringInitExistingInternedFuncT<ZendString> = OptExternFn3<*const core::ffi::c_char, usize, bool, *mut ZendString>;
+pub type ZifHandler<ZendExecuteData, Zval> = OptExternFn2<*mut ZendExecuteData, *mut Zval, ()>;
+pub type LxbDomNodeSimpleWalkerF<LxbDomNodeT, LexborActionT> = OptExternFn2<*mut LxbDomNodeT, *mut core::ffi::c_void, LexborActionT>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type LexborSerializeCbCpF<LxbCodepointT, LxbStatusT> = Option<unsafe extern "C" fn(*const LxbCodepointT, usize, *mut core::ffi::c_void,) -> LxbStatusT>;
-pub type PsFieldFetchFunc<Zval, MYSQLNDFIELD> = Option<unsafe extern "C" fn(*mut Zval, *const MYSQLNDFIELD, core::ffi::c_uint, *mut *const core::ffi::c_uchar,) -> ()>;
-pub type OPENSSLSkFreefunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type Sqlite3DestructorType = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type SplForeignCloneT<SplFilesystemObject> = Option<unsafe extern "C" fn(*mut SplFilesystemObject, *mut SplFilesystemObject) -> ()>;
-pub type SplForeignDtorT<SplFilesystemObject> = Option<unsafe extern "C" fn(*mut SplFilesystemObject) -> ()>;
+pub type LexborSerializeCbCpF<LxbCodepointT, LxbStatusT> = OptExternFn3<*const LxbCodepointT, usize, *mut core::ffi::c_void, LxbStatusT>;
+pub type PsFieldFetchFunc<Zval, MYSQLNDFIELD> = OptExternFn4<*mut Zval, *const MYSQLNDFIELD, core::ffi::c_uint, *mut *const core::ffi::c_uchar, ()>;
+pub type OPENSSLSkFreefunc = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type Sqlite3DestructorType = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type SplForeignCloneT<SplFilesystemObject> = OptExternFn2<*mut SplFilesystemObject, *mut SplFilesystemObject, ()>;
+pub type SplForeignDtorT<SplFilesystemObject> = OptExternFn1<*mut SplFilesystemObject, ()>;
 pub type RedisKwCmdCb<ZendExecuteData, Zval, RedisSock, RedisCmd> = unsafe extern "C" fn(*mut ZendExecuteData, *mut Zval, *mut RedisSock, *const core::ffi::c_char, usize,) -> *mut RedisCmd;
-pub type ZendObserverFcallEndHandler<ZendExecuteData, Zval> = Option<unsafe extern "C" fn(*mut ZendExecuteData, *mut Zval) -> ()>;
-pub type ZendObserverFcallInit<ZendExecuteData, ZendObserverFcallHandlers> = Option<unsafe extern "C" fn(*mut ZendExecuteData) -> ZendObserverFcallHandlers>;
-pub type ZendAstProcessT<ZendAst> = Option<unsafe extern "C" fn(*mut ZendAst) -> ()>;
-pub type ApcSmaMoveF<ZendBool> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void, *mut core::ffi::c_void,) -> ZendBool>;
-pub type ApcCacheAtomicUpdaterT<ApcCacheT, ZendBool> = Option<unsafe extern "C" fn(*mut ApcCacheT, *mut i64, *mut core::ffi::c_void,) -> ZendBool>;
-pub type LxbSelectorsCbF<XmlNode, LxbCssSelectorSpecificityT, LxbStatusT> = Option<unsafe extern "C" fn(*const XmlNode, LxbCssSelectorSpecificityT, *mut core::ffi::c_void,) -> LxbStatusT>;
-pub type LxbSelectorsStateCbF<LxbSelectorsT, LxbSelectorsEntryT> = Option<unsafe extern "C" fn(*mut LxbSelectorsT, *mut LxbSelectorsEntryT,) -> *mut LxbSelectorsEntryT>;
+pub type ZendObserverFcallEndHandler<ZendExecuteData, Zval> = OptExternFn2<*mut ZendExecuteData, *mut Zval, ()>;
+pub type ZendObserverFcallInit<ZendExecuteData, ZendObserverFcallHandlers> = OptExternFn1<*mut ZendExecuteData, ZendObserverFcallHandlers>;
+pub type ZendAstProcessT<ZendAst> = OptExternFn1<*mut ZendAst, ()>;
+pub type ApcSmaMoveF<ZendBool> = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_void, *mut core::ffi::c_void, ZendBool>;
+pub type ApcCacheAtomicUpdaterT<ApcCacheT, ZendBool> = OptExternFn3<*mut ApcCacheT, *mut i64, *mut core::ffi::c_void, ZendBool>;
+pub type LxbSelectorsCbF<XmlNode, LxbCssSelectorSpecificityT, LxbStatusT> = OptExternFn3<*const XmlNode, LxbCssSelectorSpecificityT, *mut core::ffi::c_void, LxbStatusT>;
+pub type LxbSelectorsStateCbF<LxbSelectorsT, LxbSelectorsEntryT> = OptExternFn2<*mut LxbSelectorsT, *mut LxbSelectorsEntryT, *mut LxbSelectorsEntryT>;
 pub type XmlRelaxNGValidityErrorFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
 pub type XmlRelaxNGValidityWarningFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
-pub type XmlHashScanner<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void, *const XmlChar,) -> ()>;
-pub type LexborLibxml2BridgeTokenizerErrorReporter<LxbHtmlTokenizerErrorT> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut LxbHtmlTokenizerErrorT, usize,) -> ()>;
-pub type LexborLibxml2BridgeTreeErrorReporter<LxbHtmlTreeErrorT> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut LxbHtmlTreeErrorT, usize, usize, usize,) -> ()>;
-pub type SSLVerifyCb<X509STORECTX> = Option<unsafe extern "C" fn(core::ffi::c_int, *mut X509STORECTX) -> core::ffi::c_int>;
+pub type XmlHashScanner<XmlChar> = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_void, *const XmlChar, ()>;
+pub type LexborLibxml2BridgeTokenizerErrorReporter<LxbHtmlTokenizerErrorT> = OptExternFn3<*mut core::ffi::c_void, *mut LxbHtmlTokenizerErrorT, usize, ()>;
+pub type LexborLibxml2BridgeTreeErrorReporter<LxbHtmlTreeErrorT> = OptExternFn5<*mut core::ffi::c_void, *mut LxbHtmlTreeErrorT, usize, usize, usize, ()>;
+pub type SSLVerifyCb<X509STORECTX> = OptExternFn2<core::ffi::c_int, *mut X509STORECTX, core::ffi::c_int>;
 pub type CRYPTOEXNew<CRYPTOEXDATA> = unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void, *mut CRYPTOEXDATA, core::ffi::c_int, core::ffi::c_long, *mut core::ffi::c_void,) -> ();
 pub type CRYPTOEXFree<CRYPTOEXDATA> = unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_void, *mut CRYPTOEXDATA, core::ffi::c_int, core::ffi::c_long, *mut core::ffi::c_void,) -> ();
 pub type CRYPTOEXDup<CRYPTOEXDATA> = unsafe extern "C" fn(*mut CRYPTOEXDATA, *const CRYPTOEXDATA, *mut *mut core::ffi::c_void, core::ffi::c_int, core::ffi::c_long, *mut core::ffi::c_void,) -> core::ffi::c_int;
-pub type PhpEventPropGetPtrPtrT<Zval> = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> *mut Zval>;
-pub type PhpEventPropWriteT<Zval> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut Zval) -> core::ffi::c_int>;
-pub type PhpEventPropReadT<Zval> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut Zval) -> *mut Zval>;
-pub type LlistCompareFuncT<ZendLlistElement> = Option<unsafe extern "C" fn(*mut *const ZendLlistElement, *mut *const ZendLlistElement,) -> core::ffi::c_int>;
-pub type FcgiApplyFunc = Option<unsafe extern "C" fn(*const core::ffi::c_char, core::ffi::c_uint, *mut core::ffi::c_char, core::ffi::c_uint, *mut core::ffi::c_void,) -> ()>;
-pub type ApcRegisterSerializerT<ApcSerializeT, ApcUnserializeT> = Option<unsafe extern "C" fn(*const core::ffi::c_char, ApcSerializeT, ApcUnserializeT, *mut core::ffi::c_void,) -> core::ffi::c_int>;
-pub type MagickProgressMonitor<MagickOffsetType, MagickSizeType, MagickBooleanType> = Option<unsafe extern "C" fn(*const core::ffi::c_char, MagickOffsetType, MagickSizeType, *mut core::ffi::c_void,) -> MagickBooleanType>;
-pub type StreamHandler<Image> = Option<unsafe extern "C" fn(*const Image, *const core::ffi::c_void, usize) -> usize>;
-pub type CollatorCompareFuncT<Zval> = Option<unsafe extern "C" fn(*mut Zval, *mut Zval, *mut Zval) -> core::ffi::c_int>;
-pub type PhpJsonParserFuncObjectEndT<PhpJsonParser, Zval> = Option<unsafe extern "C" fn(*mut PhpJsonParser, *mut Zval) -> core::ffi::c_int>;
-pub type PhpJsonParserFuncObjectStartT<PhpJsonParser> = Option<unsafe extern "C" fn(*mut PhpJsonParser) -> core::ffi::c_int>;
-pub type PhpJsonParserFuncObjectUpdateT<PhpJsonParser, Zval, ZendString> = Option<unsafe extern "C" fn(*mut PhpJsonParser, *mut Zval, *mut ZendString, *mut Zval,) -> core::ffi::c_int>;
-pub type PhpJsonParserFuncObjectCreateT<PhpJsonParser, Zval> = Option<unsafe extern "C" fn(*mut PhpJsonParser, *mut Zval) -> core::ffi::c_int>;
-pub type PhpJsonParserFuncArrayEndT<PhpJsonParser, Zval> = Option<unsafe extern "C" fn(*mut PhpJsonParser, *mut Zval) -> core::ffi::c_int>;
-pub type PhpJsonParserFuncArrayStartT<PhpJsonParser> = Option<unsafe extern "C" fn(*mut PhpJsonParser) -> core::ffi::c_int>;
-pub type PhpJsonParserFuncArrayAppendT<PhpJsonParser, Zval> = Option<unsafe extern "C" fn(*mut PhpJsonParser, *mut Zval, *mut Zval) -> core::ffi::c_int>;
-pub type PhpJsonParserFuncArrayCreateT<PhpJsonParser, Zval> = Option<unsafe extern "C" fn(*mut PhpJsonParser, *mut Zval) -> core::ffi::c_int>;
-pub type LexborCallbackF<LxbCharT, LxbStatusT> = Option<unsafe extern "C" fn(*const LxbCharT, usize, *mut core::ffi::c_void,) -> LxbStatusT>;
-pub type LexborMemoryMallocF = Option<unsafe extern "C" fn(usize) -> *mut core::ffi::c_void>;
-pub type LexborMemoryReallocF = Option<unsafe extern "C" fn(*mut core::ffi::c_void, usize) -> *mut core::ffi::c_void>;
-pub type LexborMemoryCallocF = Option<unsafe extern "C" fn(usize, usize) -> *mut core::ffi::c_void>;
-pub type LexborMemoryFreeF = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type LxbPunycodeEncodeCbF<LxbCharT, LxbStatusT> = Option<unsafe extern "C" fn(*const LxbCharT, usize, *mut core::ffi::c_void, bool,) -> LxbStatusT>;
-pub type PhpImageGetInfo<PhpStream, PhpGfxinfo> = Option<unsafe extern "C" fn(*mut PhpStream) -> *mut PhpGfxinfo>;
-pub type PhpImageIdentify<PhpStream> = Option<unsafe extern "C" fn(*mut PhpStream) -> core::ffi::c_int>;
-pub type PhpOutputHandlerFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_char, usize, *mut *mut core::ffi::c_char, *mut usize, core::ffi::c_int,) -> ()>;
-pub type PhpRfc1867EncodingTranslationT = Option<unsafe extern "C" fn() -> core::ffi::c_int>;
-pub type PhpRfc1867GetDetectOrderT<ZendEncoding> = Option<unsafe extern "C" fn(*mut *mut *const ZendEncoding, *mut usize) -> ()>;
-pub type PhpRfc1867SetInputEncodingT<ZendEncoding> = Option<unsafe extern "C" fn(*const ZendEncoding) -> ()>;
-pub type PhpRfc1867GetwordT<ZendEncoding> = Option<unsafe extern "C" fn(*const ZendEncoding, *mut *mut core::ffi::c_char, core::ffi::c_char,) -> *mut core::ffi::c_char>;
-pub type PhpRfc1867GetwordConfT<ZendEncoding> = Option<unsafe extern "C" fn(*const ZendEncoding, *mut core::ffi::c_char,) -> *mut core::ffi::c_char>;
-pub type PhpRfc1867BasenameT<ZendEncoding> = Option<unsafe extern "C" fn(*const ZendEncoding, *mut core::ffi::c_char,) -> *mut core::ffi::c_char>;
-pub type BlacklistApplyFuncArgT<ZendBlacklistEntry, Zval> = Option<unsafe extern "C" fn(*mut ZendBlacklistEntry, *mut Zval) -> core::ffi::c_int>;
-pub type SkX509Freefunc<X509> = Option<unsafe extern "C" fn(*mut X509) -> ()>;
-pub type X509V3EXTR2I<V3ExtMethod, V3ExtCtx> = Option<unsafe extern "C" fn(*const V3ExtMethod, *mut V3ExtCtx, *const core::ffi::c_char,) -> *mut core::ffi::c_void>;
-pub type X509V3EXTI2R<V3ExtMethod, BIO> = Option<unsafe extern "C" fn(*const V3ExtMethod, *mut core::ffi::c_void, *mut BIO, core::ffi::c_int,) -> core::ffi::c_int>;
-pub type X509V3EXTV2I<V3ExtMethod, V3ExtCtx, StackStCONFVALUE> = Option<unsafe extern "C" fn(*const V3ExtMethod, *mut V3ExtCtx, *mut StackStCONFVALUE,) -> *mut core::ffi::c_void>;
-pub type X509V3EXTI2V<V3ExtMethod, StackStCONFVALUE> = Option<unsafe extern "C" fn(*const V3ExtMethod, *mut core::ffi::c_void, *mut StackStCONFVALUE,) -> *mut StackStCONFVALUE>;
-pub type X509V3EXTS2I<V3ExtMethod, V3ExtCtx> = Option<unsafe extern "C" fn(*const V3ExtMethod, *mut V3ExtCtx, *const core::ffi::c_char,) -> *mut core::ffi::c_void>;
-pub type X509V3EXTI2S<V3ExtMethod> = Option<unsafe extern "C" fn(*const V3ExtMethod, *mut core::ffi::c_void,) -> *mut core::ffi::c_char>;
-pub type X509V3EXTI2D = Option<unsafe extern "C" fn(*const core::ffi::c_void, *mut *mut core::ffi::c_uchar,) -> core::ffi::c_int>;
-pub type X509V3EXTD2I = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut *const core::ffi::c_uchar, core::ffi::c_long,) -> *mut core::ffi::c_void>;
-pub type X509V3EXTFREE = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type X509V3EXTNEW = Option<unsafe extern "C" fn() -> *mut core::ffi::c_void>;
+pub type PhpEventPropGetPtrPtrT<Zval> = OptExternFn1<*mut core::ffi::c_void, *mut Zval>;
+pub type PhpEventPropWriteT<Zval> = OptExternFn2<*mut core::ffi::c_void, *mut Zval, core::ffi::c_int>;
+pub type PhpEventPropReadT<Zval> = OptExternFn2<*mut core::ffi::c_void, *mut Zval, *mut Zval>;
+pub type LlistCompareFuncT<ZendLlistElement> = OptExternFn2<*mut *const ZendLlistElement, *mut *const ZendLlistElement, core::ffi::c_int>;
+pub type FcgiApplyFunc = OptExternFn5<*const core::ffi::c_char, core::ffi::c_uint, *mut core::ffi::c_char, core::ffi::c_uint, *mut core::ffi::c_void, ()>;
+pub type ApcRegisterSerializerT<ApcSerializeT, ApcUnserializeT> = OptExternFn4<*const core::ffi::c_char, ApcSerializeT, ApcUnserializeT, *mut core::ffi::c_void, core::ffi::c_int>;
+pub type MagickProgressMonitor<MagickOffsetType, MagickSizeType, MagickBooleanType> = OptExternFn4<*const core::ffi::c_char, MagickOffsetType, MagickSizeType, *mut core::ffi::c_void, MagickBooleanType>;
+pub type StreamHandler<Image> = OptExternFn3<*const Image, *const core::ffi::c_void, usize, usize>;
+pub type CollatorCompareFuncT<Zval> = OptExternFn3<*mut Zval, *mut Zval, *mut Zval, core::ffi::c_int>;
+pub type PhpJsonParserFuncObjectEndT<PhpJsonParser, Zval> = OptExternFn2<*mut PhpJsonParser, *mut Zval, core::ffi::c_int>;
+pub type PhpJsonParserFuncObjectStartT<PhpJsonParser> = OptExternFn1<*mut PhpJsonParser, core::ffi::c_int>;
+pub type PhpJsonParserFuncObjectUpdateT<PhpJsonParser, Zval, ZendString> = OptExternFn4<*mut PhpJsonParser, *mut Zval, *mut ZendString, *mut Zval, core::ffi::c_int>;
+pub type PhpJsonParserFuncObjectCreateT<PhpJsonParser, Zval> = OptExternFn2<*mut PhpJsonParser, *mut Zval, core::ffi::c_int>;
+pub type PhpJsonParserFuncArrayEndT<PhpJsonParser, Zval> = OptExternFn2<*mut PhpJsonParser, *mut Zval, core::ffi::c_int>;
+pub type PhpJsonParserFuncArrayStartT<PhpJsonParser> = OptExternFn1<*mut PhpJsonParser, core::ffi::c_int>;
+pub type PhpJsonParserFuncArrayAppendT<PhpJsonParser, Zval> = OptExternFn3<*mut PhpJsonParser, *mut Zval, *mut Zval, core::ffi::c_int>;
+pub type PhpJsonParserFuncArrayCreateT<PhpJsonParser, Zval> = OptExternFn2<*mut PhpJsonParser, *mut Zval, core::ffi::c_int>;
+pub type LexborCallbackF<LxbCharT, LxbStatusT> = OptExternFn3<*const LxbCharT, usize, *mut core::ffi::c_void, LxbStatusT>;
+pub type LexborMemoryMallocF = OptExternFn1<usize, *mut core::ffi::c_void>;
+pub type LexborMemoryReallocF = OptExternFn2<*mut core::ffi::c_void, usize, *mut core::ffi::c_void>;
+pub type LexborMemoryCallocF = OptExternFn2<usize, usize, *mut core::ffi::c_void>;
+pub type LexborMemoryFreeF = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type LxbPunycodeEncodeCbF<LxbCharT, LxbStatusT> = OptExternFn4<*const LxbCharT, usize, *mut core::ffi::c_void, bool, LxbStatusT>;
+pub type PhpImageGetInfo<PhpStream, PhpGfxinfo> = OptExternFn1<*mut PhpStream, *mut PhpGfxinfo>;
+pub type PhpImageIdentify<PhpStream> = OptExternFn1<*mut PhpStream, core::ffi::c_int>;
+pub type PhpOutputHandlerFuncT = OptExternFn5<*mut core::ffi::c_char, usize, *mut *mut core::ffi::c_char, *mut usize, core::ffi::c_int, ()>;
+pub type PhpRfc1867EncodingTranslationT = OptExternFn0<core::ffi::c_int>;
+pub type PhpRfc1867GetDetectOrderT<ZendEncoding> = OptExternFn2<*mut *mut *const ZendEncoding, *mut usize, ()>;
+pub type PhpRfc1867SetInputEncodingT<ZendEncoding> = OptExternFn1<*const ZendEncoding, ()>;
+pub type PhpRfc1867GetwordT<ZendEncoding> = OptExternFn3<*const ZendEncoding, *mut *mut core::ffi::c_char, core::ffi::c_char, *mut core::ffi::c_char>;
+pub type PhpRfc1867GetwordConfT<ZendEncoding> = OptExternFn2<*const ZendEncoding, *mut core::ffi::c_char, *mut core::ffi::c_char>;
+pub type PhpRfc1867BasenameT<ZendEncoding> = OptExternFn2<*const ZendEncoding, *mut core::ffi::c_char, *mut core::ffi::c_char>;
+pub type BlacklistApplyFuncArgT<ZendBlacklistEntry, Zval> = OptExternFn2<*mut ZendBlacklistEntry, *mut Zval, core::ffi::c_int>;
+pub type SkX509Freefunc<X509> = OptExternFn1<*mut X509, ()>;
+pub type X509V3EXTR2I<V3ExtMethod, V3ExtCtx> = OptExternFn3<*const V3ExtMethod, *mut V3ExtCtx, *const core::ffi::c_char, *mut core::ffi::c_void>;
+pub type X509V3EXTI2R<V3ExtMethod, BIO> = OptExternFn4<*const V3ExtMethod, *mut core::ffi::c_void, *mut BIO, core::ffi::c_int, core::ffi::c_int>;
+pub type X509V3EXTV2I<V3ExtMethod, V3ExtCtx, StackStCONFVALUE> = OptExternFn3<*const V3ExtMethod, *mut V3ExtCtx, *mut StackStCONFVALUE, *mut core::ffi::c_void>;
+pub type X509V3EXTI2V<V3ExtMethod, StackStCONFVALUE> = OptExternFn3<*const V3ExtMethod, *mut core::ffi::c_void, *mut StackStCONFVALUE, *mut StackStCONFVALUE>;
+pub type X509V3EXTS2I<V3ExtMethod, V3ExtCtx> = OptExternFn3<*const V3ExtMethod, *mut V3ExtCtx, *const core::ffi::c_char, *mut core::ffi::c_void>;
+pub type X509V3EXTI2S<V3ExtMethod> = OptExternFn2<*const V3ExtMethod, *mut core::ffi::c_void, *mut core::ffi::c_char>;
+pub type X509V3EXTI2D = OptExternFn2<*const core::ffi::c_void, *mut *mut core::ffi::c_uchar, core::ffi::c_int>;
+pub type X509V3EXTD2I = OptExternFn3<*mut core::ffi::c_void, *mut *const core::ffi::c_uchar, core::ffi::c_long, *mut core::ffi::c_void>;
+pub type X509V3EXTFREE = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type X509V3EXTNEW = OptExternFn0<*mut core::ffi::c_void>;
 pub type ASN1ITEMEXP<ASN1ITEM> = unsafe extern "C" fn() -> *const ASN1ITEM;
-pub type SkGENERALNAMEFreefunc<GENERALNAME> = Option<unsafe extern "C" fn(*mut GENERALNAME) -> ()>;
+pub type SkGENERALNAMEFreefunc<GENERALNAME> = OptExternFn1<*mut GENERALNAME, ()>;
 pub type Sigfunc<SiginfoT> = unsafe extern "C" fn(core::ffi::c_int, *mut SiginfoT, *mut core::ffi::c_void,) -> ();
-pub type EHANDLEFUNC<DBPROCESS> = Option<unsafe extern "C" fn(*mut DBPROCESS, core::ffi::c_int, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_char, *mut core::ffi::c_char,) -> core::ffi::c_int>;
-pub type MHANDLEFUNC<DBPROCESS, DBINT> = Option<unsafe extern "C" fn(*mut DBPROCESS, DBINT, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_char, *mut core::ffi::c_char, *mut core::ffi::c_char, core::ffi::c_int,) -> core::ffi::c_int>;
-pub type PQnoticeProcessor = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char) -> ()>;
+pub type EHANDLEFUNC<DBPROCESS> = OptExternFn6<*mut DBPROCESS, core::ffi::c_int, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_char, *mut core::ffi::c_char, core::ffi::c_int>;
+pub type MHANDLEFUNC<DBPROCESS, DBINT> = OptExternFn8<*mut DBPROCESS, DBINT, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_char, *mut core::ffi::c_char, *mut core::ffi::c_char, core::ffi::c_int, core::ffi::c_int>;
+pub type PQnoticeProcessor = OptExternFn2<*mut core::ffi::c_void, *const core::ffi::c_char, ()>;
 pub type PdoSqliteCreateCollationCallback = unsafe extern "C" fn(*mut core::ffi::c_void, core::ffi::c_int, *const core::ffi::c_void, core::ffi::c_int, *const core::ffi::c_void,) -> core::ffi::c_int;
-pub type PhpdbgParseVarFunc<HashTable, Zval> = Option<unsafe extern "C" fn(*mut core::ffi::c_char, usize, *mut core::ffi::c_char, usize, *mut HashTable, *mut Zval,) -> core::ffi::c_int>;
-pub type ZendMmChunkExtendT<ZendMmStorage> = Option<unsafe extern "C" fn(*mut ZendMmStorage, *mut core::ffi::c_void, usize, usize,) -> bool>;
-pub type ZendMmChunkTruncateT<ZendMmStorage> = Option<unsafe extern "C" fn(*mut ZendMmStorage, *mut core::ffi::c_void, usize, usize,) -> bool>;
-pub type ZendMmChunkFreeT<ZendMmStorage> = Option<unsafe extern "C" fn(*mut ZendMmStorage, *mut core::ffi::c_void, usize) -> ()>;
-pub type ZendMmChunkAllocT<ZendMmStorage> = Option<unsafe extern "C" fn(*mut ZendMmStorage, usize, usize,) -> *mut core::ffi::c_void>;
-pub type PhpdbgParseVarWithArgFunc<HashTable, Zval> = Option<unsafe extern "C" fn(*mut core::ffi::c_char, usize, *mut core::ffi::c_char, usize, *mut HashTable, *mut Zval, *mut core::ffi::c_void,) -> core::ffi::c_int>;
+pub type PhpdbgParseVarFunc<HashTable, Zval> = OptExternFn6<*mut core::ffi::c_char, usize, *mut core::ffi::c_char, usize, *mut HashTable, *mut Zval, core::ffi::c_int>;
+pub type ZendMmChunkExtendT<ZendMmStorage> = OptExternFn4<*mut ZendMmStorage, *mut core::ffi::c_void, usize, usize, bool>;
+pub type ZendMmChunkTruncateT<ZendMmStorage> = OptExternFn4<*mut ZendMmStorage, *mut core::ffi::c_void, usize, usize, bool>;
+pub type ZendMmChunkFreeT<ZendMmStorage> = OptExternFn3<*mut ZendMmStorage, *mut core::ffi::c_void, usize, ()>;
+pub type ZendMmChunkAllocT<ZendMmStorage> = OptExternFn3<*mut ZendMmStorage, usize, usize, *mut core::ffi::c_void>;
+pub type PhpdbgParseVarWithArgFunc<HashTable, Zval> = OptExternFn7<*mut core::ffi::c_char, usize, *mut core::ffi::c_char, usize, *mut HashTable, *mut Zval, *mut core::ffi::c_void, core::ffi::c_int>;
 pub type RlCompletionFuncT = unsafe extern "C" fn(*const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int,) -> *mut *mut core::ffi::c_char;
 pub type RlCompentryFuncT = unsafe extern "C" fn(*const core::ffi::c_char, core::ffi::c_int,) -> *mut core::ffi::c_char;
-pub type SuccessCallback<RedisSock> = Option<unsafe extern "C" fn(*mut RedisSock) -> ()>;
+pub type SuccessCallback<RedisSock> = OptExternFn1<*mut RedisSock, ()>;
 pub type RedisCmdCb<ZendExecuteData, Zval, RedisSock, RedisCmd> = unsafe extern "C" fn(*mut ZendExecuteData, *mut Zval, *mut RedisSock,) -> *mut RedisCmd;
 pub type FromZvalWriteField<Zval, SerContext> = unsafe extern "C" fn(*const Zval, *mut core::ffi::c_char, *mut SerContext,) -> ();
 pub type ToZvalReadField<Zval, ResContext> = unsafe extern "C" fn(*const core::ffi::c_char, *mut Zval, *mut ResContext,) -> ();
 pub type CalculateReqSpace<Zval, SerContext> = unsafe extern "C" fn(*const Zval, *mut SerContext,) -> usize;
-pub type ReadStreamT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, usize) -> *const u8>;
-pub type SkipStreamT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, usize) -> ()>;
+pub type ReadStreamT = OptExternFn2<*mut core::ffi::c_void, usize, *const u8>;
+pub type SkipStreamT = OptExternFn2<*mut core::ffi::c_void, usize, ()>;
 pub type ApplyFuncArgsT<Zval, ZendHashKey> = Option<unsafe extern "C" fn(*mut Zval, core::ffi::c_int, ::core::ffi::VaList, *mut ZendHashKey,) -> core::ffi::c_int>;
-pub type XMLEndNamespaceDeclHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar) -> ()>;
-pub type XMLStartNamespaceDeclHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar, *const XMLChar,) -> ()>;
-pub type XMLExternalEntityRefHandler<XMLParser, XMLChar> = Option<unsafe extern "C" fn(XMLParser, *const XMLChar, *const XMLChar, *const XMLChar, *const XMLChar,) -> core::ffi::c_int>;
-pub type XMLNotationDeclHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar, *const XMLChar, *const XMLChar, *const XMLChar,) -> ()>;
-pub type XMLUnparsedEntityDeclHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar, *const XMLChar, *const XMLChar, *const XMLChar, *const XMLChar,) -> ()>;
-pub type XMLDefaultHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar, core::ffi::c_int,) -> ()>;
-pub type XMLCommentHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar) -> ()>;
-pub type XMLProcessingInstructionHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar, *const XMLChar,) -> ()>;
-pub type XMLCharacterDataHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar, core::ffi::c_int,) -> ()>;
-pub type XMLEndElementHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar) -> ()>;
-pub type XMLStartElementHandler<XMLChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XMLChar, *mut *const XMLChar,) -> ()>;
-pub type XsltElemPreCompDeallocator<XsltElemPreCompPtr> = Option<unsafe extern "C" fn(XsltElemPreCompPtr) -> ()>;
-pub type XsltTransformFunction<XsltTransformContextPtr, XmlNodePtr, XsltElemPreCompPtr> = Option<unsafe extern "C" fn(XsltTransformContextPtr, XmlNodePtr, XmlNodePtr, XsltElemPreCompPtr,) -> ()>;
-pub type XsltGenSortKeyFunc<XmlChar> = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const XmlChar) -> *mut XmlChar>;
-pub type XsltFreeLocaleFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>;
-pub type XsltNewLocaleFunc<XmlChar> = Option<unsafe extern "C" fn(*const XmlChar, core::ffi::c_int) -> *mut core::ffi::c_void>;
-pub type XsltSortFunc<XsltTransformContextPtr, XmlNodePtr> = Option<unsafe extern "C" fn(XsltTransformContextPtr, *mut XmlNodePtr, core::ffi::c_int,) -> ()>;
-pub type ZendObserverClassLinkedCb<ZendClassEntry, ZendString> = Option<unsafe extern "C" fn(*mut ZendClassEntry, *mut ZendString) -> ()>;
-pub type ZendObserverFunctionDeclaredCb<ZendOpArray, ZendString> = Option<unsafe extern "C" fn(*mut ZendOpArray, *mut ZendString) -> ()>;
-pub type ZendObserverFiberDestroyHandler<ZendFiberContext> = Option<unsafe extern "C" fn(*mut ZendFiberContext) -> ()>;
-pub type ZendObserverFiberInitHandler<ZendFiberContext> = Option<unsafe extern "C" fn(*mut ZendFiberContext) -> ()>;
-pub type ZendOptimizerPassT<ZendScript> = Option<unsafe extern "C" fn(*mut ZendScript, *mut core::ffi::c_void) -> ()>;
-pub type AllocFunc<Voidpf, UInt> = Option<unsafe extern "C" fn(Voidpf, UInt, UInt) -> Voidpf>;
-pub type FreeFunc<Voidpf> = Option<unsafe extern "C" fn(Voidpf, Voidpf) -> ()>;
-pub type ZendAstApplyFunc<ZendAst> = Option<unsafe extern "C" fn(*mut *mut ZendAst, *mut core::ffi::c_void) -> ()>;
-pub type ZendOpArrayFuncT<ZendOpArray> = Option<unsafe extern "C" fn(*mut ZendOpArray, *mut core::ffi::c_void) -> ()>;
+pub type XMLEndNamespaceDeclHandler<XMLChar> = OptExternFn2<*mut core::ffi::c_void, *const XMLChar, ()>;
+pub type XMLStartNamespaceDeclHandler<XMLChar> = OptExternFn3<*mut core::ffi::c_void, *const XMLChar, *const XMLChar, ()>;
+pub type XMLExternalEntityRefHandler<XMLParser, XMLChar> = OptExternFn5<XMLParser, *const XMLChar, *const XMLChar, *const XMLChar, *const XMLChar, core::ffi::c_int>;
+pub type XMLNotationDeclHandler<XMLChar> = OptExternFn5<*mut core::ffi::c_void, *const XMLChar, *const XMLChar, *const XMLChar, *const XMLChar, ()>;
+pub type XMLUnparsedEntityDeclHandler<XMLChar> = OptExternFn6<*mut core::ffi::c_void, *const XMLChar, *const XMLChar, *const XMLChar, *const XMLChar, *const XMLChar, ()>;
+pub type XMLDefaultHandler<XMLChar> = OptExternFn3<*mut core::ffi::c_void, *const XMLChar, core::ffi::c_int, ()>;
+pub type XMLCommentHandler<XMLChar> = OptExternFn2<*mut core::ffi::c_void, *const XMLChar, ()>;
+pub type XMLProcessingInstructionHandler<XMLChar> = OptExternFn3<*mut core::ffi::c_void, *const XMLChar, *const XMLChar, ()>;
+pub type XMLCharacterDataHandler<XMLChar> = OptExternFn3<*mut core::ffi::c_void, *const XMLChar, core::ffi::c_int, ()>;
+pub type XMLEndElementHandler<XMLChar> = OptExternFn2<*mut core::ffi::c_void, *const XMLChar, ()>;
+pub type XMLStartElementHandler<XMLChar> = OptExternFn3<*mut core::ffi::c_void, *const XMLChar, *mut *const XMLChar, ()>;
+pub type XsltElemPreCompDeallocator<XsltElemPreCompPtr> = OptExternFn1<XsltElemPreCompPtr, ()>;
+pub type XsltTransformFunction<XsltTransformContextPtr, XmlNodePtr, XsltElemPreCompPtr> = OptExternFn4<XsltTransformContextPtr, XmlNodePtr, XmlNodePtr, XsltElemPreCompPtr, ()>;
+pub type XsltGenSortKeyFunc<XmlChar> = OptExternFn2<*mut core::ffi::c_void, *const XmlChar, *mut XmlChar>;
+pub type XsltFreeLocaleFunc = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type XsltNewLocaleFunc<XmlChar> = OptExternFn2<*const XmlChar, core::ffi::c_int, *mut core::ffi::c_void>;
+pub type XsltSortFunc<XsltTransformContextPtr, XmlNodePtr> = OptExternFn3<XsltTransformContextPtr, *mut XmlNodePtr, core::ffi::c_int, ()>;
+pub type ZendObserverClassLinkedCb<ZendClassEntry, ZendString> = OptExternFn2<*mut ZendClassEntry, *mut ZendString, ()>;
+pub type ZendObserverFunctionDeclaredCb<ZendOpArray, ZendString> = OptExternFn2<*mut ZendOpArray, *mut ZendString, ()>;
+pub type ZendObserverFiberDestroyHandler<ZendFiberContext> = OptExternFn1<*mut ZendFiberContext, ()>;
+pub type ZendObserverFiberInitHandler<ZendFiberContext> = OptExternFn1<*mut ZendFiberContext, ()>;
+pub type ZendOptimizerPassT<ZendScript> = OptExternFn2<*mut ZendScript, *mut core::ffi::c_void, ()>;
+pub type AllocFunc<Voidpf, UInt> = OptExternFn3<Voidpf, UInt, UInt, Voidpf>;
+pub type FreeFunc<Voidpf> = OptExternFn2<Voidpf, Voidpf, ()>;
+pub type ZendAstApplyFunc<ZendAst> = OptExternFn2<*mut *mut ZendAst, *mut core::ffi::c_void, ()>;
+pub type ZendOpArrayFuncT<ZendOpArray> = OptExternFn2<*mut ZendOpArray, *mut core::ffi::c_void, ()>;
 pub type LlistApplyWithArgsFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, core::ffi::c_int, ::core::ffi::VaList) -> ()>;
-pub type ZendNeedsLiveRangeCb<ZendOpArray, ZendOp> = Option<unsafe extern "C" fn(*mut ZendOpArray, *mut ZendOp) -> bool>;
+pub type ZendNeedsLiveRangeCb<ZendOpArray, ZendOp> = OptExternFn2<*mut ZendOpArray, *mut ZendOp, bool>;
