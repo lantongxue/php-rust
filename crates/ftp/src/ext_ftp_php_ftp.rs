@@ -891,28 +891,8 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_string;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_object(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        && (php_zend_type_core::ptr_is_absent(ce.is_null())
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int))
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_object;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

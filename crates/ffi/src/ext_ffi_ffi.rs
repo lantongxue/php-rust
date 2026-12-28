@@ -1209,10 +1209,8 @@ use php_zend_helpers::zend_gc_try_delref;
 
 use php_zend_helpers::zend_gc_delref;
 
-#[inline(always)]
-unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
-    return zend_gc_refcount(&raw mut (*(*pz).value.counted).gc);
-}
+use php_zend_helpers::zval_refcount_p;
+
 use php_zend_helpers::zval_addref_p;
 
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
@@ -1479,28 +1477,8 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_array_ht;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_object(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        && (php_zend_type_core::ptr_is_absent(ce.is_null())
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int))
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_object;
+
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 #[inline(always)]
@@ -1550,23 +1528,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_add_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_add(ht, key, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
-}
+use php_zend_helpers::zend_hash_add_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_add_new_ptr(
     mut ht: *mut HashTable,
@@ -1640,65 +1603,25 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_ptr(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_index_find(ht, h);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
-}
+use php_zend_helpers::zend_hash_index_find_ptr;
+
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn zend_mempcpy(
-    mut dest: *mut ::core::ffi::c_void,
-    mut src: *const ::core::ffi::c_void,
-    mut n: size_t,
-) -> *mut ::core::ffi::c_void {
-    return mempcpy(dest, src, n);
-}
+use php_zend_helpers::zend_mempcpy;
+
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-    {
-        (*op).value.dval
-    } else {
-        zval_get_double_func(op)
-    };
-}
+use php_zend_helpers::zval_get_double;
+
 use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
 
 pub const ZEND_UNCOMPARABLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_print_ulong_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_ulong,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    let (buf_digits, start) = php_zend_numeric_core::print_ulong_to_buf(num);
-    let len = 21 - start;
-    let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
-    return res;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_print_long_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_long,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    let (buf_digits, start) = php_zend_numeric_core::print_long_to_buf(num);
-    let len = 21 - start;
-    let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
-    return res;
-}
+use php_zend_helpers::zend_print_ulong_to_buf;
+
+use php_zend_helpers::zend_print_long_to_buf;
+
 use php_zend_helpers::zend_object_release;
 
 #[no_mangle]

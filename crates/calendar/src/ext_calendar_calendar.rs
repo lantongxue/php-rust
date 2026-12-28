@@ -384,36 +384,14 @@ unsafe extern "C" fn add_assoc_null(
 ) {
     add_assoc_null_ex(arg, key, strlen(key));
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_str(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *mut zend_string,
-) {
-    add_assoc_str_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_assoc_str;
+
 use php_zend_helpers::add_assoc_string;
 
 use php_zend_helpers::add_assoc_zval;
 
-#[inline(always)]
-unsafe extern "C" fn add_index_zval(
-    mut arg: *mut zval,
-    mut index: zend_ulong,
-    mut value: *mut zval,
-) -> zend_result {
-    return (if !zend_hash_index_update(
-            (*arg).value.arr as *mut HashTable,
-            index,
-            value as *mut zval,
-        )
-        .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::add_index_zval;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

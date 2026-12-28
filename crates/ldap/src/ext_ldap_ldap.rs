@@ -1266,25 +1266,12 @@ unsafe extern "C" fn add_assoc_null(
 ) {
     add_assoc_null_ex(arg, key, strlen(key));
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_bool(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut b: bool,
-) {
-    add_assoc_bool_ex(arg, key, strlen(key), b);
-}
+use php_zend_helpers::add_assoc_bool;
+
 use php_zend_helpers::add_assoc_string;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_stringl(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-) {
-    add_assoc_stringl_ex(arg, key, strlen(key), str, length);
-}
+use php_zend_helpers::add_assoc_stringl;
+
 use php_zend_helpers::add_assoc_zval;
 
 use php_zend_helpers::add_next_index_zval;
@@ -1559,27 +1546,8 @@ use php_zend_helpers::zend_parse_arg_long_ex;
 
 use php_zend_helpers::zend_parse_arg_long;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-    mut or_object: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
-            && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_array;
+
 use php_zend_helpers::zend_parse_arg_array_ht;
 
 use php_zend_helpers::zend_parse_arg_zval_deref;
@@ -1729,27 +1697,10 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
-    } else {
-        zval_get_string_func(op)
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        let mut ret: *mut zend_string = zend_string_copy(
-            (*op).value.str_0 as *mut zend_string,
-        ) as *mut zend_string;
-        return ret;
-    } else {
-        return zval_try_get_string_func(op)
-    };
-}
+use php_zend_helpers::zval_get_string;
+
+use php_zend_helpers::zval_try_get_string;
+
 use php_zend_helpers::zend_object_release;
 
 use php_zend_helpers::zend_object_properties_size;

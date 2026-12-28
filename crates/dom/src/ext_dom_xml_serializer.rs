@@ -536,24 +536,8 @@ unsafe extern "C" fn zend_hash_str_add_new_ptr(
     zv = zend_hash_str_add_new(ht, str, len, &raw mut tmp);
     if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_str_update_ptr(
-    mut ht: *mut HashTable,
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_str_update(ht, str, len, &raw mut tmp);
-    return (*zv).value.ptr;
-}
+use php_zend_helpers::zend_hash_str_update_ptr;
+
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 #[inline(always)]

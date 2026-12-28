@@ -1484,14 +1484,8 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int
     << 1 as ::core::ffi::c_int;
 use php_zend_helpers::add_assoc_long;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_bool(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut b: bool,
-) {
-    add_assoc_bool_ex(arg, key, strlen(key), b);
-}
+use php_zend_helpers::add_assoc_bool;
+
 use php_zend_helpers::add_assoc_string;
 
 use php_zend_helpers::zend_str_has_nul_byte;
@@ -1542,72 +1536,12 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_path_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_path(
-    mut arg: *mut zval,
-    mut dest: *mut *mut ::core::ffi::c_char,
-    mut dest_len: *mut size_t,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !zend_parse_arg_path_str(arg, &raw mut str, check_null, arg_num) {
-        return false;
-    }
-    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null())
-    {
-        *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        *dest_len = 0 as size_t;
-    } else {
-        *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
-        *dest_len = (*str).len;
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_array(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-    mut or_object: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
-            && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false
-    }
-    return true;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_object(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut ce: *mut zend_class_entry,
-    mut check_null: bool,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        && (php_zend_type_core::ptr_is_absent(ce.is_null())
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int))
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return false
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_path;
+
+use php_zend_helpers::zend_parse_arg_array;
+
+use php_zend_helpers::zend_parse_arg_object;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_obj_or_long(
     mut arg: *mut zval,
@@ -1707,15 +1641,8 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-    {
-        (*op).value.dval
-    } else {
-        zval_get_double_func(op)
-    };
-}
+use php_zend_helpers::zval_get_double;
+
 use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;

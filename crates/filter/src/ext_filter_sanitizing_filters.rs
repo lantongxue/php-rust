@@ -349,18 +349,8 @@ use php_zend_helpers::zend_string_realloc;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_print_ulong_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_ulong,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    let (buf_digits, start) = php_zend_numeric_core::print_ulong_to_buf(num);
-    let len = 21 - start;
-    let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
-    return res;
-}
+use php_zend_helpers::zend_print_ulong_to_buf;
+
 unsafe extern "C" fn php_filter_encode_html(
     mut value: *mut zval,
     mut chars: *const ::core::ffi::c_uchar,
@@ -1642,26 +1632,10 @@ use php_zend_helpers::smart_str_0;
 
 use php_zend_helpers::smart_str_trim_to_size_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_extract_ex(
-    mut str: *mut smart_str,
-    mut persistent: bool,
-) -> *mut zend_string {
-    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
-        let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        smart_str_0(str);
-        smart_str_trim_to_size_ex(str, persistent);
-        res = (*str).s;
-        (*str).s = ::core::ptr::null_mut::<zend_string>();
-        return res;
-    } else {
-        return zend_empty_string as *mut zend_string
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_extract(mut dest: *mut smart_str) -> *mut zend_string {
-    return smart_str_extract_ex(dest, false_0 != 0);
-}
+use php_zend_helpers::smart_str_extract_ex;
+
+use php_zend_helpers::smart_str_extract;
+
 use php_zend_helpers::smart_str_appendc_ex;
 
 use php_zend_helpers::smart_str_fappendl_ex;

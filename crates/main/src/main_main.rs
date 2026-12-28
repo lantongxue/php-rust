@@ -1228,19 +1228,8 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_copy;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zval_gc_flags((*s).gc.u.type_info)
-            & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-            != 0
-        {
-            free(s as *mut ::core::ffi::c_void);
-        } else {
-            _efree(s as *mut ::core::ffi::c_void);
-        };
-    }
-}
+use php_zend_helpers::zend_string_free;
+
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;

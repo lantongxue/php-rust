@@ -575,25 +575,16 @@ unsafe extern "C" fn add_assoc_double(
 ) {
     add_assoc_double_ex(arg, key, strlen(key), d);
 }
-#[inline(always)]
-unsafe extern "C" fn add_assoc_stringl(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *const ::core::ffi::c_char,
-    mut length: size_t,
-) {
-    add_assoc_stringl_ex(arg, key, strlen(key), str, length);
-}
+use php_zend_helpers::add_assoc_stringl;
+
 use php_zend_helpers::add_assoc_zval;
 
 use php_zend_helpers::add_next_index_zval;
 
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if php_zend_type_core::value_is_nonzero((*s).h) { (*s).h } else { zend_string_hash_func(s) };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

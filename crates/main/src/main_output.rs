@@ -564,14 +564,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::add_assoc_long;
 
-#[inline(always)]
-unsafe extern "C" fn add_assoc_str(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut str: *mut zend_string,
-) {
-    add_assoc_str_ex(arg, key, strlen(key), str);
-}
+use php_zend_helpers::add_assoc_str;
+
 use php_zend_helpers::add_next_index_zval;
 
 use php_zend_helpers::zend_string_addref;
@@ -590,23 +584,8 @@ use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::zend_string_equals_cstr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_update_ptr(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp.value.ptr = pData;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zv = zend_hash_update(ht, key, &raw mut tmp);
-    return (*zv).value.ptr;
-}
+use php_zend_helpers::zend_hash_update_ptr;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_update_mem(
     mut ht: *mut HashTable,

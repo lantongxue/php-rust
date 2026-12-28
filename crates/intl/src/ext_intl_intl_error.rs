@@ -454,30 +454,10 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn zend_print_ulong_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_ulong,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    let (buf_digits, start) = php_zend_numeric_core::print_ulong_to_buf(num);
-    let len = 21 - start;
-    let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
-    return res;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_print_long_to_buf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut num: zend_long,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid php-zend-numeric-core.
-    let (buf_digits, start) = php_zend_numeric_core::print_long_to_buf(num);
-    let len = 21 - start;
-    let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
-    return res;
-}
+use php_zend_helpers::zend_print_ulong_to_buf;
+
+use php_zend_helpers::zend_print_long_to_buf;
+
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_free_ex;
@@ -490,62 +470,16 @@ use php_zend_helpers::smart_str_fappendl_ex;
 
 use php_zend_helpers::smart_str_appendl_ex;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_ex(
-    mut dest: *mut smart_str,
-    mut src: *const zend_string,
-    mut persistent: bool,
-) {
-    smart_str_appendl_ex(
-        dest,
-        &raw const (*src).val as *const ::core::ffi::c_char,
-        (*src).len,
-        persistent,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_long_ex(
-    mut dest: *mut smart_str,
-    mut num: zend_long,
-    mut persistent: bool,
-) {
-    let mut buf: [::core::ffi::c_char; 32] = [0; 32];
-    let mut result: *mut ::core::ffi::c_char = zend_print_long_to_buf(
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(
-                ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize,
-            )
-            .offset(-(1 as ::core::ffi::c_int as isize)),
-        num,
-    );
-    smart_str_appendl_ex(
-        dest,
-        result,
-        (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(
-                ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize,
-            )
-            .offset(-(1 as ::core::ffi::c_int as isize))
-            .offset_from(result) as ::core::ffi::c_long as size_t,
-        persistent,
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_append_long(
-    mut dest: *mut smart_str,
-    mut num: zend_long,
-) {
-    smart_str_append_long_ex(dest, num, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append_ex;
+
+use php_zend_helpers::smart_str_append_long_ex;
+
+use php_zend_helpers::smart_str_append_long;
+
 use php_zend_helpers::smart_str_appends;
 
-#[inline(always)]
-unsafe extern "C" fn smart_str_append(
-    mut dest: *mut smart_str,
-    mut src: *const zend_string,
-) {
-    smart_str_append_ex(dest, src, false_0 != 0);
-}
+use php_zend_helpers::smart_str_append;
+
 #[no_mangle]
 pub static mut IntlException_ce_ptr: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,

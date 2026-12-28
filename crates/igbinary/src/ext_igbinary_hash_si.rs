@@ -170,10 +170,8 @@ pub unsafe extern "C" fn hash_si_find_or_insert(
         hv = (hv.wrapping_add(1 as uint32_t) as size_t & mask) as uint32_t;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 { (*s).h } else { zend_string_hash_func(s) };
-}
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_addref;
 
 use php_zend_helpers::zend_string_release;

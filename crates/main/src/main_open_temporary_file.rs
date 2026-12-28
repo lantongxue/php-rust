@@ -284,14 +284,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_mempcpy(
-    mut dest: *mut ::core::ffi::c_void,
-    mut src: *const ::core::ffi::c_void,
-    mut n: size_t,
-) -> *mut ::core::ffi::c_void {
-    return mempcpy(dest, src, n);
-}
+use php_zend_helpers::zend_mempcpy;
+
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const CWD_REALPATH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static mut base32alphabet: [::core::ffi::c_char; 33] = unsafe {

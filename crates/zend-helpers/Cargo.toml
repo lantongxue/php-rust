@@ -12,3 +12,4 @@ path = "src/lib.rs"
 [dependencies]
 php-zend-layout = { path = "../zend-layout" }
 php-zend-type-core = { path = "../zend-type-core" }
+php-zend-numeric-core = { path = "../zend-numeric-core" }

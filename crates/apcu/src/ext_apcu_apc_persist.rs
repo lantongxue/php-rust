@@ -341,13 +341,8 @@ pub const HASH_FLAG_UNINITIALIZED: ::core::ffi::c_int = (1 as ::core::ffi::c_int
     << 3 as ::core::ffi::c_int;
 pub const HASH_FLAG_STATIC_KEYS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_exists(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> bool {
-    return !zend_hash_index_find(ht, h).is_null();
-}
+use php_zend_helpers::zend_hash_index_exists;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_add_new_ptr(
     mut ht: *mut HashTable,
@@ -365,19 +360,10 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
     return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_ptr(
-    mut ht: *const HashTable,
-    mut h: zend_ulong,
-) -> *mut ::core::ffi::c_void {
-    let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    zv = zend_hash_index_find(ht, h);
-    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
-}
-#[inline(always)]
-unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if php_zend_type_core::value_is_nonzero((*s).h) { (*s).h } else { zend_string_hash_func(s) };
-}
+use php_zend_helpers::zend_hash_index_find_ptr;
+
+use php_zend_helpers::zend_string_hash_val;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;

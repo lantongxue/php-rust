@@ -601,15 +601,8 @@ pub const S_IFMT: ::core::ffi::c_int = __S_IFMT;
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 use php_zend_helpers::zval_get_long;
 
-#[inline(always)]
-unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
-    return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-    {
-        (*op).value.dval
-    } else {
-        zval_get_double_func(op)
-    };
-}
+use php_zend_helpers::zval_get_double;
+
 pub const PHP_INI_SYSTEM: ::core::ffi::c_int = ZEND_INI_SYSTEM;
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;

@@ -405,19 +405,8 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     }
     return zv;
 }
-#[inline(always)]
-unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let mut ret: *mut zend_string =
-            zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string;
-        return ret;
-    } else {
-        return zval_try_get_string_func(op);
-    };
-}
+use php_zend_helpers::zval_try_get_string;
+
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut php_hash_xxh32_ops: php_hash_ops = _php_hash_ops {
