@@ -1876,19 +1876,7 @@ unsafe extern "C" fn soap_sdl_object_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn soap_sdl_cast_object(
-    mut obj: *mut zend_object,
-    mut result: *mut zval,
-    mut type_0: ::core::ffi::c_int,
-) -> zend_result {
-    if type_0 == IS_LONG {
-        let mut __z: *mut zval = result;
-        (*__z).value.lval = (*obj).handle as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
-        return SUCCESS;
-    }
-    return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
-}
+use self::soap_url_cast_object as soap_sdl_cast_object;
 #[no_mangle]
 pub static mut soap_globals: zend_soap_globals = _zend_soap_globals {
     typemap: ::core::ptr::null::<HashTable>() as *mut HashTable,

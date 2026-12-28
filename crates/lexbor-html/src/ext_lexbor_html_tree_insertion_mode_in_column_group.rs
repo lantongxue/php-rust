@@ -666,13 +666,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_column_group_template_open_closed(
 ) -> bool {
     return lxb_html_tree_insertion_mode_in_head(tree, token);
 }
-#[inline]
-unsafe fn lxb_html_tree_insertion_mode_in_column_group_end_of_file(
-    mut tree: *mut lxb_html_tree_t,
-    mut token: *mut lxb_html_token_t,
-) -> bool {
-    return lxb_html_tree_insertion_mode_in_body(tree, token);
-}
+use self::lxb_html_tree_insertion_mode_in_column_group_html as lxb_html_tree_insertion_mode_in_column_group_end_of_file;
 #[inline]
 unsafe fn lxb_html_tree_insertion_mode_in_column_group_anything_else_closed(
     mut tree: *mut lxb_html_tree_t,

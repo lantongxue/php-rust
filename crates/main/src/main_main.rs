@@ -2481,21 +2481,7 @@ unsafe extern "C" fn OnUpdateInternalEncoding(
     php_zend_type_core::ptr_is_present(new_value.is_null());
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateInputEncoding(
-    mut entry: *mut zend_ini_entry,
-    mut new_value: *mut zend_string,
-    mut mh_arg1: *mut ::core::ffi::c_void,
-    mut mh_arg2: *mut ::core::ffi::c_void,
-    mut mh_arg3: *mut ::core::ffi::c_void,
-    mut stage: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
-    if php_internal_encoding_changed.is_some() {
-        php_internal_encoding_changed.expect("non-null function pointer")();
-    }
-    php_zend_type_core::ptr_is_present(new_value.is_null());
-    return SUCCESS as ::core::ffi::c_int;
-}
+use self::OnUpdateInternalEncoding as OnUpdateInputEncoding;
 unsafe extern "C" fn OnUpdateReportMemleaks(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -2518,21 +2504,7 @@ unsafe extern "C" fn OnUpdateReportMemleaks(
     *p = new_bool_value;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateOutputEncoding(
-    mut entry: *mut zend_ini_entry,
-    mut new_value: *mut zend_string,
-    mut mh_arg1: *mut ::core::ffi::c_void,
-    mut mh_arg2: *mut ::core::ffi::c_void,
-    mut mh_arg3: *mut ::core::ffi::c_void,
-    mut stage: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
-    if php_internal_encoding_changed.is_some() {
-        php_internal_encoding_changed.expect("non-null function pointer")();
-    }
-    php_zend_type_core::ptr_is_present(new_value.is_null());
-    return SUCCESS as ::core::ffi::c_int;
-}
+use self::OnUpdateInternalEncoding as OnUpdateOutputEncoding;
 unsafe extern "C" fn OnUpdateErrorLog(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,

@@ -1261,20 +1261,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_block_begin(
     *out_rule = list as *mut ::core::ffi::c_void;
     return &raw const lxb_css_state_block;
 }
-unsafe extern "C" fn lxb_css_state_qualified_rule_prelude_failed(
-    mut parser: *mut lxb_css_parser_t,
-    mut token: *const lxb_css_syntax_token_t,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> bool {
-    while php_zend_type_core::ptr_is_present(token.is_null())
-        && (*token).type_0 as ::core::ffi::c_uint
-            != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        lxb_css_syntax_parser_consume(parser);
-        token = lxb_css_syntax_parser_token(parser);
-    }
-    return lxb_css_parser_success(parser);
-}
+use self::lxb_css_state_at_rule_prelude_failed as lxb_css_state_qualified_rule_prelude_failed;
 unsafe extern "C" fn lxb_css_state_qualified_rule_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -1348,16 +1335,7 @@ unsafe extern "C" fn lxb_css_state_block_next(
     lxb_css_rule_list_append(list, rule);
     return lxb_css_parser_success(parser);
 }
-unsafe extern "C" fn lxb_css_state_block_end(
-    mut parser: *mut lxb_css_parser_t,
-    mut token: *const lxb_css_syntax_token_t,
-    mut ctx: *mut ::core::ffi::c_void,
-    mut failed: bool,
-) -> lxb_status_t {
-    let mut list: *mut lxb_css_rule_list_t = ctx as *mut lxb_css_rule_list_t;
-    lxb_css_syntax_set_return(parser, list as *mut ::core::ffi::c_void);
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+use self::lxb_css_state_list_rules_end as lxb_css_state_block_end;
 unsafe extern "C" fn lxb_css_state_declarations_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

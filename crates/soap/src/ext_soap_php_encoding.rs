@@ -9654,14 +9654,7 @@ unsafe fn to_zval_union(
 ) -> *mut zval {
     return to_zval_list(ret, enc, data);
 }
-unsafe fn to_xml_union(
-    mut enc: encodeTypePtr,
-    mut data: *mut zval,
-    mut style: ::core::ffi::c_int,
-    mut parent: xmlNodePtr,
-) -> xmlNodePtr {
-    return to_xml_list(enc, data, style, parent);
-}
+use self::to_xml_list1 as to_xml_union;
 unsafe extern "C" fn to_zval_any(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,

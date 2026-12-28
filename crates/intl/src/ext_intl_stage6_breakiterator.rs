@@ -1457,9 +1457,7 @@ struct parts_iter_layout {
     index_right: u64,
 }
 
-unsafe extern "C" fn parts_destroy_it(iter: *mut zend_object_iterator_layout) {
-    zval_ptr_dtor(&raw mut (*iter).data);
-}
+use self::bi_iter_destroy_it as parts_destroy_it;
 unsafe extern "C" fn parts_get_current_key(
     iter: *mut zend_object_iterator_layout,
     key: *mut zval,

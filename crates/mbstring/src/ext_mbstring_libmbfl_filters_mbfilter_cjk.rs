@@ -5417,28 +5417,7 @@ unsafe extern "C" fn mbfl_filt_conv_cp5022x_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_cp5022x_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if (*filter).status & 0xf as ::core::ffi::c_int != 0 {
-        if Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
-            < 0 as ::core::ffi::c_int
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-    }
-    (*filter).status = 0 as ::core::ffi::c_int;
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_jis_wchar_flush as mbfl_filt_conv_cp5022x_wchar_flush;
 static mut hankana2zenkana_table: [::core::ffi::c_uchar; 64] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -8041,24 +8020,7 @@ unsafe extern "C" fn mbfl_filt_conv_2022jpms_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_2022jpms_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if (*filter).status & 0xf as ::core::ffi::c_int != 0 {
-        Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(MBFL_BAD_INPUT, (*filter).data);
-    }
-    (*filter).status = 0 as ::core::ffi::c_int;
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_2022jp_mobile_wchar_flush as mbfl_filt_conv_2022jpms_wchar_flush;
 extern "C" fn cp932ext3_cp932ext2_jis(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut idx: ::core::ffi::c_int = 0;
     idx = (if 0xfa as ::core::ffi::c_int > 0x9f as ::core::ffi::c_int {
@@ -9209,28 +9171,7 @@ unsafe extern "C" fn mbfl_filt_conv_2022kr_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_2022kr_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if (*filter).status & 0xf as ::core::ffi::c_int != 0 {
-        if Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
-            < 0 as ::core::ffi::c_int
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-    }
-    (*filter).status = 0 as ::core::ffi::c_int;
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_jis_wchar_flush as mbfl_filt_conv_2022kr_wchar_flush;
 unsafe extern "C" fn mbfl_filt_conv_wchar_2022kr(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -19058,24 +18999,7 @@ unsafe extern "C" fn mbfl_filt_conv_eucjp_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_eucjp_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero((*filter).status) {
-        Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(MBFL_BAD_INPUT, (*filter).data);
-        (*filter).status = 0 as ::core::ffi::c_int;
-    }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_cp932_wchar_flush as mbfl_filt_conv_eucjp_wchar_flush;
 unsafe extern "C" fn mbfl_filt_conv_wchar_eucjp(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -19665,24 +19589,7 @@ unsafe extern "C" fn mbfl_filt_conv_eucjpwin_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_eucjpwin_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero((*filter).status) {
-        Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(MBFL_BAD_INPUT, (*filter).data);
-        (*filter).status = 0 as ::core::ffi::c_int;
-    }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_cp932_wchar_flush as mbfl_filt_conv_eucjpwin_wchar_flush;
 unsafe extern "C" fn mbfl_filt_conv_wchar_eucjpwin(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -20394,24 +20301,7 @@ unsafe extern "C" fn mbfl_filt_conv_cp51932_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_cp51932_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero((*filter).status) {
-        Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(MBFL_BAD_INPUT, (*filter).data);
-        (*filter).status = 0 as ::core::ffi::c_int;
-    }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_cp932_wchar_flush as mbfl_filt_conv_cp51932_wchar_flush;
 unsafe extern "C" fn mbfl_filt_conv_wchar_cp51932(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -22422,28 +22312,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_euckr(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_euckr_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if (*filter).status == 1 as ::core::ffi::c_int {
-        (*filter).status = 0 as ::core::ffi::c_int;
-        if Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
-            < 0 as ::core::ffi::c_int
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-    }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_euccn_wchar_flush as mbfl_filt_conv_euckr_wchar_flush;
 unsafe extern "C" fn mb_euckr_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
@@ -22701,28 +22570,7 @@ unsafe extern "C" fn mbfl_filt_conv_uhc_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_uhc_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if (*filter).status == 1 as ::core::ffi::c_int {
-        (*filter).status = 0 as ::core::ffi::c_int;
-        if Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
-            < 0 as ::core::ffi::c_int
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-    }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_euccn_wchar_flush as mbfl_filt_conv_uhc_wchar_flush;
 unsafe extern "C" fn mbfl_filt_conv_wchar_uhc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -24603,28 +24451,7 @@ unsafe extern "C" fn mbfl_filt_conv_gb18030_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_gb18030_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero((*filter).status) {
-        (*filter).status = 0 as ::core::ffi::c_int;
-        if Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
-            < 0 as ::core::ffi::c_int
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-    }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_euctw_wchar_flush as mbfl_filt_conv_gb18030_wchar_flush;
 unsafe extern "C" fn mbfl_filt_conv_wchar_gb18030(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -25664,28 +25491,7 @@ unsafe extern "C" fn mbfl_filt_conv_cp936_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_cp936_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero((*filter).status) {
-        (*filter).status = 0 as ::core::ffi::c_int;
-        if Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
-            < 0 as ::core::ffi::c_int
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-    }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_euctw_wchar_flush as mbfl_filt_conv_cp936_wchar_flush;
 unsafe extern "C" fn mbfl_filt_conv_wchar_cp936(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -27289,28 +27095,7 @@ unsafe extern "C" fn mbfl_filt_conv_big5_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_big5_wchar_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    if (*filter).status == 1 as ::core::ffi::c_int {
-        (*filter).status = 0 as ::core::ffi::c_int;
-        if Some(
-            (*filter)
-                .output_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
-            < 0 as ::core::ffi::c_int
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-    }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+use self::mbfl_filt_conv_euccn_wchar_flush as mbfl_filt_conv_big5_wchar_flush;
 unsafe extern "C" fn mbfl_filt_conv_wchar_big5(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

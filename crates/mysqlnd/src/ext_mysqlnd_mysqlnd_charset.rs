@@ -500,35 +500,7 @@ extern "C" fn mysqlnd_mbcharlen_gbk(gbk: ::core::ffi::c_uint) -> ::core::ffi::c_
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe fn check_mb_sjis(
-    start: *const ::core::ffi::c_char,
-    end: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_uint {
-    return (if (0x81 as ::core::ffi::c_int
-        <= *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
-        && *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
-            <= 0x9f as ::core::ffi::c_int
-        || 0xe0 as ::core::ffi::c_int
-            <= *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
-            && *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
-                <= 0xfc as ::core::ffi::c_int)
-        && end.offset_from(start) as ::core::ffi::c_long > 1 as ::core::ffi::c_long
-        && (0x40 as ::core::ffi::c_int
-            <= *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
-            && *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
-                <= 0x7e as ::core::ffi::c_int
-            || 0x80 as ::core::ffi::c_int
-                <= *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar
-                    as ::core::ffi::c_int
-                && *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar
-                    as ::core::ffi::c_int
-                    <= 0xfc as ::core::ffi::c_int)
-    {
-        2 as ::core::ffi::c_int
-    } else {
-        0 as ::core::ffi::c_int
-    }) as ::core::ffi::c_uint;
-}
+use self::check_mb_cp932 as check_mb_sjis;
 extern "C" fn mysqlnd_mbcharlen_sjis(sjis: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     return (if 0x81 as ::core::ffi::c_int <= sjis as zend_uchar as ::core::ffi::c_int
         && sjis as zend_uchar as ::core::ffi::c_int <= 0x9f as ::core::ffi::c_int

@@ -2374,15 +2374,7 @@ unsafe fn _get_zval_ptr_tmp(
         .offset(var as ::core::ffi::c_int as isize) as *mut zval;
     return ret;
 }
-#[inline(always)]
-unsafe fn _get_zval_ptr_var(
-    mut var: uint32_t,
-    mut execute_data: *mut zend_execute_data,
-) -> *mut zval {
-    let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
-        .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    return ret;
-}
+use self::_get_zval_ptr_tmp as _get_zval_ptr_var;
 #[inline(always)]
 unsafe fn _get_zval_ptr_var_deref(
     mut var: uint32_t,
@@ -2545,15 +2537,7 @@ unsafe fn _get_zval_ptr_cv_deref_BP_VAR_R(
     }
     return ret;
 }
-#[inline(always)]
-unsafe fn _get_zval_ptr_cv_BP_VAR_IS(
-    mut var: uint32_t,
-    mut execute_data: *mut zend_execute_data,
-) -> *mut zval {
-    let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
-        .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    return ret;
-}
+use self::_get_zval_ptr_tmp as _get_zval_ptr_cv_BP_VAR_IS;
 #[inline(always)]
 unsafe fn _get_zval_ptr_cv_BP_VAR_RW(
     mut var: uint32_t,
@@ -18991,13 +18975,7 @@ unsafe extern "C" fn ZEND_EXT_NOP_SPEC_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_NOP_SPEC_HANDLER(
-    mut execute_data: *mut zend_execute_data,
-    mut opline: *const zend_op,
-) -> *const zend_op {
-    opline = opline.offset(1 as ::core::ffi::c_int as isize);
-    return opline;
-}
+use self::ZEND_EXT_NOP_SPEC_HANDLER as ZEND_NOP_SPEC_HANDLER;
 #[inline(never)]
 unsafe fn zend_dispatch_try_catch_finally_helper_SPEC(
     mut execute_data: *mut zend_execute_data,
@@ -113813,50 +113791,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_TMPVAR_HANDLER(
-    mut execute_data: *mut zend_execute_data,
-    mut opline: *const zend_op,
-) -> *const zend_op {
-    let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut size: uint32_t = 0;
-    (*execute_data).opline = opline as *const zend_op;
-    array = (execute_data as *mut ::core::ffi::c_char)
-        .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    if IS_UNUSED != IS_UNUSED {
-        size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if false {
-            if size <= 8 as uint32_t {
-                _zend_new_array_0() as *mut zend_array
-            } else {
-                _zend_new_array(size) as *mut zend_array
-            }
-        } else {
-            _zend_new_array(size) as *mut zend_array
-        };
-        let mut __z: *mut zval = array;
-        (*__z).value.arr = __arr as *mut zend_array;
-        (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-        if crate::zend_type_core::init_array_not_packed((*opline).extended_value) {
-            zend_hash_real_init_mixed((*array).value.arr as *mut HashTable);
-        }
-        return ZEND_NULL_HANDLER(execute_data, opline);
-    } else {
-        let mut __arr_0: *mut zend_array = if false {
-            if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
-                _zend_new_array_0() as *mut zend_array
-            } else {
-                _zend_new_array(0 as uint32_t) as *mut zend_array
-            }
-        } else {
-            _zend_new_array(0 as uint32_t) as *mut zend_array
-        };
-        let mut __z_0: *mut zval = array;
-        (*__z_0).value.arr = __arr_0 as *mut zend_array;
-        (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-        opline = opline.offset(1 as ::core::ffi::c_int as isize);
-        return opline;
-    };
-}
+use self::ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER as ZEND_INIT_ARRAY_SPEC_UNUSED_TMPVAR_HANDLER;
 unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
@@ -115027,50 +114962,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_UNUSED_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_UNUSED_HANDLER(
-    mut execute_data: *mut zend_execute_data,
-    mut opline: *const zend_op,
-) -> *const zend_op {
-    let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut size: uint32_t = 0;
-    (*execute_data).opline = opline as *const zend_op;
-    array = (execute_data as *mut ::core::ffi::c_char)
-        .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    if IS_UNUSED != IS_UNUSED {
-        size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if false {
-            if size <= 8 as uint32_t {
-                _zend_new_array_0() as *mut zend_array
-            } else {
-                _zend_new_array(size) as *mut zend_array
-            }
-        } else {
-            _zend_new_array(size) as *mut zend_array
-        };
-        let mut __z: *mut zval = array;
-        (*__z).value.arr = __arr as *mut zend_array;
-        (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-        if crate::zend_type_core::init_array_not_packed((*opline).extended_value) {
-            zend_hash_real_init_mixed((*array).value.arr as *mut HashTable);
-        }
-        return ZEND_NULL_HANDLER(execute_data, opline);
-    } else {
-        let mut __arr_0: *mut zend_array = if false {
-            if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
-                _zend_new_array_0() as *mut zend_array
-            } else {
-                _zend_new_array(0 as uint32_t) as *mut zend_array
-            }
-        } else {
-            _zend_new_array(0 as uint32_t) as *mut zend_array
-        };
-        let mut __z_0: *mut zval = array;
-        (*__z_0).value.arr = __arr_0 as *mut zend_array;
-        (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-        opline = opline.offset(1 as ::core::ffi::c_int as isize);
-        return opline;
-    };
-}
+use self::ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER as ZEND_INIT_ARRAY_SPEC_UNUSED_UNUSED_HANDLER;
 unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
@@ -120970,50 +120862,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_CV_HANDLER(
-    mut execute_data: *mut zend_execute_data,
-    mut opline: *const zend_op,
-) -> *const zend_op {
-    let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut size: uint32_t = 0;
-    (*execute_data).opline = opline as *const zend_op;
-    array = (execute_data as *mut ::core::ffi::c_char)
-        .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    if IS_UNUSED != IS_UNUSED {
-        size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if false {
-            if size <= 8 as uint32_t {
-                _zend_new_array_0() as *mut zend_array
-            } else {
-                _zend_new_array(size) as *mut zend_array
-            }
-        } else {
-            _zend_new_array(size) as *mut zend_array
-        };
-        let mut __z: *mut zval = array;
-        (*__z).value.arr = __arr as *mut zend_array;
-        (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-        if crate::zend_type_core::init_array_not_packed((*opline).extended_value) {
-            zend_hash_real_init_mixed((*array).value.arr as *mut HashTable);
-        }
-        return ZEND_NULL_HANDLER(execute_data, opline);
-    } else {
-        let mut __arr_0: *mut zend_array = if false {
-            if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
-                _zend_new_array_0() as *mut zend_array
-            } else {
-                _zend_new_array(0 as uint32_t) as *mut zend_array
-            }
-        } else {
-            _zend_new_array(0 as uint32_t) as *mut zend_array
-        };
-        let mut __z_0: *mut zval = array;
-        (*__z_0).value.arr = __arr_0 as *mut zend_array;
-        (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-        opline = opline.offset(1 as ::core::ffi::c_int as isize);
-        return opline;
-    };
-}
+use self::ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER as ZEND_INIT_ARRAY_SPEC_UNUSED_CV_HANDLER;
 unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,

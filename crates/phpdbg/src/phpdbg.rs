@@ -1429,10 +1429,7 @@ unsafe extern "C" fn php_phpdbg_destroy_bp_opcode(mut brake: *mut zval) {
 unsafe extern "C" fn php_phpdbg_destroy_bp_opline(mut brake: *mut zval) {
     _efree((*brake).value.ptr);
 }
-unsafe extern "C" fn php_phpdbg_destroy_bp_methods(mut brake: *mut zval) {
-    zend_hash_destroy((*brake).value.arr as *mut HashTable);
-    _efree((*brake).value.arr as *mut ::core::ffi::c_void);
-}
+use self::php_phpdbg_destroy_bp_file as php_phpdbg_destroy_bp_methods;
 unsafe extern "C" fn php_phpdbg_destroy_bp_condition(mut data: *mut zval) {
     let mut brake: *mut phpdbg_breakcond_t = (*data).value.ptr
         as *mut phpdbg_breakcond_t;

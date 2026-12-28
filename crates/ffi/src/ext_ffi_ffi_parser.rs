@@ -10244,25 +10244,7 @@ unsafe extern "C" fn synpred_2(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_in
     ffi_globals.line = save_line;
     return ret;
 }
-unsafe extern "C" fn synpred_3(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    let mut ret: ::core::ffi::c_int = 0;
-    let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
-        ::core::ffi::c_uchar,
-    >();
-    let mut save_text: *const ::core::ffi::c_uchar = ::core::ptr::null::<
-        ::core::ffi::c_uchar,
-    >();
-    let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = ffi_globals.pos;
-    save_text = ffi_globals.text;
-    save_line = ffi_globals.line;
-    ret = (check_nested_declarator_start(sym) != -(1 as ::core::ffi::c_int))
-        as ::core::ffi::c_int;
-    ffi_globals.pos = save_pos;
-    ffi_globals.text = save_text;
-    ffi_globals.line = save_line;
-    return ret;
-}
+use self::synpred_2 as synpred_3;
 unsafe extern "C" fn _synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     if sym != YY__LPAREN {
         return -(1 as ::core::ffi::c_int);
@@ -10292,17 +10274,7 @@ unsafe extern "C" fn synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_in
     ffi_globals.line = save_line;
     return ret;
 }
-unsafe extern "C" fn _synpred_5(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    if sym != YY__LPAREN {
-        return -(1 as ::core::ffi::c_int);
-    }
-    sym = get_sym();
-    sym = check_type_name_start(sym);
-    if sym == -(1 as ::core::ffi::c_int) {
-        return -(1 as ::core::ffi::c_int);
-    }
-    return sym;
-}
+use self::_synpred_4 as _synpred_5;
 unsafe extern "C" fn synpred_5(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
@@ -10321,17 +10293,7 @@ unsafe extern "C" fn synpred_5(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_in
     ffi_globals.line = save_line;
     return ret;
 }
-unsafe extern "C" fn _synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    if sym != YY__LPAREN {
-        return -(1 as ::core::ffi::c_int);
-    }
-    sym = get_sym();
-    sym = check_type_name_start(sym);
-    if sym == -(1 as ::core::ffi::c_int) {
-        return -(1 as ::core::ffi::c_int);
-    }
-    return sym;
-}
+use self::_synpred_4 as _synpred_6;
 unsafe extern "C" fn synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
@@ -12148,13 +12110,7 @@ unsafe extern "C" fn parse_assignment_expression(
     sym = parse_conditional_expression(sym, val);
     return sym;
 }
-unsafe extern "C" fn parse_constant_expression(
-    mut sym: ::core::ffi::c_int,
-    mut val: *mut zend_ffi_val,
-) -> ::core::ffi::c_int {
-    sym = parse_conditional_expression(sym, val);
-    return sym;
-}
+use self::parse_assignment_expression as parse_constant_expression;
 unsafe extern "C" fn parse_conditional_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,

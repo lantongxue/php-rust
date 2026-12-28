@@ -1914,45 +1914,7 @@ unsafe fn uriParseUriTailTwoA(
         _ => return first,
     };
 }
-unsafe fn uriParseZeroMoreSlashSegsA(
-    mut state: *mut UriParserStateA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-    mut memory: *mut UriMemoryManager,
-) -> *const ::core::ffi::c_char {
-    loop {
-        if first >= afterLast {
-            return afterLast;
-        }
-        match *first as ::core::ffi::c_int {
-            47 => {}
-            _ => {
-                break;
-            }
-        }
-        let afterSegment: *const ::core::ffi::c_char = uriParseSegmentA(
-            state,
-            first.offset(1 as ::core::ffi::c_int as isize),
-            afterLast,
-            memory,
-        ) as *const ::core::ffi::c_char;
-        if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
-            return ::core::ptr::null::<::core::ffi::c_char>();
-        }
-        if uriPushPathSegmentA(
-            state,
-            first.offset(1 as ::core::ffi::c_int as isize),
-            afterSegment,
-            memory,
-        ) == 0
-        {
-            uriStopMallocA(state, memory);
-            return ::core::ptr::null::<::core::ffi::c_char>();
-        }
-        first = afterSegment;
-    }
-    return first;
-}
+use self::uriParsePathAbsEmptyA as uriParseZeroMoreSlashSegsA;
 #[inline]
 unsafe fn uriResetParserStateExceptUriA(mut state: *mut UriParserStateA) {
     let uriBackup: *mut UriUriA = (*state).uri;
@@ -4126,45 +4088,7 @@ unsafe fn uriParseUriTailTwoW(
         _ => return first,
     };
 }
-unsafe fn uriParseZeroMoreSlashSegsW(
-    mut state: *mut UriParserStateW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-    mut memory: *mut UriMemoryManager,
-) -> *const wchar_t {
-    loop {
-        if first >= afterLast {
-            return afterLast;
-        }
-        match *first {
-            47 => {}
-            _ => {
-                break;
-            }
-        }
-        let afterSegment: *const wchar_t = uriParseSegmentW(
-            state,
-            first.offset(1 as ::core::ffi::c_int as isize),
-            afterLast,
-            memory,
-        ) as *const wchar_t;
-        if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
-            return ::core::ptr::null::<wchar_t>();
-        }
-        if uriPushPathSegmentW(
-            state,
-            first.offset(1 as ::core::ffi::c_int as isize),
-            afterSegment,
-            memory,
-        ) == 0
-        {
-            uriStopMallocW(state, memory);
-            return ::core::ptr::null::<wchar_t>();
-        }
-        first = afterSegment;
-    }
-    return first;
-}
+use self::uriParsePathAbsEmptyW as uriParseZeroMoreSlashSegsW;
 #[inline]
 unsafe fn uriResetParserStateExceptUriW(mut state: *mut UriParserStateW) {
     let uriBackup: *mut UriUriW = (*state).uri;

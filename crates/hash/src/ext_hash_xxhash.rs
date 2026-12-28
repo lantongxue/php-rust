@@ -2679,26 +2679,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_reset_withSeed(
 ) -> XXH_NAMESPACEXXH_errorcode {
     return XXH_INLINE_XXH3_64bits_reset_withSeed(statePtr, seed);
 }
-#[inline]
-unsafe fn XXH_INLINE_XXH3_128bits_update(
-    mut state: *mut XXH_NAMESPACEXXH3_state_t,
-    mut input: *const ::core::ffi::c_void,
-    mut len: size_t,
-) -> XXH_NAMESPACEXXH_errorcode {
-    return XXH3_update(
-        state,
-        input as *const xxh_u8,
-        len,
-        Some(
-            XXH3_accumulate_512_sse2
-               ,
-        ),
-        Some(
-            XXH3_scrambleAcc_sse2
-               ,
-        ),
-    );
-}
+use self::XXH_INLINE_XXH3_64bits_update as XXH_INLINE_XXH3_128bits_update;
 #[inline]
 unsafe fn XXH_INLINE_XXH3_128bits_digest(
     mut state: *const XXH_NAMESPACEXXH3_state_t,

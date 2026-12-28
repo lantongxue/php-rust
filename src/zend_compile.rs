@@ -2956,12 +2956,7 @@ unsafe fn zend_add_ns_func_name_literal(
     }
     return ret;
 }
-unsafe fn zend_add_class_name_literal(mut name: *mut zend_string) -> ::core::ffi::c_int {
-    let mut ret: ::core::ffi::c_int = zend_add_literal_string(&raw mut name);
-    let mut lc_name: *mut zend_string = zend_string_tolower(name);
-    zend_add_literal_string(&raw mut lc_name);
-    return ret;
-}
+use self::zend_add_func_name_literal as zend_add_class_name_literal;
 unsafe fn zend_add_const_name_literal(
     mut name: *mut zend_string,
     mut unqualified: bool,

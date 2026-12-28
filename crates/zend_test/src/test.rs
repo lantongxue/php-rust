@@ -1712,17 +1712,7 @@ unsafe extern "C" fn zif_zend_test_nullable_array_return(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_void_return(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-}
+use self::zif_zend_test_array_return as zif_zend_test_void_return;
 unsafe extern "C" fn pass1(
     mut script: *mut zend_script,
     mut context: *mut ::core::ffi::c_void,
@@ -1746,17 +1736,7 @@ unsafe extern "C" fn zif_zend_test_deprecated(
         &raw mut arg1,
     );
 }
-unsafe extern "C" fn zif_zend_test_deprecated_attr(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-}
+use self::zif_zend_test_array_return as zif_zend_test_deprecated_attr;
 unsafe extern "C" fn zif_zend_test_nodiscard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1771,20 +1751,7 @@ unsafe extern "C" fn zif_zend_test_nodiscard(
     (*__z).value.lval = 1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_deprecated_nodiscard(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-    let mut __z: *mut zval = return_value;
-    (*__z).value.lval = 1 as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
-}
+use self::zif_zend_test_nodiscard as zif_zend_test_deprecated_nodiscard;
 unsafe extern "C" fn zif_zend_create_unterminated_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4912,40 +4879,9 @@ unsafe extern "C" fn zif_ZendTestNS2_namespaced_func(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn zif_ZendTestNS2_namespaced_deprecated_func(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-}
-unsafe extern "C" fn zif_ZendTestNS2_ZendSubNS_namespaced_func(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-    (*return_value).u1.type_info = IS_TRUE as uint32_t;
-}
-unsafe extern "C" fn zif_ZendTestNS2_ZendSubNS_namespaced_deprecated_func(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-}
+use self::zif_zend_test_array_return as zif_ZendTestNS2_namespaced_deprecated_func;
+use self::zif_ZendTestNS2_namespaced_func as zif_ZendTestNS2_ZendSubNS_namespaced_func;
+use self::zif_zend_test_array_return as zif_ZendTestNS2_ZendSubNS_namespaced_deprecated_func;
 unsafe extern "C" fn zif_zend_test_parameter_with_attribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5023,17 +4959,7 @@ unsafe extern "C" fn zif_zend_test_parameter_with_attribute(
     (*__z_0).value.lval = 1 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_attribute_with_named_argument(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-}
+use self::zif_zend_test_array_return as zif_zend_test_attribute_with_named_argument;
 unsafe extern "C" fn zif_zend_test_zend_call_stack_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6080,18 +6006,7 @@ unsafe extern "C" fn OnUpdateZendTestWarnOnStartup(
     }
     return result as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zif_zend_test_is_pcre_bundled(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-    (*return_value).u1.type_info = IS_TRUE as uint32_t;
-}
+use self::zif_ZendTestNS2_namespaced_func as zif_zend_test_is_pcre_bundled;
 unsafe extern "C" fn zif_zend_test_cast_fread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7320,45 +7235,9 @@ unsafe extern "C" fn zim__ZendTestClass_variadicTest(
     }
     object_init_ex(return_value, zend_get_called_scope(execute_data));
 }
-unsafe extern "C" fn zim__ZendTestChildClass_returnsThrowable(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-    zend_throw_error(
-        ::core::ptr::null_mut::<zend_class_entry>(),
-        b"Dummy\0" as *const u8 as *const ::core::ffi::c_char,
-    );
-}
-unsafe extern "C" fn zim_ZendAttributeTest_testMethod(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-    (*return_value).u1.type_info = IS_TRUE as uint32_t;
-}
-unsafe extern "C" fn zim__ZendTestTrait_testMethod(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-    (*return_value).u1.type_info = IS_TRUE as uint32_t;
-}
+use self::zim__ZendTestClass_returnsThrowable as zim__ZendTestChildClass_returnsThrowable;
+use self::zif_ZendTestNS2_namespaced_func as zim_ZendAttributeTest_testMethod;
+use self::zif_ZendTestNS2_namespaced_func as zim__ZendTestTrait_testMethod;
 unsafe extern "C" fn zim_ZendTestNS_Foo_method(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7373,52 +7252,10 @@ unsafe extern "C" fn zim_ZendTestNS_Foo_method(
     (*__z).value.lval = 0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn zim_ZendTestNS_UnlikelyCompileError_method(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-    (*return_value).u1.type_info = IS_NULL as uint32_t;
-}
-unsafe extern "C" fn zim_ZendTestNS_NotUnlikelyCompileError_method(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-    (*return_value).u1.type_info = IS_NULL as uint32_t;
-}
-unsafe extern "C" fn zim_ZendTestNS2_Foo_method(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-}
-unsafe extern "C" fn zim_ZendTestNS2_ZendSubNS_Foo_method(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-}
+use self::zif_zend_test_nullable_array_return as zim_ZendTestNS_UnlikelyCompileError_method;
+use self::zif_zend_test_nullable_array_return as zim_ZendTestNS_NotUnlikelyCompileError_method;
+use self::zif_zend_test_array_return as zim_ZendTestNS2_Foo_method;
+use self::zif_zend_test_array_return as zim_ZendTestNS2_ZendSubNS_Foo_method;
 unsafe extern "C" fn zim_ZendTestParameterAttribute___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7504,91 +7341,7 @@ unsafe extern "C" fn zim_ZendTestParameterAttribute___construct(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-unsafe extern "C" fn zim_ZendTestPropertyAttribute___construct(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    let mut parameter: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut _min_num_args: uint32_t = 1 as uint32_t;
-    let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
-    let mut _num_args: uint32_t = (*execute_data).This.u2.num_args;
-    let mut _i: uint32_t = 0 as uint32_t;
-    let mut _real_arg: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
-    let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
-    let mut _dummy: bool = false;
-    let mut _optional: bool = false;
-    let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
-    let mut current_block_41: u64;
-    if (_num_args < _min_num_args)
-        || (_num_args > _max_num_args)
-    {
-        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
-            zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
-        }
-        _error_code = ZPP_ERROR_FAILURE;
-    } else {
-        _real_arg = (execute_data as *mut zval)
-            .offset(
-                (ZEND_CALL_FRAME_SLOT
-                    + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
-            );
-        _i = _i.wrapping_add(1);
-        if _optional {
-            if (_i > _num_args) {
-                current_block_41 = 14447253356787937536;
-            } else {
-                current_block_41 = 12124785117276362961;
-            }
-        } else {
-            current_block_41 = 12124785117276362961;
-        }
-        match current_block_41 {
-            14447253356787937536 => {}
-            _ => {
-                _real_arg = _real_arg.offset(1);
-                _arg = _real_arg;
-                if !zend_parse_arg_str(
-                    _arg,
-                    &raw mut parameter,
-                    false,
-                    _i,
-                )
-                {
-                    _expected_type = (if false {
-                        Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
-                    } else {
-                        Z_EXPECTED_STRING as ::core::ffi::c_int
-                    }) as zend_expected_type;
-                    _error_code = ZPP_ERROR_WRONG_ARG;
-                }
-            }
-        }
-    }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
-            zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
-        }
-        return;
-    }
-    let mut __z_0: *mut zval = (&raw mut (*(*execute_data).This.value.obj)
-        .properties_table as *mut zval)
-        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-    let mut __s: *mut zend_string = parameter;
-    (*__z_0).value.str_0 = __s as *mut zend_string;
-    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
-    } else {
-        zend_gc_addref(&raw mut (*__s).gc);
-        (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    };
-}
+use self::zim_ZendTestParameterAttribute___construct as zim_ZendTestPropertyAttribute___construct;
 unsafe extern "C" fn zim_ZendTestAttributeWithArguments___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7909,18 +7662,7 @@ unsafe extern "C" fn zim_ZendTestForbidDynamicCall_call(
     }
     zend_forbid_dynamic_call();
 }
-unsafe extern "C" fn zim_ZendTestForbidDynamicCall_callStatic(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        zend_wrong_parameters_none_error();
-        return;
-    }
-    zend_forbid_dynamic_call();
-}
+use self::zim_ZendTestForbidDynamicCall_call as zim_ZendTestForbidDynamicCall_callStatic;
 unsafe extern "C" fn zim__ZendTestMagicCall___call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

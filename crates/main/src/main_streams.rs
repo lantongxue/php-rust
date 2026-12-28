@@ -3488,13 +3488,7 @@ unsafe extern "C" fn stream_resource_regular_dtor(mut rsrc: *mut zend_resource) 
         1 as ::core::ffi::c_int | 2 as ::core::ffi::c_int | 8 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn stream_resource_persistent_dtor(mut rsrc: *mut zend_resource) {
-    let mut stream: *mut php_stream = (*rsrc).ptr as *mut php_stream;
-    file_globals.pclose_ret = _php_stream_free(
-        stream,
-        1 as ::core::ffi::c_int | 2 as ::core::ffi::c_int | 8 as ::core::ffi::c_int,
-    );
-}
+use self::stream_resource_regular_dtor as stream_resource_persistent_dtor;
 #[no_mangle]
 pub unsafe extern "C" fn php_shutdown_stream_hashes() {
     file_globals.user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();

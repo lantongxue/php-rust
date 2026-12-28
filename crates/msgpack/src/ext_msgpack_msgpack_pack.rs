@@ -2169,19 +2169,7 @@ unsafe fn msgpack_pack_v4raw(mut x: *mut smart_str, mut l: size_t) {
         );
     };
 }
-#[inline]
-unsafe fn msgpack_pack_v4raw_body(
-    mut x: *mut smart_str,
-    mut b: *const ::core::ffi::c_void,
-    mut l: size_t,
-) {
-    smart_str_appendl(
-        x,
-        b as *const ::core::ffi::c_uchar as *const ::core::ffi::c_void
-            as *const ::core::ffi::c_char,
-        l,
-    );
-}
+use self::msgpack_pack_str_body as msgpack_pack_v4raw_body;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

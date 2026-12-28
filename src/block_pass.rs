@@ -3518,36 +3518,7 @@ unsafe fn get_target_block(
     }
     return target_block;
 }
-#[inline(always)]
-unsafe fn get_follow_block(
-    mut cfg: *const zend_cfg,
-    mut block: *mut zend_basic_block,
-    mut n: ::core::ffi::c_int,
-    mut opt_count: *mut uint32_t,
-) -> *mut zend_basic_block {
-    let mut b: ::core::ffi::c_int = 0;
-    let mut target_block: *mut zend_basic_block = (*cfg)
-        .blocks
-        .offset(*(*block).successors.offset(n as isize) as isize);
-    if crate::zend_type_core::value_is_zero((*target_block).len)
-        && crate::zend_type_core::flags_are_clear((*target_block).flags, ZEND_BB_PROTECTED as uint32_t)
-    {
-        loop {
-            b = *(*target_block)
-                .successors
-                .offset(0 as ::core::ffi::c_int as isize);
-            target_block = (*cfg).blocks.offset(b as isize);
-            if !(crate::zend_type_core::value_is_zero((*target_block).len)
-                && crate::zend_type_core::flags_are_clear((*target_block).flags, ZEND_BB_PROTECTED as uint32_t))
-            {
-                break;
-            }
-        }
-        *(*block).successors.offset(n as isize) = b;
-        *opt_count = (*opt_count).wrapping_add(1);
-    }
-    return target_block;
-}
+use self::get_target_block as get_follow_block;
 #[inline(always)]
 unsafe fn get_next_block(
     mut cfg: *const zend_cfg,

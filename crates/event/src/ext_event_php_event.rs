@@ -1963,12 +1963,8 @@ unsafe extern "C" fn free_prop_handler(mut el: *mut zval) {
 unsafe extern "C" fn php_event_event_dtor_obj(mut object: *mut zend_object) {
     zend_objects_destroy_object(object);
 }
-unsafe extern "C" fn php_event_base_dtor_obj(mut object: *mut zend_object) {
-    zend_objects_destroy_object(object);
-}
-unsafe extern "C" fn php_event_config_dtor_obj(mut object: *mut zend_object) {
-    zend_objects_destroy_object(object);
-}
+use self::php_event_event_dtor_obj as php_event_base_dtor_obj;
+use self::php_event_event_dtor_obj as php_event_config_dtor_obj;
 unsafe extern "C" fn php_event_bevent_dtor_obj(mut object: *mut zend_object) {
     let mut intern: *mut php_event_bevent_t = php_event_bevent_fetch_object(object);
     if !(zval_get_type(&raw mut (*intern).self_0) as ::core::ffi::c_int == IS_UNDEF) {
@@ -1978,9 +1974,7 @@ unsafe extern "C" fn php_event_bevent_dtor_obj(mut object: *mut zend_object) {
     }
     zend_objects_destroy_object(object);
 }
-unsafe extern "C" fn php_event_buffer_dtor_obj(mut object: *mut zend_object) {
-    zend_objects_destroy_object(object);
-}
+use self::php_event_event_dtor_obj as php_event_buffer_dtor_obj;
 unsafe extern "C" fn php_event_event_free_obj(mut object: *mut zend_object) {
     let mut intern: *mut php_event_event_t = php_event_event_fetch_object(object);
     if !(*intern).event.is_null() {
@@ -2145,12 +2139,8 @@ unsafe extern "C" fn php_event_http_req_free_obj(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(object);
 }
-unsafe extern "C" fn php_event_dns_base_dtor_obj(mut object: *mut zend_object) {
-    zend_objects_destroy_object(object);
-}
-unsafe extern "C" fn php_event_listener_dtor_obj(mut object: *mut zend_object) {
-    zend_objects_destroy_object(object);
-}
+use self::php_event_event_dtor_obj as php_event_dns_base_dtor_obj;
+use self::php_event_event_dtor_obj as php_event_listener_dtor_obj;
 unsafe extern "C" fn php_event_http_conn_dtor_obj(mut object: *mut zend_object) {
     let mut intern: *mut php_event_http_conn_t = php_event_http_conn_fetch_object(
         object,
@@ -2163,9 +2153,7 @@ unsafe extern "C" fn php_event_http_conn_dtor_obj(mut object: *mut zend_object) 
     }
     zend_objects_destroy_object(object);
 }
-unsafe extern "C" fn php_event_http_dtor_obj(mut object: *mut zend_object) {
-    zend_objects_destroy_object(object);
-}
+use self::php_event_event_dtor_obj as php_event_http_dtor_obj;
 unsafe extern "C" fn php_event_http_req_dtor_obj(mut object: *mut zend_object) {
     let mut intern: *mut php_event_http_req_t = php_event_http_req_fetch_object(object);
     if !(zval_get_type(&raw mut (*intern).self_0) as ::core::ffi::c_int == IS_UNDEF) {
@@ -2266,9 +2254,7 @@ unsafe extern "C" fn php_event_ssl_context_free_obj(mut object: *mut zend_object
     }
     zend_object_std_dtor(object);
 }
-unsafe extern "C" fn php_event_ssl_context_dtor_obj(mut object: *mut zend_object) {
-    zend_objects_destroy_object(object);
-}
+use self::php_event_event_dtor_obj as php_event_ssl_context_dtor_obj;
 unsafe extern "C" fn event_zend_objects_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {

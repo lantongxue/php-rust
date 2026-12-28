@@ -908,9 +908,7 @@ unsafe extern "C" fn zm_info_cli_server(module: *mut c::_zend_module_entry) {
 static CGI_ENTRY_INIT: Once = Once::new();
 static mut CGI_ENTRY: *mut c::_zend_module_entry = std::ptr::null_mut();
 
-unsafe extern "C" fn zm_info_cgi(module: *mut c::_zend_module_entry) {
-    ini::display_ini_entries(std::mem::transmute(module));
-}
+use self::zm_info_cli_server as zm_info_cgi;
 
 fn cgi_module_entry() -> *mut c::_zend_module_entry {
     CGI_ENTRY_INIT.call_once(|| unsafe {

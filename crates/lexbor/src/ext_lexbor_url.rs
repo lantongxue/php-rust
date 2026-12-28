@@ -2248,22 +2248,8 @@ unsafe fn lxb_url_query_copy(
 ) -> lxb_status_t {
     return lxb_url_str_copy(src, dst, dst_mraw);
 }
-#[inline]
-unsafe fn lxb_url_username_copy(
-    mut src: *const lexbor_str_t,
-    mut dst: *mut lexbor_str_t,
-    mut dst_mraw: *mut lexbor_mraw_t,
-) -> lxb_status_t {
-    return lxb_url_str_copy(src, dst, dst_mraw);
-}
-#[inline]
-unsafe fn lxb_url_password_copy(
-    mut src: *const lexbor_str_t,
-    mut dst: *mut lexbor_str_t,
-    mut dst_mraw: *mut lexbor_mraw_t,
-) -> lxb_status_t {
-    return lxb_url_str_copy(src, dst, dst_mraw);
-}
+use self::lxb_url_query_copy as lxb_url_username_copy;
+use self::lxb_url_query_copy as lxb_url_password_copy;
 unsafe fn lxb_url_host_copy(
     mut src: *const lxb_url_host_t,
     mut dst: *mut lxb_url_host_t,

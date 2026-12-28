@@ -16021,24 +16021,9 @@ extern "C" {
 // pattern), never a silent no-op. The builders
 // below only take its address as an IR constant.
 
-/// zend_jit_needs_call_chain (zend_jit.c:259) lands
-/// with the zend_jit.c chunk; loud abort stub until
-/// then (round-582 pattern), never a silent no-op.
-/// Unlike the helper above it is called at
-/// JIT-compile time, so zend_jit_init_closure_call
-/// cannot run until that chunk lands.
-// trace->op / trace->stop / trace->func raw reads
-// at the measured offsets (the zend_jit_trace_rec
-// view is opaque; see header note).
-unsafe fn trace_rec_op(trace: *const zend_jit_trace_rec) -> u8 {
-    *((trace as *const u8).add(TRACE_REC_OP_OFFSET))
-}
-unsafe fn trace_rec_stop(trace: *const zend_jit_trace_rec) -> u8 {
-    *((trace as *const u8).add(TRACE_REC_STOP_OFFSET))
-}
-unsafe fn trace_rec_func(trace: *const zend_jit_trace_rec) -> *const zend_function {
-    *((trace as *const u8).add(TRACE_REC_FUNC_OFFSET) as *const *const zend_function)
-}
+use self::trace_op as trace_rec_op;
+use self::trace_stop as trace_rec_stop;
+use self::trace_func as trace_rec_func;
 
 // ssa->var_info[i].ce / .is_instanceof raw access
 // at the measured offsets (the zend_ssa_var_info
@@ -37977,9 +37962,7 @@ extern "C" {
 unsafe fn trace_rec_info(trace: *const zend_jit_trace_rec) -> u32 {
     *((trace as *const u8).add(TRACE_REC_INFO_OFFSET) as *const u32)
 }
-unsafe fn trace_rec_opline(trace: *const zend_jit_trace_rec) -> *const zend_op {
-    *((trace as *const u8).add(TRACE_REC_OPLINE_OFFSET) as *const *const zend_op)
-}
+use self::trace_opline as trace_rec_opline;
 unsafe fn trace_rec_op_array(
     trace: *const zend_jit_trace_rec,
 ) -> *const zend_op_array {
@@ -58843,14 +58826,7 @@ unsafe fn hot_eg_current_execute_data() -> *mut zend_execute_data {
         as *const *mut zend_execute_data)
 }
 
-// ZEND_OP_TRACE_INFO(opline, offset)
-// (jit/zend_jit_internal.h:360-361).
-unsafe fn hot_op_trace_info(
-    opline: *const zend_op,
-    offset: usize,
-) -> *mut zend_op_trace_info {
-    (opline as *const u8).add(offset) as *mut zend_op_trace_info
-}
+use self::op_trace_info as hot_op_trace_info;
 
 // zend_jit_trace.c:8037-8046.
 pub unsafe fn zend_jit_dump_ref_snapshot(

@@ -5497,15 +5497,7 @@ unsafe extern "C" fn date_object_get_gc(
     *n = 0 as ::core::ffi::c_int;
     return zend_std_get_properties(object);
 }
-unsafe extern "C" fn date_object_get_gc_timezone(
-    mut object: *mut zend_object,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) -> *mut HashTable {
-    *table = ::core::ptr::null_mut::<zval>();
-    *n = 0 as ::core::ffi::c_int;
-    return zend_std_get_properties(object);
-}
+use self::date_object_get_gc as date_object_get_gc_timezone;
 unsafe fn date_create_tz_offset_str(mut offset: timelib_sll) -> *mut zend_string {
     let mut seconds: ::core::ffi::c_int = (offset % 60 as timelib_sll) as ::core::ffi::c_int;
     let mut format: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -5876,15 +5868,7 @@ unsafe extern "C" fn date_object_clone_interval(
     }
     return &raw mut (*new_obj).std;
 }
-unsafe extern "C" fn date_object_get_gc_interval(
-    mut object: *mut zend_object,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) -> *mut HashTable {
-    *table = ::core::ptr::null_mut::<zval>();
-    *n = 0 as ::core::ffi::c_int;
-    return zend_std_get_properties(object);
-}
+use self::date_object_get_gc as date_object_get_gc_interval;
 unsafe fn date_interval_object_to_hash(
     mut intervalobj: *mut php_interval_obj,
     mut props: *mut HashTable,
@@ -16332,15 +16316,7 @@ pub unsafe extern "C" fn zif_date_sun_info(
     timelib_time_dtor(t);
     timelib_time_dtor(t2);
 }
-unsafe extern "C" fn date_object_get_gc_period(
-    mut object: *mut zend_object,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) -> *mut HashTable {
-    *table = ::core::ptr::null_mut::<zval>();
-    *n = 0 as ::core::ffi::c_int;
-    return zend_std_get_properties(object);
-}
+use self::date_object_get_gc as date_object_get_gc_period;
 unsafe fn date_period_object_to_hash(
     mut period_obj: *mut php_period_obj,
     mut props: *mut HashTable,

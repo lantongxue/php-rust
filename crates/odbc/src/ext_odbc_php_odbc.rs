@@ -1505,19 +1505,7 @@ unsafe extern "C" fn odbc_result_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn odbc_result_cast_object(
-    mut obj: *mut zend_object,
-    mut result: *mut zval,
-    mut type_0: ::core::ffi::c_int,
-) -> zend_result {
-    if type_0 == IS_LONG {
-        let mut __z: *mut zval = result;
-        (*__z).value.lval = (*obj).handle as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
-        return SUCCESS;
-    }
-    return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
-}
+use self::odbc_connection_cast_object as odbc_result_cast_object;
 unsafe fn odbc_result_free(mut res: *mut odbc_result) {
     if php_zend_type_core::ptr_is_present((*res).values.is_null()) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
