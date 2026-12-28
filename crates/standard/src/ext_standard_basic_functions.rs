@@ -2325,14 +2325,8 @@ pub const ZEND_INI_PARSER_SECTION: ::core::ffi::c_int = 2;
 pub const ZEND_INI_PARSER_POP_ENTRY: ::core::ffi::c_int = 3;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_assoc_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_assoc_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
     add_assoc_null_ex(arg, key, strlen(key));
@@ -2363,16 +2357,8 @@ unsafe extern "C" fn add_index_zval(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-#[inline(always)]
-unsafe extern "C" fn add_next_index_zval(mut arg: *mut zval, mut value: *mut zval) -> zend_result {
-    return (if !zend_hash_next_index_insert((*arg).value.arr as *mut HashTable, value as *mut zval)
-        .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::add_next_index_zval;
+
 pub const empty_fcall_info: zend_fcall_info = _zend_fcall_info {
     size: 0 as size_t,
     function_name: _zval_struct {
@@ -2785,32 +2771,12 @@ unsafe extern "C" fn zend_hash_find_ex(
         return zend_hash_find(ht, key);
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_exists(mut ht: *const HashTable, mut key: *mut zend_string) -> bool {
-    return !zend_hash_find(ht, key).is_null();
-}
+use php_zend_helpers::zend_hash_exists;
+
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn _zend_handle_numeric_str(
-    mut key: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut idx: *mut zend_ulong,
-) -> bool {
-    let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) {
-        return false;
-    } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
-        if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return false;
-        }
-        tmp = tmp.offset(1);
-        if *tmp as ::core::ffi::c_int > '9' as i32 || (*tmp as ::core::ffi::c_int) < '0' as i32 {
-            return false;
-        }
-    }
-    return _zend_handle_numeric_str_ex(key, length, idx);
-}
+use php_zend_helpers::_zend_handle_numeric_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_find_ex_ind(
     mut ht: *const HashTable,
@@ -3151,31 +3117,13 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
+use php_zend_helpers::zval_ptr_dtor_str;
+
 pub const ZEND_MMAP_AHEAD: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::instanceof_function;
+
 #[inline(always)]
 unsafe extern "C" fn is_numeric_string_ex(
     mut str: *const ::core::ffi::c_char,
@@ -3217,22 +3165,8 @@ unsafe extern "C" fn is_numeric_string(
         ::core::ptr::null_mut::<bool>(),
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_tmp_string(
-    mut op: *mut zval,
-    mut tmp: *mut *mut zend_string,
-) -> *mut zend_string {
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *tmp = ::core::ptr::null_mut::<zend_string>();
-        return (*op).value.str_0 as *mut zend_string;
-    } else {
-        *tmp = zval_get_string_func(op);
-        return *tmp;
-    };
-}
+use php_zend_helpers::zval_get_tmp_string;
+
 use php_zend_helpers::zend_tmp_string_release;
 
 #[inline(always)]
@@ -3335,19 +3269,8 @@ unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
         }
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
-        zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
+use php_zend_helpers::zend_object_release;
+
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const LOG_NOTICE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

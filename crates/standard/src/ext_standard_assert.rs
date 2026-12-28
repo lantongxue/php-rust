@@ -589,14 +589,8 @@ use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::instanceof_function;
+
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int) as ::core::ffi::c_int

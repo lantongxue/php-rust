@@ -367,14 +367,8 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<
     as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_assoc_long;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_ARG: ::core::ffi::c_int = 9 as ::core::ffi::c_int;

@@ -773,14 +773,8 @@ unsafe extern "C" fn zend_string_starts_with_cstr(
             prefix_length,
         ) == 0;
 }
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 #[inline]
 unsafe extern "C" fn php_hash_bin2hex(
     mut out: *mut ::core::ffi::c_char,

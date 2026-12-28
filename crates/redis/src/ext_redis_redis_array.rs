@@ -628,14 +628,8 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<
 pub const ZEND_USER_FUNCTION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn add_assoc_long(
-    mut arg: *mut zval,
-    mut key: *const ::core::ffi::c_char,
-    mut n: zend_long,
-) {
-    add_assoc_long_ex(arg, key, strlen(key), n);
-}
+use php_zend_helpers::add_assoc_long;
+
 #[inline(always)]
 unsafe extern "C" fn add_index_zval(
     mut arg: *mut zval,
@@ -654,22 +648,8 @@ unsafe extern "C" fn add_index_zval(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-#[inline(always)]
-unsafe extern "C" fn add_next_index_zval(
-    mut arg: *mut zval,
-    mut value: *mut zval,
-) -> zend_result {
-    return (if !zend_hash_next_index_insert(
-            (*arg).value.arr as *mut HashTable,
-            value as *mut zval,
-        )
-        .is_null()
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        FAILURE as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::add_next_index_zval;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZPP_ERROR_WRONG_CALLBACK: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -763,28 +743,10 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_object_properties_size(
-    mut ce: *mut zend_class_entry,
-) -> size_t {
-    return (::core::mem::size_of::<zval>() as size_t)
-        .wrapping_mul(
-            ((*ce).default_properties_count
-                - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
-                    0 as ::core::ffi::c_int
-                } else {
-                    1 as ::core::ffi::c_int
-                })) as size_t,
-        );
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
+use php_zend_helpers::zend_object_properties_size;
+
 #[inline(always)]
 unsafe extern "C" fn redis_class_deny_serialization(mut ce: *mut zend_class_entry) {}
 #[inline(always)]

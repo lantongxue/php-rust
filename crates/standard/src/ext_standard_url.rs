@@ -865,54 +865,8 @@ pub const PHP_URL_PASS: zend_long = 4 as zend_long;
 pub const PHP_URL_PATH: zend_long = 5 as zend_long;
 pub const PHP_URL_QUERY: zend_long = 6 as zend_long;
 pub const PHP_URL_FRAGMENT: zend_long = 7 as zend_long;
-#[inline(always)]
-unsafe extern "C" fn smart_str_falloc(
-    mut str: *mut smart_str,
-    mut len: size_t,
-    mut persistent: bool,
-    mut fallible: bool,
-) -> size_t {
-    let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
-        current_block_11 = 1110601167665459106;
-    } else {
-        len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) {
-            current_block_11 = 1110601167665459106;
-        } else {
-            current_block_11 = 11050875288958768710;
-        }
-    }
-    match current_block_11 {
-        1110601167665459106 => {
-            if persistent {
-                let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if false {
-                    fallible as ::core::ffi::c_int
-                } else {
-                    1 as ::core::ffi::c_int
-                }) != 0
-                    && !success
-                {
-                    return -(1 as ::core::ffi::c_int) as size_t;
-                }
-            } else {
-                let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if false {
-                    fallible as ::core::ffi::c_int
-                } else {
-                    1 as ::core::ffi::c_int
-                }) != 0
-                    && !success_0
-                {
-                    return -(1 as ::core::ffi::c_int) as size_t;
-                }
-            }
-        }
-        _ => {}
-    }
-    return len;
-}
+use php_zend_helpers::smart_str_falloc;
+
 #[inline(always)]
 unsafe extern "C" fn smart_str_fextend_ex(
     mut dest: *mut smart_str,

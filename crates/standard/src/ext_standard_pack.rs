@@ -597,62 +597,8 @@ unsafe extern "C" fn zend_string_init_fast(
 }
 use php_zend_helpers::zend_string_release_ex;
 
-#[inline(always)]
-unsafe extern "C" fn _zend_handle_numeric_str(
-    mut key: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut idx: *mut zend_ulong,
-) -> bool {
-    let mut tmp: *const ::core::ffi::c_char = key;
-    let mut current_block_10: u64;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        current_block_10 = 792017965103506125;
-    } else {
-        current_block_10 = 9386390421034826751;
-    }
-    match current_block_10 {
-        792017965103506125 => return false,
-        _ => {
-            let mut current_block_9: u64;
-            if (*tmp as ::core::ffi::c_int) < '0' as i32 {
-                current_block_9 = 8258075665625361029;
-            } else {
-                current_block_9 = 6937071982253665452;
-            }
-            match current_block_9 {
-                8258075665625361029 => {
-                    let mut current_block_3: u64;
-                    if *tmp as ::core::ffi::c_int != '-' as i32 {
-                        current_block_3 = 14155750587950065367;
-                    } else {
-                        current_block_3 = 17778012151635330486;
-                    }
-                    match current_block_3 {
-                        17778012151635330486 => {}
-                        _ => return false,
-                    }
-                    tmp = tmp.offset(1);
-                    let mut current_block_7: u64;
-                    if *tmp as ::core::ffi::c_int > '9' as i32
-                        || (*tmp as ::core::ffi::c_int) < '0' as i32
-                    {
-                        current_block_7 = 15240798224410183470;
-                    } else {
-                        current_block_7 = 2473556513754201174;
-                    }
-                    match current_block_7 {
-                        2473556513754201174 => {}
-                        _ => return false,
-                    }
-                }
-                _ => {}
-            }
-        }
-    }
-    return _zend_handle_numeric_str_ex(key, length, idx);
-}
+use php_zend_helpers::_zend_handle_numeric_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_symtable_update(
     mut ht: *mut HashTable,
@@ -686,29 +632,8 @@ unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_doub
         zval_get_double_func(op)
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zval_get_tmp_string(
-    mut op: *mut zval,
-    mut tmp: *mut *mut zend_string,
-) -> *mut zend_string {
-    let mut current_block_4: u64;
-    if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-    {
-        current_block_4 = 18088007599891946824;
-    } else {
-        current_block_4 = 9188997750422900590;
-    }
-    match current_block_4 {
-        9188997750422900590 => {
-            *tmp = zval_get_string_func(op);
-            return *tmp;
-        }
-        _ => {
-            *tmp = ::core::ptr::null_mut::<zend_string>();
-            return (*op).value.str_0 as *mut zend_string;
-        }
-    };
-}
+use php_zend_helpers::zval_get_tmp_string;
+
 use php_zend_helpers::zend_tmp_string_release;
 
 #[inline(always)]

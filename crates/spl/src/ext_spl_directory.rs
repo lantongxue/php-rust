@@ -959,22 +959,10 @@ unsafe extern "C" fn zend_string_starts_with_cstr(
 }
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
+use php_zend_helpers::instanceof_function;
+
 #[inline(always)]
 unsafe extern "C" fn zend_memrchr(
     mut s: *const ::core::ffi::c_void,
@@ -983,17 +971,8 @@ unsafe extern "C" fn zend_memrchr(
 ) -> *const ::core::ffi::c_void {
     return memrchr(s, c, n) as *const ::core::ffi::c_void;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_properties_size(mut ce: *mut zend_class_entry) -> size_t {
-    return (::core::mem::size_of::<zval>() as size_t).wrapping_mul(
-        ((*ce).default_properties_count
-            - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
-                0 as ::core::ffi::c_int
-            } else {
-                1 as ::core::ffi::c_int
-            })) as size_t,
-    );
-}
+use php_zend_helpers::zend_object_properties_size;
+
 pub const PHP_STREAM_FLAG_NO_FCLOSE: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
