@@ -571,8 +571,7 @@ pub type zend_oom_state = _zend_oom_state;
 pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-pub type zend_string_init_interned_func_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string>;
+pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type zend_error_handling_t = ::core::ffi::c_uint;

@@ -292,9 +292,7 @@ pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type zend_mm_heap = _zend_mm_heap;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-pub type zend_string_init_interned_func_t = Option<
-    unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
->;
+pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;

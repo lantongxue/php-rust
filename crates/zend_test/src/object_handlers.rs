@@ -272,9 +272,7 @@ pub type zend_resource = _zend_resource;
 pub type _zend_resource = php_zend_layout::ZendResource;
 pub type zend_refcounted = _zend_refcounted;
 pub type _zend_refcounted = php_zend_layout::ZendRefcounted;
-pub type zend_string_init_interned_func_t = Option<
-    unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
->;
+pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type zend_atomic_bool = zend_atomic_bool_s;
 pub type zend_atomic_bool_s = php_zend_layout::ZendAtomicBool;
 pub type zend_executor_globals = _zend_executor_globals;

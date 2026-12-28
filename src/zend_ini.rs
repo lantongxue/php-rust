@@ -370,8 +370,7 @@ pub type zend_oom_info = _zend_oom_info;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_new_interned_string_func_t =
     Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
-pub type zend_string_init_interned_func_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string>;
+pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type apply_func_arg_t =
     Option<unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
 pub type bucket_compare_func_t =

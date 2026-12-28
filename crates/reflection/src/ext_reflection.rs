@@ -972,8 +972,7 @@ pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
 pub type zend_executor_globals = _zend_executor_globals;
-pub type zend_string_init_interned_func_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string>;
+pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type _zend_known_string_id = ::core::ffi::c_uint;
 pub const ZEND_STR_LAST_KNOWN: _zend_known_string_id = 88;
 pub const ZEND_STR_8_DOT_5: _zend_known_string_id = 87;

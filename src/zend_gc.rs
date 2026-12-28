@@ -375,8 +375,7 @@ pub struct _gc_stack {
     pub data: [*mut zend_refcounted; 510],
 }
 pub const ZEND_FIBER_FLAG_DESTROYED: C2RustUnnamed_15 = 4;
-pub type zend_string_init_interned_func_t =
-    Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string>;
+pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const ZEND_FIBER_FLAG_BAILOUT: C2RustUnnamed_15 = 2;
 pub const ZEND_FIBER_FLAG_THREW: C2RustUnnamed_15 = 1;
