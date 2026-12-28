@@ -22765,3 +22765,27 @@ pub type OutputFunctionT = Option<unsafe extern "C" fn(core::ffi::c_int, *mut co
 pub type FilterFlushT<MbflConvertFilter> = Option<unsafe extern "C" fn(*mut MbflConvertFilter) -> core::ffi::c_int>;
 pub type SighandlerT = Option<unsafe extern "C" fn(core::ffi::c_int) -> ()>;
 pub type ZendStreamReaderT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *mut core::ffi::c_char, usize,) -> isize>;
+
+/// Fn-typedef nominal cluster (round 109): duplicated
+/// callback typedefs, anchored types as parameters.
+pub type PdoStmtCursorCloserFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT) -> core::ffi::c_int>;
+pub type PdoStmtNextRowsetFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT) -> core::ffi::c_int>;
+pub type PdoStmtGetColumnMetaFunc<PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoStmtT, i64, *mut Zval) -> core::ffi::c_int>;
+pub type PdoStmtGetAttrFunc<PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoStmtT, i64, *mut Zval) -> core::ffi::c_int>;
+pub type PdoStmtSetAttrFunc<PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoStmtT, i64, *mut Zval) -> core::ffi::c_int>;
+pub type PdoStmtParamHookFunc<PdoStmtT, PdoBoundParamData, PdoParamEvent> = Option<unsafe extern "C" fn(*mut PdoStmtT, *mut PdoBoundParamData, PdoParamEvent,) -> core::ffi::c_int>;
+pub type PdoStmtGetColDataFunc<PdoStmtT, Zval, PdoParamType> = Option<unsafe extern "C" fn(*mut PdoStmtT, core::ffi::c_int, *mut Zval, *mut PdoParamType,) -> core::ffi::c_int>;
+pub type PdoStmtDescribeColFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT, core::ffi::c_int) -> core::ffi::c_int>;
+pub type PdoStmtExecuteFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT) -> core::ffi::c_int>;
+pub type PdoStmtDtorFunc<PdoStmtT> = Option<unsafe extern "C" fn(*mut PdoStmtT) -> core::ffi::c_int>;
+pub type PdoDbhSqlScanner<PdoScannerT> = Option<unsafe extern "C" fn(*mut PdoScannerT) -> core::ffi::c_int>;
+pub type PdoDbhGetGcFunc<PdoDbhT, ZendGetGcBuffer> = Option<unsafe extern "C" fn(*mut PdoDbhT, *mut ZendGetGcBuffer) -> ()>;
+pub type PdoDbhTxnFunc<PdoDbhT> = Option<unsafe extern "C" fn(*mut PdoDbhT) -> bool>;
+pub type PdoDbhRequestShutdown<PdoDbhT> = Option<unsafe extern "C" fn(*mut PdoDbhT) -> ()>;
+pub type PdoDbhCheckLivenessFunc<PdoDbhT> = Option<unsafe extern "C" fn(*mut PdoDbhT) -> core::ffi::c_int>;
+pub type PdoDbhGetAttrFunc<PdoDbhT, Zval> = Option<unsafe extern "C" fn(*mut PdoDbhT, i64, *mut Zval) -> core::ffi::c_int>;
+pub type PdoDbhFetchErrorFunc<PdoDbhT, PdoStmtT, Zval> = Option<unsafe extern "C" fn(*mut PdoDbhT, *mut PdoStmtT, *mut Zval) -> ()>;
+pub type PdoDbhLastIdFunc<PdoDbhT, ZendString> = Option<unsafe extern "C" fn(*mut PdoDbhT, *const ZendString) -> *mut ZendString>;
+pub type PdoDbhSetAttrFunc<PdoDbhT, Zval> = Option<unsafe extern "C" fn(*mut PdoDbhT, i64, *mut Zval) -> bool>;
+pub type PdoDbhDoFunc<PdoDbhT, ZendString> = Option<unsafe extern "C" fn(*mut PdoDbhT, *const ZendString) -> i64>;
+pub type PdoDbhCloseFunc<PdoDbhT> = Option<unsafe extern "C" fn(*mut PdoDbhT) -> ()>;
