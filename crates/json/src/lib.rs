@@ -10,6 +10,7 @@
 //! main-line merges stay small.
 
 pub mod ext_json;
+pub mod json_core;
 pub mod ext_json_encoder;
 pub mod ext_json_parser;
 pub mod ext_json_scanner;

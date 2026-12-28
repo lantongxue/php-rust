@@ -511,16 +511,7 @@ unsafe fn php_json_pretty_print_indent(
 }
 #[inline]
 extern "C" fn php_json_is_valid_double(mut d: ::core::ffi::c_double) -> bool {
-    return if d.is_infinite() {
-        if d.is_sign_positive() {
-            1
-        } else {
-            -1
-        }
-    } else {
-        0
-    } == 0
-        && php_zend_type_core::value_is_zero(d.is_nan() as i32);
+    return crate::json_core::is_valid_double(d);
 }
 #[inline]
 unsafe fn php_json_encode_double(

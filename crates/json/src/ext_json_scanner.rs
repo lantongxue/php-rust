@@ -315,32 +315,18 @@ unsafe fn php_json_scanner_copy_string(
     }
 }
 extern "C" fn php_json_hex_to_int(mut code: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
-    if code as ::core::ffi::c_int >= '0' as i32 && code as ::core::ffi::c_int <= '9' as i32 {
-        return code as ::core::ffi::c_int - '0' as i32;
-    } else if code as ::core::ffi::c_int >= 'A' as i32 && code as ::core::ffi::c_int <= 'F' as i32 {
-        return code as ::core::ffi::c_int - ('A' as i32 - 10 as ::core::ffi::c_int);
-    } else if code as ::core::ffi::c_int >= 'a' as i32 && code as ::core::ffi::c_int <= 'f' as i32 {
-        return code as ::core::ffi::c_int - ('a' as i32 - 10 as ::core::ffi::c_int);
-    } else {
-        return -(1 as ::core::ffi::c_int);
-    };
+    return crate::json_core::hex_to_int(code);
 }
 unsafe fn php_json_ucs2_to_int_ex(
     mut s: *mut php_json_scanner,
     mut size: ::core::ffi::c_int,
     mut start: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    let mut i: ::core::ffi::c_int = 0;
-    let mut code: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut pc: *mut php_json_ctype = (*s).cursor.offset(-(start as isize));
-    i = 0 as ::core::ffi::c_int;
-    while i < size {
-        let fresh25 = pc;
-        pc = pc.offset(-1);
-        code |= php_json_hex_to_int(*fresh25) << i * 4 as ::core::ffi::c_int;
-        i += 1;
-    }
-    return code;
+    let bytes = ::core::slice::from_raw_parts(
+        (*s).cursor.offset(-(start as isize)).offset(-((size - 1) as isize)),
+        size as usize,
+    );
+    return crate::json_core::ucs2_to_int(bytes);
 }
 unsafe fn php_json_ucs2_to_int(
     mut s: *mut php_json_scanner,
