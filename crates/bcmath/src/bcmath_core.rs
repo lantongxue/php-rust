@@ -41,6 +41,37 @@ pub fn write_bcd_representation(value: u32) -> [u8; 4] {
     ]
 }
 
+/// Upstream bcmath_check_scale range: 0..=INT_MAX.
+pub fn scale_valid(scale: i64) -> bool {
+    (0..=2147483647).contains(&scale)
+}
+
+/// Upstream bcmath_check_precision range: only the upper
+/// bound is checked (ZEND_LONG_MIN..=INT_MAX), negative
+/// precision is accepted upstream.
+pub fn precision_valid(precision: i64) -> bool {
+    precision <= 2147483647
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum PowError {
+    DivideByZero,
+    Overflow,
+}
+
+/// Upstream bc_pow_err status classification:
+/// BC_RAISE_STATUS_DIVIDE_BY_ZERO (4) is the negative power
+/// of zero, the three overflow statuses (1 len, 2 scale,
+/// 3 fulllen) share the exponent-too-large error; OK (0)
+/// and any other status reach the adapter's unreachable.
+pub fn pow_error(status: u32) -> Option<PowError> {
+    match status {
+        4 => Some(PowError::DivideByZero),
+        1 | 2 | 3 => Some(PowError::Overflow),
+        _ => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -64,5 +95,20 @@ mod tests {
             parse_chunk_chars([0, 0, 0, 0, b[0], b[1], b[2], b[3]]),
             4071
         );
+        assert!(scale_valid(0));
+        assert!(scale_valid(2147483647));
+        assert!(!scale_valid(-1));
+        assert!(!scale_valid(2147483648));
+        assert!(precision_valid(0));
+        assert!(precision_valid(-2147483648));
+        assert!(precision_valid(i64::MIN));
+        assert!(precision_valid(2147483647));
+        assert!(!precision_valid(2147483648));
+        assert_eq!(pow_error(4), Some(PowError::DivideByZero));
+        assert_eq!(pow_error(1), Some(PowError::Overflow));
+        assert_eq!(pow_error(2), Some(PowError::Overflow));
+        assert_eq!(pow_error(3), Some(PowError::Overflow));
+        assert_eq!(pow_error(0), None);
+        assert_eq!(pow_error(5), None);
     }
 }

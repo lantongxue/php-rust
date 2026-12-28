@@ -3708,9 +3708,7 @@ unsafe fn bcmath_check_scale(
     mut scale: zend_long,
     mut arg_num: uint32_t,
 ) -> zend_result {
-    if (php_zend_type_core::value_is_negative(scale) || scale > 2147483647 as zend_long) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
+    if !crate::bcmath_core::scale_valid(scale) {
         zend_argument_value_error(
             arg_num,
             b"must be between 0 and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3724,9 +3722,7 @@ unsafe fn bcmath_check_precision(
     mut precision: zend_long,
     mut arg_num: uint32_t,
 ) -> zend_result {
-    if (precision > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
+    if !crate::bcmath_core::precision_valid(precision) {
         zend_argument_value_error(
             arg_num,
             b"must be between %ld and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3765,15 +3761,15 @@ unsafe fn php_str2num(
     return php_str2num_ex(num, str, ::core::ptr::null_mut::<size_t>());
 }
 unsafe fn bc_pow_err(mut status: bc_raise_status, mut arg_num: uint32_t) {
-    match status as ::core::ffi::c_uint {
-        4 => {
+    match crate::bcmath_core::pow_error(status as ::core::ffi::c_uint) {
+        Some(crate::bcmath_core::PowError::DivideByZero) => {
             zend_throw_exception_ex(
                 zend_ce_division_by_zero_error,
                 0 as zend_long,
                 b"Negative power of zero\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        1 | 2 | 3 => {
+        Some(crate::bcmath_core::PowError::Overflow) => {
             if php_zend_type_core::value_is_zero(arg_num) {
                 zend_value_error(
                     b"exponent is too large, the number of digits overflowed\0"
@@ -3787,7 +3783,7 @@ unsafe fn bc_pow_err(mut status: bc_raise_status, mut arg_num: uint32_t) {
                 );
             }
         }
-        _ => {
+        None => {
             unreachable!();
         }
     };
