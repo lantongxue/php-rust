@@ -475,16 +475,8 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
         (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_use(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) {
-    *table = (*gc_buffer).start;
-    *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
-        as ::core::ffi::c_int;
-}
+use php_zend_helpers::zend_get_gc_buffer_use;
+
 unsafe extern "C" fn zho_find_dynamic_prop_offset(mut properties: *mut zend_array) -> uint32_t {
     let mut offset: uint32_t = 0 as uint32_t;
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();

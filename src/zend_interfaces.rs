@@ -585,38 +585,10 @@ pub const ZEND_ACC_EXPLICIT_ABSTRACT_CLASS: ::core::ffi::c_int =
 pub const ZEND_ACC_NOT_SERIALIZABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 29 as ::core::ffi::c_int;
 pub const ZEND_INTERNAL_CLASS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-) {
-    zend_call_known_function(
-        fn_0,
-        object,
-        (*object).ce as *mut zend_class_entry,
-        retval_ptr,
-        param_count,
-        params,
-        ::core::ptr::null_mut::<HashTable>(),
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method_with_0_params(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-) {
-    zend_call_known_instance_method(
-        fn_0,
-        object,
-        retval_ptr,
-        0 as uint32_t,
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
+use php_zend_helpers::zend_call_known_instance_method;
+
+use php_zend_helpers::zend_call_known_instance_method_with_0_params;
+
 #[inline(always)]
 unsafe extern "C" fn zend_get_object_type_uc(
     mut ce: *const zend_class_entry,
@@ -655,16 +627,8 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
         (*gc_buffer).cur = (*gc_buffer).cur.offset(1);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_use(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut table: *mut *mut zval,
-    mut n: *mut ::core::ffi::c_int,
-) {
-    *table = (*gc_buffer).start;
-    *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
-        as ::core::ffi::c_int;
-}
+use php_zend_helpers::zend_get_gc_buffer_use;
+
 #[inline(always)]
 unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
     // pure-Rust line: truthiness logic in forbid php-zend-type-core.

@@ -1104,24 +1104,8 @@ pub const ZEND_IS_NOT_EQUAL: ::core::ffi::c_int = 19;
 pub const ZEND_IS_SMALLER: ::core::ffi::c_int = 20;
 pub const ZEND_IS_SMALLER_OR_EQUAL: ::core::ffi::c_int = 21;
 pub const ZEND_SPACESHIP: ::core::ffi::c_int = 170;
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-) {
-    zend_call_known_function(
-        fn_0,
-        object,
-        (*object).ce as *mut zend_class_entry,
-        retval_ptr,
-        param_count,
-        params,
-        ::core::ptr::null_mut::<HashTable>(),
-    );
-}
+use php_zend_helpers::zend_call_known_instance_method;
+
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 #[no_mangle]
 pub static mut zend_ast_process: zend_ast_process_t = None;
@@ -7303,13 +7287,8 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 
 use php_zend_helpers::zend_memrchr;
 
-#[inline(always)]
-unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
-    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return true;
-    }
-    return _try_convert_to_string(op);
-}
+use php_zend_helpers::try_convert_to_string;
+
 use php_zend_helpers::zend_string_tolower;
 
 use php_zend_helpers::zend_print_ulong_to_buf;

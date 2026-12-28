@@ -632,38 +632,10 @@ pub const ZEND_ACC_PRIVATE: ::core::ffi::c_int =
 pub const ZEND_ACC_ENUM: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 28 as ::core::ffi::c_int;
 pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_HANDLE_EXCEPTION: ::core::ffi::c_int = 149 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-) {
-    zend_call_known_function(
-        fn_0,
-        object,
-        (*object).ce as *mut zend_class_entry,
-        retval_ptr,
-        param_count,
-        params,
-        ::core::ptr::null_mut::<HashTable>(),
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method_with_0_params(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-) {
-    zend_call_known_instance_method(
-        fn_0,
-        object,
-        retval_ptr,
-        0 as uint32_t,
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
+use php_zend_helpers::zend_call_known_instance_method;
+
+use php_zend_helpers::zend_call_known_instance_method_with_0_params;
+
 #[inline(always)]
 unsafe extern "C" fn zend_get_object_type_uc(
     mut ce: *const zend_class_entry,

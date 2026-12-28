@@ -12398,13 +12398,8 @@ use php_zend_helpers::zval_get_tmp_string;
 
 use php_zend_helpers::zend_tmp_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
-    if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return true;
-    }
-    return _try_convert_to_string(op);
-}
+use php_zend_helpers::try_convert_to_string;
+
 use php_zend_helpers::zend_string_tolower;
 
 #[inline(always)]
