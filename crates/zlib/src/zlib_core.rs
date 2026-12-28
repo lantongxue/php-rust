@@ -29,6 +29,34 @@ pub fn content_encoding_header(encoding: i32) -> Option<&'static [u8]> {
     }
 }
 
+/// deflate_init/inflate_init option validation, upstream
+/// ranges verbatim: level -1..=9, memory 1..=9, window
+/// 8..=15, strategy ZLIB_* 0..=4, encoding raw/gzip/
+/// deflate -15/31/15, flush ZLIB_*_FLUSH/BLOCK/FINISH 0..=5.
+pub fn deflate_level_valid(level: i64) -> bool {
+    (-1..=9).contains(&level)
+}
+
+pub fn deflate_memory_valid(memory: i64) -> bool {
+    (1..=9).contains(&memory)
+}
+
+pub fn deflate_window_valid(window: i64) -> bool {
+    (8..=15).contains(&window)
+}
+
+pub fn deflate_strategy_valid(strategy: i64) -> bool {
+    (0..=4).contains(&strategy)
+}
+
+pub fn encoding_valid(encoding: i64) -> bool {
+    matches!(encoding, -15 | 31 | 15)
+}
+
+pub fn flush_type_valid(flush_type: i64) -> bool {
+    (0..=5).contains(&flush_type)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -49,5 +77,17 @@ mod tests {
             Some(&b"Content-Encoding: deflate"[..])
         );
         assert_eq!(content_encoding_header(0), None);
+        assert!(deflate_level_valid(-1) && deflate_level_valid(9));
+        assert!(!deflate_level_valid(-2) && !deflate_level_valid(10));
+        assert!(deflate_memory_valid(1) && deflate_memory_valid(9));
+        assert!(!deflate_memory_valid(0) && !deflate_memory_valid(10));
+        assert!(deflate_window_valid(8) && deflate_window_valid(15));
+        assert!(!deflate_window_valid(7) && !deflate_window_valid(16));
+        assert!(deflate_strategy_valid(0) && deflate_strategy_valid(4));
+        assert!(!deflate_strategy_valid(-1) && !deflate_strategy_valid(5));
+        assert!(encoding_valid(-15) && encoding_valid(31) && encoding_valid(15));
+        assert!(!encoding_valid(0) && !encoding_valid(47));
+        assert!(flush_type_valid(0) && flush_type_valid(5));
+        assert!(!flush_type_valid(-1) && !flush_type_valid(6));
     }
 }

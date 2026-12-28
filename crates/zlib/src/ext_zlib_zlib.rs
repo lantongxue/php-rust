@@ -13616,7 +13616,7 @@ pub unsafe extern "C" fn zif_zlib_encode(
     {
         return;
     }
-    if level < -(1 as ::core::ffi::c_int) as zend_long || level > 9 as zend_long {
+    if !crate::zlib_core::deflate_level_valid(level) {
         zend_argument_value_error(
             (if false {
                 2 as ::core::ffi::c_int
@@ -13627,9 +13627,7 @@ pub unsafe extern "C" fn zif_zlib_encode(
         );
         return;
     }
-    match encoding {
-        -15 | 31 | 15 => {}
-        _ => {
+    if !crate::zlib_core::encoding_valid(encoding) {
             zend_argument_value_error(
                 (if false {
                     3 as ::core::ffi::c_int
@@ -13640,7 +13638,6 @@ pub unsafe extern "C" fn zif_zlib_encode(
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        }
     }
     out = php_zlib_encode(
         &raw mut (*in_0).val as *mut ::core::ffi::c_char,
@@ -13750,7 +13747,7 @@ pub unsafe extern "C" fn zif_gzdeflate(
     {
         return
     }
-    if level < -(1 as ::core::ffi::c_int) as zend_long || level > 9 as zend_long {
+    if !crate::zlib_core::deflate_level_valid(level) {
         zend_argument_value_error(
             (if -(0xf as ::core::ffi::c_int) != 0 {
                 2 as ::core::ffi::c_int
@@ -13761,9 +13758,7 @@ pub unsafe extern "C" fn zif_gzdeflate(
         );
         return;
     }
-    match encoding {
-        -15 | 31 | 15 => {}
-        _ => {
+    if !crate::zlib_core::encoding_valid(encoding) {
             zend_argument_value_error(
                 (if -(0xf as ::core::ffi::c_int) != 0 {
                     3 as ::core::ffi::c_int
@@ -13774,7 +13769,6 @@ pub unsafe extern "C" fn zif_gzdeflate(
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        }
     }
     out = php_zlib_encode(
         &raw mut (*in_0).val as *mut ::core::ffi::c_char,
@@ -13816,7 +13810,7 @@ pub unsafe extern "C" fn zif_gzencode(
     {
         return;
     }
-    if level < -(1 as ::core::ffi::c_int) as zend_long || level > 9 as zend_long {
+    if !crate::zlib_core::deflate_level_valid(level) {
         zend_argument_value_error(
             (if php_zend_type_core::value_is_nonzero(0x1f as ::core::ffi::c_int) {
                 2 as ::core::ffi::c_int
@@ -13827,9 +13821,7 @@ pub unsafe extern "C" fn zif_gzencode(
         );
         return;
     }
-    match encoding {
-        -15 | 31 | 15 => {}
-        _ => {
+    if !crate::zlib_core::encoding_valid(encoding) {
             zend_argument_value_error(
                 (if php_zend_type_core::value_is_nonzero(0x1f as ::core::ffi::c_int) {
                     3 as ::core::ffi::c_int
@@ -13840,7 +13832,6 @@ pub unsafe extern "C" fn zif_gzencode(
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        }
     }
     out = php_zlib_encode(
         &raw mut (*in_0).val as *mut ::core::ffi::c_char,
@@ -13882,7 +13873,7 @@ pub unsafe extern "C" fn zif_gzcompress(
     {
         return;
     }
-    if level < -(1 as ::core::ffi::c_int) as zend_long || level > 9 as zend_long {
+    if !crate::zlib_core::deflate_level_valid(level) {
         zend_argument_value_error(
             (if php_zend_type_core::value_is_nonzero(0xf as ::core::ffi::c_int) {
                 2 as ::core::ffi::c_int
@@ -13893,9 +13884,7 @@ pub unsafe extern "C" fn zif_gzcompress(
         );
         return;
     }
-    match encoding {
-        -15 | 31 | 15 => {}
-        _ => {
+    if !crate::zlib_core::encoding_valid(encoding) {
             zend_argument_value_error(
                 (if php_zend_type_core::value_is_nonzero(0xf as ::core::ffi::c_int) {
                     3 as ::core::ffi::c_int
@@ -13906,7 +13895,6 @@ pub unsafe extern "C" fn zif_gzcompress(
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        }
     }
     out = php_zlib_encode(
         &raw mut (*in_0).val as *mut ::core::ffi::c_char,
@@ -14415,7 +14403,7 @@ pub unsafe extern "C" fn zif_inflate_init(
         }
         window = zval_get_long(option_buffer);
     }
-    if window < 8 as zend_long || window > 15 as zend_long {
+    if !crate::zlib_core::deflate_window_valid(window) {
         zend_value_error(
             b"zlib window size (logarithm) (%ld) must be within 8..15\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -14423,15 +14411,12 @@ pub unsafe extern "C" fn zif_inflate_init(
         );
         return;
     }
-    match encoding {
-        -15 | 31 | 15 => {}
-        _ => {
+    if !crate::zlib_core::encoding_valid(encoding) {
             zend_value_error(
                 b"Encoding mode must be ZLIB_ENCODING_RAW, ZLIB_ENCODING_GZIP or ZLIB_ENCODING_DEFLATE\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        }
     }
     if !zlib_create_dictionary_string(options, &raw mut dict, &raw mut dictlen) {
         return;
@@ -14542,16 +14527,13 @@ pub unsafe extern "C" fn zif_inflate_add(
     }
     ctx = inflate_context_from_obj((*res).value.obj as *mut zend_object);
     let stream = (*ctx).stream.as_mut_ptr();
-    match flush_type {
-        0 | 1 | 2 | 3 | 5 | 4 => {}
-        _ => {
+    if !crate::zlib_core::flush_type_valid(flush_type) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be one of ZLIB_NO_FLUSH, ZLIB_PARTIAL_FLUSH, ZLIB_SYNC_FLUSH, ZLIB_FULL_FLUSH, ZLIB_BLOCK, or ZLIB_FINISH\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        }
     }
     if (*ctx).status == Z_STREAM_END {
         (*ctx).status = Z_OK;
@@ -14786,7 +14768,7 @@ pub unsafe extern "C" fn zif_deflate_init(
         }
         level = zval_get_long(option_buffer);
     }
-    if level < -(1 as ::core::ffi::c_int) as zend_long || level > 9 as zend_long {
+    if !crate::zlib_core::deflate_level_valid(level) {
         zend_value_error(
             b"deflate_init(): \"level\" option must be between -1 and 9\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -14809,7 +14791,7 @@ pub unsafe extern "C" fn zif_deflate_init(
         }
         memory = zval_get_long(option_buffer);
     }
-    if memory < 1 as zend_long || memory > 9 as zend_long {
+    if !crate::zlib_core::deflate_memory_valid(memory) {
         zend_value_error(
             b"deflate_init(): \"memory\" option must be between 1 and 9\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -14832,7 +14814,7 @@ pub unsafe extern "C" fn zif_deflate_init(
         }
         window = zval_get_long(option_buffer);
     }
-    if window < 8 as zend_long || window > 15 as zend_long {
+    if !crate::zlib_core::deflate_window_valid(window) {
         zend_value_error(
             b"deflate_init(): \"window\" option must be between 8 and 15\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -14855,26 +14837,20 @@ pub unsafe extern "C" fn zif_deflate_init(
         }
         strategy = zval_get_long(option_buffer);
     }
-    match strategy {
-        1 | 2 | 3 | 4 | 0 => {}
-        _ => {
+    if !crate::zlib_core::deflate_strategy_valid(strategy) {
             zend_value_error(
                 b"deflate_init(): \"strategy\" option must be one of ZLIB_FILTERED, ZLIB_HUFFMAN_ONLY, ZLIB_RLE, ZLIB_FIXED, or ZLIB_DEFAULT_STRATEGY\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        }
     }
-    match encoding {
-        -15 | 31 | 15 => {}
-        _ => {
+    if !crate::zlib_core::encoding_valid(encoding) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"must be one of ZLIB_ENCODING_RAW, ZLIB_ENCODING_GZIP, or ZLIB_ENCODING_DEFLATE\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        }
     }
     if !zlib_create_dictionary_string(options, &raw mut dict, &raw mut dictlen) {
         return;
@@ -14951,16 +14927,13 @@ pub unsafe extern "C" fn zif_deflate_add(
         return;
     }
     ctx = deflate_context_from_obj((*res).value.obj as *mut zend_object);
-    match flush_type {
-        5 | 0 | 1 | 2 | 3 | 4 => {}
-        _ => {
+    if !crate::zlib_core::flush_type_valid(flush_type) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be one of ZLIB_NO_FLUSH, ZLIB_PARTIAL_FLUSH, ZLIB_SYNC_FLUSH, ZLIB_FULL_FLUSH, ZLIB_BLOCK, or ZLIB_FINISH\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        }
     }
     if php_zend_type_core::value_is_nonpositive(in_len) && flush_type != Z_FINISH as zend_long {
         let mut __z: *mut zval = return_value;
