@@ -24,6 +24,18 @@ pub fn cdb_hash(bytes: &[u8]) -> u32 {
     h
 }
 
+/// dba_open() map_size / driver_flags must be >= 0
+/// (driver_flags only checked when non-null upstream).
+pub fn open_arg_nonnegative(value: i64) -> bool {
+    value >= 0
+}
+
+/// dba_fetch() skip must fit in a C int
+/// (INT_MIN..=INT_MAX).
+pub fn skip_fits_int(skip: i64) -> bool {
+    (-2147483648..=2147483647).contains(&skip)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -44,5 +56,11 @@ mod tests {
         }
         assert_eq!(cdb_hash(b"abc"), h);
         assert_ne!(cdb_hash(b"abc"), cdb_hash(b"abd"));
+        assert!(!open_arg_nonnegative(-1));
+        assert!(open_arg_nonnegative(0));
+        assert!(skip_fits_int(-2147483648));
+        assert!(skip_fits_int(2147483647));
+        assert!(!skip_fits_int(2147483648));
+        assert!(!skip_fits_int(-2147483649));
     }
 }

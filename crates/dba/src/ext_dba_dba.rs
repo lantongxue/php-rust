@@ -2378,7 +2378,7 @@ unsafe fn php_dba_open(
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
     }
-    if php_zend_type_core::value_is_negative(map_size) {
+    if !crate::dba_core::open_arg_nonnegative(map_size) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -2386,7 +2386,7 @@ unsafe fn php_dba_open(
         );
         return;
     }
-    if !is_flags_null && php_zend_type_core::value_is_negative(driver_flags) {
+    if !is_flags_null && !crate::dba_core::open_arg_nonnegative(driver_flags) {
         zend_argument_value_error(
             6 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -3562,12 +3562,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
         }
         _ => {}
     }
-    if ((skip > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-        || (skip
-            < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long))
-    {
+    if !crate::dba_core::skip_fits_int(skip) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between %d and %d\0" as *const u8 as *const ::core::ffi::c_char,
