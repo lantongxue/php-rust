@@ -318,40 +318,8 @@ use php_zend_helpers::zend_hash_index_add_new_ptr;
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 pub const LIBXML_NS_TAG_HOOK: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn php_dom_next_in_tree_order(
-    mut nodep: *const xmlNode,
-    mut basep: *const xmlNode,
-) -> xmlNodePtr {
-    if (*nodep).type_0 as ::core::ffi::c_uint
-        == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && php_zend_type_core::ptr_is_present((*nodep).children.is_null())
-    {
-        return (*nodep).children as xmlNodePtr;
-    }
-    if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-        return (*nodep).next as xmlNodePtr
-    } else {
-        loop {
-            nodep = (*nodep).parent;
-            if nodep == basep {
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
-                zend_throw_error(
-                    ::core::ptr::null_mut::<zend_class_entry>(),
-                    b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
-                        as *const u8 as *const ::core::ffi::c_char,
-                );
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-                break;
-            }
-        }
-        return (*nodep).next as xmlNodePtr;
-    };
-}
+use php_dom_helpers::php_dom_next_in_tree_order;
+
 unsafe extern "C" fn php_dom_libxml_private_data_destroy(
     mut header: *mut php_libxml_private_data_header,
 ) {

@@ -996,92 +996,24 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zend_call_stack_overflowed;
 
-#[inline(always)]
-unsafe extern "C" fn php_dom_follow_spec_node(mut node: *const xmlNode) -> bool {
-    let mut _private: *mut php_libxml_node_ptr = (*node)._private
-        as *mut php_libxml_node_ptr;
-    if php_zend_type_core::ptr_is_present(_private.is_null()) {
-        let mut object_private: *mut php_libxml_node_object = (*_private)._private
-            as *mut php_libxml_node_object;
-        if php_zend_type_core::ptr_is_present((*object_private).document.is_null()) {
-            return php_dom_follow_spec_doc_ref((*object_private).document);
-        }
-    }
-    return false_0 != 0;
-}
+use php_dom_helpers::php_dom_follow_spec_node;
+
 pub const XML_XML_NAMESPACE: *const xmlChar = b"http://www.w3.org/XML/1998/namespace\0"
     as *const u8 as *const ::core::ffi::c_char as *const xmlChar;
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_cache_tag(
-    mut cache_tag: *mut php_libxml_cache_tag,
-) {
-    (*cache_tag).modification_nr = (*cache_tag).modification_nr.wrapping_add(1);
-}
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
-    mut doc_ptr: *mut php_libxml_ref_obj,
-) {
-    if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
-        php_libxml_invalidate_cache_tag(&raw mut (*doc_ptr).cache_tag);
-    }
-}
-#[inline]
-unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_get_private_data(
-    mut intern: *mut dom_object,
-) -> *mut php_dom_private_data {
-    return (*(*intern).document).private_data as *mut php_dom_private_data;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_next_in_tree_order(
-    mut nodep: *const xmlNode,
-    mut basep: *const xmlNode,
-) -> xmlNodePtr {
-    if (*nodep).type_0 as ::core::ffi::c_uint
-        == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && php_zend_type_core::ptr_is_present((*nodep).children.is_null())
-    {
-        return (*nodep).children as xmlNodePtr;
-    }
-    if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-        return (*nodep).next as xmlNodePtr
-    } else {
-        loop {
-            nodep = (*nodep).parent;
-            if nodep == basep {
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
-                zend_throw_error(
-                    ::core::ptr::null_mut::<zend_class_entry>(),
-                    b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
-                        as *const u8 as *const ::core::ffi::c_char,
-                );
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-                break;
-            }
-        }
-        return (*nodep).next as xmlNodePtr;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_follow_spec_doc_ref(
-    mut document: *const php_libxml_ref_obj,
-) -> bool {
-    return php_zend_type_core::ptr_is_present(document.is_null())
-        && (*document).class_type() as ::core::ffi::c_int
-            == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_follow_spec_intern(mut intern: *const dom_object) -> bool {
-    return php_dom_follow_spec_doc_ref((*intern).document);
-}
+use php_dom_helpers::php_libxml_invalidate_cache_tag;
+
+use php_dom_helpers::php_libxml_invalidate_node_list_cache;
+
+use php_dom_helpers::php_dom_obj_from_obj;
+
+use php_dom_helpers::php_dom_get_private_data;
+
+use php_dom_helpers::php_dom_next_in_tree_order;
+
+use php_dom_helpers::php_dom_follow_spec_doc_ref;
+
+use php_dom_helpers::php_dom_follow_spec_intern;
+
 #[no_mangle]
 pub unsafe extern "C" fn dom_node_concatenated_name_helper(
     mut name_len: size_t,
@@ -6128,14 +6060,8 @@ pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = unsafe {
         [::core::ffi::c_char; 30],
     >(*b"http://www.w3.org/2000/xmlns/\0")
 };
-#[inline(always)]
-unsafe extern "C" fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_node_class_entry
-    } else {
-        dom_node_class_entry
-    };
-}
+use php_dom_helpers::dom_get_node_ce;
+
 #[inline(always)]
 unsafe extern "C" fn dom_get_namednodemap_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {

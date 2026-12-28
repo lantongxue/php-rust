@@ -1196,30 +1196,12 @@ use php_zend_helpers::zend_string_realloc;
 use php_zend_helpers::zend_string_release_ex;
 
 pub const XML_MAX_DICTIONARY_LIMIT: ::core::ffi::c_int = 10000000 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_cache_tag(
-    mut cache_tag: *mut php_libxml_cache_tag,
-) {
-    (*cache_tag).modification_nr = (*cache_tag).modification_nr.wrapping_add(1);
-}
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
-    mut doc_ptr: *mut php_libxml_ref_obj,
-) {
-    if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
-        php_libxml_invalidate_cache_tag(&raw mut (*doc_ptr).cache_tag);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn php_libxml_sanitize_parse_ctxt_options(mut ctxt: xmlParserCtxtPtr) {
-    (*ctxt).loadsubset = 0 as ::core::ffi::c_int;
-    (*ctxt).validate = 0 as ::core::ffi::c_int;
-    (*ctxt).pedantic = 0 as ::core::ffi::c_int;
-    (*ctxt).replaceEntities = 0 as ::core::ffi::c_int;
-    (*ctxt).linenumbers = 0 as ::core::ffi::c_int;
-    (*ctxt).keepBlanks = 1 as ::core::ffi::c_int;
-    (*ctxt).options = 0 as ::core::ffi::c_int;
-}
+use php_dom_helpers::php_libxml_invalidate_cache_tag;
+
+use php_dom_helpers::php_libxml_invalidate_node_list_cache;
+
+use php_dom_helpers::php_libxml_sanitize_parse_ctxt_options;
+
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_free_ex;
@@ -1240,12 +1222,8 @@ use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appends;
 
-#[inline(always)]
-unsafe extern "C" fn php_dom_get_private_data(
-    mut intern: *mut dom_object,
-) -> *mut php_dom_private_data {
-    return (*(*intern).document).private_data as *mut php_dom_private_data;
-}
+use php_dom_helpers::php_dom_get_private_data;
+
 unsafe extern "C" fn dom_inner_html_write_string(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,

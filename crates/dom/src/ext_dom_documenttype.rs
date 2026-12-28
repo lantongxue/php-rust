@@ -437,11 +437,8 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-#[inline]
-unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
-}
+use php_dom_helpers::php_dom_obj_from_obj;
+
 #[no_mangle]
 pub unsafe extern "C" fn dom_documenttype_name_read(
     mut obj: *mut dom_object,

@@ -3645,13 +3645,8 @@ pub unsafe extern "C" fn zm_info_xmlreader(mut zend_module: *mut zend_module_ent
     );
     php_info_print_table_end();
 }
-#[inline]
-unsafe extern "C" fn php_libxml_node_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_libxml_node_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-((*(*obj).handlers).offset as isize)) as *mut php_libxml_node_object;
-}
+use php_dom_helpers::php_libxml_node_fetch_object;
+
 pub const PHP_XMLREADER_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
 unsafe extern "C" fn php_xmlreader_fetch_object(

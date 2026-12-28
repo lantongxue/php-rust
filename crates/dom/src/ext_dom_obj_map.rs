@@ -421,57 +421,14 @@ unsafe extern "C" fn php_libxml_is_cache_tag_stale(
 ) -> bool {
     return (*cache_tag).modification_nr != (*object_tag).modification_nr;
 }
-#[inline]
-unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_next_in_tree_order(
-    mut nodep: *const xmlNode,
-    mut basep: *const xmlNode,
-) -> xmlNodePtr {
-    if (*nodep).type_0 as ::core::ffi::c_uint
-        == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && php_zend_type_core::ptr_is_present((*nodep).children.is_null())
-    {
-        return (*nodep).children as xmlNodePtr;
-    }
-    if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-        return (*nodep).next as xmlNodePtr
-    } else {
-        loop {
-            nodep = (*nodep).parent;
-            if nodep == basep {
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
-                zend_throw_error(
-                    ::core::ptr::null_mut::<zend_class_entry>(),
-                    b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
-                        as *const u8 as *const ::core::ffi::c_char,
-                );
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-                break;
-            }
-        }
-        return (*nodep).next as xmlNodePtr;
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_follow_spec_doc_ref(
-    mut document: *const php_libxml_ref_obj,
-) -> bool {
-    return php_zend_type_core::ptr_is_present(document.is_null())
-        && (*document).class_type() as ::core::ffi::c_int
-            == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_follow_spec_intern(mut intern: *const dom_object) -> bool {
-    return php_dom_follow_spec_doc_ref((*intern).document);
-}
+use php_dom_helpers::php_dom_obj_from_obj;
+
+use php_dom_helpers::php_dom_next_in_tree_order;
+
+use php_dom_helpers::php_dom_follow_spec_doc_ref;
+
+use php_dom_helpers::php_dom_follow_spec_intern;
+
 #[inline(always)]
 unsafe extern "C" fn objmap_cache_release_cached_obj(
     mut objmap: *mut dom_nnodemap_object,

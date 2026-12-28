@@ -640,46 +640,10 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-#[inline(always)]
-unsafe extern "C" fn php_dom_get_private_data(
-    mut intern: *mut dom_object,
-) -> *mut php_dom_private_data {
-    return (*(*intern).document).private_data as *mut php_dom_private_data;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_next_in_tree_order(
-    mut nodep: *const xmlNode,
-    mut basep: *const xmlNode,
-) -> xmlNodePtr {
-    if (*nodep).type_0 as ::core::ffi::c_uint
-        == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && php_zend_type_core::ptr_is_present((*nodep).children.is_null())
-    {
-        return (*nodep).children as xmlNodePtr;
-    }
-    if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-        return (*nodep).next as xmlNodePtr
-    } else {
-        loop {
-            nodep = (*nodep).parent;
-            if nodep == basep {
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
-                zend_throw_error(
-                    ::core::ptr::null_mut::<zend_class_entry>(),
-                    b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
-                        as *const u8 as *const ::core::ffi::c_char,
-                );
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-                break;
-            }
-        }
-        return (*nodep).next as xmlNodePtr;
-    };
-}
+use php_dom_helpers::php_dom_get_private_data;
+
+use php_dom_helpers::php_dom_next_in_tree_order;
+
 unsafe extern "C" fn check_options_validity(
     mut arg_num: uint32_t,
     mut options: zend_long,

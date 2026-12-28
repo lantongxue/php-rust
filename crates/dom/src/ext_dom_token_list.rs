@@ -624,12 +624,8 @@ use php_zend_helpers::zend_is_long_compatible;
 
 use php_zend_helpers::zend_dval_to_lval_safe;
 
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_cache_tag(
-    mut cache_tag: *mut php_libxml_cache_tag,
-) {
-    (*cache_tag).modification_nr = (*cache_tag).modification_nr.wrapping_add(1);
-}
+use php_dom_helpers::php_libxml_invalidate_cache_tag;
+
 #[inline(always)]
 unsafe extern "C" fn php_libxml_is_cache_tag_stale(
     mut object_tag: *const php_libxml_cache_tag,
@@ -637,14 +633,8 @@ unsafe extern "C" fn php_libxml_is_cache_tag_stale(
 ) -> bool {
     return (*cache_tag).modification_nr != (*object_tag).modification_nr;
 }
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
-    mut doc_ptr: *mut php_libxml_ref_obj,
-) {
-    if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
-        php_libxml_invalidate_cache_tag(&raw mut (*doc_ptr).cache_tag);
-    }
-}
+use php_dom_helpers::php_libxml_invalidate_node_list_cache;
+
 #[inline]
 unsafe extern "C" fn php_dom_token_list_from_obj(
     mut obj: *mut zend_object,

@@ -1241,47 +1241,10 @@ pub const XML_DETECT_IDS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const XML_COMPLETE_ATTRS: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const XSLT_NAMESPACE: *const xmlChar = b"http://www.w3.org/1999/XSL/Transform\0"
     as *const u8 as *const ::core::ffi::c_char as *const xmlChar;
-#[inline]
-unsafe extern "C" fn php_libxml_node_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_libxml_node_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-((*(*obj).handlers).offset as isize)) as *mut php_libxml_node_object;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_next_in_tree_order(
-    mut nodep: *const xmlNode,
-    mut basep: *const xmlNode,
-) -> xmlNodePtr {
-    if (*nodep).type_0 as ::core::ffi::c_uint
-        == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && php_zend_type_core::ptr_is_present((*nodep).children.is_null())
-    {
-        return (*nodep).children as xmlNodePtr;
-    }
-    if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-        return (*nodep).next as xmlNodePtr
-    } else {
-        loop {
-            nodep = (*nodep).parent;
-            if nodep == basep {
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
-                zend_throw_error(
-                    ::core::ptr::null_mut::<zend_class_entry>(),
-                    b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
-                        as *const u8 as *const ::core::ffi::c_char,
-                );
-                return ::core::ptr::null_mut::<xmlNode>();
-            }
-            if php_zend_type_core::ptr_is_present((*nodep).next.is_null()) {
-                break;
-            }
-        }
-        return (*nodep).next as xmlNodePtr;
-    };
-}
+use php_dom_helpers::php_libxml_node_fetch_object;
+
+use php_dom_helpers::php_dom_next_in_tree_order;
+
 unsafe extern "C" fn php_xsl_xslt_apply_params(
     mut ctxt: xsltTransformContextPtr,
     mut params: *mut HashTable,

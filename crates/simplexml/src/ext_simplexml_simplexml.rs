@@ -5812,41 +5812,14 @@ pub unsafe extern "C" fn zm_info_simplexml(mut zend_module: *mut zend_module_ent
     );
     php_info_print_table_end();
 }
-#[inline]
-unsafe extern "C" fn php_libxml_node_fetch_object(
-    mut obj: *mut zend_object,
-) -> *mut php_libxml_node_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-((*(*obj).handlers).offset as isize)) as *mut php_libxml_node_object;
-}
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_cache_tag(
-    mut cache_tag: *mut php_libxml_cache_tag,
-) {
-    (*cache_tag).modification_nr = (*cache_tag).modification_nr.wrapping_add(1);
-}
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
-    mut doc_ptr: *mut php_libxml_ref_obj,
-) {
-    if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
-        php_libxml_invalidate_cache_tag(&raw mut (*doc_ptr).cache_tag);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_node_list_cache_from_doc(
-    mut docp: xmlDocPtr,
-) {
-    if php_zend_type_core::ptr_is_present(docp.is_null()) && php_zend_type_core::ptr_is_present((*docp)._private.is_null()) {
-        let mut node_private: *mut php_libxml_node_ptr = (*docp)._private
-            as *mut php_libxml_node_ptr;
-        let mut object_private: *mut php_libxml_node_object = (*node_private)._private
-            as *mut php_libxml_node_object;
-        if php_zend_type_core::ptr_is_present(object_private.is_null()) {
-            php_libxml_invalidate_node_list_cache((*object_private).document);
-        }
-    }
-}
+use php_dom_helpers::php_libxml_node_fetch_object;
+
+use php_dom_helpers::php_libxml_invalidate_cache_tag;
+
+use php_dom_helpers::php_libxml_invalidate_node_list_cache;
+
+use php_dom_helpers::php_libxml_invalidate_node_list_cache_from_doc;
+
 pub const PHP_SIMPLEXML_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
 unsafe extern "C" fn php_sxe_fetch_object(

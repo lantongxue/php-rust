@@ -1,0 +1,15 @@
+[package]
+name = "php-dom-helpers"
+version = "0.1.0"
+edition = "2021"
+description = "Canonical DOM/libxml inline helpers replacing per-TU duplicated private definitions (pure-Rust line round 114); FFI quarantine crate, bodies dereference raw pointers"
+license = "PHP-3.01"
+
+[lib]
+name = "php_dom_helpers"
+path = "src/lib.rs"
+
+[dependencies]
+php-zend-layout = { path = "../zend-layout" }
+php-xml-layout = { path = "../xml-layout" }
+php-zend-type-core = { path = "../zend-type-core" }

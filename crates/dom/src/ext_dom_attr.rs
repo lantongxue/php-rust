@@ -373,23 +373,12 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline]
-unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_follow_spec_doc_ref(
-    mut document: *const php_libxml_ref_obj,
-) -> bool {
-    return php_zend_type_core::ptr_is_present(document.is_null())
-        && (*document).class_type() as ::core::ffi::c_int
-            == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_follow_spec_intern(mut intern: *const dom_object) -> bool {
-    return php_dom_follow_spec_doc_ref((*intern).document);
-}
+use php_dom_helpers::php_dom_obj_from_obj;
+
+use php_dom_helpers::php_dom_follow_spec_doc_ref;
+
+use php_dom_helpers::php_dom_follow_spec_intern;
+
 #[no_mangle]
 pub unsafe extern "C" fn zim_DOMAttr___construct(
     mut execute_data: *mut zend_execute_data,
@@ -607,18 +596,8 @@ pub unsafe extern "C" fn dom_compare_value(
     }
     return result;
 }
-#[inline(always)]
-unsafe extern "C" fn dom_minimum_modification_nr_since_parsing(
-    mut doc_ptr: *mut php_libxml_ref_obj,
-) -> size_t {
-    return (if (*doc_ptr).class_type() as ::core::ffi::c_int
-        == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int
-    {
-        1 as ::core::ffi::c_int
-    } else {
-        2 as ::core::ffi::c_int
-    }) as size_t;
-}
+use php_dom_helpers::dom_minimum_modification_nr_since_parsing;
+
 #[inline(always)]
 unsafe extern "C" fn dom_mark_document_cache_as_modified_since_parsing(
     mut doc_ptr: *mut php_libxml_ref_obj,

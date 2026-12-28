@@ -1490,16 +1490,8 @@ pub unsafe extern "C" fn php_XML_ParserFree(mut parser: XML_Parser) {
     xmlFreeParserCtxt((*parser).parser);
     _efree(parser as *mut ::core::ffi::c_void);
 }
-#[inline(always)]
-unsafe extern "C" fn php_libxml_sanitize_parse_ctxt_options(mut ctxt: xmlParserCtxtPtr) {
-    (*ctxt).loadsubset = 0 as ::core::ffi::c_int;
-    (*ctxt).validate = 0 as ::core::ffi::c_int;
-    (*ctxt).pedantic = 0 as ::core::ffi::c_int;
-    (*ctxt).replaceEntities = 0 as ::core::ffi::c_int;
-    (*ctxt).linenumbers = 0 as ::core::ffi::c_int;
-    (*ctxt).keepBlanks = 1 as ::core::ffi::c_int;
-    (*ctxt).options = 0 as ::core::ffi::c_int;
-}
+use php_dom_helpers::php_libxml_sanitize_parse_ctxt_options;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

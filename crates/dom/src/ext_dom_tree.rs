@@ -356,33 +356,14 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::instanceof_function;
 
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_cache_tag(
-    mut cache_tag: *mut php_libxml_cache_tag,
-) {
-    (*cache_tag).modification_nr = (*cache_tag).modification_nr.wrapping_add(1);
-}
-#[inline(always)]
-unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
-    mut doc_ptr: *mut php_libxml_ref_obj,
-) {
-    if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
-        php_libxml_invalidate_cache_tag(&raw mut (*doc_ptr).cache_tag);
-    }
-}
-#[inline]
-unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
-}
-#[inline(always)]
-unsafe extern "C" fn php_dom_follow_spec_doc_ref(
-    mut document: *const php_libxml_ref_obj,
-) -> bool {
-    return php_zend_type_core::ptr_is_present(document.is_null())
-        && (*document).class_type() as ::core::ffi::c_int
-            == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
-}
+use php_dom_helpers::php_libxml_invalidate_cache_tag;
+
+use php_dom_helpers::php_libxml_invalidate_node_list_cache;
+
+use php_dom_helpers::php_dom_obj_from_obj;
+
+use php_dom_helpers::php_dom_follow_spec_doc_ref;
+
 #[no_mangle]
 pub unsafe extern "C" fn dom_parent_node_children(
     mut obj: *mut dom_object,
@@ -1419,14 +1400,8 @@ pub unsafe extern "C" fn dom_parent_node_replace_children(
         dom_insert_node_list_cleanup(node);
     };
 }
-#[inline(always)]
-unsafe extern "C" fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_node_class_entry
-    } else {
-        dom_node_class_entry
-    };
-}
+use php_dom_helpers::dom_get_node_ce;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

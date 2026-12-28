@@ -663,11 +663,8 @@ pub const HT_MIN_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
-#[inline]
-unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
-}
+use php_dom_helpers::php_dom_obj_from_obj;
+
 unsafe extern "C" fn dom_quirks_opt(
     mut options: lxb_selectors_opt_t,
     mut intern: *const dom_object,

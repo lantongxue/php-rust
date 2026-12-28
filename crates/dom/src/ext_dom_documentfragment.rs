@@ -377,11 +377,8 @@ pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
-#[inline]
-unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
-}
+use php_dom_helpers::php_dom_obj_from_obj;
+
 #[no_mangle]
 pub unsafe extern "C" fn zim_DOMDocumentFragment___construct(
     mut execute_data: *mut zend_execute_data,

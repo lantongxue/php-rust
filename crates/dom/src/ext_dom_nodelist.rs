@@ -402,11 +402,8 @@ use php_zend_helpers::zend_is_long_compatible;
 
 use php_zend_helpers::zend_dval_to_lval_safe;
 
-#[inline]
-unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
-}
+use php_dom_helpers::php_dom_obj_from_obj;
+
 #[no_mangle]
 pub unsafe extern "C" fn dom_nodelist_iter_start_first_child(
     mut nodep: xmlNodePtr,
