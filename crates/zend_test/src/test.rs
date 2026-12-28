@@ -1614,26 +1614,14 @@ use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::instanceof_function;
+
 #[inline(always)]
 unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
     loop {

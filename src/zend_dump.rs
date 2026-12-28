@@ -2980,21 +2980,10 @@ pub const ZEND_DUMP_LIVE_RANGES: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
 pub const ZEND_DUMP_LINE_NUMBERS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
-        zend_string_release_ex((*str).s as *mut zend_string, persistent);
-        (*str).s = ::core::ptr::null_mut::<zend_string>();
-    }
-    (*str).a = 0 as size_t;
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
-        *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
-            '\0' as i32 as ::core::ffi::c_char;
-    }
-}
+use php_zend_helpers::smart_str_free_ex;
+
+use php_zend_helpers::smart_str_0;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 use php_zend_helpers::zend_string_release_ex;
 

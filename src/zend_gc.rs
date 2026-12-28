@@ -3257,19 +3257,8 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
 }
 pub const OBJ_BUCKET_INVALID: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
-        zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
+use php_zend_helpers::zend_object_release;
+
 #[inline(always)]
 unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
     if (*(*execute_data).opline).opcode as ::core::ffi::c_int != ZEND_HANDLE_EXCEPTION {

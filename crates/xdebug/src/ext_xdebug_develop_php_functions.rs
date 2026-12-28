@@ -423,14 +423,8 @@ use php_zend_helpers::zval_delref_p;
 
 pub const ZEND_CALL_HAS_SYMBOL_TABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 20 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_var_dump(
     mut execute_data: *mut zend_execute_data,

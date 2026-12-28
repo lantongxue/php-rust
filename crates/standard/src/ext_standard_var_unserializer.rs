@@ -912,32 +912,12 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_string_equals_cstr;
 
 pub const HASH_NOMEM: *mut zval = -(1 as ::core::ffi::c_int) as *mut zval;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_exists(mut ht: *const HashTable, mut key: *mut zend_string) -> bool {
-    return !zend_hash_find(ht, key).is_null();
-}
+use php_zend_helpers::zend_hash_exists;
+
 use php_zend_helpers::zend_hash_num_elements;
 
-#[inline(always)]
-unsafe extern "C" fn _zend_handle_numeric_str(
-    mut key: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut idx: *mut zend_ulong,
-) -> bool {
-    let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) {
-        return false;
-    } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
-        if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return false;
-        }
-        tmp = tmp.offset(1);
-        if *tmp as ::core::ffi::c_int > '9' as i32 || (*tmp as ::core::ffi::c_int) < '0' as i32 {
-            return false;
-        }
-    }
-    return _zend_handle_numeric_str_ex(key, length, idx);
-}
+use php_zend_helpers::_zend_handle_numeric_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_fupdate_ptr(
     mut ht: *mut HashTable,
@@ -1002,14 +982,8 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
         }
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
 #[inline(always)]
 unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info

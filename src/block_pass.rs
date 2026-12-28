@@ -691,22 +691,10 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
+use php_zend_helpers::zval_ptr_dtor_str;
+
 #[inline(always)]
 unsafe extern "C" fn zend_safe_address(
     mut nmemb: size_t,

@@ -1744,25 +1744,12 @@ pub unsafe extern "C" fn OnUpdateStrNotEmpty(
     *p = new_value;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[inline(always)]
-unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
-        zend_string_release_ex((*str).s as *mut zend_string, persistent);
-        (*str).s = ::core::ptr::null_mut::<zend_string>();
-    }
-    (*str).a = 0 as size_t;
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
-    smart_str_free_ex(str, false_0 != 0);
-}
-#[inline(always)]
-unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
-        *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
-            '\0' as i32 as ::core::ffi::c_char;
-    }
-}
+use php_zend_helpers::smart_str_free_ex;
+
+use php_zend_helpers::smart_str_free;
+
+use php_zend_helpers::smart_str_0;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_CHUNK_SIZE: size_t =

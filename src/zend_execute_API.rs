@@ -1282,18 +1282,8 @@ unsafe extern "C" fn zend_active_function() -> *mut zend_function {
         return func;
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if crate::zend_type_core::object_release_destroy(
-        zend_gc_delref(&raw mut (*obj).gc),
-    ) {
-        zend_objects_store_del(obj);
-    } else if crate::zend_type_core::gc_possible_root_applies(
-        (*(obj as *mut zend_refcounted)).gc.u.type_info,
-    ) {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
+use php_zend_helpers::zend_object_release;
+
 #[inline(always)]
 unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
@@ -5123,17 +5113,8 @@ unsafe extern "C" fn zend_observer_fcall_end(
         zend_observer_fcall_end_prechecked(execute_data, return_value);
     }
 }
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::zval_dtor_candidate(
-        (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int,
-    ) && crate::zend_type_core::zval_dtor_run(
-        (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int,
-        zval_delref_p(zval_ptr),
-    ) {
-        rc_dtor_func((*zval_ptr).value.counted);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_nogc;
+
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
     if crate::zend_type_core::zval_dtor_candidate(

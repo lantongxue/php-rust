@@ -402,14 +402,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zval_delref_p;
 
-#[inline(always)]
-unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
-        && zval_delref_p(zval_ptr) == 0
-    {
-        _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
-    }
-}
+use php_zend_helpers::zval_ptr_dtor_str;
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_html_putc(mut c: ::core::ffi::c_char) {
     match crate::zend_highlight_core::html_escape(c as u8) {

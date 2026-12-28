@@ -562,18 +562,8 @@ unsafe extern "C" fn zend_vm_stack_new_page(
     (*page).prev = prev;
     return page;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
-        zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
-                << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-    {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
+use php_zend_helpers::zend_object_release;
+
 pub const ZEND_FIBER_VM_STACK_SIZE: usize = (1024 as usize)
     .wrapping_mul(::core::mem::size_of::<zval>() as usize);
 static mut zend_test_fiber_class: *mut zend_class_entry = ::core::ptr::null::<

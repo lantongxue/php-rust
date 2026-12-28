@@ -484,14 +484,8 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_release;
 
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::instanceof_function;
+
 use php_zend_helpers::zval_get_long;
 
 static mut arginfo_class_DoOperationNoCast___construct: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {

@@ -756,14 +756,8 @@ unsafe extern "C" fn zend_get_gc_buffer_use(
     *n = (*gc_buffer).cur.offset_from((*gc_buffer).start) as ::core::ffi::c_long
         as ::core::ffi::c_int;
 }
-#[inline(always)]
-unsafe extern "C" fn instanceof_function(
-    mut instance_ce: *const zend_class_entry,
-    mut ce: *const zend_class_entry,
-) -> bool {
-    return instance_ce == ce
-        || crate::zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
-}
+use php_zend_helpers::instanceof_function;
+
 #[inline(always)]
 unsafe extern "C" fn zend_vm_init_call_frame(
     mut call: *mut zend_execute_data,
@@ -898,19 +892,8 @@ unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
 unsafe extern "C" fn zend_vm_stack_free_call_frame(mut call: *mut zend_execute_data) {
     zend_vm_stack_free_call_frame_ex((*call).This.u1.type_info, call);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
-        zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(obj as *mut zend_refcounted);
-    }
-}
+use php_zend_helpers::zend_object_release;
+
 #[inline(always)]
 unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
     if (*(*execute_data).opline).opcode as ::core::ffi::c_int != ZEND_HANDLE_EXCEPTION {
