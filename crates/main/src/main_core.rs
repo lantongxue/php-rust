@@ -38,6 +38,21 @@ pub fn long_name_split(rest: &[u8]) -> (usize, bool) {
     }
 }
 
+
+/// php_safe_bcmp kernel: -1 on length mismatch, otherwise
+/// the bitwise OR of per-byte XORs (0 iff equal). The loop
+/// always scans the full length, as upstream.
+pub fn safe_bcmp(a: &[u8], b: &[u8]) -> i32 {
+    if a.len() != b.len() {
+        return -1;
+    }
+    let mut r: i32 = 0;
+    for i in 0..a.len() {
+        r |= (a[i] ^ b[i]) as i32;
+    }
+    r
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -51,5 +66,11 @@ mod tests {
         assert_eq!(long_name_split(b"version"), (7, false));
         assert_eq!(long_name_split(b"a="), (2, false));
         assert_eq!(long_name_split(b"ab=c"), (2, true));
+        assert_eq!(safe_bcmp(b"abc", b"abc"), 0);
+        assert_eq!(safe_bcmp(b"", b""), 0);
+        assert_eq!(safe_bcmp(b"abc", b"abd"), 0x63 ^ 0x64);
+        assert_eq!(safe_bcmp(b"abc", b"ab"), -1);
+        assert_eq!(safe_bcmp(b"", b"a"), -1);
+        assert_eq!(safe_bcmp(&[0, 255], &[255, 0]), 255);
     }
 }

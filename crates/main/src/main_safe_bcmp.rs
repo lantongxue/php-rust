@@ -14,19 +14,14 @@ pub unsafe extern "C" fn php_safe_bcmp(
     mut a: *const zend_string,
     mut b: *const zend_string,
 ) -> ::core::ffi::c_int {
-    let mut ua: *const ::core::ffi::c_uchar =
-        &raw const (*a).val as *const ::core::ffi::c_char as *const ::core::ffi::c_uchar;
-    let mut ub: *const ::core::ffi::c_uchar =
-        &raw const (*b).val as *const ::core::ffi::c_char as *const ::core::ffi::c_uchar;
-    let mut i: size_t = 0 as size_t;
-    let mut r: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if (*a).len != (*b).len {
-        return -(1 as ::core::ffi::c_int);
-    }
-    while i < (*a).len {
-        r |= *ua.offset(i as isize) as ::core::ffi::c_int
-            ^ *ub.offset(i as isize) as ::core::ffi::c_int;
-        i = i.wrapping_add(1);
-    }
-    return r;
+    return crate::main_core::safe_bcmp(
+        ::core::slice::from_raw_parts(
+            &raw const (*a).val as *const ::core::ffi::c_char as *const u8,
+            (*a).len,
+        ),
+        ::core::slice::from_raw_parts(
+            &raw const (*b).val as *const ::core::ffi::c_char as *const u8,
+            (*b).len,
+        ),
+    );
 }
