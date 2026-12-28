@@ -1678,14 +1678,10 @@ unsafe extern "C" fn zend_ast_is_list(mut ast: *const zend_ast) -> bool {
     return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_IS_LIST_SHIFT & 1 as ::core::ffi::c_int
         != 0;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_list(mut ast: *mut zend_ast) -> *mut zend_ast_list {
-    return ast as *mut zend_ast_list;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_zval(mut ast: *mut zend_ast) -> *mut zval {
-    return &raw mut (*(ast as *mut zend_ast_zval)).val;
-}
+use php_zend_helpers::zend_ast_get_list;
+
+use php_zend_helpers::zend_ast_get_zval;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
     let mut zv: *const zval = zend_ast_get_zval(ast);
@@ -23556,22 +23552,8 @@ use php_zend_helpers::_zend_handle_numeric_str;
 
 use php_zend_helpers::zend_symtable_update;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_find(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        return zend_hash_index_find(ht, idx);
-    } else {
-        return zend_hash_find(ht, key);
-    };
-}
+use php_zend_helpers::zend_symtable_find;
+
 use php_zend_helpers::zend_hash_add_ptr;
 
 use php_zend_helpers::zend_hash_add_mem;

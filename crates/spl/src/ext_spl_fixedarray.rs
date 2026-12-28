@@ -566,15 +566,8 @@ use php_zend_helpers::zend_call_known_instance_method;
 
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method_with_1_params(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param: *mut zval,
-) {
-    zend_call_known_instance_method(fn_0, object, retval_ptr, 1 as uint32_t, param);
-}
+use php_zend_helpers::zend_call_known_instance_method_with_1_params;
+
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -591,17 +584,8 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn gc_check_possible_root_no_ref(mut ref_0: *mut zend_refcounted) {
-    if ((*ref_0).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(ref_0);
-    }
-}
+use php_zend_helpers::gc_check_possible_root_no_ref;
+
 use php_zend_helpers::zend_dval_to_lval;
 
 use php_zend_helpers::zend_is_long_compatible;

@@ -314,14 +314,8 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[inline]
-unsafe extern "C" fn toupper(mut __c: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    return if __c >= -(128 as ::core::ffi::c_int) && __c < 256 as ::core::ffi::c_int {
-        *(*__ctype_toupper_loc()).offset(__c as isize) as ::core::ffi::c_int
-    } else {
-        __c
-    };
-}
+use php_zend_helpers::toupper;
+
 #[path = "soundex_core.rs"]
 mod soundex_core;
 

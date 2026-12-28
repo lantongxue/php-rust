@@ -680,14 +680,8 @@ use php_zend_helpers::zend_string_tolower;
 
 use php_zend_helpers::zend_print_ulong_to_buf;
 
-#[inline]
-unsafe extern "C" fn tolower(mut __c: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    return if __c >= -(128 as ::core::ffi::c_int) && __c < 256 as ::core::ffi::c_int {
-        *(*__ctype_tolower_loc()).offset(__c as isize) as ::core::ffi::c_int
-    } else {
-        __c
-    };
-}
+use php_zend_helpers::tolower;
+
 pub const PHP_OUTPUT_HANDLER_WRITE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_HANDLER_FLUSH: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_HANDLER_FINAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;

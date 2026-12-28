@@ -1221,14 +1221,10 @@ unsafe extern "C" fn zend_ast_create_ex_2(
     (*ast).attr = attr;
     return ast;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_list(mut ast: *mut zend_ast) -> *mut zend_ast_list {
-    return ast as *mut zend_ast_list;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_zval(mut ast: *mut zend_ast) -> *mut zval {
-    return &raw mut (*(ast as *mut zend_ast_zval)).val;
-}
+use php_zend_helpers::zend_ast_get_list;
+
+use php_zend_helpers::zend_ast_get_zval;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
     let mut zv: *const zval = zend_ast_get_zval(ast);

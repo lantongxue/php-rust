@@ -17686,26 +17686,8 @@ unsafe extern "C" fn register_class_SoapClient() -> *mut zend_class_entry {
     zend_string_release(property___last_response_headers_name as *mut zend_string);
     return class_entry;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_call_method_with_0_params(
-    mut object: *mut zend_object,
-    mut obj_ce: *mut zend_class_entry,
-    mut fn_proxy: *mut *mut zend_function,
-    mut function_name: *const ::core::ffi::c_char,
-    mut retval: *mut zval,
-) -> *mut zval {
-    return zend_call_method(
-        object,
-        obj_ce,
-        fn_proxy,
-        function_name,
-        strlen(function_name),
-        retval,
-        0 as uint32_t,
-        ::core::ptr::null_mut::<zval>(),
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
+use php_zend_helpers::zend_call_method_with_0_params;
+
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

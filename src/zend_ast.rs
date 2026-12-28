@@ -1032,14 +1032,10 @@ unsafe extern "C" fn zend_ast_is_list(mut ast: *const zend_ast) -> bool {
     return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_IS_LIST_SHIFT & 1 as ::core::ffi::c_int
         != 0;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_list(mut ast: *mut zend_ast) -> *mut zend_ast_list {
-    return ast as *mut zend_ast_list;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_zval(mut ast: *mut zend_ast) -> *mut zval {
-    return &raw mut (*(ast as *mut zend_ast_zval)).val;
-}
+use php_zend_helpers::zend_ast_get_list;
+
+use php_zend_helpers::zend_ast_get_zval;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
     let mut zv: *const zval = zend_ast_get_zval(ast);

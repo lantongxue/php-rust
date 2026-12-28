@@ -832,19 +832,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const HASH_FLAG_HAS_EMPTY_IND: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_has_more_elements_ex(
-    mut ht: *const HashTable,
-    mut pos: *const HashPosition,
-) -> zend_result {
-    return (if zend_hash_get_current_key_type_ex(ht, pos) as ::core::ffi::c_uint
-        == HASH_KEY_NON_EXISTENT as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        FAILURE as ::core::ffi::c_int
-    } else {
-        SUCCESS as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::zend_hash_has_more_elements_ex;
+
 use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_array_release;
@@ -898,47 +887,10 @@ use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appendc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_method_with_0_params(
-    mut object: *mut zend_object,
-    mut obj_ce: *mut zend_class_entry,
-    mut fn_proxy: *mut *mut zend_function,
-    mut function_name: *const ::core::ffi::c_char,
-    mut retval: *mut zval,
-) -> *mut zval {
-    return zend_call_method(
-        object,
-        obj_ce,
-        fn_proxy,
-        function_name,
-        strlen(function_name),
-        retval,
-        0 as uint32_t,
-        ::core::ptr::null_mut::<zval>(),
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_method_with_1_params(
-    mut object: *mut zend_object,
-    mut obj_ce: *mut zend_class_entry,
-    mut fn_proxy: *mut *mut zend_function,
-    mut function_name: *const ::core::ffi::c_char,
-    mut retval: *mut zval,
-    mut arg1: *mut zval,
-) -> *mut zval {
-    return zend_call_method(
-        object,
-        obj_ce,
-        fn_proxy,
-        function_name,
-        strlen(function_name),
-        retval,
-        1 as uint32_t,
-        arg1,
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
+use php_zend_helpers::zend_call_method_with_0_params;
+
+use php_zend_helpers::zend_call_method_with_1_params;
+
 #[inline(always)]
 unsafe extern "C" fn zend_call_method_with_2_params(
     mut object: *mut zend_object,

@@ -843,22 +843,8 @@ use php_zend_helpers::zend_string_equals;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 pub const ZEND_HASH_APPLY_KEEP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_sort(
-    mut ht: *mut HashTable,
-    mut compare_func: bucket_compare_func_t,
-    mut renumber: bool,
-) {
-    zend_hash_sort_ex(
-        ht,
-        Some(
-            zend_sort
-               ,
-        ),
-        compare_func,
-        renumber,
-    );
-}
+use php_zend_helpers::zend_hash_sort;
+
 pub const ZEND_USER_OPCODE_CONTINUE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_JMP_NOT_SET: ::core::ffi::c_int = INT_MAX - 1 as ::core::ffi::c_int;
 pub const XDEBUG_JMP_EXIT: ::core::ffi::c_int = INT_MAX - 2 as ::core::ffi::c_int;

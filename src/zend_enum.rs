@@ -795,10 +795,8 @@ unsafe extern "C" fn zend_ast_size(mut children: uint32_t) -> size_t {
         (::core::mem::size_of::<*mut zend_ast>() as size_t).wrapping_mul(children as size_t),
     );
 }
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_zval(mut ast: *mut zend_ast) -> *mut zval {
-    return &raw mut (*(ast as *mut zend_ast_zval)).val;
-}
+use php_zend_helpers::zend_ast_get_zval;
+
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]

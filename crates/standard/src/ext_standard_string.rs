@@ -1408,17 +1408,8 @@ use php_zend_helpers::_zend_handle_numeric_str;
 
 use php_zend_helpers::zend_symtable_update;
 
-#[inline(always)]
-unsafe extern "C" fn gc_check_possible_root_no_ref(mut ref_0: *mut zend_refcounted) {
-    if ((*ref_0).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(ref_0);
-    }
-}
+use php_zend_helpers::gc_check_possible_root_no_ref;
+
 #[inline(always)]
 unsafe extern "C" fn zend_memnstr(
     mut haystack: *const ::core::ffi::c_char,

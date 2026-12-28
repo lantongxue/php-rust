@@ -1113,22 +1113,8 @@ use php_zend_helpers::zend_hash_internal_pointer_reset;
 unsafe extern "C" fn zend_hash_internal_pointer_end(mut ht: *mut HashTable) {
     zend_hash_internal_pointer_end_ex(ht, &raw mut (*ht).nInternalPointer);
 }
-#[inline(always)]
-unsafe extern "C" fn zend_hash_sort(
-    mut ht: *mut HashTable,
-    mut compare_func: bucket_compare_func_t,
-    mut renumber: bool,
-) {
-    zend_hash_sort_ex(
-        ht,
-        Some(
-            zend_sort
-               ,
-        ),
-        compare_func,
-        renumber,
-    );
-}
+use php_zend_helpers::zend_hash_sort;
+
 #[inline(always)]
 unsafe extern "C" fn zend_array_sort(
     mut ht: *mut HashTable,
@@ -1179,22 +1165,8 @@ unsafe extern "C" fn zend_hash_find_ind(
 }
 use php_zend_helpers::zend_symtable_update;
 
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_find(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        return zend_hash_index_find(ht, idx);
-    } else {
-        return zend_hash_find(ht, key);
-    };
-}
+use php_zend_helpers::zend_symtable_find;
+
 #[inline(always)]
 unsafe extern "C" fn zend_symtable_exists(
     mut ht: *const HashTable,

@@ -796,19 +796,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
 pub const HASH_NOMEM: *mut zval = -(1 as ::core::ffi::c_int) as *mut zval;
 use php_zend_helpers::zend_hash_exists;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_has_more_elements_ex(
-    mut ht: *const HashTable,
-    mut pos: *const HashPosition,
-) -> zend_result {
-    return (if zend_hash_get_current_key_type_ex(ht, pos) as ::core::ffi::c_uint
-        == HASH_KEY_NON_EXISTENT as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        FAILURE as ::core::ffi::c_int
-    } else {
-        SUCCESS as ::core::ffi::c_int
-    }) as zend_result;
-}
+use php_zend_helpers::zend_hash_has_more_elements_ex;
+
 #[inline(always)]
 unsafe extern "C" fn zend_hash_move_forward(mut ht: *mut HashTable) -> zend_result {
     return zend_hash_move_forward_ex(ht, &raw mut (*ht).nInternalPointer);
@@ -823,91 +812,8 @@ use php_zend_helpers::zend_symtable_update;
 
 use php_zend_helpers::zend_hash_update_ptr;
 
-#[inline(always)]
-unsafe extern "C" fn zend_hash_update_mem(
-    mut ht: *mut HashTable,
-    mut key: *mut zend_string,
-    mut pData: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut p: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    p = if zval_gc_flags((*ht).gc.u.type_info)
-        & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-        != 0
-    {
-        __zend_malloc(size)
-    } else if false {
-        if size <= 8 as size_t {
-            _emalloc_8()
-        } else if size <= 16 as size_t {
-            _emalloc_16()
-        } else if size <= 24 as size_t {
-            _emalloc_24()
-        } else if size <= 32 as size_t {
-            _emalloc_32()
-        } else if size <= 40 as size_t {
-            _emalloc_40()
-        } else if size <= 48 as size_t {
-            _emalloc_48()
-        } else if size <= 56 as size_t {
-            _emalloc_56()
-        } else if size <= 64 as size_t {
-            _emalloc_64()
-        } else if size <= 80 as size_t {
-            _emalloc_80()
-        } else if size <= 96 as size_t {
-            _emalloc_96()
-        } else if size <= 112 as size_t {
-            _emalloc_112()
-        } else if size <= 128 as size_t {
-            _emalloc_128()
-        } else if size <= 160 as size_t {
-            _emalloc_160()
-        } else if size <= 192 as size_t {
-            _emalloc_192()
-        } else if size <= 224 as size_t {
-            _emalloc_224()
-        } else if size <= 256 as size_t {
-            _emalloc_256()
-        } else if size <= 320 as size_t {
-            _emalloc_320()
-        } else if size <= 384 as size_t {
-            _emalloc_384()
-        } else if size <= 448 as size_t {
-            _emalloc_448()
-        } else if size <= 512 as size_t {
-            _emalloc_512()
-        } else if size <= 640 as size_t {
-            _emalloc_640()
-        } else if size <= 768 as size_t {
-            _emalloc_768()
-        } else if size <= 896 as size_t {
-            _emalloc_896()
-        } else if size <= 1024 as size_t {
-            _emalloc_1024()
-        } else if size <= 1280 as size_t {
-            _emalloc_1280()
-        } else if size <= 1536 as size_t {
-            _emalloc_1536()
-        } else if size <= 1792 as size_t {
-            _emalloc_1792()
-        } else if size <= 2048 as size_t {
-            _emalloc_2048()
-        } else if size <= 2560 as size_t {
-            _emalloc_2560()
-        } else if size <= 3072 as size_t {
-            _emalloc_3072()
-        } else if size <= ZEND_MM_MAX_LARGE_SIZE {
-            _emalloc_large(size)
-        } else {
-            _emalloc_huge(size)
-        }
-    } else {
-        _emalloc(size)
-    };
-    memcpy(p, pData, size);
-    return zend_hash_update_ptr(ht, key, p);
-}
+use php_zend_helpers::zend_hash_update_mem;
+
 use php_zend_helpers::zend_hash_index_fupdate_ptr;
 
 use php_zend_helpers::zend_hash_index_update_ptr;
@@ -1115,27 +1021,8 @@ use php_zend_helpers::smart_str_appendl;
 
 use php_zend_helpers::smart_str_appendc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_method_with_1_params(
-    mut object: *mut zend_object,
-    mut obj_ce: *mut zend_class_entry,
-    mut fn_proxy: *mut *mut zend_function,
-    mut function_name: *const ::core::ffi::c_char,
-    mut retval: *mut zval,
-    mut arg1: *mut zval,
-) -> *mut zval {
-    return zend_call_method(
-        object,
-        obj_ce,
-        fn_proxy,
-        function_name,
-        strlen(function_name),
-        retval,
-        1 as uint32_t,
-        arg1,
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
+use php_zend_helpers::zend_call_method_with_1_params;
+
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_function_attribute;

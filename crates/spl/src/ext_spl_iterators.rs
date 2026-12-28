@@ -873,18 +873,8 @@ use php_zend_helpers::zend_fcc_addref;
 
 use php_zend_helpers::zend_fcc_dtor;
 
-#[inline(always)]
-unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
-    mut gc_buffer: *mut zend_get_gc_buffer,
-    mut fcc: *mut zend_fcall_info_cache,
-) {
-    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
-        zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).object as *mut zend_object);
-    }
-    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
-        zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure as *mut zend_object);
-    }
-}
+use php_zend_helpers::zend_get_gc_buffer_add_fcc;
+
 use php_zend_helpers::zend_call_known_fcc;
 
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -955,22 +945,8 @@ unsafe extern "C" fn zend_symtable_del(
         return zend_hash_del(ht, key);
     };
 }
-#[inline(always)]
-unsafe extern "C" fn zend_symtable_find(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-) -> *mut zval {
-    let mut idx: zend_ulong = 0;
-    if _zend_handle_numeric_str(
-        &raw mut (*key).val as *mut ::core::ffi::c_char,
-        (*key).len,
-        &raw mut idx,
-    ) {
-        return zend_hash_index_find(ht, idx);
-    } else {
-        return zend_hash_find(ht, key);
-    };
-}
+use php_zend_helpers::zend_symtable_find;
+
 #[inline(always)]
 unsafe extern "C" fn zend_symtable_exists(
     mut ht: *const HashTable,
@@ -1013,47 +989,10 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_method_with_0_params(
-    mut object: *mut zend_object,
-    mut obj_ce: *mut zend_class_entry,
-    mut fn_proxy: *mut *mut zend_function,
-    mut function_name: *const ::core::ffi::c_char,
-    mut retval: *mut zval,
-) -> *mut zval {
-    return zend_call_method(
-        object,
-        obj_ce,
-        fn_proxy,
-        function_name,
-        strlen(function_name),
-        retval,
-        0 as uint32_t,
-        ::core::ptr::null_mut::<zval>(),
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
-#[inline(always)]
-unsafe extern "C" fn zend_call_method_with_1_params(
-    mut object: *mut zend_object,
-    mut obj_ce: *mut zend_class_entry,
-    mut fn_proxy: *mut *mut zend_function,
-    mut function_name: *const ::core::ffi::c_char,
-    mut retval: *mut zval,
-    mut arg1: *mut zval,
-) -> *mut zval {
-    return zend_call_method(
-        object,
-        obj_ce,
-        fn_proxy,
-        function_name,
-        strlen(function_name),
-        retval,
-        1 as uint32_t,
-        arg1,
-        ::core::ptr::null_mut::<zval>(),
-    );
-}
+use php_zend_helpers::zend_call_method_with_0_params;
+
+use php_zend_helpers::zend_call_method_with_1_params;
+
 #[no_mangle]
 pub static mut spl_ce_RecursiveIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;

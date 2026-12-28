@@ -823,16 +823,8 @@ pub struct xdebug_breakpoint_entry {
 }
 use php_zend_helpers::atoi;
 
-#[inline]
-unsafe extern "C" fn atol(
-    mut __nptr: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_long {
-    return strtol(
-        __nptr,
-        NULL as *mut *mut ::core::ffi::c_char,
-        10 as ::core::ffi::c_int,
-    );
-}
+use php_zend_helpers::atol;
+
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

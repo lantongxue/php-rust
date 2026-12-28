@@ -12506,17 +12506,8 @@ use php_zend_helpers::zend_string_equals;
 
 use php_zend_helpers::gc_check_possible_root;
 
-#[inline(always)]
-unsafe extern "C" fn gc_check_possible_root_no_ref(mut ref_0: *mut zend_refcounted) {
-    if ((*ref_0).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(ref_0);
-    }
-}
+use php_zend_helpers::gc_check_possible_root_no_ref;
+
 use php_zend_helpers::zend_get_gc_buffer_add_zval;
 
 use php_zend_helpers::zend_get_gc_buffer_add_obj;
@@ -178705,18 +178696,8 @@ use php_zend_helpers::zval_ptr_dtor_str;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_hash_find_ex(
-    mut ht: *const HashTable,
-    mut key: *mut zend_string,
-    mut known_hash: bool,
-) -> *mut zval {
-    if known_hash {
-        return zend_hash_find_known_hash(ht, key);
-    } else {
-        return zend_hash_find(ht, key);
-    };
-}
+use php_zend_helpers::zend_hash_find_ex;
+
 use php_zend_helpers::zend_hash_exists;
 
 use php_zend_helpers::zend_hash_index_exists;

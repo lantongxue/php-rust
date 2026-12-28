@@ -999,14 +999,8 @@ pub const ABDAY_4: C2RustUnnamed_15 = 131075;
 pub const ABDAY_3: C2RustUnnamed_15 = 131074;
 pub const ABDAY_2: C2RustUnnamed_15 = 131073;
 pub const ABDAY_1: C2RustUnnamed_15 = 131072;
-#[inline]
-unsafe extern "C" fn tolower(mut __c: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    return if __c >= -(128 as ::core::ffi::c_int) && __c < 256 as ::core::ffi::c_int {
-        *(*__ctype_tolower_loc()).offset(__c as isize) as ::core::ffi::c_int
-    } else {
-        __c
-    };
-}
+use php_zend_helpers::tolower;
+
 pub const INT64_MIN: ::core::ffi::c_long = -(9223372036854775807 as ::core::ffi::c_long)
     - 1 as ::core::ffi::c_long;
 pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
@@ -1157,16 +1151,8 @@ use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::gc_check_possible_root;
 
-#[inline(always)]
-unsafe extern "C" fn gc_check_possible_root_no_ref(mut ref_0: *mut zend_refcounted) {
-    if ((*ref_0).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
-                << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-    {
-        gc_possible_root(ref_0);
-    }
-}
+use php_zend_helpers::gc_check_possible_root_no_ref;
+
 pub const BLOCKCONV_STRIDE: usize = ::core::mem::size_of::<__m128i>();
 #[no_mangle]
 pub static mut zend_tolower_map: [::core::ffi::c_uchar; 256] = [

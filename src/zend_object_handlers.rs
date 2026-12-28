@@ -825,15 +825,8 @@ use php_zend_helpers::zend_call_known_instance_method;
 
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
-#[inline(always)]
-unsafe extern "C" fn zend_call_known_instance_method_with_1_params(
-    mut fn_0: *mut zend_function,
-    mut object: *mut zend_object,
-    mut retval_ptr: *mut zval,
-    mut param: *mut zval,
-) {
-    zend_call_known_instance_method(fn_0, object, retval_ptr, 1 as uint32_t, param);
-}
+use php_zend_helpers::zend_call_known_instance_method_with_1_params;
+
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_parse_arg_zval_deref;
@@ -965,17 +958,8 @@ unsafe extern "C" fn _zend_hash_append_ind(
 }
 use php_zend_helpers::zval_ptr_dtor_str;
 
-#[inline(always)]
-unsafe extern "C" fn gc_check_possible_root_no_ref(mut ref_0: *mut zend_refcounted) {
-    if ((*ref_0).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(ref_0);
-    }
-}
+use php_zend_helpers::gc_check_possible_root_no_ref;
+
 pub const ZEND_WRONG_PROPERTY_OFFSET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_HOOKED_PROPERTY_OFFSET: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IN_GET: ::core::ffi::c_int = ZEND_GUARD_PROPERTY_GET;

@@ -989,10 +989,8 @@ pub const ZEND_COMPILE_IGNORE_OTHER_FILES: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 13 as ::core::ffi::c_int;
 pub const ZEND_COMPILE_PRELOAD: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 15 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_zval(mut ast: *mut zend_ast) -> *mut zval {
-    return &raw mut (*(ast as *mut zend_ast_zval)).val;
-}
+use php_zend_helpers::zend_ast_get_zval;
+
 #[inline(always)]
 unsafe extern "C" fn zend_ast_get_str(mut ast: *mut zend_ast) -> *mut zend_string {
     let mut zv: *const zval = zend_ast_get_zval(ast);

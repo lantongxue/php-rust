@@ -1166,10 +1166,8 @@ use php_zend_helpers::zend_object_is_lazy;
 
 use php_zend_helpers::zend_lazy_object_must_init;
 
-#[inline(always)]
-unsafe extern "C" fn zend_ast_get_list(mut ast: *mut zend_ast) -> *mut zend_ast_list {
-    return ast as *mut zend_ast_list;
-}
+use php_zend_helpers::zend_ast_get_list;
+
 pub const MODULE_PERSISTENT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MODULE_TEMPORARY: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const MODULE_DEP_REQUIRED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -1422,17 +1420,8 @@ use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::gc_check_possible_root;
 
-#[inline(always)]
-unsafe extern "C" fn gc_check_possible_root_no_ref(mut ref_0: *mut zend_refcounted) {
-    if ((*ref_0).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t)
-    {
-        gc_possible_root(ref_0);
-    }
-}
+use php_zend_helpers::gc_check_possible_root_no_ref;
+
 #[no_mangle]
 pub static mut module_registry: HashTable = _zend_array {
     gc: _zend_refcounted_h {
