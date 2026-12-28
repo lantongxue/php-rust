@@ -758,7 +758,7 @@ pub unsafe extern "C" fn zm_info_dl(mut zend_module: *mut zend_module_entry) {
     );
 }
 pub const PHP_DL_SUPPORT_STATUS: [::core::ffi::c_char; 8] =
-    unsafe { ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"enabled\0") };
+    { const __S: &[u8; 8] = b"enabled\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

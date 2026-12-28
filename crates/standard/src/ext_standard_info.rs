@@ -2272,7 +2272,7 @@ pub const PHP_CREDITS_FULLPAGE: ::core::ffi::c_int =
 pub const PHP_CREDITS_ALL: ::core::ffi::c_uint = 0xffffffff as ::core::ffi::c_uint;
 pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::c_int;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
-    unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.14-dev\0") };
+    { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_BUILD_SYSTEM: [::core::ffi::c_char; 118] = unsafe {
     ::core::mem::transmute::<
         [u8; 118],
@@ -2298,11 +2298,7 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const CONFIGURE_COMMAND: [::core::ffi::c_char; 204] = unsafe {
-    ::core::mem::transmute::<[u8; 204], [::core::ffi::c_char; 204]>(
-        *b" './configure'  '--disable-all' '--enable-cli' '--without-pear' '--enable-ctype' '--with-mysqli=mysqlnd' '--enable-pdo' '--with-pdo-mysql=mysqlnd' '--with-pdo-sqlite' '--with-sqlite3' '--enable-mbstring'\0",
-    )
-};
+pub const CONFIGURE_COMMAND: [::core::ffi::c_char; 204] = { const __S: &[u8; 204] = b" './configure'  '--disable-all' '--enable-cli' '--without-pear' '--enable-ctype' '--with-mysqli=mysqlnd' '--enable-pdo' '--with-pdo-mysql=mysqlnd' '--with-pdo-sqlite' '--with-sqlite3' '--enable-mbstring'\0"; let mut __a = [0 as ::core::ffi::c_char; 204]; let mut __i = 0usize; while __i < 204 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_CONFIG_FILE_PATH: [::core::ffi::c_char; 15] =
-    unsafe { ::core::mem::transmute::<[u8; 15], [::core::ffi::c_char; 15]>(*b"/usr/local/lib\0") };
+    { const __S: &[u8; 15] = b"/usr/local/lib\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

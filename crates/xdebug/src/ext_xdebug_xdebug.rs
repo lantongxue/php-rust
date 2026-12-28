@@ -2414,15 +2414,9 @@ pub const XDEBUG_MODE_OFF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_CONTROL_SOCKET_OFF: ::core::ffi::c_int = 1;
 pub const XDEBUG_CONTROL_SOCKET_DEFAULT: ::core::ffi::c_int = 2;
 pub const XDEBUG_CONTROL_SOCKET_TIME: ::core::ffi::c_int = 3;
-pub const XDEBUG_NAME: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"Xdebug\0")
-};
-pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"3.5.4-dev\0")
-};
-pub const XDEBUG_AUTHOR: [::core::ffi::c_char; 15] = unsafe {
-    ::core::mem::transmute::<[u8; 15], [::core::ffi::c_char; 15]>(*b"Derick Rethans\0")
-};
+pub const XDEBUG_NAME: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"Xdebug\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"3.5.4-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XDEBUG_AUTHOR: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"Derick Rethans\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_COPYRIGHT_SHORT: [::core::ffi::c_char; 24] = unsafe {
     ::core::mem::transmute::<
         [u8; 24],
@@ -2616,9 +2610,7 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     ini_entries = [
         _zend_ini_entry_def {

@@ -712,12 +712,8 @@ pub const XFUNC_REQUIRE_ONCE: ::core::ffi::c_int = 20;
 pub const XFUNC_MAIN: ::core::ffi::c_int = 21;
 pub const XFUNC_FIBER: ::core::ffi::c_int = 22;
 pub const XFUNC_ZEND_PASS: ::core::ffi::c_int = 32;
-pub const XDEBUG_RETURN_VALUE_VAR_NAME: [::core::ffi::c_char; 15] = unsafe {
-    ::core::mem::transmute::<[u8; 15], [::core::ffi::c_char; 15]>(*b"__RETURN_VALUE\0")
-};
-pub const XDEBUG_EXCEPTION_VALUE_VAR_NAME: [::core::ffi::c_char; 12] = unsafe {
-    ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"__EXCEPTION\0")
-};
+pub const XDEBUG_RETURN_VALUE_VAR_NAME: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"__RETURN_VALUE\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const XDEBUG_EXCEPTION_VALUE_VAR_NAME: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"__EXCEPTION\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_VAR_OBJDEBUG_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO: ::core::ffi::c_int = 0x1
     as ::core::ffi::c_int;

@@ -672,15 +672,9 @@ use php_zend_helpers::socket_from_obj;
 pub const MAX_USER_BUFF_SIZE: size_t = (100 as ::core::ffi::c_int
     * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
 pub const DEFAULT_BUFF_SIZE: ::core::ffi::c_int = 8192 as ::core::ffi::c_int;
-pub const KEY_FILL_SOCKADDR: [::core::ffi::c_char; 14] = unsafe {
-    ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"fill_sockaddr\0")
-};
-pub const KEY_RECVMSG_RET: [::core::ffi::c_char; 12] = unsafe {
-    ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"recvmsg_ret\0")
-};
-pub const KEY_CMSG_LEN: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"cmsg_len\0")
-};
+pub const KEY_FILL_SOCKADDR: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"fill_sockaddr\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const KEY_RECVMSG_RET: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"recvmsg_ret\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const KEY_CMSG_LEN: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"cmsg_len\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub static mut empty_key_value_list: [key_value; 1] = [
     key_value {

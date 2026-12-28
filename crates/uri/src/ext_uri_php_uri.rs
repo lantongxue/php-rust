@@ -767,9 +767,9 @@ unsafe extern "C" fn php_uri_object_from_obj(mut object: *mut zend_object) -> *m
         as *mut php_uri_object;
 }
 pub const PHP_URI_PARSER_PHP_PARSE_URL: [::core::ffi::c_char; 10] =
-    unsafe { ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"parse_url\0") };
+    { const __S: &[u8; 10] = b"parse_url\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_URI_SERIALIZE_URI_FIELD_NAME: [::core::ffi::c_char; 4] =
-    unsafe { ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"uri\0") };
+    { const __S: &[u8; 4] = b"uri\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_parameter_attribute;
@@ -5636,7 +5636,7 @@ unsafe extern "C" fn register_class_Uri_WhatWg_Url() -> *mut zend_class_entry {
     return class_entry;
 }
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
-    unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.14-dev\0") };
+    { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -1397,7 +1397,7 @@ pub const ZEND_BIND_REF: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_BIND_IMPLICIT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_BIND_EXPLICIT: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const ZEND_INVOKE_FUNC_NAME: [::core::ffi::c_char; 9] =
-    unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"__invoke\0") };
+    { const __S: &[u8; 9] = b"__invoke\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::zend_ast_get_zval;
 
 use php_zend_helpers::zend_ast_get_str;
@@ -27691,7 +27691,7 @@ pub const MAY_BE_ANY: ::core::ffi::c_int = MAY_BE_NULL
 pub const MAY_BE_CALLABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_CALLABLE;
 pub const MAY_BE_STATIC: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_STATIC;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
-    unsafe { ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.14-dev\0") };
+    { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     class_ReflectionConstant_methods = [
         _zend_function_entry {

@@ -341,9 +341,7 @@ use php_zend_helpers::zend_string_release;
 pub const XFUNC_EVAL: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const XDEBUG_USER_DEFINED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
-pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"3.5.4-dev\0")
-};
+pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"3.5.4-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_computerized_init(
     mut fname: *mut ::core::ffi::c_char,

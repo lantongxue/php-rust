@@ -448,9 +448,7 @@ pub const XDEBUG_CONTROL_SOCKET_OFF: ::core::ffi::c_int = 1;
 pub const XDEBUG_CONTROL_SOCKET_DEFAULT: ::core::ffi::c_int = 2;
 pub const XDEBUG_CONTROL_SOCKET_TIME: ::core::ffi::c_int = 3;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
-pub const XDEBUG_NAME: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"Xdebug\0")
-};
+pub const XDEBUG_NAME: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"Xdebug\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut xdebug_error_codes: [xdebug_error_entry; 24] = [
     xdebug_error_entry {
         code: 0 as ::core::ffi::c_int,

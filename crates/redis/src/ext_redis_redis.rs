@@ -2231,9 +2231,7 @@ unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
     }
 }
 
-pub const PHP_REDIS_VERSION: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"6.3.0RC1\0")
-};
+pub const PHP_REDIS_VERSION: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"6.3.0RC1\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub static mut redis_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
@@ -12295,9 +12293,7 @@ unsafe extern "C" fn redis_sock_write_cmd(
 ) -> ::core::ffi::c_int {
     return redis_sock_write(redis_sock, redis_cmd_str(cmd), redis_cmd_len(cmd));
 }
-pub const PHP_REDIS_SENTINEL_VERSION: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"1.0\0")
-};
+pub const PHP_REDIS_SENTINEL_VERSION: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"1.0\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut arginfo_class_Redis___construct: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {

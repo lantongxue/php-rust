@@ -433,9 +433,7 @@ pub unsafe extern "C" fn make_digest_ex(
     mut digest: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
-    static mut hexits: [::core::ffi::c_char; 17] = unsafe {
-        ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"0123456789abcdef\0")
-    };
+    static mut hexits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut i: size_t = 0 as size_t;
     while i < len {
         *md5str.offset(i.wrapping_mul(2 as size_t) as isize) =

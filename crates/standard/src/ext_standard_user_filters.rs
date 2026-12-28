@@ -776,12 +776,8 @@ pub const PHP_STREAM_FLAG_NO_FCLOSE: ::core::ffi::c_int = 0x80 as ::core::ffi::c
 use php_zend_helpers::php_stream_zend_parse_arg_into_stream;
 
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const PHP_STREAM_BRIGADE_RES_NAME: [::core::ffi::c_char; 26] = unsafe {
-    ::core::mem::transmute::<[u8; 26], [::core::ffi::c_char; 26]>(*b"userfilter.bucket brigade\0")
-};
-pub const PHP_STREAM_BUCKET_RES_NAME: [::core::ffi::c_char; 18] = unsafe {
-    ::core::mem::transmute::<[u8; 18], [::core::ffi::c_char; 18]>(*b"userfilter.bucket\0")
-};
+pub const PHP_STREAM_BRIGADE_RES_NAME: [::core::ffi::c_char; 26] = { const __S: &[u8; 26] = b"userfilter.bucket brigade\0"; let mut __a = [0 as ::core::ffi::c_char; 26]; let mut __i = 0usize; while __i < 26 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const PHP_STREAM_BUCKET_RES_NAME: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"userfilter.bucket\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut le_bucket_brigade: ::core::ffi::c_int = 0;
 static mut le_bucket: ::core::ffi::c_int = 0;
 #[no_mangle]

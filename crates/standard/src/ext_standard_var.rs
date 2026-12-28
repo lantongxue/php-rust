@@ -4879,17 +4879,9 @@ pub unsafe extern "C" fn zm_startup_var(
     );
     return SUCCESS;
 }
-pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = unsafe {
-    ::core::mem::transmute::<[u8; 23], [::core::ffi::c_char; 23]>(*b"__PHP_Incomplete_Class\0")
-};
-pub const MAGIC_MEMBER_SERIALIZED: [::core::ffi::c_char; 34] = unsafe {
-    ::core::mem::transmute::<[u8; 34], [::core::ffi::c_char; 34]>(
-        *b"__PHP_Incomplete_Class_Serialized\0",
-    )
-};
-pub const MAGIC_MEMBER_ENUM_CASE: [::core::ffi::c_char; 27] = unsafe {
-    ::core::mem::transmute::<[u8; 27], [::core::ffi::c_char; 27]>(*b"__PHP_Incomplete_Enum_Case\0")
-};
+pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"__PHP_Incomplete_Class\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const MAGIC_MEMBER_SERIALIZED: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"__PHP_Incomplete_Class_Serialized\0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const MAGIC_MEMBER_ENUM_CASE: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"__PHP_Incomplete_Enum_Case\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;

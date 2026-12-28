@@ -492,16 +492,8 @@ use php_zend_helpers::zval_get_tmp_string;
 use php_zend_helpers::zend_tmp_string_release;
 
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut rot13_from: [::core::ffi::c_char; 53] = unsafe {
-    ::core::mem::transmute::<[u8; 53], [::core::ffi::c_char; 53]>(
-        *b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0",
-    )
-};
-static mut rot13_to: [::core::ffi::c_char; 53] = unsafe {
-    ::core::mem::transmute::<[u8; 53], [::core::ffi::c_char; 53]>(
-        *b"nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM\0",
-    )
-};
+static mut rot13_from: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mut rot13_to: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn strfilter_rot13_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
@@ -558,12 +550,8 @@ static mut strfilter_rot13_factory: php_stream_filter_factory = unsafe {
         ),
     }
 };
-static mut lowercase: [::core::ffi::c_char; 27] = unsafe {
-    ::core::mem::transmute::<[u8; 27], [::core::ffi::c_char; 27]>(*b"abcdefghijklmnopqrstuvwxyz\0")
-};
-static mut uppercase: [::core::ffi::c_char; 27] = unsafe {
-    ::core::mem::transmute::<[u8; 27], [::core::ffi::c_char; 27]>(*b"ABCDEFGHIJKLMNOPQRSTUVWXYZ\0")
-};
+static mut lowercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"abcdefghijklmnopqrstuvwxyz\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mut uppercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn strfilter_toupper_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,

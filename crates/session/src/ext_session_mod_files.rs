@@ -209,9 +209,7 @@ pub const PHP_DIR_SEPARATOR: ::core::ffi::c_int = '/' as i32;
 pub const F_SETFD: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const FD_CLOEXEC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LOCK_EX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const FILE_PREFIX: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"sess_\0")
-};
+pub const FILE_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"sess_\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub static mut ps_mod_files: ps_module = unsafe {
     ps_module_struct {

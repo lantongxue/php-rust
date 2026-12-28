@@ -1078,9 +1078,7 @@ pub unsafe extern "C" fn xdebug_profiler_function_begin(
         as ::core::ffi::c_long;
 }
 pub const TMP_KEY_BUFFER_LEN: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
-pub const TMP_KEY_PREFIX: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"php::\0")
-};
+pub const TMP_KEY_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"php::\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const TMP_KEY_PREFIX_LEN: usize = (::core::mem::size_of::<[::core::ffi::c_char; 6]>()
     as usize)
     .wrapping_sub(1 as usize);
@@ -1407,9 +1405,7 @@ pub unsafe extern "C" fn zif_xdebug_get_profiler_filename(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"3.5.4-dev\0")
-};
+pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"3.5.4-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XLOG_CHAN_PROFILE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const XDEBUG_SHOW_FNAME_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

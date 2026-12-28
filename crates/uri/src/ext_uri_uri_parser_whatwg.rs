@@ -766,9 +766,7 @@ use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::zval_ptr_dtor_str;
 
-pub const PHP_URI_PARSER_WHATWG: [::core::ffi::c_char; 15] = unsafe {
-    ::core::mem::transmute::<[u8; 15], [::core::ffi::c_char; 15]>(*b"Uri\\WhatWg\\Url\0")
-};
+pub const PHP_URI_PARSER_WHATWG: [::core::ffi::c_char; 15] = { const __S: &[u8; 15] = b"Uri\\WhatWg\\Url\0"; let mut __a = [0 as ::core::ffi::c_char; 15]; let mut __i = 0usize; while __i < 15 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
 unsafe extern "C" fn lexbor_array_obj_length(mut array: *mut lexbor_array_obj_t) -> size_t {
     return (*array).length;

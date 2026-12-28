@@ -220,9 +220,7 @@ pub unsafe extern "C" fn _crypt_extended_init_r() {
         _ => {}
     };
 }
-pub const MD5_MAGIC: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"$1$\0")
-};
+pub const MD5_MAGIC: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"$1$\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MD5_MAGIC_LEN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 static mut itoa64: [::core::ffi::c_uchar; 65] = unsafe {
     ::core::mem::transmute::<

@@ -8376,9 +8376,7 @@ unsafe extern "C" fn cluster_swap_seeds(
     *za = *zb;
     *zb = tmp;
 }
-pub const SLOT_CACHE_PREFIX: [::core::ffi::c_char; 16] = unsafe {
-    ::core::mem::transmute::<[u8; 16], [::core::ffi::c_char; 16]>(*b"phpredis_slots:\0")
-};
+pub const SLOT_CACHE_PREFIX: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"phpredis_slots:\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn cluster_hash_seeds(
     mut seeds: *mut *mut zend_string,

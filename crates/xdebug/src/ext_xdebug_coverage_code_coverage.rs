@@ -3434,9 +3434,7 @@ pub unsafe extern "C" fn xdebug_coverage_post_deactivate() {
         >();
     }
 }
-pub const XDEBUG_NAME: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"Xdebug\0")
-};
+pub const XDEBUG_NAME: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"Xdebug\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_FILTER_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_FILTER_CODE_COVERAGE: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

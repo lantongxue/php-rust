@@ -679,11 +679,7 @@ pub static mut browscap_globals: zend_browscap_globals = _zend_browscap_globals 
         filename: [0; 4096],
     },
 };
-pub const DEFAULT_SECTION_NAME: [::core::ffi::c_char; 36] = unsafe {
-    ::core::mem::transmute::<[u8; 36], [::core::ffi::c_char; 36]>(
-        *b"Default Browser Capability Settings\0",
-    )
-};
+pub const DEFAULT_SECTION_NAME: [::core::ffi::c_char; 36] = { const __S: &[u8; 36] = b"Default Browser Capability Settings\0"; let mut __a = [0 as ::core::ffi::c_char; 36]; let mut __i = 0usize; while __i < 36 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn browscap_entry_dtor(mut zvalue: *mut zval) {
     let mut entry: *mut browscap_entry = (*zvalue).value.ptr as *mut browscap_entry;
     zend_string_release_ex(

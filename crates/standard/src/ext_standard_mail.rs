@@ -568,7 +568,7 @@ use php_zend_helpers::zend_parse_arg_path;
 use php_zend_helpers::zend_parse_arg_array_ht_or_str;
 
 pub const PHP_EOL: [::core::ffi::c_char; 2] =
-    unsafe { ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"\n\0") };
+    { const __S: &[u8; 2] = b"\n\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::zend_string_free;
 
 use php_zend_helpers::zend_string_release_ex;

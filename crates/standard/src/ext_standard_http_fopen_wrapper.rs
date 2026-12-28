@@ -3113,9 +3113,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
     }
     return stream;
 }
-pub const _UA_HEADER: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"User-Agent: %s\r\n\0")
-};
+pub const _UA_HEADER: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"User-Agent: %s\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn php_stream_url_wrap_http(
     mut wrapper: *mut php_stream_wrapper,

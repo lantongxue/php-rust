@@ -1442,7 +1442,7 @@ pub unsafe extern "C" fn zif_flock(
     php_flock_common(stream, operation, 2 as uint32_t, wouldblock, return_value);
 }
 pub const PHP_META_UNSAFE: [::core::ffi::c_char; 13] =
-    unsafe { ::core::mem::transmute::<[u8; 13], [::core::ffi::c_char; 13]>(*b".\\+*?[^]$() \0") };
+    { const __S: &[u8; 13] = b".\\+*?[^]$() \0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn zif_get_meta_tags(
     mut execute_data: *mut zend_execute_data,
@@ -8920,7 +8920,7 @@ pub unsafe extern "C" fn zif_realpath(
     };
 }
 pub const PHP_META_HTML401_CHARS: [::core::ffi::c_char; 5] =
-    unsafe { ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"-_.:\0") };
+    { const __S: &[u8; 5] = b"-_.:\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn php_next_meta_token(
     mut md: *mut php_meta_tags_data,

@@ -283,9 +283,7 @@ unsafe extern "C" fn zend_enum_fetch_case_value(
     return (&raw mut (*zobj).properties_table as *mut zval)
         .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
 }
-pub const XDEBUG_INT_FMT: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"%lld\0")
-};
+pub const XDEBUG_INT_FMT: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"%lld\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO: ::core::ffi::c_int = 0x1
     as ::core::ffi::c_int;
 pub const XDEBUG_VAR_ATTR_TEXT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

@@ -4308,12 +4308,8 @@ unsafe extern "C" fn last_modified() {
         );
     }
 }
-pub const LAST_MODIFIED: [::core::ffi::c_char; 16] = unsafe {
-    ::core::mem::transmute::<[u8; 16], [::core::ffi::c_char; 16]>(*b"Last-Modified: \0")
-};
-pub const EXPIRES: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"Expires: \0")
-};
+pub const LAST_MODIFIED: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"Last-Modified: \0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const EXPIRES: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Expires: \0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn _php_cache_limiter_public() {
     let mut buf: [::core::ffi::c_char; 513] = [0; 513];
     let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
@@ -9997,30 +9993,14 @@ use php_zend_helpers::smart_str_append;
 
 use php_zend_helpers::smart_str_appendc;
 
-pub const COOKIE_EXPIRES: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"; expires=\0")
-};
-pub const COOKIE_MAX_AGE: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"; Max-Age=\0")
-};
-pub const COOKIE_DOMAIN: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"; domain=\0")
-};
-pub const COOKIE_PATH: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"; path=\0")
-};
-pub const COOKIE_SECURE: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"; secure\0")
-};
-pub const COOKIE_HTTPONLY: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"; HttpOnly\0")
-};
-pub const COOKIE_SAMESITE: [::core::ffi::c_char; 12] = unsafe {
-    ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"; SameSite=\0")
-};
-pub const COOKIE_PARTITIONED: [::core::ffi::c_char; 14] = unsafe {
-    ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"; Partitioned\0")
-};
+pub const COOKIE_EXPIRES: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"; expires=\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const COOKIE_MAX_AGE: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"; Max-Age=\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const COOKIE_DOMAIN: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"; domain=\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const COOKIE_PATH: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"; path=\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const COOKIE_SECURE: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"; secure\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const COOKIE_HTTPONLY: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"; HttpOnly\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const COOKIE_SAMESITE: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"; SameSite=\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const COOKIE_PARTITIONED: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"; Partitioned\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
@@ -10047,9 +10027,7 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

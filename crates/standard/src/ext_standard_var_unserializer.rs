@@ -4861,14 +4861,8 @@ unsafe extern "C" fn php_var_unserialize_internal(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub const MAGIC_MEMBER_SERIALIZED: [::core::ffi::c_char; 34] = unsafe {
-    ::core::mem::transmute::<[u8; 34], [::core::ffi::c_char; 34]>(
-        *b"__PHP_Incomplete_Class_Serialized\0",
-    )
-};
-pub const MAGIC_MEMBER_ENUM_CASE: [::core::ffi::c_char; 27] = unsafe {
-    ::core::mem::transmute::<[u8; 27], [::core::ffi::c_char; 27]>(*b"__PHP_Incomplete_Enum_Case\0")
-};
+pub const MAGIC_MEMBER_SERIALIZED: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"__PHP_Incomplete_Class_Serialized\0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const MAGIC_MEMBER_ENUM_CASE: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"__PHP_Incomplete_Enum_Case\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

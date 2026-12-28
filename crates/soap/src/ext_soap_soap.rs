@@ -1473,9 +1473,7 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<
     .wrapping_sub(1 as ::core::ffi::c_ulong)
     .wrapping_div(::core::mem::size_of::<zval>() as ::core::ffi::c_ulong)
     as ::core::ffi::c_int;
-pub const ZEND_CALL_FUNC_NAME: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"__call\0")
-};
+pub const ZEND_CALL_FUNC_NAME: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"__call\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MODULE_DEP_REQUIRED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -13832,63 +13830,49 @@ pub const SOAP_1_1_ENV_NAMESPACE: [::core::ffi::c_char; 42] = unsafe {
         [::core::ffi::c_char; 42],
     >(*b"http://schemas.xmlsoap.org/soap/envelope/\0")
 };
-pub const SOAP_1_1_ENV_NS_PREFIX: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"SOAP-ENV\0")
-};
+pub const SOAP_1_1_ENV_NS_PREFIX: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"SOAP-ENV\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SOAP_1_2_ENV_NAMESPACE: [::core::ffi::c_char; 40] = unsafe {
     ::core::mem::transmute::<
         [u8; 40],
         [::core::ffi::c_char; 40],
     >(*b"http://www.w3.org/2003/05/soap-envelope\0")
 };
-pub const SOAP_1_2_ENV_NS_PREFIX: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"env\0")
-};
+pub const SOAP_1_2_ENV_NS_PREFIX: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"env\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SOAP_1_1_ENC_NAMESPACE: [::core::ffi::c_char; 42] = unsafe {
     ::core::mem::transmute::<
         [u8; 42],
         [::core::ffi::c_char; 42],
     >(*b"http://schemas.xmlsoap.org/soap/encoding/\0")
 };
-pub const SOAP_1_1_ENC_NS_PREFIX: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"SOAP-ENC\0")
-};
+pub const SOAP_1_1_ENC_NS_PREFIX: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"SOAP-ENC\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SOAP_1_2_ENC_NAMESPACE: [::core::ffi::c_char; 40] = unsafe {
     ::core::mem::transmute::<
         [u8; 40],
         [::core::ffi::c_char; 40],
     >(*b"http://www.w3.org/2003/05/soap-encoding\0")
 };
-pub const SOAP_1_2_ENC_NS_PREFIX: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"enc\0")
-};
+pub const SOAP_1_2_ENC_NS_PREFIX: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"enc\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NAMESPACE: [::core::ffi::c_char; 33] = unsafe {
     ::core::mem::transmute::<
         [u8; 33],
         [::core::ffi::c_char; 33],
     >(*b"http://www.w3.org/2001/XMLSchema\0")
 };
-pub const XSD_NS_PREFIX: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"xsd\0")
-};
+pub const XSD_NS_PREFIX: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"xsd\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSI_NAMESPACE: [::core::ffi::c_char; 42] = unsafe {
     ::core::mem::transmute::<
         [u8; 42],
         [::core::ffi::c_char; 42],
     >(*b"http://www.w3.org/2001/XMLSchema-instance\0")
 };
-pub const XSI_NS_PREFIX: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"xsi\0")
-};
+pub const XSI_NS_PREFIX: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"xsi\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XML_NAMESPACE: [::core::ffi::c_char; 37] = unsafe {
     ::core::mem::transmute::<
         [u8; 37],
         [::core::ffi::c_char; 37],
     >(*b"http://www.w3.org/XML/1998/namespace\0")
 };
-pub const XML_NS_PREFIX: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"xml\0")
-};
+pub const XML_NS_PREFIX: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"xml\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SOAP_ENC_ARRAY: ::core::ffi::c_int = 300 as ::core::ffi::c_int;
 pub const RPC_SOAP12_NAMESPACE: [::core::ffi::c_char; 35] = unsafe {
     ::core::mem::transmute::<
@@ -13896,9 +13880,7 @@ pub const RPC_SOAP12_NAMESPACE: [::core::ffi::c_char; 35] = unsafe {
         [::core::ffi::c_char; 35],
     >(*b"http://www.w3.org/2003/05/soap-rpc\0")
 };
-pub const RPC_SOAP12_NS_PREFIX: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"rpc\0")
-};
+pub const RPC_SOAP12_NS_PREFIX: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"rpc\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const UNKNOWN_TYPE: ::core::ffi::c_int = 999998 as ::core::ffi::c_int;
 pub const END_KNOWN_TYPES: ::core::ffi::c_int = 999999 as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
@@ -17704,9 +17686,7 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
-};
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe extern "C" fn run_static_initializers() {
     class_SoapHeader_methods = [
         _zend_function_entry {

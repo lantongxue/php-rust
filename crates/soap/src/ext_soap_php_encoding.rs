@@ -979,9 +979,7 @@ pub const XSD_1999_NAMESPACE: [::core::ffi::c_char; 33] = unsafe {
     >(*b"http://www.w3.org/1999/XMLSchema\0")
 };
 pub const XSD_1999_TIMEINSTANT: ::core::ffi::c_int = 401 as ::core::ffi::c_int;
-pub const XSD_1999_TIMEINSTANT_STRING: [::core::ffi::c_char; 12] = unsafe {
-    ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"timeInstant\0")
-};
+pub const XSD_1999_TIMEINSTANT_STRING: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"timeInstant\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SOAP_1_1_ENC_NAMESPACE: [::core::ffi::c_char; 42] = unsafe {
     ::core::mem::transmute::<
         [u8; 42],
@@ -1013,129 +1011,67 @@ pub const XML_NAMESPACE: [::core::ffi::c_char; 37] = unsafe {
     >(*b"http://www.w3.org/XML/1998/namespace\0")
 };
 pub const XSD_STRING: ::core::ffi::c_int = 101 as ::core::ffi::c_int;
-pub const XSD_STRING_STRING: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"string\0")
-};
+pub const XSD_STRING_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"string\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_BOOLEAN: ::core::ffi::c_int = 102 as ::core::ffi::c_int;
-pub const XSD_BOOLEAN_STRING: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"boolean\0")
-};
+pub const XSD_BOOLEAN_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"boolean\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_DECIMAL: ::core::ffi::c_int = 103 as ::core::ffi::c_int;
-pub const XSD_DECIMAL_STRING: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"decimal\0")
-};
+pub const XSD_DECIMAL_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"decimal\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_FLOAT: ::core::ffi::c_int = 104 as ::core::ffi::c_int;
-pub const XSD_FLOAT_STRING: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"float\0")
-};
+pub const XSD_FLOAT_STRING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"float\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_DOUBLE: ::core::ffi::c_int = 105 as ::core::ffi::c_int;
-pub const XSD_DOUBLE_STRING: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"double\0")
-};
+pub const XSD_DOUBLE_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"double\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_DURATION: ::core::ffi::c_int = 106 as ::core::ffi::c_int;
-pub const XSD_DURATION_STRING: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"duration\0")
-};
+pub const XSD_DURATION_STRING: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"duration\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_DATETIME: ::core::ffi::c_int = 107 as ::core::ffi::c_int;
-pub const XSD_DATETIME_STRING: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"dateTime\0")
-};
+pub const XSD_DATETIME_STRING: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"dateTime\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_TIME: ::core::ffi::c_int = 108 as ::core::ffi::c_int;
-pub const XSD_TIME_STRING: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"time\0")
-};
+pub const XSD_TIME_STRING: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"time\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_DATE: ::core::ffi::c_int = 109 as ::core::ffi::c_int;
-pub const XSD_DATE_STRING: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"date\0")
-};
+pub const XSD_DATE_STRING: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"date\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_GYEARMONTH: ::core::ffi::c_int = 110 as ::core::ffi::c_int;
-pub const XSD_GYEARMONTH_STRING: [::core::ffi::c_char; 11] = unsafe {
-    ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"gYearMonth\0")
-};
+pub const XSD_GYEARMONTH_STRING: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"gYearMonth\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_GYEAR: ::core::ffi::c_int = 111 as ::core::ffi::c_int;
-pub const XSD_GYEAR_STRING: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"gYear\0")
-};
+pub const XSD_GYEAR_STRING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"gYear\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_GMONTHDAY: ::core::ffi::c_int = 112 as ::core::ffi::c_int;
-pub const XSD_GMONTHDAY_STRING: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"gMonthDay\0")
-};
+pub const XSD_GMONTHDAY_STRING: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"gMonthDay\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_GDAY: ::core::ffi::c_int = 113 as ::core::ffi::c_int;
-pub const XSD_GDAY_STRING: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"gDay\0")
-};
+pub const XSD_GDAY_STRING: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"gDay\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_GMONTH: ::core::ffi::c_int = 114 as ::core::ffi::c_int;
-pub const XSD_GMONTH_STRING: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"gMonth\0")
-};
+pub const XSD_GMONTH_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"gMonth\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_HEXBINARY: ::core::ffi::c_int = 115 as ::core::ffi::c_int;
-pub const XSD_HEXBINARY_STRING: [::core::ffi::c_char; 10] = unsafe {
-    ::core::mem::transmute::<[u8; 10], [::core::ffi::c_char; 10]>(*b"hexBinary\0")
-};
+pub const XSD_HEXBINARY_STRING: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"hexBinary\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_BASE64BINARY: ::core::ffi::c_int = 116 as ::core::ffi::c_int;
-pub const XSD_BASE64BINARY_STRING: [::core::ffi::c_char; 13] = unsafe {
-    ::core::mem::transmute::<[u8; 13], [::core::ffi::c_char; 13]>(*b"base64Binary\0")
-};
+pub const XSD_BASE64BINARY_STRING: [::core::ffi::c_char; 13] = { const __S: &[u8; 13] = b"base64Binary\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ANYURI: ::core::ffi::c_int = 117 as ::core::ffi::c_int;
-pub const XSD_ANYURI_STRING: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"anyURI\0")
-};
+pub const XSD_ANYURI_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"anyURI\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_QNAME: ::core::ffi::c_int = 118 as ::core::ffi::c_int;
-pub const XSD_QNAME_STRING: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"QName\0")
-};
+pub const XSD_QNAME_STRING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"QName\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NOTATION: ::core::ffi::c_int = 119 as ::core::ffi::c_int;
-pub const XSD_NOTATION_STRING: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"NOTATION\0")
-};
+pub const XSD_NOTATION_STRING: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"NOTATION\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NORMALIZEDSTRING: ::core::ffi::c_int = 120 as ::core::ffi::c_int;
-pub const XSD_NORMALIZEDSTRING_STRING: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"normalizedString\0")
-};
+pub const XSD_NORMALIZEDSTRING_STRING: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"normalizedString\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_TOKEN: ::core::ffi::c_int = 121 as ::core::ffi::c_int;
-pub const XSD_TOKEN_STRING: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"token\0")
-};
+pub const XSD_TOKEN_STRING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"token\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_LANGUAGE: ::core::ffi::c_int = 122 as ::core::ffi::c_int;
-pub const XSD_LANGUAGE_STRING: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"language\0")
-};
+pub const XSD_LANGUAGE_STRING: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"language\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NMTOKEN: ::core::ffi::c_int = 123 as ::core::ffi::c_int;
-pub const XSD_NMTOKEN_STRING: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"NMTOKEN\0")
-};
+pub const XSD_NMTOKEN_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"NMTOKEN\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NAME: ::core::ffi::c_int = 124 as ::core::ffi::c_int;
-pub const XSD_NAME_STRING: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"Name\0")
-};
+pub const XSD_NAME_STRING: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"Name\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NCNAME: ::core::ffi::c_int = 125 as ::core::ffi::c_int;
-pub const XSD_NCNAME_STRING: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"NCName\0")
-};
+pub const XSD_NCNAME_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"NCName\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ID: ::core::ffi::c_int = 126 as ::core::ffi::c_int;
-pub const XSD_ID_STRING: [::core::ffi::c_char; 3] = unsafe {
-    ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"ID\0")
-};
+pub const XSD_ID_STRING: [::core::ffi::c_char; 3] = { const __S: &[u8; 3] = b"ID\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_IDREF: ::core::ffi::c_int = 127 as ::core::ffi::c_int;
-pub const XSD_IDREF_STRING: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"IDREF\0")
-};
+pub const XSD_IDREF_STRING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"IDREF\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_IDREFS: ::core::ffi::c_int = 128 as ::core::ffi::c_int;
-pub const XSD_IDREFS_STRING: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"IDREFS\0")
-};
+pub const XSD_IDREFS_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"IDREFS\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ENTITY: ::core::ffi::c_int = 129 as ::core::ffi::c_int;
-pub const XSD_ENTITY_STRING: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"ENTITY\0")
-};
+pub const XSD_ENTITY_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"ENTITY\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ENTITIES: ::core::ffi::c_int = 130 as ::core::ffi::c_int;
-pub const XSD_ENTITIES_STRING: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"ENTITIES\0")
-};
+pub const XSD_ENTITIES_STRING: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"ENTITIES\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_INTEGER: ::core::ffi::c_int = 131 as ::core::ffi::c_int;
-pub const XSD_INTEGER_STRING: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"integer\0")
-};
+pub const XSD_INTEGER_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"integer\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NONPOSITIVEINTEGER: ::core::ffi::c_int = 132 as ::core::ffi::c_int;
 pub const XSD_NONPOSITIVEINTEGER_STRING: [::core::ffi::c_char; 19] = unsafe {
     ::core::mem::transmute::<
@@ -1144,25 +1080,15 @@ pub const XSD_NONPOSITIVEINTEGER_STRING: [::core::ffi::c_char; 19] = unsafe {
     >(*b"nonPositiveInteger\0")
 };
 pub const XSD_NEGATIVEINTEGER: ::core::ffi::c_int = 133 as ::core::ffi::c_int;
-pub const XSD_NEGATIVEINTEGER_STRING: [::core::ffi::c_char; 16] = unsafe {
-    ::core::mem::transmute::<[u8; 16], [::core::ffi::c_char; 16]>(*b"negativeInteger\0")
-};
+pub const XSD_NEGATIVEINTEGER_STRING: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"negativeInteger\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_LONG: ::core::ffi::c_int = 134 as ::core::ffi::c_int;
-pub const XSD_LONG_STRING: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"long\0")
-};
+pub const XSD_LONG_STRING: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"long\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_INT: ::core::ffi::c_int = 135 as ::core::ffi::c_int;
-pub const XSD_INT_STRING: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"int\0")
-};
+pub const XSD_INT_STRING: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"int\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_SHORT: ::core::ffi::c_int = 136 as ::core::ffi::c_int;
-pub const XSD_SHORT_STRING: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"short\0")
-};
+pub const XSD_SHORT_STRING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"short\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_BYTE: ::core::ffi::c_int = 137 as ::core::ffi::c_int;
-pub const XSD_BYTE_STRING: [::core::ffi::c_char; 5] = unsafe {
-    ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"byte\0")
-};
+pub const XSD_BYTE_STRING: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"byte\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NONNEGATIVEINTEGER: ::core::ffi::c_int = 138 as ::core::ffi::c_int;
 pub const XSD_NONNEGATIVEINTEGER_STRING: [::core::ffi::c_char; 19] = unsafe {
     ::core::mem::transmute::<
@@ -1171,37 +1097,21 @@ pub const XSD_NONNEGATIVEINTEGER_STRING: [::core::ffi::c_char; 19] = unsafe {
     >(*b"nonNegativeInteger\0")
 };
 pub const XSD_UNSIGNEDLONG: ::core::ffi::c_int = 139 as ::core::ffi::c_int;
-pub const XSD_UNSIGNEDLONG_STRING: [::core::ffi::c_char; 13] = unsafe {
-    ::core::mem::transmute::<[u8; 13], [::core::ffi::c_char; 13]>(*b"unsignedLong\0")
-};
+pub const XSD_UNSIGNEDLONG_STRING: [::core::ffi::c_char; 13] = { const __S: &[u8; 13] = b"unsignedLong\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_UNSIGNEDINT: ::core::ffi::c_int = 140 as ::core::ffi::c_int;
-pub const XSD_UNSIGNEDINT_STRING: [::core::ffi::c_char; 12] = unsafe {
-    ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"unsignedInt\0")
-};
+pub const XSD_UNSIGNEDINT_STRING: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"unsignedInt\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_UNSIGNEDSHORT: ::core::ffi::c_int = 141 as ::core::ffi::c_int;
-pub const XSD_UNSIGNEDSHORT_STRING: [::core::ffi::c_char; 14] = unsafe {
-    ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"unsignedShort\0")
-};
+pub const XSD_UNSIGNEDSHORT_STRING: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"unsignedShort\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_UNSIGNEDBYTE: ::core::ffi::c_int = 142 as ::core::ffi::c_int;
-pub const XSD_UNSIGNEDBYTE_STRING: [::core::ffi::c_char; 13] = unsafe {
-    ::core::mem::transmute::<[u8; 13], [::core::ffi::c_char; 13]>(*b"unsignedByte\0")
-};
+pub const XSD_UNSIGNEDBYTE_STRING: [::core::ffi::c_char; 13] = { const __S: &[u8; 13] = b"unsignedByte\0"; let mut __a = [0 as ::core::ffi::c_char; 13]; let mut __i = 0usize; while __i < 13 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_POSITIVEINTEGER: ::core::ffi::c_int = 143 as ::core::ffi::c_int;
-pub const XSD_POSITIVEINTEGER_STRING: [::core::ffi::c_char; 16] = unsafe {
-    ::core::mem::transmute::<[u8; 16], [::core::ffi::c_char; 16]>(*b"positiveInteger\0")
-};
+pub const XSD_POSITIVEINTEGER_STRING: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"positiveInteger\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NMTOKENS: ::core::ffi::c_int = 144 as ::core::ffi::c_int;
-pub const XSD_NMTOKENS_STRING: [::core::ffi::c_char; 9] = unsafe {
-    ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"NMTOKENS\0")
-};
+pub const XSD_NMTOKENS_STRING: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"NMTOKENS\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ANYTYPE: ::core::ffi::c_int = 145 as ::core::ffi::c_int;
-pub const XSD_ANYTYPE_STRING: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"anyType\0")
-};
+pub const XSD_ANYTYPE_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"anyType\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_UR_TYPE: ::core::ffi::c_int = 146 as ::core::ffi::c_int;
-pub const XSD_UR_TYPE_STRING: [::core::ffi::c_char; 8] = unsafe {
-    ::core::mem::transmute::<[u8; 8], [::core::ffi::c_char; 8]>(*b"ur-type\0")
-};
+pub const XSD_UR_TYPE_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"ur-type\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ANYXML: ::core::ffi::c_int = 147 as ::core::ffi::c_int;
 pub const APACHE_NAMESPACE: [::core::ffi::c_char; 31] = unsafe {
     ::core::mem::transmute::<
@@ -1210,17 +1120,11 @@ pub const APACHE_NAMESPACE: [::core::ffi::c_char; 31] = unsafe {
     >(*b"http://xml.apache.org/xml-soap\0")
 };
 pub const APACHE_MAP: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
-pub const APACHE_MAP_STRING: [::core::ffi::c_char; 4] = unsafe {
-    ::core::mem::transmute::<[u8; 4], [::core::ffi::c_char; 4]>(*b"Map\0")
-};
+pub const APACHE_MAP_STRING: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"Map\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SOAP_ENC_ARRAY: ::core::ffi::c_int = 300 as ::core::ffi::c_int;
-pub const SOAP_ENC_ARRAY_STRING: [::core::ffi::c_char; 6] = unsafe {
-    ::core::mem::transmute::<[u8; 6], [::core::ffi::c_char; 6]>(*b"Array\0")
-};
+pub const SOAP_ENC_ARRAY_STRING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"Array\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SOAP_ENC_OBJECT: ::core::ffi::c_int = 301 as ::core::ffi::c_int;
-pub const SOAP_ENC_OBJECT_STRING: [::core::ffi::c_char; 7] = unsafe {
-    ::core::mem::transmute::<[u8; 7], [::core::ffi::c_char; 7]>(*b"Struct\0")
-};
+pub const SOAP_ENC_OBJECT_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"Struct\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const UNKNOWN_TYPE: ::core::ffi::c_int = 999998 as ::core::ffi::c_int;
 pub const END_KNOWN_TYPES: ::core::ffi::c_int = 999999 as ::core::ffi::c_int;
 #[no_mangle]

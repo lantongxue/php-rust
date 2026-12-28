@@ -1233,9 +1233,7 @@ use php_zend_helpers::smart_str_appendc;
 
 use php_zend_helpers::smart_string_free_ex;
 
-pub const _NL: [::core::ffi::c_char; 3] = unsafe {
-    ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"\r\n\0")
-};
+pub const _NL: [::core::ffi::c_char; 3] = { const __S: &[u8; 3] = b"\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const REDIS_NOT_FOUND: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const REDIS_STRING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const REDIS_SET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
