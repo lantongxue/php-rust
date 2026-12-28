@@ -1012,7 +1012,7 @@ pub unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uin
     return (*ht).nNumOfElements;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_iterators_update(
+pub unsafe fn zend_hash_iterators_update(
     mut ht: *const HashTable,
     mut from: HashPosition,
     mut to: HashPosition,
@@ -1193,7 +1193,7 @@ pub unsafe extern "C" fn zend_hash_find_ptr_lc(
     return result;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_check_size(mut nSize: uint32_t, mut fallible: bool) -> uint32_t {
+pub unsafe fn zend_hash_check_size(mut nSize: uint32_t, mut fallible: bool) -> uint32_t {
     if nSize <= HT_MIN_SIZE as uint32_t {
         return HT_MIN_SIZE as uint32_t;
     } else if (nSize > 0x40000000 as uint32_t) {
@@ -1217,7 +1217,7 @@ pub unsafe extern "C" fn zend_hash_check_size(mut nSize: uint32_t, mut fallible:
         << (nSize.wrapping_sub(1 as uint32_t).leading_zeros() as i32 ^ 0x1f as ::core::ffi::c_int);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_real_finit_packed_ex(
+pub unsafe fn zend_hash_real_finit_packed_ex(
     mut ht: *mut HashTable,
     mut fallible: bool,
 ) -> zend_result {
@@ -2212,11 +2212,11 @@ pub unsafe extern "C" fn zend_hash_real_finit_packed_ex(
     return SUCCESS;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_real_init_packed_ex(mut ht: *mut HashTable) {
+pub unsafe fn zend_hash_real_init_packed_ex(mut ht: *mut HashTable) {
     zend_hash_real_finit_packed_ex(ht, false_0 != 0);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
+pub unsafe fn zend_hash_real_finit_mixed_ex(
     mut ht: *mut HashTable,
     mut fallible: bool,
 ) -> zend_result {
@@ -3323,11 +3323,11 @@ pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
     return SUCCESS;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_real_init_mixed_ex(mut ht: *mut HashTable) {
+pub unsafe fn zend_hash_real_init_mixed_ex(mut ht: *mut HashTable) {
     zend_hash_real_finit_mixed_ex(ht, false_0 != 0);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_real_finit_ex(
+pub unsafe fn zend_hash_real_finit_ex(
     mut ht: *mut HashTable,
     mut packed: bool,
     mut fallible: bool,
@@ -3339,7 +3339,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_ex(
     };
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_real_init_ex(mut ht: *mut HashTable, mut packed: bool) {
+pub unsafe fn zend_hash_real_init_ex(mut ht: *mut HashTable, mut packed: bool) {
     zend_hash_real_finit_ex(ht, packed, false_0 != 0);
 }
 static mut uninitialized_bucket: [uint32_t; 2] = [HT_INVALID_IDX, HT_INVALID_IDX];
@@ -3369,7 +3369,7 @@ pub static mut zend_empty_array: HashTable = _zend_array {
     pDestructor: None,
 };
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_finit_int(
+pub unsafe fn _zend_hash_finit_int(
     mut ht: *mut HashTable,
     mut nSize: uint32_t,
     mut pDestructor: dtor_func_t,
@@ -3408,7 +3408,7 @@ pub unsafe extern "C" fn _zend_hash_finit_int(
     return SUCCESS;
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_init_int(
+pub unsafe fn _zend_hash_init_int(
     mut ht: *mut HashTable,
     mut nSize: uint32_t,
     mut pDestructor: dtor_func_t,
@@ -4763,7 +4763,7 @@ pub unsafe extern "C" fn zend_hash_to_packed(mut ht: *mut HashTable) {
     };
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_fextend(
+pub unsafe fn _zend_hash_fextend(
     mut ht: *mut HashTable,
     mut nSize: uint32_t,
     mut packed: bool,
@@ -5305,7 +5305,7 @@ pub unsafe extern "C" fn zend_hash_discard(mut ht: *mut HashTable, mut nNumUsed:
         *(arData as *mut uint32_t).offset(nIndex as int32_t as isize) = (*p).val.u2.next;
     }
 }
-pub unsafe extern "C" fn zend_array_recalc_elements(mut ht: *const HashTable) -> uint32_t {
+pub unsafe fn zend_array_recalc_elements(mut ht: *const HashTable) -> uint32_t {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut num: uint32_t = (*ht).nNumOfElements;
     let mut __ht: *const HashTable = ht;
@@ -5356,7 +5356,7 @@ pub unsafe extern "C" fn zend_array_count(mut ht: *mut HashTable) -> uint32_t {
     return num;
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_get_valid_pos(
+pub unsafe fn _zend_hash_get_valid_pos(
     mut ht: *const HashTable,
     mut pos: HashPosition,
 ) -> HashPosition {
@@ -5380,7 +5380,7 @@ pub unsafe extern "C" fn _zend_hash_get_valid_pos(
     return pos;
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_get_current_pos(mut ht: *const HashTable) -> HashPosition {
+pub unsafe fn _zend_hash_get_current_pos(mut ht: *const HashTable) -> HashPosition {
     return _zend_hash_get_valid_pos(ht, (*ht).nInternalPointer as HashPosition);
 }
 #[no_mangle]
@@ -5394,7 +5394,7 @@ pub unsafe extern "C" fn zend_hash_get_current_pos_ex(
 ) -> HashPosition {
     return _zend_hash_get_valid_pos(ht, pos);
 }
-pub unsafe extern "C" fn zend_hash_remove_iterator_copies(mut idx: uint32_t) {
+pub unsafe fn zend_hash_remove_iterator_copies(mut idx: uint32_t) {
     let mut iterators: *mut HashTableIterator = executor_globals.ht_iterators;
     let mut iter: *mut HashTableIterator = iterators.offset(idx as isize);
     let mut next_idx: uint32_t = (*iter).next_copy;
@@ -5715,7 +5715,7 @@ pub unsafe extern "C" fn zend_hash_iterator_add(
     return idx;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_iterator_find_copy_pos(
+pub unsafe fn zend_hash_iterator_find_copy_pos(
     mut idx: uint32_t,
     mut ht: *mut HashTable,
 ) -> bool {
@@ -5869,7 +5869,7 @@ pub unsafe extern "C" fn _zend_hash_iterators_remove(mut ht: *const HashTable) {
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_iterators_remove(mut ht: *const HashTable) {
+pub unsafe fn zend_hash_iterators_remove(mut ht: *const HashTable) {
     if (crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
     {
         _zend_hash_iterators_remove(ht);
@@ -5926,7 +5926,7 @@ pub unsafe extern "C" fn zend_hash_iterators_advance(
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_find_bucket(
+pub unsafe fn zend_hash_find_bucket(
     mut ht: *const HashTable,
     mut key: *const zend_string,
 ) -> *mut Bucket {
@@ -5964,7 +5964,7 @@ pub unsafe extern "C" fn zend_hash_find_bucket(
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_str_find_bucket(
+pub unsafe fn zend_hash_str_find_bucket(
     mut ht: *const HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -5990,7 +5990,7 @@ pub unsafe extern "C" fn zend_hash_str_find_bucket(
     return ::core::ptr::null_mut::<Bucket>();
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_index_find_bucket(
+pub unsafe fn zend_hash_index_find_bucket(
     mut ht: *const HashTable,
     mut h: zend_ulong,
 ) -> *mut Bucket {
@@ -6011,7 +6011,7 @@ pub unsafe extern "C" fn zend_hash_index_find_bucket(
     return ::core::ptr::null_mut::<Bucket>();
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_add_or_update_i(
+pub unsafe fn _zend_hash_add_or_update_i(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut zval,
@@ -6146,7 +6146,7 @@ pub unsafe extern "C" fn _zend_hash_add_or_update_i(
     return &raw mut (*p).val;
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_str_add_or_update_i(
+pub unsafe fn _zend_hash_str_add_or_update_i(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -6472,7 +6472,7 @@ pub unsafe extern "C" fn zend_hash_str_add_empty_element(
     return zend_hash_str_add(ht, str, len, &raw mut dummy);
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
+pub unsafe fn _zend_hash_index_add_or_update_i(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut zval,
@@ -6880,7 +6880,7 @@ pub unsafe extern "C" fn zend_hash_set_bucket_key(
     }
     return &raw mut (*b).val;
 }
-pub unsafe extern "C" fn zend_hash_do_fresize(
+pub unsafe fn zend_hash_do_fresize(
     mut ht: *mut HashTable,
     mut fallible: bool,
 ) -> zend_result {
@@ -7535,7 +7535,7 @@ pub unsafe extern "C" fn zend_hash_rehash(mut ht: *mut HashTable) {
     };
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_iterators_clamp_max(mut ht: *const HashTable, mut max: uint32_t) {
+pub unsafe fn zend_hash_iterators_clamp_max(mut ht: *const HashTable, mut max: uint32_t) {
     if (crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
     {
         let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
@@ -7554,7 +7554,7 @@ pub unsafe extern "C" fn zend_hash_iterators_clamp_max(mut ht: *const HashTable,
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_packed_del_val(
+pub unsafe fn _zend_hash_packed_del_val(
     mut ht: *mut HashTable,
     mut idx: uint32_t,
     mut zv: *mut zval,
@@ -7605,7 +7605,7 @@ pub unsafe extern "C" fn _zend_hash_packed_del_val(
     };
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_del_el_ex(
+pub unsafe fn _zend_hash_del_el_ex(
     mut ht: *mut HashTable,
     mut idx: uint32_t,
     mut p: *mut Bucket,
@@ -7666,7 +7666,7 @@ pub unsafe extern "C" fn _zend_hash_del_el_ex(
     };
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_hash_del_el(
+pub unsafe fn _zend_hash_del_el(
     mut ht: *mut HashTable,
     mut idx: uint32_t,
     mut p: *mut Bucket,
@@ -8823,7 +8823,7 @@ pub unsafe extern "C" fn zend_hash_copy(
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_array_dup_value(
+pub unsafe fn zend_array_dup_value(
     mut source: *const HashTable,
     mut data: *mut zval,
     mut dest: *mut zval,
@@ -8880,7 +8880,7 @@ pub unsafe extern "C" fn zend_array_dup_value(
     return true;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_array_dup_element(
+pub unsafe fn zend_array_dup_element(
     mut source: *const HashTable,
     mut target: *mut HashTable,
     mut idx: uint32_t,
@@ -8918,7 +8918,7 @@ pub unsafe extern "C" fn zend_array_dup_element(
     }
     return true;
 }
-pub unsafe extern "C" fn zend_array_dup_ht_iterators(
+pub unsafe fn zend_array_dup_ht_iterators(
     mut source: *const HashTable,
     mut target: *mut HashTable,
 ) {
@@ -8940,7 +8940,7 @@ pub unsafe extern "C" fn zend_array_dup_ht_iterators(
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_array_dup_packed_elements(
+pub unsafe fn zend_array_dup_packed_elements(
     mut source: *const HashTable,
     mut target: *mut HashTable,
     mut with_holes: bool,
@@ -8966,7 +8966,7 @@ pub unsafe extern "C" fn zend_array_dup_packed_elements(
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_array_dup_elements(
+pub unsafe fn zend_array_dup_elements(
     mut source: *const HashTable,
     mut target: *mut HashTable,
     mut static_keys: bool,
@@ -10897,7 +10897,7 @@ pub unsafe extern "C" fn zend_hash_merge(
         }
     };
 }
-pub unsafe extern "C" fn zend_hash_replace_checker_wrapper(
+pub unsafe fn zend_hash_replace_checker_wrapper(
     mut target: *mut HashTable,
     mut source_data: *mut zval,
     mut h: zend_ulong,
@@ -11294,7 +11294,7 @@ pub unsafe extern "C" fn zend_hash_bucket_packed_swap(mut p: *mut Bucket, mut q:
     (*q).val = val as zval;
     (*q).h = h;
 }
-pub unsafe extern "C" fn zend_hash_sort_internal(
+pub unsafe fn zend_hash_sort_internal(
     mut ht: *mut HashTable,
     mut sort: sort_func_t,
     mut compar: bucket_compare_func_t,
@@ -11819,7 +11819,7 @@ pub unsafe extern "C" fn zend_array_sort_ex(
     };
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_compare_impl(
+pub unsafe fn zend_hash_compare_impl(
     mut ht1: *const HashTable,
     mut ht2: *const HashTable,
     mut compar: compare_func_t,

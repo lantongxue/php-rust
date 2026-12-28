@@ -824,21 +824,6 @@ unsafe fn XXH_readLE32(mut ptr: *const ::core::ffi::c_void) -> xxh_u32 {
         XXH_swap32(XXH_read32(ptr))
     };
 }
-#[inline(always)]
-unsafe fn XXH_readLE32_align(
-    mut ptr: *const ::core::ffi::c_void,
-    mut align: XXH_alignment,
-) -> xxh_u32 {
-    if align as ::core::ffi::c_uint == XXH_unaligned as ::core::ffi::c_int as ::core::ffi::c_uint {
-        return XXH_readLE32(ptr);
-    } else {
-        return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
-            *(ptr as *const xxh_u32)
-        } else {
-            XXH_swap32(*(ptr as *const xxh_u32))
-        };
-    };
-}
 pub const XXH_PRIME32_1: ::core::ffi::c_uint = 0x9e3779b1 as ::core::ffi::c_uint;
 pub const XXH_PRIME32_2: ::core::ffi::c_uint = 0x85ebca77 as ::core::ffi::c_uint;
 pub const XXH_PRIME32_3: ::core::ffi::c_uint = 0xc2b2ae3d as ::core::ffi::c_uint;
@@ -877,21 +862,6 @@ unsafe fn XXH_readLE64(mut ptr: *const ::core::ffi::c_void) -> xxh_u64 {
         XXH_read64(ptr)
     } else {
         XXH_swap64(XXH_read64(ptr))
-    };
-}
-#[inline(always)]
-unsafe fn XXH_readLE64_align(
-    mut ptr: *const ::core::ffi::c_void,
-    mut align: XXH_alignment,
-) -> xxh_u64 {
-    if align as ::core::ffi::c_uint == XXH_unaligned as ::core::ffi::c_int as ::core::ffi::c_uint {
-        return XXH_readLE64(ptr);
-    } else {
-        return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
-            *(ptr as *const xxh_u64)
-        } else {
-            XXH_swap64(*(ptr as *const xxh_u64))
-        };
     };
 }
 pub const XXH_PRIME64_1: ::core::ffi::c_ulonglong = 0x9e3779b185ebca87 as ::core::ffi::c_ulonglong;

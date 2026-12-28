@@ -997,7 +997,7 @@ static mut known_strings: [*const ::core::ffi::c_char; 89] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
 #[inline(always)]
-pub unsafe extern "C" fn zend_init_interned_strings_ht(
+pub unsafe fn zend_init_interned_strings_ht(
     mut interned_strings: *mut HashTable,
     mut permanent: bool,
 ) {
@@ -1362,7 +1362,7 @@ pub unsafe extern "C" fn zend_string_finit_existing_interned(
     return ret as *mut zend_string;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_interned_string_ht_lookup_ex(
+pub unsafe fn zend_interned_string_ht_lookup_ex(
     mut h: zend_ulong,
     mut str: *const ::core::ffi::c_char,
     mut size: size_t,
@@ -1389,7 +1389,7 @@ pub unsafe extern "C" fn zend_interned_string_ht_lookup_ex(
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_interned_string_ht_lookup(
+pub unsafe fn zend_interned_string_ht_lookup(
     mut str: *mut zend_string,
     mut interned_strings: *mut HashTable,
 ) -> *mut zend_string {
@@ -1415,7 +1415,7 @@ pub unsafe extern "C" fn zend_interned_string_ht_lookup(
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_add_interned_string(
+pub unsafe fn zend_add_interned_string(
     mut str: *mut zend_string,
     mut interned_strings: *mut HashTable,
     mut flags: uint32_t,
@@ -1442,7 +1442,7 @@ pub unsafe extern "C" fn zend_interned_string_find_permanent(
     return zend_interned_string_ht_lookup(str, &raw mut interned_strings_permanent)
         as *mut zend_string;
 }
-pub unsafe extern "C" fn zend_init_string_for_interning(
+pub unsafe fn zend_init_string_for_interning(
     mut str: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {

@@ -2162,7 +2162,7 @@ unsafe fn php_random_bytes_throw(
 ) -> zend_result {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(true_0));
 }
-pub unsafe extern "C" fn register_password_symbols(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn register_password_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"PASSWORD_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)

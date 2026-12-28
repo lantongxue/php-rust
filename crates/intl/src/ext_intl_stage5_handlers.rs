@@ -755,15 +755,6 @@ pub unsafe extern "C" fn zif_intltz_get_iana_id(
     retval_stringl(return_value, s.as_ptr() as *const ::core::ffi::c_char, s.len());
 }
 
-fn tz_method_fetch(
-    execute_data: *mut zend_execute_data,
-    spec: &[u8],
-    extra: &mut dyn FnMut() -> bool,
-) -> *mut timezone_object_layout {
-    // Not used generically; each handler parses explicitly.
-    let _ = (execute_data, spec, extra);
-    ::core::ptr::null_mut()
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn zif_intltz_get_id(

@@ -2634,7 +2634,7 @@ static mut class_Random_Randomizer_methods: [zend_function_entry; 13] = [_zend_f
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 13];
-pub unsafe extern "C" fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"MT_RAND_MT19937\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),

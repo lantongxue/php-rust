@@ -2994,9 +2994,6 @@ fn parse_request_buffer(buf: &[u8]) -> ParseOutcome {
     })
 }
 
-fn find_subslice(hay: &[u8], needle: &[u8]) -> Option<usize> {
-    hay.windows(needle.len()).position(|w| w == needle)
-}
 
 /// Percent-decode a path (%XX -> byte; '+' stays '+'), like C's
 /// php_raw_url_decode in normalize_vpath.

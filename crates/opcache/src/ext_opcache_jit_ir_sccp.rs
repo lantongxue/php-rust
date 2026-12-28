@@ -79,9 +79,6 @@ fn is_foldable_op(op: u8) -> bool {
 unsafe fn is_top(values: *const ir_sccp_val, ref_: ir_ref) -> bool {
     php_zend_type_core::value_is_nonnegative(ref_) && (*val_at(values, ref_)).op == IR_TOP
 }
-unsafe fn is_bottom(values: *const ir_sccp_val, ref_: ir_ref) -> bool {
-    php_zend_type_core::value_is_nonnegative(ref_) && (*val_at(values, ref_)).op == IR_BOTTOM
-}
 unsafe fn make_bottom(values: *mut ir_sccp_val, ref_: ir_ref) {
     debug_assert!(php_zend_type_core::value_is_positive(ref_));
     set_optx(val_at(values, ref_), IR_BOTTOM as u32);

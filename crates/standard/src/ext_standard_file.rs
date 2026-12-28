@@ -1203,7 +1203,7 @@ pub unsafe extern "C" fn zm_startup_file(
 /// (`zend_init_rsrc_list_dtors`), so a Once registration would be
 /// wiped; per-request is what keeps `stream_context_create()`
 /// resources typed "stream-context".
-pub unsafe extern "C" fn php_register_stream_context_dtor() {
+pub unsafe fn php_register_stream_context_dtor() {
     le_stream_context = zend_register_list_destructors_ex(
         Some(file_context_dtor),
         None,

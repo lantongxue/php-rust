@@ -395,9 +395,6 @@ unsafe fn rule_of(ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
 unsafe fn ops_of(insn: *const ir_insn, n: i32) -> ir_ref {
     *(insn as *const ir_ref).offset(n as isize)
 }
-unsafe fn set_ops_of(insn: *mut ir_insn, n: i32, val: ir_ref) {
-    *(insn as *mut ir_ref).offset(n as isize) = val;
-}
 fn op_flags(op: u8) -> u32 {
     ir_op_flags[op as usize]
 }

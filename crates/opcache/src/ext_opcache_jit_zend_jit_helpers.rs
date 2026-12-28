@@ -272,9 +272,6 @@ unsafe fn helpa_eg_write_ptr(offset: usize, value: *mut c_void) {
 unsafe fn helpa_ex_read_ptr(execute_data: *mut zend_execute_data, offset: usize) -> *mut c_void {
     *((execute_data as *const u8).add(offset) as *const *mut c_void)
 }
-unsafe fn helpa_ex_read_u32(execute_data: *mut zend_execute_data, offset: usize) -> u32 {
-    *((execute_data as *const u8).add(offset) as *const u32)
-}
 
 /// EG(current_execute_data).
 unsafe fn helpa_eg_current_execute_data() -> *mut zend_execute_data {

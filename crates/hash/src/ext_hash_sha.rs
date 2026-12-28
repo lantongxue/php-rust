@@ -474,27 +474,6 @@ unsafe fn SHAEncode32(
         j = j.wrapping_add(4 as ::core::ffi::c_uint);
     }
 }
-unsafe fn SHADecode32(
-    mut output: *mut uint32_t,
-    mut input: *const ::core::ffi::c_uchar,
-    mut len: ::core::ffi::c_uint,
-) {
-    let mut i: ::core::ffi::c_uint = 0;
-    let mut j: ::core::ffi::c_uint = 0;
-    i = 0 as ::core::ffi::c_uint;
-    j = 0 as ::core::ffi::c_uint;
-    while j < len {
-        *output.offset(i as isize) =
-            *input.offset(j.wrapping_add(3 as ::core::ffi::c_uint) as isize) as uint32_t
-                | (*input.offset(j.wrapping_add(2 as ::core::ffi::c_uint) as isize) as uint32_t)
-                    << 8 as ::core::ffi::c_int
-                | (*input.offset(j.wrapping_add(1 as ::core::ffi::c_uint) as isize) as uint32_t)
-                    << 16 as ::core::ffi::c_int
-                | (*input.offset(j as isize) as uint32_t) << 24 as ::core::ffi::c_int;
-        i = i.wrapping_add(1);
-        j = j.wrapping_add(4 as ::core::ffi::c_uint);
-    }
-}
 #[no_mangle]
 pub static mut php_hash_sha1_ops: php_hash_ops = _php_hash_ops {
     algo: ::core::ptr::null::<::core::ffi::c_char>(),

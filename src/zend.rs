@@ -2118,7 +2118,7 @@ pub unsafe extern "C" fn zend_init_exception_op() {
             .offset(2 as ::core::ffi::c_int as isize),
     );
 }
-pub unsafe extern "C" fn zend_init_call_trampoline_op() {
+pub unsafe fn zend_init_call_trampoline_op() {
     memset(
         &raw mut executor_globals.call_trampoline_op as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -4451,12 +4451,6 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // Helper for the variadic-function rewrites above: build a zend_string
 // from the raw format string. Stable Rust cannot forward variadic
 // arguments, so the format string itself is the message.
-unsafe fn zend_raw_format_string(
-    mut format: *const ::core::ffi::c_char,
-) -> *mut zend_string {
-    zend_string_init(format, strlen(format), false)
-}
-
 // zend_string_equals_ci, from the zend_string.h macro: length equality
 // plus a case-insensitive byte comparison.
 #[inline(always)]
