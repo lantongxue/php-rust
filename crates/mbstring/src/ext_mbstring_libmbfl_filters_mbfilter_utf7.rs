@@ -1180,65 +1180,16 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf7_flush(
 }
 #[inline]
 extern "C" fn is_base64_end(mut c: ::core::ffi::c_uchar) -> bool {
-    return c as ::core::ffi::c_int >= DASH;
+    return crate::mbstring_core::is_base64_end(c);
 }
 extern "C" fn is_optional_direct(mut c: ::core::ffi::c_uchar) -> bool {
-    return c as ::core::ffi::c_int == '!' as i32
-        || c as ::core::ffi::c_int == '"' as i32
-        || c as ::core::ffi::c_int == '#' as i32
-        || c as ::core::ffi::c_int == '$' as i32
-        || c as ::core::ffi::c_int == '%' as i32
-        || c as ::core::ffi::c_int == '&' as i32
-        || c as ::core::ffi::c_int == '*' as i32
-        || c as ::core::ffi::c_int == ';' as i32
-        || c as ::core::ffi::c_int == '<' as i32
-        || c as ::core::ffi::c_int == '=' as i32
-        || c as ::core::ffi::c_int == '>' as i32
-        || c as ::core::ffi::c_int == '@' as i32
-        || c as ::core::ffi::c_int == '[' as i32
-        || c as ::core::ffi::c_int == ']' as i32
-        || c as ::core::ffi::c_int == '^' as i32
-        || c as ::core::ffi::c_int == '_' as i32
-        || c as ::core::ffi::c_int == '`' as i32
-        || c as ::core::ffi::c_int == '{' as i32
-        || c as ::core::ffi::c_int == '|' as i32
-        || c as ::core::ffi::c_int == '}' as i32;
+    return crate::mbstring_core::is_optional_direct(c);
 }
 extern "C" fn can_end_base64(mut c: uint32_t) -> bool {
-    return c == ' ' as i32 as uint32_t
-        || c == '\t' as i32 as uint32_t
-        || c == '\r' as i32 as uint32_t
-        || c == '\n' as i32 as uint32_t
-        || c == '\'' as i32 as uint32_t
-        || c == '(' as i32 as uint32_t
-        || c == ')' as i32 as uint32_t
-        || c == ',' as i32 as uint32_t
-        || c == '.' as i32 as uint32_t
-        || c == ':' as i32 as uint32_t
-        || c == '?' as i32 as uint32_t;
+    return crate::mbstring_core::can_end_base64(c);
 }
 extern "C" fn decode_base64(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
-    if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
-        return (c as ::core::ffi::c_int - 65 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-    } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {
-        return (c as ::core::ffi::c_int - 71 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-    } else if c as ::core::ffi::c_int >= '0' as i32 && c as ::core::ffi::c_int <= '9' as i32 {
-        return (c as ::core::ffi::c_int + 4 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-    } else if c as ::core::ffi::c_int == '+' as i32 {
-        return 62 as ::core::ffi::c_uchar;
-    } else if c as ::core::ffi::c_int == '/' as i32 {
-        return 63 as ::core::ffi::c_uchar;
-    } else if c as ::core::ffi::c_int == '-' as i32 {
-        return DASH as ::core::ffi::c_uchar;
-    } else if php_zend_type_core::value_is_nonzero(can_end_base64(c as uint32_t) as ::core::ffi::c_int)
-        || php_zend_type_core::value_is_nonzero(is_optional_direct(c) as ::core::ffi::c_int)
-        || c as ::core::ffi::c_int == '\0' as i32
-    {
-        return DIRECT as ::core::ffi::c_uchar;
-    } else if c as ::core::ffi::c_int <= 0x7f as ::core::ffi::c_int {
-        return ASCII as ::core::ffi::c_uchar;
-    }
-    return ILLEGAL as ::core::ffi::c_uchar;
+    return crate::mbstring_core::decode_base64(c);
 }
 unsafe extern "C" fn handle_utf16_cp(
     mut cp: uint16_t,
@@ -1565,13 +1516,7 @@ unsafe extern "C" fn mb_utf7_to_wchar(
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
 extern "C" fn should_direct_encode(mut c: uint32_t) -> bool {
-    return c >= 'A' as i32 as uint32_t && c <= 'Z' as i32 as uint32_t
-        || c >= 'a' as i32 as uint32_t && c <= 'z' as i32 as uint32_t
-        || c >= '0' as i32 as uint32_t && c <= '9' as i32 as uint32_t
-        || c == '\0' as i32 as uint32_t
-        || c == '/' as i32 as uint32_t
-        || c == '-' as i32 as uint32_t
-        || php_zend_type_core::value_is_nonzero(can_end_base64(c) as ::core::ffi::c_int);
+    return crate::mbstring_core::should_direct_encode(c);
 }
 unsafe extern "C" fn mb_wchar_to_utf7(
     mut in_0: *mut uint32_t,
@@ -1766,18 +1711,10 @@ unsafe extern "C" fn mb_wchar_to_utf7(
     (*buf).limit = limit;
 }
 extern "C" fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
-    if is_surrogate {
-        return cp as ::core::ffi::c_int >= 0xdc00 as ::core::ffi::c_int
-            && cp as ::core::ffi::c_int <= 0xdfff as ::core::ffi::c_int;
-    } else {
-        return !(cp as ::core::ffi::c_int >= 0xdc00 as ::core::ffi::c_int
-            && cp as ::core::ffi::c_int <= 0xdfff as ::core::ffi::c_int);
-    };
+    return crate::mbstring_core::is_utf16_cp_valid(cp, is_surrogate);
 }
 extern "C" fn can_encode_directly(mut c: ::core::ffi::c_uchar) -> bool {
-    return php_zend_type_core::value_is_nonzero(should_direct_encode(c as uint32_t) as ::core::ffi::c_int)
-        || php_zend_type_core::value_is_nonzero(is_optional_direct(c) as ::core::ffi::c_int)
-        || c as ::core::ffi::c_int == '\0' as i32;
+    return crate::mbstring_core::can_encode_directly(c);
 }
 unsafe extern "C" fn mb_check_utf7(
     mut in_0: *mut ::core::ffi::c_uchar,
@@ -1945,9 +1882,7 @@ extern "C" fn is_base64_end_valid(
 }
 #[inline]
 extern "C" fn has_surrogate(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
-    return !is_surrogate
-        && cp as ::core::ffi::c_int >= 0xd800 as ::core::ffi::c_int
-        && cp as ::core::ffi::c_int <= 0xdbff as ::core::ffi::c_int;
+    return crate::mbstring_core::has_surrogate(cp, is_surrogate);
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

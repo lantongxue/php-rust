@@ -48,3 +48,4 @@ pub mod ext_mbstring_mb_gpc;
 pub mod ext_mbstring_mbstring;
 pub mod ext_mbstring_php_mbregex;
 pub mod ext_mbstring_php_unicode;
+pub mod mbstring_core;
