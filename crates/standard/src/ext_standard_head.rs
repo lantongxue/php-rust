@@ -1077,106 +1077,48 @@ unsafe fn php_head_parse_cookie_options_array(
                 );
                 return FAILURE;
             }
-            if (*key).len
-                == (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
-                    .wrapping_sub(1 as usize)
-                && zend_binary_strcasecmp(
-                    &raw mut (*key).val as *mut ::core::ffi::c_char,
-                    (*key).len,
-                    b"expires\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                ) == 0
-            {
+            match crate::head_core::cookie_option_kind(::core::slice::from_raw_parts(
+                &raw mut (*key).val as *const u8,
+                (*key).len,
+            )) {
+                Some(0) => {
                 *expires = zval_get_long(value);
-            } else if (*key).len
-                == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                    .wrapping_sub(1 as usize)
-                && zend_binary_strcasecmp(
-                    &raw mut (*key).val as *mut ::core::ffi::c_char,
-                    (*key).len,
-                    b"path\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                ) == 0
-            {
+                            }
+                Some(1) => {
                 if php_zend_type_core::ptr_is_present((*path).is_null()) {
                     zend_string_release(*path);
                 }
                 *path = zval_get_string(value as *mut zval);
-            } else if (*key).len
-                == (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                    .wrapping_sub(1 as usize)
-                && zend_binary_strcasecmp(
-                    &raw mut (*key).val as *mut ::core::ffi::c_char,
-                    (*key).len,
-                    b"domain\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                ) == 0
-            {
+                            }
+                Some(2) => {
                 if php_zend_type_core::ptr_is_present((*domain).is_null()) {
                     zend_string_release(*domain);
                 }
                 *domain = zval_get_string(value as *mut zval);
-            } else if (*key).len
-                == (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                    .wrapping_sub(1 as usize)
-                && zend_binary_strcasecmp(
-                    &raw mut (*key).val as *mut ::core::ffi::c_char,
-                    (*key).len,
-                    b"secure\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                ) == 0
-            {
+                            }
+                Some(3) => {
                 *secure = zend_is_true(value);
-            } else if (*key).len
-                == (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                    .wrapping_sub(1 as usize)
-                && zend_binary_strcasecmp(
-                    &raw mut (*key).val as *mut ::core::ffi::c_char,
-                    (*key).len,
-                    b"httponly\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                ) == 0
-            {
+                            }
+                Some(4) => {
                 *httponly = zend_is_true(value);
-            } else if (*key).len
-                == (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                    .wrapping_sub(1 as usize)
-                && zend_binary_strcasecmp(
-                    &raw mut (*key).val as *mut ::core::ffi::c_char,
-                    (*key).len,
-                    b"samesite\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                ) == 0
-            {
+                            }
+                Some(5) => {
                 if php_zend_type_core::ptr_is_present((*samesite).is_null()) {
                     zend_string_release(*samesite);
                 }
                 *samesite = zval_get_string(value as *mut zval);
-            } else if (*key).len
-                == (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
-                    .wrapping_sub(1 as usize)
-                && zend_binary_strcasecmp(
-                    &raw mut (*key).val as *mut ::core::ffi::c_char,
-                    (*key).len,
-                    b"partitioned\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                ) == 0
-            {
+                            }
+                Some(6) => {
                 *partitioned = zend_is_true(value);
-            } else {
+                }
+                _ => {
                 zend_value_error(
                     b"%s(): option \"%s\" is invalid\0" as *const u8 as *const ::core::ffi::c_char,
                     get_active_function_name(),
                     &raw mut (*key).val as *mut ::core::ffi::c_char,
                 );
                 return FAILURE;
+                }
             }
         }
         _count = _count.wrapping_sub(1);
