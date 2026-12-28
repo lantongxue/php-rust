@@ -1558,22 +1558,12 @@ pub unsafe extern "C" fn _xmlreader_get_valid_file_path(
     xmlParseURIReference(uri as xmlURIPtr, escsource as *const ::core::ffi::c_char);
     xmlFree.expect("non-null function pointer")(escsource as *mut ::core::ffi::c_void);
     if php_zend_type_core::ptr_is_present((*uri).scheme.is_null()) {
-        if strncasecmp(
-            source,
-            b"file:///\0" as *const u8 as *const ::core::ffi::c_char,
-            8 as size_t,
-        ) == 0 as ::core::ffi::c_int
-        {
+        let strip = crate::xmlreader_core::file_uri_strip_offset(
+            ::core::slice::from_raw_parts(source as *const u8, strlen(source)),
+        );
+        if strip != 0 {
             isFileUri = 1 as ::core::ffi::c_int;
-            source = source.offset(7 as ::core::ffi::c_int as isize);
-        } else if strncasecmp(
-            source,
-            b"file://localhost/\0" as *const u8 as *const ::core::ffi::c_char,
-            17 as size_t,
-        ) == 0 as ::core::ffi::c_int
-        {
-            isFileUri = 1 as ::core::ffi::c_int;
-            source = source.offset(16 as ::core::ffi::c_int as isize);
+            source = source.offset(strip as isize);
         }
     }
     file_dest = source;

@@ -9,3 +9,4 @@
 //! stay small.
 
 pub mod ext_xmlreader_php_xmlreader;
+pub mod xmlreader_core;
