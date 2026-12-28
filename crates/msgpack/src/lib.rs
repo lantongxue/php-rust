@@ -7,6 +7,7 @@
         non_upper_case_globals, unused_assignments, unused_mut,
         unused_imports, unused_variables, clippy::all)]
 pub mod ext_msgpack_msgpack;
+pub mod msgpack_core;
 pub mod ext_msgpack_msgpack_class;
 pub mod ext_msgpack_msgpack_convert;
 pub mod ext_msgpack_msgpack_pack;
