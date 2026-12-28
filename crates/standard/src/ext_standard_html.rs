@@ -3355,7 +3355,7 @@ static mut charset_map: [C2RustUnnamed_16; 33] = [C2RustUnnamed_16 {
     codeset_len: 0,
     charset: cs_utf_8,
 }; 33];
-static mut enc_to_uni_s2_iso88591_00: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_iso88591_00: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3423,7 +3423,7 @@ static mut enc_to_uni_s2_iso88591_00: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x3f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_iso88591_40: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_iso88591_40: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x40 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x41 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3491,7 +3491,7 @@ static mut enc_to_uni_s2_iso88591_40: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x7f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_iso88591_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_iso88591_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x80 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x81 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3559,7 +3559,7 @@ static mut enc_to_uni_s2_iso88591_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xbf as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_iso88591_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_iso88591_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0xc0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xc1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3637,7 +3637,7 @@ static mut enc_to_uni_iso88591: enc_to_uni = {
         ],
     }
 };
-static mut enc_to_uni_s2_iso88595_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_iso88595_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x80 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x81 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3705,7 +3705,7 @@ static mut enc_to_uni_s2_iso88595_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x41f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_iso88595_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_iso88595_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x420 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x421 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3783,7 +3783,7 @@ static mut enc_to_uni_iso88595: enc_to_uni = {
         ],
     }
 };
-static mut enc_to_uni_s2_iso885915_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_iso885915_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x80 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x81 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3861,7 +3861,7 @@ static mut enc_to_uni_iso885915: enc_to_uni = {
         ],
     }
 };
-static mut enc_to_uni_s2_win1252_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_win1252_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x20ac as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3939,7 +3939,7 @@ static mut enc_to_uni_win1252: enc_to_uni = {
         ],
     }
 };
-static mut enc_to_uni_s2_win1251_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_win1251_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x402 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x403 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4007,7 +4007,7 @@ static mut enc_to_uni_s2_win1251_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x457 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_win1251_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_win1251_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x410 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x411 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4085,7 +4085,7 @@ static mut enc_to_uni_win1251: enc_to_uni = {
         ],
     }
 };
-static mut enc_to_uni_s2_koi8r_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_koi8r_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x2500 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x2502 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4153,7 +4153,7 @@ static mut enc_to_uni_s2_koi8r_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xa9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_koi8r_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_koi8r_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x44e as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x430 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4231,7 +4231,7 @@ static mut enc_to_uni_koi8r: enc_to_uni = {
         ],
     }
 };
-static mut enc_to_uni_s2_cp866_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_cp866_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x410 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x411 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4299,7 +4299,7 @@ static mut enc_to_uni_s2_cp866_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x2510 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_cp866_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_cp866_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x2514 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x2534 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4377,7 +4377,7 @@ static mut enc_to_uni_cp866: enc_to_uni = {
         ],
     }
 };
-static mut enc_to_uni_s2_macroman_00: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_macroman_00: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4445,7 +4445,7 @@ static mut enc_to_uni_s2_macroman_00: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x3f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_macroman_40: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_macroman_40: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0x40 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0x41 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4513,7 +4513,7 @@ static mut enc_to_uni_s2_macroman_40: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_macroman_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_macroman_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0xc4 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xc5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4581,7 +4581,7 @@ static mut enc_to_uni_s2_macroman_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xf8 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_s2_macroman_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
+static enc_to_uni_s2_macroman_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
     uni_cp: [
         0xbf as ::core::ffi::c_int as ::core::ffi::c_ushort,
         0xa1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4677,7 +4677,7 @@ static mut enc_to_uni_index: [*const enc_to_uni; 14] = {
         ::core::ptr::null::<enc_to_uni>(),
     ]
 };
-static mut unimap_iso885915: [uni_to_enc; 27] = [
+static unimap_iso885915: [uni_to_enc; 27] = [
     uni_to_enc {
         un_code_point: 0xa5 as ::core::ffi::c_ushort,
         cs_code: 0xa5 as ::core::ffi::c_uchar,
@@ -4787,7 +4787,7 @@ static mut unimap_iso885915: [uni_to_enc; 27] = [
         cs_code: 0xa4 as ::core::ffi::c_uchar,
     },
 ];
-static mut unimap_win1252: [uni_to_enc; 27] = [
+static unimap_win1252: [uni_to_enc; 27] = [
     uni_to_enc {
         un_code_point: 0x152 as ::core::ffi::c_ushort,
         cs_code: 0x8c as ::core::ffi::c_uchar,
@@ -4897,7 +4897,7 @@ static mut unimap_win1252: [uni_to_enc; 27] = [
         cs_code: 0x99 as ::core::ffi::c_uchar,
     },
 ];
-static mut unimap_win1251: [uni_to_enc; 127] = [
+static unimap_win1251: [uni_to_enc; 127] = [
     uni_to_enc {
         un_code_point: 0xa0 as ::core::ffi::c_ushort,
         cs_code: 0xa0 as ::core::ffi::c_uchar,
@@ -5407,7 +5407,7 @@ static mut unimap_win1251: [uni_to_enc; 127] = [
         cs_code: 0x99 as ::core::ffi::c_uchar,
     },
 ];
-static mut unimap_koi8r: [uni_to_enc; 128] = [
+static unimap_koi8r: [uni_to_enc; 128] = [
     uni_to_enc {
         un_code_point: 0xa0 as ::core::ffi::c_ushort,
         cs_code: 0x9a as ::core::ffi::c_uchar,
@@ -5921,7 +5921,7 @@ static mut unimap_koi8r: [uni_to_enc; 128] = [
         cs_code: 0x94 as ::core::ffi::c_uchar,
     },
 ];
-static mut unimap_cp866: [uni_to_enc; 128] = [
+static unimap_cp866: [uni_to_enc; 128] = [
     uni_to_enc {
         un_code_point: 0xa0 as ::core::ffi::c_ushort,
         cs_code: 0xff as ::core::ffi::c_uchar,
@@ -6435,7 +6435,7 @@ static mut unimap_cp866: [uni_to_enc; 128] = [
         cs_code: 0xfe as ::core::ffi::c_uchar,
     },
 ];
-static mut unimap_macroman: [uni_to_enc; 128] = [
+static unimap_macroman: [uni_to_enc; 128] = [
     uni_to_enc {
         un_code_point: 0xa0 as ::core::ffi::c_ushort,
         cs_code: 0xca as ::core::ffi::c_uchar,
@@ -88595,4 +88595,4 @@ unsafe extern "C" fn run_static_initializers() {
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
 #[cfg_attr(target_os = "windows", link_section = ".CRT$XIB")]
 #[cfg_attr(target_os = "macos", link_section = "__DATA,__mod_init_func")]
-static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializers];
+static mut INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializers];
