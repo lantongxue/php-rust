@@ -9,4 +9,5 @@
 //! stay small.
 
 pub mod ext_gd_gd;
+pub mod gd_core;
 pub mod ext_gd_gd_compat;

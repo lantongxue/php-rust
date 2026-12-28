@@ -1,0 +1,60 @@
+#![forbid(unsafe_code)]
+//! Pure image-signature sniffing for ext/gd, extracted on
+//! the pure-Rust line. The adapter owns the AVIF stream
+//! check; this kernel only matches the magic bytes in the
+//! upstream order. Returns the PHP_GDIMG_TYPE_* value, -1
+//! for data shorter than 12 bytes, or -2 when no signature
+//! matched and the adapter must run its AVIF/WBM fallback.
+
+pub const TYPE_GIF: i32 = 1;
+pub const TYPE_PNG: i32 = 2;
+pub const TYPE_JPG: i32 = 3;
+pub const TYPE_BMP: i32 = 12;
+pub const TYPE_GD2: i32 = 9;
+pub const TYPE_WEBP: i32 = 11;
+
+pub fn signature_image_type(data: &[u8]) -> i32 {
+    if data.len() < 12 {
+        return -1;
+    }
+    if &data[..3] == b"gd2" {
+        TYPE_GD2
+    } else if &data[..3] == [0xff, 0xd8, 0xff] {
+        TYPE_JPG
+    } else if &data[..8] == [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] {
+        TYPE_PNG
+    } else if &data[..3] == b"GIF" {
+        TYPE_GIF
+    } else if &data[..2] == b"BM" {
+        TYPE_BMP
+    } else if &data[..4] == b"RIFF" && &data[8..12] == b"WEBP" {
+        TYPE_WEBP
+    } else {
+        -2
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vectors() {
+        assert_eq!(signature_image_type(b"GIF89a123456"), TYPE_GIF);
+        assert_eq!(signature_image_type(b"GIF"), -1);
+        assert_eq!(
+            signature_image_type(&[0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0, 0, 0, 0, 0]),
+            TYPE_JPG
+        );
+        assert_eq!(
+            signature_image_type(&[0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]),
+            TYPE_PNG
+        );
+        assert_eq!(signature_image_type(b"BM1234567890"), TYPE_BMP);
+        assert_eq!(signature_image_type(b"gd2123456789"), TYPE_GD2);
+        assert_eq!(signature_image_type(b"RIFF\x24\0\0\0WEBP"), TYPE_WEBP);
+        assert_eq!(signature_image_type(b"RIFF\x24\0\0\0WAVE"), -2);
+        assert_eq!(signature_image_type(b"\0wbmpdata123"), -2);
+        assert_eq!(signature_image_type(b""), -1);
+    }
+}

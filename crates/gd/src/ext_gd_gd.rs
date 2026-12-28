@@ -6714,68 +6714,12 @@ static php_sig_gd2: [::core::ffi::c_char; 3] = [
     '2' as i32 as ::core::ffi::c_char,
 ];
 unsafe fn _php_image_type(mut data: *mut zend_string) -> ::core::ffi::c_int {
-    if (*data).len < 12 as size_t {
-        return -(1 as ::core::ffi::c_int);
-    }
-    if memcmp(
-        &raw mut (*data).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        &raw const php_sig_gd2 as *const ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t,
-    ) == 0
-    {
-        return PHP_GDIMG_TYPE_GD2
-    } else if memcmp(
-        &raw mut (*data).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        &raw const php_sig_jpg as *const ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t,
-    ) == 0
-    {
-        return PHP_GDIMG_TYPE_JPG
-    } else if memcmp(
-        &raw mut (*data).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        &raw const php_sig_png as *const ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
-    ) == 0
-    {
-        return PHP_GDIMG_TYPE_PNG
-    } else if memcmp(
-        &raw mut (*data).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        &raw const php_sig_gif as *const ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t,
-    ) == 0
-    {
-        return PHP_GDIMG_TYPE_GIF
-    } else if memcmp(
-        &raw mut (*data).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        &raw const php_sig_bmp as *const ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t,
-    ) == 0
-    {
-        return PHP_GDIMG_TYPE_BMP
-    } else if memcmp(
-        &raw mut (*data).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        &raw const php_sig_riff as *const ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t,
-    ) == 0
-        && memcmp(
-            (&raw mut (*data).val as *mut ::core::ffi::c_char)
-                .offset(
-                    ::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize as isize,
-                )
-                .offset(::core::mem::size_of::<uint32_t>() as usize as isize)
-                as *const ::core::ffi::c_void,
-            &raw const php_sig_webp as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            ::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t,
-        ) == 0
-    {
-        return PHP_GDIMG_TYPE_WEBP
+    let sniffed = crate::gd_core::signature_image_type(::core::slice::from_raw_parts(
+        &raw const (*data).val as *const u8,
+        (*data).len,
+    ));
+    if sniffed != -2 {
+        return sniffed;
     }
     let mut image_stream: *mut php_stream = _php_stream_memory_open(
         0x1 as ::core::ffi::c_int,
