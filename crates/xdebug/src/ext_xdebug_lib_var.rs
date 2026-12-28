@@ -816,69 +816,13 @@ pub unsafe extern "C" fn xdebug_objdebug_pp(
 pub unsafe extern "C" fn xdebug_error_type_simple(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    match type_0 {
-        E_ERROR | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR => {
-            return strdup(b"fatal-error\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        E_RECOVERABLE_ERROR => {
-            return strdup(
-                b"recoverable-fatal-error\0" as *const u8 as *const ::core::ffi::c_char,
-            );
-        }
-        E_WARNING | E_CORE_WARNING | E_COMPILE_WARNING | E_USER_WARNING => {
-            return strdup(b"warning\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        E_PARSE => {
-            return strdup(b"parse-error\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        E_NOTICE | E_USER_NOTICE => {
-            return strdup(b"notice\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        E_STRICT => {
-            return strdup(
-                b"strict-standards\0" as *const u8 as *const ::core::ffi::c_char,
-            );
-        }
-        E_DEPRECATED | E_USER_DEPRECATED => {
-            return strdup(b"deprecated\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        0 => return strdup(b"xdebug\0" as *const u8 as *const ::core::ffi::c_char),
-        _ => return strdup(b"unknown-error\0" as *const u8 as *const ::core::ffi::c_char),
-    };
+    return strdup(crate::xdebug_core::error_type_simple(type_0).as_ptr() as *const ::core::ffi::c_char);
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_error_type(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    match type_0 {
-        E_ERROR | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR => {
-            return strdup(b"Fatal error\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        E_RECOVERABLE_ERROR => {
-            return strdup(
-                b"Recoverable fatal error\0" as *const u8 as *const ::core::ffi::c_char,
-            );
-        }
-        E_WARNING | E_CORE_WARNING | E_COMPILE_WARNING | E_USER_WARNING => {
-            return strdup(b"Warning\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        E_PARSE => {
-            return strdup(b"Parse error\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        E_NOTICE | E_USER_NOTICE => {
-            return strdup(b"Notice\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        E_STRICT => {
-            return strdup(
-                b"Strict standards\0" as *const u8 as *const ::core::ffi::c_char,
-            );
-        }
-        E_DEPRECATED | E_USER_DEPRECATED => {
-            return strdup(b"Deprecated\0" as *const u8 as *const ::core::ffi::c_char);
-        }
-        0 => return strdup(b"Xdebug\0" as *const u8 as *const ::core::ffi::c_char),
-        _ => return strdup(b"Unknown error\0" as *const u8 as *const ::core::ffi::c_char),
-    };
+    return strdup(crate::xdebug_core::error_type(type_0).as_ptr() as *const ::core::ffi::c_char);
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_get_zval_with_opline(

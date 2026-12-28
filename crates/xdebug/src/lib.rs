@@ -15,6 +15,7 @@
 #![allow(dead_code, non_camel_case_types, non_snake_case,
         non_upper_case_globals, unused_assignments, unused_mut,
         unused_imports, unused_variables, clippy::all)]
+pub mod xdebug_core;
 pub mod valist;
 pub mod deferred;
 pub mod ext_xdebug_lib_xdebug_strndup;

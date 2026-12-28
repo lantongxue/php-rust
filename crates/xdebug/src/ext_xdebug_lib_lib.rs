@@ -1016,27 +1016,7 @@ pub unsafe extern "C" fn xdebug_lib_start_upon_error() -> ::core::ffi::c_int {
 pub extern "C" fn xdebug_lib_mode_from_value(
     mut mode: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
-    match mode {
-        XDEBUG_MODE_DEVELOP => {
-            return b"develop\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        XDEBUG_MODE_COVERAGE => {
-            return b"coverage\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        XDEBUG_MODE_STEP_DEBUG => {
-            return b"debug\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        XDEBUG_MODE_GCSTATS => {
-            return b"gcstats\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        XDEBUG_MODE_PROFILING => {
-            return b"profile\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        XDEBUG_MODE_TRACING => {
-            return b"trace\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        _ => return b"?\0" as *const u8 as *const ::core::ffi::c_char,
-    };
+    return crate::xdebug_core::mode_from_value(mode).as_ptr() as *const ::core::ffi::c_char;
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_find_in_globals(
