@@ -800,14 +800,8 @@ pub const REDIS_COMPRESSION_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const REDIS_COMPRESSION_LZF: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const REDIS_COMPRESSION_ZSTD: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const REDIS_COMPRESSION_LZ4: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn redis_strncmp(
-    mut s1: *const ::core::ffi::c_char,
-    mut s2: *const ::core::ffi::c_char,
-    mut n: size_t,
-) -> ::core::ffi::c_int {
-    return strncmp(s1, s2, n);
-}
+use php_zend_helpers::redis_strncmp;
+
 #[inline(always)]
 unsafe extern "C" fn redis_strncasecmp(
     mut s1: *const ::core::ffi::c_char,
@@ -820,6 +814,7 @@ unsafe extern "C" fn redis_strncasecmp(
 unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
+
 pub const CLUSTER_SESSION_PREFIX: [::core::ffi::c_char; 26] = unsafe {
     ::core::mem::transmute::<
         [u8; 26],

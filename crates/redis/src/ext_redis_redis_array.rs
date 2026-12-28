@@ -682,12 +682,10 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 
 use php_zend_helpers::zend_object_properties_size;
 
-#[inline(always)]
-unsafe extern "C" fn redis_class_deny_serialization(mut ce: *mut zend_class_entry) {}
-#[inline(always)]
-unsafe extern "C" fn phpredis_zval_object(mut zv: *mut zval) -> *mut zend_object {
-    return (*zv).value.obj as *mut zend_object;
-}
+use php_zend_helpers::redis_class_deny_serialization;
+
+use php_zend_helpers::phpredis_zval_object;
+
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PIPELINE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[inline(always)]

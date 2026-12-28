@@ -2397,13 +2397,8 @@ pub static mut random_module_entry: zend_module_entry = unsafe {
 };
 pub const PHP_MT_RAND_MAX: zend_long = 0x7fffffff as ::core::ffi::c_int as zend_long;
 pub const PHP_RANDOM_RANGE_ATTEMPTS: ::core::ffi::c_int = 50 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn php_random_engine_from_obj(
-    mut object: *mut zend_object,
-) -> *mut php_random_engine {
-    return (object as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-        as *mut php_random_engine;
-}
+use php_zend_helpers::php_random_engine_from_obj;
+
 #[inline]
 unsafe extern "C" fn php_random_randomizer_from_obj(
     mut object: *mut zend_object,

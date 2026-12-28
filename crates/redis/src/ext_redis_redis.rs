@@ -2152,8 +2152,8 @@ unsafe extern "C" fn php_random_bytes_silent(
 ) -> zend_result {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[inline(always)]
-unsafe extern "C" fn redis_class_deny_serialization(mut ce: *mut zend_class_entry) {}
+use php_zend_helpers::redis_class_deny_serialization;
+
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_free_ex;
@@ -2190,23 +2190,15 @@ use php_zend_helpers::smart_string_free_ex;
 
 use php_zend_helpers::smart_string_appendl_ex;
 
-#[inline(always)]
-unsafe extern "C" fn phpredis_zval_object(mut zv: *mut zval) -> *mut zend_object {
-    return (*zv).value.obj as *mut zend_object;
-}
+use php_zend_helpers::phpredis_zval_object;
+
 pub const REDIS_SCAN_RETRY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const REDIS_SCAN_PREFIX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ATOMIC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PIPELINE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn redis_strncmp(
-    mut s1: *const ::core::ffi::c_char,
-    mut s2: *const ::core::ffi::c_char,
-    mut n: size_t,
-) -> ::core::ffi::c_int {
-    return strncmp(s1, s2, n);
-}
+use php_zend_helpers::redis_strncmp;
+
 #[inline(always)]
 unsafe extern "C" fn redis_str_eq(
     mut s: *const ::core::ffi::c_char,
@@ -2238,6 +2230,7 @@ unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
         ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
     }
 }
+
 pub const PHP_REDIS_VERSION: [::core::ffi::c_char; 9] = unsafe {
     ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"6.3.0RC1\0")
 };
@@ -12290,6 +12283,7 @@ unsafe extern "C" fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
 unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
+
 #[inline(always)]
 unsafe extern "C" fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
     return (*(*c).flags).mode as ::core::ffi::c_int != MULTI;

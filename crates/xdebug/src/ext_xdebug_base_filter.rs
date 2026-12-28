@@ -323,18 +323,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_string;
 
-#[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
-    mut v: *mut xdebug_vector,
-    mut index: size_t,
-) -> *mut ::core::ffi::c_void {
-    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= (*v).count {
-        return NULL;
-    }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
+use php_zend_helpers::xdebug_vector_element_get;
+
 pub const XFUNC_INCLUDES: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_is_stack_frame_filtered(

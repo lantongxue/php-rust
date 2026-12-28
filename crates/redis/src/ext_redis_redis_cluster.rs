@@ -2007,14 +2007,12 @@ use php_zend_helpers::zend_tmp_string_release;
 
 use php_zend_helpers::zend_object_properties_size;
 
-#[inline(always)]
-unsafe extern "C" fn redis_class_deny_serialization(mut ce: *mut zend_class_entry) {}
+use php_zend_helpers::redis_class_deny_serialization;
+
 use php_zend_helpers::smart_str_0;
 
-#[inline(always)]
-unsafe extern "C" fn phpredis_zval_object(mut zv: *mut zval) -> *mut zend_object {
-    return (*zv).value.obj as *mut zend_object;
-}
+use php_zend_helpers::phpredis_zval_object;
+
 pub const REDIS_SCAN_RETRY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const REDIS_SCAN_PREFIX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ATOMIC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2025,6 +2023,7 @@ unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
         ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
     }
 }
+
 #[inline]
 unsafe extern "C" fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
     let mut ctx: RedisCmdCtx = (*cmd).ctx;
@@ -2039,6 +2038,7 @@ unsafe extern "C" fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
 unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
+
 pub const REDIS_CLUSTER_SLOTS: ::core::ffi::c_int = 16384 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn cluster_caching_enabled() -> zend_bool {

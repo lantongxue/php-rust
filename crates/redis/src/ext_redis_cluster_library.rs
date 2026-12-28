@@ -1033,14 +1033,8 @@ pub const REDIS_FAILOVER_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const REDIS_FAILOVER_DISTRIBUTE_SLAVES: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const ATOMIC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn redis_strncmp(
-    mut s1: *const ::core::ffi::c_char,
-    mut s2: *const ::core::ffi::c_char,
-    mut n: size_t,
-) -> ::core::ffi::c_int {
-    return strncmp(s1, s2, n);
-}
+use php_zend_helpers::redis_strncmp;
+
 pub const RESP_MULTI_CMD: [::core::ffi::c_char; 16] = unsafe {
     ::core::mem::transmute::<
         [u8; 16],
@@ -1051,6 +1045,7 @@ pub const RESP_MULTI_CMD: [::core::ffi::c_char; 16] = unsafe {
 unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
+
 #[inline(always)]
 unsafe extern "C" fn redis_zval_long_long(
     mut zv: *mut zval,

@@ -977,26 +977,8 @@ use php_zend_helpers::zend_parse_arg_long_ex;
 
 use php_zend_helpers::zend_parse_arg_long;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_number(
-    mut arg: *mut zval,
-    mut dest: *mut *mut zval,
-    mut check_null: bool,
-    mut arg_num: uint32_t,
-) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
-        || zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-    {
-        *dest = arg;
-    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return zend_parse_arg_number_slow(arg, dest, arg_num);
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_number;
+
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_number_or_str(
     mut arg: *mut zval,

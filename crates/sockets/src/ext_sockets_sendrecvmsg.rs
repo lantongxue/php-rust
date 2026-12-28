@@ -484,11 +484,8 @@ use php_zend_helpers::zend_hash_str_update_mem;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-#[inline]
-unsafe extern "C" fn socket_from_obj(mut obj: *mut zend_object) -> *mut php_socket {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_socket;
-}
+use php_zend_helpers::socket_from_obj;
+
 pub const KEY_RECVMSG_RET: [::core::ffi::c_char; 12] = unsafe {
     ::core::mem::transmute::<[u8; 12], [::core::ffi::c_char; 12]>(*b"recvmsg_ret\0")
 };

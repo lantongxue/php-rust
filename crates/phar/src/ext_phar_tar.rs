@@ -663,60 +663,10 @@ pub const TAR_LONGLINK: ::core::ffi::c_int = 'K' as i32;
 pub const TAR_LONGNAME: ::core::ffi::c_int = 'L' as i32;
 pub const TAR_GLOBAL_HDR: ::core::ffi::c_int = 'g' as i32;
 pub const TAR_FILE_HDR: ::core::ffi::c_int = 'x' as i32;
-#[inline]
-unsafe extern "C" fn phar_validate_alias(
-    mut alias: *const ::core::ffi::c_char,
-    mut alias_len: size_t,
-) -> bool {
-    return !(!memchr(alias as *const ::core::ffi::c_void, '/' as i32, alias_len)
-        .is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, '\\' as i32, alias_len).is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, ':' as i32, alias_len).is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, ';' as i32, alias_len).is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, '\n' as i32, alias_len).is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, '\r' as i32, alias_len)
-            .is_null());
-}
-#[inline]
-unsafe extern "C" fn phar_set_inode(mut entry: *mut phar_entry_info) {
-    let mut tmp: [::core::ffi::c_char; 4096] = [0; 4096];
-    let mut tmp_len: size_t = 0;
-    let mut len1: size_t = 0;
-    let mut len2: size_t = 0;
-    tmp_len = if (4096 as size_t)
-        < (*(*entry).filename).len.wrapping_add((*(*entry).phar).fname_len as size_t)
-    {
-        4096 as size_t
-    } else {
-        (*(*entry).filename).len.wrapping_add((*(*entry).phar).fname_len as size_t)
-    };
-    len1 = if ((*(*entry).phar).fname_len as size_t) < tmp_len {
-        (*(*entry).phar).fname_len as size_t
-    } else {
-        tmp_len
-    };
-    if !(*(*entry).phar).fname.is_null() {
-        memcpy(
-            &raw mut tmp as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            (*(*entry).phar).fname as *const ::core::ffi::c_void,
-            len1,
-        );
-    }
-    len2 = if tmp_len.wrapping_sub(len1) < (*(*entry).filename).len {
-        tmp_len.wrapping_sub(len1)
-    } else {
-        (*(*entry).filename).len
-    };
-    memcpy(
-        (&raw mut tmp as *mut ::core::ffi::c_char).offset(len1 as isize)
-            as *mut ::core::ffi::c_void,
-        &raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        len2,
-    );
-    (*entry).inode = zend_hash_func(&raw mut tmp as *mut ::core::ffi::c_char, tmp_len)
-        as ::core::ffi::c_ushort;
-}
+use php_zend_helpers::phar_validate_alias;
+
+use php_zend_helpers::phar_set_inode;
+
 #[inline]
 unsafe extern "C" fn phar_entry_can_remove(mut entry: *mut phar_entry_info) -> bool {
     return (*entry).fp_refcount == 0 as ::core::ffi::c_int

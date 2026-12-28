@@ -11329,11 +11329,8 @@ pub unsafe extern "C" fn zif_socket_addrinfo_explain(
     );
 }
 pub const PHP_SOCKETS_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
-#[inline]
-unsafe extern "C" fn socket_from_obj(mut obj: *mut zend_object) -> *mut php_socket {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_socket;
-}
+use php_zend_helpers::socket_from_obj;
+
 pub const PHP_NORMAL_READ: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_BINARY_READ: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const TCP_CONGESTION: zend_long = 13 as zend_long;

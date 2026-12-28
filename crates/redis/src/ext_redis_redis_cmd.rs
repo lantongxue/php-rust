@@ -499,6 +499,7 @@ unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
         ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
     }
 }
+
 pub const REDIS_MB_HDR: [::core::ffi::c_char; 14] = unsafe {
     ::core::mem::transmute::<[u8; 14], [::core::ffi::c_char; 14]>(*b"PHPREDISPHP\r\n\0")
 };

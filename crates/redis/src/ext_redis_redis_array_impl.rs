@@ -680,10 +680,8 @@ unsafe extern "C" fn redis_hash_fetch_ops(
 ) -> *const php_hash_ops {
     return php_hash_fetch_ops(zstr);
 }
-#[inline(always)]
-unsafe extern "C" fn phpredis_zval_object(mut zv: *mut zval) -> *mut zend_object {
-    return (*zv).value.obj as *mut zend_object;
-}
+use php_zend_helpers::phpredis_zval_object;
+
 pub const REDIS_STRING: ::core::ffi::c_long = 1 as ::core::ffi::c_long;
 pub const REDIS_SET: ::core::ffi::c_long = 2 as ::core::ffi::c_long;
 pub const REDIS_LIST: ::core::ffi::c_long = 3 as ::core::ffi::c_long;
@@ -691,14 +689,8 @@ pub const REDIS_ZSET: ::core::ffi::c_long = 4 as ::core::ffi::c_long;
 pub const REDIS_HASH: ::core::ffi::c_long = 5 as ::core::ffi::c_long;
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PIPELINE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn redis_strncmp(
-    mut s1: *const ::core::ffi::c_char,
-    mut s2: *const ::core::ffi::c_char,
-    mut n: size_t,
-) -> ::core::ffi::c_int {
-    return strncmp(s1, s2, n);
-}
+use php_zend_helpers::redis_strncmp;
+
 unsafe extern "C" fn ra_load_hosts(
     mut ra: *mut RedisArray,
     mut hosts: *mut HashTable,

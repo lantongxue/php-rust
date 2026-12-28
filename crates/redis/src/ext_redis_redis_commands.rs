@@ -1200,14 +1200,8 @@ pub const REDIS_SCAN_NOPREFIX: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const REDIS_BACKOFF_ALGORITHMS: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const BITOP_MIN_OFFSET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const BITOP_MAX_OFFSET: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
-#[inline(always)]
-unsafe extern "C" fn redis_strncmp(
-    mut s1: *const ::core::ffi::c_char,
-    mut s2: *const ::core::ffi::c_char,
-    mut n: size_t,
-) -> ::core::ffi::c_int {
-    return strncmp(s1, s2, n);
-}
+use php_zend_helpers::redis_strncmp;
+
 #[inline(always)]
 unsafe extern "C" fn redis_strncasecmp(
     mut s1: *const ::core::ffi::c_char,
@@ -1229,6 +1223,7 @@ unsafe extern "C" fn redis_str_ieq(
 unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
+
 #[inline(always)]
 unsafe extern "C" fn redis_cmd_set_ctx(
     mut cmd: *mut RedisCmd,

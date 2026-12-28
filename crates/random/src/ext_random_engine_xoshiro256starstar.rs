@@ -301,13 +301,8 @@ use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::php_random_bytes_throw;
 
-#[inline]
-unsafe extern "C" fn php_random_engine_from_obj(
-    mut object: *mut zend_object,
-) -> *mut php_random_engine {
-    return (object as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-        as *mut php_random_engine;
-}
+use php_zend_helpers::php_random_engine_from_obj;
+
 use php_random_algorithms::xoshiro256starstar;
 #[inline]
 #[no_mangle]

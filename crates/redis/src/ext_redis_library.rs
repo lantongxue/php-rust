@@ -1255,14 +1255,8 @@ pub const REDIS_COMPRESSION_LZ4: ::core::ffi::c_int = 3;
 pub const REDIS_BACKOFF_ALGORITHMS: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const ATOMIC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline(always)]
-unsafe extern "C" fn redis_strncmp(
-    mut s1: *const ::core::ffi::c_char,
-    mut s2: *const ::core::ffi::c_char,
-    mut n: size_t,
-) -> ::core::ffi::c_int {
-    return strncmp(s1, s2, n);
-}
+use php_zend_helpers::redis_strncmp;
+
 #[inline(always)]
 unsafe extern "C" fn redis_sock_is_atomic(
     mut redis_sock: *const RedisSock,
@@ -1275,6 +1269,7 @@ unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
         ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
     }
 }
+
 pub const REDIS_LZ4_HDR_SIZE: usize = (::core::mem::size_of::<uint8_t>() as usize)
     .wrapping_add(::core::mem::size_of::<::core::ffi::c_int>() as usize);
 pub const REDIS_LZ4_MAX_CLEVEL: ::core::ffi::c_int = LZ4HC_CLEVEL_MAX;
@@ -13061,6 +13056,7 @@ unsafe extern "C" fn redis_sock_write_raw(
 unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
+
 pub const PHP_JSON_OBJECT_AS_ARRAY: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 pub const PHP_JSON_PARSER_DEFAULT_DEPTH: ::core::ffi::c_int = 512 as ::core::ffi::c_int;

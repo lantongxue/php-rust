@@ -442,18 +442,8 @@ pub const __NFDBITS: ::core::ffi::c_int = 8 as ::core::ffi::c_int
 pub const PF_LOCAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PF_UNIX: ::core::ffi::c_int = PF_LOCAL;
 pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
-#[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
-    mut v: *mut xdebug_vector,
-    mut index: size_t,
-) -> *mut ::core::ffi::c_void {
-    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= (*v).count {
-        return NULL;
-    }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
+use php_zend_helpers::xdebug_vector_element_get;
+
 pub const XDEBUG_CONTROL_SOCKET_OFF: ::core::ffi::c_int = 1;
 pub const XDEBUG_CONTROL_SOCKET_DEFAULT: ::core::ffi::c_int = 2;
 pub const XDEBUG_CONTROL_SOCKET_TIME: ::core::ffi::c_int = 3;

@@ -349,13 +349,8 @@ unsafe extern "C" fn php_random_pcgoneseq128xslrr64_rotr64(
     let s: uint64_t = (num >> 122 as ::core::ffi::c_uint) as uint64_t;
     return v >> s | v << (s.wrapping_neg() & 63 as uint64_t);
 }
-#[inline]
-unsafe extern "C" fn php_random_engine_from_obj(
-    mut object: *mut zend_object,
-) -> *mut php_random_engine {
-    return (object as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-        as *mut php_random_engine;
-}
+use php_zend_helpers::php_random_engine_from_obj;
+
 #[inline]
 unsafe extern "C" fn step(mut s: *mut php_random_status_state_pcgoneseq128xslrr64) {
     (*s).state = php_random_uint128_add(

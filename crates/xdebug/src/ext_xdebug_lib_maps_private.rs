@@ -77,18 +77,8 @@ unsafe extern "C" fn xdebug_vector_pop(mut v: *mut xdebug_vector) {
     );
     (*v).count = (*v).count.wrapping_sub(1);
 }
-#[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
-    mut v: *mut xdebug_vector,
-    mut index: size_t,
-) -> *mut ::core::ffi::c_void {
-    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= (*v).count {
-        return NULL;
-    }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
+use php_zend_helpers::xdebug_vector_element_get;
+
 #[inline]
 unsafe extern "C" fn xdebug_vector_alloc(
     mut element_size: size_t,

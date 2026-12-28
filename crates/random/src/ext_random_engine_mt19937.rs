@@ -435,13 +435,8 @@ use php_zend_helpers::php_random_bytes_throw;
 
 use php_zend_helpers::php_random_bytes_silent;
 
-#[inline]
-unsafe extern "C" fn php_random_engine_from_obj(
-    mut object: *mut zend_object,
-) -> *mut php_random_engine {
-    return (object as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
-        as *mut php_random_engine;
-}
+use php_zend_helpers::php_random_engine_from_obj;
+
 pub const N: ::core::ffi::c_int = 624 as ::core::ffi::c_int;
 pub const M: ::core::ffi::c_int = 397 as ::core::ffi::c_int;
 #[inline]

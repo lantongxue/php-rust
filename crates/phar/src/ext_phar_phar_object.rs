@@ -1273,20 +1273,8 @@ unsafe extern "C" fn phar_get_fp_type(
 pub const PHAR_MIME_PHP: ::core::ffi::c_int = '\0' as i32;
 pub const PHAR_MIME_PHPS: ::core::ffi::c_int = 1;
 pub const PHAR_MIME_OTHER: ::core::ffi::c_int = 2;
-#[inline]
-unsafe extern "C" fn phar_validate_alias(
-    mut alias: *const ::core::ffi::c_char,
-    mut alias_len: size_t,
-) -> bool {
-    return !(!memchr(alias as *const ::core::ffi::c_void, '/' as i32, alias_len)
-        .is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, '\\' as i32, alias_len).is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, ':' as i32, alias_len).is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, ';' as i32, alias_len).is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, '\n' as i32, alias_len).is_null()
-        || !memchr(alias as *const ::core::ffi::c_void, '\r' as i32, alias_len)
-            .is_null());
-}
+use php_zend_helpers::phar_validate_alias;
+
 #[inline]
 unsafe extern "C" fn phar_path_is_magic_phar_ex(
     mut path: *const ::core::ffi::c_char,
@@ -1336,46 +1324,8 @@ unsafe extern "C" fn phar_is_magic_phar(mut path: *const zend_string) -> bool {
         (*path).len,
     );
 }
-#[inline]
-unsafe extern "C" fn phar_set_inode(mut entry: *mut phar_entry_info) {
-    let mut tmp: [::core::ffi::c_char; 4096] = [0; 4096];
-    let mut tmp_len: size_t = 0;
-    let mut len1: size_t = 0;
-    let mut len2: size_t = 0;
-    tmp_len = if (4096 as size_t)
-        < (*(*entry).filename).len.wrapping_add((*(*entry).phar).fname_len as size_t)
-    {
-        4096 as size_t
-    } else {
-        (*(*entry).filename).len.wrapping_add((*(*entry).phar).fname_len as size_t)
-    };
-    len1 = if ((*(*entry).phar).fname_len as size_t) < tmp_len {
-        (*(*entry).phar).fname_len as size_t
-    } else {
-        tmp_len
-    };
-    if !(*(*entry).phar).fname.is_null() {
-        memcpy(
-            &raw mut tmp as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            (*(*entry).phar).fname as *const ::core::ffi::c_void,
-            len1,
-        );
-    }
-    len2 = if tmp_len.wrapping_sub(len1) < (*(*entry).filename).len {
-        tmp_len.wrapping_sub(len1)
-    } else {
-        (*(*entry).filename).len
-    };
-    memcpy(
-        (&raw mut tmp as *mut ::core::ffi::c_char).offset(len1 as isize)
-            as *mut ::core::ffi::c_void,
-        &raw mut (*(*entry).filename).val as *mut ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        len2,
-    );
-    (*entry).inode = zend_hash_func(&raw mut tmp as *mut ::core::ffi::c_char, tmp_len)
-        as ::core::ffi::c_ushort;
-}
+use php_zend_helpers::phar_set_inode;
+
 static mut phar_ce_archive: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;

@@ -667,11 +667,8 @@ unsafe extern "C" fn __cmsg_nxthdr(
 }
 pub const INET_ADDRSTRLEN: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const INET6_ADDRSTRLEN: ::core::ffi::c_int = 46 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn socket_from_obj(mut obj: *mut zend_object) -> *mut php_socket {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_socket;
-}
+use php_zend_helpers::socket_from_obj;
+
 pub const MAX_USER_BUFF_SIZE: size_t = (100 as ::core::ffi::c_int
     * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
 pub const DEFAULT_BUFF_SIZE: ::core::ffi::c_int = 8192 as ::core::ffi::c_int;

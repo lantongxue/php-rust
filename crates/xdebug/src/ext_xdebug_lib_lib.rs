@@ -574,18 +574,8 @@ use php_zend_helpers::zend_string_release;
 use php_zend_helpers::zend_hash_str_find_deref;
 
 pub const ZEND_USER_OPCODE_DISPATCH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
-    mut v: *mut xdebug_vector,
-    mut index: size_t,
-) -> *mut ::core::ffi::c_void {
-    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= (*v).count {
-        return NULL;
-    }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
+use php_zend_helpers::xdebug_vector_element_get;
+
 pub const XDEBUG_MODE_OFF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_MODE_DEVELOP: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
