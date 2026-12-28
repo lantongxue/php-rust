@@ -720,38 +720,8 @@ use php_zend_helpers::zend_parse_arg_str_ex;
 
 use php_zend_helpers::zend_parse_arg_str;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_func(
-    mut arg: *mut zval,
-    mut dest_fci: *mut zend_fcall_info,
-    mut dest_fcc: *mut zend_fcall_info_cache,
-    mut check_null: bool,
-    mut error: *mut *mut ::core::ffi::c_char,
-    mut free_trampoline: bool,
-) -> bool {
-    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        (*dest_fci).size = 0 as size_t;
-        (*dest_fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
-        *error = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    } else if (zend_fcall_info_init(
-        arg,
-        0 as uint32_t,
-        dest_fci,
-        dest_fcc,
-        ::core::ptr::null_mut::<*mut zend_string>(),
-        error,
-    ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        return false
-    }
-    if free_trampoline {
-        zend_release_fcall_info_cache(dest_fcc);
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_func;
+
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);

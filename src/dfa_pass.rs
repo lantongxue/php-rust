@@ -538,28 +538,10 @@ use php_zend_helpers::zval_get_double;
 
 use php_zend_helpers::zend_string_tolower;
 
-#[inline(always)]
-unsafe extern "C" fn zend_arena_checkpoint(mut arena: *mut zend_arena) -> *mut ::core::ffi::c_void {
-    return (*arena).ptr as *mut ::core::ffi::c_void;
-}
-#[inline(always)]
-unsafe extern "C" fn zend_arena_release(
-    mut arena_ptr: *mut *mut zend_arena,
-    mut checkpoint: *mut ::core::ffi::c_void,
-) {
-    let mut arena: *mut zend_arena = *arena_ptr;
-    while (checkpoint as *mut ::core::ffi::c_char > (*arena).end) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        || (checkpoint as *mut ::core::ffi::c_char <= arena as *mut ::core::ffi::c_char)
-    {
-        let mut prev: *mut zend_arena = (*arena).prev;
-        _efree(arena as *mut ::core::ffi::c_void);
-        arena = prev;
-        *arena_ptr = arena;
-    }
-    (*arena).ptr = checkpoint as *mut ::core::ffi::c_char;
-}
+use php_zend_helpers::zend_arena_checkpoint;
+
+use php_zend_helpers::zend_arena_release;
+
 pub const ZEND_OPTIMIZER_PASS_8: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int;
 pub const ZEND_OPTIMIZER_PASS_14: ::core::ffi::c_int =

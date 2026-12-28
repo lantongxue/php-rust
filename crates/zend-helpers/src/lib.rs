@@ -2242,3 +2242,231 @@ pub unsafe extern "C" fn mb_convert_buf_add2(
     *fresh2 = c2 as ::core::ffi::c_uchar;
     out
 }
+
+// ---- round 112 b4: arena/fcc/parse-arg/unwrap/gc-root helpers ----
+use php_zend_layout::{
+    NominalErrorInfo, NominalExecuteData, NominalIniEntry, NominalModuleEntry, NominalOp,
+    ZendArena, ZendExecutorGlobals, ZendFcallInfo, ZendFiber, ZendFiberContext,
+    ZendStrtodBigint,
+};
+pub type zend_arena = ZendArena;
+pub type zend_fcall_info = ZendFcallInfo<zval, zend_object, HashTable>;
+pub type zend_executor_globals = ZendExecutorGlobals<
+    zval,
+    zend_array,
+    HashTable,
+    NominalExecuteData,
+    zend_class_entry,
+    zend_object,
+    NominalOp,
+    NominalModuleEntry,
+    NominalIniEntry,
+    zend_string,
+    NominalErrorInfo,
+    ZendFiberContext,
+    ZendFiber,
+    zend_function,
+    ZendStrtodBigint,
+>;
+const ZEND_MM_ALIGNMENT: size_t = 8;
+const ZEND_MM_ALIGNMENT_MASK: size_t = !(ZEND_MM_ALIGNMENT - 1);
+const SUCCESS: zend_result = 0;
+const E_ERROR: ::core::ffi::c_int = 1 << 0;
+extern "C" {
+    static mut executor_globals: zend_executor_globals;
+    fn zend_fcall_info_init(
+        callable: *mut zval,
+        check_flags: uint32_t,
+        fci: *mut zend_fcall_info,
+        fcc: *mut zend_fcall_info_cache,
+        callable_name: *mut *mut zend_string,
+        error: *mut *mut ::core::ffi::c_char,
+    ) -> zend_result;
+    fn zend_error_noreturn(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...)
+        -> !;
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_arena_alloc(
+    arena_ptr: *mut *mut zend_arena,
+    mut size: size_t,
+) -> *mut ::core::ffi::c_void {
+    let arena: *mut zend_arena = *arena_ptr;
+    let mut ptr: *mut ::core::ffi::c_char = (*arena).ptr;
+    size = size
+        .wrapping_add(ZEND_MM_ALIGNMENT)
+        .wrapping_sub(1)
+        & ZEND_MM_ALIGNMENT_MASK;
+    if size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t {
+        (*arena).ptr = ptr.offset(size as isize);
+    } else {
+        let header = (::core::mem::size_of::<zend_arena>())
+            .wrapping_add(ZEND_MM_ALIGNMENT)
+            .wrapping_sub(1)
+            & ZEND_MM_ALIGNMENT_MASK;
+        let arena_size: size_t = if size.wrapping_add(header)
+            > (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+                as size_t
+        {
+            size.wrapping_add(header)
+        } else {
+            (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
+                as size_t
+        };
+        // TU copies carried a dead `if false` size-class branch.
+        let new_arena: *mut zend_arena = _emalloc(arena_size) as *mut zend_arena;
+        ptr = (new_arena as *mut ::core::ffi::c_char).offset(header as isize);
+        (*new_arena).ptr = ptr.offset(size as isize);
+        (*new_arena).end = (new_arena as *mut ::core::ffi::c_char).offset(arena_size as isize);
+        (*new_arena).prev = arena;
+        *arena_ptr = new_arena;
+    }
+    ptr as *mut ::core::ffi::c_void
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_arena_calloc(
+    arena_ptr: *mut *mut zend_arena,
+    count: size_t,
+    unit_size: size_t,
+) -> *mut ::core::ffi::c_void {
+    let mut overflow: bool = false;
+    let size: size_t = zend_safe_address(unit_size, count, 0 as size_t, &raw mut overflow);
+    if overflow {
+        zend_error_noreturn(
+            E_ERROR,
+            b"Possible integer overflow in zend_arena_calloc() (%zu * %zu)\0" as *const u8
+                as *const ::core::ffi::c_char,
+            unit_size,
+            count,
+        );
+    }
+    let ret: *mut ::core::ffi::c_void = zend_arena_alloc(arena_ptr, size);
+    memset(ret, 0 as ::core::ffi::c_int, size);
+    ret
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_arena_release(
+    arena_ptr: *mut *mut zend_arena,
+    checkpoint: *mut ::core::ffi::c_void,
+) {
+    let mut arena: *mut zend_arena = *arena_ptr;
+    while checkpoint as *mut ::core::ffi::c_char > (*arena).end
+        || checkpoint as *mut ::core::ffi::c_char <= arena as *mut ::core::ffi::c_char
+    {
+        let prev: *mut zend_arena = (*arena).prev;
+        _efree(arena as *mut ::core::ffi::c_void);
+        arena = prev;
+        *arena_ptr = arena;
+    }
+    (*arena).ptr = checkpoint as *mut ::core::ffi::c_char;
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_arena_checkpoint(arena: *mut zend_arena) -> *mut ::core::ffi::c_void {
+    (*arena).ptr as *mut ::core::ffi::c_void
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_fcc_addref(fcc: *mut zend_fcall_info_cache) {
+    if (*fcc).function_handler == &raw mut executor_globals.trampoline {
+        // TU copies carried a dead `if false` size-class branch.
+        let copy: *mut zend_function =
+            _emalloc(::core::mem::size_of::<zend_function>()) as *mut zend_function;
+        memcpy(
+            copy as *mut ::core::ffi::c_void,
+            (*fcc).function_handler as *const ::core::ffi::c_void,
+            ::core::mem::size_of::<zend_function>(),
+        );
+        (*(*fcc).function_handler).common.function_name =
+            ::core::ptr::null_mut::<zend_string>();
+        (*fcc).function_handler = copy;
+    }
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
+        zend_gc_addref(&raw mut (*(*fcc).object).gc);
+    }
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
+        zend_gc_addref(&raw mut (*(*fcc).closure).gc);
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_fcc_dup(
+    dest: *mut zend_fcall_info_cache,
+    src: *const zend_fcall_info_cache,
+) {
+    memcpy(
+        dest as *mut ::core::ffi::c_void,
+        src as *const ::core::ffi::c_void,
+        ::core::mem::size_of::<zend_fcall_info_cache>(),
+    );
+    zend_fcc_addref(dest);
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_parse_arg_func(
+    arg: *mut zval,
+    dest_fci: *mut zend_fcall_info,
+    dest_fcc: *mut zend_fcall_info_cache,
+    check_null: bool,
+    error: *mut *mut ::core::ffi::c_char,
+    free_trampoline: bool,
+) -> bool {
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int)
+    {
+        (*dest_fci).size = 0 as size_t;
+        (*dest_fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
+        *error = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    } else if zend_fcall_info_init(
+        arg,
+        0 as uint32_t,
+        dest_fci,
+        dest_fcc,
+        ::core::ptr::null_mut::<*mut zend_string>(),
+        error,
+    ) as ::core::ffi::c_int
+        != SUCCESS as ::core::ffi::c_int
+    {
+        return false;
+    }
+    if free_trampoline {
+        zend_release_fcall_info_cache(dest_fcc);
+    }
+    true
+}
+#[inline(always)]
+pub unsafe extern "C" fn zend_unwrap_reference(op: *mut zval) {
+    if zval_refcount_p(op) == 1 as uint32_t {
+        let ref_0: *mut zend_reference = (*op).value.ref_0;
+        (*op).value.counted = (*ref_0).val.value.counted;
+        (*op).u1.type_info = (*ref_0).val.u1.type_info;
+        // TU copies carried a dead `if false` size-class branch.
+        _efree(ref_0 as *mut ::core::ffi::c_void);
+    } else {
+        zval_delref_p(op);
+        let gc: *mut zend_refcounted = (*(*op).value.ref_0).val.value.counted;
+        let t: uint32_t = (*(*op).value.ref_0).val.u1.type_info;
+        (*op).value.counted = gc;
+        (*op).u1.type_info = t;
+        if php_zend_type_core::flags_any_set(t, 0xff00 as uint32_t) {
+            zend_gc_addref(&raw mut (*gc).gc);
+        }
+    }
+}
+#[inline(always)]
+pub unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
+    if (*ref_0).gc.u.type_info
+        == (10 as ::core::ffi::c_int
+            | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
+            as uint32_t
+    {
+        let zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
+        if !php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable() {
+            return;
+        }
+        ref_0 = (*zv).value.counted;
+    }
+    if (*ref_0).gc.u.type_info
+        & (0xfffffc00 as uint32_t
+            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
+                as uint32_t)
+        == 0 as uint32_t
+    {
+        gc_possible_root(ref_0);
+    }
+}

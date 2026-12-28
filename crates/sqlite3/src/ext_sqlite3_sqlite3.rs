@@ -1077,108 +1077,10 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
     object: ::core::ptr::null_mut::<zend_object>(),
     closure: ::core::ptr::null_mut::<zend_object>(),
 };
-#[inline(always)]
-unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
-    if ((*fcc).function_handler == &raw mut executor_globals.trampoline) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        let mut copy: *mut zend_function = (if false {
-            if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
-                _emalloc_8()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 16 as usize {
-                _emalloc_16()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 24 as usize {
-                _emalloc_24()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 32 as usize {
-                _emalloc_32()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 40 as usize {
-                _emalloc_40()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 48 as usize {
-                _emalloc_48()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 56 as usize {
-                _emalloc_56()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 64 as usize {
-                _emalloc_64()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 80 as usize {
-                _emalloc_80()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 96 as usize {
-                _emalloc_96()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 112 as usize {
-                _emalloc_112()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 128 as usize {
-                _emalloc_128()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 160 as usize {
-                _emalloc_160()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 192 as usize {
-                _emalloc_192()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 224 as usize {
-                _emalloc_224()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 256 as usize {
-                _emalloc_256()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 320 as usize {
-                _emalloc_320()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 384 as usize {
-                _emalloc_384()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 448 as usize {
-                _emalloc_448()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 512 as usize {
-                _emalloc_512()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 640 as usize {
-                _emalloc_640()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 768 as usize {
-                _emalloc_768()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 896 as usize {
-                _emalloc_896()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 1024 as usize {
-                _emalloc_1024()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 1280 as usize {
-                _emalloc_1280()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 1536 as usize {
-                _emalloc_1536()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 1792 as usize {
-                _emalloc_1792()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 2048 as usize {
-                _emalloc_2048()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 2560 as usize {
-                _emalloc_2560()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= 3072 as usize {
-                _emalloc_3072()
-            } else if ::core::mem::size_of::<zend_function>() as usize <= ZEND_MM_MAX_LARGE_SIZE {
-                _emalloc_large(::core::mem::size_of::<zend_function>() as size_t)
-            } else {
-                _emalloc_huge(::core::mem::size_of::<zend_function>() as size_t)
-            }
-        } else {
-            _emalloc(::core::mem::size_of::<zend_function>() as size_t)
-        }) as *mut zend_function;
-        memcpy(
-            copy as *mut ::core::ffi::c_void,
-            (*fcc).function_handler as *const ::core::ffi::c_void,
-            ::core::mem::size_of::<zend_function>() as size_t,
-        );
-        (*(*fcc).function_handler).common.function_name = ::core::ptr::null_mut::<zend_string>();
-        (*fcc).function_handler = copy;
-    }
-    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
-        zend_gc_addref(&raw mut (*(*fcc).object).gc);
-    }
-    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
-        zend_gc_addref(&raw mut (*(*fcc).closure).gc);
-    }
-}
-#[inline(always)]
-unsafe extern "C" fn zend_fcc_dup(
-    mut dest: *mut zend_fcall_info_cache,
-    mut src: *const zend_fcall_info_cache,
-) {
-    memcpy(
-        dest as *mut ::core::ffi::c_void,
-        src as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<zend_fcall_info_cache>() as size_t,
-    );
-    zend_fcc_addref(dest);
-}
+use php_zend_helpers::zend_fcc_addref;
+
+use php_zend_helpers::zend_fcc_dup;
+
 use php_zend_helpers::zend_fcc_dtor;
 
 #[inline(always)]
@@ -1208,38 +1110,8 @@ use php_zend_helpers::zend_parse_arg_long_ex;
 
 use php_zend_helpers::zend_parse_arg_long;
 
-#[inline(always)]
-unsafe extern "C" fn zend_parse_arg_func(
-    mut arg: *mut zval,
-    mut dest_fci: *mut zend_fcall_info,
-    mut dest_fcc: *mut zend_fcall_info_cache,
-    mut check_null: bool,
-    mut error: *mut *mut ::core::ffi::c_char,
-    mut free_trampoline: bool,
-) -> bool {
-    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-    {
-        (*dest_fci).size = 0 as size_t;
-        (*dest_fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
-        *error = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    } else if (zend_fcall_info_init(
-        arg,
-        0 as uint32_t,
-        dest_fci,
-        dest_fcc,
-        ::core::ptr::null_mut::<*mut zend_string>(),
-        error,
-    ) as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int)
-    {
-        return false;
-    }
-    if free_trampoline {
-        zend_release_fcall_info_cache(dest_fcc);
-    }
-    return true;
-}
+use php_zend_helpers::zend_parse_arg_func;
+
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 use php_zend_helpers::zend_parse_arg_str_or_long;

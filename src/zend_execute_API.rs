@@ -1159,26 +1159,8 @@ unsafe extern "C" fn zend_active_function() -> *mut zend_function {
 }
 use php_zend_helpers::zend_object_release;
 
-#[inline(always)]
-unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
-    if ((*ref_0).gc.u.type_info
-        == (10 as ::core::ffi::c_int
-            | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as uint32_t)
-    {
-        let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
-        {
-            return;
-        }
-        ref_0 = (*zv).value.counted;
-    }
-    if crate::zend_type_core::gc_possible_root_applies(
-        (*ref_0).gc.u.type_info,
-    ) {
-        gc_possible_root(ref_0);
-    }
-}
+use php_zend_helpers::gc_check_possible_root;
+
 pub const CONST_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
