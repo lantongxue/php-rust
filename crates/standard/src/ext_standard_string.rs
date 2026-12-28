@@ -8974,7 +8974,7 @@ pub unsafe extern "C" fn php_strtr(
     }
 
     // Snapshot the mapping first: a caller may use bytes from the same buffer.
-    let mapping = unsafe { php_byte_translation(str_from, str_to, trlen) };
+    let mapping = { php_byte_translation(str_from, str_to, trlen) };
     // SAFETY: the caller provides writable, initialized string bytes.
     mapping.translate_in_place(unsafe { ::core::slice::from_raw_parts_mut(str.cast::<u8>(), len) });
     str
@@ -8987,12 +8987,12 @@ unsafe extern "C" fn php_strtr_ex(
     trlen: size_t,
 ) -> *mut zend_string {
     // SAFETY: Zend owns the initialized input bytes throughout the call.
-    let len = unsafe { (*str).len };
+    let len = { (*str).len };
     if php_zend_type_core::value_is_zero(len) || php_zend_type_core::value_is_zero(trlen) {
         return unsafe { zend_string_copy(str) };
     }
-    let mapping = unsafe { php_byte_translation(str_from, str_to, trlen) };
-    let input = unsafe {
+    let mapping = { php_byte_translation(str_from, str_to, trlen) };
+    let input = {
         ::core::slice::from_raw_parts((&raw const (*str).val).cast::<u8>(), len)
     };
     let Some(first) = mapping.first_replacement(input) else {
@@ -9001,8 +9001,8 @@ unsafe extern "C" fn php_strtr_ex(
 
     // SAFETY: allocation supplies distinct storage for len bytes and the NUL.
     // Treat it as MaybeUninit until the complete output has been written.
-    let result = unsafe { zend_string_alloc(len, false) };
-    let output = unsafe {
+    let result = { zend_string_alloc(len, false) };
+    let output = {
         ::core::slice::from_raw_parts_mut(
             (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
             len + 1,

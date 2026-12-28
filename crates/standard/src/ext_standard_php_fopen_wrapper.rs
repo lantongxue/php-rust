@@ -506,7 +506,7 @@ unsafe extern "C" fn php_stream_output_close(
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-static mut php_stream_output_ops: php_stream_ops = unsafe {
+static mut php_stream_output_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_stream_output_write
@@ -590,7 +590,7 @@ unsafe extern "C" fn php_stream_input_seek(
     }
     return -(1 as ::core::ffi::c_int);
 }
-static mut php_stream_input_ops: php_stream_ops = unsafe {
+static mut php_stream_input_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
             php_stream_input_write
@@ -1076,7 +1076,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
     }
     return stream;
 }
-static mut php_stdio_wops: php_stream_wrapper_ops = unsafe {
+static mut php_stdio_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_php
@@ -1095,7 +1095,7 @@ static mut php_stdio_wops: php_stream_wrapper_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_stream_php_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_stream_php_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const php_stdio_wops,
         abstract_0: NULL,

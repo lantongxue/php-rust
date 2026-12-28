@@ -9567,7 +9567,7 @@ pub unsafe extern "C" fn accel_preload_reload_tables() {
 pub unsafe extern "C" fn accel_extension_activate() {
     accel_activate();
 }
-static mut opcache_extension_entry: zend_extension = unsafe {
+static mut opcache_extension_entry: zend_extension = {
     _zend_extension {
         name: ACCELERATOR_PRODUCT_NAME.as_ptr(),
         version: PHP_VERSION.as_ptr(),
@@ -10171,7 +10171,7 @@ unsafe extern "C" fn zend_accel_inheritance_cache_add(
         }
     }
     zend_shared_alloc_init_xlat_table();
-    dummy = unsafe { ::core::mem::zeroed() };
+    dummy = { ::core::mem::zeroed() };
     dummy.size = ((::core::mem::size_of::<zend_inheritance_cache_entry>()
         .wrapping_sub(::core::mem::size_of::<*mut ::core::ffi::c_void>())
         .wrapping_add(

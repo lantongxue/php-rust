@@ -983,7 +983,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[no_mangle]
-pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = unsafe {
+pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
     [
         lxb_encoding_data {
             encoding: LXB_ENCODING_DEFAULT,

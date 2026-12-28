@@ -1982,7 +1982,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
     display_ini_entries(zend_module);
 }
 #[no_mangle]
-pub static mut opcache_module_entry: zend_module_entry = unsafe {
+pub static mut opcache_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,

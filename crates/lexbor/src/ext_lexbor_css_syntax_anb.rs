@@ -375,7 +375,7 @@ unsafe extern "C" fn lxb_css_parser_buffer_set(
 ) {
     lxb_css_syntax_tokenizer_buffer_set((*parser).tkz, data, length);
 }
-static mut lxb_css_syntax_anb_pipe: lxb_css_syntax_cb_pipe_t = unsafe {
+static mut lxb_css_syntax_anb_pipe: lxb_css_syntax_cb_pipe_t = {
     lxb_css_syntax_cb_pipe {
         cb: lxb_css_syntax_cb_base {
             failed: Some(

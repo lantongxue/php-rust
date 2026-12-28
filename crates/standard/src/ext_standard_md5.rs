@@ -798,7 +798,7 @@ pub unsafe extern "C" fn PHP_MD5Update(
 
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX) {
-    let digest = unsafe { (*ctx).finalize_and_clear() };
+    let digest = { (*ctx).finalize_and_clear() };
     // A C caller can give us uninitialized output storage.
     unsafe { result.cast::<[u8; 16]>().write(digest) };
 }

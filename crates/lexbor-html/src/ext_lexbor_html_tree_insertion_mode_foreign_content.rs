@@ -746,7 +746,7 @@ unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content_text(
     if (*tree).frameset_ok {
         let mut pos: *const lxb_char_t = str.data;
         let mut end: *const lxb_char_t = str.data.offset(str.length as isize);
-        static mut rep: *const lxb_char_t = unsafe {
+        static mut rep: *const lxb_char_t = {
             &raw const lexbor_str_res_ansi_replacement_character as *const lxb_char_t
         };
         while pos != end {

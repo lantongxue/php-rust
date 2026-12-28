@@ -412,7 +412,7 @@ use php_dom_helpers::php_dom_get_private_data;
 use php_dom_helpers::php_dom_next_in_tree_order;
 
 #[no_mangle]
-pub static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token = unsafe {
+pub static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token = {
     &raw const decl_php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token
 };
 static mut decl_php_dom_ns_is_html_magic_token: C2RustUnnamed_16 = unsafe {
@@ -425,7 +425,7 @@ static mut decl_php_dom_ns_is_html_magic_token: C2RustUnnamed_16 = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token = unsafe {
+pub static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token = {
     &raw const decl_php_dom_ns_is_mathml_magic_token as *const php_dom_ns_magic_token
 };
 static mut decl_php_dom_ns_is_mathml_magic_token: C2RustUnnamed_17 = unsafe {
@@ -438,7 +438,7 @@ static mut decl_php_dom_ns_is_mathml_magic_token: C2RustUnnamed_17 = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token = unsafe {
+pub static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token = {
     &raw const decl_php_dom_ns_is_svg_magic_token as *const php_dom_ns_magic_token
 };
 static mut decl_php_dom_ns_is_svg_magic_token: C2RustUnnamed_18 = unsafe {
@@ -451,7 +451,7 @@ static mut decl_php_dom_ns_is_svg_magic_token: C2RustUnnamed_18 = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token = unsafe {
+pub static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token = {
     &raw const decl_php_dom_ns_is_xlink_magic_token as *const php_dom_ns_magic_token
 };
 static mut decl_php_dom_ns_is_xlink_magic_token: C2RustUnnamed_19 = unsafe {
@@ -464,7 +464,7 @@ static mut decl_php_dom_ns_is_xlink_magic_token: C2RustUnnamed_19 = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token = unsafe {
+pub static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token = {
     &raw const decl_php_dom_ns_is_xml_magic_token as *const php_dom_ns_magic_token
 };
 static mut decl_php_dom_ns_is_xml_magic_token: C2RustUnnamed_20 = unsafe {
@@ -477,7 +477,7 @@ static mut decl_php_dom_ns_is_xml_magic_token: C2RustUnnamed_20 = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token = unsafe {
+pub static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token = {
     &raw const decl_php_dom_ns_is_xmlns_magic_token as *const php_dom_ns_magic_token
 };
 static mut decl_php_dom_ns_is_xmlns_magic_token: C2RustUnnamed_15 = unsafe {

@@ -1095,7 +1095,7 @@ unsafe extern "C" fn php_new_dom_dump_doc_to_file(
         encoding,
     );
 }
-static mut php_new_dom_default_document_handlers: php_libxml_document_handlers = unsafe {
+static mut php_new_dom_default_document_handlers: php_libxml_document_handlers = {
     php_libxml_document_handlers {
         dump_node_to_str: Some(
             php_new_dom_dump_node_to_str

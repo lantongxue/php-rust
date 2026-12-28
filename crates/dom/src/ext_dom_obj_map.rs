@@ -1186,7 +1186,7 @@ unsafe extern "C" fn dom_map_has_ns_named_item_null(
     return false_0 != 0;
 }
 #[no_mangle]
-pub static mut php_dom_obj_map_attributes: php_dom_obj_map_handler = unsafe {
+pub static mut php_dom_obj_map_attributes: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_prop_length
@@ -1210,7 +1210,7 @@ pub static mut php_dom_obj_map_attributes: php_dom_obj_map_handler = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = unsafe {
+pub static mut php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_by_tag_name_length
@@ -1237,7 +1237,7 @@ pub static mut php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_obj_map_by_class_name: php_dom_obj_map_handler = unsafe {
+pub static mut php_dom_obj_map_by_class_name: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_by_class_name_length
@@ -1264,7 +1264,7 @@ pub static mut php_dom_obj_map_by_class_name: php_dom_obj_map_handler = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_obj_map_child_nodes: php_dom_obj_map_handler = unsafe {
+pub static mut php_dom_obj_map_child_nodes: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_nodes_length
@@ -1288,7 +1288,7 @@ pub static mut php_dom_obj_map_child_nodes: php_dom_obj_map_handler = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_obj_map_nodeset: php_dom_obj_map_handler = unsafe {
+pub static mut php_dom_obj_map_nodeset: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_nodeset_length
@@ -1312,7 +1312,7 @@ pub static mut php_dom_obj_map_nodeset: php_dom_obj_map_handler = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_obj_map_entities: php_dom_obj_map_handler = unsafe {
+pub static mut php_dom_obj_map_entities: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_xmlht_length
@@ -1336,7 +1336,7 @@ pub static mut php_dom_obj_map_entities: php_dom_obj_map_handler = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_obj_map_notations: php_dom_obj_map_handler = unsafe {
+pub static mut php_dom_obj_map_notations: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_xmlht_length
@@ -1360,7 +1360,7 @@ pub static mut php_dom_obj_map_notations: php_dom_obj_map_handler = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_dom_obj_map_child_elements: php_dom_obj_map_handler = unsafe {
+pub static mut php_dom_obj_map_child_elements: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_elements_length
@@ -1387,7 +1387,7 @@ pub static mut php_dom_obj_map_child_elements: php_dom_obj_map_handler = unsafe 
     }
 };
 #[no_mangle]
-pub static mut php_dom_obj_map_noop: php_dom_obj_map_handler = unsafe {
+pub static mut php_dom_obj_map_noop: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
             dom_map_get_zero_length

@@ -2279,7 +2279,7 @@ unsafe extern "C" fn dom_token_list_it_move_forward(
         zend_hash_move_forward_ex(token_set, &raw mut (*iterator).pos);
     };
 }
-static mut dom_token_list_it_funcs: zend_object_iterator_funcs = unsafe {
+static mut dom_token_list_it_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(
             dom_token_list_it_dtor

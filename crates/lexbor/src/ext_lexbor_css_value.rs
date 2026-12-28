@@ -2826,7 +2826,7 @@ static mut lxb_css_value_data: [lxb_css_data_t; 373] = [
         unique: LXB_CSS_VALUE_SIDEWAYS_LR as ::core::ffi::c_int as uintptr_t,
     },
 ];
-static mut lxb_css_value_shs: [lexbor_shs_entry_t; 373] = unsafe {
+static mut lxb_css_value_shs: [lexbor_shs_entry_t; 373] = {
     [
         lexbor_shs_entry_t {
             key: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,

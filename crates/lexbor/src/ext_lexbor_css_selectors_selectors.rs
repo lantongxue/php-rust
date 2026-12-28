@@ -368,7 +368,7 @@ unsafe extern "C" fn lxb_css_parser_buffer_set(
 ) {
     lxb_css_syntax_tokenizer_buffer_set((*parser).tkz, data, length);
 }
-static mut lxb_css_selectors_complex_list_cb: lxb_css_syntax_cb_components_t = unsafe {
+static mut lxb_css_selectors_complex_list_cb: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -386,7 +386,7 @@ static mut lxb_css_selectors_complex_list_cb: lxb_css_syntax_cb_components_t = u
         ),
     }
 };
-static mut lxb_css_selectors_compound_list_cb: lxb_css_syntax_cb_components_t = unsafe {
+static mut lxb_css_selectors_compound_list_cb: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -404,7 +404,7 @@ static mut lxb_css_selectors_compound_list_cb: lxb_css_syntax_cb_components_t = 
         ),
     }
 };
-static mut lxb_css_selectors_simple_list_cb: lxb_css_syntax_cb_components_t = unsafe {
+static mut lxb_css_selectors_simple_list_cb: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -422,7 +422,7 @@ static mut lxb_css_selectors_simple_list_cb: lxb_css_syntax_cb_components_t = un
         ),
     }
 };
-static mut lxb_css_selectors_relative_list_cb: lxb_css_syntax_cb_components_t = unsafe {
+static mut lxb_css_selectors_relative_list_cb: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -440,7 +440,7 @@ static mut lxb_css_selectors_relative_list_cb: lxb_css_syntax_cb_components_t = 
         ),
     }
 };
-static mut lxb_css_selectors_complex_cb: lxb_css_syntax_cb_components_t = unsafe {
+static mut lxb_css_selectors_complex_cb: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -458,7 +458,7 @@ static mut lxb_css_selectors_complex_cb: lxb_css_syntax_cb_components_t = unsafe
         ),
     }
 };
-static mut lxb_css_selectors_compound_cb: lxb_css_syntax_cb_components_t = unsafe {
+static mut lxb_css_selectors_compound_cb: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -476,7 +476,7 @@ static mut lxb_css_selectors_compound_cb: lxb_css_syntax_cb_components_t = unsaf
         ),
     }
 };
-static mut lxb_css_selectors_simple_cb: lxb_css_syntax_cb_components_t = unsafe {
+static mut lxb_css_selectors_simple_cb: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -494,7 +494,7 @@ static mut lxb_css_selectors_simple_cb: lxb_css_syntax_cb_components_t = unsafe 
         ),
     }
 };
-static mut lxb_css_selectors_relative_cb: lxb_css_syntax_cb_components_t = unsafe {
+static mut lxb_css_selectors_relative_cb: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(

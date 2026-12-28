@@ -513,7 +513,7 @@ unsafe extern "C" fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment>() as size_t;
 }
 #[no_mangle]
-pub static mut zend_alloc_mmap_handlers: zend_shared_memory_handlers = unsafe {
+pub static mut zend_alloc_mmap_handlers: zend_shared_memory_handlers = {
     zend_shared_memory_handlers {
         create_segments: Some(
             create_segments

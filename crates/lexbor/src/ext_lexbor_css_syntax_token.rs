@@ -405,7 +405,7 @@ unsafe extern "C" fn lxb_css_syntax_token_type(
 ) -> lxb_css_syntax_token_type_t {
     return (*token).type_0;
 }
-static mut lxb_css_syntax_token_res_name_shs_map: [lexbor_shs_entry_t; 136] = unsafe {
+static mut lxb_css_syntax_token_res_name_shs_map: [lexbor_shs_entry_t; 136] = {
     [
         lexbor_shs_entry_t {
             key: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,

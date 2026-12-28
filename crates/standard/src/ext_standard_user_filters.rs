@@ -1202,7 +1202,7 @@ unsafe extern "C" fn userfilter_filter(
     (*stream).flags |= orig_no_fclose;
     return ret as php_stream_filter_status_t;
 }
-static mut userfilter_ops: php_stream_filter_ops = unsafe {
+static mut userfilter_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             userfilter_filter
@@ -1344,7 +1344,7 @@ unsafe extern "C" fn user_filter_factory_create(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return filter;
 }
-static mut user_filter_factory: php_stream_filter_factory = unsafe {
+static mut user_filter_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             user_filter_factory_create

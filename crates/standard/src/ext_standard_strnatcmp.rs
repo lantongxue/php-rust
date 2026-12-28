@@ -24,7 +24,7 @@ pub unsafe extern "C" fn strnatcmp_ex(
         a_len.cmp(&b_len)
     } else {
         // SAFETY: the caller supplies byte ranges of these nonzero lengths.
-        let (a, b) = unsafe {
+        let (a, b) = {
             (
                 core::slice::from_raw_parts(a.cast::<u8>(), a_len),
                 core::slice::from_raw_parts(b.cast::<u8>(), b_len),

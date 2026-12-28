@@ -770,7 +770,7 @@ pub unsafe extern "C" fn PHP_SHA1Final(
     context: *mut PHP_SHA1_CTX,
 ) {
     // The output may point to uninitialized storage.
-    let hash = unsafe { (*context).finalize_and_reset() };
+    let hash = { (*context).finalize_and_reset() };
     unsafe { digest.cast::<[u8; 20]>().write(hash) };
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

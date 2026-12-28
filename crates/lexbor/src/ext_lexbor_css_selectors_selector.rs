@@ -773,7 +773,7 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class: [lxb_css_selectors_pseudo
             as ::core::ffi::c_uint,
     },
 ];
-static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selectors_pseudo_data_func_t; 15] = unsafe {
+static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selectors_pseudo_data_func_t; 15] = {
     [
         lxb_css_selectors_pseudo_data_func_t {
             name: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
@@ -1267,7 +1267,7 @@ static mut lxb_css_selectors_pseudo_data_pseudo_element: [lxb_css_selectors_pseu
             as ::core::ffi::c_uint,
     },
 ];
-static mut lxb_selector_destroy_map: [lxb_css_selector_destroy_f; 10] = unsafe {
+static mut lxb_selector_destroy_map: [lxb_css_selector_destroy_f; 10] = {
     [
         Some(
             lxb_css_selector_destroy_undef
@@ -1311,7 +1311,7 @@ static mut lxb_selector_destroy_map: [lxb_css_selector_destroy_f; 10] = unsafe {
         ),
     ]
 };
-static mut lxb_selector_serialize_map: [lxb_css_selector_serialize_f; 10] = unsafe {
+static mut lxb_selector_serialize_map: [lxb_css_selector_serialize_f; 10] = {
     [
         Some(
             lxb_css_selector_serialize_undef

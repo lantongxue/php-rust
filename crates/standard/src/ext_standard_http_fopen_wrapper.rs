@@ -3173,7 +3173,7 @@ unsafe extern "C" fn php_stream_http_stream_stat(
 ) -> ::core::ffi::c_int {
     return -(1 as ::core::ffi::c_int);
 }
-static mut http_stream_wops: php_stream_wrapper_ops = unsafe {
+static mut http_stream_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_http
@@ -3195,7 +3195,7 @@ static mut http_stream_wops: php_stream_wrapper_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_stream_http_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_stream_http_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const http_stream_wops,
         abstract_0: NULL_1,

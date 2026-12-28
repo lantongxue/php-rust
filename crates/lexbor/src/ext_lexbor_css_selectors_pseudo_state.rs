@@ -364,7 +364,7 @@ unsafe extern "C" fn lxb_css_parser_state_set(
 ) {
     (*(*parser).rules).state = state;
 }
-static mut lxb_css_selectors_comp: lxb_css_syntax_cb_components_t = unsafe {
+static mut lxb_css_selectors_comp: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(

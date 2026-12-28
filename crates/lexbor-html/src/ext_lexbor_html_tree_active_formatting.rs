@@ -275,7 +275,7 @@ static mut lxb_html_tree_active_formatting_marker_static: lxb_html_element_t = l
         custom_state: LXB_DOM_ELEMENT_CUSTOM_STATE_UNDEFINED,
     },
 };
-static mut lxb_html_tree_active_formatting_marker_node_static: *mut lxb_dom_node_t = unsafe {
+static mut lxb_html_tree_active_formatting_marker_node_static: *mut lxb_dom_node_t = {
     &raw const lxb_html_tree_active_formatting_marker_static as *mut lxb_html_element_t
         as *mut lxb_dom_node_t
 };

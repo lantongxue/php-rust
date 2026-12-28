@@ -3648,7 +3648,7 @@ static mut enc_to_uni_s2_iso88591_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_iso88591: enc_to_uni = unsafe {
+static mut enc_to_uni_iso88591: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -3794,7 +3794,7 @@ static mut enc_to_uni_s2_iso88595_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x45f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_iso88595: enc_to_uni = unsafe {
+static mut enc_to_uni_iso88595: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -3872,7 +3872,7 @@ static mut enc_to_uni_s2_iso885915_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xbf as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_iso885915: enc_to_uni = unsafe {
+static mut enc_to_uni_iso885915: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -3950,7 +3950,7 @@ static mut enc_to_uni_s2_win1252_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xbf as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_win1252: enc_to_uni = unsafe {
+static mut enc_to_uni_win1252: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4096,7 +4096,7 @@ static mut enc_to_uni_s2_win1251_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x44f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_win1251: enc_to_uni = unsafe {
+static mut enc_to_uni_win1251: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4242,7 +4242,7 @@ static mut enc_to_uni_s2_koi8r_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x42a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_koi8r: enc_to_uni = unsafe {
+static mut enc_to_uni_koi8r: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4388,7 +4388,7 @@ static mut enc_to_uni_s2_cp866_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_cp866: enc_to_uni = unsafe {
+static mut enc_to_uni_cp866: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4670,7 +4670,7 @@ static mut enc_to_uni_s2_macroman_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x2c7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_macroman: enc_to_uni = unsafe {
+static mut enc_to_uni_macroman: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_macroman_00,
@@ -4680,7 +4680,7 @@ static mut enc_to_uni_macroman: enc_to_uni = unsafe {
         ],
     }
 };
-static mut enc_to_uni_index: [*const enc_to_uni; 14] = unsafe {
+static mut enc_to_uni_index: [*const enc_to_uni; 14] = {
     [
         ::core::ptr::null::<enc_to_uni>(),
         &raw const enc_to_uni_iso88591,
@@ -8570,7 +8570,7 @@ static mut empty_stage3_table: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00000: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_00000: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -9156,7 +9156,7 @@ static mut stage3_table_html5_00000: [entity_stage3_row; 64] = unsafe {
         },
     ]
 };
-static mut stage3_table_html5_00040: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_00040: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -17830,7 +17830,7 @@ static mut stage3_table_html5_02000: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02040: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_02040: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -20724,7 +20724,7 @@ static mut stage3_table_html5_02140: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02180: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_02180: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -21884,7 +21884,7 @@ static mut stage3_table_html5_021C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02200: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_02200: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -22478,7 +22478,7 @@ static mut stage3_table_html5_02200: [entity_stage3_row; 64] = unsafe {
         },
     ]
 };
-static mut stage3_table_html5_02240: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_02240: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -23090,7 +23090,7 @@ static mut stage3_table_html5_02240: [entity_stage3_row; 64] = unsafe {
         },
     ]
 };
-static mut stage3_table_html5_02280: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_02280: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -23690,7 +23690,7 @@ static mut stage3_table_html5_02280: [entity_stage3_row; 64] = unsafe {
         },
     ]
 };
-static mut stage3_table_html5_022C0: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_022C0: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -32952,7 +32952,7 @@ static mut stage3_table_html5_027C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02900: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_02900: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -34690,7 +34690,7 @@ static mut stage3_table_html5_02980: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_029C0: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_029C0: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -35852,7 +35852,7 @@ static mut stage3_table_html5_02A00: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02A40: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_02A40: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -36440,7 +36440,7 @@ static mut stage3_table_html5_02A40: [entity_stage3_row; 64] = unsafe {
         },
     ]
 };
-static mut stage3_table_html5_02A80: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_02A80: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -37032,7 +37032,7 @@ static mut stage3_table_html5_02A80: [entity_stage3_row; 64] = unsafe {
         },
     ]
 };
-static mut stage3_table_html5_02AC0: [entity_stage3_row; 64] = unsafe {
+static mut stage3_table_html5_02AC0: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -40512,7 +40512,7 @@ static mut stage3_table_html5_1D540: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut empty_stage2_table: [entity_stage2_row; 64] = unsafe {
+static mut empty_stage2_table: [entity_stage2_row; 64] = {
     [
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
@@ -40580,7 +40580,7 @@ static mut empty_stage2_table: [entity_stage2_row; 64] = unsafe {
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
 };
-static mut stage2_table_html5_00000: [entity_stage2_row; 64] = unsafe {
+static mut stage2_table_html5_00000: [entity_stage2_row; 64] = {
     [
         &raw const stage3_table_html5_00000 as *const entity_stage3_row,
         &raw const stage3_table_html5_00040 as *const entity_stage3_row,
@@ -40648,7 +40648,7 @@ static mut stage2_table_html5_00000: [entity_stage2_row; 64] = unsafe {
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
 };
-static mut stage2_table_html5_02000: [entity_stage2_row; 64] = unsafe {
+static mut stage2_table_html5_02000: [entity_stage2_row; 64] = {
     [
         &raw const stage3_table_html5_02000 as *const entity_stage3_row,
         &raw const stage3_table_html5_02040 as *const entity_stage3_row,
@@ -40716,7 +40716,7 @@ static mut stage2_table_html5_02000: [entity_stage2_row; 64] = unsafe {
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
 };
-static mut stage2_table_html5_0F000: [entity_stage2_row; 64] = unsafe {
+static mut stage2_table_html5_0F000: [entity_stage2_row; 64] = {
     [
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
@@ -40784,7 +40784,7 @@ static mut stage2_table_html5_0F000: [entity_stage2_row; 64] = unsafe {
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
 };
-static mut stage2_table_html5_1D000: [entity_stage2_row; 64] = unsafe {
+static mut stage2_table_html5_1D000: [entity_stage2_row; 64] = {
     [
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
@@ -40852,7 +40852,7 @@ static mut stage2_table_html5_1D000: [entity_stage2_row; 64] = unsafe {
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
 };
-static mut entity_ms_table_html5: [entity_stage1_row; 30] = unsafe {
+static mut entity_ms_table_html5: [entity_stage1_row; 30] = {
     [
         &raw const stage2_table_html5_00000 as *const entity_stage2_row,
         &raw const empty_stage2_table as *const entity_stage2_row,
@@ -67050,7 +67050,7 @@ static mut ht_bucket_html5_FFE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_buckets_html5: [*const entity_cp_map; 4096] = unsafe {
+static mut ht_buckets_html5: [*const entity_cp_map; 4096] = {
     [
         &raw const ht_bucket_html5_000 as *const entity_cp_map,
         &raw const ht_bucket_html5_001 as *const entity_cp_map,
@@ -71150,7 +71150,7 @@ static mut ht_buckets_html5: [*const entity_cp_map; 4096] = unsafe {
         &raw const ht_bucket_empty as *const entity_cp_map,
     ]
 };
-static mut ent_ht_html5: entity_ht = unsafe {
+static mut ent_ht_html5: entity_ht = {
     entity_ht {
         num_elems: 0x1000 as ::core::ffi::c_uint,
         buckets: &raw const ht_buckets_html5 as *const entity_ht_bucket,
@@ -83294,7 +83294,7 @@ static mut stage3_table_html4_02640: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage2_table_html4_00000: [entity_stage2_row; 64] = unsafe {
+static mut stage2_table_html4_00000: [entity_stage2_row; 64] = {
     [
         &raw const stage3_table_html4_00000 as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
@@ -83362,7 +83362,7 @@ static mut stage2_table_html4_00000: [entity_stage2_row; 64] = unsafe {
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
 };
-static mut stage2_table_html4_02000: [entity_stage2_row; 64] = unsafe {
+static mut stage2_table_html4_02000: [entity_stage2_row; 64] = {
     [
         &raw const stage3_table_html4_02000 as *const entity_stage3_row,
         &raw const stage3_table_html4_02040 as *const entity_stage3_row,
@@ -83430,7 +83430,7 @@ static mut stage2_table_html4_02000: [entity_stage2_row; 64] = unsafe {
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
 };
-static mut entity_ms_table_html4: [entity_stage1_row; 30] = unsafe {
+static mut entity_ms_table_html4: [entity_stage1_row; 30] = {
     [
         &raw const stage2_table_html4_00000 as *const entity_stage2_row,
         &raw const empty_stage2_table as *const entity_stage2_row,
@@ -86526,7 +86526,7 @@ static mut ht_bucket_html4_1F9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_buckets_html4: [*const entity_cp_map; 512] = unsafe {
+static mut ht_buckets_html4: [*const entity_cp_map; 512] = {
     [
         &raw const ht_bucket_html4_000 as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
@@ -87042,7 +87042,7 @@ static mut ht_buckets_html4: [*const entity_cp_map; 512] = unsafe {
         &raw const ht_bucket_empty as *const entity_cp_map,
     ]
 };
-static mut ent_ht_html4: entity_ht = unsafe {
+static mut ent_ht_html4: entity_ht = {
     entity_ht {
         num_elems: 0x200 as ::core::ffi::c_uint,
         buckets: &raw const ht_buckets_html4 as *const entity_ht_bucket,
@@ -87696,7 +87696,7 @@ static mut ht_bucket_be_noapos_00E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_buckets_be_noapos: [*const entity_cp_map; 16] = unsafe {
+static mut ht_buckets_be_noapos: [*const entity_cp_map; 16] = {
     [
         &raw const ht_bucket_be_noapos_000 as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
@@ -87716,7 +87716,7 @@ static mut ht_buckets_be_noapos: [*const entity_cp_map; 16] = unsafe {
         &raw const ht_bucket_empty as *const entity_cp_map,
     ]
 };
-static mut ent_ht_be_noapos: entity_ht = unsafe {
+static mut ent_ht_be_noapos: entity_ht = {
     entity_ht {
         num_elems: 0x10 as ::core::ffi::c_uint,
         buckets: &raw const ht_buckets_be_noapos as *const entity_ht_bucket,
@@ -88370,7 +88370,7 @@ static mut ht_bucket_be_apos_00E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_buckets_be_apos: [*const entity_cp_map; 16] = unsafe {
+static mut ht_buckets_be_apos: [*const entity_cp_map; 16] = {
     [
         &raw const ht_bucket_be_apos_000 as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
@@ -88390,7 +88390,7 @@ static mut ht_buckets_be_apos: [*const entity_cp_map; 16] = unsafe {
         &raw const ht_bucket_empty as *const entity_cp_map,
     ]
 };
-static mut ent_ht_be_apos: entity_ht = unsafe {
+static mut ent_ht_be_apos: entity_ht = {
     entity_ht {
         num_elems: 0x10 as ::core::ffi::c_uint,
         buckets: &raw const ht_buckets_be_apos as *const entity_ht_bucket,

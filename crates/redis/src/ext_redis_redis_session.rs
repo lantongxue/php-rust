@@ -842,7 +842,7 @@ unsafe extern "C" fn is_redis_ok(
 }
 pub const NEGATIVE_LOCK_RESPONSE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut ps_mod_redis: ps_module = unsafe {
+pub static mut ps_mod_redis: ps_module = {
     ps_module_struct {
         s_name: b"redis\0" as *const u8 as *const ::core::ffi::c_char,
         s_open: Some(
@@ -884,7 +884,7 @@ pub static mut ps_mod_redis: ps_module = unsafe {
     }
 };
 #[no_mangle]
-pub static mut ps_mod_redis_cluster: ps_module = unsafe {
+pub static mut ps_mod_redis_cluster: ps_module = {
     ps_module_struct {
         s_name: b"rediscluster\0" as *const u8 as *const ::core::ffi::c_char,
         s_open: Some(

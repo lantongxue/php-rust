@@ -334,7 +334,7 @@ unsafe extern "C" fn lxb_css_syntax_tokenizer_status(
 ) -> lxb_status_t {
     return (*tkz).status;
 }
-static mut lxb_css_syntax_state_res_map: [lxb_css_syntax_tokenizer_state_f; 256] = unsafe {
+static mut lxb_css_syntax_state_res_map: [lxb_css_syntax_tokenizer_state_f; 256] = {
     [
         Some(
             lxb_css_syntax_state_ident_like_not_url

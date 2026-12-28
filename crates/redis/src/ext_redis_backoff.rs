@@ -111,7 +111,7 @@ unsafe extern "C" fn redis_decorrelated_jitter_backoff(
         (*self_0).previous_backoff
     };
 }
-static mut redis_backoff_algorithms: [redis_backoff_algorithm; 7] = unsafe {
+static mut redis_backoff_algorithms: [redis_backoff_algorithm; 7] = {
     [
         Some(
             redis_default_backoff

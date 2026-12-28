@@ -1706,7 +1706,7 @@ unsafe extern "C" fn php_ftp_dirstream_close(
     (*stream).abstract_0 = NULL_0;
     return 0 as ::core::ffi::c_int;
 }
-static mut php_ftp_dirstream_ops: php_stream_ops = unsafe {
+static mut php_ftp_dirstream_ops: php_stream_ops = {
     _php_stream_ops {
         write: None,
         read: Some(
@@ -2670,7 +2670,7 @@ unsafe extern "C" fn php_stream_ftp_rmdir(
     }
     return 0 as ::core::ffi::c_int;
 }
-static mut ftp_stream_wops: php_stream_wrapper_ops = unsafe {
+static mut ftp_stream_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_ftp
@@ -2713,7 +2713,7 @@ static mut ftp_stream_wops: php_stream_wrapper_ops = unsafe {
     }
 };
 #[no_mangle]
-pub static mut php_stream_ftp_wrapper: php_stream_wrapper = unsafe {
+pub static mut php_stream_ftp_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
         wops: &raw const ftp_stream_wops,
         abstract_0: NULL_0,

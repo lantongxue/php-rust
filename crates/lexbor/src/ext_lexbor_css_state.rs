@@ -847,7 +847,7 @@ unsafe extern "C" fn lxb_css_syntax_returned(
 ) -> *mut ::core::ffi::c_void {
     return (*(*parser).rules).returned;
 }
-static mut lxb_css_state_list_rules: lxb_css_syntax_cb_list_rules_t = unsafe {
+static mut lxb_css_state_list_rules: lxb_css_syntax_cb_list_rules_t = {
     lxb_css_syntax_cb_list_rules {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -873,7 +873,7 @@ static mut lxb_css_state_list_rules: lxb_css_syntax_cb_list_rules_t = unsafe {
         ),
     }
 };
-static mut lxb_css_state_at_rule: lxb_css_syntax_cb_at_rule_t = unsafe {
+static mut lxb_css_state_at_rule: lxb_css_syntax_cb_at_rule_t = {
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -899,7 +899,7 @@ static mut lxb_css_state_at_rule: lxb_css_syntax_cb_at_rule_t = unsafe {
         ),
     }
 };
-static mut lxb_css_state_qualified_rule: lxb_css_syntax_cb_qualified_rule_t = unsafe {
+static mut lxb_css_state_qualified_rule: lxb_css_syntax_cb_qualified_rule_t = {
     lxb_css_syntax_cb_qualified_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -925,7 +925,7 @@ static mut lxb_css_state_qualified_rule: lxb_css_syntax_cb_qualified_rule_t = un
         ),
     }
 };
-static mut lxb_css_state_block: lxb_css_syntax_cb_block_t = unsafe {
+static mut lxb_css_state_block: lxb_css_syntax_cb_block_t = {
     lxb_css_syntax_cb_block {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -955,7 +955,7 @@ static mut lxb_css_state_block: lxb_css_syntax_cb_block_t = unsafe {
         ),
     }
 };
-static mut lxb_css_state_declaration: lxb_css_syntax_cb_declarations_t = unsafe {
+static mut lxb_css_state_declaration: lxb_css_syntax_cb_declarations_t = {
     lxb_css_syntax_cb_declarations {
         cb: lxb_css_syntax_cb_base {
             failed: Some(

@@ -521,7 +521,7 @@ unsafe extern "C" fn strfilter_rot13_filter(
     }
     return PSFS_PASS_ON;
 }
-static mut strfilter_rot13_ops: php_stream_filter_ops = unsafe {
+static mut strfilter_rot13_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             strfilter_rot13_filter
@@ -542,7 +542,7 @@ unsafe extern "C" fn strfilter_rot13_create(
         persistent,
     );
 }
-static mut strfilter_rot13_factory: php_stream_filter_factory = unsafe {
+static mut strfilter_rot13_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             strfilter_rot13_create
@@ -606,7 +606,7 @@ unsafe extern "C" fn strfilter_tolower_filter(
     }
     return PSFS_PASS_ON;
 }
-static mut strfilter_toupper_ops: php_stream_filter_ops = unsafe {
+static mut strfilter_toupper_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             strfilter_toupper_filter
@@ -616,7 +616,7 @@ static mut strfilter_toupper_ops: php_stream_filter_ops = unsafe {
         label: b"string.toupper\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut strfilter_tolower_ops: php_stream_filter_ops = unsafe {
+static mut strfilter_tolower_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             strfilter_tolower_filter
@@ -648,7 +648,7 @@ unsafe extern "C" fn strfilter_tolower_create(
         persistent,
     );
 }
-static mut strfilter_toupper_factory: php_stream_filter_factory = unsafe {
+static mut strfilter_toupper_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             strfilter_toupper_create
@@ -656,7 +656,7 @@ static mut strfilter_toupper_factory: php_stream_filter_factory = unsafe {
         ),
     }
 };
-static mut strfilter_tolower_factory: php_stream_filter_factory = unsafe {
+static mut strfilter_tolower_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             strfilter_tolower_create
@@ -3396,7 +3396,7 @@ unsafe extern "C" fn strfilter_convert_dtor(mut thisfilter: *mut php_stream_filt
         _efree((*thisfilter).abstract_0.value.ptr);
     };
 }
-static mut strfilter_convert_ops: php_stream_filter_ops = unsafe {
+static mut strfilter_convert_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             strfilter_convert_filter
@@ -3551,7 +3551,7 @@ unsafe extern "C" fn strfilter_convert_create(
         persistent,
     );
 }
-static mut strfilter_convert_factory: php_stream_filter_factory = unsafe {
+static mut strfilter_convert_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             strfilter_convert_create
@@ -3605,7 +3605,7 @@ unsafe extern "C" fn consumed_filter_dtor(mut thisfilter: *mut php_stream_filter
         };
     }
 }
-static mut consumed_filter_ops: php_stream_filter_ops = unsafe {
+static mut consumed_filter_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             consumed_filter_filter
@@ -3647,7 +3647,7 @@ unsafe extern "C" fn consumed_filter_create(
     fops = &raw const consumed_filter_ops;
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
 }
-static mut consumed_filter_factory: php_stream_filter_factory = unsafe {
+static mut consumed_filter_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             consumed_filter_create
@@ -3706,7 +3706,7 @@ unsafe extern "C" fn php_chunked_dtor(mut thisfilter: *mut php_stream_filter) {
         };
     }
 }
-static mut chunked_filter_ops: php_stream_filter_ops = unsafe {
+static mut chunked_filter_ops: php_stream_filter_ops = {
     _php_stream_filter_ops {
         filter: Some(
             php_chunked_filter
@@ -3747,7 +3747,7 @@ unsafe extern "C" fn chunked_filter_create(
     fops = &raw const chunked_filter_ops;
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
 }
-static mut chunked_filter_factory: php_stream_filter_factory = unsafe {
+static mut chunked_filter_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(
             chunked_filter_create
@@ -3755,7 +3755,7 @@ static mut chunked_filter_factory: php_stream_filter_factory = unsafe {
         ),
     }
 };
-static mut standard_filters: [C2RustUnnamed_16; 7] = unsafe {
+static mut standard_filters: [C2RustUnnamed_16; 7] = {
     [
         C2RustUnnamed_16 {
             ops: &raw const strfilter_rot13_ops,

@@ -539,7 +539,7 @@ unsafe extern "C" fn lxb_css_rule_at_create(
         LXB_CSS_RULE_AT_RULE,
     ) as *mut lxb_css_rule_at_t;
 }
-static mut lxb_css_at_rule__undef_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
+static mut lxb_css_at_rule__undef_cb: lxb_css_syntax_cb_at_rule_t = {
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -565,7 +565,7 @@ static mut lxb_css_at_rule__undef_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
         ),
     }
 };
-static mut lxb_css_at_rule__custom_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
+static mut lxb_css_at_rule__custom_cb: lxb_css_syntax_cb_at_rule_t = {
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -591,7 +591,7 @@ static mut lxb_css_at_rule__custom_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
         ),
     }
 };
-static mut lxb_css_at_rule_font_face_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
+static mut lxb_css_at_rule_font_face_cb: lxb_css_syntax_cb_at_rule_t = {
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -617,7 +617,7 @@ static mut lxb_css_at_rule_font_face_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
         ),
     }
 };
-static mut lxb_css_at_rule_media_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
+static mut lxb_css_at_rule_media_cb: lxb_css_syntax_cb_at_rule_t = {
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -643,7 +643,7 @@ static mut lxb_css_at_rule_media_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
         ),
     }
 };
-static mut lxb_css_at_rule_namespace_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
+static mut lxb_css_at_rule_namespace_cb: lxb_css_syntax_cb_at_rule_t = {
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -669,7 +669,7 @@ static mut lxb_css_at_rule_namespace_cb: lxb_css_syntax_cb_at_rule_t = unsafe {
         ),
     }
 };
-static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = unsafe {
+static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
     [
         lxb_css_entry_at_rule_data_t {
             name: b"#undef\0" as *const u8 as *const ::core::ffi::c_char

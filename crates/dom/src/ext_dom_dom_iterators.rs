@@ -581,7 +581,7 @@ unsafe extern "C" fn php_dom_iterator_move_forward(mut iter: *mut zend_object_it
     }
     zval_ptr_dtor(&raw mut garbage);
 }
-static mut php_dom_iterator_funcs: zend_object_iterator_funcs = unsafe {
+static mut php_dom_iterator_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(
             php_dom_iterator_dtor

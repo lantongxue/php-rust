@@ -951,7 +951,7 @@ unsafe extern "C" fn php_password_bcrypt_hash(
     return result;
 }
 #[no_mangle]
-pub static mut php_password_algo_bcrypt: php_password_algo = unsafe {
+pub static mut php_password_algo_bcrypt: php_password_algo = {
     _php_password_algo {
         name: b"bcrypt\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
@@ -1236,7 +1236,7 @@ unsafe fn php_password_argon2_hash(
         time: time_cost as u32,
         lanes: threads as u32,
     };
-    let encoded = unsafe {
+    let encoded = {
         with_password_bytes(password, salt, |password, salt| {
             php_password_kdf::encode(variant, cost, password, salt)
         })
@@ -1268,7 +1268,7 @@ unsafe extern "C" fn php_password_argon2i_hash(
     return php_password_argon2_hash(password, options, php_password_kdf::Variant::I);
 }
 #[no_mangle]
-pub static mut php_password_algo_argon2i: php_password_algo = unsafe {
+pub static mut php_password_algo_argon2i: php_password_algo = {
     _php_password_algo {
         name: b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
@@ -1307,7 +1307,7 @@ unsafe extern "C" fn php_password_argon2id_hash(
     return php_password_argon2_hash(password, options, php_password_kdf::Variant::Id);
 }
 #[no_mangle]
-pub static mut php_password_algo_argon2id: php_password_algo = unsafe {
+pub static mut php_password_algo_argon2id: php_password_algo = {
     _php_password_algo {
         name: b"argon2id\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(

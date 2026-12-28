@@ -2290,7 +2290,7 @@ pub static mut redis_globals: zend_redis_globals = _zend_redis_globals {
     salt: [0; 65],
 };
 #[no_mangle]
-pub static mut redis_module_entry: zend_module_entry = unsafe {
+pub static mut redis_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
