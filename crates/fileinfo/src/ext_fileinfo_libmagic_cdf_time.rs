@@ -22,8 +22,8 @@ pub type timespec = php_zend_layout::Timespec;
 pub type tm = php_zend_layout::Tm;
 pub type cdf_timestamp_t = int64_t;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"@(#)$File: cdf_time.c,v 1.25 2024/11/25 21:24:59 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut mdays: [::core::ffi::c_int; 12] = [
+static rcsid: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"@(#)$File: cdf_time.c,v 1.25 2024/11/25 21:24:59 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static mdays: [::core::ffi::c_int; 12] = [
     31 as ::core::ffi::c_int,
     28 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,

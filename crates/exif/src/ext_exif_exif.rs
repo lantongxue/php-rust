@@ -1293,7 +1293,7 @@ static mut EXIF_ERROR_THUMBEOF: *const ::core::ffi::c_char = b"Thumbnail goes IF
     as *const u8 as *const ::core::ffi::c_char;
 static mut EXIF_ERROR_FSREALLOC: *const ::core::ffi::c_char = b"Illegal reallocating of undefined file section\0"
     as *const u8 as *const ::core::ffi::c_char;
-static mut php_tiff_bytes_per_format: [::core::ffi::c_int; 14] = [
+static php_tiff_bytes_per_format: [::core::ffi::c_int; 14] = [
     0 as ::core::ffi::c_int,
     1 as ::core::ffi::c_int,
     1 as ::core::ffi::c_int,

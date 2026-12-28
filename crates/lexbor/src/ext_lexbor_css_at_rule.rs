@@ -1056,10 +1056,10 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize(
     >();
     let mut undef: *const lxb_css_at_rule__undef_t = at
         as *const lxb_css_at_rule__undef_t;
-    static mut wc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b" \0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    static mut lb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"{\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    static mut rb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    static mut sm_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b";\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static wc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b" \0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static lb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"{\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static rb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static sm_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b";\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     data = lxb_css_at_rule_by_id((*undef).type_0 as uintptr_t);
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
@@ -1179,9 +1179,9 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_serialize(
     let mut status: lxb_status_t = 0;
     let mut custom: *const lxb_css_at_rule__custom_t = at
         as *const lxb_css_at_rule__custom_t;
-    static mut ws_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b" \0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    static mut lb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"{\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    static mut rb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static ws_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b" \0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static lb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"{\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static rb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     if php_zend_type_core::ptr_is_present((*custom).prelude.data.is_null()) {
         status = cb
             .expect(
@@ -1324,8 +1324,8 @@ pub unsafe extern "C" fn lxb_css_at_rule_font_face_serialize(
     let mut status: lxb_status_t = 0;
     let mut ff: *const lxb_css_at_rule_font_face_t = font_face
         as *const lxb_css_at_rule_font_face_t;
-    static mut lb_str: [lxb_char_t; 3] = { const __S: &[u8; 3] = b" {\0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    static mut rb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static lb_str: [lxb_char_t; 3] = { const __S: &[u8; 3] = b" {\0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static rb_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     if php_zend_type_core::ptr_is_present((*ff).block.is_null()) {
         status = cb
             .expect(

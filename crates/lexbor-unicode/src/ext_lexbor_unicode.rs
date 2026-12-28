@@ -300,17 +300,17 @@ pub const LXB_ENCODING_DECODE_CONTINUE: C2RustUnnamed_6 = 3145727;
 pub const LXB_ENCODING_DECODE_MAX_CODEPOINT: C2RustUnnamed_6 = 1114111;
 pub const LXB_UNICODE_CANONICAL_SEPARATELY: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 7 as ::core::ffi::c_int;
-static mut lxb_unicode_sb: lxb_codepoint_t = 0xac00 as lxb_codepoint_t;
-static mut lxb_unicode_sl: lxb_codepoint_t = 0xd7a3 as lxb_codepoint_t;
-static mut lxb_unicode_lb: lxb_codepoint_t = 0x1100 as lxb_codepoint_t;
-static mut lxb_unicode_ll: lxb_codepoint_t = 0x1112 as lxb_codepoint_t;
-static mut lxb_unicode_vb: lxb_codepoint_t = 0x1161 as lxb_codepoint_t;
-static mut lxb_unicode_vl: lxb_codepoint_t = 0x1175 as lxb_codepoint_t;
-static mut lxb_unicode_tb: lxb_codepoint_t = 0x11a8 as lxb_codepoint_t;
-static mut lxb_unicode_tl: lxb_codepoint_t = 0x11c2 as lxb_codepoint_t;
-static mut lxb_unicode_ts: lxb_codepoint_t = 0x11a7 as lxb_codepoint_t;
-static mut lxb_unicode_vc: lxb_codepoint_t = 0x15 as lxb_codepoint_t;
-static mut lxb_unicode_tc: lxb_codepoint_t = 0x1c as lxb_codepoint_t;
+static lxb_unicode_sb: lxb_codepoint_t = 0xac00 as lxb_codepoint_t;
+static lxb_unicode_sl: lxb_codepoint_t = 0xd7a3 as lxb_codepoint_t;
+static lxb_unicode_lb: lxb_codepoint_t = 0x1100 as lxb_codepoint_t;
+static lxb_unicode_ll: lxb_codepoint_t = 0x1112 as lxb_codepoint_t;
+static lxb_unicode_vb: lxb_codepoint_t = 0x1161 as lxb_codepoint_t;
+static lxb_unicode_vl: lxb_codepoint_t = 0x1175 as lxb_codepoint_t;
+static lxb_unicode_tb: lxb_codepoint_t = 0x11a8 as lxb_codepoint_t;
+static lxb_unicode_tl: lxb_codepoint_t = 0x11c2 as lxb_codepoint_t;
+static lxb_unicode_ts: lxb_codepoint_t = 0x11a7 as lxb_codepoint_t;
+static lxb_unicode_vc: lxb_codepoint_t = 0x15 as lxb_codepoint_t;
+static lxb_unicode_tc: lxb_codepoint_t = 0x1c as lxb_codepoint_t;
 #[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_normalizer_create() -> *mut lxb_unicode_normalizer_t {
     return lexbor_malloc(::core::mem::size_of::<lxb_unicode_normalizer_t>() as size_t)
@@ -322,7 +322,7 @@ pub unsafe extern "C" fn lxb_unicode_normalizer_init(
     mut form: lxb_unicode_form_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    static mut buf_length: size_t = 4096 as size_t;
+    static buf_length: size_t = 4096 as size_t;
     if php_zend_type_core::ptr_is_absent(uc.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
@@ -574,7 +574,7 @@ unsafe fn lxb_unicode_check_buf(
     let mut buf: *mut lxb_unicode_buffer_t = ::core::ptr::null_mut::<
         lxb_unicode_buffer_t,
     >();
-    static mut buf_length: size_t = 1024 as size_t;
+    static buf_length: size_t = 1024 as size_t;
     if (*p).offset(length as isize) >= *end as *mut lxb_unicode_buffer_t {
         len = (*p).offset_from((*uc).buf) as ::core::ffi::c_long as size_t;
         new_len = ((*uc).end.offset_from((*uc).buf) as ::core::ffi::c_long as size_t)
@@ -1565,7 +1565,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_map(
     *out_length = 0 as size_t;
     return ::core::ptr::null::<lxb_codepoint_t>();
 }
-static mut lxb_unicode_table_map_0_57345: [uint16_t; 57345] = [
+static lxb_unicode_table_map_0_57345: [uint16_t; 57345] = [
     1 as ::core::ffi::c_int as uint16_t,
     1 as ::core::ffi::c_int as uint16_t,
     1 as ::core::ffi::c_int as uint16_t,
@@ -58912,7 +58912,7 @@ static mut lxb_unicode_table_map_0_57345: [uint16_t; 57345] = [
     56 as ::core::ffi::c_int as uint16_t,
     56 as ::core::ffi::c_int as uint16_t,
 ];
-static mut lxb_unicode_table_map_63743_83527: [uint16_t; 19784] = [
+static lxb_unicode_table_map_63743_83527: [uint16_t; 19784] = [
     56 as ::core::ffi::c_int as uint16_t,
     3348 as ::core::ffi::c_int as uint16_t,
     3349 as ::core::ffi::c_int as uint16_t,
@@ -78698,7 +78698,7 @@ static mut lxb_unicode_table_map_63743_83527: [uint16_t; 19784] = [
     1 as ::core::ffi::c_int as uint16_t,
     1 as ::core::ffi::c_int as uint16_t,
 ];
-static mut lxb_unicode_table_map_90368_101875: [uint16_t; 11507] = [
+static lxb_unicode_table_map_90368_101875: [uint16_t; 11507] = [
     1 as ::core::ffi::c_int as uint16_t,
     1 as ::core::ffi::c_int as uint16_t,
     1 as ::core::ffi::c_int as uint16_t,
@@ -189675,7 +189675,7 @@ static mut lxb_unicode_table_map_110576_210042: [uint32_t; 99466] = [
     1 as ::core::ffi::c_int as uint32_t,
     1 as ::core::ffi::c_int as uint32_t,
 ];
-static mut lxb_unicode_table_map_917505_918000: [uint16_t; 495] = [
+static lxb_unicode_table_map_917505_918000: [uint16_t; 495] = [
     56 as ::core::ffi::c_int as uint16_t,
     56 as ::core::ffi::c_int as uint16_t,
     56 as ::core::ffi::c_int as uint16_t,
@@ -190172,16 +190172,16 @@ static mut lxb_unicode_table_map_917505_918000: [uint16_t; 495] = [
     60 as ::core::ffi::c_int as uint16_t,
     60 as ::core::ffi::c_int as uint16_t,
 ];
-static mut lxb_unicode_table_map_983040_983041: [uint16_t; 1] = [
+static lxb_unicode_table_map_983040_983041: [uint16_t; 1] = [
     56 as ::core::ffi::c_int as uint16_t,
 ];
-static mut lxb_unicode_table_map_1048573_1048577: [uint16_t; 4] = [
+static lxb_unicode_table_map_1048573_1048577: [uint16_t; 4] = [
     56 as ::core::ffi::c_int as uint16_t,
     56 as ::core::ffi::c_int as uint16_t,
     56 as ::core::ffi::c_int as uint16_t,
     56 as ::core::ffi::c_int as uint16_t,
 ];
-static mut lxb_unicode_table_map_1114109_1114110: [uint16_t; 1] = [
+static lxb_unicode_table_map_1114109_1114110: [uint16_t; 1] = [
     56 as ::core::ffi::c_int as uint16_t,
 ];
 static mut lxb_unicode_entries: [lxb_unicode_entry_t; 6114] = [

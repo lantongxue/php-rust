@@ -100,7 +100,7 @@ pub unsafe extern "C" fn bc_parse_chunk_chars(
     upper_digits = (tmp & 0xffff as BC_VECTOR).wrapping_mul(10000 as BC_VECTOR);
     return lower_digits.wrapping_add(upper_digits);
 }
-static mut LUT: [::core::ffi::c_uchar; 100] = [
+static LUT: [::core::ffi::c_uchar; 100] = [
     (0 as ::core::ffi::c_int | (0 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
         as ::core::ffi::c_uchar,
     (0 as ::core::ffi::c_int | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)

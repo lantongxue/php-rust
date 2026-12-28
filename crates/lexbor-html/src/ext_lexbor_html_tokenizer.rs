@@ -898,7 +898,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_begin(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-static mut lxb_html_tkz_validate_ctl: [lxb_char_t; 256] = [
+static lxb_html_tkz_validate_ctl: [lxb_char_t; 256] = [
     0 as ::core::ffi::c_int as lxb_char_t,
     1 as ::core::ffi::c_int as lxb_char_t,
     1 as ::core::ffi::c_int as lxb_char_t,

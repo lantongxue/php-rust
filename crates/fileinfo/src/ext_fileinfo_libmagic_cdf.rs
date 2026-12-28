@@ -237,7 +237,7 @@ pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V9;
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 60] = { const __S: &[u8; 60] = b"@(#)$File: cdf.c,v 1.124 2024/11/25 21:24:59 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 60]; let mut __i = 0usize; while __i < 60 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 60] = { const __S: &[u8; 60] = b"@(#)$File: cdf.c,v 1.124 2024/11/25 21:24:59 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 60]; let mut __i = 0usize; while __i < 60 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const EFTYPE: ::core::ffi::c_int = EINVAL;
 pub const SIZE_T_MAX: size_t = !(0 as ::core::ffi::c_ulonglong) as size_t;
 static mut cdf_bo: C2RustUnnamed_1 = C2RustUnnamed_1 { s: [0; 4] };

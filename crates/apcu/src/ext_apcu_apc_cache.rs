@@ -581,7 +581,7 @@ use php_zend_helpers::zend_string_release;
 use php_zend_helpers::zend_string_release_ex;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-static mut primes: [::core::ffi::c_int; 47] = [
+static primes: [::core::ffi::c_int; 47] = [
     257 as ::core::ffi::c_int,
     521 as ::core::ffi::c_int,
     1031 as ::core::ffi::c_int,

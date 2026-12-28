@@ -288,7 +288,7 @@ use php_zend_helpers::zend_mempcpy;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const CWD_REALPATH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut base32alphabet: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"0123456789abcdefghijklmnopqrstuv\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static base32alphabet: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"0123456789abcdefghijklmnopqrstuv\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn php_do_open_temporary_file(
     mut path: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,

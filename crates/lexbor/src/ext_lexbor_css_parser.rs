@@ -552,8 +552,8 @@ pub unsafe extern "C" fn lxb_css_parser_init(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    static mut lxb_rules_length: size_t = 128 as size_t;
-    static mut lxb_states_length: size_t = 1024 as size_t;
+    static lxb_rules_length: size_t = 128 as size_t;
+    static lxb_states_length: size_t = 1024 as size_t;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
@@ -855,7 +855,7 @@ pub unsafe extern "C" fn lxb_css_parser_unexpected_data(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> bool {
-    static mut selectors: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Selectors\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static selectors: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Selectors\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     (*parser).status = LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
         as lxb_status_t;
     if lxb_css_syntax_token_error(
@@ -874,7 +874,7 @@ pub unsafe extern "C" fn lxb_css_parser_unexpected_data_status(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> lxb_status_t {
-    static mut selectors: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Selectors\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static selectors: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Selectors\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     (*parser).status = LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
         as lxb_status_t;
     if lxb_css_syntax_token_error(

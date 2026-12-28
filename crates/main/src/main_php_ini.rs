@@ -1110,7 +1110,7 @@ unsafe fn append_ini_path(
     mut search_path_size: size_t,
     mut path: *const ::core::ffi::c_char,
 ) {
-    static mut paths_separator: [::core::ffi::c_char; 2] = [
+    static paths_separator: [::core::ffi::c_char; 2] = [
         ZEND_PATHS_SEPARATOR as ::core::ffi::c_char,
         0 as ::core::ffi::c_int as ::core::ffi::c_char,
     ];

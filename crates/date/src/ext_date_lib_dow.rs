@@ -1,5 +1,5 @@
 pub type timelib_sll = ::core::ffi::c_longlong;
-static mut m_table_common: [::core::ffi::c_int; 13] = [
+static m_table_common: [::core::ffi::c_int; 13] = [
     -(1 as ::core::ffi::c_int),
     0 as ::core::ffi::c_int,
     3 as ::core::ffi::c_int,
@@ -14,7 +14,7 @@ static mut m_table_common: [::core::ffi::c_int; 13] = [
     3 as ::core::ffi::c_int,
     5 as ::core::ffi::c_int,
 ];
-static mut m_table_leap: [::core::ffi::c_int; 13] = [
+static m_table_leap: [::core::ffi::c_int; 13] = [
     -(1 as ::core::ffi::c_int),
     6 as ::core::ffi::c_int,
     2 as ::core::ffi::c_int,
@@ -84,7 +84,7 @@ pub unsafe extern "C" fn timelib_iso_day_of_week(
 ) -> timelib_sll {
     return timelib_day_of_week_ex(y, m, d, 1 as ::core::ffi::c_int);
 }
-static mut d_table_common: [::core::ffi::c_int; 13] = [
+static d_table_common: [::core::ffi::c_int; 13] = [
     0 as ::core::ffi::c_int,
     0 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
@@ -99,7 +99,7 @@ static mut d_table_common: [::core::ffi::c_int; 13] = [
     304 as ::core::ffi::c_int,
     334 as ::core::ffi::c_int,
 ];
-static mut d_table_leap: [::core::ffi::c_int; 13] = [
+static d_table_leap: [::core::ffi::c_int; 13] = [
     0 as ::core::ffi::c_int,
     0 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,

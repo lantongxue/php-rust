@@ -230,7 +230,7 @@ unsafe extern "C" fn sig_soft_quit(mut signo: ::core::ffi::c_int) {
     *__errno_location() = saved_errno;
 }
 unsafe extern "C" fn sig_handler(mut signo: ::core::ffi::c_int) {
-    static mut sig_chars: [::core::ffi::c_char; 66] = [
+    static sig_chars: [::core::ffi::c_char; 66] = [
         0,
         0,
         'I' as i32 as ::core::ffi::c_char,
@@ -483,7 +483,7 @@ pub unsafe extern "C" fn fpm_signals_get_fd() -> ::core::ffi::c_int {
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_signals_init_mask() -> ::core::ffi::c_int {
-    static mut init_signal_array: [::core::ffi::c_int; 3] = [SIGUSR1, SIGUSR2, SIGCHLD];
+    static init_signal_array: [::core::ffi::c_int; 3] = [SIGUSR1, SIGUSR2, SIGCHLD];
     let mut size: size_t = (::core::mem::size_of::<[::core::ffi::c_int; 3]>() as size_t)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_int>() as size_t);
     let mut i: size_t = 0 as size_t;

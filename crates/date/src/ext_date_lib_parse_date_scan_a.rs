@@ -8707,7 +8707,7 @@ unsafe fn timelib_scan_a(
     } else {
         (*s).scan_yyaccept
     };
-    static mut yybm: [::core::ffi::c_uchar; 256] = [
+    static yybm: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,

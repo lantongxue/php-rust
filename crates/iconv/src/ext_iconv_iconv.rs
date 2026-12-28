@@ -909,7 +909,7 @@ pub unsafe extern "C" fn zm_globals_ctor_iconv(
         ::core::ffi::c_char,
     >();
 }
-static mut _generic_superset_name: [::core::ffi::c_char; 8] = ICONV_UCS4_ENCODING;
+static _generic_superset_name: [::core::ffi::c_char; 8] = ICONV_UCS4_ENCODING;
 pub const GENERIC_SUPERSET_NBYTES: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 unsafe extern "C" fn OnUpdateInputEncoding(
     mut entry: *mut zend_ini_entry,
@@ -2041,7 +2041,7 @@ unsafe fn _php_iconv_mime_encode(
     >();
     let mut out_left: size_t = 0;
     let mut encoded: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    static mut qp_table: [::core::ffi::c_int; 256] = [
+    static qp_table: [::core::ffi::c_int; 256] = [
         3 as ::core::ffi::c_int,
         3 as ::core::ffi::c_int,
         3 as ::core::ffi::c_int,
@@ -2637,7 +2637,7 @@ unsafe fn _php_iconv_mime_encode(
                                             );
                                             char_cnt = char_cnt.wrapping_sub(1);
                                         } else {
-                                            static mut qp_digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+                                            static qp_digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
                                             smart_str_appendc(
                                                 pretval,
                                                 '=' as i32 as ::core::ffi::c_char,

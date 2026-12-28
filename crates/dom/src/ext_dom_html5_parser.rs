@@ -1060,7 +1060,7 @@ unsafe fn lxb_dom_document_type_name(
     let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
         lxb_dom_attr_data_t,
     >();
-    static mut lxb_empty: [lxb_char_t; 1] = { const __S: &[u8; 1] = b"\0"; let mut __a = [0 as lxb_char_t; 1]; let mut __i = 0usize; while __i < 1 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static lxb_empty: [lxb_char_t; 1] = { const __S: &[u8; 1] = b"\0"; let mut __a = [0 as lxb_char_t; 1]; let mut __i = 0usize; while __i < 1 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     data = lxb_dom_attr_data_by_id(
         (*(*doc_type).node.owner_document).attrs,
         (*doc_type).name,

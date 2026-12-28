@@ -1360,7 +1360,7 @@ static mut lxb_css_syntax_state_res_map: [lxb_css_syntax_tokenizer_state_f; 256]
         ),
     ]
 };
-static mut lxb_css_syntax_tokenizer_important: [lxb_char_t; 10] = { const __S: &[u8; 10] = b"important\0"; let mut __a = [0 as lxb_char_t; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+static lxb_css_syntax_tokenizer_important: [lxb_char_t; 10] = { const __S: &[u8; 10] = b"important\0"; let mut __a = [0 as lxb_char_t; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_tokenizer_create() -> *mut lxb_css_syntax_tokenizer_t {
     return lexbor_calloc(
@@ -1373,7 +1373,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_init(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
-    static mut tmp_size: ::core::ffi::c_uint = 1024 as ::core::ffi::c_uint;
+    static tmp_size: ::core::ffi::c_uint = 1024 as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }

@@ -358,7 +358,7 @@ pub extern "C" fn timelib_hms_to_seconds(
 ) -> timelib_sll {
     return h * SECS_PER_HOUR as timelib_sll + m * 60 as timelib_sll + s;
 }
-static mut timelib_tolower_map: [::core::ffi::c_uchar; 256] = [
+static timelib_tolower_map: [::core::ffi::c_uchar; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_uchar,

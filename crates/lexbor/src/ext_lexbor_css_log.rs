@@ -281,7 +281,7 @@ pub unsafe extern "C" fn lxb_css_log_not_supported(
     mut module_name: *const ::core::ffi::c_char,
     mut description: *const ::core::ffi::c_char,
 ) -> *mut lxb_css_log_message_t {
-    static mut unexpected: [::core::ffi::c_char; 22] = { const __S: &[u8; 22] = b"%s. Not supported: %s\0"; let mut __a = [0 as ::core::ffi::c_char; 22]; let mut __i = 0usize; while __i < 22 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static unexpected: [::core::ffi::c_char; 22] = { const __S: &[u8; 22] = b"%s. Not supported: %s\0"; let mut __a = [0 as ::core::ffi::c_char; 22]; let mut __i = 0usize; while __i < 22 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     return lxb_css_log_format(
         log,
         LXB_CSS_LOG_SYNTAX_ERROR,

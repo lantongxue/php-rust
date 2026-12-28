@@ -51,7 +51,7 @@ pub type magic_set = php_zend_layout::MagicSet<C2RustUnnamed_1, cont, out, mode_
 pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V2;
 pub type out = php_zend_layout::Out;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: is_json.c,v 1.30 2022/09/27 19:12:40 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: is_json.c,v 1.30 2022/09/27 19:12:40 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const JSON_ARRAY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const JSON_CONSTANT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const JSON_NUMBER: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

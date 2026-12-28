@@ -454,7 +454,7 @@ pub const BINTEST: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const COND_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const EVENT_HAD_ERR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: funcs.c,v 1.142 2023/07/30 14:41:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: funcs.c,v 1.142 2023/07/30 14:41:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn file_copystr(
     mut buf: *mut ::core::ffi::c_char,

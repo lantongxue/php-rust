@@ -615,8 +615,8 @@ pub unsafe extern "C" fn ap_php_conv_p2(
     let mut mask: ::core::ffi::c_int =
         ((1 as ::core::ffi::c_int) << nbits) - 1 as ::core::ffi::c_int;
     let mut p: *mut ::core::ffi::c_char = buf_end;
-    static mut low_digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    static mut upper_digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static low_digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static upper_digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut digits: *const ::core::ffi::c_char = if format as ::core::ffi::c_int == 'X' as i32 {
         &raw const upper_digits as *const ::core::ffi::c_char
     } else {

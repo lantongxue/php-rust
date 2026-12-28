@@ -79,7 +79,7 @@ pub type buffer = php_zend_layout::Buffer<zend_stat_t, zend_off_t>;
 pub const FILE_BADSIZE: size_t = !(0 as ::core::ffi::c_ulong) as size_t;
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: buffer.c,v 1.13 2023/07/02 12:48:39 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: buffer.c,v 1.13 2023/07/02 12:48:39 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn buffer_init(
     mut b: *mut buffer,

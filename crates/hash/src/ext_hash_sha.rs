@@ -320,7 +320,7 @@ pub struct PHP_SHA512_CTX {
     pub count: [uint64_t; 2],
     pub buffer: [::core::ffi::c_uchar; 128],
 }
-static mut PADDING: [::core::ffi::c_uchar; 128] = [
+static PADDING: [::core::ffi::c_uchar; 128] = [
     0x80 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,

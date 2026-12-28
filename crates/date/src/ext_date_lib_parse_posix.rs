@@ -324,7 +324,7 @@ pub unsafe extern "C" fn timelib_parse_posix_str(
     }
     return tmp;
 }
-static mut month_lengths: [[::core::ffi::c_int; 12]; 2] = [
+static month_lengths: [[::core::ffi::c_int; 12]; 2] = [
     [
         31 as ::core::ffi::c_int,
         28 as ::core::ffi::c_int,

@@ -6708,7 +6708,7 @@ pub unsafe extern "C" fn zif_imagetypes(
     (*__z).value.lval = ret as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-static mut php_sig_gd2: [::core::ffi::c_char; 3] = [
+static php_sig_gd2: [::core::ffi::c_char; 3] = [
     'g' as i32 as ::core::ffi::c_char,
     'd' as i32 as ::core::ffi::c_char,
     '2' as i32 as ::core::ffi::c_char,

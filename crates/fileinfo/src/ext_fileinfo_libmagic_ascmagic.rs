@@ -119,7 +119,7 @@ pub type out = php_zend_layout::Out;
 pub type file_unichar_t = ::core::ffi::c_ulong;
 pub const TEXTTEST: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 65] = { const __S: &[u8; 65] = b"@(#)$File: ascmagic.c,v 1.116 2023/05/21 16:08:50 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 65]; let mut __i = 0usize; while __i < 65 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 65] = { const __S: &[u8; 65] = b"@(#)$File: ascmagic.c,v 1.116 2023/05/21 16:08:50 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 65]; let mut __i = 0usize; while __i < 65 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MAXLINELEN: ::core::ffi::c_int = 300 as ::core::ffi::c_int;
 unsafe fn trim_nuls(
     mut buf: *const ::core::ffi::c_uchar,

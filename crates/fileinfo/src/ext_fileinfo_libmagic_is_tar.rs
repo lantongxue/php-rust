@@ -100,8 +100,8 @@ pub union record {
     pub header: header,
 }
 #[used]
-static mut rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: is_tar.c,v 1.50 2022/12/26 17:31:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut tartype: [[::core::ffi::c_char; 32]; 3] = unsafe {
+static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: is_tar.c,v 1.50 2022/12/26 17:31:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static tartype: [[::core::ffi::c_char; 32]; 3] = unsafe {
     [
         { const __S: &[u8; 32] = b"tar archive\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 32]; let mut __i = 0usize; while __i < 32 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
         { const __S: &[u8; 32] = b"POSIX tar archive\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 32]; let mut __i = 0usize; while __i < 32 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -147,7 +147,7 @@ unsafe extern "C" fn is_tar(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
 ) -> ::core::ffi::c_int {
-    static mut gpkg_match: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"/gpkg-1\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static gpkg_match: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"/gpkg-1\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut header: *const record = buf as uintptr_t as *const ::core::ffi::c_void
         as uintptr_t as *const record;
     let mut i: size_t = 0;

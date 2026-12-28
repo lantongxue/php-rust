@@ -78,7 +78,7 @@ pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V2;
 pub type out = php_zend_layout::Out;
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 59] = { const __S: &[u8; 59] = b"@(#)$File: der.c,v 1.28 2024/11/25 22:31:53 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 59]; let mut __i = 0usize; while __i < 59 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 59] = { const __S: &[u8; 59] = b"@(#)$File: der.c,v 1.28 2024/11/25 22:31:53 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 59]; let mut __i = 0usize; while __i < 59 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DER_BAD: uint32_t = -(1 as ::core::ffi::c_int) as uint32_t;
 pub const DER_TAG_UTF8_STRING: uint32_t = 12 as uint32_t;
 pub const DER_TAG_PRINTABLE_STRING: uint32_t = 19 as uint32_t;

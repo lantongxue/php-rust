@@ -46,7 +46,7 @@ pub type magic_set = php_zend_layout::MagicSet<C2RustUnnamed_1, cont, out, mode_
 pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V2;
 pub type out = php_zend_layout::Out;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: is_csv.c,v 1.15 2024/05/18 15:16:13 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: is_csv.c,v 1.15 2024/05/18 15:16:13 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const CSV_LINES: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 unsafe fn eatquote(
     mut uc: *const ::core::ffi::c_uchar,

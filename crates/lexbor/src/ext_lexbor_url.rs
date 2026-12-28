@@ -588,7 +588,7 @@ unsafe extern "C" fn lxb_encoding_encode_init_single(
 }
 pub const LXB_URL_BUFFER_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 pub const LXB_URL_BUFFER_NUM_SIZE: ::core::ffi::c_int = 128 as ::core::ffi::c_int;
-static mut lxb_url_map: [uint8_t; 256] = [
+static lxb_url_map: [uint8_t; 256] = [
     LXB_URL_MAP_ALL as ::core::ffi::c_int as uint8_t,
     LXB_URL_MAP_ALL as ::core::ffi::c_int as uint8_t,
     LXB_URL_MAP_ALL as ::core::ffi::c_int as uint8_t,
@@ -908,7 +908,7 @@ static mut lxb_url_map: [uint8_t; 256] = [
     LXB_URL_MAP_ALL as ::core::ffi::c_int as uint8_t,
     LXB_URL_MAP_ALL as ::core::ffi::c_int as uint8_t,
 ];
-static mut lxb_url_map_forbidden_domain_cp: [lxb_char_t; 128] = [
+static lxb_url_map_forbidden_domain_cp: [lxb_char_t; 128] = [
     0 as ::core::ffi::c_int as lxb_char_t,
     0x1 as ::core::ffi::c_int as lxb_char_t,
     0x2 as ::core::ffi::c_int as lxb_char_t,
@@ -1038,7 +1038,7 @@ static mut lxb_url_map_forbidden_domain_cp: [lxb_char_t; 128] = [
     0xff as ::core::ffi::c_int as lxb_char_t,
     0x7f as ::core::ffi::c_int as lxb_char_t,
 ];
-static mut lxb_url_map_forbidden_host_cp: [lxb_char_t; 128] = [
+static lxb_url_map_forbidden_host_cp: [lxb_char_t; 128] = [
     0 as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
@@ -1168,7 +1168,7 @@ static mut lxb_url_map_forbidden_host_cp: [lxb_char_t; 128] = [
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
 ];
-static mut lxb_url_map_num_8: [lxb_char_t; 256] = [
+static lxb_url_map_num_8: [lxb_char_t; 256] = [
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
@@ -1426,7 +1426,7 @@ static mut lxb_url_map_num_8: [lxb_char_t; 256] = [
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
 ];
-static mut lxb_url_codepoint_alphanumeric: [lxb_char_t; 160] = [
+static lxb_url_codepoint_alphanumeric: [lxb_char_t; 160] = [
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
@@ -1588,7 +1588,7 @@ static mut lxb_url_codepoint_alphanumeric: [lxb_char_t; 160] = [
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
 ];
-static mut lxb_url_path_map: [lxb_char_t; 256] = [
+static lxb_url_path_map: [lxb_char_t; 256] = [
     0x2 as ::core::ffi::c_int as lxb_char_t,
     0x2 as ::core::ffi::c_int as lxb_char_t,
     0x2 as ::core::ffi::c_int as lxb_char_t,

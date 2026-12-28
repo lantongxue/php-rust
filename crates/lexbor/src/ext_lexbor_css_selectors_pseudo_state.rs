@@ -784,7 +784,7 @@ unsafe fn lxb_css_selectors_state_pseudo_of_begin(
     let mut ident: *mut lxb_css_syntax_token_ident_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_ident_t,
     >();
-    static mut of: [lxb_char_t; 3] = { const __S: &[u8; 3] = b"of\0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static of: [lxb_char_t; 3] = { const __S: &[u8; 3] = b"of\0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     selectors = (*parser).selectors;
     lxb_css_selectors_state_pseudo_anb(parser, token, ctx);
     if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {

@@ -978,7 +978,7 @@ pub unsafe extern "C" fn timelib_scan_b(
     let mut ptr: *const ::core::ffi::c_char = (*s).scan_ptr;
     let mut yych: uchar = (*s).scan_yych;
     let mut yyaccept: ::core::ffi::c_uint = (*s).scan_yyaccept;
-    static mut yybm: [::core::ffi::c_uchar; 256] = [
+    static yybm: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,

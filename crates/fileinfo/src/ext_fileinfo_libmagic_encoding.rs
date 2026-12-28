@@ -84,7 +84,7 @@ pub struct accept_range {
     pub hi: uint8_t,
 }
 #[used]
-static mut rcsid: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"@(#)$File: encoding.c,v 1.43 2024/10/29 20:56:48 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"@(#)$File: encoding.c,v 1.43 2024/10/29 20:56:48 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn file_encoding(
     mut ms: *mut magic_set,
@@ -286,7 +286,7 @@ pub const F: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const T: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const I: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const X: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-static mut text_chars: [::core::ffi::c_char; 256] = [
+static text_chars: [::core::ffi::c_char; 256] = [
     F as ::core::ffi::c_char,
     F as ::core::ffi::c_char,
     F as ::core::ffi::c_char,
@@ -623,7 +623,7 @@ pub const S6: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const S7: ::core::ffi::c_int = 0x44 as ::core::ffi::c_int;
 pub const LOCB: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const HICB: ::core::ffi::c_int = 0xbf as ::core::ffi::c_int;
-static mut first: [uint8_t; 256] = [
+static first: [uint8_t; 256] = [
     AS as uint8_t,
     AS as uint8_t,
     AS as uint8_t,
@@ -1240,7 +1240,7 @@ unsafe fn looks_ucs32(
     }
     return 1 as ::core::ffi::c_int + bigend;
 }
-static mut ebcdic_to_ascii: [::core::ffi::c_uchar; 256] = [
+static ebcdic_to_ascii: [::core::ffi::c_uchar; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     2 as ::core::ffi::c_int as ::core::ffi::c_uchar,

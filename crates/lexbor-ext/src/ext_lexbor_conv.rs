@@ -321,8 +321,8 @@ pub unsafe extern "C" fn lexbor_conv_dec_to_hex(
     let mut len: size_t = 0;
     let mut tmp: uint32_t = 0;
     let mut map_str: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    static mut map_str_l: [lxb_char_t; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as lxb_char_t; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    static mut map_str_u: [lxb_char_t; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as lxb_char_t; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static map_str_l: [lxb_char_t; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as lxb_char_t; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static map_str_u: [lxb_char_t; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as lxb_char_t; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     map_str = if php_zend_type_core::value_is_nonzero(upper as ::core::ffi::c_int) {
         &raw const map_str_u as *const lxb_char_t
     } else {

@@ -250,7 +250,7 @@ unsafe fn timelib_get_unsigned_nr(
 unsafe fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
     let mut yych: uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
-    static mut yybm: [::core::ffi::c_uchar; 256] = [
+    static yybm: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,

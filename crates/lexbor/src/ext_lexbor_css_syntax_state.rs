@@ -420,7 +420,7 @@ pub static mut lxb_css_syntax_res_name_map: [lxb_char_t; 256] = [
 ];
 pub const LXB_CSS_SYNTAX_ERROR_CODEPOINT: ::core::ffi::c_int = 0x1fffff
     as ::core::ffi::c_int;
-static mut lxb_css_syntax_replacement_length: size_t = 3 as size_t;
+static lxb_css_syntax_replacement_length: size_t = 3 as size_t;
 #[inline]
 unsafe fn lxb_css_syntax_state_valid_escape(
     mut data: *const lxb_char_t,
@@ -1994,7 +1994,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_ident_like(
     let mut str: *mut lxb_css_syntax_token_string_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_string_t,
     >();
-    static mut url: [lxb_char_t; 4] = { const __S: &[u8; 4] = b"url\0"; let mut __a = [0 as lxb_char_t; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static url: [lxb_char_t; 4] = { const __S: &[u8; 4] = b"url\0"; let mut __a = [0 as lxb_char_t; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     if php_zend_type_core::value_is_nonzero((*tkz).with_unicode_range as ::core::ffi::c_int)
         && data.offset(3 as ::core::ffi::c_int as isize) <= end
         && *data.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int

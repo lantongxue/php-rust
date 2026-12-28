@@ -350,7 +350,7 @@ pub unsafe extern "C" fn php_json_scanner_init(
 pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int {
     let mut yych: php_json_ctype = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
-    static mut yybm_JS: [::core::ffi::c_uchar; 256] = [
+    static yybm_JS: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,

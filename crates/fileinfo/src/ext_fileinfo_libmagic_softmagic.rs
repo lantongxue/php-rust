@@ -605,7 +605,7 @@ pub const EVENT_HAD_ERR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const FILE_T_LOCAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FILE_T_WINDOWS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 66] = { const __S: &[u8; 66] = b"@(#)$File: softmagic.c,v 1.349 2024/11/10 18:33:17 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 66]; let mut __i = 0usize; while __i < 66 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 66] = { const __S: &[u8; 66] = b"@(#)$File: softmagic.c,v 1.349 2024/11/10 18:33:17 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 66]; let mut __i = 0usize; while __i < 66 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
 pub unsafe extern "C" fn file_softmagic(
     mut ms: *mut magic_set,

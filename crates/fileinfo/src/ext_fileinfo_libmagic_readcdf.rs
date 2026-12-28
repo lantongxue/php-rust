@@ -314,7 +314,7 @@ pub struct cdf_classid_t {
     pub cl_six: [uint8_t; 6],
 }
 #[used]
-static mut rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: readcdf.c,v 1.80 2023/01/24 20:13:40 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: readcdf.c,v 1.80 2023/01/24 20:13:40 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut name2mime: [nv; 6] = [
     nv {
         pattern: b"Book\0" as *const u8 as *const ::core::ffi::c_char,

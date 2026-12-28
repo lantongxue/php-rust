@@ -2325,8 +2325,8 @@ unsafe fn lxb_selectors_pseudo_class(
     mut node: *const xmlNode,
 ) -> bool {
     let mut pseudo: *const lxb_css_selector_pseudo_t = &raw const (*selector).u.pseudo;
-    static mut checkbox: [lxb_char_t; 9] = { const __S: &[u8; 9] = b"checkbox\0"; let mut __a = [0 as lxb_char_t; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    static mut radio: [lxb_char_t; 6] = { const __S: &[u8; 6] = b"radio\0"; let mut __a = [0 as lxb_char_t; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static checkbox: [lxb_char_t; 9] = { const __S: &[u8; 9] = b"checkbox\0"; let mut __a = [0 as lxb_char_t; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
+    static radio: [lxb_char_t; 6] = { const __S: &[u8; 6] = b"radio\0"; let mut __a = [0 as lxb_char_t; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     match (*pseudo).type_0 {
         1 => return false_0 != 0,
         2 => {

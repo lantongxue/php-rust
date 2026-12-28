@@ -711,20 +711,20 @@ pub const FILE_ENCODING_MAX: ::core::ffi::c_int = 64 as ::core::ffi::c_int
     * 1024 as ::core::ffi::c_int;
 pub const FILE_MAGWARN_MAX: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[used]
-static mut rcsid: [::core::ffi::c_char; 67] = { const __S: &[u8; 67] = b"@(#)$File: apprentice.c,v 1.355 2024/11/25 22:31:53 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 67]; let mut __i = 0usize; while __i < 67 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static rcsid: [::core::ffi::c_char; 67] = { const __S: &[u8; 67] = b"@(#)$File: apprentice.c,v 1.355 2024/11/25 22:31:53 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 67]; let mut __i = 0usize; while __i < 67 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ALLOC_CHUNK: size_t = 10 as ::core::ffi::c_int as size_t;
 pub const ALLOC_INCR: size_t = 200 as ::core::ffi::c_int as size_t;
 pub const MAP_TYPE_MALLOC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 static mut file_formats: [::core::ffi::c_int; 60] = [0; 60];
-static mut file_nformats: size_t = FILE_NAMES_SIZE as size_t;
+static file_nformats: size_t = FILE_NAMES_SIZE as size_t;
 #[no_mangle]
 pub static mut file_names: [*const ::core::ffi::c_char; 60] = [::core::ptr::null::<
     ::core::ffi::c_char,
 >(); 60];
 #[no_mangle]
 pub static mut file_nnames: size_t = FILE_NAMES_SIZE as size_t;
-static mut magicsize: size_t = ::core::mem::size_of::<magic>() as size_t;
-static mut usg_hdr: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"cont\toffset\ttype\topcode\tmask\tvalue\tdesc\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static magicsize: size_t = ::core::mem::size_of::<magic>() as size_t;
+static usg_hdr: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"cont\toffset\ttype\topcode\tmask\tvalue\tdesc\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut bang: [C2RustUnnamed_19; 5] = [C2RustUnnamed_19 {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     len: 0,
@@ -2101,8 +2101,8 @@ unsafe fn set_text_binary(
     mut nme: uint32_t,
     mut starttest: uint32_t,
 ) -> uint32_t {
-    static mut text: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"text\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    static mut binary: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"binary\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static text: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"text\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static binary: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"binary\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static mut len: size_t = {
         ::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t
     };
@@ -5665,7 +5665,7 @@ unsafe fn apprentice_compile(
     _efree(dbname as *mut ::core::ffi::c_void);
     return rv;
 }
-static mut ext: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b".mgc\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+static ext: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b".mgc\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn mkdbname(
     mut ms: *mut magic_set,
     mut fn_0: *const ::core::ffi::c_char,

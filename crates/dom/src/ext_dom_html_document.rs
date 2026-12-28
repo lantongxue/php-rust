@@ -1889,7 +1889,7 @@ unsafe fn dom_setup_parser_encoding_manually(
     mut decoding_encoding_ctx: *mut dom_decoding_encoding_ctx,
     mut application_data: *mut dom_lexbor_libxml2_bridge_application_data,
 ) {
-    static mut replacement_codepoint: lxb_codepoint_t = LXB_ENCODING_REPLACEMENT_CODEPOINT
+    static replacement_codepoint: lxb_codepoint_t = LXB_ENCODING_REPLACEMENT_CODEPOINT
         as ::core::ffi::c_int as lxb_codepoint_t;
     (*decoding_encoding_ctx).decode_data = encoding_data;
     lxb_encoding_decode_init(
