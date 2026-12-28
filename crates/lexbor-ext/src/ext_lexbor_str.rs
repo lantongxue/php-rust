@@ -65,28 +65,8 @@ pub const LEXBOR_MEM_ALIGN_STEP: ::core::ffi::c_ulong = ::core::mem::size_of::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: size_t = size_t::MAX;
-#[inline]
-unsafe extern "C" fn lexbor_mraw_data_size(
-    mut data: *mut ::core::ffi::c_void,
-) -> size_t {
-    return *((data as *mut uint8_t)
-        .offset(
-            -((if (::core::mem::size_of::<size_t>() as usize)
-                .wrapping_rem(LEXBOR_MEM_ALIGN_STEP as usize) != 0 as usize
-            {
-                (::core::mem::size_of::<size_t>() as usize)
-                    .wrapping_add(
-                        (LEXBOR_MEM_ALIGN_STEP as usize)
-                            .wrapping_sub(
-                                (::core::mem::size_of::<size_t>() as usize)
-                                    .wrapping_rem(LEXBOR_MEM_ALIGN_STEP as usize),
-                            ),
-                    )
-            } else {
-                ::core::mem::size_of::<size_t>() as usize
-            }) as isize),
-        ) as *mut size_t);
-}
+use php_lexbor_helpers::lexbor_mraw_data_size;
+
 #[inline]
 unsafe extern "C" fn lexbor_str_data(mut str: *mut lexbor_str_t) -> *mut lxb_char_t {
     return (*str).data;
@@ -95,10 +75,8 @@ unsafe extern "C" fn lexbor_str_data(mut str: *mut lexbor_str_t) -> *mut lxb_cha
 unsafe extern "C" fn lexbor_str_length(mut str: *mut lexbor_str_t) -> size_t {
     return (*str).length;
 }
-#[inline]
-unsafe extern "C" fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
-    return lexbor_mraw_data_size((*str).data as *mut ::core::ffi::c_void);
-}
+use php_lexbor_helpers::lexbor_str_size;
+
 #[inline]
 unsafe extern "C" fn lexbor_str_data_set(
     mut str: *mut lexbor_str_t,

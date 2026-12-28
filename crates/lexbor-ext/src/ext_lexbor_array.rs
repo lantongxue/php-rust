@@ -46,20 +46,10 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const SIZE_MAX: size_t = size_t::MAX;
-#[inline]
-unsafe extern "C" fn lexbor_array_get(
-    mut array: *mut lexbor_array_t,
-    mut idx: size_t,
-) -> *mut ::core::ffi::c_void {
-    if idx >= (*array).length {
-        return NULL;
-    }
-    return *(*array).list.offset(idx as isize);
-}
-#[inline]
-unsafe extern "C" fn lexbor_array_length(mut array: *mut lexbor_array_t) -> size_t {
-    return (*array).length;
-}
+use php_lexbor_helpers::lexbor_array_get;
+
+use php_lexbor_helpers::lexbor_array_length;
+
 #[inline]
 unsafe extern "C" fn lexbor_array_size(mut array: *mut lexbor_array_t) -> size_t {
     return (*array).size;

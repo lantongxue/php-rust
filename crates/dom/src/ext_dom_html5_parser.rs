@@ -1026,6 +1026,7 @@ unsafe extern "C" fn lexbor_hash_entry_str(
     }
     return (*entry).u.long_str;
 }
+
 #[inline]
 unsafe extern "C" fn lxb_dom_attr_value(
     mut attr: *mut lxb_dom_attr_t,
@@ -1042,6 +1043,7 @@ unsafe extern "C" fn lxb_dom_attr_value(
     }
     return (*(*attr).value).data;
 }
+
 #[inline]
 unsafe extern "C" fn lexbor_array_obj_get(
     mut array: *const lexbor_array_obj_t,
@@ -1053,6 +1055,7 @@ unsafe extern "C" fn lexbor_array_obj_get(
     return (*array).list.offset(idx.wrapping_mul((*array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
 }
+
 #[inline]
 unsafe extern "C" fn lxb_html_tree_node_is(
     mut node: *const lxb_dom_node_t,

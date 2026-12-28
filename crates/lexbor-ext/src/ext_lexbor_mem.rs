@@ -58,16 +58,8 @@ unsafe extern "C" fn lexbor_mem_current_size(mut mem: *mut lexbor_mem_t) -> size
 unsafe extern "C" fn lexbor_mem_chunk_length(mut mem: *mut lexbor_mem_t) -> size_t {
     return (*mem).chunk_length;
 }
-#[inline]
-unsafe extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
-    return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as size_t {
-        size.wrapping_add(
-            LEXBOR_MEM_ALIGN_STEP.wrapping_sub(size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP)),
-        )
-    } else {
-        size
-    };
-}
+use php_lexbor_helpers::lexbor_mem_align;
+
 #[inline]
 unsafe extern "C" fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
     return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as size_t {

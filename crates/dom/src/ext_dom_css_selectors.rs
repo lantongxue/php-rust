@@ -1198,23 +1198,10 @@ pub unsafe extern "C" fn dom_element_closest(
         php_dom_create_object(result as xmlNodePtr, return_value, intern);
     }
 }
-#[inline]
-unsafe extern "C" fn lexbor_array_obj_get(
-    mut array: *const lexbor_array_obj_t,
-    mut idx: size_t,
-) -> *mut ::core::ffi::c_void {
-    if idx >= (*array).length {
-        return NULL;
-    }
-    return (*array).list.offset(idx.wrapping_mul((*array).struct_size) as isize)
-        as *mut ::core::ffi::c_void;
-}
-#[inline]
-unsafe extern "C" fn lexbor_array_obj_length(
-    mut array: *mut lexbor_array_obj_t,
-) -> size_t {
-    return (*array).length;
-}
+use php_lexbor_helpers::lexbor_array_obj_get;
+
+use php_lexbor_helpers::lexbor_array_obj_length;
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

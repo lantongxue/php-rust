@@ -102,16 +102,8 @@ pub const LEXBOR_MEM_ALIGN_STEP: usize = ::core::mem::size_of::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: size_t = size_t::MAX;
-#[inline]
-unsafe extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
-    return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as size_t {
-        size.wrapping_add(
-            LEXBOR_MEM_ALIGN_STEP.wrapping_sub(size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP)),
-        )
-    } else {
-        size
-    };
-}
+use php_lexbor_helpers::lexbor_mem_align;
+
 #[inline]
 unsafe extern "C" fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
     return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as size_t {

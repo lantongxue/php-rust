@@ -47,12 +47,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline]
-unsafe extern "C" fn lexbor_array_obj_length(
-    mut array: *mut lexbor_array_obj_t,
-) -> size_t {
-    return (*array).length;
-}
+use php_lexbor_helpers::lexbor_array_obj_length;
+
 #[inline]
 unsafe extern "C" fn lexbor_plog_create() -> *mut lexbor_plog_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_plog_t>() as size_t)

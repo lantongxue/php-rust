@@ -127,6 +127,7 @@ unsafe extern "C" fn lxb_html_document_original_ref(
     }
     return document as *mut lxb_dom_document_t;
 }
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_head_element_interface_create(
     mut document: *mut lxb_html_document_t,
