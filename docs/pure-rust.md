@@ -5281,3 +5281,24 @@ standard offset 2880。php-test
 按用户 2026-12-29 定重心主攻核心类型名义化与内部 unsafe fn safe 化。主线仍 R630 `dd6139db`（ls-remote 核对），无 R631+ 维护提交、无合并；零落后、领先 1385（docs 前）。新杠杆：裸指针 `.offset()/.add()/.sub()/.byte_add()/.byte_sub()` 为 unsafe 操作，但 `wrapping_offset/wrapping_add/wrapping_sub/wrapping_byte_add/wrapping_byte_sub` 为 safe 且对合法使用计算同一地址；函数体唯一 unsafe 操作为指针算术者改 wrapping 变体后可剥 unsafe。clean census 补 union 字段（`.u1./.u2./.value./c2rust_unnamed`）、fn 指针 `.expect()/.unwrap()` 调用、`)(` 调用、缩进 unsafe 方法名与 unsafe fn 别名名集后重分析。六批：b1 私有 unsafe fn clean2 候选 97（85 含 offset），首验构建失败如实保留（myword union `.s/.u` swap4、opcache eg helpers、jit_op_addr/op_jmp_addr union），恢复 9、真保留 88（`4e3e758e`，offset720 40 过，构建 179 秒 validate 轮询等待）；b2 pub(crate) unsafe extern fn 候选 12（*_from_obj/fetch_object offset 体），真保留 12（`b0c4b407`，offset760 37 过/3 跳，构建 101 秒）；b3 pub unsafe fn 候选 2（intl zstr_val/zo_ptr），真保留 2（`31a8e479`，offset800 40 过，构建 72 秒）；b4 私有 unsafe fn offset 引用化（引用化 census 放宽 offset/add/sub 并在函数体改 wrapping、补 union/expect/别名排除）非 opcache 候选 150、应用 147，首验构建失败如实保留，多波编译器引导恢复（union/嵌套解引用/字段赋值等），别名调用点 `_get_zval_ptr_var` 415 处与 `_get_zval_ptr_cv_BP_VAR_IS` 8 处手工包裹 `&mut *(execute_data)`，真保留 13（`2ab0a935`+`a068cd45` 两段，offset840 40 过，构建 61 秒；冒烟 igbinary oracle 缺扩展预期差异注明）；b5 私有 unsafe extern fn offset 引用化候选 54、应用 45，首验构建失败如实保留，多波恢复 29（含 lexbor css parser 嵌套解引用与 src worklist/dominates 等），真保留 16（`54cc5b49`，offset880 40 过，构建 7 秒为 VPS 已构建同树增量）；b6 clean2 fixpoint 新候选 10（9 为已知漏检 swap4/eg helpers/jit union），仅 zend_call_stack_limit 真保留 1（`bdcef4da`，offset920 27 过/13 跳，构建 90 秒）。教训登记：wrapping 变体是 safe 指针算术、offset 体可剥 unsafe；裸参数改写漏 `*s.offset(...)`（前置 *）由编译器恢复兜底；别名调用点须与定义同批包裹；revert 波次错误定位须取足够行数（head 截断曾只见 zend_execute 120 错、src 错在后）；WAVE_OK 须以 validate BUILD_EXIT=0 为准（b5 波次后 validate 仍失败、续波恢复）。VPS 每批 BUILD_EXIT=0（7–179 秒、等锁 0），冒烟逐字节一致（b4 igbinary oracle 缺扩展注明），php -m Rust 79 行、差异仅 oracle 缺 PECL，standard Rust 独有失败各批 0，单测 239/15/2/1 + 模块核心各 1（模块核心共 64 个，无新增）。VPS 剩 16G、target 898M。
 
 度量拆分（git grep -o，src+crates，同口径对比第 145 轮）：unsafe 本身 27,537→27,405（-132，六批真消除 88+12+2+13+16+1，无新 forbid 字面量），extern "C" 21,338 持平（保留 extern 签名、只去 unsafe，如实拆分），去重侧 *mut 294,234→294,220（-14，引用化参数），transmute 1,166 持平，static mut 6,911 持平。forbid crate 15 个 + 模块核心 64 个，crate 总数 96。尚未真正纯 Rust。剩余 unsafe 大头为 pub/no_mangle 导出符号（12,614）与解引用裸指针/union 字段的函数体（非 no_mangle 体含 `.u1.` 2,268、`.value.` 3,195、解引用参数 9,384、offset/add/sub 5,478 等，ops 分析登记）；wrapping-offset clean 候选 priv/pubcrate/pub 基本收获完毕（fixpoint 余已知漏检），后续靠 opcache offset 引用化、pub/pub(crate) offset 引用化、核心安全访问层（union 访问器隔离层评估）、切片/出参引用化逐个消。下一轮：内部 unsafe fn safe 化续（opcache/pub offset 引用化、核心安全访问层评估、切片/出参），第二批逻辑顺手项；批次边界合并主线维护提交。standard offset 960。php-test 不刷新。
+
+- 第 147 轮（2026-12-29，opcache/pub 引用化 + 导出面首批）：
+  主线仍 R630 无新合并。b1 opcache 私有 offset 引用化候选 139
+  保留 12（别名 help603a_ex_var 调用点同批包裹 7）；b2 pub(crate)
+  候选 33 保留 7（base/zend_string_val 等别名包裹、嵌套调用
+  粘连 2 手修）；b3 pub 候选 48 保留 1；b4 pub extern 候选 16
+  保留 5（gc addref/delref 全树包裹 1005 处、zend_inline_hash_func
+  与 zend_gc_try_delref 体不安全恢复）。用户定新完成口径后
+  b5/b6 剥仅定义处出现的 no_mangle：crates 4,677 + src/opcache
+  422 = 5,099，no_mangle 14,452→9,353（余下多为 extern 声明
+  跨文件按符号引用，须先改 Rust use 接口再剥；全剥首试链接
+  undefined symbol 失败如实保留、已回退改子集）。各批 standard
+  切片 Rust 独有失败 0（offset 960–1160），php -m 79 行差仅
+  oracle 缺 PECL。度量：unsafe 27,405→27,380（-25 引用化；
+  剥 no_mangle 不降 unsafe 本身，不冒充），extern "C" 21,338、
+  *mut 294,220→294,210、transmute 1,166、static mut 6,911
+  持平，export_name 83，forbid 15+64、crate 96。VPS 16G/
+  target 903M。下一轮按 128 计划：W1 续剥（extern 声明改
+  use 接口后剥，lexbor/redis 分片）、W2 handler 样板
+  （redis 671）、W3 standard html entity 表去 mut 2,051、
+  opcache 签名擦除 119；standard offset 1240。
