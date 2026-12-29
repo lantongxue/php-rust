@@ -12,6 +12,7 @@
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
 use crate::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_zend_helpers::sys::{memcpy, memset, strerror, strlen};
 use crate::ext_spl_iterators::spl_ce_RecursiveIterator;
 use php_c2rust_standard::ext_standard_file::php_flock_common;
 use php_c2rust_standard::ext_standard_file::php_fstat;
@@ -85,18 +86,6 @@ extern "C" {
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_method(
         obj_ptr: *mut *mut zend_object,

@@ -1,25 +1,11 @@
 use php_c2rust_main::main_network::php_network_gethostbyname;
+use php_zend_helpers::sys::{memcpy, memset, strchr, strlen};
 use crate::ext_sockets_multicast::php_string_to_if_index;
 use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

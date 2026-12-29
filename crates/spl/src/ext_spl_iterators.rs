@@ -12,6 +12,7 @@
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
 use crate::ext_spl_exceptions::spl_ce_BadMethodCallException;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
 use crate::ext_spl_array::spl_ce_ArrayIterator;
 use crate::ext_spl_array::spl_array_iterator_append;
@@ -62,17 +63,6 @@ extern "C" {
     fn php_pcre_mctx() -> *mut pcre2_match_context_8;
     fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
     fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_method(

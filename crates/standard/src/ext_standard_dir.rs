@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{memcpy, memset, strerror, strlen};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
 use php_c2rust_main::main_streams::_php_stream_opendir;
 use php_c2rust_main::main_streams::_php_stream_readdir;
@@ -63,18 +64,6 @@ extern "C" {
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut basic_globals: php_basic_globals;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
     fn zend_throw_error(

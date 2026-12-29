@@ -1,4 +1,5 @@
 use crate::ext_standard_crypt_blowfish::php_crypt_blowfish_rn;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_standard_crypt_sha256::php_sha256_crypt_r;
 use crate::ext_standard_crypt_sha512::php_sha512_crypt_r;
 use crate::ext_standard_php_crypt_r::php_init_crypt_r;
@@ -21,17 +22,6 @@ extern "C" {
         setting: *const ::core::ffi::c_char,
         data: *mut php_crypt_extended_data,
     ) -> *mut ::core::ffi::c_char;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(

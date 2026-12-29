@@ -1,4 +1,5 @@
 use php_c2rust_main::main_output::php_output_get_start_filename;
+use php_zend_helpers::sys::{strlen};
 use php_c2rust_main::main_output::php_output_get_start_lineno;
 use crate::ext_standard_url::php_raw_url_encode;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -31,7 +32,6 @@ extern "C" {
         __s: *const ::core::ffi::c_char,
         __accept: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_argument_count_error(format: *const ::core::ffi::c_char, ...);
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn add_next_index_string(arg: *mut zval, str: *const ::core::ffi::c_char) -> zend_result;

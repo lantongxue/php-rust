@@ -1,10 +1,5 @@
-extern "C" {
-    fn realloc(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-}
+use php_zend_helpers::sys::{realloc, strlen};
+
 pub type size_t = usize;
 pub type __uint64_t = u64;
 pub type uint64_t = __uint64_t;

@@ -1,4 +1,5 @@
 use crate::ext_standard_file::zif_fclose;
+use php_zend_helpers::sys::{free, getenv, memcpy, memset, sleep, strchr, strerror, strlen, strncmp, unlink, usleep};
 use crate::ext_standard_file::zif_feof;
 use crate::ext_standard_file::zif_fgets;
 use crate::ext_standard_file::zif_fgetc;
@@ -634,33 +635,12 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn putenv(__string: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn unsetenv(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn getloadavg(
         __loadavg: *mut ::core::ffi::c_double,
         __nelem: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn rename(
         __old: *const ::core::ffi::c_char,
         __new: *const ::core::ffi::c_char,
@@ -869,10 +849,7 @@ extern "C" {
     );
     fn zend_llist_destroy(l: *mut zend_llist);
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
-    fn sleep(__seconds: ::core::ffi::c_uint) -> ::core::ffi::c_uint;
-    fn usleep(__useconds: __useconds_t) -> ::core::ffi::c_int;
     static mut environ: *mut *mut ::core::ffi::c_char;
-    fn unlink(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];

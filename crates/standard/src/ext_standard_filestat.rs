@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{access, memcpy, strerror, strlen, strncasecmp};
 use php_c2rust_main::main_streams_plain_wrapper::php_plain_files_wrapper;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
@@ -44,18 +45,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     static mut basic_globals: php_basic_globals;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,
@@ -93,8 +82,6 @@ extern "C" {
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn access(__name: *const ::core::ffi::c_char, __type: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     fn chown(
         __file: *const ::core::ffi::c_char,
         __owner: __uid_t,

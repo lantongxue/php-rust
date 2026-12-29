@@ -1,4 +1,5 @@
 use crate::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::sys::{free};
 use crate::ext_sockets_conversions::allocations_dispose;
 use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -88,7 +89,6 @@ extern "C" {
     fn err_msg_dispose(err: *mut err_s);
     static empty_key_value_list: [key_value; 0];
     fn calculate_scm_rights_space(arr: *const zval, ctx: *mut ser_context) -> size_t;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_parse_parameters(
         num_args: uint32_t,

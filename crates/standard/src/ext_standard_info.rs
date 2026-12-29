@@ -1,4 +1,5 @@
 use crate::ext_standard_html::php_escape_html_entities;
+use php_zend_helpers::sys::{free, strcasecmp, strchr, strlen};
 use crate::ext_standard_url::php_url_encode;
 use php_c2rust_main::main_main::php_build_date;
 use php_c2rust_main::main_main::php_build_provider;
@@ -47,14 +48,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

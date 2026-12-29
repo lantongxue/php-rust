@@ -1,6 +1,6 @@
+use php_zend_helpers::sys::{strlen};
 extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
 }
 pub type size_t = usize;
 pub unsafe fn php_info_print_css() {

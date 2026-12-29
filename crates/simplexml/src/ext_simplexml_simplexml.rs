@@ -1,4 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_register_export;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_import_node;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
@@ -16,17 +17,6 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_cast_object_tostring(
         object: *mut zend_object,

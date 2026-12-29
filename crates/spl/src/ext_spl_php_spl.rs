@@ -12,6 +12,7 @@
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
 use crate::ext_spl_directory::spl_ce_SplFileInfo;
+use php_zend_helpers::sys::{memchr, memcpy, memmove, strchr};
 use crate::ext_spl_directory::spl_ce_RecursiveDirectoryIterator;
 use crate::ext_spl_exceptions::spl_ce_BadMethodCallException;
 use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
@@ -96,23 +97,6 @@ extern "C" {
         handle: *mut zend_file_handle,
         mode: ::core::ffi::c_int,
     ) -> zend_result;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_tell;
+use php_zend_helpers::sys::{free, memcpy, memmove, strcasecmp, strchr};
 use php_c2rust_main::main_streams_filter::php_stream_filter_register_factory;
 use php_c2rust_main::main_streams_filter::php_stream_filter_unregister_factory;
 use php_c2rust_main::main_streams_filter::php_stream_bucket_new;
@@ -38,23 +39,6 @@ extern "C" {
         stream: *mut php_stream,
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
     fn zend_strndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_soap_php_xml::soap_xmlParseMemory;
+use php_zend_helpers::sys::{strcmp, strlen};
 use crate::ext_soap_php_xml::attr_is_equal_ex;
 use crate::ext_soap_soap::soap_lang_en;
 use crate::ext_soap_soap::add_soap_fault;
@@ -29,11 +30,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     static mut zend_empty_string: *mut zend_string;
     fn zend_hash_str_find(

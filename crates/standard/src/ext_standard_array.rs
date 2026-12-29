@@ -1,4 +1,5 @@
 use php_c2rust_main::main_main::php_error_docref_unchecked;
+use php_zend_helpers::sys::{free, memcpy, memset};
 use crate::ext_standard_math::_php_math_round;
 use crate::ext_standard_strnatcmp::strnatcmp_ex;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -38,17 +39,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strcoll(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,

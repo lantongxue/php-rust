@@ -31,11 +31,6 @@ extern "C" {
         ctx: RedisCmdCtx,
     ) -> ::core::ffi::c_int;
     fn redis_free_socket(redis_sock: *mut RedisSock);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static std_object_handlers: zend_object_handlers;
     fn object_properties_init(
         object: *mut zend_object,
@@ -360,6 +355,7 @@ pub type FailableResultCallback = php_zend_layout::FailableResultCallback<zend_e
 pub type redis_object = php_zend_layout::RedisObject<RedisSock, zend_object>;
 pub type redis_sentinel_object = redis_object;
 use php_zend_helpers::atoi;
+use php_zend_helpers::sys::{memcpy};
 
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;

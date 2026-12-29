@@ -1,4 +1,5 @@
 use crate::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::sys::{memchr, memcpy, memset, strlen};
 use crate::ext_sockets_sockets::socket_import_file_descriptor;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::ext_sockets_sockaddr_conv::php_set_inet_addr;
@@ -23,22 +24,6 @@ extern "C" {
         cmsg_level: ::core::ffi::c_int,
         msg_type: ::core::ffi::c_int,
     ) -> *mut ancillary_reg_entry;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

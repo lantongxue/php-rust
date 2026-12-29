@@ -1,4 +1,5 @@
 use crate::ext_standard_url::php_url_encode;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_standard_url::php_raw_url_encode;
 use crate::ext_standard_url::php_url_encode_to_smart_str;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -53,17 +54,6 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_check_property_access(
         zobj: *const zend_object,
         prop_info_name: *mut zend_string,
