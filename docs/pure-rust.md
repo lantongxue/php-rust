@@ -5302,3 +5302,30 @@ standard offset 2880。php-test
   use 接口后剥，lexbor/redis 分片）、W2 handler 样板
   （redis 671）、W3 standard html entity 表去 mut 2,051、
   opcache 签名擦除 119；standard offset 1240。
+
+- 第 148 轮（2026-12-29，128 计划 W1/W3：导出续剥 + 只读表去 mut）：
+  主线仍 R630 `dd6139db` 无新合并。b1 standard html entity 表
+  static mut→static 2,048 处（5 类 unsafe impl Sync 隔离 +
+  指针数组 SyncStatic 包裹，首验 9 处 Sync 错误补包 9 表后过，
+  `4080da2e` offset1240 40 过）；b2 剥无 extern 声明引用的
+  no_mangle 净 1,254（普查 1,962，首验链接失败如实保留：
+  extern 块 static 声明正则漏检恢复 703、asm 字符串引用
+  fcgi_log_default/hybrid_halt_op/trampoline 等 5 处恢复，
+  `329c1de1` 五段 offset1280 31/9）；b3 mbstring 表去 mut
+  370 处（mbfl_encoding/language SyncStatic 包裹、等值比较
+  cast 7，`8b6142f6` offset1320 32/8）；b4 全树只读表去 mut
+  193 处（SyncStatic 包裹 170、&raw const cast 590、值使用
+  解引用修复、真可变恢复 default_mflags/jit_bisect_pos/
+  zend_extension_flags/zend_extension_entry 等，uriparser
+  新增 zend-helpers 依赖，`5ef68d69` 三段 offset1360 35/5）。
+  各批冒烟逐字节一致，php -m 79 行差仅 oracle 缺 PECL，
+  standard Rust 独有失败各批 0。度量拆分：static mut
+  6,911→4,375（-2,536 去 mut 真消除），no_mangle
+  9,353→8,099（-1,254 剥属性，不降 unsafe 本身不冒充），
+  unsafe 27,380→27,385（+5 为 b1 Sync impl 字面量），
+  extern "C" 21,338、*mut 294,210、transmute 1,166 持平，
+  export_name 83，forbid 15+64、crate 96。尚未真正纯 Rust。
+  下一轮按 128 计划：W1 extern 声明改 use 后续剥（余
+  no_mangle 8,099，lexbor/redis 分片）、W2 redis handler
+  样板、opcache 签名擦除 119、sys 按库隔离；standard
+  offset 1400。php-test 不刷新。
