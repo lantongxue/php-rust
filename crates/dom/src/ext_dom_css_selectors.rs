@@ -1,3 +1,4 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_php_dom::dom_modern_nodelist_class_entry;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -5,6 +6,20 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
+    fn lxb_css_selectors_parse(
+        parser: *mut lxb_css_parser_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_css_selector_list_t;
+    fn lxb_css_selector_list_destroy_memory(list: *mut lxb_css_selector_list_t);
+    fn lxb_css_parser_init(
+        parser: *mut lxb_css_parser_t,
+        tkz: *mut lxb_css_syntax_tokenizer_t,
+    ) -> lxb_status_t;
+    fn lxb_css_parser_destroy(
+        parser: *mut lxb_css_parser_t,
+        self_destroy: bool,
+    ) -> *mut lxb_css_parser_t;
     static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
     fn lxb_selectors_match_node(
         selectors: *mut lxb_selectors_t,
@@ -47,25 +62,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
-    fn lxb_css_parser_init(
-        parser: *mut lxb_css_parser_t,
-        tkz: *mut lxb_css_syntax_tokenizer_t,
-    ) -> lxb_status_t;
-    fn lxb_css_parser_destroy(
-        parser: *mut lxb_css_parser_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_parser_t;
-    fn lxb_css_selectors_parse(
-        parser: *mut lxb_css_parser_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_css_selector_list_t;
-    fn lxb_css_selector_list_destroy_memory(list: *mut lxb_css_selector_list_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

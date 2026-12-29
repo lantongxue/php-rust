@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_versioning::php_version_compare;
 use php_c2rust_main::main_php_ini::cfg_get_entry;
 use php_c2rust_main::main_snprintf::ap_php_slprintf;
 use crate::ext_date_lib_dow::timelib_iso_day_of_week;
@@ -581,10 +582,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         __tp: *const tm,
     ) -> size_t;
-    fn php_version_compare(
-        _: *const ::core::ffi::c_char,
-        _: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn timelib_get_time_zone_info(
         ts: timelib_sll,
         tz: *mut timelib_tzinfo,

@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_file::zif_fclose;
+use php_c2rust_standard::ext_standard_file::zif_fwrite;
+use php_c2rust_standard::ext_standard_file::zif_fflush;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_streams::php_stream_read_to_str;
 use php_c2rust_main::main_streams::php_register_url_stream_wrapper;
@@ -194,9 +197,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zif_fwrite(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fflush(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fclose(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

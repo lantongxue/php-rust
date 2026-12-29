@@ -1,3 +1,5 @@
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_php_dom::dom_object_get_node;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -14,12 +16,6 @@ extern "C" {
         content: *const xmlChar,
         len: ::core::ffi::c_int,
     ) -> xmlNodePtr;
-    fn php_libxml_increment_node_ptr(
-        object: *mut php_libxml_node_object,
-        node: xmlNodePtr,
-        private_data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

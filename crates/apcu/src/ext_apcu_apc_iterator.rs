@@ -33,6 +33,10 @@ pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
 pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
 extern "C" {
+    fn php_pcre_gctx() -> *mut pcre2_general_context_8;
+    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
+    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
+    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
     static mut apc_user_cache: *mut _apc_cache_t;
     fn apc_time() -> time_t;
     fn apc_stack_size(stack: *mut apc_stack_t) -> ::core::ffi::c_int;
@@ -186,10 +190,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     #[link_name = "pcre2_match_data_free_8"]
     fn php_pcre2_match_data_free(_: *mut pcre2_match_data_8);
-    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_gctx() -> *mut pcre2_general_context_8;
-    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
     static mut zend_ce_iterator: *mut zend_class_entry;
 }
 pub type size_t = usize;

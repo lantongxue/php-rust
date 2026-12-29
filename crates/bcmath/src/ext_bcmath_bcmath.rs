@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_math::rounding_mode_ce;
+use php_c2rust_standard::ext_standard_math::php_math_round_mode_from_enum;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_bcmath_libbcmath_src_add::bc_add;
 use crate::ext_bcmath_libbcmath_src_compare::bc_compare;
@@ -245,8 +247,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static mut rounding_mode_ce: *mut zend_class_entry;
-    fn php_math_round_mode_from_enum(mode: *mut zend_object) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
