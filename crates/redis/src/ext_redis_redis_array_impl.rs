@@ -1738,7 +1738,7 @@ pub unsafe extern "C" fn ra_make_array(
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     if php_zend_type_core::ptr_is_absent(hosts.is_null())
         || {
-            count = zend_hash_num_elements(hosts) as ::core::ffi::c_int;
+            count = zend_hash_num_elements(&*(hosts)) as ::core::ffi::c_int;
             count == 0 as ::core::ffi::c_int
         }
     {
@@ -2419,7 +2419,7 @@ unsafe fn ra_index_change_keys(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut z_args: *mut zval = ::core::ptr::null_mut::<zval>();
-    argc = (1 as uint32_t).wrapping_add(zend_hash_num_elements((*z_keys).value.arr))
+    argc = (1 as uint32_t).wrapping_add(zend_hash_num_elements(&*((*z_keys).value.arr)))
         as ::core::ffi::c_int;
     z_args = _ecalloc(argc as size_t, ::core::mem::size_of::<zval>() as size_t)
         as *mut zval;
@@ -2488,14 +2488,14 @@ pub unsafe extern "C" fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut
     let mut zkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut idx: zend_ulong = 0;
     let mut __arr: *mut zend_array = if false {
-        if zend_hash_num_elements((*z_pairs).value.arr) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*((*z_pairs).value.arr)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements((*z_pairs).value.arr))
+            _zend_new_array(zend_hash_num_elements(&*((*z_pairs).value.arr)))
                 as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*z_pairs).value.arr)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*((*z_pairs).value.arr))) as *mut zend_array
     };
     let mut __z: *mut zval = &raw mut z_keys;
     (*__z).value.arr = __arr as *mut zend_array;
@@ -3342,7 +3342,7 @@ unsafe fn ra_move_zset(
         return false;
     }
     h_zset_vals = z_ret.value.arr as *mut HashTable;
-    count = zend_hash_num_elements(h_zset_vals) as ::core::ffi::c_int;
+    count = zend_hash_num_elements(&*(h_zset_vals)) as ::core::ffi::c_int;
     z_zadd_args = _ecalloc(
         (1 as ::core::ffi::c_int + 2 as ::core::ffi::c_int * count) as size_t,
         ::core::mem::size_of::<zval>() as size_t,
@@ -3638,10 +3638,8 @@ unsafe fn ra_move_hash(
         ::core::ptr::null_mut::<HashTable>(),
     );
     zval_ptr_dtor_nogc(&raw mut z_fun_hgetall);
-    if zval_get_type(
-        (&raw mut z_args as *mut zval).offset(1 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int != IS_ARRAY
+    if zval_get_type((&raw mut z_args as *mut zval).offset(1 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int != IS_ARRAY
     {
         zval_ptr_dtor_nogc(
             (&raw mut z_args as *mut zval).offset(1 as ::core::ffi::c_int as isize)
@@ -3770,7 +3768,7 @@ unsafe fn ra_move_collection(
         return false;
     }
     h_set_vals = z_ret.value.arr as *mut HashTable;
-    count = (1 as uint32_t).wrapping_add(zend_hash_num_elements(h_set_vals))
+    count = (1 as uint32_t).wrapping_add(zend_hash_num_elements(&*(h_set_vals)))
         as ::core::ffi::c_int;
     let mut _s_1: *const ::core::ffi::c_char = *cmd_add
         .offset(0 as ::core::ffi::c_int as isize);
@@ -4095,7 +4093,7 @@ unsafe fn ra_rehash_server(
     zval_ptr_dtor_nogc(&raw mut z_fun);
     if zval_get_type(&raw mut z_ret) as ::core::ffi::c_int == IS_ARRAY {
         h_keys = z_ret.value.arr as *mut HashTable;
-        count = zend_hash_num_elements(h_keys) as ::core::ffi::c_long;
+        count = zend_hash_num_elements(&*(h_keys)) as ::core::ffi::c_long;
     }
     if php_zend_type_core::value_is_zero(count) {
         zval_ptr_dtor_nogc(&raw mut z_ret);

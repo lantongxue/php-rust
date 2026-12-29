@@ -453,7 +453,7 @@ unsafe extern "C" fn unserialize(
         state as *mut php_random_status_state_pcgoneseq128xslrr64;
     let mut u: [uint64_t; 2] = [0; 2];
     let mut t: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zend_hash_num_elements(data) != 2 as uint32_t {
+    if zend_hash_num_elements(&*(data)) != 2 as uint32_t {
         return false_0 != 0;
     }
     let mut i: uint32_t = 0 as uint32_t;

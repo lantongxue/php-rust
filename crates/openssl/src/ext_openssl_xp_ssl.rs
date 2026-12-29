@@ -1610,7 +1610,7 @@ unsafe fn php_openssl_x509_fingerprint_match(
     } else if zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY {
         let mut current: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        if zend_hash_num_elements((*val).value.arr) == 0 {
+        if zend_hash_num_elements(&*((*val).value.arr)) == 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -3289,7 +3289,7 @@ unsafe fn php_openssl_enable_server_sni(
         );
         return FAILURE;
     }
-    (*sslsock).sni_cert_count = zend_hash_num_elements((*val).value.arr)
+    (*sslsock).sni_cert_count = zend_hash_num_elements(&*((*val).value.arr))
         as ::core::ffi::c_uint;
     if (*sslsock).sni_cert_count == 0 as ::core::ffi::c_uint {
         php_error_docref(

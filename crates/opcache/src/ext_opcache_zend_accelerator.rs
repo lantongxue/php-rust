@@ -3378,7 +3378,7 @@ unsafe extern "C" fn accel_new_interned_key(mut key: *mut zend_string) -> *mut z
                 & !(8 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t,
         ) as *mut zend_string;
         if php_zend_type_core::ptr_is_present(new_key.is_null()) {
-            zend_gc_set_refcount(&raw mut (*new_key).gc, 2 as uint32_t);
+            zend_gc_set_refcount(&mut (*new_key).gc, 2 as uint32_t);
             (*new_key).gc.u.type_info = (GC_STRING | IS_STR_INTERNED << GC_FLAGS_SHIFT) as uint32_t;
             (*new_key).h = (*key).h;
             (*new_key).len = (*key).len;
@@ -7558,11 +7558,9 @@ unsafe extern "C" fn preload_remove_empty_includes() {
                         if (*opline).opcode as ::core::ffi::c_int == ZEND_INCLUDE_OR_EVAL
                             && (*opline).extended_value != ZEND_EVAL as uint32_t
                             && (*opline).op1_type as ::core::ffi::c_int == IS_CONST
-                            && zval_get_type(
-                                (opline as *mut ::core::ffi::c_char)
+                            && zval_get_type((opline as *mut ::core::ffi::c_char)
                                     .offset((*opline).op1.constant as int32_t as isize)
-                                    as *mut zval,
-                            ) as ::core::ffi::c_int
+                                    as *mut zval) as ::core::ffi::c_int
                                 == IS_STRING
                             && (*opline).result_type as ::core::ffi::c_int == IS_UNUSED
                         {
@@ -7634,11 +7632,9 @@ unsafe extern "C" fn preload_remove_empty_includes() {
                 if (*opline_0).opcode as ::core::ffi::c_int == ZEND_INCLUDE_OR_EVAL
                     && (*opline_0).extended_value != ZEND_EVAL as uint32_t
                     && (*opline_0).op1_type as ::core::ffi::c_int == IS_CONST
-                    && zval_get_type(
-                        (opline_0 as *mut ::core::ffi::c_char)
+                    && zval_get_type((opline_0 as *mut ::core::ffi::c_char)
                             .offset((*opline_0).op1.constant as int32_t as isize)
-                            as *mut zval,
-                    ) as ::core::ffi::c_int
+                            as *mut zval) as ::core::ffi::c_int
                         == IS_STRING
                 {
                     let mut resolved_path_0: *mut zend_string = preload_resolve_path(
@@ -8110,7 +8106,7 @@ unsafe extern "C" fn preload_script_in_shared_memory(
 }
 unsafe extern "C" fn preload_load(mut orig_map_ptr_static_last: size_t) {
     let mut script: *mut zend_script = &raw mut (*(*accel_shared_globals).preload_script).script;
-    if zend_hash_num_elements(&raw mut (*script).function_table) != 0 {
+    if zend_hash_num_elements(&(*script).function_table) != 0 {
         let mut p: *mut Bucket = (*script).function_table.c2rust_unnamed.arData;
         let mut end: *mut Bucket = p.offset((*script).function_table.nNumUsed as isize);
         zend_hash_extend(
@@ -8130,7 +8126,7 @@ unsafe extern "C" fn preload_load(mut orig_map_ptr_static_last: size_t) {
             p = p.offset(1);
         }
     }
-    if zend_hash_num_elements(&raw mut (*script).class_table) != 0 {
+    if zend_hash_num_elements(&(*script).class_table) != 0 {
         let mut p_0: *mut Bucket = (*script).class_table.c2rust_unnamed.arData;
         let mut end_0: *mut Bucket = p_0.offset((*script).class_table.nNumUsed as isize);
         zend_hash_extend(
@@ -9091,7 +9087,7 @@ unsafe extern "C" fn accel_preload(
                 }
                 i = 0 as ::core::ffi::c_int;
                 (*accel_shared_globals).saved_scripts = zend_shared_alloc(
-                    (zend_hash_num_elements(preload_scripts).wrapping_add(1 as uint32_t) as size_t)
+                    (zend_hash_num_elements(&*(preload_scripts)).wrapping_add(1 as uint32_t) as size_t)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 )
                     as *mut *mut zend_persistent_script;
@@ -9114,7 +9110,7 @@ unsafe extern "C" fn accel_preload(
                     if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
                     {
                         script = (*_z_0).value.ptr as *mut zend_persistent_script;
-                        if zend_hash_num_elements(&raw mut (*script).script.class_table)
+                        if zend_hash_num_elements(&(*script).script.class_table)
                             > 1 as uint32_t
                         {
                             zend_hash_sort_ex(
@@ -9513,7 +9509,7 @@ pub unsafe extern "C" fn accel_preload_reload_tables() {
     }
     let script: *mut zend_script =
         &raw mut (*(*accel_shared_globals).preload_script).script;
-    if zend_hash_num_elements(&raw mut (*script).function_table) != 0 {
+    if zend_hash_num_elements(&(*script).function_table) != 0 {
         let mut p: *mut Bucket = (*script).function_table.c2rust_unnamed.arData;
         let end: *mut Bucket =
             p.offset((*script).function_table.nNumUsed as isize);
@@ -9535,7 +9531,7 @@ pub unsafe extern "C" fn accel_preload_reload_tables() {
             p = p.offset(1);
         }
     }
-    if zend_hash_num_elements(&raw mut (*script).class_table) != 0 {
+    if zend_hash_num_elements(&(*script).class_table) != 0 {
         let mut p: *mut Bucket = (*script).class_table.c2rust_unnamed.arData;
         let end: *mut Bucket = p.offset((*script).class_table.nNumUsed as isize);
         while p != end {
@@ -9923,13 +9919,13 @@ unsafe extern "C" fn accel_interned_strings_restore_state() {
         loop {
             if zstr_has_ce_cache(s as *const zend_string) {
                 // Discard non-global CE_CACHE slots on reset.
-                let mut idx: size_t = (zend_gc_refcount(&raw const (*s).gc) as size_t)
+                let mut idx: size_t = (zend_gc_refcount(&(*s).gc) as size_t)
                     .wrapping_sub(1 as size_t)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t);
                 if idx >= (*accel_shared_globals).map_ptr_last {
                     (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_bits_cleared((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
                     ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
-                    zend_gc_set_refcount(&raw mut (*s).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*s).gc, 2 as uint32_t);
                 }
             }
             hash_slot = strtab_hash_to_slot((*s).h);
@@ -10009,7 +10005,7 @@ pub unsafe extern "C" fn accel_new_interned_string(
         hash_slot = strtab_hash_to_slot(h);
         *strtab_collision(s) = *hash_slot;
         *hash_slot = strtab_str_to_pos(s);
-        zend_gc_set_refcount(&raw mut (*s).gc, 2 as uint32_t);
+        zend_gc_set_refcount(&mut (*s).gc, 2 as uint32_t);
         (*s).gc.u.type_info = (GC_STRING
             | ((IS_STR_INTERNED | IS_STR_PERMANENT) << GC_FLAGS_SHIFT)
             | (if php_zend_type_core::flags_any_set(zval_gc_flags((*str).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t) {
@@ -10034,10 +10030,7 @@ pub unsafe extern "C" fn accel_new_interned_string(
     if zstr_has_ce_cache(str as *const zend_string)
         && !zstr_has_ce_cache(s as *const zend_string)
     {
-        zend_gc_set_refcount(
-            &raw mut (*s).gc,
-            zend_gc_refcount(&raw const (*str).gc),
-        );
+        zend_gc_set_refcount(&mut (*s).gc, zend_gc_refcount(&(*str).gc));
         ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
         (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_bits_set((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
     }
@@ -10075,7 +10068,7 @@ unsafe extern "C" fn zend_accel_inheritance_cache_get(
                     // ZSTR_SET_CE_CACHE_EX(ce->name, ce, 0), validated
                     // as in zend_types.h — the same pattern as the
                     // round-9 fix in zend_API.rs.
-                    if (zend_gc_refcount(&raw mut (*(*ce).name).gc)
+                    if (zend_gc_refcount(&(*(*ce).name).gc)
                         .wrapping_sub(1 as uint32_t) as usize)
                         .wrapping_div(
                             ::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize,
@@ -10084,7 +10077,7 @@ unsafe extern "C" fn zend_accel_inheritance_cache_get(
                     {
                         *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                             .offset(
-                                zend_gc_refcount(&raw mut (*(*ce).name).gc) as isize,
+                                zend_gc_refcount(&(*(*ce).name).gc) as isize,
                             )
                             as *mut *mut ::core::ffi::c_void
                             as *mut *mut zend_class_entry) = ce;
@@ -10183,7 +10176,7 @@ unsafe extern "C" fn zend_accel_inheritance_cache_add(
         & ZEND_MM_ALIGNMENT_MASK) as size_t;
     if php_zend_type_core::ptr_is_present(dependencies.is_null()) {
         dummy.size = (dummy.size).wrapping_add(
-            ((zend_hash_num_elements(dependencies) as usize)
+            ((zend_hash_num_elements(&*(dependencies)) as usize)
                 .wrapping_mul(::core::mem::size_of::<zend_class_dependency>() as usize))
             .wrapping_add(ZEND_MM_ALIGNMENT - 1 as size_t)
                 & ZEND_MM_ALIGNMENT_MASK,
@@ -10233,9 +10226,9 @@ unsafe extern "C" fn zend_accel_inheritance_cache_add(
             .offset(i as isize) = *traits_and_interfaces.offset(i as isize);
         i = i.wrapping_add(1);
     }
-    if php_zend_type_core::ptr_is_present(dependencies.is_null()) && zend_hash_num_elements(dependencies) != 0 {
+    if php_zend_type_core::ptr_is_present(dependencies.is_null()) && zend_hash_num_elements(&*(dependencies)) != 0 {
         i = 0 as uint32_t;
-        (*entry).dependencies_count = zend_hash_num_elements(dependencies);
+        (*entry).dependencies_count = zend_hash_num_elements(&*(dependencies));
         (*entry).dependencies = accel_globals.mem as *mut zend_class_dependency;
         // ZEND_HASH_MAP_FOREACH_STR_KEY_PTR(dependencies, dep_name, dep_ce)
         let mut __ht: *const HashTable = dependencies;
@@ -10265,7 +10258,7 @@ unsafe extern "C" fn zend_accel_inheritance_cache_add(
         }
         accel_globals.mem = (accel_globals.mem as *mut ::core::ffi::c_char)
             .offset(
-                (zend_hash_num_elements(dependencies) as usize)
+                (zend_hash_num_elements(&*(dependencies)) as usize)
                     .wrapping_mul(::core::mem::size_of::<zend_class_dependency>() as usize)
                     as isize,
             ) as *mut ::core::ffi::c_void;

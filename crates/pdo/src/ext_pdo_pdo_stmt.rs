@@ -1158,7 +1158,7 @@ unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
                     *(&raw mut (*(*op).value.str_0).val as *mut u8)
                 },
             },
-            IS_ARRAY => IsTrueInput::Array(zend_hash_num_elements((*op).value.arr)),
+            IS_ARRAY => IsTrueInput::Array(zend_hash_num_elements(&*((*op).value.arr))),
             IS_OBJECT => IsTrueInput::Object,
             IS_RESOURCE => IsTrueInput::Resource((*(*op).value.res).handle),
             IS_REFERENCE => IsTrueInput::Reference,
@@ -3330,7 +3330,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchObject(
     if php_zend_type_core::ptr_is_absent(ce.is_null()) {
         ce = zend_standard_class_def as *mut zend_class_entry;
     }
-    if php_zend_type_core::ptr_is_present(ctor_args.is_null()) && zend_hash_num_elements(ctor_args) != 0 && php_zend_type_core::ptr_is_absent((*ce).constructor.is_null())
+    if php_zend_type_core::ptr_is_present(ctor_args.is_null()) && zend_hash_num_elements(&*(ctor_args)) != 0 && php_zend_type_core::ptr_is_absent((*ce).constructor.is_null())
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -3684,7 +3684,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
             } else {
                 fetch_class = zend_standard_class_def as *mut zend_class_entry;
             }
-            if php_zend_type_core::ptr_is_present(ctor_args.is_null()) && zend_hash_num_elements(ctor_args) > 0 as uint32_t {
+            if php_zend_type_core::ptr_is_present(ctor_args.is_null()) && zend_hash_num_elements(&*(ctor_args)) > 0 as uint32_t {
                 if php_zend_type_core::ptr_is_absent((*fetch_class).constructor.is_null()) {
                     zend_argument_value_error(
                         3 as uint32_t,
@@ -4522,7 +4522,7 @@ pub unsafe extern "C" fn zim_PDOStatement_errorInfo(
                 .expect("non-null function pointer")((*stmt).dbh, stmt, return_value);
         }
     }
-    error_count = zend_hash_num_elements((*return_value).value.arr) as ::core::ffi::c_int;
+    error_count = zend_hash_num_elements(&*((*return_value).value.arr)) as ::core::ffi::c_int;
     if error_expected_count > error_count {
         let mut current_index: ::core::ffi::c_int = 0;
         error_count_diff = error_expected_count - error_count;
@@ -5182,9 +5182,7 @@ pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
                     if zval_get_type(args.offset(1 as ::core::ffi::c_int as isize) as *mut zval)
                         as ::core::ffi::c_int
                         == IS_ARRAY
-                        && zend_hash_num_elements(
-                            (*args.offset(1 as ::core::ffi::c_int as isize)).value.arr,
-                        ) != 0
+                        && zend_hash_num_elements(&*((*args.offset(1 as ::core::ffi::c_int as isize)).value.arr)) != 0
                     {
                         if php_zend_type_core::ptr_is_absent((*cep).constructor.is_null()) {
                             zend_argument_value_error(
@@ -5538,7 +5536,7 @@ pub unsafe extern "C" fn zim_PDOStatement_debugDumpParams(
         out,
         b"Params:  %d\n\0" as *const u8 as *const ::core::ffi::c_char,
         if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
-            zend_hash_num_elements((*stmt).bound_params)
+            zend_hash_num_elements(&*((*stmt).bound_params))
         } else {
             0 as uint32_t
         },

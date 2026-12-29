@@ -2494,7 +2494,7 @@ pub unsafe extern "C" fn create_cluster_context(
     cluster = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<redisCluster>() as size_t)
-            .wrapping_add(zend_object_properties_size(class_type)),
+            .wrapping_add(zend_object_properties_size(&mut *(class_type))),
     ) as *mut redisCluster;
     (*cluster).subscribed_slot = -(1 as ::core::ffi::c_int) as ::core::ffi::c_short;
     (*cluster).flags = _ecalloc(
@@ -3294,7 +3294,7 @@ pub unsafe extern "C" fn zim_RedisCluster_reconnect(
         zend_wrong_parameters_none_error();
         return;
     }
-    if zend_hash_num_elements((*c).nodes) == 0 as uint32_t {
+    if zend_hash_num_elements(&*((*c).nodes)) == 0 as uint32_t {
         zend_throw_exception(
             redis_cluster_exception_ce,
             b"Not connected\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3789,7 +3789,7 @@ unsafe fn cluster_mkey_cmd(
     {
         ht_arr = (*z_args.offset(0 as ::core::ffi::c_int as isize)).value.arr
             as *mut HashTable;
-        argc = zend_hash_num_elements(ht_arr) as ::core::ffi::c_int;
+        argc = zend_hash_num_elements(&*(ht_arr)) as ::core::ffi::c_int;
         if php_zend_type_core::value_is_zero(argc) {
             _efree(z_args as *mut ::core::ffi::c_void);
             return -(1 as ::core::ffi::c_int);
@@ -4043,7 +4043,7 @@ unsafe fn cluster_mset_cmd(
         return FAILURE as ::core::ffi::c_int;
     }
     ht_arr = (*z_arr).value.arr as *mut HashTable;
-    let argc: ::core::ffi::c_int = zend_hash_num_elements(ht_arr) as ::core::ffi::c_int;
+    let argc: ::core::ffi::c_int = zend_hash_num_elements(&*(ht_arr)) as ::core::ffi::c_int;
     if argc == 0 as ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
@@ -4265,7 +4265,7 @@ unsafe fn cluster_generic_delete(
         } else {
             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
         }) as *mut zend_reference;
-        zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
         let mut _z1: *mut zval = &raw mut (*_ref).val;
         let mut _z2: *const zval = __zv;
@@ -4505,7 +4505,7 @@ pub unsafe extern "C" fn zim_RedisCluster_mget(
         } else {
             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
         }) as *mut zend_reference;
-        zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
         let mut _z1: *mut zval = &raw mut (*_ref).val;
         let mut _z2: *const zval = __zv;
@@ -4625,7 +4625,7 @@ pub unsafe extern "C" fn zim_RedisCluster_mset(
         } else {
             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
         }) as *mut zend_reference;
-        zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
         let mut _z1: *mut zval = &raw mut (*_ref).val;
         let mut _z2: *const zval = __zv;
@@ -4756,7 +4756,7 @@ pub unsafe extern "C" fn zim_RedisCluster_msetnx(
         } else {
             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
         }) as *mut zend_reference;
-        zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
         let mut _z1: *mut zval = &raw mut (*_ref).val;
         let mut _z2: *const zval = __zv;
@@ -11523,7 +11523,7 @@ unsafe fn cluster_kscan_cmd(
                                 let mut __zv_0: *mut zval = _zv_0;
                                 let mut _arr_0: *mut zend_array = (*__zv_0).value.arr
                                     as *mut zend_array;
-                                if (zend_gc_refcount(&raw mut (*_arr_0).gc) > 1 as uint32_t)
+                                if (zend_gc_refcount(&(*_arr_0).gc) > 1 as uint32_t)
                                 {
                                     let mut __arr_0: *mut zend_array = zend_array_dup(_arr_0)
                                         as *mut zend_array;
@@ -11694,7 +11694,7 @@ unsafe fn cluster_kscan_cmd(
             return;
         }
         hash = (*return_value).value.arr;
-        num_ele = zend_hash_num_elements(hash) as ::core::ffi::c_long;
+        num_ele = zend_hash_num_elements(&*(hash)) as ::core::ffi::c_long;
         redis_cmd_free(cmd);
         if !(php_zend_type_core::flags_any_set((*(*c).flags).scan, REDIS_SCAN_RETRY) && php_zend_type_core::value_is_nonzero(cursor)
             && num_ele == 0 as ::core::ffi::c_long)
@@ -12086,7 +12086,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                     {
                         let mut __arr: *mut zend_array = zend_array_dup(_arr)
                             as *mut zend_array;
@@ -12264,7 +12264,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
             return;
         }
         redis_cmd_free(cmd);
-        num_ele = zend_hash_num_elements((*return_value).value.arr)
+        num_ele = zend_hash_num_elements(&*((*return_value).value.arr))
             as ::core::ffi::c_long;
         if !(php_zend_type_core::flags_any_set((*(*c).flags).scan, REDIS_SCAN_RETRY) && php_zend_type_core::value_is_nonzero(cursor)
             && num_ele == 0 as ::core::ffi::c_long)

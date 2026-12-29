@@ -555,7 +555,7 @@ pub unsafe extern "C" fn phpdbg_do_info_files(
             P_NOTICE as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Included files: %d\0" as *const u8 as *const ::core::ffi::c_char,
-            zend_hash_num_elements(&raw mut executor_globals.included_files),
+            zend_hash_num_elements(&executor_globals.included_files),
         );
     } else {
         phpdbg_globals.sigsegv_bailout = __orig_bailout;
@@ -748,9 +748,9 @@ pub unsafe extern "C" fn phpdbg_do_info_constants(
         P_NOTICE as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"User-defined constants (%d)\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&raw mut consts),
+        zend_hash_num_elements(&consts),
     );
-    if zend_hash_num_elements(&raw mut consts) != 0 {
+    if zend_hash_num_elements(&consts) != 0 {
         phpdbg_out_internal(
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Address            Refs    Type      Constant\n\0" as *const u8
@@ -1103,7 +1103,7 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
             P_NOTICE as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Superglobal variables (%d)\0" as *const u8 as *const ::core::ffi::c_char,
-            zend_hash_num_elements(&raw mut vars),
+            zend_hash_num_elements(&vars),
         );
     } else {
         let mut ops: *mut zend_op_array = &raw mut (*(*executor_globals
@@ -1119,7 +1119,7 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
                         as *const ::core::ffi::c_char,
                     &raw mut (*(*(*ops).scope).name).val as *mut ::core::ffi::c_char,
                     &raw mut (*(*ops).function_name).val as *mut ::core::ffi::c_char,
-                    zend_hash_num_elements(&raw mut vars),
+                    zend_hash_num_elements(&vars),
                 );
             } else {
                 phpdbg_print(
@@ -1128,7 +1128,7 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
                     b"Variables in %s() (%d)\0" as *const u8
                         as *const ::core::ffi::c_char,
                     &raw mut (*(*ops).function_name).val as *mut ::core::ffi::c_char,
-                    zend_hash_num_elements(&raw mut vars),
+                    zend_hash_num_elements(&vars),
                 );
             }
         } else if php_zend_type_core::ptr_is_present((*ops).filename.is_null()) {
@@ -1137,7 +1137,7 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                 b"Variables in %s (%d)\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*(*ops).filename).val as *mut ::core::ffi::c_char,
-                zend_hash_num_elements(&raw mut vars),
+                zend_hash_num_elements(&vars),
             );
         } else {
             phpdbg_print(
@@ -1145,11 +1145,11 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                 b"Variables @ %p (%d)\0" as *const u8 as *const ::core::ffi::c_char,
                 ops,
-                zend_hash_num_elements(&raw mut vars),
+                zend_hash_num_elements(&vars),
             );
         }
     }
-    if zend_hash_num_elements(&raw mut vars) != 0 {
+    if zend_hash_num_elements(&vars) != 0 {
         phpdbg_out_internal(
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Address            Refs    Type      Variable\n\0" as *const u8
@@ -1744,7 +1744,7 @@ unsafe fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
         type_0,
         (*(*ce).name).len as ::core::ffi::c_int,
         &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
-        zend_hash_num_elements(&raw mut (*ce).function_table),
+        zend_hash_num_elements(&(*ce).function_table),
     );
 }
 #[no_mangle]
@@ -1829,7 +1829,7 @@ pub unsafe extern "C" fn phpdbg_do_info_classes(
         P_NOTICE as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"User Classes (%d)\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&raw mut classes),
+        zend_hash_num_elements(&classes),
     );
     if php_zend_type_core::flags_are_clear(classes.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
         let mut __ht_0: *const HashTable = &raw mut classes;
@@ -1986,7 +1986,7 @@ pub unsafe extern "C" fn phpdbg_do_info_funcs(
         P_NOTICE as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"User Functions (%d)\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&raw mut functions),
+        zend_hash_num_elements(&functions),
     );
     if php_zend_type_core::flags_are_clear(functions.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
         let mut __ht_0: *const HashTable = &raw mut functions;

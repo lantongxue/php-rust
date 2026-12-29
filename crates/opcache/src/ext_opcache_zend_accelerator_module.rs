@@ -2833,11 +2833,9 @@ pub unsafe extern "C" fn zif_opcache_get_status(
                 .dynamic_members
                 .memory_consumption as zend_long,
         );
-        if zend_hash_num_elements(
-            &raw mut (*(*accel_shared_globals).preload_script)
+        if zend_hash_num_elements(&(*(*accel_shared_globals).preload_script)
                 .script
-                .function_table,
-        ) != 0
+                .function_table) != 0
         {
             let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
             let mut __arr_4: *mut zend_array = if false {
@@ -2883,9 +2881,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
                 &raw mut scripts,
             );
         }
-        if zend_hash_num_elements(
-            &raw mut (*(*accel_shared_globals).preload_script).script.class_table,
-        ) != 0
+        if zend_hash_num_elements(&(*(*accel_shared_globals).preload_script).script.class_table) != 0
         {
             let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();

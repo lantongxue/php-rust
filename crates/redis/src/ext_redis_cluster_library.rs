@@ -3137,12 +3137,12 @@ pub unsafe extern "C" fn cluster_cache_create(
         as *mut zend_string;
     (*cc).master = (if true {
         __zend_calloc(
-            zend_hash_num_elements(nodes) as size_t,
+            zend_hash_num_elements(&*(nodes)) as size_t,
             ::core::mem::size_of::<redisCachedMaster>() as size_t,
         )
     } else {
         _ecalloc(
-            zend_hash_num_elements(nodes) as size_t,
+            zend_hash_num_elements(&*(nodes)) as size_t,
             ::core::mem::size_of::<redisCachedMaster>() as size_t,
         )
     }) as *mut redisCachedMaster;
@@ -3176,12 +3176,12 @@ pub unsafe extern "C" fn cluster_cache_create(
                 if php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
                     (*cm).slave = (if true {
                         __zend_calloc(
-                            zend_hash_num_elements((*node).slaves) as size_t,
+                            zend_hash_num_elements(&*((*node).slaves)) as size_t,
                             ::core::mem::size_of::<redisCachedHost>() as size_t,
                         )
                     } else {
                         _ecalloc(
-                            zend_hash_num_elements((*node).slaves) as size_t,
+                            zend_hash_num_elements(&*((*node).slaves)) as size_t,
                             ::core::mem::size_of::<redisCachedHost>() as size_t,
                         )
                     }) as *mut redisCachedHost;
@@ -3965,7 +3965,7 @@ pub unsafe extern "C" fn cluster_reconnect(
     let mut slave: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
     let mut socks: *mut *mut RedisSock = ::core::ptr::null_mut::<*mut RedisSock>();
     let mut count: size_t = 0 as size_t;
-    let mut capacity: size_t = zend_hash_num_elements((*c).nodes) as size_t;
+    let mut capacity: size_t = zend_hash_num_elements(&*((*c).nodes)) as size_t;
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
     let mut __ht: *const HashTable = (*c).nodes;
     let mut _count: uint32_t = (*__ht).nNumUsed;
@@ -3985,7 +3985,7 @@ pub unsafe extern "C" fn cluster_reconnect(
             node = (*_z).value.ptr as *const redisClusterNode;
             if php_zend_type_core::ptr_is_present(node.is_null()) && php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
                 capacity = capacity
-                    .wrapping_add(zend_hash_num_elements((*node).slaves) as size_t);
+                    .wrapping_add(zend_hash_num_elements(&*((*node).slaves)) as size_t);
             }
         }
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
@@ -4106,7 +4106,7 @@ unsafe fn cluster_dist_write(
     if !(*(*c).master[(*c).cmd_slot as usize]).slaves.is_null() {
         count = (count as uint32_t)
             .wrapping_add(
-                zend_hash_num_elements((*(*c).master[(*c).cmd_slot as usize]).slaves),
+                zend_hash_num_elements(&*((*(*c).master[(*c).cmd_slot as usize]).slaves)),
             ) as ::core::ffi::c_int as ::core::ffi::c_int;
     }
     nodes = (if count
@@ -8045,7 +8045,7 @@ unsafe fn get_valid_seeds(
     let mut z_seed: *const zval = ::core::ptr::null::<zval>();
     let mut zkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut seeds: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
-    count = zend_hash_num_elements(input);
+    count = zend_hash_num_elements(&*(input));
     if php_zend_type_core::value_is_zero(count) {
         return ::core::ptr::null_mut::<*mut zend_string>();
     }
@@ -8171,7 +8171,7 @@ unsafe fn get_valid_seeds(
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
-    count = zend_hash_num_elements(valid);
+    count = zend_hash_num_elements(&*(valid));
     if !(php_zend_type_core::value_is_zero(count)) {
         seeds = _ecalloc(
             count as size_t,

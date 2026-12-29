@@ -683,7 +683,7 @@ unsafe extern "C" fn phar_dir_seek(
     }
     if whence == SEEK_END {
         whence = SEEK_SET;
-        offset = zend_hash_num_elements(data) as zend_off_t + offset;
+        offset = zend_hash_num_elements(&*(data)) as zend_off_t + offset;
     }
     if whence == SEEK_SET {
         zend_hash_internal_pointer_reset(data);

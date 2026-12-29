@@ -625,7 +625,7 @@ unsafe extern "C" fn unserialize(
 ) -> bool {
     let mut s: *mut php_random_status_state_mt19937 = state as *mut php_random_status_state_mt19937;
     let mut t: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zend_hash_num_elements(data) != (N + 2 as ::core::ffi::c_int) as uint32_t {
+    if zend_hash_num_elements(&*(data)) != (N + 2 as ::core::ffi::c_int) as uint32_t {
         return false_0 != 0;
     }
     let mut i: uint32_t = 0 as uint32_t;
@@ -1032,7 +1032,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
         }
         return;
     }
-    if zend_hash_num_elements(d) != 2 as uint32_t {
+    if zend_hash_num_elements(&*(d)) != 2 as uint32_t {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,

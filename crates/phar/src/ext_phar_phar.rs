@@ -1616,9 +1616,7 @@ pub unsafe extern "C" fn phar_archive_delref(mut phar: *mut phar_archive_data) -
         phar_globals.last_phar = ::core::ptr::null_mut::<phar_archive_data>();
         phar_globals.last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
         phar_globals.last_phar_name = phar_globals.last_alias;
-        let mut remove_fname_cache: bool = zend_hash_num_elements(
-            &raw mut (*phar).manifest,
-        ) == 0;
+        let mut remove_fname_cache: bool = zend_hash_num_elements(&(*phar).manifest) == 0;
         if php_zend_type_core::ptr_is_present((*phar).fp.is_null())
             && (php_zend_type_core::flags_are_clear((*phar).flags, PHAR_FILE_COMPRESSION_MASK as uint32_t)
                 || php_zend_type_core::ptr_is_absent((*phar).alias.is_null()))
@@ -2042,7 +2040,7 @@ pub unsafe extern "C" fn phar_metadata_tracker_unserialize_or_copy(
     mut method_name: *const ::core::ffi::c_char,
 ) -> zend_result {
     let has_unserialize_options: bool = php_zend_type_core::ptr_is_present(unserialize_options.is_null())
-        && zend_hash_num_elements(unserialize_options) > 0 as uint32_t;
+        && zend_hash_num_elements(&*(unserialize_options)) > 0 as uint32_t;
     if zval_get_type(&raw mut (*tracker).val) as ::core::ffi::c_int == IS_UNDEF
         || has_unserialize_options as ::core::ffi::c_int != 0
     {
@@ -5146,7 +5144,7 @@ pub unsafe extern "C" fn phar_detect_phar_fname_ext(
             return FAILURE;
         }
     }
-    if zend_hash_num_elements(&raw mut phar_globals.phar_fname_map) != 0
+    if zend_hash_num_elements(&phar_globals.phar_fname_map) != 0
         || phar_globals.manifest_cached as ::core::ffi::c_int != 0
     {
         let mut pphar: *mut phar_archive_data = ::core::ptr::null_mut::<
@@ -6305,7 +6303,7 @@ pub unsafe extern "C" fn phar_flush_ex(
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         *error = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if zend_hash_num_elements(&raw mut (*phar).manifest) == 0 && php_zend_type_core::ptr_is_absent(user_stub.is_null()) {
+    if zend_hash_num_elements(&(*phar).manifest) == 0 && php_zend_type_core::ptr_is_absent(user_stub.is_null()) {
         return EOF;
     }
     zend_hash_clean(&raw mut (*phar).virtual_dirs);
@@ -8415,7 +8413,7 @@ pub unsafe extern "C" fn phar_request_initialize() {
                 phar_archive_data,
             >();
             let mut stuff: *mut phar_entry_fp = _ecalloc(
-                zend_hash_num_elements(&raw mut cached_phars) as size_t,
+                zend_hash_num_elements(&cached_phars) as size_t,
                 ::core::mem::size_of::<phar_entry_fp>() as size_t,
             ) as *mut phar_entry_fp;
             let mut __ht: *const HashTable = &raw mut cached_phars;
@@ -8440,7 +8438,7 @@ pub unsafe extern "C" fn phar_request_initialize() {
                     let ref mut fresh2 = (*stuff.offset((*pphar).phar_pos as isize))
                         .manifest;
                     *fresh2 = _ecalloc(
-                        zend_hash_num_elements(&raw mut (*pphar).manifest) as size_t,
+                        zend_hash_num_elements(&(*pphar).manifest) as size_t,
                         ::core::mem::size_of::<phar_entry_fp_info>() as size_t,
                     ) as *mut phar_entry_fp_info;
                 }
@@ -8471,7 +8469,7 @@ pub unsafe extern "C" fn zm_deactivate_phar(
         phar_globals.phar_SERVER_mung_list = 0 as ::core::ffi::c_int;
         if php_zend_type_core::ptr_is_present(phar_globals.cached_fp.is_null()) {
             let mut i: uint32_t = 0 as uint32_t;
-            while i < zend_hash_num_elements(&raw mut cached_phars) {
+            while i < zend_hash_num_elements(&cached_phars) {
                 if !(*phar_globals.cached_fp.offset(i as isize)).fp.is_null() {
                     _php_stream_free(
                         (*phar_globals.cached_fp.offset(i as isize)).fp,

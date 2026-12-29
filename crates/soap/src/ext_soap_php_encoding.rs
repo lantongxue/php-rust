@@ -5536,7 +5536,7 @@ unsafe fn to_zval_object_ex(
                         let mut __zv: *mut zval = prop;
                         let mut _arr: *mut zend_array = (*__zv).value.arr
                             as *mut zend_array;
-                        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                        if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                         {
                             let mut __arr_1: *mut zend_array = zend_array_dup(_arr)
                                 as *mut zend_array;
@@ -5948,7 +5948,7 @@ unsafe fn model_array_element(mut model: sdlContentModelPtr) -> sdlTypePtr {
                 let mut tmp: sdlContentModelPtr = ::core::ptr::null_mut::<
                     _sdlContentModel,
                 >();
-                if zend_hash_num_elements((*model).u.content) != 1 as uint32_t {
+                if zend_hash_num_elements(&*((*model).u.content)) != 1 as uint32_t {
                     return ::core::ptr::null_mut::<_sdlType>();
                 }
                 let mut __ht: *const HashTable = (*model).u.content;
@@ -7000,7 +7000,7 @@ unsafe extern "C" fn to_xml_array(
             _sdlExtraAttribute,
         >();
         let mut elementType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-        i = zend_hash_num_elements((*data).value.arr) as ::core::ffi::c_int;
+        i = zend_hash_num_elements(&*((*data).value.arr)) as ::core::ffi::c_int;
         if php_zend_type_core::ptr_is_present(sdl_type.is_null()) && php_zend_type_core::ptr_is_present((*sdl_type).attributes.is_null())
             && {
                 arrayType = zend_hash_str_find_ptr(
@@ -7053,7 +7053,7 @@ unsafe extern "C" fn to_xml_array(
             i = 1 as ::core::ffi::c_int;
             while i < dimension {
                 if php_zend_type_core::ptr_is_present(el.is_null()) && zval_get_type(el) as ::core::ffi::c_int == IS_ARRAY
-                    && zend_hash_num_elements((*el).value.arr) > 0 as uint32_t
+                    && zend_hash_num_elements(&*((*el).value.arr)) > 0 as uint32_t
                 {
                     let mut __ht: *const HashTable = (*el).value.arr;
                     let mut __h: zend_ulong = 0;
@@ -7113,9 +7113,7 @@ unsafe extern "C" fn to_xml_array(
                         el = &raw mut (*(*el).value.ref_0).val as *mut zval;
                     }
                     if zval_get_type(el) as ::core::ffi::c_int == IS_ARRAY {
-                        *dims.offset(i as isize) = zend_hash_num_elements(
-                            (*el).value.arr,
-                        ) as ::core::ffi::c_int;
+                        *dims.offset(i as isize) = zend_hash_num_elements(&*((*el).value.arr)) as ::core::ffi::c_int;
                     } else {
                         *dims.offset(i as isize) = 0 as ::core::ffi::c_int;
                     }
@@ -7393,7 +7391,7 @@ unsafe extern "C" fn to_xml_array(
                 i += 1;
             }
             if php_zend_type_core::ptr_is_present(sdl_type.is_null()) && php_zend_type_core::ptr_is_present((*sdl_type).elements.is_null())
-                && zend_hash_num_elements((*sdl_type).elements) == 1 as uint32_t
+                && zend_hash_num_elements(&*((*sdl_type).elements)) == 1 as uint32_t
                 && {
                     zend_hash_internal_pointer_reset((*sdl_type).elements);
                     elementType = zend_hash_get_current_data_ptr_ex(
@@ -7416,7 +7414,7 @@ unsafe extern "C" fn to_xml_array(
                 enc = get_array_type(xmlParam, data, &raw mut array_type);
             }
         } else if php_zend_type_core::ptr_is_present(sdl_type.is_null()) && php_zend_type_core::ptr_is_present((*sdl_type).elements.is_null())
-            && zend_hash_num_elements((*sdl_type).elements) == 1 as uint32_t
+            && zend_hash_num_elements(&*((*sdl_type).elements)) == 1 as uint32_t
             && {
                 zend_hash_internal_pointer_reset((*sdl_type).elements);
                 elementType = zend_hash_get_current_data_ptr_ex(
@@ -8236,7 +8234,7 @@ unsafe extern "C" fn to_zval_array(
                 dims = get_position_12(dimension, (*ext).val);
                 if php_zend_type_core::ptr_is_present((*type_0).sdl_type.is_null())
                     && !(*(*type_0).sdl_type).elements.is_null()
-                    && zend_hash_num_elements((*(*type_0).sdl_type).elements)
+                    && zend_hash_num_elements(&*((*(*type_0).sdl_type).elements))
                         == 1 as uint32_t
                     && {
                         zend_hash_internal_pointer_reset((*(*type_0).sdl_type).elements);
@@ -8251,7 +8249,7 @@ unsafe extern "C" fn to_zval_array(
                 }
             } else if php_zend_type_core::ptr_is_present((*type_0).sdl_type.is_null())
                 && !(*(*type_0).sdl_type).elements.is_null()
-                && zend_hash_num_elements((*(*type_0).sdl_type).elements)
+                && zend_hash_num_elements(&*((*(*type_0).sdl_type).elements))
                     == 1 as uint32_t
                 && {
                     zend_hash_internal_pointer_reset((*(*type_0).sdl_type).elements);
@@ -10336,12 +10334,10 @@ unsafe fn get_array_type(
                 }
                 cur_type = (*ztype).value.lval as ::core::ffi::c_int;
                 if cur_type == UNKNOWN_TYPE {
-                    cur_type = zval_get_type(
-                        php_soap_deref(
+                    cur_type = zval_get_type(php_soap_deref(
                             (&raw mut (*(*tmp).value.obj).properties_table as *mut zval)
                                 .offset(1 as ::core::ffi::c_int as isize) as *mut zval,
-                        ),
-                    ) as ::core::ffi::c_int;
+                        )) as ::core::ffi::c_int;
                 }
                 let mut zstype: *mut zval = php_soap_deref(
                     (&raw mut (*(*tmp).value.obj).properties_table as *mut zval)

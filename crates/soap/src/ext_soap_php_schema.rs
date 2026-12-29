@@ -2476,7 +2476,7 @@ unsafe fn schema_list(
                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize,
                 )
                 .offset(-(1 as ::core::ffi::c_int as isize)),
-            zend_hash_num_elements((*sdl).types) as zend_long,
+            zend_hash_num_elements(&*((*sdl).types)) as zend_long,
         );
         let mut str: *mut ::core::ffi::c_char = (if false {
             if (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
@@ -3414,7 +3414,7 @@ unsafe fn schema_union(
                             as isize,
                     )
                     .offset(-(1 as ::core::ffi::c_int as isize)),
-                zend_hash_num_elements((*sdl).types) as zend_long,
+                zend_hash_num_elements(&*((*sdl).types)) as zend_long,
             );
             let mut str_0: *mut ::core::ffi::c_char = (if false {
                 if (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
@@ -9215,7 +9215,7 @@ unsafe fn schema_attribute(
                             as isize,
                     )
                     .offset(-(1 as ::core::ffi::c_int as isize)),
-                zend_hash_num_elements((*sdl).types) as zend_long,
+                zend_hash_num_elements(&*((*sdl).types)) as zend_long,
             );
             let mut str: *mut ::core::ffi::c_char = (if false {
                 if (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
@@ -10461,7 +10461,7 @@ unsafe fn schema_attribute_fixup(
                     }) as *mut HashTable;
                     _zend_hash_init(
                         (*attr).extraAttributes,
-                        zend_hash_num_elements((*tmp).extraAttributes),
+                        zend_hash_num_elements(&*((*tmp).extraAttributes)),
                         Some(
                             delete_extra_attribute
                                ,
@@ -10831,7 +10831,7 @@ unsafe fn schema_attributegroup_fixup(
                                 }) as *mut HashTable;
                                 _zend_hash_init(
                                     ht_0,
-                                    zend_hash_num_elements((*newAttr).extraAttributes),
+                                    zend_hash_num_elements(&*((*newAttr).extraAttributes)),
                                     Some(
                                         delete_extra_attribute
                                            ,

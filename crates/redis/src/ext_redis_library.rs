@@ -2300,7 +2300,7 @@ pub unsafe extern "C" fn redis_unsubscribe_response(
         i = REDIS_SUBSCRIBE_IDX;
     }
     if php_zend_type_core::value_is_zero((*sctx).argc) && !(*redis_sock).subs[i as usize].is_null() {
-        (*sctx).argc = zend_hash_num_elements((*redis_sock).subs[i as usize])
+        (*sctx).argc = zend_hash_num_elements(&*((*redis_sock).subs[i as usize]))
             as ::core::ffi::c_int;
     }
     let mut __arr: *mut zend_array = if false {
@@ -2362,7 +2362,7 @@ pub unsafe extern "C" fn redis_unsubscribe_response(
         zval_ptr_dtor_nogc(&raw mut z_resp);
     }
     if !(*redis_sock).subs[i as usize].is_null()
-        && zend_hash_num_elements((*redis_sock).subs[i as usize]) == 0
+        && zend_hash_num_elements(&*((*redis_sock).subs[i as usize])) == 0
     {
         zend_hash_destroy((*redis_sock).subs[i as usize]);
         _efree((*redis_sock).subs[i as usize] as *mut ::core::ffi::c_void);
@@ -5129,14 +5129,14 @@ unsafe fn array_zip_values_and_scores(
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     ht = (*z_tab).value.arr as *mut HashTable;
     let mut __arr: *mut zend_array = if false {
-        if zend_hash_num_elements(ht).wrapping_div(2 as uint32_t) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*(ht)).wrapping_div(2 as uint32_t) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements(ht).wrapping_div(2 as uint32_t))
+            _zend_new_array(zend_hash_num_elements(&*(ht)).wrapping_div(2 as uint32_t))
                 as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements(ht).wrapping_div(2 as uint32_t))
+        _zend_new_array(zend_hash_num_elements(&*(ht)).wrapping_div(2 as uint32_t))
             as *mut zend_array
     };
     let mut __z: *mut zval = &raw mut z_ret;
@@ -5331,14 +5331,14 @@ unsafe fn array_zip_values_recursive(
     };
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __arr: *mut zend_array = if false {
-        if zend_hash_num_elements((*z_tab).value.arr) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*((*z_tab).value.arr)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements((*z_tab).value.arr))
+            _zend_new_array(zend_hash_num_elements(&*((*z_tab).value.arr)))
                 as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*z_tab).value.arr)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*((*z_tab).value.arr))) as *mut zend_array
     };
     let mut __z: *mut zval = &raw mut z_ret;
     (*__z).value.arr = __arr as *mut zend_array;
@@ -5598,7 +5598,7 @@ unsafe fn geosearch_cast(
                 != 0 as uintptr_t) as ::core::ffi::c_int as uint32_t,
         );
     if zval_get_type(zv) as ::core::ffi::c_int != IS_ARRAY
-        || zend_hash_num_elements((*zv).value.arr) != expected
+        || zend_hash_num_elements(&*((*zv).value.arr)) != expected
     {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -5646,7 +5646,7 @@ unsafe fn geosearch_cast(
     if options & REDIS_GEOSEARCH_WITHCOORD as ::core::ffi::c_int as uintptr_t != 0 {
         zsub = zend_hash_index_find(ht, idx) as *mut zval;
         if php_zend_type_core::ptr_is_absent(zsub.is_null()) || zval_get_type(zsub) as ::core::ffi::c_int != IS_ARRAY
-            || zend_hash_num_elements((*zsub).value.arr) != 2 as uint32_t
+            || zend_hash_num_elements(&*((*zsub).value.arr)) != 2 as uint32_t
         {
             return FAILURE as ::core::ffi::c_int;
         }
@@ -10474,7 +10474,7 @@ pub unsafe extern "C" fn redis_mbulk_reply_assoc(
     >();
     let mut len: ::core::ffi::c_int = 0;
     if read_mbulk_header(redis_sock, &raw mut numElems) < 0 as ::core::ffi::c_int
-        || zend_hash_num_elements(htctx) != numElems as uint32_t
+        || zend_hash_num_elements(&*(htctx)) != numElems as uint32_t
     {
         if redis_sock_is_atomic(&*(redis_sock)) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -12566,7 +12566,7 @@ pub unsafe extern "C" fn redis_extract_auth_info(
         return redisTrySetAuthArg(pass, ztest);
     }
     ht = (*ztest).value.arr;
-    num = zend_hash_num_elements(ht) as ::core::ffi::c_int;
+    num = zend_hash_num_elements(&*(ht)) as ::core::ffi::c_int;
     if num != 1 as ::core::ffi::c_int && num != 2 as ::core::ffi::c_int {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),

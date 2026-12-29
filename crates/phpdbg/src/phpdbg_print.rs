@@ -745,9 +745,9 @@ pub unsafe extern "C" fn phpdbg_do_print_class(
                 b"Class\0" as *const u8 as *const ::core::ffi::c_char
             },
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
-            zend_hash_num_elements(&raw mut (*ce).function_table),
+            zend_hash_num_elements(&(*ce).function_table),
         );
-        if zend_hash_num_elements(&raw mut (*ce).function_table) != 0 {
+        if zend_hash_num_elements(&(*ce).function_table) != 0 {
             let mut method: *mut zend_function = ::core::ptr::null_mut::<
                 zend_function,
             >();
@@ -1057,7 +1057,7 @@ unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
     phpdbg_out_internal(
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"%d methods: \0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&raw mut (*ce).function_table),
+        zend_hash_num_elements(&(*ce).function_table),
     );
     let mut __ht: *const HashTable = &raw mut (*ce).function_table;
     let mut _p: *mut Bucket = (*__ht)

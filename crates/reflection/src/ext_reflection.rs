@@ -1546,7 +1546,7 @@ unsafe fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut expected_idx: zend_ulong = 0 as zend_ulong;
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(array as *const HashTable)) == 0 as uint32_t {
         return true;
     }
     if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
@@ -2158,7 +2158,7 @@ unsafe fn _class_string(
             (*ce).info.user.line_end,
         );
     }
-    let mut total_count: uint32_t = zend_hash_num_elements(&raw mut (*ce).constants_table);
+    let mut total_count: uint32_t = zend_hash_num_elements(&(*ce).constants_table);
     let mut constant_count: uint32_t = 0 as uint32_t;
     let mut enum_case_count: uint32_t = 0 as uint32_t;
     let mut constant_str: smart_str = smart_str {
@@ -2252,7 +2252,7 @@ unsafe fn _class_string(
     );
     smart_str_free(&raw mut enum_case_str);
     smart_str_free(&raw mut constant_str);
-    count = zend_hash_num_elements(&raw mut (*ce).properties_info) as ::core::ffi::c_int;
+    count = zend_hash_num_elements(&(*ce).properties_info) as ::core::ffi::c_int;
     if count > 0 as ::core::ffi::c_int {
         let mut prop: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
         let mut __ht_0: *const HashTable = &raw mut (*ce).properties_info;
@@ -2329,7 +2329,7 @@ unsafe fn _class_string(
         b"%s  }\n\0" as *const u8 as *const ::core::ffi::c_char,
         indent,
     );
-    count = zend_hash_num_elements(&raw mut (*ce).function_table) as ::core::ffi::c_int;
+    count = zend_hash_num_elements(&(*ce).function_table) as ::core::ffi::c_int;
     if count > 0 as ::core::ffi::c_int {
         let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
         let mut __ht_2: *const HashTable = &raw mut (*ce).function_table;
@@ -2411,7 +2411,7 @@ unsafe fn _class_string(
         b"%s  }\n\0" as *const u8 as *const ::core::ffi::c_char,
         indent,
     );
-    count = zend_hash_num_elements(&raw mut (*ce).properties_info)
+    count = zend_hash_num_elements(&(*ce).properties_info)
         .wrapping_sub(count_static_props as uint32_t)
         .wrapping_sub(count_shadow_props as uint32_t) as ::core::ffi::c_int;
     smart_str_append_printf(
@@ -2469,7 +2469,7 @@ unsafe fn _class_string(
             a: 0,
         };
         count = 0 as ::core::ffi::c_int;
-        if php_zend_type_core::ptr_is_present(properties.is_null()) && zend_hash_num_elements(properties) != 0 {
+        if php_zend_type_core::ptr_is_present(properties.is_null()) && zend_hash_num_elements(&*(properties)) != 0 {
             let mut __ht_5: *const HashTable = properties;
             let mut __h: zend_ulong = 0;
             let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2544,7 +2544,7 @@ unsafe fn _class_string(
         );
         smart_str_free(&raw mut prop_str);
     }
-    count = zend_hash_num_elements(&raw mut (*ce).function_table)
+    count = zend_hash_num_elements(&(*ce).function_table)
         .wrapping_sub(count_static_funcs as uint32_t) as ::core::ffi::c_int;
     if count > 0 as ::core::ffi::c_int {
         let mut mptr_1: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -3085,7 +3085,7 @@ unsafe fn _function_closure_string(
     } else {
         (*fptr).op_array.static_variables_ptr__ptr as *mut ::core::ffi::c_void
     }) as *const HashTable;
-    count = zend_hash_num_elements(static_variables);
+    count = zend_hash_num_elements(&*(static_variables));
     if php_zend_type_core::value_is_zero(count) {
         return;
     }
@@ -11365,7 +11365,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
                 ));
                 alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
             }) as *mut zend_string;
-            zend_gc_set_refcount(&raw mut (*prop_name_zstr).gc, 1 as uint32_t);
+            zend_gc_set_refcount(&mut (*prop_name_zstr).gc, 1 as uint32_t);
             (*prop_name_zstr).gc.u.type_info = GC_STRING as uint32_t;
             (*prop_name_zstr).h = 0 as zend_ulong;
             (*prop_name_zstr).len = str_name_len;
@@ -11711,7 +11711,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
             ));
             alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
         }) as *mut zend_string;
-        zend_gc_set_refcount(&raw mut (*prop_name_zstr_0).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*prop_name_zstr_0).gc, 1 as uint32_t);
         (*prop_name_zstr_0).gc.u.type_info = GC_STRING as uint32_t;
         (*prop_name_zstr_0).h = 0 as zend_ulong;
         (*prop_name_zstr_0).len = str_name_len;
@@ -12784,7 +12784,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceArgs(
         return;
     }
     if php_zend_type_core::ptr_is_present(args.is_null()) {
-        argc = zend_hash_num_elements(args) as ::core::ffi::c_int;
+        argc = zend_hash_num_elements(&*(args)) as ::core::ffi::c_int;
     }
     if (object_init_ex(return_value as *mut zval, ce) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int)
@@ -13183,7 +13183,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
         return;
     }
     if is_reset {
-        if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(obj) as ::core::ffi::c_int) && !zend_lazy_object_initialized(&*(obj))
+        if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(obj)) as ::core::ffi::c_int) && !zend_lazy_object_initialized(&*(obj))
         {
             zend_throw_exception_ex(
                 reflection_exception_ptr,
@@ -13360,7 +13360,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isUninitializedLazyObject(
         }
         return;
     }
-    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(object)) as ::core::ffi::c_int)
         && !zend_lazy_object_initialized(&*(object))
     {
         IS_TRUE
@@ -13457,7 +13457,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_initializeLazyObject(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(object)) as ::core::ffi::c_int)
         && !zend_lazy_object_initialized(&*(object))
     {
         zend_lazy_object_init(object);
@@ -13562,7 +13562,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_markLazyObjectAsInitialized(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(object)) as ::core::ffi::c_int)
         && !zend_lazy_object_initialized(&*(object))
     {
         zend_lazy_object_mark_as_initialized(object);
@@ -13667,7 +13667,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getLazyInitializer(
         }
         return;
     }
-    if !zend_object_is_lazy(object)
+    if !zend_object_is_lazy(&*(object))
         || php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(object)) as ::core::ffi::c_int)
     {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
@@ -16310,14 +16310,14 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValueWithoutLazyInitializa
     if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
         && php_zend_type_core::value_is_nonzero(prop_was_lazy as ::core::ffi::c_int)
         && zval_get_type(var_ptr) as ::core::ffi::c_int == IS_UNDEF
-        && php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(object)) as ::core::ffi::c_int)
         && !zend_lazy_object_initialized(&*(object))
     {
         (*var_ptr).u2.extra |= IS_PROP_LAZY as uint32_t;
     }
     if php_zend_type_core::value_is_nonzero(prop_was_lazy as ::core::ffi::c_int)
         && php_zend_type_core::flags_are_clear((*var_ptr).u2.extra, IS_PROP_LAZY as uint32_t)
-        && php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(object)) as ::core::ffi::c_int)
         && !zend_lazy_object_initialized(&*(object))
     {
         if zend_lazy_object_decr_lazy_props(object) {
@@ -16464,7 +16464,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_skipLazyInitialization(
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     (*dst).u2.extra = (*src).u2.extra;
-    if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(object)) as ::core::ffi::c_int)
         && !zend_lazy_object_initialized(&*(object))
     {
         if zend_lazy_object_decr_lazy_props(object) {
@@ -16731,7 +16731,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isInitialized(
                     .offset(prop_offset as isize)
                     as *mut zval;
                 if (!(php_zend_type_core::value_is_zero(zval_get_type(value) as ::core::ffi::c_int))
-                    || !zend_object_is_lazy((*object).value.obj))
+                    || !zend_object_is_lazy(&*((*object).value.obj)))
                 {
                     (*return_value).u1.type_info = (if !(zval_get_type(value) as ::core::ffi::c_int
                         == 0 as ::core::ffi::c_int)

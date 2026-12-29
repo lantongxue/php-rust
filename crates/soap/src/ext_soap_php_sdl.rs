@@ -3761,7 +3761,7 @@ unsafe fn load_wsdl(
     {
         load_wsdl_ex(this_ptr, struri, &raw mut ctx, false_0 != 0);
         schema_pass2(&raw mut ctx);
-        let mut n: uint32_t = zend_hash_num_elements(&raw mut ctx.services);
+        let mut n: uint32_t = zend_hash_num_elements(&ctx.services);
         if php_zend_type_core::value_is_zero(n) {
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
@@ -5343,7 +5343,7 @@ unsafe fn load_wsdl(
                                         (*(*message_1).children).content,
                                     );
                                     if php_zend_type_core::ptr_is_absent((*f).details.is_null())
-                                        || zend_hash_num_elements((*f).details) > 1 as uint32_t
+                                        || zend_hash_num_elements(&*((*f).details)) > 1 as uint32_t
                                     {
                                         zend_error(
                                             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
@@ -11063,7 +11063,7 @@ unsafe fn sdl_serialize_attribute(
     smart_str_appendc(out, (*attr).use_0 as ::core::ffi::c_char);
     sdl_serialize_encoder_ref((*attr).encode, tmp_encoders, out);
     if php_zend_type_core::ptr_is_present((*attr).extraAttributes.is_null()) {
-        i = zend_hash_num_elements((*attr).extraAttributes) as size_t;
+        i = zend_hash_num_elements(&*((*attr).extraAttributes)) as size_t;
     } else {
         i = 0 as size_t;
     }
@@ -11166,7 +11166,7 @@ unsafe fn sdl_serialize_model(
             let mut tmp: sdlContentModelPtr = ::core::ptr::null_mut::<
                 _sdlContentModel,
             >();
-            let mut i: size_t = zend_hash_num_elements((*model).u.content) as size_t;
+            let mut i: size_t = zend_hash_num_elements(&*((*model).u.content)) as size_t;
             smart_str_appendc(out, (i & 0xff as size_t) as ::core::ffi::c_char);
             smart_str_appendc(
                 out,
@@ -11285,7 +11285,7 @@ unsafe fn sdl_serialize_type(
         sdl_serialize_resriction_char((*(*type_0).restrictions).whiteSpace, out);
         sdl_serialize_resriction_char((*(*type_0).restrictions).pattern, out);
         if !(*(*type_0).restrictions).enumeration.is_null() {
-            i = zend_hash_num_elements((*(*type_0).restrictions).enumeration) as size_t;
+            i = zend_hash_num_elements(&*((*(*type_0).restrictions).enumeration)) as size_t;
         } else {
             i = 0 as size_t;
         }
@@ -11337,7 +11337,7 @@ unsafe fn sdl_serialize_type(
         smart_str_appendc(out, 0 as ::core::ffi::c_char);
     }
     if php_zend_type_core::ptr_is_present((*type_0).elements.is_null()) {
-        i = zend_hash_num_elements((*type_0).elements) as size_t;
+        i = zend_hash_num_elements(&*((*type_0).elements)) as size_t;
     } else {
         i = 0 as size_t;
     }
@@ -11490,7 +11490,7 @@ unsafe fn sdl_serialize_type(
         }
     }
     if php_zend_type_core::ptr_is_present((*type_0).attributes.is_null()) {
-        i = zend_hash_num_elements((*type_0).attributes) as size_t;
+        i = zend_hash_num_elements(&*((*type_0).attributes)) as size_t;
     } else {
         i = 0 as size_t;
     }
@@ -11602,7 +11602,7 @@ unsafe fn sdl_serialize_parameters(
 ) {
     let mut i: size_t = 0;
     if php_zend_type_core::ptr_is_present(ht.is_null()) {
-        i = zend_hash_num_elements(ht) as size_t;
+        i = zend_hash_num_elements(&*(ht)) as size_t;
     } else {
         i = 0 as size_t;
     }
@@ -11705,7 +11705,7 @@ unsafe fn sdl_serialize_soap_body(
     }
     sdl_serialize_string((*body).ns, out);
     if php_zend_type_core::ptr_is_present((*body).headers.is_null()) {
-        i = zend_hash_num_elements((*body).headers) as size_t;
+        i = zend_hash_num_elements(&*((*body).headers)) as size_t;
     } else {
         i = 0 as size_t;
     }
@@ -11759,7 +11759,7 @@ unsafe fn sdl_serialize_soap_body(
                 sdl_serialize_encoder_ref((*tmp).encode, tmp_encoders, out);
                 sdl_serialize_type_ref((*tmp).element, tmp_types, out);
                 if php_zend_type_core::ptr_is_present((*tmp).headerfaults.is_null()) {
-                    j = zend_hash_num_elements((*tmp).headerfaults) as size_t;
+                    j = zend_hash_num_elements(&*((*tmp).headerfaults)) as size_t;
                 } else {
                     j = 0 as size_t;
                 }
@@ -11993,7 +11993,7 @@ unsafe fn add_sdl_to_cache(
     sdl_serialize_string((*sdl).source, out);
     sdl_serialize_string((*sdl).target_ns, out);
     if php_zend_type_core::ptr_is_present((*sdl).groups.is_null()) {
-        i = zend_hash_num_elements((*sdl).groups) as ::core::ffi::c_int;
+        i = zend_hash_num_elements(&*((*sdl).groups)) as ::core::ffi::c_int;
     } else {
         i = 0 as ::core::ffi::c_int;
     }
@@ -12054,7 +12054,7 @@ unsafe fn add_sdl_to_cache(
         }
     }
     if php_zend_type_core::ptr_is_present((*sdl).types.is_null()) {
-        i = zend_hash_num_elements((*sdl).types) as ::core::ffi::c_int;
+        i = zend_hash_num_elements(&*((*sdl).types)) as ::core::ffi::c_int;
     } else {
         i = 0 as ::core::ffi::c_int;
     }
@@ -12114,7 +12114,7 @@ unsafe fn add_sdl_to_cache(
         }
     }
     if php_zend_type_core::ptr_is_present((*sdl).elements.is_null()) {
-        i = zend_hash_num_elements((*sdl).elements) as ::core::ffi::c_int;
+        i = zend_hash_num_elements(&*((*sdl).elements)) as ::core::ffi::c_int;
     } else {
         i = 0 as ::core::ffi::c_int;
     }
@@ -12175,7 +12175,7 @@ unsafe fn add_sdl_to_cache(
         }
     }
     if php_zend_type_core::ptr_is_present((*sdl).encoders.is_null()) {
-        i = zend_hash_num_elements((*sdl).encoders) as ::core::ffi::c_int;
+        i = zend_hash_num_elements(&*((*sdl).encoders)) as ::core::ffi::c_int;
     } else {
         i = 0 as ::core::ffi::c_int;
     }
@@ -12423,7 +12423,7 @@ unsafe fn add_sdl_to_cache(
         }
     }
     if php_zend_type_core::ptr_is_present((*sdl).bindings.is_null()) {
-        i = zend_hash_num_elements((*sdl).bindings) as ::core::ffi::c_int;
+        i = zend_hash_num_elements(&*((*sdl).bindings)) as ::core::ffi::c_int;
     } else {
         i = 0 as ::core::ffi::c_int;
     }
@@ -12501,7 +12501,7 @@ unsafe fn add_sdl_to_cache(
             _p_5 = _p_5.offset(1);
         }
     }
-    i = zend_hash_num_elements(&raw mut (*sdl).functions) as ::core::ffi::c_int;
+    i = zend_hash_num_elements(&(*sdl).functions) as ::core::ffi::c_int;
     smart_str_appendc(out, (i & 0xff as ::core::ffi::c_int) as ::core::ffi::c_char);
     smart_str_appendc(
         out,
@@ -12628,24 +12628,24 @@ unsafe fn add_sdl_to_cache(
                     >();
                     smart_str_appendc(
                         out,
-                        (zend_hash_num_elements((*tmp_8).faults) & 0xff as uint32_t)
+                        (zend_hash_num_elements(&*((*tmp_8).faults)) & 0xff as uint32_t)
                             as ::core::ffi::c_char,
                     );
                     smart_str_appendc(
                         out,
-                        (zend_hash_num_elements((*tmp_8).faults)
+                        (zend_hash_num_elements(&*((*tmp_8).faults))
                             >> 8 as ::core::ffi::c_int & 0xff as uint32_t)
                             as ::core::ffi::c_char,
                     );
                     smart_str_appendc(
                         out,
-                        (zend_hash_num_elements((*tmp_8).faults)
+                        (zend_hash_num_elements(&*((*tmp_8).faults))
                             >> 16 as ::core::ffi::c_int & 0xff as uint32_t)
                             as ::core::ffi::c_char,
                     );
                     smart_str_appendc(
                         out,
-                        (zend_hash_num_elements((*tmp_8).faults)
+                        (zend_hash_num_elements(&*((*tmp_8).faults))
                             >> 24 as ::core::ffi::c_int & 0xff as uint32_t)
                             as ::core::ffi::c_char,
                     );
@@ -12741,7 +12741,7 @@ unsafe fn add_sdl_to_cache(
         }
     }
     if php_zend_type_core::ptr_is_present((*sdl).requests.is_null()) {
-        i = zend_hash_num_elements((*sdl).requests) as ::core::ffi::c_int;
+        i = zend_hash_num_elements(&*((*sdl).requests)) as ::core::ffi::c_int;
     } else {
         i = 0 as ::core::ffi::c_int;
     }
@@ -12920,7 +12920,7 @@ unsafe fn make_persistent_sdl_function_headers(
     pheaders = malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
     _zend_hash_init(
         pheaders,
-        zend_hash_num_elements(headers),
+        zend_hash_num_elements(&*(headers)),
         Some(delete_header_persistent),
         true,
     );
@@ -13027,7 +13027,7 @@ unsafe fn make_persistent_sdl_parameters(
     pparams = malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
     _zend_hash_init(
         pparams,
-        zend_hash_num_elements(params),
+        zend_hash_num_elements(&*(params)),
         Some(delete_parameter_persistent),
         true,
     );
@@ -13130,7 +13130,7 @@ unsafe fn make_persistent_sdl_function_faults(
     pfaults = malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
     _zend_hash_init(
         pfaults,
-        zend_hash_num_elements(faults),
+        zend_hash_num_elements(&*(faults)),
         Some(delete_fault_persistent),
         true,
     );
@@ -13254,7 +13254,7 @@ unsafe fn make_persistent_sdl_attribute(
             as *mut HashTable;
         _zend_hash_init(
             (*pattr).extraAttributes,
-            zend_hash_num_elements((*attr).extraAttributes),
+            zend_hash_num_elements(&*((*attr).extraAttributes)),
             Some(
                 delete_extra_attribute_persistent
                    ,
@@ -13341,7 +13341,7 @@ unsafe fn make_persistent_sdl_model(
                 as *mut HashTable;
             _zend_hash_init(
                 (*pmodel).u.content,
-                zend_hash_num_elements((*model).u.content),
+                zend_hash_num_elements(&*((*model).u.content)),
                 Some(delete_model_persistent),
                 true,
             );
@@ -13510,7 +13510,7 @@ unsafe fn make_persistent_sdl_type(
             ) as *mut HashTable;
             _zend_hash_init(
                 (*(*ptype).restrictions).enumeration,
-                zend_hash_num_elements((*(*type_0).restrictions).enumeration),
+                zend_hash_num_elements(&*((*(*type_0).restrictions).enumeration)),
                 Some(
                     delete_restriction_var_char_persistent
                        ,
@@ -13557,7 +13557,7 @@ unsafe fn make_persistent_sdl_type(
             as *mut HashTable;
         _zend_hash_init(
             (*ptype).elements,
-            zend_hash_num_elements((*type_0).elements),
+            zend_hash_num_elements(&*((*type_0).elements)),
             Some(delete_type_persistent),
             true,
         );
@@ -13631,7 +13631,7 @@ unsafe fn make_persistent_sdl_type(
             as *mut HashTable;
         _zend_hash_init(
             (*ptype).attributes,
-            zend_hash_num_elements((*type_0).attributes),
+            zend_hash_num_elements(&*((*type_0).attributes)),
             Some(delete_attribute_persistent),
             true,
         );
@@ -13959,7 +13959,7 @@ unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             as *mut HashTable;
         _zend_hash_init(
             (*psdl).groups,
-            zend_hash_num_elements((*sdl).groups),
+            zend_hash_num_elements(&*((*sdl).groups)),
             Some(delete_type_persistent),
             true,
         );
@@ -14019,7 +14019,7 @@ unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             as *mut HashTable;
         _zend_hash_init(
             (*psdl).types,
-            zend_hash_num_elements((*sdl).types),
+            zend_hash_num_elements(&*((*sdl).types)),
             Some(delete_type_persistent),
             true,
         );
@@ -14098,7 +14098,7 @@ unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             as *mut HashTable;
         _zend_hash_init(
             (*psdl).elements,
-            zend_hash_num_elements((*sdl).elements),
+            zend_hash_num_elements(&*((*sdl).elements)),
             Some(delete_type_persistent),
             true,
         );
@@ -14158,7 +14158,7 @@ unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             as *mut HashTable;
         _zend_hash_init(
             (*psdl).encoders,
-            zend_hash_num_elements((*sdl).encoders),
+            zend_hash_num_elements(&*((*sdl).encoders)),
             Some(delete_encoder_persistent),
             true,
         );
@@ -14230,7 +14230,7 @@ unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             _count_0 = _count_0.wrapping_sub(1);
         }
     }
-    if zend_hash_num_elements(&raw mut bp_types) != 0 {
+    if zend_hash_num_elements(&bp_types) != 0 {
         let mut tmp_3: *mut sdlTypePtr = ::core::ptr::null_mut::<sdlTypePtr>();
         let mut ptype_2: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut __ht_3: *const HashTable = &raw mut bp_types;
@@ -14262,7 +14262,7 @@ unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             _count_1 = _count_1.wrapping_sub(1);
         }
     }
-    if zend_hash_num_elements(&raw mut bp_encoders) != 0 {
+    if zend_hash_num_elements(&bp_encoders) != 0 {
         let mut tmp_4: *mut encodePtr = ::core::ptr::null_mut::<encodePtr>();
         let mut penc_0: encodePtr = ::core::ptr::null_mut::<_encode>();
         let mut __ht_4: *const HashTable = &raw mut bp_encoders;
@@ -14301,7 +14301,7 @@ unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             as *mut HashTable;
         _zend_hash_init(
             (*psdl).bindings,
-            zend_hash_num_elements((*sdl).bindings),
+            zend_hash_num_elements(&*((*sdl).bindings)),
             Some(delete_binding_persistent),
             true,
         );
@@ -14351,11 +14351,11 @@ unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
     }
     _zend_hash_init(
         &raw mut (*psdl).functions,
-        zend_hash_num_elements(&raw mut (*sdl).functions),
+        zend_hash_num_elements(&(*sdl).functions),
         Some(delete_function_persistent),
         true,
     );
-    if zend_hash_num_elements(&raw mut (*sdl).functions) != 0 {
+    if zend_hash_num_elements(&(*sdl).functions) != 0 {
         let mut tmp_6: sdlFunctionPtr = ::core::ptr::null_mut::<_sdlFunction>();
         let mut pfunc: sdlFunctionPtr = ::core::ptr::null_mut::<_sdlFunction>();
         let mut __ht_6: *const HashTable = &raw mut (*sdl).functions;
@@ -14410,7 +14410,7 @@ unsafe fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             as *mut HashTable;
         _zend_hash_init(
             (*psdl).requests,
-            zend_hash_num_elements((*sdl).requests),
+            zend_hash_num_elements(&*((*sdl).requests)),
             None,
             true,
         );
@@ -15328,7 +15328,7 @@ pub unsafe extern "C" fn get_sdl(
                 );
             } else if php_zend_type_core::value_is_positive(soap_globals.cache_limit)
                 && soap_globals.cache_limit
-                    <= zend_hash_num_elements(soap_globals.mem_cache) as zend_long
+                    <= zend_hash_num_elements(&*(soap_globals.mem_cache)) as zend_long
             {
                 let mut q: *mut sdl_cache_bucket = ::core::ptr::null_mut::<
                     sdl_cache_bucket,

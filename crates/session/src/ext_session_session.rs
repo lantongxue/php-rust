@@ -1649,7 +1649,7 @@ pub unsafe extern "C" fn php_add_session_var(mut name: *mut zend_string) {
             .val;
         let mut __zv: *mut zval = sess_var;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
@@ -1691,7 +1691,7 @@ pub unsafe extern "C" fn php_set_session_var(
             .val;
         let mut __zv: *mut zval = sess_var;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
@@ -1840,7 +1840,7 @@ unsafe fn php_session_track_init() {
     } else {
         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
     }) as *mut zend_reference;
-    zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
     let mut _z1: *mut zval = &raw mut (*_ref).val;
     let mut _z2: *const zval = &raw mut session_vars;
@@ -3523,7 +3523,7 @@ pub unsafe extern "C" fn ps_srlzr_decode_php_serialize(
     } else {
         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
     }) as *mut zend_reference;
-    zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
     let mut _z1: *mut zval = &raw mut (*_ref).val;
     let mut _z2: *const zval = &raw mut session_vars;
@@ -4643,10 +4643,8 @@ unsafe fn should_invalidate_session_for_external_referer() -> bool {
     {
         return false_0 != 0;
     }
-    if zval_get_type(
-        (&raw mut core_globals.http_globals as *mut zval)
-            .offset(3 as ::core::ffi::c_int as isize) as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF
+    if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+            .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_UNDEF
     {
         return false_0 != 0;
     }
@@ -7752,7 +7750,7 @@ pub unsafe extern "C" fn zif_session_start(
                 .val;
             let mut __zv: *mut zval = sess_var;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+            if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
             {
                 let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                 let mut __z_0: *mut zval = __zv;
@@ -7828,7 +7826,7 @@ pub unsafe extern "C" fn zif_session_unset(
             .val;
         let mut __zv: *mut zval = sess_var;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
@@ -8345,10 +8343,8 @@ unsafe fn early_find_sid_in(
     mut progress: *mut php_session_rfc1867_progress,
 ) -> bool {
     let mut potential_session_id: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zval_get_type(
-        (&raw mut core_globals.http_globals as *mut zval).offset(where_0 as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF
+    if zval_get_type((&raw mut core_globals.http_globals as *mut zval).offset(where_0 as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF
     {
         return false;
     }
@@ -8485,7 +8481,7 @@ unsafe fn php_session_rfc1867_update(
             .val;
         let mut __zv: *mut zval = sess_var;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
@@ -8532,7 +8528,7 @@ unsafe fn php_session_rfc1867_cleanup(
             .val;
         let mut __zv: *mut zval = sess_var;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
@@ -8866,7 +8862,7 @@ unsafe extern "C" fn php_session_rfc1867_callback(
                 } else {
                     let mut __zv: *mut zval = &raw mut (*progress).data;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                     {
                         let mut __arr_2: *mut zend_array = zend_array_dup(_arr)
                             as *mut zend_array;

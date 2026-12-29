@@ -1392,10 +1392,10 @@ pub unsafe extern "C" fn pdo_parse_params(
         if (*stmt).supports_placeholders() as ::core::ffi::c_int
             == PDO_PLACEHOLDER_NONE as ::core::ffi::c_int
             && php_zend_type_core::ptr_is_present(params.is_null())
-            && bindno != zend_hash_num_elements(params)
+            && bindno != zend_hash_num_elements(&*(params))
         {
             if query_type != PDO_PLACEHOLDER_POSITIONAL as ::core::ffi::c_int
-                && bindno > zend_hash_num_elements(params)
+                && bindno > zend_hash_num_elements(&*(params))
             {
                 let mut ok: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
                 plc = placeholders;

@@ -10497,7 +10497,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<addrinfo>() as size_t,
     );
-    if php_zend_type_core::ptr_is_present(zhints.is_null()) && zend_hash_num_elements((*zhints).value.arr) > 0 as uint32_t {
+    if php_zend_type_core::ptr_is_present(zhints.is_null()) && zend_hash_num_elements(&*((*zhints).value.arr)) > 0 as uint32_t {
         if ((*(*zhints).value.arr).u.flags
             & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
             != 0 as uint32_t)

@@ -2277,7 +2277,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
             option_buffer = &raw mut (*(*option_buffer).value.ref_0).val as *mut zval;
         }
         if zval_get_type(option_buffer) as ::core::ffi::c_int == IS_ARRAY
-            && zend_hash_num_elements((*option_buffer).value.arr) > 0 as uint32_t
+            && zend_hash_num_elements(&*((*option_buffer).value.arr)) > 0 as uint32_t
         {
             let mut filename: *mut zval = ::core::ptr::null_mut::<zval>();
             files = &raw mut files_tmp;
@@ -3406,10 +3406,10 @@ unsafe fn phpdbg_welcome(mut cleaning: bool) {
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Classes              %d\nFunctions            %d\nConstants            %d\nIncludes             %d\n\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            zend_hash_num_elements(executor_globals.class_table),
-            zend_hash_num_elements(executor_globals.function_table),
-            zend_hash_num_elements(executor_globals.zend_constants),
-            zend_hash_num_elements(&raw mut executor_globals.included_files),
+            zend_hash_num_elements(&*(executor_globals.class_table)),
+            zend_hash_num_elements(&*(executor_globals.function_table)),
+            zend_hash_num_elements(&*(executor_globals.zend_constants)),
+            zend_hash_num_elements(&executor_globals.included_files),
         );
     }
 }

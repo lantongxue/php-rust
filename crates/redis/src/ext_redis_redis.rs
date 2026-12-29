@@ -2418,7 +2418,7 @@ pub unsafe extern "C" fn create_redis_object(
     let mut redis: *mut redis_object = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<redis_object>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut redis_object;
     (*redis).sock = ::core::ptr::null_mut::<RedisSock>();
     zend_object_std_init(&raw mut (*redis).std, ce);
@@ -2748,7 +2748,7 @@ unsafe fn redis_bless_scan_parse_reply(
 ) -> zend_bool {
     let mut key: *mut zval = ::core::ptr::null_mut::<zval>();
     if zval_get_type(reply) as ::core::ffi::c_int != IS_ARRAY
-        || zend_hash_num_elements((*reply).value.arr) != 2 as uint32_t
+        || zend_hash_num_elements(&*((*reply).value.arr)) != 2 as uint32_t
     {
         return false;
     }
@@ -6759,7 +6759,7 @@ pub unsafe extern "C" fn generic_scan_cmd(
                             let mut __zv_0: *mut zval = _zv_0;
                             let mut _arr_0: *mut zend_array = (*__zv_0).value.arr
                                 as *mut zend_array;
-                            if (zend_gc_refcount(&raw mut (*_arr_0).gc) > 1 as uint32_t)
+                            if (zend_gc_refcount(&(*_arr_0).gc) > 1 as uint32_t)
                             {
                                 let mut __arr_0: *mut zend_array = zend_array_dup(_arr_0)
                                     as *mut zend_array;
@@ -6963,7 +6963,7 @@ pub unsafe extern "C" fn generic_scan_cmd(
             return;
         }
         hash = (*return_value).value.arr as *mut HashTable;
-        num_elements = zend_hash_num_elements(hash) as ::core::ffi::c_int;
+        num_elements = zend_hash_num_elements(&*(hash)) as ::core::ffi::c_int;
         redis_cmd_free(cmd);
         if !(php_zend_type_core::flags_any_set((*redis_sock).scan, REDIS_SCAN_RETRY) && php_zend_type_core::value_is_nonzero(cursor)
             && num_elements == 0 as ::core::ffi::c_int)

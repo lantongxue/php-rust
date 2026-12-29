@@ -449,7 +449,7 @@ pub unsafe extern "C" fn create_sentinel_object(
     let mut obj: *mut redis_sentinel_object = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<redis_sentinel_object>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut redis_sentinel_object;
     zend_object_std_init(&raw mut (*obj).std, ce);
     object_properties_init(&raw mut (*obj).std, ce);

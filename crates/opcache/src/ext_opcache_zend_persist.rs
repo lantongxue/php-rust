@@ -1108,7 +1108,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                     );
                     (*z).value.str_0 = new_str as *mut zend_string;
                     zend_string_hash_val((*z).value.str_0 as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*(*z).value.str_0).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*(*z).value.str_0).gc, 2 as uint32_t);
                     let mut flags: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*z).value.str_0).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -1244,10 +1244,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                                         );
                                         (*p).key = new_str_0 as *mut zend_string;
                                         zend_string_hash_val((*p).key as *mut zend_string);
-                                        zend_gc_set_refcount(
-                                            &raw mut (*(*p).key).gc,
-                                            2 as uint32_t,
-                                        );
+                                        zend_gc_set_refcount(&mut (*(*p).key).gc, 2 as uint32_t);
                                         let mut flags_0: uint32_t = (GC_STRING
                                             | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*p).key).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                                             {
@@ -1283,7 +1280,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                     }
                 }
                 (*z).u1.v.type_flags = 0 as uint8_t;
-                zend_gc_set_refcount(&raw mut (*(*z).value.counted).gc, 2 as uint32_t);
+                zend_gc_set_refcount(&mut (*(*z).value.counted).gc, 2 as uint32_t);
                 (*(*z).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*z).value.counted).gc.u.type_info).with_gc_flags_set(1 << 6).bits();
             }
         }
@@ -1308,7 +1305,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                         as *mut zend_ast,
                 );
                 (*z).u1.v.type_flags = 0 as uint8_t;
-                zend_gc_set_refcount(&raw mut (*(*z).value.counted).gc, 1 as uint32_t);
+                zend_gc_set_refcount(&mut (*(*z).value.counted).gc, 1 as uint32_t);
                 (*(*z).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*z).value.counted).gc.u.type_info).with_gc_flags_set(1 << 6).bits();
                 _efree(old_ref as *mut ::core::ffi::c_void);
             }
@@ -1382,7 +1379,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                     );
                     (*copy).name = new_str;
                     zend_string_hash_val((*copy).name as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*(*copy).name).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*(*copy).name).gc, 2 as uint32_t);
                     let mut flags: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*copy).name).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -1433,7 +1430,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                     );
                     (*copy).lcname = new_str_0;
                     zend_string_hash_val((*copy).lcname as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*(*copy).lcname).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*(*copy).lcname).gc, 2 as uint32_t);
                     let mut flags_0: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*copy).lcname).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -1485,10 +1482,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                         );
                         (*copy).validation_error = new_str_1;
                         zend_string_hash_val((*copy).validation_error as *mut zend_string);
-                        zend_gc_set_refcount(
-                            &raw mut (*(*copy).validation_error).gc,
-                            2 as uint32_t,
-                        );
+                        zend_gc_set_refcount(&mut (*(*copy).validation_error).gc, 2 as uint32_t);
                         let mut flags_1: uint32_t = (GC_STRING
                             | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*copy).validation_error).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                             {
@@ -1575,13 +1569,10 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                                     .offset(i as isize))
                                 .name as *mut zend_string,
                             );
-                            zend_gc_set_refcount(
-                                &raw mut (*(*(&raw mut (*copy).args as *mut zend_attribute_arg)
+                            zend_gc_set_refcount(&mut (*(*(&raw mut (*copy).args as *mut zend_attribute_arg)
                                     .offset(i as isize))
                                 .name)
-                                    .gc,
-                                2 as uint32_t,
-                            );
+                                    .gc, 2 as uint32_t);
                             let mut flags_2: uint32_t = (GC_STRING
                                 | (if zval_gc_flags(
                                     (*(*(&raw mut (*copy).args as *mut zend_attribute_arg)
@@ -1641,7 +1632,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
         attributes as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<HashTable>() as size_t,
     ) as *mut HashTable;
-    zend_gc_set_refcount(&raw mut (*ptr).gc, 2 as uint32_t);
+    zend_gc_set_refcount(&mut (*ptr).gc, 2 as uint32_t);
     (*ptr).gc.u.type_info =
         (GC_ARRAY | (IS_ARRAY_IMMUTABLE | GC_NOT_COLLECTABLE) << GC_FLAGS_SHIFT) as uint32_t;
     return ptr;
@@ -1853,7 +1844,7 @@ unsafe extern "C" fn zend_persist_type(mut type_0: *mut zend_type) {
                     );
                     type_name = new_str;
                     zend_string_hash_val(type_name as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*type_name).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*type_name).gc, 2 as uint32_t);
                     let mut flags: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*type_name).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -1967,7 +1958,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                 );
                 (*op_array).function_name = new_str;
                 zend_string_hash_val((*op_array).function_name as *mut zend_string);
-                zend_gc_set_refcount(&raw mut (*(*op_array).function_name).gc, 2 as uint32_t);
+                zend_gc_set_refcount(&mut (*(*op_array).function_name).gc, 2 as uint32_t);
                 let mut flags: uint32_t = (GC_STRING
                     | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*op_array).function_name).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                     {
@@ -2160,7 +2151,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                         );
                         (*p).key = new_str_0 as *mut zend_string;
                         zend_string_hash_val((*p).key as *mut zend_string);
-                        zend_gc_set_refcount(&raw mut (*(*p).key).gc, 2 as uint32_t);
+                        zend_gc_set_refcount(&mut (*(*p).key).gc, 2 as uint32_t);
                         let mut flags_0: uint32_t = (GC_STRING
                             | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*p).key).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                             {
@@ -2192,7 +2183,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
             (*op_array).static_variables as *mut ::core::ffi::c_void,
             ::core::mem::size_of::<HashTable>() as size_t,
         ) as *mut HashTable;
-        zend_gc_set_refcount(&raw mut (*(*op_array).static_variables).gc, 2 as uint32_t);
+        zend_gc_set_refcount(&mut (*(*op_array).static_variables).gc, 2 as uint32_t);
         (*(*op_array).static_variables).gc.u.type_info =
             (GC_ARRAY | (IS_ARRAY_IMMUTABLE | GC_NOT_COLLECTABLE) << GC_FLAGS_SHIFT) as uint32_t;
     }
@@ -2290,7 +2281,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
             );
             (*op_array).filename = new_str_1;
             zend_string_hash_val((*op_array).filename as *mut zend_string);
-            zend_gc_set_refcount(&raw mut (*(*op_array).filename).gc, 2 as uint32_t);
+            zend_gc_set_refcount(&mut (*(*op_array).filename).gc, 2 as uint32_t);
             let mut flags_1: uint32_t = (GC_STRING
                 | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*op_array).filename).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                 {
@@ -2361,10 +2352,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                         zend_string_hash_val(
                             (*arg_info_0.offset(i as isize)).name as *mut zend_string,
                         );
-                        zend_gc_set_refcount(
-                            &raw mut (*(*arg_info_0.offset(i as isize)).name).gc,
-                            2 as uint32_t,
-                        );
+                        zend_gc_set_refcount(&mut (*(*arg_info_0.offset(i as isize)).name).gc, 2 as uint32_t);
                         let mut flags_2: uint32_t = (GC_STRING
                             | (if zval_gc_flags(
                                 (*(*arg_info_0.offset(i as isize)).name).gc.u.type_info,
@@ -2435,7 +2423,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                     );
                     (*op_array).doc_comment = new_str_3;
                     zend_string_hash_val((*op_array).doc_comment as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*(*op_array).doc_comment).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*(*op_array).doc_comment).gc, 2 as uint32_t);
                     let mut flags_3: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*op_array).doc_comment).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -2515,10 +2503,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                     let ref mut fresh14 = *(*op_array).vars.offset(i_0 as isize);
                     *fresh14 = new_str_4;
                     zend_string_hash_val(*(*op_array).vars.offset(i_0 as isize) as *mut zend_string);
-                    zend_gc_set_refcount(
-                        &raw mut (**(*op_array).vars.offset(i_0 as isize)).gc,
-                        2 as uint32_t,
-                    );
+                    zend_gc_set_refcount(&mut (**(*op_array).vars.offset(i_0 as isize)).gc, 2 as uint32_t);
                     let mut flags_4: uint32_t = (GC_STRING
                         | (if zval_gc_flags(
                             (**(*op_array).vars.offset(i_0 as isize)).gc.u.type_info,
@@ -2761,7 +2746,7 @@ unsafe extern "C" fn zend_persist_property_info(
             );
             (*prop).name = new_str;
             zend_string_hash_val((*prop).name as *mut zend_string);
-            zend_gc_set_refcount(&raw mut (*(*prop).name).gc, 2 as uint32_t);
+            zend_gc_set_refcount(&mut (*(*prop).name).gc, 2 as uint32_t);
             let mut flags: uint32_t = (GC_STRING
                 | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*prop).name).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                 {
@@ -2812,7 +2797,7 @@ unsafe extern "C" fn zend_persist_property_info(
                     );
                     (*prop).doc_comment = new_str_0;
                     zend_string_hash_val((*prop).doc_comment as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*(*prop).doc_comment).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*(*prop).doc_comment).gc, 2 as uint32_t);
                     let mut flags_0: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*prop).doc_comment).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -2973,7 +2958,7 @@ unsafe extern "C" fn zend_persist_class_constant(mut zv: *mut zval) {
                     );
                     (*c).doc_comment = new_str;
                     zend_string_hash_val((*c).doc_comment as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*(*c).doc_comment).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*(*c).doc_comment).gc, 2 as uint32_t);
                     let mut flags: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*c).doc_comment).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -3055,14 +3040,14 @@ pub unsafe extern "C" fn zend_persist_class_entry(
         if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_CACHED as uint32_t) {
             if zstr_has_ce_cache((*ce).name) {
                 if true
-                    || ((zend_gc_refcount(&raw mut (*(*ce).name).gc).wrapping_sub(1 as uint32_t)
+                    || ((zend_gc_refcount(&(*(*ce).name).gc).wrapping_sub(1 as uint32_t)
                         as usize)
                         .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                         < compiler_globals.map_ptr_last)
                 {
                     let ref mut fresh21 = *((compiler_globals.map_ptr_base
                         as *mut ::core::ffi::c_char)
-                        .offset(zend_gc_refcount(&raw mut (*(*ce).name).gc) as isize)
+                        .offset(zend_gc_refcount(&(*(*ce).name).gc) as isize)
                         as *mut *mut ::core::ffi::c_void
                         as *mut *mut zend_class_entry);
                     *fresh21 = ::core::ptr::null_mut::<zend_class_entry>();
@@ -3095,7 +3080,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     );
                     (*ce).name = new_str;
                     zend_string_hash_val((*ce).name as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*(*ce).name).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*(*ce).name).gc, 2 as uint32_t);
                     let mut flags: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*ce).name).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -3154,10 +3139,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         );
                         (*ce).c2rust_unnamed.parent_name = new_str_0;
                         zend_string_hash_val((*ce).c2rust_unnamed.parent_name as *mut zend_string);
-                        zend_gc_set_refcount(
-                            &raw mut (*(*ce).c2rust_unnamed.parent_name).gc,
-                            2 as uint32_t,
-                        );
+                        zend_gc_set_refcount(&mut (*(*ce).c2rust_unnamed.parent_name).gc, 2 as uint32_t);
                         let mut flags_0: uint32_t = (GC_STRING
                             | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*ce).c2rust_unnamed.parent_name).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                             {
@@ -3230,7 +3212,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         );
                         (*p).key = new_str_1 as *mut zend_string;
                         zend_string_hash_val((*p).key as *mut zend_string);
-                        zend_gc_set_refcount(&raw mut (*(*p).key).gc, 2 as uint32_t);
+                        zend_gc_set_refcount(&mut (*(*p).key).gc, 2 as uint32_t);
                         let mut flags_1: uint32_t = (GC_STRING
                             | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*p).key).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                             {
@@ -3284,9 +3266,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
             ) as *mut zval;
             i_0 = 0 as ::core::ffi::c_int;
             while i_0 < (*ce).default_static_members_count {
-                if zval_get_type(
-                    (*ce).default_static_members_table.offset(i_0 as isize) as *mut zval
-                ) as ::core::ffi::c_int
+                if zval_get_type((*ce).default_static_members_table.offset(i_0 as isize) as *mut zval) as ::core::ffi::c_int
                     != IS_INDIRECT
                 {
                     zend_persist_zval(
@@ -3350,7 +3330,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         );
                         (*p).key = new_str_2 as *mut zend_string;
                         zend_string_hash_val((*p).key as *mut zend_string);
-                        zend_gc_set_refcount(&raw mut (*(*p).key).gc, 2 as uint32_t);
+                        zend_gc_set_refcount(&mut (*(*p).key).gc, 2 as uint32_t);
                         let mut flags_2: uint32_t = (GC_STRING
                             | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*p).key).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                             {
@@ -3429,7 +3409,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         );
                         (*p).key = new_str_3 as *mut zend_string;
                         zend_string_hash_val((*p).key as *mut zend_string);
-                        zend_gc_set_refcount(&raw mut (*(*p).key).gc, 2 as uint32_t);
+                        zend_gc_set_refcount(&mut (*(*p).key).gc, 2 as uint32_t);
                         let mut flags_3: uint32_t = (GC_STRING
                             | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*p).key).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                             {
@@ -3531,7 +3511,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                 );
                 (*ce).info.user.filename = new_str_4;
                 zend_string_hash_val((*ce).info.user.filename as *mut zend_string);
-                zend_gc_set_refcount(&raw mut (*(*ce).info.user.filename).gc, 2 as uint32_t);
+                zend_gc_set_refcount(&mut (*(*ce).info.user.filename).gc, 2 as uint32_t);
                 let mut flags_4: uint32_t = (GC_STRING
                     | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*ce).info.user.filename).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                     {
@@ -3583,7 +3563,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         );
                         (*ce).doc_comment = new_str_5;
                         zend_string_hash_val((*ce).doc_comment as *mut zend_string);
-                        zend_gc_set_refcount(&raw mut (*(*ce).doc_comment).gc, 2 as uint32_t);
+                        zend_gc_set_refcount(&mut (*(*ce).doc_comment).gc, 2 as uint32_t);
                         let mut flags_5: uint32_t = (GC_STRING
                             | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*ce).doc_comment).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                             {
@@ -3677,15 +3657,12 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).name
                                 as *mut zend_string,
                         );
-                        zend_gc_set_refcount(
-                            &raw mut (*(*(*ce)
+                        zend_gc_set_refcount(&mut (*(*(*ce)
                                 .c2rust_unnamed_1
                                 .interface_names
                                 .offset(i_2 as isize))
                             .name)
-                                .gc,
-                            2 as uint32_t,
-                        );
+                                .gc, 2 as uint32_t);
                         let mut flags_6: uint32_t = (GC_STRING
                             | (if zval_gc_flags(
                                 (*(*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize))
@@ -3769,15 +3746,12 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).lc_name
                                 as *mut zend_string,
                         );
-                        zend_gc_set_refcount(
-                            &raw mut (*(*(*ce)
+                        zend_gc_set_refcount(&mut (*(*(*ce)
                                 .c2rust_unnamed_1
                                 .interface_names
                                 .offset(i_2 as isize))
                             .lc_name)
-                                .gc,
-                            2 as uint32_t,
-                        );
+                                .gc, 2 as uint32_t);
                         let mut flags_7: uint32_t = (GC_STRING
                             | (if zval_gc_flags(
                                 (*(*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize))
@@ -3859,10 +3833,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         zend_string_hash_val(
                             (*(*ce).trait_names.offset(i_3 as isize)).name as *mut zend_string,
                         );
-                        zend_gc_set_refcount(
-                            &raw mut (*(*(*ce).trait_names.offset(i_3 as isize)).name).gc,
-                            2 as uint32_t,
-                        );
+                        zend_gc_set_refcount(&mut (*(*(*ce).trait_names.offset(i_3 as isize)).name).gc, 2 as uint32_t);
                         let mut flags_8: uint32_t = (GC_STRING
                             | (if zval_gc_flags(
                                 (*(*(*ce).trait_names.offset(i_3 as isize)).name)
@@ -3933,10 +3904,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         zend_string_hash_val(
                             (*(*ce).trait_names.offset(i_3 as isize)).lc_name as *mut zend_string,
                         );
-                        zend_gc_set_refcount(
-                            &raw mut (*(*(*ce).trait_names.offset(i_3 as isize)).lc_name).gc,
-                            2 as uint32_t,
-                        );
+                        zend_gc_set_refcount(&mut (*(*(*ce).trait_names.offset(i_3 as isize)).lc_name).gc, 2 as uint32_t);
                         let mut flags_9: uint32_t = (GC_STRING
                             | (if zval_gc_flags(
                                 (*(*(*ce).trait_names.offset(i_3 as isize)).lc_name)
@@ -4049,13 +4017,10 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                         .method_name
                                         as *mut zend_string,
                                 );
-                                zend_gc_set_refcount(
-                                    &raw mut (*(**(*ce).trait_aliases.offset(i_3 as isize))
+                                zend_gc_set_refcount(&mut (*(**(*ce).trait_aliases.offset(i_3 as isize))
                                         .trait_method
                                         .method_name)
-                                        .gc,
-                                    2 as uint32_t,
-                                );
+                                        .gc, 2 as uint32_t);
                                 let mut flags_10: uint32_t = (GC_STRING
                                     | (if zval_gc_flags(
                                         (*(**(*ce).trait_aliases.offset(i_3 as isize))
@@ -4167,13 +4132,10 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                         .class_name
                                         as *mut zend_string,
                                 );
-                                zend_gc_set_refcount(
-                                    &raw mut (*(**(*ce).trait_aliases.offset(i_3 as isize))
+                                zend_gc_set_refcount(&mut (*(**(*ce).trait_aliases.offset(i_3 as isize))
                                         .trait_method
                                         .class_name)
-                                        .gc,
-                                    2 as uint32_t,
-                                );
+                                        .gc, 2 as uint32_t);
                                 let mut flags_11: uint32_t = (GC_STRING
                                     | (if zval_gc_flags(
                                         (*(**(*ce).trait_aliases.offset(i_3 as isize))
@@ -4264,11 +4226,8 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                     (**(*ce).trait_aliases.offset(i_3 as isize)).alias
                                         as *mut zend_string,
                                 );
-                                zend_gc_set_refcount(
-                                    &raw mut (*(**(*ce).trait_aliases.offset(i_3 as isize)).alias)
-                                        .gc,
-                                    2 as uint32_t,
-                                );
+                                zend_gc_set_refcount(&mut (*(**(*ce).trait_aliases.offset(i_3 as isize)).alias)
+                                        .gc, 2 as uint32_t);
                                 let mut flags_12: uint32_t = (GC_STRING
                                     | (if zval_gc_flags(
                                         (*(**(*ce).trait_aliases.offset(i_3 as isize)).alias)
@@ -4385,13 +4344,10 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                     .method_name
                                     as *mut zend_string,
                             );
-                            zend_gc_set_refcount(
-                                &raw mut (*(**(*ce).trait_precedences.offset(i_3 as isize))
+                            zend_gc_set_refcount(&mut (*(**(*ce).trait_precedences.offset(i_3 as isize))
                                     .trait_method
                                     .method_name)
-                                    .gc,
-                                2 as uint32_t,
-                            );
+                                    .gc, 2 as uint32_t);
                             let mut flags_13: uint32_t = (GC_STRING
                                 | (if zval_gc_flags(
                                     (*(**(*ce).trait_precedences.offset(i_3 as isize))
@@ -4492,13 +4448,10 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                     .trait_method
                                     .class_name as *mut zend_string,
                             );
-                            zend_gc_set_refcount(
-                                &raw mut (*(**(*ce).trait_precedences.offset(i_3 as isize))
+                            zend_gc_set_refcount(&mut (*(**(*ce).trait_precedences.offset(i_3 as isize))
                                     .trait_method
                                     .class_name)
-                                    .gc,
-                                2 as uint32_t,
-                            );
+                                    .gc, 2 as uint32_t);
                             let mut flags_14: uint32_t = (GC_STRING
                                 | (if zval_gc_flags(
                                     (*(**(*ce).trait_precedences.offset(i_3 as isize))
@@ -4620,16 +4573,13 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                         .offset(j as isize)
                                         as *mut zend_string,
                                 );
-                                zend_gc_set_refcount(
-                                    &raw mut (**(&raw mut (**(*ce)
+                                zend_gc_set_refcount(&mut (**(&raw mut (**(*ce)
                                         .trait_precedences
                                         .offset(i_3 as isize))
                                     .exclude_class_names
                                         as *mut *mut zend_string)
                                         .offset(j as isize))
-                                    .gc,
-                                    2 as uint32_t,
-                                );
+                                    .gc, 2 as uint32_t);
                                 let mut flags_15: uint32_t = (GC_STRING
                                     | (if zval_gc_flags(
                                         (**(&raw mut (**(*ce)
@@ -5053,7 +5003,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
                     );
                     (*p).key = new_str as *mut zend_string;
                     zend_string_hash_val((*p).key as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*(*p).key).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*(*p).key).gc, 2 as uint32_t);
                     let mut flags: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*p).key).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -5344,10 +5294,7 @@ pub unsafe extern "C" fn zend_persist_warnings(
                 let ref mut fresh7 = (**warnings.offset(i as isize)).filename;
                 *fresh7 = new_str;
                 zend_string_hash_val((**warnings.offset(i as isize)).filename as *mut zend_string);
-                zend_gc_set_refcount(
-                    &raw mut (*(**warnings.offset(i as isize)).filename).gc,
-                    2 as uint32_t,
-                );
+                zend_gc_set_refcount(&mut (*(**warnings.offset(i as isize)).filename).gc, 2 as uint32_t);
                 let mut flags: uint32_t = (GC_STRING
                     | (if zval_gc_flags((*(**warnings.offset(i as isize)).filename).gc.u.type_info) & IS_STR_VALID_UTF8 as uint32_t != 0
                     {
@@ -5393,10 +5340,7 @@ pub unsafe extern "C" fn zend_persist_warnings(
                 let ref mut fresh9 = (**warnings.offset(i as isize)).message;
                 *fresh9 = new_str_0;
                 zend_string_hash_val((**warnings.offset(i as isize)).message as *mut zend_string);
-                zend_gc_set_refcount(
-                    &raw mut (*(**warnings.offset(i as isize)).message).gc,
-                    2 as uint32_t,
-                );
+                zend_gc_set_refcount(&mut (*(**warnings.offset(i as isize)).message).gc, 2 as uint32_t);
                 let mut flags_0: uint32_t = (GC_STRING
                     | (if zval_gc_flags((*(**warnings.offset(i as isize)).message).gc.u.type_info) & IS_STR_VALID_UTF8 as uint32_t != 0
                     {
@@ -5471,10 +5415,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
                     zend_string_hash_val(
                         (*early_bindings.offset(i as isize)).lcname as *mut zend_string,
                     );
-                    zend_gc_set_refcount(
-                        &raw mut (*(*early_bindings.offset(i as isize)).lcname).gc,
-                        2 as uint32_t,
-                    );
+                    zend_gc_set_refcount(&mut (*(*early_bindings.offset(i as isize)).lcname).gc, 2 as uint32_t);
                     let mut flags: uint32_t = (GC_STRING
                         | (if zval_gc_flags(
                             (*(*early_bindings.offset(i as isize)).lcname)
@@ -5540,10 +5481,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
                     zend_string_hash_val(
                         (*early_bindings.offset(i as isize)).rtd_key as *mut zend_string,
                     );
-                    zend_gc_set_refcount(
-                        &raw mut (*(*early_bindings.offset(i as isize)).rtd_key).gc,
-                        2 as uint32_t,
-                    );
+                    zend_gc_set_refcount(&mut (*(*early_bindings.offset(i as isize)).rtd_key).gc, 2 as uint32_t);
                     let mut flags_0: uint32_t = (GC_STRING
                         | (if zval_gc_flags(
                             (*(*early_bindings.offset(i as isize)).rtd_key)
@@ -5614,10 +5552,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
                     zend_string_hash_val(
                         (*early_bindings.offset(i as isize)).lc_parent_name as *mut zend_string,
                     );
-                    zend_gc_set_refcount(
-                        &raw mut (*(*early_bindings.offset(i as isize)).lc_parent_name).gc,
-                        2 as uint32_t,
-                    );
+                    zend_gc_set_refcount(&mut (*(*early_bindings.offset(i as isize)).lc_parent_name).gc, 2 as uint32_t);
                     let mut flags_1: uint32_t = (GC_STRING
                         | (if zval_gc_flags(
                             (*(*early_bindings.offset(i as isize)).lc_parent_name)
@@ -5700,7 +5635,7 @@ pub unsafe extern "C" fn zend_accel_script_persist(
             );
             (*script).script.filename = new_str;
             zend_string_hash_val((*script).script.filename as *mut zend_string);
-            zend_gc_set_refcount(&raw mut (*(*script).script.filename).gc, 2 as uint32_t);
+            zend_gc_set_refcount(&mut (*(*script).script.filename).gc, 2 as uint32_t);
             let mut flags: uint32_t = (GC_STRING
                 | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*script).script.filename).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                 {
@@ -5778,7 +5713,7 @@ pub unsafe extern "C" fn zend_accel_script_persist(
                     );
                     (*p).key = new_str_0 as *mut zend_string;
                     zend_string_hash_val((*p).key as *mut zend_string);
-                    zend_gc_set_refcount(&raw mut (*(*p).key).gc, 2 as uint32_t);
+                    zend_gc_set_refcount(&mut (*(*p).key).gc, 2 as uint32_t);
                     let mut flags_0: uint32_t = (GC_STRING
                         | (if php_zend_type_core::flags_any_set(zval_gc_flags((*(*p).key).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t)
                         {
@@ -5957,7 +5892,7 @@ pub unsafe extern "C" fn zend_accel_pending_ce_cache_commit() {
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             let mut type_name: *mut zend_string = (*_p).h as *mut zend_string;
-            zend_gc_set_refcount(&raw mut (*type_name).gc, (*_z).value.lval as uint32_t);
+            zend_gc_set_refcount(&mut (*type_name).gc, (*_z).value.lval as uint32_t);
             ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
             (*type_name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*type_name).gc.u.type_info).with_bits_set((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
         }

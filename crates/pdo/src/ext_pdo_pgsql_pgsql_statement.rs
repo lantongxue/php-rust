@@ -1242,7 +1242,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
                         (*S).stmt_name,
                         &raw mut (*(*S).query).val as *mut ::core::ffi::c_char,
                         (if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
-                            zend_hash_num_elements((*stmt).bound_params)
+                            zend_hash_num_elements(&*((*stmt).bound_params))
                         } else {
                             0 as uint32_t
                         }) as ::core::ffi::c_int,
@@ -1309,7 +1309,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
                 (*H).server,
                 (*S).stmt_name,
                 (if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
-                    zend_hash_num_elements((*stmt).bound_params)
+                    zend_hash_num_elements(&*((*stmt).bound_params))
                 } else {
                     0 as uint32_t
                 }) as ::core::ffi::c_int,
@@ -1323,7 +1323,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
                 (*H).server,
                 (*S).stmt_name,
                 (if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
-                    zend_hash_num_elements((*stmt).bound_params)
+                    zend_hash_num_elements(&*((*stmt).bound_params))
                 } else {
                     0 as uint32_t
                 }) as ::core::ffi::c_int,
@@ -1341,7 +1341,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
                 (*H).server,
                 &raw mut (*(*S).query).val as *mut ::core::ffi::c_char,
                 (if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
-                    zend_hash_num_elements((*stmt).bound_params)
+                    zend_hash_num_elements(&*((*stmt).bound_params))
                 } else {
                     0 as uint32_t
                 }) as ::core::ffi::c_int,
@@ -1356,7 +1356,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
                 (*H).server,
                 &raw mut (*(*S).query).val as *mut ::core::ffi::c_char,
                 (if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
-                    zend_hash_num_elements((*stmt).bound_params)
+                    zend_hash_num_elements(&*((*stmt).bound_params))
                 } else {
                     0 as uint32_t
                 }) as ::core::ffi::c_int,
@@ -1536,19 +1536,19 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
                 }
                 if php_zend_type_core::ptr_is_absent((*S).param_values.is_null()) {
                     (*S).param_values = _ecalloc(
-                        zend_hash_num_elements((*stmt).bound_param_map) as size_t,
+                        zend_hash_num_elements(&*((*stmt).bound_param_map)) as size_t,
                         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
                     ) as *mut *mut ::core::ffi::c_char;
                     (*S).param_lengths = _ecalloc(
-                        zend_hash_num_elements((*stmt).bound_param_map) as size_t,
+                        zend_hash_num_elements(&*((*stmt).bound_param_map)) as size_t,
                         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
                     ) as *mut ::core::ffi::c_int;
                     (*S).param_formats = _ecalloc(
-                        zend_hash_num_elements((*stmt).bound_param_map) as size_t,
+                        zend_hash_num_elements(&*((*stmt).bound_param_map)) as size_t,
                         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
                     ) as *mut ::core::ffi::c_int;
                     (*S).param_types = _ecalloc(
-                        zend_hash_num_elements((*stmt).bound_param_map) as size_t,
+                        zend_hash_num_elements(&*((*stmt).bound_param_map)) as size_t,
                         ::core::mem::size_of::<Oid>() as size_t,
                     ) as *mut Oid;
                 }

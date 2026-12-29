@@ -1913,7 +1913,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___unserialize(
         }
         return;
     }
-    if zend_hash_num_elements(d) != 1 as uint32_t {
+    if zend_hash_num_elements(&*(d)) != 1 as uint32_t {
         zend_throw_exception(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid serialization data for Random\\Randomizer object\0" as *const u8

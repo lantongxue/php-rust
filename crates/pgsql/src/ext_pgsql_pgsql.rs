@@ -4854,7 +4854,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    num_params = zend_hash_num_elements((*pv_param_arr).value.arr) as ::core::ffi::c_int;
+    num_params = zend_hash_num_elements(&*((*pv_param_arr).value.arr)) as ::core::ffi::c_int;
     if num_params > 0 as ::core::ffi::c_int {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         params = _safe_emalloc(
@@ -5729,7 +5729,7 @@ pub unsafe extern "C" fn zif_pg_execute(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    num_params = zend_hash_num_elements((*pv_param_arr).value.arr) as ::core::ffi::c_int;
+    num_params = zend_hash_num_elements(&*((*pv_param_arr).value.arr)) as ::core::ffi::c_int;
     if num_params > 0 as ::core::ffi::c_int {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         params = _safe_emalloc(
@@ -7908,7 +7908,7 @@ unsafe fn php_pgsql_fetch_hash(
                 ctor_params,
             );
         } else if php_zend_type_core::ptr_is_present(ctor_params.is_null())
-            && zend_hash_num_elements(ctor_params) > 0 as uint32_t
+            && zend_hash_num_elements(&*(ctor_params)) > 0 as uint32_t
         {
             zend_argument_value_error(
                 3 as uint32_t,
@@ -15661,7 +15661,7 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    num_params = zend_hash_num_elements((*pv_param_arr).value.arr) as ::core::ffi::c_int;
+    num_params = zend_hash_num_elements(&*((*pv_param_arr).value.arr)) as ::core::ffi::c_int;
     if num_params > 0 as ::core::ffi::c_int {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         params = _safe_emalloc(
@@ -16260,7 +16260,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    num_params = zend_hash_num_elements((*pv_param_arr).value.arr) as ::core::ffi::c_int;
+    num_params = zend_hash_num_elements(&*((*pv_param_arr).value.arr)) as ::core::ffi::c_int;
     if num_params > 0 as ::core::ffi::c_int {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         params = _safe_emalloc(
@@ -20491,7 +20491,7 @@ pub unsafe extern "C" fn php_pgsql_insert(
     let mut ret: zend_result = FAILURE;
     let mut fld: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     converted.u1.type_info = IS_UNDEF as uint32_t;
-    if zend_hash_num_elements((*var_array).value.arr) == 0 as uint32_t {
+    if zend_hash_num_elements(&*((*var_array).value.arr)) == 0 as uint32_t {
         smart_str_appends(
             &raw mut querystr,
             b"INSERT INTO \0" as *const u8 as *const ::core::ffi::c_char,
@@ -21368,8 +21368,8 @@ pub unsafe extern "C" fn php_pgsql_update(
         a: 0,
     };
     let mut ret: zend_result = FAILURE;
-    if zend_hash_num_elements((*var_array).value.arr) == 0 as uint32_t
-        || zend_hash_num_elements((*ids_array).value.arr) == 0 as uint32_t
+    if zend_hash_num_elements(&*((*var_array).value.arr)) == 0 as uint32_t
+        || zend_hash_num_elements(&*((*ids_array).value.arr)) == 0 as uint32_t
     {
         return FAILURE;
     }
@@ -21796,7 +21796,7 @@ pub unsafe extern "C" fn php_pgsql_delete(
         a: 0,
     };
     let mut ret: zend_result = FAILURE;
-    if zend_hash_num_elements((*ids_array).value.arr) == 0 as uint32_t {
+    if zend_hash_num_elements(&*((*ids_array).value.arr)) == 0 as uint32_t {
         return FAILURE;
     }
     ids_converted.u1.type_info = IS_UNDEF as uint32_t;
@@ -22222,7 +22222,7 @@ pub unsafe extern "C" fn php_pgsql_select(
     let mut pg_result: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     php_zend_type_core::ptr_is_present(ids_array.is_null());
     let mut is_valid_ids_array: zend_bool = php_zend_type_core::ptr_is_present(ids_array.is_null())
-        && zend_hash_num_elements((*ids_array).value.arr) != 0 as uint32_t;
+        && zend_hash_num_elements(&*((*ids_array).value.arr)) != 0 as uint32_t;
     if is_valid_ids_array {
         ids_converted.u1.type_info = IS_UNDEF as uint32_t;
         if opt & (PGSQL_DML_NO_CONV | PGSQL_DML_ESCAPE) as zend_ulong == 0 {

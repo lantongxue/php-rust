@@ -973,7 +973,7 @@ unsafe fn spl_array_get_hash_table_ptr(
             }
         }
         zend_std_get_properties_ex(obj);
-        if zend_gc_refcount(&raw mut (*(*obj).properties).gc) > 1 as uint32_t {
+        if zend_gc_refcount(&(*(*obj).properties).gc) > 1 as uint32_t {
             if (zval_gc_flags((*(*obj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                 == 0)
@@ -1569,7 +1569,7 @@ unsafe fn spl_array_read_dimension_ex(
         } else {
             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
         }) as *mut zend_reference;
-        zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
         let mut _z1: *mut zval = &raw mut (*_ref).val;
         let mut _z2: *const zval = ret;
@@ -2071,15 +2071,15 @@ unsafe fn spl_array_get_debug_info(mut obj: *mut zend_object) -> *mut HashTable 
     } else {
         let mut debug_info: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         debug_info = if false {
-            if zend_hash_num_elements(properties).wrapping_add(1 as uint32_t)
+            if zend_hash_num_elements(&*(properties)).wrapping_add(1 as uint32_t)
                 <= HT_MIN_SIZE as uint32_t
             {
                 _zend_new_array_0()
             } else {
-                _zend_new_array(zend_hash_num_elements(properties).wrapping_add(1 as uint32_t))
+                _zend_new_array(zend_hash_num_elements(&*(properties)).wrapping_add(1 as uint32_t))
             }
         } else {
-            _zend_new_array(zend_hash_num_elements(properties).wrapping_add(1 as uint32_t))
+            _zend_new_array(zend_hash_num_elements(&*(properties)).wrapping_add(1 as uint32_t))
         };
         zend_hash_copy(
             debug_info,
@@ -2847,7 +2847,7 @@ unsafe fn spl_array_object_count_elements_helper(
         }
         return count;
     } else {
-        return zend_hash_num_elements(aht) as zend_long;
+        return zend_hash_num_elements(&*(aht)) as zend_long;
     };
 }
 unsafe extern "C" fn spl_array_object_count_elements(
@@ -3001,7 +3001,7 @@ unsafe fn spl_array_method(
     } else {
         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
     }) as *mut zend_reference;
-    zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
     (*_ref).sources.ptr = ::core::ptr::null_mut::<_zend_property_info>();
     params[0 as ::core::ffi::c_int as usize].value.ref_0 = _ref;
@@ -3100,7 +3100,7 @@ unsafe fn spl_array_method(
     zend_array_release(*ht_ptr);
     let mut __zv: *mut zval = ht_zv;
     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3367,7 +3367,7 @@ pub unsafe extern "C" fn zim_ArrayObject_unserialize(
                             (*array).u1.type_info = IS_NULL as uint32_t;
                             let mut __zv: *mut zval = &raw mut (*intern).array;
                             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                            if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                            if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -3779,7 +3779,7 @@ unsafe extern "C" fn spl_array_it_get_current_data(
             } else {
                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
             }) as *mut zend_reference;
-            zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+            zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
             (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
             let mut _z1: *mut zval = &raw mut (*_ref).val;
             let mut _z2: *const zval = data;

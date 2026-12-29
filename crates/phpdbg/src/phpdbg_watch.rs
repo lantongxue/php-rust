@@ -1072,14 +1072,10 @@ pub unsafe extern "C" fn phpdbg_check_watch_diff(
             }
             0 => {}
             1 => {
-                return zend_hash_num_elements(
-                    (oldPtr as *mut ::core::ffi::c_char)
-                        .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable,
-                )
-                    != zend_hash_num_elements(
-                        (newPtr as *mut ::core::ffi::c_char)
-                            .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable,
-                    );
+                return zend_hash_num_elements(&*((oldPtr as *mut ::core::ffi::c_char)
+                        .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable))
+                    != zend_hash_num_elements(&*((newPtr as *mut ::core::ffi::c_char)
+                            .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable));
             }
             2 => {
                 return memcmp(
@@ -1177,15 +1173,11 @@ pub unsafe extern "C" fn phpdbg_print_watch_diff(
             );
         }
         1 => {
-            elementDiff = zend_hash_num_elements(
-                    (oldPtr as *mut ::core::ffi::c_char)
-                        .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable,
-                )
+            elementDiff = zend_hash_num_elements(&*((oldPtr as *mut ::core::ffi::c_char)
+                        .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable))
                 .wrapping_sub(
-                    zend_hash_num_elements(
-                        (newPtr as *mut ::core::ffi::c_char)
-                            .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable,
-                    ),
+                    zend_hash_num_elements(&*((newPtr as *mut ::core::ffi::c_char)
+                            .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable)),
                 ) as int32_t;
             if php_zend_type_core::value_is_positive(elementDiff) {
                 phpdbg_print(
@@ -1210,13 +1202,13 @@ pub unsafe extern "C" fn phpdbg_print_watch_diff(
                 P_WRITELN as ::core::ffi::c_int,
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                 b"Old refcount: %d\0" as *const u8 as *const ::core::ffi::c_char,
-                zend_gc_refcount(&raw mut (*(oldPtr as *mut zend_refcounted)).gc),
+                zend_gc_refcount(&(*(oldPtr as *mut zend_refcounted)).gc),
             );
             phpdbg_print(
                 P_WRITELN as ::core::ffi::c_int,
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                 b"New refcount: %d\0" as *const u8 as *const ::core::ffi::c_char,
-                zend_gc_refcount(&raw mut (*(newPtr as *mut zend_refcounted)).gc),
+                zend_gc_refcount(&(*(newPtr as *mut zend_refcounted)).gc),
             );
         }
         3 => {
@@ -1531,7 +1523,7 @@ pub unsafe extern "C" fn phpdbg_delete_watch_collision(
     ) as *mut phpdbg_watch_collision;
     if php_zend_type_core::ptr_is_present(coll.is_null()) {
         zend_hash_index_del(&raw mut (*coll).parents, watch as zend_ulong);
-        if zend_hash_num_elements(&raw mut (*coll).parents) == 0 as uint32_t {
+        if zend_hash_num_elements(&(*coll).parents) == 0 as uint32_t {
             phpdbg_remove_watchpoint_btree(&raw mut (*coll).ref_0);
             phpdbg_deactivate_watchpoint(&raw mut (*coll).ref_0);
             if (*coll).ref_0.type_0 as ::core::ffi::c_uint
@@ -2757,7 +2749,7 @@ pub unsafe extern "C" fn phpdbg_recurse_watch_element(
             false,
         );
         phpdbg_add_ht_watch_element(zv, child, ::core::ptr::null_mut::<bool>());
-    } else if zend_hash_num_elements(&raw mut (*element).child_container)
+    } else if zend_hash_num_elements(&(*element).child_container)
         == 0 as uint32_t
     {
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3021,7 +3013,7 @@ pub unsafe extern "C" fn phpdbg_unwatch_parent_ht(
         if php_zend_type_core::ptr_is_present(res.is_null()) {
             let mut hti: *mut phpdbg_watch_ht_info = (*res).ptr
                 as *mut phpdbg_watch_ht_info;
-            if zend_hash_num_elements(&raw mut (*hti).watches) == 1 as uint32_t {
+            if zend_hash_num_elements(&(*hti).watches) == 1 as uint32_t {
                 zend_hash_destroy(&raw mut (*hti).watches);
                 phpdbg_btree_delete(
                     &raw mut phpdbg_globals.watch_HashTables,
@@ -3598,7 +3590,7 @@ pub unsafe extern "C" fn phpdbg_clean_watch_element(
     if php_zend_type_core::ptr_is_present((*element).watch.is_null()) {
         let mut elements: *mut HashTable = &raw mut (*(*element).watch).elements;
         zend_hash_del(elements, (*element).str_0 as *mut zend_string);
-        if zend_hash_num_elements(elements) == 0 as uint32_t {
+        if zend_hash_num_elements(&*(elements)) == 0 as uint32_t {
             phpdbg_remove_watchpoint((*element).watch);
         }
     }
@@ -4067,10 +4059,10 @@ pub unsafe extern "C" fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
         phpdbg_btree_result,
     >();
     let mut mem_list: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if zend_hash_num_elements(&raw mut phpdbg_globals.watch_elements) == 0 as uint32_t {
+    if zend_hash_num_elements(&phpdbg_globals.watch_elements) == 0 as uint32_t {
         return FAILURE as ::core::ffi::c_int;
     }
-    if zend_hash_num_elements(phpdbg_globals.watchlist_mem) > 0 as uint32_t {
+    if zend_hash_num_elements(&*(phpdbg_globals.watchlist_mem)) > 0 as uint32_t {
         mem_list = phpdbg_globals.watchlist_mem;
         phpdbg_globals.watchlist_mem = phpdbg_globals.watchlist_mem_backup;
         let mut __ht: *const HashTable = mem_list;
@@ -4141,7 +4133,7 @@ pub unsafe extern "C" fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
     let mut result: *mut phpdbg_btree_result = ::core::ptr::null_mut::<
         phpdbg_btree_result,
     >();
-    if zend_hash_num_elements(&raw mut phpdbg_globals.watch_elements) != 0 {
+    if zend_hash_num_elements(&phpdbg_globals.watch_elements) != 0 {
         result = phpdbg_btree_find(
             &raw mut phpdbg_globals.watchpoint_tree,
             ptr as zend_ulong,
@@ -4180,9 +4172,7 @@ pub unsafe extern "C" fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
                         as ::core::ffi::c_long != 0)
                     {
                         element = (*_z).value.ptr as *mut phpdbg_watch_element;
-                        let mut num: zend_ulong = zend_hash_num_elements(
-                            &raw mut (*hti).watches,
-                        ) as zend_ulong;
+                        let mut num: zend_ulong = zend_hash_num_elements(&(*hti).watches) as zend_ulong;
                         phpdbg_remove_watchpoint((*element).watch);
                         if php_zend_type_core::value_is_one(num) {
                             break;
@@ -4901,9 +4891,9 @@ pub unsafe extern "C" fn phpdbg_release_watch_elements() {
         _p = _p.offset(1);
     }
     zend_hash_clean(&raw mut phpdbg_globals.watch_recreation);
-    guard = zend_hash_num_elements(&raw mut phpdbg_globals.watch_elements)
+    guard = zend_hash_num_elements(&phpdbg_globals.watch_elements)
         .wrapping_add(1 as uint32_t);
-    while zend_hash_num_elements(&raw mut phpdbg_globals.watch_elements) > 0 as uint32_t
+    while zend_hash_num_elements(&phpdbg_globals.watch_elements) > 0 as uint32_t
         && {
             let fresh0 = guard;
             guard = guard.wrapping_sub(1);

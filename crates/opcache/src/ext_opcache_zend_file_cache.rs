@@ -817,7 +817,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_interned(
             str as *const ::core::ffi::c_void,
             size,
         );
-        zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*ret).gc, 1 as uint32_t);
         (*ret).gc.u.type_info = (GC_STRING
             | (IS_STR_INTERNED | IS_STR_PERSISTENT | IS_STR_PERMANENT) << GC_FLAGS_SHIFT)
             as uint32_t;

@@ -1574,7 +1574,7 @@ unsafe extern "C" fn pdo_mysql_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core
     (*S).set_done(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         let mut num_bound_params: uint32_t = if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
-            zend_hash_num_elements((*stmt).bound_params)
+            zend_hash_num_elements(&*((*stmt).bound_params))
         } else {
             0 as uint32_t
         };

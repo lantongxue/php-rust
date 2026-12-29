@@ -2131,9 +2131,7 @@ pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_e
                     ) as size_t as size_t;
             i_0 = 0 as ::core::ffi::c_int;
             while i_0 < (*ce).default_static_members_count {
-                if zval_get_type(
-                    (*ce).default_static_members_table.offset(i_0 as isize) as *mut zval
-                ) as ::core::ffi::c_int
+                if zval_get_type((*ce).default_static_members_table.offset(i_0 as isize) as *mut zval) as ::core::ffi::c_int
                     != IS_INDIRECT
                 {
                     zend_persist_zval_calc(

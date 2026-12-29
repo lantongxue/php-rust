@@ -872,7 +872,7 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
             {
                 if zstr_has_ce_cache((*ce).name) {
                     if true
-                        || ((zend_gc_refcount(&raw mut (*(*ce).name).gc).wrapping_sub(1 as uint32_t)
+                        || ((zend_gc_refcount(&(*(*ce).name).gc).wrapping_sub(1 as uint32_t)
                             as usize)
                             .wrapping_div(
                                 ::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize
@@ -880,7 +880,7 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
                     {
                         let ref mut fresh2 = *((compiler_globals.map_ptr_base
                             as *mut ::core::ffi::c_char)
-                            .offset(zend_gc_refcount(&raw mut (*(*ce).name).gc) as isize)
+                            .offset(zend_gc_refcount(&(*(*ce).name).gc) as isize)
                             as *mut *mut ::core::ffi::c_void
                             as *mut *mut zend_class_entry);
                         *fresh2 = ce;
@@ -1444,7 +1444,7 @@ pub unsafe extern "C" fn zend_accel_load_script(
             zend_string_release_ex(name as *mut zend_string, false);
         }
     }
-    if zend_hash_num_elements(&raw mut (*persistent_script).script.function_table) > 0 as uint32_t {
+    if zend_hash_num_elements(&(*persistent_script).script.function_table) > 0 as uint32_t {
         if !zend_observer_function_declared_observed as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -1459,7 +1459,7 @@ pub unsafe extern "C" fn zend_accel_load_script(
             );
         }
     }
-    if zend_hash_num_elements(&raw mut (*persistent_script).script.class_table) > 0 as uint32_t {
+    if zend_hash_num_elements(&(*persistent_script).script.class_table) > 0 as uint32_t {
         if !zend_observer_class_linked_observed {
             zend_accel_class_hash_copy(
                 compiler_globals.class_table,

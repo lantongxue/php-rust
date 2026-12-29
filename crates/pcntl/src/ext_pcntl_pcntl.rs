@@ -3190,7 +3190,7 @@ pub unsafe extern "C" fn zif_pcntl_exec(
     if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut __zv_2: *mut zval = args;
         let mut _arr_2: *mut zend_array = (*__zv_2).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr_2).gc) > 1 as uint32_t)
+        if (zend_gc_refcount(&(*_arr_2).gc) > 1 as uint32_t)
         {
             let mut __arr_2: *mut zend_array = zend_array_dup(_arr_2) as *mut zend_array;
             let mut __z_2: *mut zval = __zv_2;
@@ -3199,7 +3199,7 @@ pub unsafe extern "C" fn zif_pcntl_exec(
             zend_gc_try_delref(&raw mut (*_arr_2).gc);
         }
         let mut args_ht: *const HashTable = (*args).value.arr;
-        let mut argc: uint32_t = zend_hash_num_elements(args_ht);
+        let mut argc: uint32_t = zend_hash_num_elements(&*(args_ht));
         argv = _safe_emalloc(
             argc.wrapping_add(2 as uint32_t) as size_t,
             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
@@ -3466,7 +3466,7 @@ pub unsafe extern "C" fn zif_pcntl_exec(
         >();
         let mut key_num: zend_ulong = 0;
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        let mut envp_len: size_t = zend_hash_num_elements(env_vars_ht)
+        let mut envp_len: size_t = zend_hash_num_elements(&*(env_vars_ht))
             .wrapping_add(1 as uint32_t) as size_t;
         envp = _safe_emalloc(
             envp_len,
@@ -4204,7 +4204,7 @@ unsafe fn php_pcntl_set_user_signal_infos(
     mut arg_num: size_t,
     mut allow_empty_signal_array: bool,
 ) -> bool {
-    if !allow_empty_signal_array && zend_hash_num_elements(user_signals) == 0 as uint32_t
+    if !allow_empty_signal_array && zend_hash_num_elements(&*(user_signals)) == 0 as uint32_t
     {
         zend_argument_must_not_be_empty_error(arg_num as uint32_t);
         return false_0 != 0;
@@ -6349,7 +6349,7 @@ pub unsafe extern "C" fn zif_pcntl_setcpuaffinity(
         }
         return;
     }
-    if php_zend_type_core::ptr_is_absent(hmask.is_null()) || zend_hash_num_elements((*hmask).value.arr) == 0 as uint32_t {
+    if php_zend_type_core::ptr_is_absent(hmask.is_null()) || zend_hash_num_elements(&*((*hmask).value.arr)) == 0 as uint32_t {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }

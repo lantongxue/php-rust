@@ -3122,9 +3122,7 @@ pub unsafe extern "C" fn phpdbg_do_run(
                         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
-                            if zval_get_type(
-                                &raw mut executor_globals.user_exception_handler,
-                            ) as ::core::ffi::c_int != IS_UNDEF
+                            if zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int != IS_UNDEF
                             {
                                 zend_user_exception_handler();
                             }
@@ -3568,25 +3566,25 @@ pub unsafe extern "C" fn phpdbg_do_info(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Classes    %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(executor_globals.class_table),
+        zend_hash_num_elements(&*(executor_globals.class_table)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Functions  %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(executor_globals.function_table),
+        zend_hash_num_elements(&*(executor_globals.function_table)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Constants  %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(executor_globals.zend_constants),
+        zend_hash_num_elements(&*(executor_globals.zend_constants)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Included   %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&raw mut executor_globals.included_files),
+        zend_hash_num_elements(&executor_globals.included_files),
     );
     return SUCCESS as ::core::ffi::c_int;
 }
@@ -4226,25 +4224,25 @@ pub unsafe extern "C" fn phpdbg_do_clean(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Classes    %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(executor_globals.class_table),
+        zend_hash_num_elements(&*(executor_globals.class_table)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Functions  %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(executor_globals.function_table),
+        zend_hash_num_elements(&*(executor_globals.function_table)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Constants  %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(executor_globals.zend_constants),
+        zend_hash_num_elements(&*(executor_globals.zend_constants)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Includes   %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&raw mut executor_globals.included_files),
+        zend_hash_num_elements(&executor_globals.included_files),
     );
     phpdbg_clean(true, false);
     return SUCCESS as ::core::ffi::c_int;
@@ -4261,73 +4259,57 @@ pub unsafe extern "C" fn phpdbg_do_clear(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"File              %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
-                .offset(PHPDBG_BREAK_FILE as isize) as *mut HashTable,
-        ),
+        zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                .offset(PHPDBG_BREAK_FILE as isize) as *mut HashTable)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Functions         %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
-                .offset(PHPDBG_BREAK_SYM as isize) as *mut HashTable,
-        ),
+        zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                .offset(PHPDBG_BREAK_SYM as isize) as *mut HashTable)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Methods           %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
-                .offset(PHPDBG_BREAK_METHOD as isize) as *mut HashTable,
-        ),
+        zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                .offset(PHPDBG_BREAK_METHOD as isize) as *mut HashTable)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Oplines           %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
-                .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
-        ),
+        zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"File oplines      %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
-                .offset(PHPDBG_BREAK_FILE_OPLINE as isize) as *mut HashTable,
-        ),
+        zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                .offset(PHPDBG_BREAK_FILE_OPLINE as isize) as *mut HashTable)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Function oplines  %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
-                .offset(PHPDBG_BREAK_FUNCTION_OPLINE as isize) as *mut HashTable,
-        ),
+        zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                .offset(PHPDBG_BREAK_FUNCTION_OPLINE as isize) as *mut HashTable)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Method oplines    %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
-                .offset(PHPDBG_BREAK_METHOD_OPLINE as isize) as *mut HashTable,
-        ),
+        zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                .offset(PHPDBG_BREAK_METHOD_OPLINE as isize) as *mut HashTable)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Conditionals      %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
-                .offset(PHPDBG_BREAK_COND as isize) as *mut HashTable,
-        ),
+        zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                .offset(PHPDBG_BREAK_COND as isize) as *mut HashTable)),
     );
     phpdbg_clear_breakpoints();
     return SUCCESS as ::core::ffi::c_int;

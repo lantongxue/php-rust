@@ -2368,7 +2368,7 @@ unsafe extern "C" fn from_zval_write_control_array(
         );
         return;
     }
-    num_elems = zend_hash_num_elements((*arr).value.arr);
+    num_elems = zend_hash_num_elements(&*((*arr).value.arr));
     if php_zend_type_core::value_is_zero(num_elems) {
         return;
     }
@@ -2775,7 +2775,7 @@ unsafe extern "C" fn from_zval_write_iov_array(
         );
         return;
     }
-    num_elem = zend_hash_num_elements((*arr).value.arr);
+    num_elem = zend_hash_num_elements(&*((*arr).value.arr));
     if php_zend_type_core::value_is_zero(num_elem) {
         return;
     }
@@ -3378,7 +3378,7 @@ pub unsafe extern "C" fn calculate_scm_rights_space(
         );
         return -(1 as ::core::ffi::c_int) as size_t;
     }
-    num_elems = zend_hash_num_elements((*arr).value.arr);
+    num_elems = zend_hash_num_elements(&*((*arr).value.arr));
     if php_zend_type_core::value_is_zero(num_elems) {
         do_from_zval_err(
             ctx,

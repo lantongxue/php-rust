@@ -1224,7 +1224,7 @@ pub unsafe extern "C" fn php_readline_completion_cb(
         if zval_get_type(&raw mut _readline_array) as ::core::ffi::c_int == IS_ARRAY {
             let mut __zv: *mut zval = &raw mut _readline_array;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+            if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
             {
                 let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                 let mut __z_1: *mut zval = __zv;
@@ -1232,7 +1232,7 @@ pub unsafe extern "C" fn php_readline_completion_cb(
                 (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
-            if zend_hash_num_elements(_readline_array.value.arr) != 0 {
+            if zend_hash_num_elements(&*(_readline_array.value.arr)) != 0 {
                 matches = rl_completion_matches(
                     text,
                     Some(

@@ -695,7 +695,7 @@ unsafe fn ra_call_failed(
 ) -> zend_bool {
     return zval_get_type(rv) as ::core::ffi::c_int == IS_FALSE
         || zval_get_type(rv) as ::core::ffi::c_int == IS_ARRAY
-            && zend_hash_num_elements((*rv).value.arr) == 0 as uint32_t
+            && zend_hash_num_elements(&*((*rv).value.arr)) == 0 as uint32_t
         || zval_get_type(rv) as ::core::ffi::c_int == IS_LONG
             && php_zend_type_core::value_is_zero((*rv).value.lval)
             && strcasecmp(cmd, b"TYPE\0" as *const u8 as *const ::core::ffi::c_char)
@@ -863,7 +863,7 @@ pub unsafe extern "C" fn create_redis_array_object(
     let mut obj: *mut redis_array_object = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<redis_array_object>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut redis_array_object;
     (*obj).ra = ::core::ptr::null_mut::<RedisArray>();
     zend_object_std_init(&raw mut (*obj).std, ce);
@@ -1075,7 +1075,7 @@ pub unsafe extern "C" fn zim_RedisArray___construct(
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(zpData.is_null())
                 && zval_get_type(zpData) as ::core::ffi::c_int == IS_ARRAY
-                && zend_hash_num_elements((*zpData).value.arr) > 0 as uint32_t
+                && zend_hash_num_elements(&*((*zpData).value.arr)) > 0 as uint32_t
             {
                 hPrev = (*zpData).value.arr as *mut HashTable;
             }
@@ -1240,7 +1240,7 @@ unsafe fn ra_forward_call(
     let mut h_args: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut b_write_cmd: zend_bool = false;
     h_args = (*z_args).value.arr as *mut HashTable;
-    argc = zend_hash_num_elements(h_args) as ::core::ffi::c_int;
+    argc = zend_hash_num_elements(&*(h_args)) as ::core::ffi::c_int;
     if argc == 0 as ::core::ffi::c_int {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -3245,7 +3245,7 @@ pub unsafe extern "C" fn zim_RedisArray_mget(
         return;
     }
     h_keys = (*z_keys).value.arr as *mut HashTable;
-    argc = zend_hash_num_elements(h_keys) as ::core::ffi::c_int;
+    argc = zend_hash_num_elements(&*(h_keys)) as ::core::ffi::c_int;
     if argc == 0 as ::core::ffi::c_int {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -3890,7 +3890,7 @@ pub unsafe extern "C" fn zim_RedisArray_mset(
         return;
     }
     h_keys = (*z_keys).value.arr as *mut HashTable;
-    argc = zend_hash_num_elements(h_keys) as ::core::ffi::c_int;
+    argc = zend_hash_num_elements(&*(h_keys)) as ::core::ffi::c_int;
     if argc == 0 as ::core::ffi::c_int {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -4401,7 +4401,7 @@ unsafe fn ra_generic_del(
         free_zkeys = 1 as ::core::ffi::c_int;
     }
     h_keys = z_keys.value.arr as *mut HashTable;
-    argc = zend_hash_num_elements(h_keys) as ::core::ffi::c_int;
+    argc = zend_hash_num_elements(&*(h_keys)) as ::core::ffi::c_int;
     if argc == 0 as ::core::ffi::c_int {
         if php_zend_type_core::value_is_nonzero(free_zkeys) {
             zval_ptr_dtor_nogc(&raw mut z_keys);
@@ -4774,7 +4774,7 @@ unsafe fn ra_generic_scan_cmd(
                                 let mut __zv_0: *mut zval = _zv_0;
                                 let mut _arr_0: *mut zend_array = (*__zv_0).value.arr
                                     as *mut zend_array;
-                                if (zend_gc_refcount(&raw mut (*_arr_0).gc) > 1 as uint32_t)
+                                if (zend_gc_refcount(&(*_arr_0).gc) > 1 as uint32_t)
                                 {
                                     let mut __arr_0: *mut zend_array = zend_array_dup(_arr_0)
                                         as *mut zend_array;
@@ -4983,7 +4983,7 @@ unsafe fn ra_generic_scan_cmd(
     } else {
         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
     }) as *mut zend_reference;
-    zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
     let mut _z1: *mut zval = &raw mut (*_ref).val;
     let mut _z2: *const zval = z_cursor;
@@ -5178,7 +5178,7 @@ pub unsafe extern "C" fn zim_RedisArray_scan(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                     {
                         let mut __arr: *mut zend_array = zend_array_dup(_arr)
                             as *mut zend_array;
@@ -5396,7 +5396,7 @@ pub unsafe extern "C" fn zim_RedisArray_scan(
     } else {
         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
     }) as *mut zend_reference;
-    zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
     let mut _z1: *mut zval = &raw mut (*_ref).val;
     let mut _z2: *const zval = z_iter;

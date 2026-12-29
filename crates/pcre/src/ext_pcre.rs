@@ -2114,7 +2114,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
         }
     }
     _efree(pattern as *mut ::core::ffi::c_void);
-    if zend_hash_num_elements(&raw mut pcre_globals.pcre_cache) == PCRE_CACHE_SIZE as uint32_t {
+    if zend_hash_num_elements(&pcre_globals.pcre_cache) == PCRE_CACHE_SIZE as uint32_t {
         let mut num_clean: ::core::ffi::c_int = PCRE_CACHE_SIZE / 8 as ::core::ffi::c_int;
         zend_hash_apply_with_argument(
             &raw mut pcre_globals.pcre_cache,
@@ -4853,13 +4853,13 @@ unsafe fn php_preg_replace_func_impl(
         let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut num_key: zend_ulong = 0;
         let mut __arr: *mut zend_array = if false {
-            if zend_hash_num_elements(subject_ht) <= 8 as uint32_t {
+            if zend_hash_num_elements(&*(subject_ht)) <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
-                _zend_new_array(zend_hash_num_elements(subject_ht)) as *mut zend_array
+                _zend_new_array(zend_hash_num_elements(&*(subject_ht))) as *mut zend_array
             }
         } else {
-            _zend_new_array(zend_hash_num_elements(subject_ht)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*(subject_ht))) as *mut zend_array
         };
         let mut __z_0: *mut zval = return_value;
         (*__z_0).value.arr = __arr as *mut zend_array;
@@ -5010,13 +5010,13 @@ unsafe fn _preg_replace_common(
         let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut num_key: zend_ulong = 0;
         let mut __arr: *mut zend_array = if false {
-            if zend_hash_num_elements(subject_ht) <= 8 as uint32_t {
+            if zend_hash_num_elements(&*(subject_ht)) <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
-                _zend_new_array(zend_hash_num_elements(subject_ht)) as *mut zend_array
+                _zend_new_array(zend_hash_num_elements(&*(subject_ht))) as *mut zend_array
             }
         } else {
-            _zend_new_array(zend_hash_num_elements(subject_ht)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*(subject_ht))) as *mut zend_array
         };
         let mut __z_0: *mut zval = return_value;
         (*__z_0).value.arr = __arr as *mut zend_array;

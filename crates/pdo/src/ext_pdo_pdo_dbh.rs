@@ -3860,7 +3860,7 @@ pub unsafe extern "C" fn zim_PDO_errorInfo(
         }
         _ => {}
     }
-    error_count = zend_hash_num_elements((*return_value).value.arr) as ::core::ffi::c_int;
+    error_count = zend_hash_num_elements(&*((*return_value).value.arr)) as ::core::ffi::c_int;
     if error_expected_count > error_count {
         let mut current_index: ::core::ffi::c_int = 0;
         error_count_diff = error_expected_count - error_count;

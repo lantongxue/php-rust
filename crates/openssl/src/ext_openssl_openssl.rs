@@ -13696,7 +13696,7 @@ pub unsafe extern "C" fn zif_openssl_seal(
     }
     pubkeysht = (*pubkeys).value.arr as *mut HashTable;
     nkeys = (if php_zend_type_core::ptr_is_present(pubkeysht.is_null()) {
-        zend_hash_num_elements(pubkeysht)
+        zend_hash_num_elements(&*(pubkeysht))
     } else {
         0 as uint32_t
     }) as ::core::ffi::c_int;

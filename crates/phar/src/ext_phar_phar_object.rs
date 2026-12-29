@@ -1334,10 +1334,8 @@ unsafe fn phar_mung_server_vars(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if zval_get_type(
-        (&raw mut core_globals.http_globals as *mut zval)
-            .offset(3 as ::core::ffi::c_int as isize) as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF
+    if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+            .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_UNDEF
     {
         return;
     }
@@ -2529,10 +2527,8 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                     .wrapping_sub(1 as size_t),
             ) == 0
     {
-        if zval_get_type(
-            (&raw mut core_globals.http_globals as *mut zval)
-                .offset(3 as ::core::ffi::c_int as isize) as *mut zval,
-        ) as ::core::ffi::c_int != IS_UNDEF
+        if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+                .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int != IS_UNDEF
         {
             let mut _server: *mut HashTable = core_globals
                 .http_globals[3 as ::core::ffi::c_int as usize]
@@ -3192,7 +3188,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
                 );
             }
             if php_zend_type_core::ptr_is_present(mimeoverride.is_null())
-                && zend_hash_num_elements((*mimeoverride).value.arr) != 0
+                && zend_hash_num_elements(&*((*mimeoverride).value.arr)) != 0
             {
                 let mut ext: *const ::core::ffi::c_char = zend_memrchr(
                     entry as *const ::core::ffi::c_void,
@@ -3289,7 +3285,7 @@ pub unsafe extern "C" fn zim_Phar_mungServer(
     {
         return;
     }
-    if zend_hash_num_elements((*mungvalues).value.arr) == 0 {
+    if zend_hash_num_elements(&*((*mungvalues).value.arr)) == 0 {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -3298,7 +3294,7 @@ pub unsafe extern "C" fn zim_Phar_mungServer(
         );
         return;
     }
-    if zend_hash_num_elements((*mungvalues).value.arr) > 4 as uint32_t {
+    if zend_hash_num_elements(&*((*mungvalues).value.arr)) > 4 as uint32_t {
         zend_throw_exception_ex(
             phar_ce_PharException,
             0 as zend_long,
@@ -5215,7 +5211,7 @@ pub unsafe extern "C" fn zim_Phar_count(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_hash_num_elements(&raw mut (*(*phar_obj).archive).manifest)
+    (*__z).value.lval = zend_hash_num_elements(&(*(*phar_obj).archive).manifest)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
@@ -5621,7 +5617,7 @@ unsafe fn phar_rename_archive(
                     (*phar).fname_len as size_t,
                 ) == 0
             {
-                if zend_hash_num_elements(&raw mut (*phar).manifest) == 0 {
+                if zend_hash_num_elements(&(*phar).manifest) == 0 {
                     (*pphar).set_is_tar((*phar).is_tar() as uint32_t);
                     (*pphar).set_is_zip((*phar).is_zip() as uint32_t);
                     (*pphar).set_is_data((*phar).is_data() as uint32_t);
@@ -10464,7 +10460,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
         return;
     }
     if php_zend_type_core::ptr_is_present(files_ht.is_null()) {
-        if zend_hash_num_elements(files_ht) == 0 as uint32_t {
+        if zend_hash_num_elements(&*(files_ht)) == 0 as uint32_t {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }

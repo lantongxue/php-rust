@@ -1153,173 +1153,173 @@ unsafe extern "C" fn spl_filesystem_object_new(
     let mut intern: *mut spl_filesystem_object = ::core::ptr::null_mut::<spl_filesystem_object>();
     intern = (if false {
         if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 8 as usize
         {
             _emalloc_8()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 16 as usize
         {
             _emalloc_16()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 24 as usize
         {
             _emalloc_24()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 32 as usize
         {
             _emalloc_32()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 40 as usize
         {
             _emalloc_40()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 48 as usize
         {
             _emalloc_48()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 56 as usize
         {
             _emalloc_56()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 64 as usize
         {
             _emalloc_64()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 80 as usize
         {
             _emalloc_80()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 96 as usize
         {
             _emalloc_96()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 112 as usize
         {
             _emalloc_112()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 128 as usize
         {
             _emalloc_128()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 160 as usize
         {
             _emalloc_160()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 192 as usize
         {
             _emalloc_192()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 224 as usize
         {
             _emalloc_224()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 256 as usize
         {
             _emalloc_256()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 320 as usize
         {
             _emalloc_320()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 384 as usize
         {
             _emalloc_384()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 448 as usize
         {
             _emalloc_448()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 512 as usize
         {
             _emalloc_512()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 640 as usize
         {
             _emalloc_640()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 768 as usize
         {
             _emalloc_768()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 896 as usize
         {
             _emalloc_896()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 1024 as usize
         {
             _emalloc_1024()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 1280 as usize
         {
             _emalloc_1280()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 1536 as usize
         {
             _emalloc_1536()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 1792 as usize
         {
             _emalloc_1792()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 2048 as usize
         {
             _emalloc_2048()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 2560 as usize
         {
             _emalloc_2560()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= 3072 as usize
         {
             _emalloc_3072()
         } else if (::core::mem::size_of::<spl_filesystem_object>() as usize)
-            .wrapping_add(zend_object_properties_size(class_type) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(class_type)) as usize)
             <= ZEND_MM_MAX_LARGE_SIZE
         {
             _emalloc_large(
                 (::core::mem::size_of::<spl_filesystem_object>() as size_t)
-                    .wrapping_add(zend_object_properties_size(class_type)),
+                    .wrapping_add(zend_object_properties_size(&mut *(class_type))),
             )
         } else {
             _emalloc_huge(
                 (::core::mem::size_of::<spl_filesystem_object>() as size_t)
-                    .wrapping_add(zend_object_properties_size(class_type)),
+                    .wrapping_add(zend_object_properties_size(&mut *(class_type))),
             )
         }
     } else {
         _emalloc(
             (::core::mem::size_of::<spl_filesystem_object>() as size_t)
-                .wrapping_add(zend_object_properties_size(class_type)),
+                .wrapping_add(zend_object_properties_size(&mut *(class_type))),
         )
     }) as *mut spl_filesystem_object;
     memset(

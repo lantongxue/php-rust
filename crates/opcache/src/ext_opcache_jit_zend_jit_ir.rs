@@ -21213,7 +21213,7 @@ extern "C" {
     fn zend_hash_iterator_del(idx: u32);
 }
 
-/// zend_hash_num_elements (zend_hash.h:336-338):
+/// zend_hash_num_elements(&*(zend_hash.h:336-338)):
 /// static inline upstream, ht->nNumOfElements@28.
 pub unsafe fn zend_hash_num_elements(ht: *const HashTable) -> u32 {
     *((ht as *const u8).add(HASH_TABLE_N_NUM_OF_ELEMENTS_OFFSET)
@@ -21766,9 +21766,9 @@ pub unsafe fn zend_jit_count(
             .add((*opline).op1.constant as i32 as isize as usize)
             as *mut zval;
         debug_assert!(z_type_p(zv) == IS_ARRAY);
-        // count = zend_hash_num_elements(Z_ARRVAL_P(zv));
+        // count = zend_hash_num_elements(&*(Z_ARRVAL_P(zv)));
         let count: zend_long =
-            zend_hash_num_elements((*zv).value.ptr as *const HashTable) as zend_long;
+            zend_hash_num_elements(&*((*zv).value.ptr as *const HashTable)) as zend_long;
 
         // jit_set_Z_LVAL(jit, res_addr,
         //   ir_CONST_LONG(count))

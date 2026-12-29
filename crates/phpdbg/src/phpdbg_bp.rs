@@ -968,19 +968,15 @@ pub unsafe extern "C" fn phpdbg_export_breakpoints_to_string(
     let mut table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut id: zend_ulong = 0 as zend_ulong;
     *str = b"\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-    if zend_hash_num_elements(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
-            as *mut HashTable,
-    ) != 0
+    if zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
+            as *mut HashTable)) != 0
     {
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Exporting %d breakpoints\0" as *const u8 as *const ::core::ffi::c_char,
-            zend_hash_num_elements(
-                (&raw mut phpdbg_globals.bp as *mut HashTable)
-                    .offset(PHPDBG_BREAK_MAP as isize) as *mut HashTable,
-            ),
+            zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                    .offset(PHPDBG_BREAK_MAP as isize) as *mut HashTable)),
         );
         let mut __ht: *const HashTable = (&raw mut phpdbg_globals.bp as *mut HashTable)
             .offset(10 as ::core::ffi::c_int as isize) as *mut HashTable;
@@ -2859,10 +2855,8 @@ pub unsafe extern "C" fn phpdbg_resolve_pending_file_break_ex(
                 .offset(PHPDBG_BREAK_FILE_PENDING as isize) as *mut HashTable,
             cur as *mut zend_string,
         );
-        if zend_hash_num_elements(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
-                .offset(PHPDBG_BREAK_FILE_PENDING as isize) as *mut HashTable,
-        ) == 0
+        if zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                .offset(PHPDBG_BREAK_FILE_PENDING as isize) as *mut HashTable)) == 0
         {
             phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
                 & !PHPDBG_HAS_PENDING_FILE_BP) as uint64_t;
@@ -4735,13 +4729,11 @@ pub unsafe extern "C" fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
         let mut name_len: size_t = 0 as size_t;
         match type_0 {
             PHPDBG_BREAK_FILE | PHPDBG_BREAK_METHOD => {
-                if zend_hash_num_elements(table) == 1 as uint32_t {
+                if zend_hash_num_elements(&*(table)) == 1 as uint32_t {
                     name = _estrdup((*brake).name);
                     name_len = strlen(name);
-                    if zend_hash_num_elements(
-                        (&raw mut phpdbg_globals.bp as *mut HashTable)
-                            .offset(type_0 as isize) as *mut HashTable,
-                    ) == 1 as uint32_t
+                    if zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                            .offset(type_0 as isize) as *mut HashTable)) == 1 as uint32_t
                     {
                         phpdbg_globals.flags = (phpdbg_globals.flags
                             as ::core::ffi::c_ulonglong
@@ -4752,7 +4744,7 @@ pub unsafe extern "C" fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
                 }
             }
             _ => {
-                if zend_hash_num_elements(table) == 1 as uint32_t {
+                if zend_hash_num_elements(&*(table)) == 1 as uint32_t {
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong
                         & !((1 as ::core::ffi::c_ulonglong)
@@ -4765,10 +4757,8 @@ pub unsafe extern "C" fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
             PHPDBG_BREAK_FILE_OPLINE
             | PHPDBG_BREAK_FUNCTION_OPLINE
             | PHPDBG_BREAK_METHOD_OPLINE => {
-                if zend_hash_num_elements(
-                    (&raw mut phpdbg_globals.bp as *mut HashTable)
-                        .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
-                ) == 1 as uint32_t
+                if zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                        .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable)) == 1 as uint32_t
                 {
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong & PHPDBG_HAS_OPLINE_BP) as uint64_t;

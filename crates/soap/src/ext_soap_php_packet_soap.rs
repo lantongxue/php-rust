@@ -1169,7 +1169,7 @@ pub unsafe extern "C" fn parse_packet_soap(
             let mut res_count: ::core::ffi::c_int = 0;
             hdrs = (*fnb).output.headers;
             if php_zend_type_core::ptr_is_present((*fn_0).responseParameters.is_null()) {
-                res_count = zend_hash_num_elements((*fn_0).responseParameters)
+                res_count = zend_hash_num_elements(&*((*fn_0).responseParameters))
                     as ::core::ffi::c_int;
                 let mut __ht: *const HashTable = (*fn_0).responseParameters;
                 let mut _count: uint32_t = (*__ht).nNumUsed;

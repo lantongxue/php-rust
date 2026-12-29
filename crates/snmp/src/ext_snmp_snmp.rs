@@ -2575,7 +2575,7 @@ unsafe fn php_free_objid_query(
     mut st: ::core::ffi::c_int,
 ) {
     if php_zend_type_core::ptr_is_present(oid_ht.is_null()) {
-        let mut count: uint32_t = zend_hash_num_elements(oid_ht);
+        let mut count: uint32_t = zend_hash_num_elements(&*(oid_ht));
         let mut i: uint32_t = 0 as uint32_t;
         while i < count {
             let mut arg: *mut snmpobjarg = (*objid_query).vars.offset(i as isize)
@@ -2723,7 +2723,7 @@ unsafe fn php_snmp_parse_oid(
         }
         (*objid_query).count += 1;
     } else if php_zend_type_core::ptr_is_present(oid_ht.is_null()) {
-        if zend_hash_num_elements(oid_ht) == 0 as uint32_t {
+        if zend_hash_num_elements(&*(oid_ht)) == 0 as uint32_t {
             zend_value_error(
                 b"Array of object IDs must not be empty\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -2732,14 +2732,14 @@ unsafe fn php_snmp_parse_oid(
         }
         (*objid_query).vars = _safe_emalloc(
             ::core::mem::size_of::<snmpobjarg>() as size_t,
-            zend_hash_num_elements(oid_ht) as size_t,
+            zend_hash_num_elements(&*(oid_ht)) as size_t,
             0 as size_t,
         ) as *mut snmpobjarg;
         memset(
             (*objid_query).vars as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             (::core::mem::size_of::<snmpobjarg>() as size_t)
-                .wrapping_mul(zend_hash_num_elements(oid_ht) as size_t),
+                .wrapping_mul(zend_hash_num_elements(&*(oid_ht)) as size_t),
         );
         (*objid_query).array_output = php_zend_type_core::flags_are_clear(st, SNMP_CMD_SET);
         let mut __ht: *const HashTable = oid_ht;
@@ -3718,9 +3718,7 @@ unsafe fn php_snmp(
         vars: ::core::ptr::null_mut::<snmpobjarg>(),
     };
     let mut session: *mut php_snmp_session = ::core::ptr::null_mut::<php_snmp_session>();
-    let mut session_less_mode: ::core::ffi::c_int = ((if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == IS_OBJECT
+    let mut session_less_mode: ::core::ffi::c_int = ((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
     {
         &raw mut (*execute_data).This
     } else {

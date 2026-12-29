@@ -2319,7 +2319,7 @@ pub unsafe extern "C" fn phpdbg_short_zval_print(
                 &raw mut decode,
                 0 as size_t,
                 b"array(%d)\0" as *const u8 as *const ::core::ffi::c_char,
-                zend_hash_num_elements((*zv).value.arr),
+                zend_hash_num_elements(&*((*zv).value.arr)),
             );
         }
         IS_OBJECT => {

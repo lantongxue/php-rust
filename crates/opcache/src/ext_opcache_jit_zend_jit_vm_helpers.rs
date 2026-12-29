@@ -985,8 +985,7 @@ pub unsafe extern "C" fn zend_quick_get_constant_impl(
             );
             zval_set_type_info(ex_var(execute_data, (*opline).result.var), IS_UNDEF as u32);
         }
-        // ENCODE_SPECIAL_CACHE_NUM(zend_hash_num_elements(
-        // EG(zend_constants))): ((num << 1) | CACHE_SPECIAL);
+        // ENCODE_SPECIAL_CACHE_NUM(zend_hash_num_elements(&*(// EG(zend_constants)))): ((num << 1) | CACHE_SPECIAL);
         // zend_hash_num_elements is ht->nNumOfElements
         // (static inline, zend_hash.h), read at +28. The
         // count is re-read here, after the possible

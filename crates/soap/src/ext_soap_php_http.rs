@@ -1916,10 +1916,8 @@ pub unsafe extern "C" fn make_http_soap_request(
             }
         }
         core_globals.allow_url_fopen = old_allow_url_fopen;
-        client_trace = zval_get_type(
-            (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
-                .offset(4 as ::core::ffi::c_int as isize) as *mut zval,
-        ) as ::core::ffi::c_int == IS_TRUE;
+        client_trace = zval_get_type((&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
+                .offset(4 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_TRUE;
         if php_zend_type_core::ptr_is_present(stream.is_null()) {
             let mut cookies: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut login: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2053,10 +2051,8 @@ pub unsafe extern "C" fn make_http_soap_request(
                 );
             }
             if php_zend_type_core::value_is_zero(http_1_1)
-                || zval_get_type(
-                    (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
-                        .offset(25 as ::core::ffi::c_int as isize) as *mut zval,
-                ) as ::core::ffi::c_int == IS_FALSE
+                || zval_get_type((&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
+                        .offset(25 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_FALSE
             {
                 smart_str_appendl(
                     &raw mut soap_headers,
@@ -2888,7 +2884,7 @@ pub unsafe extern "C" fn make_http_soap_request(
             }
             cookies = (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(29 as ::core::ffi::c_int as isize) as *mut zval as *mut zval;
-            if zend_hash_num_elements((*cookies).value.arr) != 0 as uint32_t
+            if zend_hash_num_elements(&*((*cookies).value.arr)) != 0 as uint32_t
                 && !(php_zend_type_core::flags_any_set((*(*cookies).value.arr).u.flags, HASH_FLAG_PACKED as uint32_t))
             {
                 let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3238,7 +3234,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                 .offset(29 as ::core::ffi::c_int as isize) as *mut zval;
             let mut __zv: *mut zval = cookies_0;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+            if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
             {
                 let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                 let mut __z_8: *mut zval = __zv;

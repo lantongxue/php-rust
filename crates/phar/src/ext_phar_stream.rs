@@ -1635,7 +1635,7 @@ unsafe extern "C" fn phar_wrapper_stat(
         php_url_free(resource);
         return SUCCESS as ::core::ffi::c_int;
     }
-    if php_zend_type_core::flags_are_clear((*phar).mounted_dirs.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) && zend_hash_num_elements(&raw mut (*phar).mounted_dirs) != 0
+    if php_zend_type_core::flags_are_clear((*phar).mounted_dirs.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) && zend_hash_num_elements(&(*phar).mounted_dirs) != 0
     {
         let mut str_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut __ht: *const HashTable = &raw mut (*phar).mounted_dirs;

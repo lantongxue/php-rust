@@ -5402,7 +5402,7 @@ unsafe fn phar_zip_applysignature(
                 );
             alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
         }) as *mut zend_string;
-        zend_gc_set_refcount(&raw mut (*entry.filename).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*entry.filename).gc, 1 as uint32_t);
         (*entry.filename).gc.u.type_info = GC_STRING as uint32_t;
         (*entry.filename).h = 0 as zend_ulong;
         (*entry.filename).len = (::core::mem::size_of::<[::core::ffi::c_char; 20]>()
