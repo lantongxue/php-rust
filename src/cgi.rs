@@ -768,11 +768,10 @@ unsafe fn cgi_php_load_env_var(
 /// harness calls this in CGI mode before php_hash_environment.
 pub unsafe fn install_import_env_override() {
     if ORIG_IMPORT_ENV.is_none() {
-        ORIG_IMPORT_ENV =
-            crate::main_variables::php_import_environment_variables;
+        ORIG_IMPORT_ENV = php_zend_helpers::transmute_const(crate::main_variables::php_import_environment_variables);
     }
     crate::main_variables::php_import_environment_variables =
-        Some(cgi_import_environment_variables);
+        Some(php_zend_helpers::transmute_const(cgi_import_environment_variables as *const ()));
 }
 
 /// sapi_cgi_register_variables (cgi_main.c:649-753): import the

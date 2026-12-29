@@ -4554,7 +4554,7 @@ unsafe fn php_zlib_output_handler_ex(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_zlib_output_handler(
+unsafe fn php_zlib_output_handler(
     mut handler_context: *mut *mut ::core::ffi::c_void,
     mut output_context: *mut php_output_context,
 ) -> zend_result {
@@ -4647,12 +4647,12 @@ unsafe fn php_zlib_output_handler_context_init() -> *mut php_zlib_context {
         ::core::mem::size_of::<php_zlib_context>() as size_t,
     ) as *mut php_zlib_context;
     (*ctx).Z.zalloc = Some(
-        php_zlib_alloc,
+        php_zend_helpers::transmute_const(php_zlib_alloc as *const ()),
     );
-    (*ctx).Z.zfree = Some(php_zlib_free);
+    (*ctx).Z.zfree = Some(php_zend_helpers::transmute_const(php_zlib_free as *const ()));
     return ctx;
 }
-unsafe extern "C" fn php_zlib_output_handler_context_dtor(
+unsafe fn php_zlib_output_handler_context_dtor(
     mut opaq: *mut ::core::ffi::c_void,
 ) {
     let mut ctx: *mut php_zlib_context = opaq as *mut php_zlib_context;
@@ -4678,7 +4678,7 @@ unsafe extern "C" fn php_zlib_output_handler_init(
         }) as zend_long;
     }
     zlib_globals.handler_registered = true;
-    h = php_output_handler_create_internal(
+    h = php_zend_helpers::transmute_const::<_, *mut php_output_handler>(php_output_handler_create_internal(
         handler_name,
         handler_name_len,
         Some(
@@ -4687,13 +4687,13 @@ unsafe extern "C" fn php_zlib_output_handler_init(
         ),
         chunk_size,
         flags,
-    );
+    ));
     if php_zend_type_core::ptr_is_present(h.is_null()) {
         php_output_handler_set_context(
-            h,
+            php_zend_helpers::transmute_const(h as *const ()),
             php_zlib_output_handler_context_init() as *mut ::core::ffi::c_void,
             Some(
-                php_zlib_output_handler_context_dtor
+                php_zend_helpers::transmute_const(php_zlib_output_handler_context_dtor as *const ())
                    ,
             ),
         );
@@ -4736,7 +4736,7 @@ unsafe fn php_zlib_output_compression_start() {
                     php_zend_type_core::ptr_is_present(h.is_null())
                 }
                 && SUCCESS as ::core::ffi::c_int
-                    == php_output_handler_start(h) as ::core::ffi::c_int
+                    == php_output_handler_start(php_zend_helpers::transmute_const(h as *const ())) as ::core::ffi::c_int
             {
                 if php_zend_type_core::ptr_is_present(zlib_globals.output_handler.is_null())
                     && php_zend_type_core::value_is_nonzero(*zlib_globals.output_handler as ::core::ffi::c_int)
@@ -4791,8 +4791,8 @@ unsafe fn php_zlib_encode(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<z_stream>() as size_t,
     );
-    Z.zalloc = Some(php_zlib_alloc);
-    Z.zfree = Some(php_zlib_free);
+    Z.zalloc = Some(php_zend_helpers::transmute_const(php_zlib_alloc as *const ()));
+    Z.zfree = Some(php_zend_helpers::transmute_const(php_zlib_free as *const ()));
     status = deflateInit2_(
         &raw mut Z,
         level,
@@ -4953,8 +4953,8 @@ unsafe fn php_zlib_decode(
             // Keep compression-state allocation and output buffers on the
             // Zend heap, so memory_limit still accounts for both.
             let mut storage = MaybeUninit::new(RustStream {
-                zalloc: Some(php_zlib_alloc),
-                zfree: Some(php_zlib_free),
+                zalloc: Some(php_zend_helpers::transmute_const(php_zlib_alloc as *const ())),
+                zfree: Some(php_zend_helpers::transmute_const(php_zlib_free as *const ())),
                 ..RustStream::default()
             });
             let stream = storage.assume_init_mut();
@@ -14357,9 +14357,9 @@ pub unsafe fn zif_inflate_init(
     ctx = inflate_context_from_obj((*return_value).value.obj as *mut zend_object);
     let stream = (*ctx).stream.as_mut_ptr();
     (*stream).zalloc = Some(
-        php_zlib_alloc,
+        php_zend_helpers::transmute_const(php_zlib_alloc as *const ()),
     );
-    (*stream).zfree = Some(php_zlib_free);
+    (*stream).zfree = Some(php_zend_helpers::transmute_const(php_zlib_free as *const ()));
     (*ctx).inflateDict = dict;
     (*ctx).inflateDictlen = dictlen;
     (*ctx).status = Z_OK;
@@ -14786,9 +14786,9 @@ pub unsafe fn zif_deflate_init(
     object_init_ex(return_value, deflate_context_ce);
     ctx = deflate_context_from_obj((*return_value).value.obj as *mut zend_object);
     (*ctx).Z.zalloc = Some(
-        php_zlib_alloc,
+        php_zend_helpers::transmute_const(php_zlib_alloc as *const ()),
     );
-    (*ctx).Z.zfree = Some(php_zlib_free);
+    (*ctx).Z.zfree = Some(php_zend_helpers::transmute_const(php_zlib_free as *const ()));
     if php_zend_type_core::value_is_negative(encoding) {
         encoding += 15 as zend_long - window;
     } else {
@@ -15102,7 +15102,7 @@ pub unsafe fn zm_startup_zlib(
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         Some(
-            php_zlib_output_handler_init
+            php_zend_helpers::transmute_const(php_zlib_output_handler_init as *const ())
                ,
         ),
     );

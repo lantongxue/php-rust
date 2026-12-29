@@ -139,7 +139,7 @@ extern "C" {
     fn make_fcontext(
         sp: *mut ::core::ffi::c_void,
         size: size_t,
-        fn_0: php_zend_layout::OptExternFn1<boost_context_data, ()>,
+        fn_0: php_zend_layout::OptRustFn1<boost_context_data, ()>,
     ) -> *mut ::core::ffi::c_void;
     fn jump_fcontext(
         to: *mut ::core::ffi::c_void,
@@ -875,7 +875,7 @@ pub unsafe extern "C" fn zend_fiber_init_context(
         (*(*context).stack).size,
         ::core::mem::transmute::<
             Option<unsafe extern "C" fn(boost_context_data) -> !>,
-            php_zend_layout::OptExternFn1<boost_context_data, ()>,
+            php_zend_layout::OptRustFn1<boost_context_data, ()>,
         >(Some(
             zend_fiber_trampoline,
         )),

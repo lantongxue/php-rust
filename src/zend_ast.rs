@@ -1835,12 +1835,12 @@ pub unsafe fn zend_ast_evaluate_inner(
                     == ZEND_AST_GREATER as ::core::ffi::c_int
                 {
                     Some(
-                        is_smaller_function
+                        php_zend_helpers::transmute_const(is_smaller_function as *const ())
                            ,
                     )
                 } else {
                     Some(
-                        is_smaller_or_equal_function
+                        php_zend_helpers::transmute_const(is_smaller_or_equal_function as *const ())
                            ,
                     )
                 };
@@ -3534,7 +3534,7 @@ pub unsafe extern "C" fn zend_ast_destroy(mut ast: *mut zend_ast) {
         }
     }
 }
-pub unsafe extern "C" fn zend_ast_ref_destroy(mut ast: *mut zend_ast_ref) {
+pub unsafe fn zend_ast_ref_destroy(mut ast: *mut zend_ast_ref) {
     zend_ast_destroy(
         (ast as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<zend_ast_ref>() as usize as isize)

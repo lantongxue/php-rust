@@ -62,7 +62,7 @@ extern "C" {
     fn _zend_hash_init(
         ht: *mut bf::HashTable,
         nSize: u32,
-        pDestructor: php_zend_layout::OptExternFn1<*mut bf::zval, ()>,
+        pDestructor: php_zend_layout::OptRustFn1<*mut bf::zval, ()>,
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut bf::HashTable);
@@ -336,10 +336,10 @@ fn output_write(bytes: &[u8]) {
 #[repr(C)]
 pub struct CliShellCallbacks {
     pub cli_shell_write:
-        php_zend_layout::OptExternFn2<*const c_char, usize, usize>,
+        php_zend_layout::OptRustFn2<*const c_char, usize, usize>,
     pub cli_shell_ub_write:
-        php_zend_layout::OptExternFn2<*const c_char, usize, usize>,
-    pub cli_shell_run: php_zend_layout::OptExternFn0<::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*const c_char, usize, usize>,
+    pub cli_shell_run: php_zend_layout::OptRustFn0<::core::ffi::c_int>,
 }
 
 pub static mut CLI_SHELL_CALLBACKS: CliShellCallbacks = CliShellCallbacks {
@@ -2318,7 +2318,7 @@ pub unsafe fn request_startup() {
     ) -> *mut z::zval {
         std::mem::transmute(ini::cfg_get_entry_ex(std::mem::transmute(name)))
     }
-    z::zend_get_configuration_directive_p = Some(get_configuration_directive_for_zend);
+    z::zend_get_configuration_directive_p = Some(php_zend_helpers::transmute_const(get_configuration_directive_for_zend as *const ()));
     // Round 27 (moved up from below, where round 25 put it):
     // `zend_startup` (Zend/zend.c:974) sets `zend_getenv` from the
     // utility table (`zuf.getenv_function = sapi_getenv`,

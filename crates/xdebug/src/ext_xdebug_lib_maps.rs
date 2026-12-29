@@ -17,7 +17,7 @@ extern "C" {
     fn xdebug_hash_apply(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
+        cb: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
     );
     static mut xdebug_globals: zend_xdebug_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -31,7 +31,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
+        _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
@@ -467,7 +467,7 @@ unsafe fn scan_directory(mut dir: *const ::core::ffi::c_char) {
     php_globfree(&raw mut globbuf);
     free(scan_dir as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn dump_rule_info(
+unsafe fn dump_rule_info(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
 ) {

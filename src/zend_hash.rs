@@ -314,7 +314,7 @@ pub const HASH_KEY_IS_LONG: zend_hash_key_type = 2;
 pub const HASH_KEY_IS_STRING: zend_hash_key_type = 1;
 pub type _zend_hash_key = php_zend_layout::ZendHashKey<zend_string>;
 pub type zend_hash_key = _zend_hash_key;
-pub type merge_checker_func_t = php_zend_layout::OptExternFn4<*mut HashTable, *mut zval, *mut zend_hash_key, *mut ::core::ffi::c_void, bool>;
+pub type merge_checker_func_t = php_zend_layout::OptRustFn4<*mut HashTable, *mut zval, *mut zend_hash_key, *mut ::core::ffi::c_void, bool>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zend_array, HashTable, _zend_execute_data, zend_class_entry, zend_object, zend_op, _zend_module_entry, zend_ini_entry, zend_string, zend_error_info, zend_fiber_context, zend_fiber, zend_function, zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
@@ -361,7 +361,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
+pub unsafe fn zval_get_type(mut pz: *const zval) -> uint8_t {
     return (*pz).u1.v.type_0;
 }
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
@@ -806,7 +806,7 @@ pub unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool
     return zend_string_falloc(len, persistent, false_0 != 0);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_init(
+pub unsafe fn zend_string_init(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut persistent: bool,
@@ -8028,7 +8028,7 @@ pub unsafe fn zend_hash_destroy(mut ht: *mut HashTable) {
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
+pub unsafe fn zend_array_destroy(mut ht: *mut HashTable) {
     let mut current_block: u64;
     let mut _p: *mut zend_refcounted = ht as *mut zend_refcounted;
     if crate::zend_type_core::flags_any_set((*_p).gc.u.type_info, GC_INFO_MASK as uint32_t) {
@@ -11240,7 +11240,7 @@ pub unsafe extern "C" fn zend_hash_bucket_swap(mut p: *mut Bucket, mut q: *mut B
     (*q).h = h;
     (*q).key = key as *mut zend_string;
 }
-pub unsafe extern "C" fn zend_hash_bucket_renum_swap(mut p: *mut Bucket, mut q: *mut Bucket) {
+pub unsafe fn zend_hash_bucket_renum_swap(mut p: *mut Bucket, mut q: *mut Bucket) {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -11250,7 +11250,7 @@ pub unsafe extern "C" fn zend_hash_bucket_renum_swap(mut p: *mut Bucket, mut q: 
     (*p).val = (*q).val;
     (*q).val = val as zval;
 }
-pub unsafe extern "C" fn zend_hash_bucket_packed_swap(mut p: *mut Bucket, mut q: *mut Bucket) {
+pub unsafe fn zend_hash_bucket_packed_swap(mut p: *mut Bucket, mut q: *mut Bucket) {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -11356,7 +11356,7 @@ pub unsafe fn zend_hash_sort_internal(
         ::core::mem::size_of::<Bucket>() as size_t,
         ::core::mem::transmute::<bucket_compare_func_t, compare_func_t>(compar),
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
+            php_zend_layout::OptRustFn2<*mut Bucket, *mut Bucket, ()>,
             swap_func_t,
         >(if crate::zend_type_core::value_is_nonzero(renumber as ::core::ffi::c_int) {
             Some(

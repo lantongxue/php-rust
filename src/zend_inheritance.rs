@@ -1047,9 +1047,9 @@ unsafe extern "C" fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mu
 use php_zend_helpers::zend_arena_alloc;
 
 #[no_mangle]
-pub static mut zend_inheritance_cache_get: php_zend_layout::OptExternFn3<*mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut zend_class_entry> = None;
+pub static mut zend_inheritance_cache_get: php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut zend_class_entry> = None;
 #[no_mangle]
-pub static mut zend_inheritance_cache_add: php_zend_layout::OptExternFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry> = None;
+pub static mut zend_inheritance_cache_add: php_zend_layout::OptRustFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry> = None;
 unsafe fn zend_type_list_copy_ctor(
     parent_type: *mut zend_type,
     mut use_arena: bool,

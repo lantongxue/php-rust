@@ -3057,7 +3057,7 @@ unsafe fn add_function_array(
     zend_hash_merge(
         (*result).value.arr as *mut HashTable,
         (*op2).value.arr,
-        Some(zval_add_ref),
+        Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())),
         false,
     );
 }
@@ -3191,7 +3191,7 @@ unsafe fn add_function_slow(
     return FAILURE;
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_function(
+pub unsafe fn add_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3330,7 +3330,7 @@ unsafe fn sub_function_slow(
     return FAILURE;
 }
 #[no_mangle]
-pub unsafe extern "C" fn sub_function(
+pub unsafe fn sub_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3479,7 +3479,7 @@ unsafe fn mul_function_slow(
     return FAILURE;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mul_function(
+pub unsafe fn mul_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3568,7 +3568,7 @@ unsafe extern "C" fn pow_function_base(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn pow_function(
+pub unsafe fn pow_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3721,7 +3721,7 @@ unsafe extern "C" fn div_function_base(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn div_function(
+pub unsafe fn div_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3862,7 +3862,7 @@ pub unsafe extern "C" fn div_function(
     return FAILURE;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mod_function(
+pub unsafe fn mod_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -4001,7 +4001,7 @@ pub unsafe extern "C" fn mod_function(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn boolean_xor_function(
+pub unsafe fn boolean_xor_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -4076,7 +4076,7 @@ pub unsafe extern "C" fn boolean_xor_function(
         crate::zend_type_core::xor_result_type(vals[0], vals[1]) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn boolean_not_function(
+pub unsafe fn boolean_not_function(
     mut result: *mut zval,
     mut op1: *mut zval,
 ) -> zend_result {
@@ -4129,7 +4129,7 @@ pub unsafe extern "C" fn boolean_not_function(
         }
     }
 }
-pub unsafe extern "C" fn bitwise_not_function(
+pub unsafe fn bitwise_not_function(
     mut result: *mut zval,
     mut op1: *mut zval,
 ) -> zend_result {
@@ -4230,7 +4230,7 @@ pub unsafe extern "C" fn bitwise_not_function(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn bitwise_or_function(
+pub unsafe fn bitwise_or_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -4408,7 +4408,7 @@ pub unsafe extern "C" fn bitwise_or_function(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn bitwise_and_function(
+pub unsafe fn bitwise_and_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -4586,7 +4586,7 @@ pub unsafe extern "C" fn bitwise_and_function(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn bitwise_xor_function(
+pub unsafe fn bitwise_xor_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -4764,7 +4764,7 @@ pub unsafe extern "C" fn bitwise_xor_function(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn shift_left_function(
+pub unsafe fn shift_left_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -4908,7 +4908,7 @@ pub unsafe extern "C" fn shift_left_function(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn shift_right_function(
+pub unsafe fn shift_right_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -5054,7 +5054,7 @@ pub unsafe extern "C" fn shift_right_function(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn concat_function(
+pub unsafe fn concat_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -5547,7 +5547,7 @@ pub unsafe extern "C" fn numeric_compare_function(
     return crate::zend_numeric_string_core::numeric_compare(d1, d2);
 }
 #[no_mangle]
-pub unsafe extern "C" fn compare_function(
+pub unsafe fn compare_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -5913,7 +5913,7 @@ pub unsafe extern "C" fn zend_is_identical(
         }
     }
 }
-pub unsafe extern "C" fn is_identical_function(
+pub unsafe fn is_identical_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -5923,7 +5923,7 @@ pub unsafe extern "C" fn is_identical_function(
     ) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn is_not_identical_function(
+pub unsafe fn is_not_identical_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -5933,7 +5933,7 @@ pub unsafe extern "C" fn is_not_identical_function(
     ) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn is_equal_function(
+pub unsafe fn is_equal_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -5943,7 +5943,7 @@ pub unsafe extern "C" fn is_equal_function(
     ) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn is_not_equal_function(
+pub unsafe fn is_not_equal_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,

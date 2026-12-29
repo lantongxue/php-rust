@@ -66,7 +66,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
-    static mut zend_ticks_function: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>;
+    static mut zend_ticks_function: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
     fn zend_observer_fcall_begin(execute_data: *mut zend_execute_data);
     fn zend_generator_yield_from(generator: *mut zend_generator, from: *mut zend_generator);
     fn zend_generator_close(generator: *mut zend_generator, finished_execution: bool);
@@ -139,9 +139,9 @@ extern "C" {
         ...
     ) -> *mut zend_string;
     static mut zend_write: zend_write_func_t;
-    static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_resolve_path:
-        php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>;
+        php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
@@ -163,8 +163,8 @@ extern "C" {
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
-    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut zend_compile_string: php_zend_layout::OptExternFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
+    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
+    static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_bind_class_in_slot(
         class_table_slot: *mut zval,
         lcname: *mut zval,
@@ -404,9 +404,9 @@ extern "C" {
     fn zendi_smart_streq(s1: *mut zend_string, s2: *mut zend_string) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:
-        php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
+        php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn zend_lookup_class_ex(
         name: *mut zend_string,
         lcname: *mut zend_string,
@@ -872,12 +872,12 @@ pub type _zend_strtod_state = php_zend_layout::ZendStrtodState<zend_strtod_bigin
 pub type zend_strtod_state = _zend_strtod_state;
 pub type zend_vm_opcode_handler_func_t =
     php_zend_layout::OptRustFn2<*mut _zend_execute_data, *const _zend_op, *const _zend_op>;
-pub type zend_frameless_function_0 = php_zend_layout::OptExternFn1<*mut zval, ()>;
-pub type zend_frameless_function_1 = php_zend_layout::OptExternFn2<*mut zval, *mut zval, ()>;
+pub type zend_frameless_function_0 = php_zend_layout::OptRustFn1<*mut zval, ()>;
+pub type zend_frameless_function_1 = php_zend_layout::OptRustFn2<*mut zval, *mut zval, ()>;
 pub type zend_frameless_function_2 =
-    php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, ()>;
+    php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, ()>;
 pub type zend_frameless_function_3 =
-    php_zend_layout::OptExternFn4<*mut zval, *mut zval, *mut zval, *mut zval, ()>;
+    php_zend_layout::OptRustFn4<*mut zval, *mut zval, *mut zval, *mut zval, ()>;
 pub type zend_jmp_fl_result = ::core::ffi::c_uint;
 pub const ZEND_JMP_FL_HIT: zend_jmp_fl_result = 2;
 pub const ZEND_JMP_FL_MISS: zend_jmp_fl_result = 1;
@@ -977,9 +977,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -12137,7 +12137,7 @@ pub unsafe extern "C" fn zend_free_extra_named_params(mut extra_named_params: *m
     zend_array_release(extra_named_params as *mut zend_array);
 }
 #[no_mangle]
-pub static mut zend_touch_vm_stack_data: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()> = None;
+pub static mut zend_touch_vm_stack_data: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()> = None;
 #[no_mangle]
 pub unsafe fn zend_set_user_opcode_handler(
     mut opcode: zend_uchar,
@@ -15046,7 +15046,7 @@ unsafe fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
                     execute_data,
                 );
                 if (zend_execute_ex
-                    == Some(execute_ex))
+                    == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
                 {
                     opline = (*execute_data).opline as *const zend_op;
                     return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
@@ -15204,7 +15204,7 @@ unsafe fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
                     execute_data,
                 );
                 if (zend_execute_ex
-                    == Some(execute_ex))
+                    == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
                 {
                     opline = (*execute_data).opline as *const zend_op;
                     return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
@@ -15364,7 +15364,7 @@ unsafe fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
                     execute_data,
                 );
                 if (zend_execute_ex
-                    == Some(execute_ex))
+                    == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
                 {
                     opline = (*execute_data).opline as *const zend_op;
                     (*execute_data).opline = opline as *const zend_op;
@@ -15652,7 +15652,7 @@ unsafe fn ZEND_GENERATOR_CREATE_SPEC_HANDLER(
         if crate::zend_type_core::call_info_type_is_object(call_info, Z_TYPE_MASK as uint32_t)
             && (crate::zend_type_core::call_info_bit_clear(call_info, (ZEND_CALL_CLOSURE | ZEND_CALL_RELEASE_THIS) as uint32_t)
                 || (zend_execute_ex
-                    != Some(execute_ex)))
+                    != Some(php_zend_helpers::transmute_const(execute_ex as *const ()))))
         {
             call_info |= ((1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int) as uint32_t;
             zval_addref_p(&raw mut (*gen_execute_data).This);
@@ -19159,7 +19159,7 @@ unsafe fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
             zend_hash_copy(
                 (*call_args).value.arr as *mut HashTable,
                 (*call).extra_named_params,
-                Some(zval_add_ref),
+                Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())),
             );
         }
     }
@@ -19196,7 +19196,7 @@ unsafe fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
             execute_data,
         );
         if (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
         {
             opline = (*execute_data).opline as *const zend_op;
             return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
@@ -19386,7 +19386,7 @@ unsafe fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
             zend_hash_copy(
                 (*call_args).value.arr as *mut HashTable,
                 (*call).extra_named_params,
-                Some(zval_add_ref),
+                Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())),
             );
         }
     }
@@ -19423,7 +19423,7 @@ unsafe fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
             execute_data,
         );
         if (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
         {
             opline = (*execute_data).opline as *const zend_op;
             (*execute_data).opline = opline as *const zend_op;
@@ -23595,7 +23595,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
         .op1_type as ::core::ffi::c_int
             == IS_CONST
         && (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
     {
         if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
             let mut op: *const zend_op = (*new_op_array).opcodes as *const zend_op;
@@ -23715,7 +23715,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
         (*call).prev_execute_data = execute_data as *mut zend_execute_data;
         i_init_code_execute_data(call, new_op_array, return_value);
         if (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
         {
             execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
             opline = (*execute_data).opline as *const zend_op;
@@ -23966,7 +23966,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
         .op1_type as ::core::ffi::c_int
             == IS_CONST
         && (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
     {
         if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
             let mut op: *const zend_op = (*new_op_array).opcodes as *const zend_op;
@@ -24087,7 +24087,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
         i_init_code_execute_data(call, new_op_array, return_value);
         zend_observer_fcall_begin_specialized(call, crate::zend_type_core::c_bool_is_true(false_0));
         if (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
         {
             if crate::zend_type_core::operand_is_tmp_or_var((*opline).op1_type as ::core::ffi::c_int) {
                 zval_ptr_dtor_nogc(
@@ -48614,7 +48614,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
         .op1_type as ::core::ffi::c_int
             == IS_CONST
         && (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
     {
         if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
             let mut op: *const zend_op = (*new_op_array).opcodes as *const zend_op;
@@ -48734,7 +48734,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
         (*call).prev_execute_data = execute_data as *mut zend_execute_data;
         i_init_code_execute_data(call, new_op_array, return_value);
         if (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
         {
             zval_ptr_dtor_nogc(
                 (execute_data as *mut ::core::ffi::c_char)
@@ -122812,7 +122812,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
         .op1_type as ::core::ffi::c_int
             == IS_CONST
         && (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
     {
         if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
             let mut op: *const zend_op = (*new_op_array).opcodes as *const zend_op;
@@ -122932,7 +122932,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
         (*call).prev_execute_data = execute_data as *mut zend_execute_data;
         i_init_code_execute_data(call, new_op_array, return_value);
         if (zend_execute_ex
-            == Some(execute_ex))
+            == Some(php_zend_helpers::transmute_const(execute_ex as *const ())))
         {
             execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
             opline = (*execute_data).opline as *const zend_op;
@@ -162507,7 +162507,7 @@ pub unsafe extern "C" fn zend_execute(
     zend_execute_ex.expect("non-null function pointer")(execute_data as *mut zend_execute_data);
     zend_vm_stack_free_call_frame(execute_data as *mut zend_execute_data);
 }
-pub unsafe extern "C" fn zend_vm_init() {
+pub unsafe fn zend_vm_init() {
     static mut funcs: [zend_vm_opcode_handler_func_t; 3494] = {
         [
             Some(
@@ -177440,7 +177440,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
     (*op).handler = *zend_opcode_handlers.offset(zend_vm_get_opcode_handler_idx(spec, op) as isize);
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_vm_call_opcode_handler(
+pub unsafe fn zend_vm_call_opcode_handler(
     mut ex: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     // opline->handler is a HYBRID trampoline (r14/r15 in

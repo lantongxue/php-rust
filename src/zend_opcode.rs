@@ -380,9 +380,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -2179,7 +2179,7 @@ unsafe fn cmp_live_range(
 ) -> ::core::ffi::c_int {
     return (*a).start.wrapping_sub((*b).start) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn swap_live_range(mut a: *mut zend_live_range, mut b: *mut zend_live_range) {
+unsafe fn swap_live_range(mut a: *mut zend_live_range, mut b: *mut zend_live_range) {
     let mut tmp: uint32_t = 0;
     tmp = (*a).var;
     (*a).var = (*b).var;
@@ -2537,7 +2537,7 @@ unsafe fn zend_calc_live_ranges(
                            ,
                     )),
                     ::core::mem::transmute::<
-                        php_zend_layout::OptExternFn2<*mut zend_live_range, *mut zend_live_range, ()>,
+                        php_zend_layout::OptRustFn2<*mut zend_live_range, *mut zend_live_range, ()>,
                         swap_func_t,
                     >(Some(
                         swap_live_range
@@ -2872,7 +2872,7 @@ pub unsafe fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
     match opcode {
         ZEND_BW_NOT => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn2<*mut zval, *mut zval, zend_result>,
                 unary_op_type,
             >(Some(
                 bitwise_not_function,
@@ -2880,7 +2880,7 @@ pub unsafe fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
         }
         ZEND_BOOL_NOT => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn2<*mut zval, *mut zval, zend_result>,
                 unary_op_type,
             >(Some(
                 boolean_not_function,
@@ -2977,7 +2977,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
         }
         ZEND_IS_IDENTICAL | ZEND_CASE_STRICT => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
                 is_identical_function
@@ -2986,7 +2986,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
         }
         ZEND_IS_NOT_IDENTICAL => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
                 is_not_identical_function
@@ -2995,7 +2995,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
         }
         ZEND_IS_EQUAL | ZEND_CASE => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
                 is_equal_function
@@ -3004,7 +3004,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
         }
         ZEND_IS_NOT_EQUAL => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
                 is_not_equal_function
@@ -3016,7 +3016,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                is_smaller_function
+                php_zend_helpers::transmute_const(is_smaller_function as *const ())
                    ,
             ));
         }
@@ -3025,7 +3025,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                is_smaller_or_equal_function
+                php_zend_helpers::transmute_const(is_smaller_or_equal_function as *const ())
                    ,
             ));
         }
@@ -3067,7 +3067,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
         }
         ZEND_BOOL_XOR => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
                 boolean_xor_function

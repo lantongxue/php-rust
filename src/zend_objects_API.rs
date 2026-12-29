@@ -667,7 +667,7 @@ pub unsafe extern "C" fn zend_objects_store_put(mut object: *mut zend_object) {
     *fresh1 = object;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_objects_store_del(mut object: *mut zend_object) {
+pub unsafe fn zend_objects_store_del(mut object: *mut zend_object) {
     if (crate::zend_type_core::value_is_one(zval_gc_type((*object).gc.u.type_info) as ::core::ffi::c_int))
     {
         return;

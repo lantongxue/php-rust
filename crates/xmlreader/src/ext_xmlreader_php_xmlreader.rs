@@ -84,7 +84,7 @@ extern "C" {
         method_name: *mut zend_string,
         key: *const zval,
     ) -> *mut zend_function;
-    static mut zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result>;
+    static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,
@@ -837,10 +837,10 @@ pub struct _xmlreader_prop_handler {
     pub read_char_func: xmlreader_read_const_char_t,
     pub type_0: ::core::ffi::c_int,
 }
-pub type xmlreader_read_const_char_t = php_zend_layout::OptExternFn1<xmlTextReaderPtr, *const ::core::ffi::c_uchar>;
+pub type xmlreader_read_const_char_t = php_zend_layout::OptRustFn1<xmlTextReaderPtr, *const ::core::ffi::c_uchar>;
 pub type xmlTextReaderPtr = *mut xmlTextReader;
 pub type xmlTextReader = _xmlTextReader;
-pub type xmlreader_read_int_t = php_zend_layout::OptExternFn1<xmlTextReaderPtr, ::core::ffi::c_int>;
+pub type xmlreader_read_int_t = php_zend_layout::OptRustFn1<xmlTextReaderPtr, ::core::ffi::c_int>;
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type xmlreader_object = _xmlreader_object;
 #[derive(Copy, Clone)]
@@ -991,8 +991,8 @@ pub type xmlRelaxNGParserCtxt = _xmlRelaxNGParserCtxt;
 pub type xmlURI = _xmlURI;
 pub type _xmlURI = php_zend_layout::Xmluri;
 pub type xmlURIPtr = *mut xmlURI;
-pub type xmlreader_read_char_t = php_zend_layout::OptExternFn1<xmlTextReaderPtr, *mut ::core::ffi::c_uchar>;
-pub type xmlreader_read_one_char_t = php_zend_layout::OptExternFn2<xmlTextReaderPtr, *const ::core::ffi::c_uchar, *mut ::core::ffi::c_uchar>;
+pub type xmlreader_read_char_t = php_zend_layout::OptRustFn1<xmlTextReaderPtr, *mut ::core::ffi::c_uchar>;
+pub type xmlreader_read_one_char_t = php_zend_layout::OptRustFn2<xmlTextReaderPtr, *const ::core::ffi::c_uchar, *mut ::core::ffi::c_uchar>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
@@ -1945,7 +1945,7 @@ pub unsafe fn zim_XMLReader_getAttribute(
         execute_data,
         return_value,
         Some(
-            xmlTextReaderGetAttribute
+            php_zend_helpers::transmute_const(xmlTextReaderGetAttribute as *const ())
                ,
         ),
     );
@@ -2079,7 +2079,7 @@ pub unsafe fn zim_XMLReader_isValid(
         execute_data,
         return_value,
         Some(
-            xmlTextReaderIsValid
+            php_zend_helpers::transmute_const(xmlTextReaderIsValid as *const ())
                ,
         ),
     );
@@ -2092,7 +2092,7 @@ pub unsafe fn zim_XMLReader_lookupNamespace(
         execute_data,
         return_value,
         Some(
-            xmlTextReaderLookupNamespace
+            php_zend_helpers::transmute_const(xmlTextReaderLookupNamespace as *const ())
                ,
         ),
     );
@@ -2219,7 +2219,7 @@ pub unsafe fn zim_XMLReader_moveToElement(
         execute_data,
         return_value,
         Some(
-            xmlTextReaderMoveToElement
+            php_zend_helpers::transmute_const(xmlTextReaderMoveToElement as *const ())
                ,
         ),
     );
@@ -2232,7 +2232,7 @@ pub unsafe fn zim_XMLReader_moveToFirstAttribute(
         execute_data,
         return_value,
         Some(
-            xmlTextReaderMoveToFirstAttribute
+            php_zend_helpers::transmute_const(xmlTextReaderMoveToFirstAttribute as *const ())
                ,
         ),
     );
@@ -2245,7 +2245,7 @@ pub unsafe fn zim_XMLReader_moveToNextAttribute(
         execute_data,
         return_value,
         Some(
-            xmlTextReaderMoveToNextAttribute
+            php_zend_helpers::transmute_const(xmlTextReaderMoveToNextAttribute as *const ())
                ,
         ),
     );
@@ -2788,7 +2788,7 @@ pub unsafe fn zim_XMLReader_readInnerXml(
         execute_data,
         return_value,
         Some(
-            xmlTextReaderReadInnerXml
+            php_zend_helpers::transmute_const(xmlTextReaderReadInnerXml as *const ())
                ,
         ),
     );
@@ -2801,7 +2801,7 @@ pub unsafe fn zim_XMLReader_readOuterXml(
         execute_data,
         return_value,
         Some(
-            xmlTextReaderReadOuterXml
+            php_zend_helpers::transmute_const(xmlTextReaderReadOuterXml as *const ())
                ,
         ),
     );
@@ -2814,7 +2814,7 @@ pub unsafe fn zim_XMLReader_readString(
         execute_data,
         return_value,
         Some(
-            xmlTextReaderReadString
+            php_zend_helpers::transmute_const(xmlTextReaderReadString as *const ())
                ,
         ),
     );
@@ -3234,8 +3234,8 @@ pub unsafe fn zim_XMLReader_expand(
         return;
     };
 }
-static mut prev_zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result> = None;
-pub unsafe extern "C" fn xmlreader_fixup_temporaries() -> zend_result {
+static mut prev_zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
+pub unsafe fn xmlreader_fixup_temporaries() -> zend_result {
     if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
         xmlreader_open_fn.T = xmlreader_open_fn.T.wrapping_add(1);
         xmlreader_xml_fn.T = xmlreader_xml_fn.T.wrapping_add(1);
@@ -3342,7 +3342,7 @@ pub unsafe fn zm_startup_xmlreader(
     static mut hnd: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
-                xmlTextReaderAttributeCount
+                php_zend_helpers::transmute_const(xmlTextReaderAttributeCount as *const ())
                    ,
             ),
             read_char_func: None,
@@ -3360,7 +3360,7 @@ pub unsafe fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
-                xmlTextReaderConstBaseUri
+                php_zend_helpers::transmute_const(xmlTextReaderConstBaseUri as *const ())
                    ,
             ),
             type_0: 6 as ::core::ffi::c_int,
@@ -3376,7 +3376,7 @@ pub unsafe fn zm_startup_xmlreader(
     static mut hnd_1: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
-                xmlTextReaderDepth
+                php_zend_helpers::transmute_const(xmlTextReaderDepth as *const ())
                    ,
             ),
             read_char_func: None,
@@ -3393,7 +3393,7 @@ pub unsafe fn zm_startup_xmlreader(
     static mut hnd_2: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
-                xmlTextReaderHasAttributes
+                php_zend_helpers::transmute_const(xmlTextReaderHasAttributes as *const ())
                    ,
             ),
             read_char_func: None,
@@ -3410,7 +3410,7 @@ pub unsafe fn zm_startup_xmlreader(
     static mut hnd_3: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
-                xmlTextReaderHasValue
+                php_zend_helpers::transmute_const(xmlTextReaderHasValue as *const ())
                    ,
             ),
             read_char_func: None,
@@ -3427,7 +3427,7 @@ pub unsafe fn zm_startup_xmlreader(
     static mut hnd_4: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
-                xmlTextReaderIsDefault
+                php_zend_helpers::transmute_const(xmlTextReaderIsDefault as *const ())
                    ,
             ),
             read_char_func: None,
@@ -3444,7 +3444,7 @@ pub unsafe fn zm_startup_xmlreader(
     static mut hnd_5: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
-                xmlTextReaderIsEmptyElement
+                php_zend_helpers::transmute_const(xmlTextReaderIsEmptyElement as *const ())
                    ,
             ),
             read_char_func: None,
@@ -3462,7 +3462,7 @@ pub unsafe fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
-                xmlTextReaderConstLocalName
+                php_zend_helpers::transmute_const(xmlTextReaderConstLocalName as *const ())
                    ,
             ),
             type_0: 6 as ::core::ffi::c_int,
@@ -3479,7 +3479,7 @@ pub unsafe fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
-                xmlTextReaderConstName
+                php_zend_helpers::transmute_const(xmlTextReaderConstName as *const ())
                    ,
             ),
             type_0: 6 as ::core::ffi::c_int,
@@ -3496,7 +3496,7 @@ pub unsafe fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
-                xmlTextReaderConstNamespaceUri
+                php_zend_helpers::transmute_const(xmlTextReaderConstNamespaceUri as *const ())
                    ,
             ),
             type_0: 6 as ::core::ffi::c_int,
@@ -3512,7 +3512,7 @@ pub unsafe fn zm_startup_xmlreader(
     static mut hnd_9: xmlreader_prop_handler = {
         _xmlreader_prop_handler {
             read_int_func: Some(
-                xmlTextReaderNodeType
+                php_zend_helpers::transmute_const(xmlTextReaderNodeType as *const ())
                    ,
             ),
             read_char_func: None,
@@ -3530,7 +3530,7 @@ pub unsafe fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
-                xmlTextReaderConstPrefix
+                php_zend_helpers::transmute_const(xmlTextReaderConstPrefix as *const ())
                    ,
             ),
             type_0: 6 as ::core::ffi::c_int,
@@ -3547,7 +3547,7 @@ pub unsafe fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
-                xmlTextReaderConstValue
+                php_zend_helpers::transmute_const(xmlTextReaderConstValue as *const ())
                    ,
             ),
             type_0: 6 as ::core::ffi::c_int,
@@ -3564,7 +3564,7 @@ pub unsafe fn zm_startup_xmlreader(
         _xmlreader_prop_handler {
             read_int_func: None,
             read_char_func: Some(
-                xmlTextReaderConstXmlLang
+                php_zend_helpers::transmute_const(xmlTextReaderConstXmlLang as *const ())
                    ,
             ),
             type_0: 6 as ::core::ffi::c_int,

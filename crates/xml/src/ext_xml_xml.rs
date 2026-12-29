@@ -667,9 +667,9 @@ pub type xmlChar = ::core::ffi::c_uchar;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct XML_Memory_Handling_Suite {
-    pub malloc_fcn: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
-    pub realloc_fcn: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
-    pub free_fcn: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    pub malloc_fcn: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
+    pub realloc_fcn: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+    pub free_fcn: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
 }
 pub const PHP_XML_OPTION_PARSE_HUGE: php_xml_option = 5;
 pub const PHP_XML_OPTION_SKIP_WHITE: php_xml_option = 4;
@@ -946,8 +946,8 @@ pub type internalSubsetSAXFunc = php_zend_layout::InternalSubsetSAXFunc<xmlChar>
 #[repr(C)]
 pub struct xml_encoding {
     pub name: *mut XML_Char,
-    pub decoding_function: php_zend_layout::OptExternFn1<::core::ffi::c_ushort, ::core::ffi::c_char>,
-    pub encoding_function: php_zend_layout::OptExternFn1<::core::ffi::c_uchar, ::core::ffi::c_ushort>,
+    pub decoding_function: php_zend_layout::OptRustFn1<::core::ffi::c_ushort, ::core::ffi::c_char>,
+    pub encoding_function: php_zend_layout::OptRustFn1<::core::ffi::c_uchar, ::core::ffi::c_ushort>,
 }
 pub const XML_PARSE_HUGE: C2RustUnnamed_15 = 524288;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
@@ -1238,11 +1238,11 @@ static mut xml_encodings: [xml_encoding; 4] = {
             name: b"ISO-8859-1\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut XML_Char,
             decoding_function: Some(
-                xml_decode_iso_8859_1
+                php_zend_helpers::transmute_const(xml_decode_iso_8859_1 as *const ())
                    ,
             ),
             encoding_function: Some(
-                xml_encode_iso_8859_1
+                php_zend_helpers::transmute_const(xml_encode_iso_8859_1 as *const ())
                    ,
             ),
         },
@@ -1250,11 +1250,11 @@ static mut xml_encodings: [xml_encoding; 4] = {
             name: b"US-ASCII\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut XML_Char,
             decoding_function: Some(
-                xml_decode_us_ascii
+                php_zend_helpers::transmute_const(xml_decode_us_ascii as *const ())
                    ,
             ),
             encoding_function: Some(
-                xml_encode_us_ascii
+                php_zend_helpers::transmute_const(xml_encode_us_ascii as *const ())
                    ,
             ),
         },
@@ -1396,16 +1396,16 @@ pub unsafe fn zm_startup_xml(
     );
     register_xml_symbols(module_number);
     php_xml_mem_hdlrs.malloc_fcn = Some(
-        php_xml_malloc_wrapper
+        php_zend_helpers::transmute_const(php_xml_malloc_wrapper as *const ())
            ,
     );
     php_xml_mem_hdlrs.realloc_fcn = Some(
-        php_xml_realloc_wrapper
+        php_zend_helpers::transmute_const(php_xml_realloc_wrapper as *const ())
            ,
     )
        ;
     php_xml_mem_hdlrs.free_fcn = Some(
-        php_xml_free_wrapper,
+        php_zend_helpers::transmute_const(php_xml_free_wrapper as *const ()),
     );
     return SUCCESS;
 }
@@ -1713,7 +1713,7 @@ unsafe fn xml_utf8_decode(
 ) -> *mut zend_string {
     let mut pos: size_t = 0 as size_t;
     let mut c: ::core::ffi::c_uint = 0;
-    let mut decoder: php_zend_layout::OptExternFn1<::core::ffi::c_ushort, ::core::ffi::c_char> = None;
+    let mut decoder: php_zend_layout::OptRustFn1<::core::ffi::c_ushort, ::core::ffi::c_char> = None;
     let mut enc: *const xml_encoding = xml_get_encoding(encoding);
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_present(enc.is_null()) {

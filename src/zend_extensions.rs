@@ -342,9 +342,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -584,7 +584,7 @@ unsafe fn zend_extension_shutdown(mut extension: *mut zend_extension) {
         (*extension).shutdown.expect("non-null function pointer")(extension);
     }
 }
-unsafe extern "C" fn zend_extension_startup(
+unsafe fn zend_extension_startup(
     mut extension: *mut zend_extension,
 ) -> ::core::ffi::c_int {
     if (*extension).startup.is_some() {
@@ -618,8 +618,8 @@ pub unsafe extern "C" fn zend_startup_extensions() {
     zend_llist_apply_with_del(
         &raw mut zend_extensions,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_extension, ::core::ffi::c_int>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn1<*mut zend_extension, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
         >(Some(
             zend_extension_startup
                ,

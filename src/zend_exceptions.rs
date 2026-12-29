@@ -978,7 +978,7 @@ static mut zend_ce_graceful_exit: zend_class_entry = _zend_class_entry {
     },
 };
 #[no_mangle]
-pub static mut zend_throw_exception_hook: php_zend_layout::OptExternFn1<*mut zend_object, ()> =
+pub static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()> =
     None;
 static mut default_exception_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,

@@ -304,7 +304,7 @@ extern "C" {
     ) -> bool;
     fn zval_copy_ctor_func(zvalue: *mut zval);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    static mut gc_collect_cycles: php_zend_layout::OptExternFn0<::core::ffi::c_int>;
+    static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
     fn gc_enabled() -> bool;
     fn zend_gc_get_status(status: *mut zend_gc_status);
     fn instanceof_function_slow(
@@ -789,9 +789,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -4305,7 +4305,7 @@ pub unsafe fn zif_property_exists(
     }
     _property_exists(return_value, object, property);
 }
-pub unsafe extern "C" fn zflf_property_exists_2(
+pub unsafe fn zflf_property_exists_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
@@ -4555,7 +4555,7 @@ pub unsafe fn zif_class_exists(
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).1,
     );
 }
-pub unsafe extern "C" fn zflf_class_exists_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+pub unsafe fn zflf_class_exists_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     let mut current_block: u64;
     let mut name_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -4606,7 +4606,7 @@ pub unsafe extern "C" fn zflf_class_exists_1(mut return_value: *mut zval, mut ar
         zval_ptr_dtor(arg1 as *mut zval);
     }
 }
-pub unsafe extern "C" fn zflf_class_exists_2(
+pub unsafe fn zflf_class_exists_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
@@ -12637,7 +12637,7 @@ static mut frameless_function_infos_property_exists: [zend_frameless_function_in
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, ()>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_property_exists_2
@@ -12655,7 +12655,7 @@ static mut frameless_function_infos_class_exists: [zend_frameless_function_info;
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zval, *mut zval, ()>,
+                php_zend_layout::OptRustFn2<*mut zval, *mut zval, ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_class_exists_1,
@@ -12664,7 +12664,7 @@ static mut frameless_function_infos_class_exists: [zend_frameless_function_info;
         },
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, ()>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_class_exists_2,

@@ -756,7 +756,7 @@ unsafe fn lshift(
     Bfree(b);
     return b1;
 }
-unsafe extern "C" fn cmp(
+unsafe fn cmp(
     mut a: *mut _zend_strtod_bigint,
     mut b: *mut _zend_strtod_bigint,
 ) -> ::core::ffi::c_int {

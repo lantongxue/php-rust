@@ -349,9 +349,9 @@ pub type XML_StartElementHandler = php_zend_layout::XMLStartElementHandler<XML_C
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct XML_Memory_Handling_Suite {
-    pub malloc_fcn: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
-    pub realloc_fcn: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
-    pub free_fcn: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    pub malloc_fcn: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
+    pub realloc_fcn: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+    pub free_fcn: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
 }
 pub type XML_Error = ::core::ffi::c_uint;
 pub const XML_ERROR_CANT_CHANGE_FEATURE_ONCE_PARSING: XML_Error = 26;

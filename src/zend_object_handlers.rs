@@ -218,7 +218,7 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn zend_string_tolower_ex(str: *mut zend_string, persistent: bool) -> *mut zend_string;
     fn zend_compare_symbol_tables(ht1: *mut HashTable, ht2: *mut HashTable) -> ::core::ffi::c_int;
-    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_get_this_object(ex: *mut zend_execute_data) -> *mut zend_object;
     fn zend_readonly_property_modification_error(info: *const zend_property_info);
@@ -2091,7 +2091,7 @@ unsafe fn zend_call_get_hook(
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_std_read_property(
+pub unsafe fn zend_std_read_property(
     mut zobj: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -2286,7 +2286,7 @@ pub unsafe extern "C" fn zend_std_read_property(
             } else {
                 if (crate::zend_type_core::ptr_is_present(cache_slot.is_null())
                     && zend_execute_ex
-                        == Some(execute_ex)
+                        == Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
                     && (*(*ce).default_object_handlers).read_property
                         == Some(
                             php_zend_helpers::transmute_const(zend_std_read_property as *const ())

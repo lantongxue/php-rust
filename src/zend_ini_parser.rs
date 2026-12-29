@@ -36,7 +36,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
-    static mut zend_getenv: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>;
+    static mut zend_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>;
     static mut ini_scanner_globals: zend_ini_scanner_globals;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,

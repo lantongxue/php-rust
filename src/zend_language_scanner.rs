@@ -143,7 +143,7 @@ extern "C" {
     fn zend_begin_record_errors();
     fn zend_emit_recorded_errors();
     fn zend_free_recorded_errors();
-    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
+    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn zend_set_compiled_filename(new_compiled_filename: *mut zend_string) -> *mut zend_string;
     fn init_op_array(
         op_array: *mut zend_op_array,
@@ -256,7 +256,7 @@ extern "C" {
     fn zend_ptr_stack_destroy(stack: *mut zend_ptr_stack);
     fn zend_ptr_stack_clean(
         stack: *mut zend_ptr_stack,
-        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         free_elements: bool,
     );
     fn zend_exception_restore();
@@ -997,7 +997,7 @@ pub unsafe extern "C" fn startup_scanner() {
     zend_ptr_stack_init(&raw mut language_scanner_globals.heredoc_label_stack);
     language_scanner_globals.heredoc_scan_ahead = false;
 }
-unsafe extern "C" fn heredoc_label_dtor(mut heredoc_label: *mut zend_heredoc_label) {
+unsafe fn heredoc_label_dtor(mut heredoc_label: *mut zend_heredoc_label) {
     _efree((*heredoc_label).label as *mut ::core::ffi::c_void);
 }
 pub unsafe fn shutdown_scanner() {
@@ -1014,8 +1014,8 @@ pub unsafe fn shutdown_scanner() {
     zend_ptr_stack_clean(
         &raw mut language_scanner_globals.heredoc_label_stack,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_heredoc_label, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_heredoc_label, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             heredoc_label_dtor,
         )),
@@ -1078,8 +1078,8 @@ pub unsafe extern "C" fn zend_restore_lexical_state(mut lex_state: *mut zend_lex
     zend_ptr_stack_clean(
         &raw mut language_scanner_globals.heredoc_label_stack,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_heredoc_label, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_heredoc_label, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             heredoc_label_dtor,
         )),
@@ -2889,7 +2889,7 @@ unsafe fn strip_multiline_string_indentation(
         }
     };
 }
-unsafe extern "C" fn copy_heredoc_label_stack(mut void_heredoc_label: *mut ::core::ffi::c_void) {
+unsafe fn copy_heredoc_label_stack(mut void_heredoc_label: *mut ::core::ffi::c_void) {
     let mut heredoc_label: *mut zend_heredoc_label = void_heredoc_label as *mut zend_heredoc_label;
     let mut new_heredoc_label: *mut zend_heredoc_label = (if false {
         if ::core::mem::size_of::<zend_heredoc_label>() as usize <= 8 as usize {

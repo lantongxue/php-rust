@@ -444,9 +444,9 @@ extern "C" {
         delayed_early_binding: *mut zval,
     ) -> *mut zend_class_entry;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:
-        php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
+        php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_lookup_class_ex(
         name: *mut zend_string,
@@ -1824,9 +1824,9 @@ unsafe fn zend_alloc_cache_slot() -> uint32_t {
     return zend_alloc_cache_slots(1 as ::core::ffi::c_uint);
 }
 #[no_mangle]
-pub static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
+pub static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
 #[no_mangle]
-pub static mut zend_compile_string: php_zend_layout::OptExternFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array> = None;
+pub static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array> = None;
 #[no_mangle]
 pub static mut compiler_globals: zend_compiler_globals = _zend_compiler_globals {
     loop_var_stack: _zend_stack {
@@ -7985,7 +7985,7 @@ pub unsafe fn zend_get_call_op(
         } else if crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_USER_FUNCTIONS as uint32_t)
         {
             if zend_execute_ex
-                == Some(execute_ex)
+                == Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
             {
                 if (*fbc).common.fn_flags & (ZEND_ACC_DEPRECATED as uint32_t | no_discard) == 0 {
                     return ZEND_DO_UCALL as uint8_t;
@@ -7995,7 +7995,7 @@ pub unsafe fn zend_get_call_op(
             }
         }
     } else if zend_execute_ex
-        == Some(execute_ex)
+        == Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
         && zend_execute_internal.is_none()
         && ((*init_op_0).opcode as ::core::ffi::c_int == ZEND_INIT_FCALL_BY_NAME
             || (*init_op_0).opcode as ::core::ffi::c_int == ZEND_INIT_NS_FCALL_BY_NAME)
@@ -19237,12 +19237,12 @@ unsafe fn zend_ct_eval_greater(
     let mut fn_0: binary_op_type =
         if kind as ::core::ffi::c_int == ZEND_AST_GREATER as ::core::ffi::c_int {
             Some(
-                is_smaller_function
+                php_zend_helpers::transmute_const(is_smaller_function as *const ())
                    ,
             )
         } else {
             Some(
-                is_smaller_or_equal_function
+                php_zend_helpers::transmute_const(is_smaller_or_equal_function as *const ())
                    ,
             )
         };

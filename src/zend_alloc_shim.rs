@@ -1247,7 +1247,7 @@ pub unsafe fn sapi_cli_register_variables(
 // the guard never fires here.
 // ---------------------------------------------------------------------------
 #[no_mangle]
-pub unsafe extern "C" fn sapi_register_default_post_reader(
+pub unsafe fn sapi_register_default_post_reader(
     default_post_reader: php_zend_layout::OptRustFn0<()>,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
@@ -1264,7 +1264,7 @@ pub unsafe extern "C" fn sapi_register_default_post_reader(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_register_treat_data(
+pub unsafe fn sapi_register_treat_data(
     treat_data: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut crate::ext_opcache_zend_accelerator::zval, ()>,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
@@ -1281,7 +1281,7 @@ pub unsafe extern "C" fn sapi_register_treat_data(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_register_input_filter(
+pub unsafe fn sapi_register_input_filter(
     input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
     input_filter_init: php_zend_layout::OptRustFn0<::core::ffi::c_uint>,
 ) -> ::core::ffi::c_int {
@@ -2246,7 +2246,7 @@ pub unsafe extern "C" fn zend_jit_script(
 // symbol becomes really defined).
 // ---------------------------------------------------------------------------
 #[no_mangle]
-pub unsafe extern "C" fn sapi_getenv(
+pub unsafe fn sapi_getenv(
     name: *const ::core::ffi::c_char,
     name_len: usize,
 ) -> *mut ::core::ffi::c_char {

@@ -27,7 +27,7 @@ extern "C" {
         __c: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_get_opcode_name(opcode: uint8_t) -> *const ::core::ffi::c_char;
     fn zend_get_opcode_id(name: *const ::core::ffi::c_char, length: size_t) -> uint8_t;
@@ -112,7 +112,7 @@ extern "C" {
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
+    static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn zend_set_user_opcode_handler(
         opcode: uint8_t,
         handler: user_opcode_handler_t,
@@ -708,7 +708,7 @@ unsafe extern "C" fn observer_end(
         );
     };
 }
-static mut zend_test_prev_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> = None;
+static mut zend_test_prev_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
 unsafe extern "C" fn zend_test_interrupt_function(
     mut execute_data: *mut zend_execute_data,
 ) {
@@ -1017,7 +1017,7 @@ pub unsafe extern "C" fn declared_class_observer(
         );
     }
 }
-static mut zend_test_prev_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()> = None;
+static mut zend_test_prev_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()> = None;
 unsafe extern "C" fn zend_test_execute_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

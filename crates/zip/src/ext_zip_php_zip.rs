@@ -521,13 +521,13 @@ extern "C" {
         _: *mut zip_t,
         _: ::core::ffi::c_double,
         _: zip_progress_callback,
-        _: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        _: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zip_register_cancel_callback_with_state(
         _: *mut zip_t,
         _: zip_cancel_callback,
-        _: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        _: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zip_set_archive_comment(
@@ -597,7 +597,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
+        _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
@@ -1095,8 +1095,8 @@ pub struct _php_zip_archive {
     pub cancel_callback: zend_fcall_info_cache,
 }
 pub type zip_flags_t = zip_uint32_t;
-pub type zip_read_int_t = php_zend_layout::OptExternFn1<*mut ze_zip_object, zend_long>;
-pub type zip_read_const_char_t = php_zend_layout::OptExternFn2<*mut ze_zip_object, *mut ::core::ffi::c_int, *mut ::core::ffi::c_char>;
+pub type zip_read_int_t = php_zend_layout::OptRustFn1<*mut ze_zip_object, zend_long>;
+pub type zip_read_const_char_t = php_zend_layout::OptRustFn2<*mut ze_zip_object, *mut ::core::ffi::c_int, *mut ::core::ffi::c_char>;
 pub type zip_prop_handler = _zip_prop_handler;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1113,8 +1113,8 @@ pub struct zip_error {
     pub sys_err: ::core::ffi::c_int,
     pub str_0: *mut ::core::ffi::c_char,
 }
-pub type zip_cancel_callback = php_zend_layout::OptExternFn2<*mut zip_t, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
-pub type zip_progress_callback = php_zend_layout::OptExternFn3<*mut zip_t, ::core::ffi::c_double, *mut ::core::ffi::c_void, ()>;
+pub type zip_cancel_callback = php_zend_layout::OptRustFn2<*mut zip_t, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
+pub type zip_progress_callback = php_zend_layout::OptRustFn3<*mut zip_t, ::core::ffi::c_double, *mut ::core::ffi::c_void, ()>;
 pub type zip_uint8_t = uint8_t;
 pub type zip_stat_t = zip_stat;
 #[derive(Copy, Clone)]
@@ -2044,7 +2044,7 @@ unsafe fn php_zip_parse_options(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_zip_status(mut obj: *mut ze_zip_object) -> zend_long {
+unsafe fn php_zip_status(mut obj: *mut ze_zip_object) -> zend_long {
     let mut za: *mut zip = php_zip_object_za(obj);
     let mut zep: ::core::ffi::c_int = (*obj).err_zip;
     if php_zend_type_core::ptr_is_present(za.is_null()) {
@@ -2055,10 +2055,10 @@ unsafe extern "C" fn php_zip_status(mut obj: *mut ze_zip_object) -> zend_long {
     }
     return zep as zend_long;
 }
-unsafe extern "C" fn php_zip_last_id(mut obj: *mut ze_zip_object) -> zend_long {
+unsafe fn php_zip_last_id(mut obj: *mut ze_zip_object) -> zend_long {
     return (*obj).last_id as zend_long;
 }
-unsafe extern "C" fn php_zip_status_sys(mut obj: *mut ze_zip_object) -> zend_long {
+unsafe fn php_zip_status_sys(mut obj: *mut ze_zip_object) -> zend_long {
     let mut za: *mut zip = php_zip_object_za(obj);
     let mut syp: ::core::ffi::c_int = (*obj).err_sys;
     if php_zend_type_core::ptr_is_present(za.is_null()) {
@@ -2069,7 +2069,7 @@ unsafe extern "C" fn php_zip_status_sys(mut obj: *mut ze_zip_object) -> zend_lon
     }
     return syp as zend_long;
 }
-unsafe extern "C" fn php_zip_get_num_files(mut obj: *mut ze_zip_object) -> zend_long {
+unsafe fn php_zip_get_num_files(mut obj: *mut ze_zip_object) -> zend_long {
     let mut za: *mut zip = php_zip_object_za(obj);
     if php_zend_type_core::ptr_is_present(za.is_null()) {
         let mut num: zip_int64_t = zip_get_num_entries(
@@ -2084,7 +2084,7 @@ unsafe extern "C" fn php_zip_get_num_files(mut obj: *mut ze_zip_object) -> zend_
     }
     return 0 as zend_long;
 }
-unsafe extern "C" fn php_zipobj_get_filename(
+unsafe fn php_zipobj_get_filename(
     mut obj: *mut ze_zip_object,
     mut len: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
@@ -2094,7 +2094,7 @@ unsafe extern "C" fn php_zipobj_get_filename(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn php_zipobj_get_zip_comment(
+unsafe fn php_zipobj_get_zip_comment(
     mut obj: *mut ze_zip_object,
     mut len: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
@@ -2261,10 +2261,10 @@ pub unsafe fn php_zip_pcre(
         ::core::ptr::null_mut::<php_stream_context>(),
         ::core::mem::transmute::<
             *mut ::core::ffi::c_void,
-            php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
         >(
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
                 *mut ::core::ffi::c_void,
             >(
                 Some(
@@ -2759,7 +2759,7 @@ unsafe fn php_zip_get_properties(
     }
     return props;
 }
-unsafe extern "C" fn php_zip_progress_callback_free(mut ptr: *mut ::core::ffi::c_void) {
+unsafe fn php_zip_progress_callback_free(mut ptr: *mut ::core::ffi::c_void) {
     let mut archive: *mut php_zip_archive = ptr as *mut php_zip_archive;
     if !executor_globals.active {
         return;
@@ -2768,7 +2768,7 @@ unsafe extern "C" fn php_zip_progress_callback_free(mut ptr: *mut ::core::ffi::c
         zend_fcc_dtor(&raw mut (*archive).progress_callback);
     }
 }
-unsafe extern "C" fn php_zip_cancel_callback_free(mut ptr: *mut ::core::ffi::c_void) {
+unsafe fn php_zip_cancel_callback_free(mut ptr: *mut ::core::ffi::c_void) {
     let mut archive: *mut php_zip_archive = ptr as *mut php_zip_archive;
     if !executor_globals.active {
         return;
@@ -7135,7 +7135,7 @@ pub unsafe fn zim_ZipArchive_getStream(
         false_0 != 0,
     );
 }
-unsafe extern "C" fn php_zip_progress_callback(
+unsafe fn php_zip_progress_callback(
     mut arch: *mut zip_t,
     mut state: ::core::ffi::c_double,
     mut ptr: *mut ::core::ffi::c_void,
@@ -7232,7 +7232,7 @@ pub unsafe fn zim_ZipArchive_registerProgressCallback(
     zend_fcc_dup(&raw mut (*archive).progress_callback, &raw mut fcc);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_zip_cancel_callback(
+unsafe fn php_zip_cancel_callback(
     mut arch: *mut zip_t,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

@@ -46,19 +46,19 @@ extern "C" {
     fn zend_mm_is_custom_heap(new_heap: *mut zend_mm_heap) -> bool;
     fn zend_mm_set_custom_handlers_ex(
         heap: *mut zend_mm_heap,
-        _malloc: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
-        _free: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-        _realloc: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
-        _gc: php_zend_layout::OptExternFn0<size_t>,
-        _shutdown: php_zend_layout::OptExternFn2<bool, bool, ()>,
+        _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
+        _free: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
+        _realloc: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+        _gc: php_zend_layout::OptRustFn0<size_t>,
+        _shutdown: php_zend_layout::OptRustFn2<bool, bool, ()>,
     );
     fn zend_mm_get_custom_handlers_ex(
         heap: *mut zend_mm_heap,
-        _malloc: *mut php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
-        _free: *mut php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-        _realloc: *mut php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
-        _gc: *mut php_zend_layout::OptExternFn0<size_t>,
-        _shutdown: *mut php_zend_layout::OptExternFn2<bool, bool, ()>,
+        _malloc: *mut php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
+        _free: *mut php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
+        _realloc: *mut php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+        _gc: *mut php_zend_layout::OptRustFn0<size_t>,
+        _shutdown: *mut php_zend_layout::OptRustFn2<bool, bool, ()>,
     );
 }
 pub type size_t = usize;

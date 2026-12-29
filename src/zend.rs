@@ -139,8 +139,8 @@ extern "C" {
     fn zend_get_recursion_guard(zobj: *mut zend_object) -> *mut uint32_t;
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
     fn shutdown_compiler();
-    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut zend_compile_string: php_zend_layout::OptExternFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
+    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
+    static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
     fn compile_string(
@@ -301,7 +301,7 @@ extern "C" {
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn zend_handle_delayed_oom();
-    static mut gc_collect_cycles: php_zend_layout::OptExternFn0<::core::ffi::c_int>;
+    static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
     fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn gc_enable(enable: bool) -> bool;
     fn gc_enabled() -> bool;
@@ -339,9 +339,9 @@ extern "C" {
     fn zend_stack_del_top(stack: *mut zend_stack);
     fn zend_stack_destroy(stack: *mut zend_stack);
     fn zend_multibyte_get_functions() -> *const zend_multibyte_functions;
-    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:
-        php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
+        php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
@@ -366,7 +366,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    static mut zend_throw_exception_hook: php_zend_layout::OptExternFn1<*mut zend_object, ()>;
+    static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
     fn zend_exception_error(
         exception: *mut zend_object,
         severity: ::core::ffi::c_int,
@@ -962,16 +962,16 @@ pub type zend_random_bytes_insecure_state = php_zend_layout::ZendRandomBytesInse
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_utility_functions {
-    pub error_function: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>,
+    pub error_function: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>,
     pub printf_function: Option<unsafe extern "C" fn(*const ::core::ffi::c_char, ...) -> size_t>,
-    pub write_function: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t>,
+    pub write_function: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t>,
     pub fopen_function:
-        php_zend_layout::OptExternFn2<*mut zend_string, *mut *mut zend_string, *mut FILE>,
-    pub message_handler: php_zend_layout::OptExternFn2<zend_long, *const ::core::ffi::c_void, ()>,
-    pub get_configuration_directive: php_zend_layout::OptExternFn1<*mut zend_string, *mut zval>,
-    pub ticks_function: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
-    pub on_timeout: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
-    pub stream_open_function: php_zend_layout::OptExternFn1<*mut zend_file_handle, zend_result>,
+        php_zend_layout::OptRustFn2<*mut zend_string, *mut *mut zend_string, *mut FILE>,
+    pub message_handler: php_zend_layout::OptRustFn2<zend_long, *const ::core::ffi::c_void, ()>,
+    pub get_configuration_directive: php_zend_layout::OptRustFn1<*mut zend_string, *mut zval>,
+    pub ticks_function: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
+    pub on_timeout: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
+    pub stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>,
     pub printf_to_smart_string_function: Option<
         unsafe extern "C" fn(
             *mut smart_string,
@@ -982,10 +982,10 @@ pub struct _zend_utility_functions {
     pub printf_to_smart_str_function: Option<
         unsafe extern "C" fn(*mut smart_str, *const ::core::ffi::c_char, ::core::ffi::VaList) -> (),
     >,
-    pub getenv_function: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>,
-    pub resolve_path_function: php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>,
-    pub random_bytes_function: php_zend_layout::OptExternFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result>,
-    pub random_bytes_insecure_function: php_zend_layout::OptExternFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()>,
+    pub getenv_function: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>,
+    pub resolve_path_function: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>,
+    pub random_bytes_function: php_zend_layout::OptRustFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result>,
+    pub random_bytes_insecure_function: php_zend_layout::OptRustFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()>,
 }
 pub type zend_utility_functions = _zend_utility_functions;
 pub type _zend_utility_values = php_zend_layout::ZendUtilityValues;
@@ -1085,9 +1085,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -1207,13 +1207,13 @@ pub static mut zend_printf: Option<
 > = None;
 #[no_mangle]
 pub static mut zend_write: zend_write_func_t = None;
-pub static mut zend_fopen: php_zend_layout::OptExternFn2<*mut zend_string, *mut *mut zend_string, *mut FILE> = None;
+pub static mut zend_fopen: php_zend_layout::OptRustFn2<*mut zend_string, *mut *mut zend_string, *mut FILE> = None;
 #[no_mangle]
-pub static mut zend_stream_open_function: php_zend_layout::OptExternFn1<*mut zend_file_handle, zend_result> = None;
+pub static mut zend_stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result> = None;
 #[no_mangle]
-pub static mut zend_ticks_function: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()> = None;
+pub static mut zend_ticks_function: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
 #[no_mangle]
-pub static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> =
+pub static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> =
     None;
 #[no_mangle]
 pub static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = Some(zend_error_cb_default);
@@ -1226,26 +1226,26 @@ pub static mut zend_printf_to_smart_str: Option<
     unsafe extern "C" fn(*mut smart_str, *const ::core::ffi::c_char, ::core::ffi::VaList) -> (),
 > = None;
 #[no_mangle]
-pub static mut zend_getenv: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char> = None;
+pub static mut zend_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char> = None;
 #[no_mangle]
-pub static mut zend_resolve_path: php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string> = None;
+pub static mut zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> = None;
 #[no_mangle]
-pub static mut zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result> = None;
+pub static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
 #[no_mangle]
-pub static mut zend_post_shutdown_cb: php_zend_layout::OptExternFn0<()> = None;
+pub static mut zend_post_shutdown_cb: php_zend_layout::OptRustFn0<()> = None;
 #[no_mangle]
-pub static zend_accel_schedule_restart_hook: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()> = None;
-pub static mut zend_random_bytes: php_zend_layout::OptExternFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result> = None;
+pub static zend_accel_schedule_restart_hook: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
+pub static mut zend_random_bytes: php_zend_layout::OptRustFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result> = None;
 #[no_mangle]
-pub static mut zend_random_bytes_insecure: php_zend_layout::OptExternFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()> = Some(zend_random_bytes_insecure_impl);
+pub static mut zend_random_bytes_insecure: php_zend_layout::OptRustFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()> = Some(zend_random_bytes_insecure_impl);
 #[no_mangle]
-pub static mut zend_on_timeout: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()> = None;
+pub static mut zend_on_timeout: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
 // Round 18: made pub — the harness wires this to
 // php_message_handler_for_zend (the zend_startup equivalent,
 // Zend/zend.c:968), so ZMSG_FAILED_HIGHLIGHT_FOPEN /
 // ZMSG_FAILED_INCLUDE_FOPEN produce their warnings.
-pub static mut zend_message_dispatcher_p: php_zend_layout::OptExternFn2<zend_long, *const ::core::ffi::c_void, ()> = None;
-pub static mut zend_get_configuration_directive_p: php_zend_layout::OptExternFn1<*mut zend_string, *mut zval> = None;
+pub static mut zend_message_dispatcher_p: php_zend_layout::OptRustFn2<zend_long, *const ::core::ffi::c_void, ()> = None;
+pub static mut zend_get_configuration_directive_p: php_zend_layout::OptRustFn1<*mut zend_string, *mut zval> = None;
 unsafe fn OnUpdateErrorReporting(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -2061,7 +2061,7 @@ pub unsafe extern "C" fn zend_print_zval_r(mut expr: *mut zval, mut indent: ::co
     );
     zend_string_release_ex(str as *mut zend_string, false);
 }
-unsafe extern "C" fn zend_fopen_wrapper(
+unsafe fn zend_fopen_wrapper(
     mut filename: *mut zend_string,
     mut opened_path: *mut *mut zend_string,
 ) -> *mut FILE {
@@ -2140,7 +2140,7 @@ extern "C" fn php_auto_globals_create_globals(mut name: *mut zend_string) -> boo
     return false;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_functions) {
+pub unsafe fn zend_startup(mut utility_functions: *mut zend_utility_functions) {
     extern "C" {
         #[link_name = "ini_scanner_globals"]
         static mut ini_scanner_globals_0: zend_ini_scanner_globals;
@@ -2179,15 +2179,15 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_resolve_path = (*utility_functions).resolve_path_function;
     zend_interrupt_function = None;
     zend_compile_file = Some(
-        compile_file
+        php_zend_helpers::transmute_const(compile_file as *const ())
            ,
     )
        ;
-    zend_execute_ex = Some(execute_ex)
+    zend_execute_ex = Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
        ;
     zend_execute_internal = None;
     zend_compile_string = Some(
-        compile_string
+        php_zend_helpers::transmute_const(compile_string as *const ())
            ,
     )
        ;
@@ -2284,7 +2284,7 @@ pub unsafe extern "C" fn zend_register_standard_ini_entries() {
 pub unsafe extern "C" fn zend_post_startup() -> zend_result {
     startup_done = true_0 != 0;
     if zend_post_startup_cb.is_some() {
-        let mut cb: php_zend_layout::OptExternFn0<zend_result> = zend_post_startup_cb;
+        let mut cb: php_zend_layout::OptRustFn0<zend_result> = zend_post_startup_cb;
         zend_post_startup_cb = None;
         if cb.expect("non-null function pointer")() as ::core::ffi::c_int
             != SUCCESS as ::core::ffi::c_int
@@ -4480,7 +4480,7 @@ pub unsafe extern "C" fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
 // /dev/urandom implementation is wired directly (see the initializer of
 // zend_random_bytes_insecure above). zend_mm_init_key() calls it when
 // the MM starts.
-unsafe extern "C" fn zend_random_bytes_insecure_impl(
+unsafe fn zend_random_bytes_insecure_impl(
     _state: *mut zend_random_bytes_insecure_state,
     bytes: *mut ::core::ffi::c_void,
     size: size_t,

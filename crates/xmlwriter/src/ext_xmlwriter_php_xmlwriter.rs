@@ -621,8 +621,8 @@ pub struct _ze_xmlwriter_object {
 pub type xmlTextWriterPtr = *mut xmlTextWriter;
 pub type xmlTextWriter = _xmlTextWriter;
 pub type xmlChar = ::core::ffi::c_uchar;
-pub type xmlwriter_read_int_t = php_zend_layout::OptExternFn1<xmlTextWriterPtr, ::core::ffi::c_int>;
-pub type xmlwriter_read_one_char_t = php_zend_layout::OptExternFn2<xmlTextWriterPtr, *const xmlChar, ::core::ffi::c_int>;
+pub type xmlwriter_read_int_t = php_zend_layout::OptRustFn1<xmlTextWriterPtr, ::core::ffi::c_int>;
+pub type xmlwriter_read_one_char_t = php_zend_layout::OptRustFn2<xmlTextWriterPtr, *const xmlChar, ::core::ffi::c_int>;
 pub type xmlOutputBufferPtr = *mut xmlOutputBuffer;
 pub type xmlOutputBuffer = _xmlOutputBuffer;
 pub type _xmlOutputBuffer = php_xml_layout::Xmloutputbuffer<xmlOutputWriteCallback, xmlOutputCloseCallback, xmlCharEncodingHandlerPtr, xmlBufPtr>;
@@ -1130,7 +1130,7 @@ pub unsafe fn zif_xmlwriter_set_indent_string(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterSetIndentString
+            php_zend_helpers::transmute_const(xmlTextWriterSetIndentString as *const ())
                ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -1144,7 +1144,7 @@ pub unsafe fn zif_xmlwriter_start_attribute(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterStartAttribute
+            php_zend_helpers::transmute_const(xmlTextWriterStartAttribute as *const ())
                ,
         ),
         b"attribute name\0" as *const u8 as *const ::core::ffi::c_char
@@ -1159,7 +1159,7 @@ pub unsafe fn zif_xmlwriter_end_attribute(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndAttribute
+            php_zend_helpers::transmute_const(xmlTextWriterEndAttribute as *const ())
                ,
         ),
     );
@@ -1421,7 +1421,7 @@ pub unsafe fn zif_xmlwriter_start_element(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterStartElement
+            php_zend_helpers::transmute_const(xmlTextWriterStartElement as *const ())
                ,
         ),
         b"element name\0" as *const u8 as *const ::core::ffi::c_char
@@ -1519,7 +1519,7 @@ pub unsafe fn zif_xmlwriter_end_element(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndElement
+            php_zend_helpers::transmute_const(xmlTextWriterEndElement as *const ())
                ,
         ),
     );
@@ -1532,7 +1532,7 @@ pub unsafe fn zif_xmlwriter_full_end_element(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterFullEndElement
+            php_zend_helpers::transmute_const(xmlTextWriterFullEndElement as *const ())
                ,
         ),
     );
@@ -1734,7 +1734,7 @@ pub unsafe fn zif_xmlwriter_start_pi(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterStartPI
+            php_zend_helpers::transmute_const(xmlTextWriterStartPI as *const ())
                ,
         ),
         b"PI target\0" as *const u8 as *const ::core::ffi::c_char
@@ -1749,7 +1749,7 @@ pub unsafe fn zif_xmlwriter_end_pi(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndPI
+            php_zend_helpers::transmute_const(xmlTextWriterEndPI as *const ())
                ,
         ),
     );
@@ -1876,7 +1876,7 @@ pub unsafe fn zif_xmlwriter_end_cdata(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndCDATA
+            php_zend_helpers::transmute_const(xmlTextWriterEndCDATA as *const ())
                ,
         ),
     );
@@ -1889,7 +1889,7 @@ pub unsafe fn zif_xmlwriter_write_cdata(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterWriteCDATA
+            php_zend_helpers::transmute_const(xmlTextWriterWriteCDATA as *const ())
                ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -1903,7 +1903,7 @@ pub unsafe fn zif_xmlwriter_write_raw(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterWriteRaw
+            php_zend_helpers::transmute_const(xmlTextWriterWriteRaw as *const ())
                ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -1917,7 +1917,7 @@ pub unsafe fn zif_xmlwriter_text(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterWriteString
+            php_zend_helpers::transmute_const(xmlTextWriterWriteString as *const ())
                ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -1973,7 +1973,7 @@ pub unsafe fn zif_xmlwriter_end_comment(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndComment
+            php_zend_helpers::transmute_const(xmlTextWriterEndComment as *const ())
                ,
         ),
     );
@@ -1986,7 +1986,7 @@ pub unsafe fn zif_xmlwriter_write_comment(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterWriteComment
+            php_zend_helpers::transmute_const(xmlTextWriterWriteComment as *const ())
                ,
         ),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2060,7 +2060,7 @@ pub unsafe fn zif_xmlwriter_end_document(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndDocument
+            php_zend_helpers::transmute_const(xmlTextWriterEndDocument as *const ())
                ,
         ),
     );
@@ -2138,7 +2138,7 @@ pub unsafe fn zif_xmlwriter_end_dtd(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndDTD
+            php_zend_helpers::transmute_const(xmlTextWriterEndDTD as *const ())
                ,
         ),
     );
@@ -2223,7 +2223,7 @@ pub unsafe fn zif_xmlwriter_start_dtd_element(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterStartDTDElement
+            php_zend_helpers::transmute_const(xmlTextWriterStartDTDElement as *const ())
                ,
         ),
         b"element name\0" as *const u8 as *const ::core::ffi::c_char
@@ -2238,7 +2238,7 @@ pub unsafe fn zif_xmlwriter_end_dtd_element(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndDTDElement
+            php_zend_helpers::transmute_const(xmlTextWriterEndDTDElement as *const ())
                ,
         ),
     );
@@ -2327,7 +2327,7 @@ pub unsafe fn zif_xmlwriter_start_dtd_attlist(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterStartDTDAttlist
+            php_zend_helpers::transmute_const(xmlTextWriterStartDTDAttlist as *const ())
                ,
         ),
         b"element name\0" as *const u8 as *const ::core::ffi::c_char
@@ -2342,7 +2342,7 @@ pub unsafe fn zif_xmlwriter_end_dtd_attlist(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndDTDAttlist
+            php_zend_helpers::transmute_const(xmlTextWriterEndDTDAttlist as *const ())
                ,
         ),
     );
@@ -2503,7 +2503,7 @@ pub unsafe fn zif_xmlwriter_end_dtd_entity(
         execute_data,
         return_value,
         Some(
-            xmlTextWriterEndDTDEntity
+            php_zend_helpers::transmute_const(xmlTextWriterEndDTDEntity as *const ())
                ,
         ),
     );

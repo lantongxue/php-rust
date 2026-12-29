@@ -362,7 +362,7 @@ pub unsafe extern "C" fn zend_string_safe_falloc(
 }
 #[no_mangle]
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_init(
+pub unsafe fn zend_string_init(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut persistent: bool,

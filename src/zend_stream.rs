@@ -67,7 +67,7 @@ extern "C" {
     ) -> ::core::ffi::c_ulong;
     fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
     static mut zend_stream_open_function:
-        php_zend_layout::OptExternFn1<*mut zend_file_handle, zend_result>;
+        php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -121,7 +121,7 @@ extern "C" {
     fn zend_llist_del_element(
         l: *mut zend_llist,
         element: *mut ::core::ffi::c_void,
-        compare: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+        compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
     fn zend_llist_destroy(l: *mut zend_llist);
     fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
@@ -394,7 +394,7 @@ unsafe fn zend_stream_stdio_closer(mut handle: *mut ::core::ffi::c_void) {
         fclose(handle as *mut FILE);
     }
 }
-unsafe extern "C" fn zend_stream_stdio_fsizer(mut handle: *mut ::core::ffi::c_void) -> size_t {
+unsafe fn zend_stream_stdio_fsizer(mut handle: *mut ::core::ffi::c_void) -> size_t {
     let mut buf: zend_stat_t = stat {
         st_dev: 0 as __dev_t,
         st_ino: 0,
@@ -617,7 +617,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
             zend_stream_stdio_closer,
         ));
         (*file_handle).handle.stream.fsizer = ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, size_t>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, size_t>,
             zend_stream_fsizer_t,
         >(Some(
             zend_stream_stdio_fsizer,
@@ -800,7 +800,7 @@ unsafe fn zend_file_handle_dtor(mut fh: *mut zend_file_handle) {
         (*fh).filename = ::core::ptr::null_mut::<zend_string>();
     }
 }
-unsafe extern "C" fn zend_compare_file_handles(
+unsafe fn zend_compare_file_handles(
     mut fh1: *mut zend_file_handle,
     mut fh2: *mut zend_file_handle,
 ) -> ::core::ffi::c_int {
@@ -826,8 +826,8 @@ pub unsafe extern "C" fn zend_destroy_file_handle(mut file_handle: *mut zend_fil
             &raw mut compiler_globals.open_files,
             file_handle as *mut ::core::ffi::c_void,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zend_file_handle, *mut zend_file_handle, ::core::ffi::c_int>,
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*mut zend_file_handle, *mut zend_file_handle, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
             >(Some(
                 zend_compare_file_handles
                    ,

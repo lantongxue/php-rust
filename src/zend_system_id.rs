@@ -46,12 +46,12 @@ extern "C" {
         __needle: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
-    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
+    static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
+    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
-    static mut zend_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
+    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
+    static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_get_user_opcode_handler(opcode: uint8_t) -> user_opcode_handler_t;
 }
@@ -408,7 +408,7 @@ pub unsafe extern "C" fn zend_finalize_system_id() {
     let mut current_block_4: u64;
     if zend_compile_file
         != Some(
-            compile_file
+            php_zend_helpers::transmute_const(compile_file as *const ())
                ,
         )
     {
@@ -424,7 +424,7 @@ pub unsafe extern "C" fn zend_finalize_system_id() {
     }
     let mut current_block_7: u64;
     if zend_execute_ex
-        != Some(execute_ex)
+        != Some(php_zend_helpers::transmute_const(execute_ex as *const ()))
     {
         current_block_7 = 6873731126896040597;
     } else {

@@ -106,7 +106,7 @@ pub unsafe extern "C" fn zend_ptr_stack_destroy(mut stack: *mut zend_ptr_stack) 
 }
 pub unsafe fn zend_ptr_stack_apply(
     mut stack: *mut zend_ptr_stack,
-    mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    mut func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
 ) {
     let mut i: ::core::ffi::c_int = (*stack).top;
     loop {
@@ -119,7 +119,7 @@ pub unsafe fn zend_ptr_stack_apply(
 }
 pub unsafe fn zend_ptr_stack_reverse_apply(
     mut stack: *mut zend_ptr_stack,
-    mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    mut func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
 ) {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < (*stack).top {
@@ -129,9 +129,9 @@ pub unsafe fn zend_ptr_stack_reverse_apply(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ptr_stack_clean(
+pub unsafe fn zend_ptr_stack_clean(
     mut stack: *mut zend_ptr_stack,
-    mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    mut func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     mut free_elements: bool,
 ) {
     zend_ptr_stack_apply(stack, func);

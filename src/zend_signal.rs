@@ -344,7 +344,7 @@ pub unsafe extern "C" fn zend_sigaction(
                 | (*act).sa_flags as ::core::ffi::c_uint & SA_FLAGS_MASK)
                 as ::core::ffi::c_int;
             sa.__sigaction_handler.sa_sigaction = Some(
-                zend_signal_handler_defer
+                php_zend_helpers::transmute_const(zend_signal_handler_defer as *const ())
                    ,
             )
                ;
@@ -370,7 +370,7 @@ pub unsafe extern "C" fn zend_sigaction(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_signal(
+pub unsafe fn zend_signal(
     mut signo: ::core::ffi::c_int,
     mut handler: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
 ) {
@@ -452,7 +452,7 @@ pub unsafe extern "C" fn zend_signal_activate() {
             zend_signal_register(
                 zend_sigs[x as usize],
                 Some(
-                    zend_signal_handler_defer
+                    php_zend_helpers::transmute_const(zend_signal_handler_defer as *const ())
                        ,
                 ),
             );
@@ -492,7 +492,7 @@ pub unsafe extern "C" fn zend_signal_deactivate() {
             );
             if sa.__sigaction_handler.sa_sigaction
                 != Some(
-                    zend_signal_handler_defer
+                    php_zend_helpers::transmute_const(zend_signal_handler_defer as *const ())
                        ,
                 )
                 && sa.__sigaction_handler.sa_sigaction

@@ -1052,7 +1052,7 @@ pub const XSLT_SECPREF_READ_NETWORK: xsltSecurityOption = 4;
 pub const XSLT_SECPREF_CREATE_DIRECTORY: xsltSecurityOption = 3;
 pub const XSLT_SECPREF_WRITE_FILE: xsltSecurityOption = 2;
 pub const XSLT_SECPREF_READ_FILE: xsltSecurityOption = 1;
-pub type xsltSecurityCheck = php_zend_layout::OptExternFn3<xsltSecurityPrefsPtr, xsltTransformContextPtr, *const ::core::ffi::c_char, ::core::ffi::c_int>;
+pub type xsltSecurityCheck = php_zend_layout::OptRustFn3<xsltSecurityPrefsPtr, xsltTransformContextPtr, *const ::core::ffi::c_char, ::core::ffi::c_int>;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type libxml_doc_props = _libxml_doc_props;
 pub type php_libxml_cache_tag = php_xml_layout::PhpLibxmlCacheTag;
@@ -1934,7 +1934,7 @@ unsafe fn php_xsl_apply_stylesheet(
                             secPrefs,
                             XSLT_SECPREF_READ_FILE,
                             Some(
-                                xsltSecurityForbid
+                                php_zend_helpers::transmute_const(xsltSecurityForbid as *const ())
                                    ,
                             ),
                         )
@@ -1948,7 +1948,7 @@ unsafe fn php_xsl_apply_stylesheet(
                             secPrefs,
                             XSLT_SECPREF_WRITE_FILE,
                             Some(
-                                xsltSecurityForbid
+                                php_zend_helpers::transmute_const(xsltSecurityForbid as *const ())
                                    ,
                             ),
                         )
@@ -1962,7 +1962,7 @@ unsafe fn php_xsl_apply_stylesheet(
                             secPrefs,
                             XSLT_SECPREF_CREATE_DIRECTORY,
                             Some(
-                                xsltSecurityForbid
+                                php_zend_helpers::transmute_const(xsltSecurityForbid as *const ())
                                    ,
                             ),
                         )
@@ -1976,7 +1976,7 @@ unsafe fn php_xsl_apply_stylesheet(
                             secPrefs,
                             XSLT_SECPREF_READ_NETWORK,
                             Some(
-                                xsltSecurityForbid
+                                php_zend_helpers::transmute_const(xsltSecurityForbid as *const ())
                                    ,
                             ),
                         )
@@ -1990,7 +1990,7 @@ unsafe fn php_xsl_apply_stylesheet(
                             secPrefs,
                             XSLT_SECPREF_WRITE_NETWORK,
                             Some(
-                                xsltSecurityForbid
+                                php_zend_helpers::transmute_const(xsltSecurityForbid as *const ())
                                    ,
                             ),
                         )

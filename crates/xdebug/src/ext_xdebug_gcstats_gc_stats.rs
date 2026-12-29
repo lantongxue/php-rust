@@ -79,7 +79,7 @@ extern "C" {
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_memory_usage(real_usage: bool) -> size_t;
-    static mut gc_collect_cycles: php_zend_layout::OptExternFn0<::core::ffi::c_int>;
+    static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
     fn gc_enabled() -> bool;
     fn zend_gc_get_status(status: *mut zend_gc_status);
     static mut executor_globals: zend_executor_globals;
@@ -434,8 +434,8 @@ use php_zend_helpers::zend_string_release;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const XDEBUG_MODE_GCSTATS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
-pub static mut xdebug_old_gc_collect_cycles: php_zend_layout::OptExternFn0<::core::ffi::c_int> = None;
-unsafe extern "C" fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
+pub static mut xdebug_old_gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int> = None;
+unsafe fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut collected: uint32_t = 0;
     let mut run: *mut xdebug_gc_run = ::core::ptr::null_mut::<xdebug_gc_run>();

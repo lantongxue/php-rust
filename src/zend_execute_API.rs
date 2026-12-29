@@ -64,7 +64,7 @@ extern "C" {
         passed_args: uint32_t,
         additional_args: uint32_t,
     ) -> *mut zend_execute_data;
-    static mut zend_on_timeout: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>;
+    static mut zend_on_timeout: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
     fn zend_observer_fcall_begin(execute_data: *mut zend_execute_data);
     fn zend_init_func_execute_data(
         execute_data: *mut zend_execute_data,
@@ -109,7 +109,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> size_t;
-    static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
@@ -120,7 +120,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mut zend_compile_string: php_zend_layout::OptExternFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
+    static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
     fn destroy_op_array(op_array: *mut zend_op_array);
@@ -211,7 +211,7 @@ extern "C" {
     fn zend_stream_shutdown();
     fn zend_signal(
         signo: ::core::ffi::c_int,
-        handler: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
+        handler: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
     );
     fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
     fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
@@ -728,9 +728,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -1137,11 +1137,11 @@ unsafe extern "C" fn _zend_hash_append_ind(
     (*ht).nNumOfElements = (*ht).nNumOfElements.wrapping_add(1);
 }
 #[no_mangle]
-pub static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> = None;
+pub static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
 #[no_mangle]
-pub static mut zend_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()> = None;
+pub static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()> = None;
 #[no_mangle]
-pub static mut zend_autoload: php_zend_layout::OptExternFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry> = None;
+pub static mut zend_autoload: php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry> = None;
 unsafe fn zend_extension_activator(mut extension: *mut zend_extension) {
     if (*extension).activate.is_some() {
         (*extension).activate.expect("non-null function pointer")();
@@ -1259,7 +1259,7 @@ pub unsafe extern "C" fn init_executor() {
     zend_weakrefs_init();
     executor_globals.active = true;
 }
-unsafe extern "C" fn zval_call_destructor(mut zv: *mut zval) -> ::core::ffi::c_int {
+unsafe fn zval_call_destructor(mut zv: *mut zval) -> ::core::ffi::c_int {
     if crate::zend_type_core::dtor_deref_indirect(
         zval_get_type(zv) as ::core::ffi::c_int,
     ) {
@@ -1346,7 +1346,7 @@ pub unsafe fn shutdown_destructors() {
             zend_hash_reverse_apply(
                 &raw mut executor_globals.symbol_table,
                 ::core::mem::transmute::<
-                    php_zend_layout::OptExternFn1<*mut zval, ::core::ffi::c_int>,
+                    php_zend_layout::OptRustFn1<*mut zval, ::core::ffi::c_int>,
                     apply_func_t,
                 >(Some(
                     zval_call_destructor,
@@ -1778,16 +1778,16 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
         zend_stack_clean(
             &raw mut executor_globals.user_error_handlers,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut zval, ()>,
-                php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+                php_zend_layout::OptRustFn1<*mut zval, ()>,
+                php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
             >(Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ()))),
             true,
         );
         zend_stack_clean(
             &raw mut executor_globals.user_exception_handlers,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut zval, ()>,
-                php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+                php_zend_layout::OptRustFn1<*mut zval, ()>,
+                php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
             >(Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ()))),
             true,
         );
@@ -4164,7 +4164,7 @@ pub unsafe extern "C" fn zend_timeout() -> ! {
         .as_ptr() as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn zend_timeout_handler(mut dummy: ::core::ffi::c_int) {
+unsafe fn zend_timeout_handler(mut dummy: ::core::ffi::c_int) {
     if zend_atomic_bool_load_ex(&raw mut executor_globals.timed_out) {
         let mut error_filename: *const ::core::ffi::c_char =
             ::core::ptr::null::<::core::ffi::c_char>();

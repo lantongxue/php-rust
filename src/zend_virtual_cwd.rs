@@ -1497,7 +1497,7 @@ pub unsafe fn virtual_chdir(mut path: *const ::core::ffi::c_char) -> zend_result
     }) as zend_result;
 }
 #[no_mangle]
-pub unsafe extern "C" fn virtual_chdir_file(
+pub unsafe fn virtual_chdir_file(
     mut path: *const ::core::ffi::c_char,
     mut p_chdir: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
 ) -> ::core::ffi::c_int {

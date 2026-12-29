@@ -267,7 +267,7 @@ pub struct _func_info_t {
     pub info_func: info_func_t,
 }
 pub type info_func_t =
-    php_zend_layout::OptExternFn2<*const zend_call_info, *const zend_ssa, uint32_t>;
+    php_zend_layout::OptRustFn2<*const zend_call_info, *const zend_ssa, uint32_t>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -298,7 +298,7 @@ pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_add_ptr;
 
 pub const ZEND_SSA_TSSA: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int;
-unsafe extern "C" fn zend_range_info(
+unsafe fn zend_range_info(
     mut call_info: *const zend_call_info,
     mut ssa: *const zend_ssa,
 ) -> uint32_t {

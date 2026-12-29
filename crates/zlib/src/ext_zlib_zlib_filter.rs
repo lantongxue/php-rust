@@ -783,13 +783,13 @@ unsafe fn php_zlib_filter_create(
     }
     (*data).strm.opaque = data as voidpf;
     (*data).strm.zalloc = ::core::mem::transmute::<
-        php_zend_layout::OptExternFn3<voidpf, uInt, uInt, voidpf>,
+        php_zend_layout::OptRustFn3<voidpf, uInt, uInt, voidpf>,
         alloc_func,
-    >(Some(php_zlib_alloc));
+    >(Some(php_zend_helpers::transmute_const(php_zlib_alloc as *const ())));
     (*data).strm.zfree = ::core::mem::transmute::<
-        php_zend_layout::OptExternFn2<voidpf, voidpf, ()>,
+        php_zend_layout::OptRustFn2<voidpf, voidpf, ()>,
         free_func,
-    >(Some(php_zlib_free));
+    >(Some(php_zend_helpers::transmute_const(php_zlib_free as *const ())));
     (*data).inbuf_len = 0x8000 as size_t;
     (*data).outbuf_len = (*data).inbuf_len;
     (*data).strm.avail_out = (*data).outbuf_len as uInt;
@@ -1032,8 +1032,8 @@ unsafe fn php_zlib_filter_create(
             avail_out: (*data).outbuf_len as uInt,
             data_type: Z_ASCII,
             opaque: data.cast(),
-            zalloc: Some(php_zlib_alloc),
-            zfree: Some(php_zlib_free),
+            zalloc: Some(php_zend_helpers::transmute_const(php_zlib_alloc as *const ())),
+            zfree: Some(php_zend_helpers::transmute_const(php_zlib_free as *const ())),
             ..zlib_rs::c_api::z_stream::default()
         });
         status = zlib_rs::inflate::init(decoder, zlib_rs::InflateConfig {

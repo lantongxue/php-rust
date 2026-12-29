@@ -806,9 +806,9 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     pub build_id_check:
-        php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -6787,7 +6787,7 @@ pub unsafe fn zend_unregister_functions(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_startup_module(mut module: *mut zend_module_entry) -> zend_result {
+pub unsafe fn zend_startup_module(mut module: *mut zend_module_entry) -> zend_result {
     module = zend_register_internal_module(module);
     if crate::zend_type_core::ptr_is_present(module.is_null())
         && zend_startup_module_ex(module) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
@@ -11419,7 +11419,7 @@ pub unsafe fn zend_update_static_property_stringl(
     return zend_update_static_property(scope, name, name_length, &raw mut tmp);
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_read_property_ex(
+pub unsafe fn zend_read_property_ex(
     mut scope: *mut zend_class_entry,
     mut object: *mut zend_object,
     mut name: *mut zend_string,

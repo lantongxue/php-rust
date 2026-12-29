@@ -41,7 +41,7 @@ extern "C" {
     fn xdebug_hash_apply_with_argument(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
+        cb: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
         argument: *mut ::core::ffi::c_void,
     );
     fn xdebug_hash_add_or_update(
@@ -1114,7 +1114,7 @@ unsafe fn state_file_read_lines(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn copy_rule(
+unsafe fn copy_rule(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
     mut state_v: *mut ::core::ffi::c_void,
@@ -1170,7 +1170,7 @@ unsafe extern "C" fn copy_rule(
         );
     };
 }
-unsafe extern "C" fn copy_rule_reverse(
+unsafe fn copy_rule_reverse(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
     mut state_v: *mut ::core::ffi::c_void,

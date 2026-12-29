@@ -526,7 +526,7 @@ pub unsafe extern "C" fn zend_list_delete(mut res: *mut zend_resource) -> zend_r
         return SUCCESS;
     };
 }
-pub unsafe extern "C" fn zend_list_free(mut res: *mut zend_resource) {
+pub unsafe fn zend_list_free(mut res: *mut zend_resource) {
     zend_hash_index_del(
         &raw mut executor_globals.regular_list,
         (*res).handle as zend_ulong,
