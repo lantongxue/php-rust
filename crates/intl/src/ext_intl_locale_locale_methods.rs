@@ -305,7 +305,7 @@ pub unsafe extern "C" fn zif_locale_set_default(
     if php_zend_type_core::ptr_is_present(default_locale.is_null()) {
         zend_string_release_ex(locale_name, false);
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 // get_icu_value_internal: result 0 error, 1 success, -1 no value
@@ -437,7 +437,7 @@ unsafe fn get_icu_value_src_php(
         loc_name_len = libc_strlen(loc_name);
     }
     if intl_check_locale_len(loc_name_len) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     let tag_value = get_icu_value_internal(loc_name, tag_name, &mut result, 0);
@@ -463,7 +463,7 @@ unsafe fn get_icu_value_src_php(
             U_ZERO_ERROR,
             msg.as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
     }
 }
 
@@ -535,7 +535,7 @@ unsafe fn get_icu_disp_value_src_php(
             U_ILLEGAL_ARGUMENT_ERROR,
             b"name too long\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     if php_zend_type_core::value_is_zero(loc_name_len) {
@@ -547,7 +547,7 @@ unsafe fn get_icu_disp_value_src_php(
             if libc_strcmp(cstr(tag_name), cstr(LOC_LANG_TAG)) == 0 {
                 mod_loc_name = get_preferred_tag(loc_name);
             } else {
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
         }
@@ -599,7 +599,7 @@ unsafe fn get_icu_disp_value_src_php(
             if free_loc_name {
                 _efree(disp_loc_name as *mut ::core::ffi::c_void);
             }
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         if buflen <= disp_name_len {
@@ -624,7 +624,7 @@ unsafe fn get_icu_disp_value_src_php(
             status,
             msg.as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_str(return_value, u8str);
@@ -691,7 +691,7 @@ pub unsafe extern "C" fn zif_locale_get_keywords(
         return;
     }
     if intl_check_locale_len(libc_strlen(loc_name)) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     if php_zend_type_core::value_is_zero(loc_name_len) {
@@ -738,7 +738,7 @@ pub unsafe extern "C" fn zif_locale_get_keywords(
                 zend_string_efree(kw_value_str);
                 zend_array_destroy((*return_value).value.arr);
                 uenum_close(e);
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
             // add_assoc_str with explicit key length via _ex
@@ -908,7 +908,7 @@ pub unsafe extern "C" fn zif_locale_compose(
     }
     let hash_arr = (*arr).value.arr;
     if php_zend_type_core::ptr_is_absent(hash_arr.is_null()) || zend_hash_num_elements(hash_arr) == 0 {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let mut result = append_key_value(&mut loc_name, hash_arr, LOC_GRANDFATHERED_LANG_TAG);
@@ -921,7 +921,7 @@ pub unsafe extern "C" fn zif_locale_compose(
         return;
     }
     if !handle_append_result(result) {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     result = append_key_value(&mut loc_name, hash_arr, LOC_LANG_TAG);
@@ -934,7 +934,7 @@ pub unsafe extern "C" fn zif_locale_compose(
         return;
     }
     if !handle_append_result(result) {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     for key in [LOC_EXTLANG_TAG, LOC_SCRIPT_TAG, LOC_REGION_TAG, LOC_VARIANT_TAG, LOC_PRIVATE_TAG] {
@@ -944,7 +944,7 @@ pub unsafe extern "C" fn zif_locale_compose(
             append_multiple_key_values(&mut loc_name, hash_arr, key)
         };
         if !handle_append_result(result) {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
     }
@@ -1094,7 +1094,7 @@ pub unsafe extern "C" fn zif_locale_parse(
         return;
     }
     if intl_check_locale_len(libc_strlen(loc_name)) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     if php_zend_type_core::value_is_zero(loc_name_len) {
@@ -1136,7 +1136,7 @@ pub unsafe extern "C" fn zif_locale_get_all_variants(
         loc_name_len = libc_strlen(loc_name);
     }
     if intl_check_locale_len(loc_name_len) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     array_init(return_value);
@@ -1208,15 +1208,15 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
         loc_range_len = libc_strlen(loc_range);
     }
     if libc_strcmp(loc_range, b"*\0".as_ptr() as *const ::core::ffi::c_char) == 0 {
-        retval_bool(return_value, true);
+        retval_bool(&mut *(return_value), true);
         return;
     }
     if intl_check_locale_len(loc_range_len) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     if intl_check_locale_len(lang_tag_len) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     if bool_canonical {
@@ -1229,7 +1229,7 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
                 b"unable to canonicalize loc_range\0".as_ptr()
                     as *const ::core::ffi::c_char,
             );
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         let can_lang_tag =
@@ -1242,7 +1242,7 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
                 b"unable to canonicalize lang_tag\0".as_ptr()
                     as *const ::core::ffi::c_char,
             );
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         let cur_lang_tag =
@@ -1251,7 +1251,7 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
         if php_zend_type_core::value_is_zero(result) {
             _efree(cur_lang_tag as *mut ::core::ffi::c_void);
             zend_string_release_ex(can_lang_tag, false);
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         let cur_loc_range =
@@ -1262,7 +1262,7 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
             zend_string_release_ex(can_lang_tag, false);
             _efree(cur_loc_range as *mut ::core::ffi::c_void);
             zend_string_release_ex(can_loc_range, false);
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         // check if prefix: strstr(cur_lang_tag, cur_loc_range) == cur_lang_tag
@@ -1279,7 +1279,7 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
                 _efree(cur_loc_range as *mut ::core::ffi::c_void);
                 zend_string_release_ex(can_lang_tag, false);
                 zend_string_release_ex(can_loc_range, false);
-                retval_bool(return_value, true);
+                retval_bool(&mut *(return_value), true);
                 return;
             }
         }
@@ -1287,14 +1287,14 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
         _efree(cur_loc_range as *mut ::core::ffi::c_void);
         zend_string_release_ex(can_lang_tag, false);
         zend_string_release_ex(can_loc_range, false);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     } else {
         let cur_lang_tag =
             _ecalloc(1, libc_strlen(lang_tag) + 1) as *mut ::core::ffi::c_char;
         result = str_to_match(lang_tag, cur_lang_tag);
         if php_zend_type_core::value_is_zero(result) {
             _efree(cur_lang_tag as *mut ::core::ffi::c_void);
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         let cur_loc_range =
@@ -1303,7 +1303,7 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
         if php_zend_type_core::value_is_zero(result) {
             _efree(cur_lang_tag as *mut ::core::ffi::c_void);
             _efree(cur_loc_range as *mut ::core::ffi::c_void);
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         let token = php_memnstr(
@@ -1317,13 +1317,13 @@ pub unsafe extern "C" fn zif_locale_filter_matches(
             if is_id_separator(chrcheck) || php_zend_type_core::value_is_zero(chrcheck) {
                 _efree(cur_lang_tag as *mut ::core::ffi::c_void);
                 _efree(cur_loc_range as *mut ::core::ffi::c_void);
-                retval_bool(return_value, true);
+                retval_bool(&mut *(return_value), true);
                 return;
             }
         }
         _efree(cur_lang_tag as *mut ::core::ffi::c_void);
         _efree(cur_loc_range as *mut ::core::ffi::c_void);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 
@@ -1514,7 +1514,7 @@ pub unsafe extern "C" fn zif_locale_lookup(
     }
     let hash_arr = (*arr).value.arr;
     if intl_check_locale_len(loc_range_len) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     if php_zend_type_core::ptr_is_absent(hash_arr.is_null()) || zend_hash_num_elements(hash_arr) == 0 {
@@ -1533,7 +1533,7 @@ pub unsafe extern "C" fn zif_locale_lookup(
         if php_zend_type_core::ptr_is_present(result_str.is_null()) {
             zend_string_release_ex(result_str, false);
         }
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     if php_zend_type_core::ptr_is_absent(result_str.is_null()) || *zstr_val(result_str) == 0 {
@@ -1592,7 +1592,7 @@ pub unsafe extern "C" fn zif_locale_accept_from_http(
                     U_ILLEGAL_ARGUMENT_ERROR,
                     b"locale string too long\0".as_ptr() as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
             if php_zend_type_core::ptr_is_absent(end.is_null()) {
@@ -1609,7 +1609,7 @@ pub unsafe extern "C" fn zif_locale_accept_from_http(
             ::core::ptr::null_mut(),
             b"failed to retrieve locale list\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let len = uloc_acceptLanguageFromHTTP(
@@ -1628,12 +1628,12 @@ pub unsafe extern "C" fn zif_locale_accept_from_http(
             b"failed to find acceptable locale\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     // ULOC_ACCEPT_FAILED = 0
     if php_zend_type_core::value_is_negative(len) || php_zend_type_core::value_is_zero(out_result) {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_stringl(return_value, result_locale.as_ptr(), len as usize);
@@ -1660,7 +1660,7 @@ pub unsafe extern "C" fn zif_locale_is_right_to_left(
     if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
-    retval_bool(return_value, uloc_isRightToLeft(locale) != 0);
+    retval_bool(&mut *(return_value), uloc_isRightToLeft(locale) != 0);
 }
 
 /// PHP_FUNCTION(locale_add_likely_subtags)
@@ -1697,11 +1697,11 @@ pub unsafe extern "C" fn zif_locale_add_likely_subtags(
             ::core::ptr::null_mut(),
             b"invalid locale\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     if php_zend_type_core::value_is_negative(maximized_locale_len) {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_stringl(
@@ -1745,11 +1745,11 @@ pub unsafe extern "C" fn zif_locale_minimize_subtags(
             ::core::ptr::null_mut(),
             b"invalid locale\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     if php_zend_type_core::value_is_negative(minimized_locale_len) {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_stringl(

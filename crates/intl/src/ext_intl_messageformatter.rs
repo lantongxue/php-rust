@@ -416,7 +416,7 @@ pub unsafe extern "C" fn zif_msgfmt_create(
     object_init_ex(return_value, MessageFormatter_ce_ptr);
     if msgfmt_ctor(execute_data, return_value) == FAILURE {
         zval_ptr_dtor(return_value);
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
     }
 }
 
@@ -446,7 +446,7 @@ pub unsafe extern "C" fn zif_msgfmt_get_error_code(
         return;
     }
     let mfo = msg_fetch(object);
-    retval_long(return_value, msg_err_code(&mut *(mfo)) as i64);
+    retval_long(&mut *(return_value), msg_err_code(&mut *(mfo)) as i64);
 }
 
 #[no_mangle]
@@ -482,7 +482,7 @@ pub unsafe extern "C" fn zif_msgfmt_get_pattern(
     if php_zend_type_core::ptr_is_present((*mfo).orig_format.is_null()) {
         retval_stringl(return_value, (*mfo).orig_format, (*mfo).orig_format_len as usize);
     } else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 
@@ -531,7 +531,7 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
         intl_error_set_code(::core::ptr::null_mut(), msg_err_code(&mut *(mfo)));
         intl_errors_set_custom_msg(msg_err_ptr(&mut *(mfo)), msg);
         _efree(msg as *mut ::core::ffi::c_void);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     umsg_close((*mfo).umsgf);
@@ -546,7 +546,7 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
         zend_string_release_ex((*mfo).arg_types as *mut zend_string, false);
         (*mfo).arg_types = ::core::ptr::null_mut();
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1549,7 +1549,7 @@ unsafe fn msgfmt_do_format(
     return_value: *mut zval,
 ) {
     if msg_err_code(&mut *(mfo)) > 0 {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let mut provided: BTreeMap<Vec<u8>, Converted> = BTreeMap::new();
@@ -1610,7 +1610,7 @@ unsafe fn msgfmt_do_format(
         return; // RETURN_THROWS
     }
     if msg_err_code(&mut *(mfo)) > 0 {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let pattern = msg_orig_pattern(mfo);
@@ -1628,7 +1628,7 @@ unsafe fn msgfmt_do_format(
             if *ty != ArgType::Str {
                 if let Some(Converted::Str(_)) = provided.get(name) {
                     set_err_msg(mfo, U_INVALID_FORMAT_ERROR, b"Call to ICU MessageFormat::format() has failed\0", ::core::ptr::null());
-                    retval_bool(return_value, false);
+                    retval_bool(&mut *(return_value), false);
                     return;
                 }
             }
@@ -1742,7 +1742,7 @@ unsafe fn msgfmt_do_format(
             _efree(result as *mut ::core::ffi::c_void);
         }
         set_err_msg(mfo, format_status, b"Call to ICU MessageFormat::format() has failed\0", ::core::ptr::null());
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let u8str = intl_convert_utf16_to_utf8(result, result_len, msg_err_code_ptr(&mut *(mfo)));
@@ -1791,7 +1791,7 @@ pub unsafe extern "C" fn zif_msgfmt_format_message(
         return;
     }
     if intl_check_locale_len(locale_len) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     // Stack MessageFormatter_object (upstream memset + init).
@@ -1834,7 +1834,7 @@ pub unsafe extern "C" fn zif_msgfmt_format_message(
         intl_error_set_code(::core::ptr::null_mut(), msg_err_code(&mut *(mfo)));
         intl_errors_set_custom_msg(msg_err_ptr(&mut *(mfo)), msg);
         _efree(msg as *mut ::core::ffi::c_void);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         msgformat_data_free(mfo);
         return;
     }
@@ -2333,7 +2333,7 @@ pub unsafe extern "C" fn zif_msgfmt_parse_message(
         return;
     }
     if intl_check_locale_len(locale_len) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     let mut mfo_storage = msg_object_layout {

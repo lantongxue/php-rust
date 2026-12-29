@@ -976,7 +976,7 @@ pub unsafe extern "C" fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
 
     (*blocks.add(1)).dom_parent = 0;
 
-    if ir_list_len(&worklist) != 0 {
+    if ir_list_len(&*(&worklist)) != 0 {
         let mut complete = true;
 
         /* Check if all the back-edges lead to the loop headers */
@@ -1006,7 +1006,7 @@ pub unsafe extern "C" fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
                 complete = false;
                 break;
             }
-            if ir_list_len(&worklist) == 0 {
+            if ir_list_len(&*(&worklist)) == 0 {
                 break;
             }
         }
@@ -1168,11 +1168,11 @@ unsafe fn ir_collect_irreducible_loops(
     let blocks = (*ctx).cfg_blocks;
     let edges = (*ctx).cfg_edges;
 
-    debug_assert!(ir_list_len(list) != 0);
-    if ir_list_len(list) > 1 {
+    debug_assert!(ir_list_len(&*(list)) != 0);
+    if ir_list_len(&*(list)) > 1 {
         /* Sort list to process irreducible loops in DFS order (insertion sort) */
         let a = (*list).a.refs;
-        let n = ir_list_len(list);
+        let n = ir_list_len(&*(list));
         let mut i: u32 = 1;
         while i < n {
             let mut j = i;
@@ -1188,7 +1188,7 @@ unsafe fn ir_collect_irreducible_loops(
             i += 1;
         }
     }
-    while ir_list_len(list) != 0 {
+    while ir_list_len(&*(list)) != 0 {
         let hdr = ir_list_pop(list) as u32;
         let mut bb = blocks.add(hdr as usize);
 
@@ -1428,11 +1428,11 @@ pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
                    after all reducible loops with the same dominator tree depth
                  */
                 irreducible_depth = (*bb).dom_depth;
-                if ir_list_capasity(&irreducible_list) == 0 {
+                if ir_list_capasity(&*(&irreducible_list)) == 0 {
                     ir_list_init(&mut irreducible_list, 16);
                 }
                 ir_list_push(&mut irreducible_list, b as ir_ref);
-                ir_list_clear(&mut work.l);
+                ir_list_clear(&mut *(&mut work.l));
             } else if ir_worklist_len(&work) != 0 {
                 /* collect members of the reducible loop */
                 let hdr = b;
@@ -1486,7 +1486,7 @@ pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
     }
 
     debug_assert!(php_zend_type_core::value_is_zero(irreducible_depth));
-    if ir_list_capasity(&irreducible_list) != 0 {
+    if ir_list_capasity(&*(&irreducible_list)) != 0 {
         ir_list_free(&mut irreducible_list);
     }
 

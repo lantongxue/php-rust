@@ -90,7 +90,7 @@ unsafe fn collator_check_initialized(co: *mut intl_object_layout) -> i32 {
     if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
         intl_error_set_code(::core::ptr::null_mut(), err_code(co));
         intl_errors_set_custom_msg(
-            err_ptr(co),
+            err_ptr(&mut *(co)),
             b"Object not initialized\0".as_ptr() as *const ::core::ffi::c_char,
         );
         zend_throw_error(
@@ -110,8 +110,8 @@ unsafe fn collator_check_status(
 ) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), err_code(co));
     if err_code(co) > 0 {
-        intl_errors_set_custom_msg(err_ptr(co), msg.as_ptr() as *const ::core::ffi::c_char);
-        retval_bool(return_value, false);
+        intl_errors_set_custom_msg(err_ptr(&mut *(co)), msg.as_ptr() as *const ::core::ffi::c_char);
+        retval_bool(&mut *(return_value), false);
         return true;
     }
     false
@@ -148,12 +148,12 @@ unsafe fn collator_ctor(execute_data: *mut zend_execute_data, return_value: *mut
     if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
-    (*co).handle = ucol_open(locale, err_code_ptr(co)) as *mut ::core::ffi::c_void;
+    (*co).handle = ucol_open(locale, err_code_ptr(&mut *(co))) as *mut ::core::ffi::c_void;
     // INTL_CTOR_CHECK_STATUS(co, "unable to open ICU collator")
     intl_error_set_code(::core::ptr::null_mut(), err_code(co));
     if err_code(co) > 0 {
         intl_errors_set_custom_msg(
-            err_ptr(co),
+            err_ptr(&mut *(co)),
             b"unable to open ICU collator\0".as_ptr() as *const ::core::ffi::c_char,
         );
         return FAILURE;
@@ -169,7 +169,7 @@ pub unsafe extern "C" fn zif_collator_create(
     object_init_ex(return_value, Collator_ce_ptr);
     if collator_ctor(execute_data, return_value) == FAILURE {
         zval_ptr_dtor(return_value);
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
     }
 }
 
@@ -229,19 +229,19 @@ pub unsafe extern "C" fn zif_collator_compare(
         &raw mut ustr1_len,
         str1,
         str1_len,
-        err_code_ptr(co),
+        err_code_ptr(&mut *(co)),
     );
     if err_code(co) > 0 {
         intl_error_set_code(::core::ptr::null_mut(), err_code(co));
         intl_errors_set_custom_msg(
-            err_ptr(co),
+            err_ptr(&mut *(co)),
             b"Error converting first argument to UTF-16\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
         if php_zend_type_core::ptr_is_present(ustr1.is_null()) {
             _efree(ustr1 as *mut ::core::ffi::c_void);
         }
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     intl_convert_utf8_to_utf16(
@@ -249,12 +249,12 @@ pub unsafe extern "C" fn zif_collator_compare(
         &raw mut ustr2_len,
         str2,
         str2_len,
-        err_code_ptr(co),
+        err_code_ptr(&mut *(co)),
     );
     if err_code(co) > 0 {
         intl_error_set_code(::core::ptr::null_mut(), err_code(co));
         intl_errors_set_custom_msg(
-            err_ptr(co),
+            err_ptr(&mut *(co)),
             b"Error converting second argument to UTF-16\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
@@ -264,7 +264,7 @@ pub unsafe extern "C" fn zif_collator_compare(
         if php_zend_type_core::ptr_is_present(ustr2.is_null()) {
             _efree(ustr2 as *mut ::core::ffi::c_void);
         }
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let result = ucol_strcoll(
@@ -280,7 +280,7 @@ pub unsafe extern "C" fn zif_collator_compare(
     if php_zend_type_core::ptr_is_present(ustr2.is_null()) {
         _efree(ustr2 as *mut ::core::ffi::c_void);
     }
-    retval_long(return_value, result as i64);
+    retval_long(&mut *(return_value), result as i64);
 }
 
 // ---- collator_attr.c ----
@@ -311,12 +311,12 @@ pub unsafe extern "C" fn zif_collator_get_attribute(
     let value = ucol_getAttribute(
         (*co).handle as *const UCollator,
         attribute as i32,
-        err_code_ptr(co),
+        err_code_ptr(&mut *(co)),
     );
     if collator_check_status(co, b"Error getting attribute value\0", return_value) {
         return;
     }
-    retval_long(return_value, value as i64);
+    retval_long(&mut *(return_value), value as i64);
 }
 
 #[no_mangle]
@@ -348,12 +348,12 @@ pub unsafe extern "C" fn zif_collator_set_attribute(
         (*co).handle as *mut UCollator,
         attribute as i32,
         value as i32,
-        err_code_ptr(co),
+        err_code_ptr(&mut *(co)),
     );
     if collator_check_status(co, b"Error setting attribute value\0", return_value) {
         return;
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -377,10 +377,7 @@ pub unsafe extern "C" fn zif_collator_get_strength(
     if collator_check_initialized(co) == FAILURE {
         return;
     }
-    retval_long(
-        return_value,
-        ucol_getStrength((*co).handle as *const UCollator) as i64,
-    );
+    retval_long(&mut *(return_value), ucol_getStrength((*co).handle as *const UCollator) as i64);
 }
 
 #[no_mangle]
@@ -407,7 +404,7 @@ pub unsafe extern "C" fn zif_collator_set_strength(
         return;
     }
     ucol_setStrength((*co).handle as *mut UCollator, strength as i32);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 // ---- collator_locale.c ----
@@ -438,7 +435,7 @@ pub unsafe extern "C" fn zif_collator_get_locale(
     let locale_name = ucol_getLocaleByType(
         (*co).handle as *const UCollator,
         type_ as i32,
-        err_code_ptr(co),
+        err_code_ptr(&mut *(co)),
     );
     if collator_check_status(co, b"Error getting locale by type\0", return_value) {
         return;
@@ -466,7 +463,7 @@ pub unsafe extern "C" fn zif_collator_get_error_code(
         return;
     }
     let co = fetch_intl_object(object);
-    retval_long(return_value, err_code(co) as i64);
+    retval_long(&mut *(return_value), err_code(co) as i64);
 }
 
 #[no_mangle]
@@ -487,7 +484,7 @@ pub unsafe extern "C" fn zif_collator_get_error_message(
         return;
     }
     let co = fetch_intl_object(object);
-    let message = intl_error_get_message(err_ptr(co));
+    let message = intl_error_get_message(err_ptr(&mut *(co)));
     retval_str(return_value, message);
 }
 
@@ -1156,7 +1153,7 @@ unsafe fn collator_sort_internal(
     set_globals_compare_func(collator_get_compare_function(sort_flags));
     let hash = (*array).value.arr;
     let sorted = zend_array_dup(hash);
-    collator_convert_hash_from_utf8_to_utf16(sorted, err_code_ptr(co));
+    collator_convert_hash_from_utf8_to_utf16(sorted, err_code_ptr(&mut *(co)));
     if err_code(co) > 0 {
         zend_array_destroy(sorted);
     }
@@ -1177,7 +1174,7 @@ unsafe fn collator_sort_internal(
         renumber,
     );
     set_globals_current_collator(saved_collator);
-    collator_convert_hash_from_utf16_to_utf8(sorted, err_code_ptr(co));
+    collator_convert_hash_from_utf16_to_utf8(sorted, err_code_ptr(&mut *(co)));
     if err_code(co) > 0 {
         zend_array_destroy(sorted);
     }
@@ -1192,7 +1189,7 @@ unsafe fn collator_sort_internal(
     (*array).value.arr = sorted;
     (*array).u1 = IS_ARRAY_EX;
     zval_ptr_dtor(&raw mut garbage);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1262,7 +1259,7 @@ pub unsafe extern "C" fn zif_collator_sort_with_sort_keys(
     }
     let hash = (*array).value.arr;
     if php_zend_type_core::ptr_is_absent(hash.is_null()) || zend_hash_num_elements(hash) == 0 {
-        retval_bool(return_value, true);
+        retval_bool(&mut *(return_value), true);
         return;
     }
     let mut sort_key_buf = _ecalloc(DEF_SORT_KEYS_BUF_SIZE as usize, 1) as *mut u8;
@@ -1287,12 +1284,12 @@ pub unsafe extern "C" fn zif_collator_sort_with_sort_keys(
                 &raw mut utf16_len,
                 zstr_val((*hash_data).value.str_0),
                 zstr_len((*hash_data).value.str_0),
-                err_code_ptr(co),
+                err_code_ptr(&mut *(co)),
             );
             if err_code(co) > 0 {
                 intl_error_set_code(::core::ptr::null_mut(), err_code(co));
                 intl_errors_set_custom_msg(
-                    err_ptr(co),
+                    err_ptr(&mut *(co)),
                     b"Sort with sort keys failed\0".as_ptr() as *const ::core::ffi::c_char,
                 );
                 failed = true;
@@ -1356,7 +1353,7 @@ pub unsafe extern "C" fn zif_collator_sort_with_sort_keys(
         }
         _efree(sort_key_indx_buf as *mut ::core::ffi::c_void);
         _efree(sort_key_buf as *mut ::core::ffi::c_void);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     for j in 0..sort_key_count {
@@ -1384,7 +1381,7 @@ pub unsafe extern "C" fn zif_collator_sort_with_sort_keys(
     zval_ptr_dtor(&raw mut garbage);
     _efree(sort_key_indx_buf as *mut ::core::ffi::c_void);
     _efree(sort_key_buf as *mut ::core::ffi::c_void);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1419,17 +1416,17 @@ pub unsafe extern "C" fn zif_collator_get_sort_key(
         &raw mut ustr_len,
         str_,
         str_len,
-        err_code_ptr(co),
+        err_code_ptr(&mut *(co)),
     );
     if err_code(co) > 0 {
         intl_error_set_code(::core::ptr::null_mut(), err_code(co));
         intl_errors_set_custom_msg(
-            err_ptr(co),
+            err_ptr(&mut *(co)),
             b"Error converting first argument to UTF-16\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
         _efree(ustr as *mut ::core::ffi::c_void);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let mut key_len = ucol_getSortKey(
@@ -1441,7 +1438,7 @@ pub unsafe extern "C" fn zif_collator_get_sort_key(
     );
     if php_zend_type_core::value_is_zero(key_len) {
         _efree(ustr as *mut ::core::ffi::c_void);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let key_str = zend_string_alloc(key_len as usize, false);
@@ -1455,7 +1452,7 @@ pub unsafe extern "C" fn zif_collator_get_sort_key(
     _efree(ustr as *mut ::core::ffi::c_void);
     if php_zend_type_core::value_is_zero(key_len) {
         zend_string_efree(key_str);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     zstr_set_len(key_str, (key_len - 1) as usize);
@@ -1472,12 +1469,12 @@ pub unsafe fn collator_object_destroy(co: *mut intl_object_layout) {
         ucol_close((*co).handle as *mut UCollator);
         (*co).handle = ::core::ptr::null_mut();
     }
-    intl_error_reset(err_ptr(co) as *mut intl_error);
+    intl_error_reset(err_ptr(&mut *(co)) as *mut intl_error);
 }
 /// collator_object_init() (collator_class.c)
 pub unsafe fn collator_object_init(co: *mut intl_object_layout) {
     if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
-    intl_error_init(err_ptr(co));
+    intl_error_init(err_ptr(&mut *(co)));
 }

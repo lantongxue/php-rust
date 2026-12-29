@@ -265,7 +265,7 @@ pub fn ir_mem_b(base: ir_reg) -> ir_mem {
 }
 /// IR_SPILL_POS_TO_OFFSET (ir_emit_x86.h:1529-1532);
 /// the C macro reads `ctx` from the enclosing scope.
-pub unsafe fn ir_spill_pos_to_offset(ctx: *const ir_ctx, offset: i32) -> i32 {
+pub fn ir_spill_pos_to_offset(ctx: &ir_ctx, offset: i32) -> i32 {
     if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) {
         offset - (*ctx).stack_frame_size
     } else {
@@ -1280,7 +1280,7 @@ pub unsafe extern "C" fn ir_get_spill_slot_offset(
         .add(*(*ctx).vregs.offset(ref_ as isize) as usize))
         .stack_spill_pos;
     debug_assert!(offset != -1);
-    ir_spill_pos_to_offset(ctx, offset)
+    ir_spill_pos_to_offset(&*(ctx), offset)
 }
 
 // ---- Matcher (stage 8b chunk 2, round 568) ----
@@ -3522,7 +3522,7 @@ pub unsafe fn ir_ref_spill_slot_offset(ctx: *mut ir_ctx, ref_: ir_ref, reg: *mut
         return offset;
     }
     *reg = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
-    return ir_spill_pos_to_offset(ctx, offset);
+    return ir_spill_pos_to_offset(&*(ctx), offset);
 }
 
 /// ir_vreg_spill_slot (ir_emit_x86.h:4780-4795).
@@ -3538,7 +3538,7 @@ pub unsafe fn ir_vreg_spill_slot(ctx: *mut ir_ctx, v: ir_ref) -> ir_mem {
         return ir_mem_bo((*ctx).spill_base as ir_reg, offset);
     }
     base = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
-    offset = ir_spill_pos_to_offset(ctx, offset);
+    offset = ir_spill_pos_to_offset(&*(ctx), offset);
     return ir_mem_bo(base, offset);
 }
 
@@ -3561,7 +3561,7 @@ pub unsafe fn ir_var_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
 
     debug_assert!((*var_insn).op == IR_VAR);
     reg = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
-    return ir_mem_bo(reg, ir_spill_pos_to_offset(ctx, (*var_insn).op3));
+    return ir_mem_bo(reg, ir_spill_pos_to_offset(&*(ctx), (*var_insn).op3));
 }
 
 /// ir_may_avoid_spill_load (ir_emit_x86.h:4819-4836).
@@ -3985,10 +3985,10 @@ pub unsafe fn ir_emit_load_mem(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, me
 pub unsafe fn ir_local_offset(ctx: *mut ir_ctx, insn: *mut ir_insn) -> i32 {
     if (*insn).op != IR_PARAM {
         debug_assert!((*insn).op == IR_VAR || (*insn).op == IR_ALLOCA || (*insn).op == IR_VADDR);
-        return ir_spill_pos_to_offset(ctx, (*insn).op3);
+        return ir_spill_pos_to_offset(&*(ctx), (*insn).op3);
     } else {
         debug_assert!(php_zend_type_core::ptr_is_present((*ctx).value_params.is_null()) && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align != 0);
-        return ir_spill_pos_to_offset(ctx, (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).offset);
+        return ir_spill_pos_to_offset(&*(ctx), (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).offset);
     }
 }
 
@@ -24004,7 +24004,7 @@ pub unsafe fn ir_emit_return_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_in
             let mut fp: ir_reg = 0;
 
             debug_assert!(offset != -1);
-            offset = ir_spill_pos_to_offset(ctx, offset);
+            offset = ir_spill_pos_to_offset(&*(ctx), offset);
             fp = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
             ir_emit_store_mem_fp(ctx, type_, ir_mem_bo(fp, offset), op2_reg);
             if type_ == IR_DOUBLE as ir_type {
@@ -26534,7 +26534,7 @@ pub unsafe fn ir_emit_vload(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     }
     debug_assert!((*var_insn).op == IR_VAR);
     fp = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
-    mem = ir_mem_bo(fp, ir_spill_pos_to_offset(ctx, (*var_insn).op3));
+    mem = ir_mem_bo(fp, ir_spill_pos_to_offset(&*(ctx), (*var_insn).op3));
     if def_reg == IR_REG_NONE && ir_is_same_mem_var(ctx, def, (*var_insn).op3) {
         return; // fake load
     }
@@ -26558,7 +26558,7 @@ pub unsafe fn ir_emit_vstore_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_i
 
     debug_assert!((*var_insn).op == IR_VAR);
     fp = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
-    mem = ir_mem_bo(fp, ir_spill_pos_to_offset(ctx, (*var_insn).op3));
+    mem = ir_mem_bo(fp, ir_spill_pos_to_offset(&*(ctx), (*var_insn).op3));
     if ((op3_reg == IR_REG_NONE || ir_reg_spilled(op3_reg))
      && !ir_is_const_ref((*insn).op3)
      && ir_rule(ctx, (*insn).op3) != IR_STATIC_ALLOCA
@@ -26588,7 +26588,7 @@ pub unsafe fn ir_emit_vstore_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_in
 
     debug_assert!((*var_insn).op == IR_VAR);
     fp = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
-    mem = ir_mem_bo(fp, ir_spill_pos_to_offset(ctx, (*var_insn).op3));
+    mem = ir_mem_bo(fp, ir_spill_pos_to_offset(&*(ctx), (*var_insn).op3));
     if ((op3_reg == IR_REG_NONE || ir_reg_spilled(op3_reg))
      && !ir_is_const_ref((*insn).op3)
      && ir_rule(ctx, (*insn).op3) != IR_STATIC_ALLOCA
@@ -28701,7 +28701,7 @@ dasm_put(Dst, 28121, tmp_reg as c_int);
                 } else {
                     offset = (*ctx).ret_slot;
                     debug_assert!(offset != -1);
-                    offset = ir_spill_pos_to_offset(ctx, offset);
+                    offset = ir_spill_pos_to_offset(&*(ctx), offset);
                     fp = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
                     if (*insn).type_ as ir_type == IR_DOUBLE as ir_type {
                         // fstp qword [Ra(fp)+offset]
@@ -30272,7 +30272,7 @@ pub unsafe fn ir_emit_param_move(ctx: *mut ir_ctx, type_: u8, from_reg: ir_reg, 
 {
     let fp: ir_reg = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
 
-    offset = ir_spill_pos_to_offset(ctx, offset);
+    offset = ir_spill_pos_to_offset(&*(ctx), offset);
     debug_assert!(from_reg != IR_REG_NONE || to_reg != IR_REG_NONE);
 
     if ir_is_type_int(type_ as u8) {

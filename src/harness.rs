@@ -2993,7 +2993,7 @@ pub unsafe fn request_startup() {
         // MINITs. init_globals first (apcu pattern) so -d
         // values survive; msgpack_init_globals reads
         // PG(display_errors) like C's MINIT.
-        igbinary::php_igbinary_init_globals(&raw mut igbinary::igbinary_globals);
+        igbinary::php_igbinary_init_globals(&mut igbinary::igbinary_globals);
         let igbinary_ini =
             &raw const igbinary::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(

@@ -603,7 +603,7 @@ pub unsafe extern "C" fn zif_datefmt_create(
     object_init_ex(return_value, IntlDateFormatter_ce_ptr);
     if !datefmt_ctor(execute_data, return_value) {
         zval_ptr_dtor(return_value);
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
     }
 }
 
@@ -659,7 +659,7 @@ pub unsafe extern "C" fn zif_datefmt_get_datetype(
     ) {
         return;
     }
-    retval_long(return_value, (*dfo).date_type as i64);
+    retval_long(&mut *(return_value), (*dfo).date_type as i64);
 }
 
 #[no_mangle]
@@ -678,7 +678,7 @@ pub unsafe extern "C" fn zif_datefmt_get_timetype(
     ) {
         return;
     }
-    retval_long(return_value, (*dfo).time_type as i64);
+    retval_long(&mut *(return_value), (*dfo).time_type as i64);
 }
 
 #[no_mangle]
@@ -760,7 +760,7 @@ pub unsafe extern "C" fn zif_datefmt_set_pattern(
     ) {
         return;
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -793,7 +793,7 @@ pub unsafe extern "C" fn zif_datefmt_get_locale(
         return;
     }
     if php_zend_type_core::ptr_is_absent(loc.is_null()) {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_stringl(return_value, loc, libc_strlen(loc));
@@ -808,7 +808,7 @@ pub unsafe extern "C" fn zif_datefmt_is_lenient(
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
-    retval_bool(return_value, udat_isLenient((*dfo).udatf) != 0);
+    retval_bool(&mut *(return_value), udat_isLenient((*dfo).udatf) != 0);
 }
 
 #[no_mangle]
@@ -897,7 +897,7 @@ unsafe fn set_timezone_impl(
     let Some(zone_id) =
         process_timezone_argument(timezone_object, timezone_string, &raw mut (*dfo).err)
     else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     };
     let cal = udat_getCalendar((*dfo).udatf);
@@ -910,7 +910,7 @@ unsafe fn set_timezone_impl(
             ucal_close(clone);
         }
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -978,10 +978,10 @@ pub unsafe extern "C" fn zif_datefmt_get_calendar(
         return;
     }
     if (*dfo).calendar == -1 {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
-    retval_long(return_value, (*dfo).calendar as i64);
+    retval_long(&mut *(return_value), (*dfo).calendar as i64);
 }
 
 #[no_mangle]
@@ -995,7 +995,7 @@ pub unsafe extern "C" fn zif_datefmt_get_calendar_object(
     }
     let cal = udat_getCalendar((*dfo).udatf);
     if php_zend_type_core::ptr_is_absent(cal.is_null()) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -1006,7 +1006,7 @@ pub unsafe extern "C" fn zif_datefmt_get_calendar_object(
             U_MEMORY_ALLOCATION_ERROR,
             b"Out of memory when cloning calendar\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     calendar_object_create(return_value, clone);
@@ -1078,13 +1078,13 @@ pub unsafe extern "C" fn zif_datefmt_set_calendar(
         &raw mut (*dfo).err,
         old_zone.as_deref(),
     ) else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     };
     udat_setCalendar((*dfo).udatf, cal);
     ucal_close(cal);
     (*dfo).calendar = cal_type as i32;
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 // ---- format ----
@@ -1196,7 +1196,7 @@ pub unsafe extern "C" fn zif_datefmt_format(
     let timestamp = if (*z).u1 & 0xff == IS_ARRAY {
         let hash = (*z).value.arr;
         if php_zend_type_core::ptr_is_absent(hash.is_null()) || zend_hash_num_elements(hash) == 0 {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         let year = arr_ele(dfo, hash, b"tm_year\0") + 1900;
@@ -1214,7 +1214,7 @@ pub unsafe extern "C" fn zif_datefmt_format(
                 status,
                 b"error cloning calendar\0".as_ptr() as *const ::core::ffi::c_char,
             );
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         ucal_setDateTime(
@@ -1236,7 +1236,7 @@ pub unsafe extern "C" fn zif_datefmt_format(
     } else {
         let ts = zval_to_millis(zarg, &raw mut (*dfo).err);
         if php_zend_type_core::value_is_positive((*dfo).err.code) {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         ts
@@ -1288,7 +1288,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
                     b"bad format; if array, it must have two elements\0".as_ptr()
                         as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
             let mut idx = 0u32;
@@ -1317,7 +1317,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
                     U_ILLEGAL_ARGUMENT_ERROR,
                     msg.as_ptr() as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
         } else if (*f).u1 & 0xff == IS_LONG {
@@ -1328,7 +1328,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
                     b"the date/time format type is invalid\0".as_ptr()
                         as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
             date_style = (*f).value.lval;
@@ -1344,7 +1344,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
                     U_ILLEGAL_ARGUMENT_ERROR,
                     b"the format is empty\0".as_ptr() as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
             pattern = true;
@@ -1361,7 +1361,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             U_ILLEGAL_ARGUMENT_ERROR,
             b"invalid locale\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let obj = obj_of_zval(object);
@@ -1376,7 +1376,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
                     b"bad IntlCalendar instance: not initialized properly\0".as_ptr()
                         as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
             let mut status: UErrorCode = U_ZERO_ERROR;
@@ -1388,7 +1388,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
                     b"error obtaining instant from IntlCalendar\0".as_ptr()
                         as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
             let clone = ucal_clone(cal_handle(co), &raw mut status);
@@ -1397,7 +1397,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             let Some((millis, zone_id)) =
                 datetime_decompose(obj, ::core::ptr::null_mut(), true)
             else {
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             };
             let mut status: UErrorCode = U_ZERO_ERROR;
@@ -1409,7 +1409,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
                     b"could not create GregorianCalendar\0".as_ptr()
                         as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
             (millis, cal)
@@ -1420,7 +1420,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
                 b"the passed object must be an instance of either IntlCalendar or DateTimeInterface\0"
                     .as_ptr() as *const ::core::ffi::c_char,
             );
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         };
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -1448,7 +1448,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             if php_zend_type_core::ptr_is_present(cal.is_null()) {
                 ucal_close(cal);
             }
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         df
@@ -1472,7 +1472,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             if php_zend_type_core::ptr_is_present(cal.is_null()) {
                 ucal_close(cal);
             }
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         df
@@ -1512,7 +1512,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             status,
             b"error converting result to UTF-8\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_str(return_value, u8str);
@@ -1637,16 +1637,13 @@ unsafe fn internal_parse_to_timestamp(
     }
     let result = timestamp / 1000.0;
     if result > i64::MAX as f64 || result < i64::MIN as f64 {
-        retval_double(
-            return_value,
-            if result < 0.0 {
+        retval_double(&mut *(return_value), if result < 0.0 {
                 result.ceil()
             } else {
                 result.floor()
-            },
-        );
+            },);
     } else {
-        retval_long(return_value, result as i64);
+        retval_long(&mut *(return_value), result as i64);
     }
 }
 
@@ -1690,7 +1687,7 @@ unsafe fn parse_common(
                 b"String index is out of valid range.\0".as_ptr()
                     as *const ::core::ffi::c_char,
             );
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         parse_pos = long_pos as i32;
@@ -1698,7 +1695,7 @@ unsafe fn parse_common(
             // upstream: (size_t)parse_pos > text_len, so
             // negatives (incl. -1 here) also fail
             if !(update_calendar && parse_pos == -1) {
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
         }
@@ -1903,7 +1900,7 @@ pub unsafe extern "C" fn zif_datefmt_get_error_code(
         return;
     }
     let dfo = dfo_fetch_no_reset(object);
-    retval_long(return_value, (*dfo).err.code as i64);
+    retval_long(&mut *(return_value), (*dfo).err.code as i64);
 }
 
 #[no_mangle]

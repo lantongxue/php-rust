@@ -173,7 +173,7 @@ unsafe extern "C" fn timezone_get_debug_info(
         u2: 0,
     };
     if php_zend_type_core::ptr_is_absent((*to).handle.is_null()) {
-        retval_bool(&raw mut zv, false);
+        retval_bool(&mut zv, false);
         zend_hash_str_update(
             debug_info,
             b"valid\0".as_ptr() as *const ::core::ffi::c_char,
@@ -182,7 +182,7 @@ unsafe extern "C" fn timezone_get_debug_info(
         );
         return debug_info;
     }
-    retval_bool(&raw mut zv, true);
+    retval_bool(&mut zv, true);
     zend_hash_str_update(
         debug_info,
         b"valid\0".as_ptr() as *const ::core::ffi::c_char,
@@ -205,14 +205,14 @@ unsafe extern "C" fn timezone_get_debug_info(
     if php_zend_type_core::value_is_positive(status) {
         return debug_info;
     }
-    retval_long(&raw mut zv, raw as i64);
+    retval_long(&mut zv, raw as i64);
     zend_hash_str_update(
         debug_info,
         b"rawOffset\0".as_ptr() as *const ::core::ffi::c_char,
         9,
         &raw mut zv,
     );
-    retval_long(&raw mut zv, (raw + dst) as i64);
+    retval_long(&mut zv, (raw + dst) as i64);
     zend_hash_str_update(
         debug_info,
         b"currentOffset\0".as_ptr() as *const ::core::ffi::c_char,
@@ -258,8 +258,8 @@ pub unsafe extern "C" fn timezone_register_IntlTimeZone_class() {
     );
     // dtor_obj stays std (memcpy'd); upstream only overrides
     // clone/compare/get_debug_info/free.
-    handler_set_debug(&raw mut TIMEZONE_HANDLERS, timezone_get_debug_info);
-    handler_set_compare(&raw mut TIMEZONE_HANDLERS, timezone_compare_objects);
+    handler_set_debug(&mut TIMEZONE_HANDLERS, timezone_get_debug_info);
+    handler_set_compare(&mut TIMEZONE_HANDLERS, timezone_compare_objects);
 }
 
 // ---- IntlTimeZone methods/functions ----
@@ -314,7 +314,7 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone(
             status,
             b"could not convert time zone id to UTF-16\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     let id = tz_create_id(&String::from_utf8_lossy(&bytes));
@@ -349,7 +349,7 @@ pub unsafe extern "C" fn zif_intltz_from_date_time_zone(
     let type_ = *(base.add(4) as *const i32);
     match convert_datetimezone_id(type_, base, false, ::core::ptr::null_mut()) {
         Some(id) => timezone_object_construct(id, return_value),
-        None => retval_null(return_value),
+        None => retval_null(&mut *(return_value)),
     }
 }
 
@@ -494,11 +494,11 @@ pub unsafe extern "C" fn zif_intltz_count_equivalent_ids(
             status,
             b"could not convert time zone id to UTF-16\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let n = tz_equivalent_ids(&String::from_utf8_lossy(&bytes)).len();
-    retval_long(return_value, n as i64);
+    retval_long(&mut *(return_value), n as i64);
 }
 
 #[no_mangle]
@@ -592,7 +592,7 @@ pub unsafe extern "C" fn zif_intltz_get_canonical_id(
             status,
             b"could not convert time zone id to UTF-16\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let (canon, is_system, status) = tz_canonical_id(&String::from_utf8_lossy(&bytes));
@@ -629,7 +629,7 @@ pub unsafe extern "C" fn zif_intltz_get_region(
             status,
             b"could not convert time zone id to UTF-16\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     match tz_region(&String::from_utf8_lossy(&bytes)) {
@@ -706,7 +706,7 @@ pub unsafe extern "C" fn zif_intltz_get_equivalent_id(
             status,
             b"could not convert time zone id to UTF-16\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let ids = tz_equivalent_ids(&String::from_utf8_lossy(&bytes));
@@ -741,7 +741,7 @@ pub unsafe extern "C" fn zif_intltz_get_iana_id(
             status,
             b"could not convert time zone id to UTF-16\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     };
     let out = icu_utf16_call(
@@ -802,7 +802,7 @@ pub unsafe extern "C" fn zif_intltz_use_daylight_time(
     if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
-    retval_bool(return_value, tz_use_daylight(&tz_id(to)));
+    retval_bool(&mut *(return_value), tz_use_daylight(&tz_id(to)));
 }
 
 #[no_mangle]
@@ -841,7 +841,7 @@ pub unsafe extern "C" fn zif_intltz_get_offset(
     }
     try_assign_ref_long(raw_arg, raw as i64);
     try_assign_ref_long(dst_arg, dst as i64);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -865,7 +865,7 @@ pub unsafe extern "C" fn zif_intltz_get_raw_offset(
     if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
-    retval_long(return_value, tz_raw_offset(&tz_id(to)) as i64);
+    retval_long(&mut *(return_value), tz_raw_offset(&tz_id(to)) as i64);
 }
 
 #[no_mangle]
@@ -899,7 +899,7 @@ pub unsafe extern "C" fn zif_intltz_has_same_rules(
             U_ILLEGAL_ARGUMENT_ERROR,
             b"The second IntlTimeZone is unconstructed\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     // TimeZone::hasSameRules measured equivalent to: same
@@ -913,7 +913,7 @@ pub unsafe extern "C" fn zif_intltz_has_same_rules(
         let (cb, sb, _) = tz_canonical_id(&b);
         sa && sb && ca.is_some() && ca == cb
     };
-    retval_bool(return_value, same);
+    retval_bool(&mut *(return_value), same);
 }
 
 #[no_mangle]
@@ -951,7 +951,7 @@ pub unsafe extern "C" fn zif_intltz_get_display_name(
             U_ILLEGAL_ARGUMENT_ERROR,
             b"wrong display type\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     if php_zend_type_core::ptr_is_absent(locale_str.is_null()) {
@@ -1103,7 +1103,7 @@ pub unsafe extern "C" fn zif_intltz_get_dst_savings(
     if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
-    retval_long(return_value, tz_dst_savings(&tz_id(to)) as i64);
+    retval_long(&mut *(return_value), tz_dst_savings(&tz_id(to)) as i64);
 }
 
 #[no_mangle]
@@ -1128,7 +1128,7 @@ pub unsafe extern "C" fn zif_intltz_to_date_time_zone(
         return;
     }
     if !convert_to_datetimezone(&tz_id(to), &raw mut (*to).err, return_value) {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 
@@ -1150,7 +1150,7 @@ pub unsafe extern "C" fn zif_intltz_get_error_code(
         return;
     }
     let to = tz_fetch_no_reset(object);
-    retval_long(return_value, (*to).err.code as i64);
+    retval_long(&mut *(return_value), (*to).err.code as i64);
 }
 
 #[no_mangle]
@@ -1197,7 +1197,7 @@ pub unsafe extern "C" fn zif_intltz_get_windows_id(
             error,
             b"could not convert time zone id to UTF-16\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     };
     let out = icu_utf16_call(
@@ -1213,7 +1213,7 @@ pub unsafe extern "C" fn zif_intltz_get_windows_id(
             U_ILLEGAL_ARGUMENT_ERROR,
             b"unknown system timezone\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let s = utf16_to_string(&out);
@@ -1244,7 +1244,7 @@ pub unsafe extern "C" fn zif_intltz_get_id_for_windows_id(
             error,
             b"could not convert time zone id to UTF-16\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     };
     let region_c;
@@ -1270,7 +1270,7 @@ pub unsafe extern "C" fn zif_intltz_get_id_for_windows_id(
             U_ILLEGAL_ARGUMENT_ERROR,
             b"unknown windows timezone\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let s = utf16_to_string(&out);
@@ -1542,7 +1542,7 @@ pub unsafe extern "C" fn intl_register_intliterator_class() {
         Some(intliterator_dtor_obj),
         None,
     );
-    handler_set_get_gc(&raw mut INTLITERATOR_HANDLERS, intliterator_get_gc);
+    handler_set_get_gc(&mut INTLITERATOR_HANDLERS, intliterator_get_gc);
 }
 
 unsafe fn iterator_fetch_constructed(
@@ -1603,7 +1603,7 @@ pub unsafe extern "C" fn zim_IntlIterator_key(
         return;
     }
     let iter = (*ii).handle as *mut zend_object_iterator_layout;
-    retval_long(return_value, (*iter).index as i64);
+    retval_long(&mut *(return_value), (*iter).index as i64);
 }
 
 #[no_mangle]
@@ -1664,7 +1664,7 @@ pub unsafe extern "C" fn zim_IntlIterator_valid(
         return;
     }
     let iter = (*ii).handle as *mut zend_object_iterator_layout;
-    retval_bool(return_value, zoi_with_current_valid(iter) == SUCCESS);
+    retval_bool(&mut *(return_value), zoi_with_current_valid(iter) == SUCCESS);
 }
 
 /// Accessor for IntlPartsIterator registration (stage 6):

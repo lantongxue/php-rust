@@ -251,14 +251,14 @@ pub unsafe extern "C" fn zend_string_truncate(s: *mut zend_string, len: usize, _
     s
 }
 
-pub unsafe fn retval_long(rv: *mut zval, v: i64) {
+pub fn retval_long(rv: &mut zval, v: i64) {
     (*rv).value.lval = v;
     (*rv).u1 = IS_LONG;
 }
-pub unsafe fn retval_bool(rv: *mut zval, b: bool) {
+pub fn retval_bool(rv: &mut zval, b: bool) {
     (*rv).u1 = if b { IS_TRUE } else { IS_FALSE };
 }
-pub unsafe fn retval_null(rv: *mut zval) {
+pub fn retval_null(rv: &mut zval) {
     (*rv).u1 = IS_NULL;
 }
 pub unsafe fn retval_str(rv: *mut zval, s: *mut zend_string) {
@@ -444,10 +444,10 @@ pub unsafe fn try_assign_ref_long(zv: *mut zval, lval: i64) {
         }
         let target = (ref_ as *mut u8).add(8) as *mut zval;
         zval_ptr_safe_dtor(target);
-        retval_long(target, lval);
+        retval_long(&mut *(target), lval);
     } else {
         zval_ptr_safe_dtor(zv);
-        retval_long(zv, lval);
+        retval_long(&mut *(zv), lval);
     }
 }
 

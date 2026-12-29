@@ -82,7 +82,7 @@ unsafe fn php_intl_idn_to_46(
     };
     let uts46 = uidna_openUTS46(option, &raw mut status);
     if php_intl_idn_check_status(status, b"failed to open UIDNA instance\0") == FAILURE {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let (buffer_capac, len);
@@ -117,7 +117,7 @@ unsafe fn php_intl_idn_to_46(
     {
         uidna_close(uts46);
         zend_string_efree(buffer);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     *zstr_val(buffer).add(len as usize) = 0;
@@ -146,7 +146,7 @@ unsafe fn php_intl_idn_to_46(
         retval_str(return_value, buffer);
     } else {
         zend_string_release_ex(buffer, false);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
     uidna_close(uts46);
 }

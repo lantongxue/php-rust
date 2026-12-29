@@ -409,8 +409,8 @@ pub const fn handlers_box() -> zend_object_handlers {
 }
 
 /// handlers.read_dimension (rest[3])
-pub unsafe fn handler_set_read_dimension(
-    handlers: *mut zend_object_handlers,
+pub fn handler_set_read_dimension(
+    handlers: &mut zend_object_handlers,
     f: unsafe extern "C" fn(
         *mut ::core::ffi::c_void,
         *mut zval,
@@ -421,8 +421,8 @@ pub unsafe fn handler_set_read_dimension(
     (*handlers).rest[3] = f as *mut ::core::ffi::c_void;
 }
 /// handlers.count_elements (rest[15]; rest[14] is cast_object)
-pub unsafe fn handler_set_count_elements(
-    handlers: *mut zend_object_handlers,
+pub fn handler_set_count_elements(
+    handlers: &mut zend_object_handlers,
     f: unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut i64) -> i32,
 ) {
     (*handlers).rest[15] = f as *mut ::core::ffi::c_void;

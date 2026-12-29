@@ -253,7 +253,7 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
     /* 1. Find a set of blocks where the node is TOTALLY_USEFUL (not PARTIALLY_DEAD)
      * 1.1. Collect the blocks where the node is really USED.
      */
-    ir_sparse_set_clear(&mut (*data).totally_useful);
+    ir_sparse_set_clear(&mut *(&mut (*data).totally_useful));
 
     let mut use_list = (*ctx).use_lists.offset(ref_ as isize);
     let mut n = (*use_list).count;
@@ -314,7 +314,7 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
         }
     }
 
-    while ir_list_len(&(*data).worklist) != 0 {
+    while ir_list_len(&*(&(*data).worklist)) != 0 {
         let i = ir_list_pop(&mut (*data).worklist) as u32;
         if !ir_sparse_set_in(&(*data).totally_useful, i) {
             let bb = (*ctx).cfg_blocks.add(i as usize);
@@ -322,7 +322,7 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
             if _check_successors(ctx, bb, data) {
                 if i == b {
                     /* node is TOTALLY_USEFUL in the scheduled block */
-                    ir_list_clear(&mut (*data).worklist);
+                    ir_list_clear(&mut *(&mut (*data).worklist));
                     return false;
                 }
                 ir_sparse_set_add(&mut (*data).totally_useful, i);
@@ -743,7 +743,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
         }
 
         /* Place all live nodes to the first block */
-        while ir_list_len(queue_early) != 0 {
+        while ir_list_len(&*(queue_early)) != 0 {
             ref_ = ir_list_pop(queue_early);
             let insn = (*ctx).ir_base.offset(ref_ as isize);
             let mut n = (*insn).inputs_count as ir_ref;
@@ -832,7 +832,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
         b -= 1;
     }
 
-    let mut n = ir_list_len(queue_early);
+    let mut n = ir_list_len(&*(queue_early));
     while php_zend_type_core::value_is_positive(n) {
         n -= 1;
         let mut ref_ = ir_list_at(queue_early, n);
@@ -855,7 +855,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
     ir_list_init(&mut (*data).worklist, (*ctx).cfg_blocks_count + 1);
     (*ctx).data = data as *mut c_void;
 
-    let mut n = ir_list_len(queue_late);
+    let mut n = ir_list_len(&*(queue_late));
     while php_zend_type_core::value_is_positive(n) {
         n -= 1;
         let ref_ = ir_list_at(queue_late, n);
@@ -1516,7 +1516,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
         (*nul).inputs_count = 0;
         (*nul).op2 = 0;
         (*nul).op3 = 0;
-        make_nop(base.offset(IR_UNUSED as isize));
+        make_nop(&mut *(base.offset(IR_UNUSED as isize)));
     }
 
     /* Copy instructions, use lists and use edges */

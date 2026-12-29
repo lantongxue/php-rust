@@ -1293,8 +1293,8 @@ pub static mut ini_entries: [zend_ini_entry_def; 3] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 3];
-pub unsafe fn php_igbinary_init_globals(
-    mut igbinary_globals_0: *mut zend_igbinary_globals,
+pub fn php_igbinary_init_globals(
+    igbinary_globals_0: &mut zend_igbinary_globals,
 ) {
     (*igbinary_globals_0).compact_strings = 1 as ::core::ffi::c_int != 0;
     (*igbinary_globals_0).unserialize_max_depth = 4096 as zend_long;

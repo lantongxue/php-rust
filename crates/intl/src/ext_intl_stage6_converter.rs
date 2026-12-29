@@ -348,7 +348,7 @@ unsafe extern "C" fn to_u_callback(
         u1: IS_UNDEF,
         u2: 0,
     }; 4];
-    retval_long(&raw mut zargs[0], reason as i64);
+    retval_long(&mut zargs[0], reason as i64);
     if php_zend_type_core::ptr_is_present((*args).source.is_null()) {
         let len = (*args).source_limit.offset_from((*args).source) as usize;
         retval_stringl(&raw mut zargs[1], (*args).source, len);
@@ -360,7 +360,7 @@ unsafe extern "C" fn to_u_callback(
     } else {
         retval_empty_string(&raw mut zargs[2]);
     }
-    retval_long(&raw mut zargs[3], *p_error_code as i64);
+    retval_long(&mut zargs[3], *p_error_code as i64);
     make_ref_long(&raw mut zargs[3]);
 
     call_callback(&raw mut (*objval).to_cache, &raw mut retval, zargs.as_mut_ptr());
@@ -445,7 +445,7 @@ unsafe extern "C" fn from_u_callback(
         u1: IS_UNDEF,
         u2: 0,
     }; 4];
-    retval_long(&raw mut zargs[0], reason as i64);
+    retval_long(&mut zargs[0], reason as i64);
     array_init_size(&raw mut zargs[1], length.max(0) as u32);
     zend_hash_real_init_packed(zargs[1].value.arr);
     let mut i = 0i32;
@@ -466,8 +466,8 @@ unsafe extern "C" fn from_u_callback(
         };
         add_next_index_long(&raw mut zargs[1], c as i64);
     }
-    retval_long(&raw mut zargs[2], code_point as i64);
-    retval_long(&raw mut zargs[3], *p_error_code as i64);
+    retval_long(&mut zargs[2], code_point as i64);
+    retval_long(&mut zargs[3], *p_error_code as i64);
     make_ref_long(&raw mut zargs[3]);
 
     call_callback(
@@ -611,7 +611,7 @@ unsafe fn do_set_encoding(
     } else {
         &raw mut (*objval).dest
     };
-    retval_bool(return_value, set_encoding(objval, pcnv, enc));
+    retval_bool(&mut *(return_value), set_encoding(objval, pcnv, enc));
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_setSourceEncoding(
@@ -644,13 +644,13 @@ unsafe fn do_get_encoding(
     intl_errors_reset(conv_err(objval));
     let cnv = if is_src { (*objval).src } else { (*objval).dest };
     if php_zend_type_core::ptr_is_absent(cnv.is_null()) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     let name = ucnv_getName(cnv, &raw mut (*objval).error.code);
     if php_zend_type_core::value_is_positive((*objval).error.code) {
         throw_ufailure(objval, (*objval).error.code);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_stringl(return_value, name, libc_strlen(name));
@@ -686,16 +686,16 @@ unsafe fn do_get_type(
     intl_errors_reset(conv_err(objval));
     let cnv = if is_src { (*objval).src } else { (*objval).dest };
     if php_zend_type_core::ptr_is_absent(cnv.is_null()) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     let t = ucnv_getType(cnv);
     if php_zend_type_core::value_is_positive((*objval).error.code) {
         throw_ufailure(objval, (*objval).error.code);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
-    retval_long(return_value, t as i64);
+    retval_long(&mut *(return_value), t as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getSourceType(
@@ -798,7 +798,7 @@ pub unsafe extern "C" fn zim_UConverter_setSubstChars(
         );
         ret = false;
     }
-    retval_bool(return_value, ret);
+    retval_bool(&mut *(return_value), ret);
 }
 
 #[no_mangle]
@@ -819,7 +819,7 @@ pub unsafe extern "C" fn zim_UConverter_getSubstChars(
     }
     intl_errors_reset(conv_err(objval));
     if php_zend_type_core::ptr_is_absent((*objval).src.is_null()) {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     ucnv_getSubstChars(
@@ -830,7 +830,7 @@ pub unsafe extern "C" fn zim_UConverter_getSubstChars(
     );
     if php_zend_type_core::value_is_positive(error) {
         throw_ufailure(objval, error);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_stringl(
@@ -988,7 +988,7 @@ pub unsafe extern "C" fn zim_UConverter_convert(
     if php_zend_type_core::ptr_is_present(ret.is_null()) {
         retval_str(return_value, ret);
     } else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 
@@ -1074,10 +1074,10 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
         }
         if php_zend_type_core::value_is_positive(error) {
             throw_ufailure(::core::ptr::null_mut(), error);
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
         }
     } else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
     if php_zend_type_core::ptr_is_present(src_cnv.is_null()) {
         ucnv_close(src_cnv);
@@ -1100,10 +1100,7 @@ pub unsafe extern "C" fn zim_UConverter_getErrorCode(
     {
         return;
     }
-    retval_long(
-        return_value,
-        intl_error_get_code(conv_err(objval) as *mut intl_error) as i64,
-    );
+    retval_long(&mut *(return_value), intl_error_get_code(conv_err(objval) as *mut intl_error) as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getErrorMessage(
@@ -1122,7 +1119,7 @@ pub unsafe extern "C" fn zim_UConverter_getErrorMessage(
     if php_zend_type_core::ptr_is_present(message.is_null()) {
         retval_str(return_value, message);
     } else {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
     }
 }
 
@@ -1168,7 +1165,7 @@ pub unsafe extern "C" fn zim_UConverter_getAliases(
     let count = ucnv_countAliases(name, &raw mut error);
     if php_zend_type_core::value_is_positive(error) {
         throw_ufailure(::core::ptr::null_mut(), error);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     array_init_size(return_value, count as u32);
@@ -1179,7 +1176,7 @@ pub unsafe extern "C" fn zim_UConverter_getAliases(
         if php_zend_type_core::value_is_positive(error) {
             throw_ufailure(::core::ptr::null_mut(), error);
             zend_array_destroy((*return_value).value.arr);
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
             return;
         }
         add_next_index_string(return_value, alias);
@@ -1208,7 +1205,7 @@ pub unsafe extern "C" fn zim_UConverter_getStandards(
         if php_zend_type_core::value_is_positive(error) {
             throw_ufailure(::core::ptr::null_mut(), error);
             zend_array_destroy((*return_value).value.arr);
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
             return;
         }
         add_next_index_string(return_value, name);

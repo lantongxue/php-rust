@@ -41,8 +41,8 @@ pub unsafe fn check_status(
 ) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), err_code(intern));
     if err_code(intern) > 0 {
-        intl_errors_set_custom_msg(err_ptr(intern), msg.as_ptr() as *const ::core::ffi::c_char);
-        retval_bool(return_value, false);
+        intl_errors_set_custom_msg(err_ptr(&mut *(intern)), msg.as_ptr() as *const ::core::ffi::c_char);
+        retval_bool(&mut *(return_value), false);
         return true;
     }
     false
@@ -52,7 +52,7 @@ pub unsafe fn check_status(
 pub unsafe fn ctor_check_status(intern: *mut intl_object_layout, msg: &[u8]) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), err_code(intern));
     if err_code(intern) > 0 {
-        intl_errors_set_custom_msg(err_ptr(intern), msg.as_ptr() as *const ::core::ffi::c_char);
+        intl_errors_set_custom_msg(err_ptr(&mut *(intern)), msg.as_ptr() as *const ::core::ffi::c_char);
         return true;
     }
     false
@@ -66,7 +66,7 @@ pub unsafe fn retval_utf8(
     free_it: bool,
     return_value: *mut zval,
 ) {
-    let u8str = intl_convert_utf16_to_utf8(ustring, ulen, err_code_ptr(intern));
+    let u8str = intl_convert_utf16_to_utf8(ustring, ulen, err_code_ptr(&mut *(intern)));
     if free_it {
         _efree(ustring as *mut ::core::ffi::c_void);
     }

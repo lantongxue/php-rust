@@ -142,7 +142,7 @@ pub unsafe extern "C" fn zif_grapheme_strlen(
     }
     let mut ret_len = grapheme_ascii_check(string as *const u8, string_len);
     if php_zend_type_core::value_is_nonnegative(ret_len) {
-        retval_long(return_value, string_len as i64);
+        retval_long(&mut *(return_value), string_len as i64);
         return;
     }
     intl_convert_utf8_to_utf16(
@@ -162,7 +162,7 @@ pub unsafe extern "C" fn zif_grapheme_strlen(
         if php_zend_type_core::ptr_is_present(ustring.is_null()) {
             _efree(ustring as *mut ::core::ffi::c_void);
         }
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     ret_len = grapheme_split_string(ustring, ustring_len, ::core::ptr::null_mut(), 0) as i64;
@@ -170,9 +170,9 @@ pub unsafe extern "C" fn zif_grapheme_strlen(
         _efree(ustring as *mut ::core::ffi::c_void);
     }
     if php_zend_type_core::value_is_nonnegative(ret_len) {
-        retval_long(return_value, ret_len);
+        retval_long(&mut *(return_value), ret_len);
     } else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 
@@ -251,11 +251,11 @@ pub unsafe extern "C" fn zif_grapheme_strpos(
             haystack.add(haystack_len),
         );
         if php_zend_type_core::ptr_is_present(found.is_null()) {
-            retval_long(return_value, found.offset_from(haystack) as i64);
+            retval_long(&mut *(return_value), found.offset_from(haystack) as i64);
             return;
         }
         if grapheme_ascii_check(needle as *const u8, needle_len) >= 0 {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
     }
@@ -271,9 +271,9 @@ pub unsafe extern "C" fn zif_grapheme_strpos(
         locale,
     );
     if php_zend_type_core::value_is_nonnegative(ret_pos) {
-        retval_long(return_value, ret_pos as i64);
+        retval_long(&mut *(return_value), ret_pos as i64);
     } else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 
@@ -338,11 +338,11 @@ pub unsafe extern "C" fn zif_grapheme_stripos(
         _efree(haystack_dup as *mut ::core::ffi::c_void);
         _efree(needle_dup as *mut ::core::ffi::c_void);
         if php_zend_type_core::value_is_nonnegative(found_off) {
-            retval_long(return_value, found_off);
+            retval_long(&mut *(return_value), found_off);
             return;
         }
         if grapheme_ascii_check(needle as *const u8, needle_len) >= 0 {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
     }
@@ -358,9 +358,9 @@ pub unsafe extern "C" fn zif_grapheme_stripos(
         locale,
     );
     if php_zend_type_core::value_is_nonnegative(ret_pos) {
-        retval_long(return_value, ret_pos as i64);
+        retval_long(&mut *(return_value), ret_pos as i64);
     } else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 
@@ -405,11 +405,11 @@ pub unsafe extern "C" fn zif_grapheme_strrpos(
         let ret_pos =
             grapheme_strrpos_ascii(haystack, haystack_len, needle, needle_len, offset);
         if php_zend_type_core::value_is_nonnegative(ret_pos) {
-            retval_long(return_value, ret_pos);
+            retval_long(&mut *(return_value), ret_pos);
             return;
         }
         if grapheme_ascii_check(needle as *const u8, needle_len) >= 0 {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
     }
@@ -425,9 +425,9 @@ pub unsafe extern "C" fn zif_grapheme_strrpos(
         locale,
     );
     if php_zend_type_core::value_is_nonnegative(ret_pos) {
-        retval_long(return_value, ret_pos as i64);
+        retval_long(&mut *(return_value), ret_pos as i64);
     } else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 
@@ -478,11 +478,11 @@ pub unsafe extern "C" fn zif_grapheme_strripos(
         _efree(haystack_dup as *mut ::core::ffi::c_void);
         _efree(needle_dup as *mut ::core::ffi::c_void);
         if php_zend_type_core::value_is_nonnegative(ret_pos) {
-            retval_long(return_value, ret_pos);
+            retval_long(&mut *(return_value), ret_pos);
             return;
         }
         if grapheme_ascii_check(needle as *const u8, needle_len) >= 0 {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
     }
@@ -498,9 +498,9 @@ pub unsafe extern "C" fn zif_grapheme_strripos(
         locale,
     );
     if php_zend_type_core::value_is_nonnegative(ret_pos) {
-        retval_long(return_value, ret_pos as i64);
+        retval_long(&mut *(return_value), ret_pos as i64);
     } else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 
@@ -568,7 +568,7 @@ pub unsafe extern "C" fn zif_grapheme_substr(
                 U_ILLEGAL_ARGUMENT_ERROR,
                 b"invalid parameters\0".as_ptr() as *const ::core::ffi::c_char,
             );
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         retval_stringl(return_value, sub_str, asub_str_len as usize);
@@ -588,12 +588,12 @@ pub unsafe extern "C" fn zif_grapheme_substr(
         if php_zend_type_core::ptr_is_present(ustr.is_null()) {
             _efree(ustr as *mut ::core::ffi::c_void);
         }
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let bi = grapheme_get_break_iterator(::core::ptr::null_mut(), &raw mut status);
     if status > U_ZERO_ERROR {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     ubrk_setText(bi, ustr, ustr_len, &raw mut status);
@@ -645,7 +645,7 @@ pub unsafe extern "C" fn zif_grapheme_substr(
                 b"Error converting output string to UTF-8\0".as_ptr()
                     as *const ::core::ffi::c_char,
             );
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         retval_str(return_value, u8_sub_str);
@@ -706,7 +706,7 @@ pub unsafe extern "C" fn zif_grapheme_substr(
             b"Error converting output string to UTF-8\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_str(return_value, u8_sub_str);
@@ -747,7 +747,7 @@ unsafe fn strstr_common_handler(
     {
         let found = php_memnstr(haystack, needle, needle_len, haystack.add(haystack_len));
         if php_zend_type_core::ptr_is_absent(found.is_null()) {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
         let found_offset = found.offset_from(haystack) as usize;
@@ -771,7 +771,7 @@ unsafe fn strstr_common_handler(
         locale,
     );
     if php_zend_type_core::value_is_negative(ret_pos) {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     // U8_FWD_N(haystack, ret_pos, haystack_len, uchar_pos)
@@ -951,7 +951,7 @@ pub unsafe extern "C" fn zif_grapheme_extract(
             U_ILLEGAL_ARGUMENT_ERROR,
             b"start not contained in string\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     if !crate::intl_core::grapheme_size_valid(size) {
@@ -989,7 +989,7 @@ pub unsafe extern "C" fn zif_grapheme_extract(
                     b"grapheme_extract: invalid input string\0".as_ptr()
                         as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
         }
@@ -1023,7 +1023,7 @@ pub unsafe extern "C" fn zif_grapheme_extract(
             ::core::ptr::null_mut(),
             b"Error opening UTF-8 text\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     status = U_ZERO_ERROR;
@@ -1087,13 +1087,13 @@ pub unsafe extern "C" fn zif_grapheme_str_split(
             ::core::ptr::null_mut(),
             b"Error opening UTF-8 text\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     ustatus = U_ZERO_ERROR;
     let bi = grapheme_get_break_iterator(::core::ptr::null_mut(), &raw mut ustatus);
     if ustatus > U_ZERO_ERROR {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     ubrk_setUText(bi, ut, &raw mut ustatus);
@@ -1195,7 +1195,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
             b"Error converting input string to UTF-16\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         if php_zend_type_core::ptr_is_present(ustring1.is_null()) {
             _efree(ustring1 as *mut ::core::ffi::c_void);
         }
@@ -1225,7 +1225,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
             b"Error converting input string to UTF-16\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         if php_zend_type_core::ptr_is_present(ustring2.is_null()) {
             _efree(ustring2 as *mut ::core::ffi::c_void);
         }
@@ -1256,7 +1256,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         }
     };
     if php_zend_type_core::value_is_negative(strlen_1) || php_zend_type_core::value_is_negative(strlen_2) {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         cleanup(
             ::core::ptr::null_mut(),
             ::core::ptr::null_mut(),
@@ -1265,7 +1265,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         return;
     }
     if php_zend_type_core::value_is_zero(strlen_1) {
-        retval_long(return_value, strlen_2 as i64 * cost_ins);
+        retval_long(&mut *(return_value), strlen_2 as i64 * cost_ins);
         cleanup(
             ::core::ptr::null_mut(),
             ::core::ptr::null_mut(),
@@ -1274,7 +1274,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         return;
     }
     if php_zend_type_core::value_is_zero(strlen_2) {
-        retval_long(return_value, strlen_1 as i64 * cost_del);
+        retval_long(&mut *(return_value), strlen_1 as i64 * cost_del);
         cleanup(
             ::core::ptr::null_mut(),
             ::core::ptr::null_mut(),
@@ -1290,7 +1290,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
             b"Error on grapheme_get_break_iterator for argument #1 ($string1)\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         cleanup(bi1, ::core::ptr::null_mut(), ::core::ptr::null_mut());
         return;
     }
@@ -1302,7 +1302,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
             b"Error on grapheme_get_break_iterator for argument #2 ($string2)\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         cleanup(bi1, bi2, ::core::ptr::null_mut());
         return;
     }
@@ -1314,7 +1314,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
             b"Error on ubrk_setText for argument #1 ($string1)\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         cleanup(bi1, bi2, ::core::ptr::null_mut());
         return;
     }
@@ -1326,7 +1326,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
             b"Error on ubrk_setText for argument #2 ($string2)\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         cleanup(bi1, bi2, ::core::ptr::null_mut());
         return;
     }
@@ -1337,7 +1337,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
             ::core::ptr::null_mut(),
             b"Error on ucol_open\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         cleanup(bi1, bi2, collator);
         return;
     }
@@ -1397,7 +1397,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         ubrk_first(bi2);
         ::core::mem::swap(&mut p1, &mut p2);
     }
-    retval_long(return_value, *p1.add(strlen_2 as usize));
+    retval_long(&mut *(return_value), *p1.add(strlen_2 as usize));
     _efree(p2 as *mut ::core::ffi::c_void);
     _efree(p1 as *mut ::core::ffi::c_void);
     cleanup(bi1, bi2, collator);

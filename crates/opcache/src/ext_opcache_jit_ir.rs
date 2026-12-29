@@ -1909,7 +1909,7 @@ pub unsafe fn ir_insn_find_op(insn: *const ir_insn, val: ir_ref) -> u32 {
 }
 
 /// MAKE_NOP (ir_private.h:1075-1080).
-pub unsafe fn make_nop(insn: *mut ir_insn) {
+pub fn make_nop(insn: &mut ir_insn) {
     (*insn).op = IR_NOP;
     (*insn).type_ = 0;
     (*insn).inputs_count = 0;
@@ -2102,7 +2102,7 @@ pub unsafe extern "C" fn ir_init(
         (consts_limit + insns_limit) as usize * ::core::mem::size_of::<ir_insn>(),
     ) as *mut ir_insn;
     (*ctx).ir_base = buf.offset(consts_limit as isize);
-    make_nop(base_insn(ctx, IR_UNUSED));
+    make_nop(&mut *(base_insn(ctx, IR_UNUSED)));
     set_optx(base_insn(ctx, IR_NULL), ir_opt(IR_C_ADDR as u32, IR_ADDR as u32));
     set_val_u64(&mut *(base_insn(ctx, IR_NULL)), 0);
     set_optx(base_insn(ctx, IR_FALSE), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
@@ -2932,9 +2932,9 @@ pub unsafe fn ir_list_free(l: *mut ir_list) {
     ir_array_free(&mut (*l).a);
     (*l).len = 0;
 }
-pub unsafe fn ir_list_clear(l: *mut ir_list) { (*l).len = 0; }
-pub unsafe fn ir_list_len(l: *const ir_list) -> u32 { (*l).len }
-pub unsafe fn ir_list_capasity(l: *const ir_list) -> u32 { (*l).a.size }
+pub fn ir_list_clear(l: &mut ir_list) { (*l).len = 0; }
+pub fn ir_list_len(l: &ir_list) -> u32 { (*l).len }
+pub fn ir_list_capasity(l: &ir_list) -> u32 { (*l).a.size }
 pub unsafe fn ir_array_set(a: *mut ir_array, i: u32, val: ir_ref) {
     if i >= (*a).size { ir_array_grow(a, i + 1); }
     *(*a).refs.add(i as usize) = val;
@@ -2975,17 +2975,17 @@ pub unsafe fn ir_worklist_free(w: *mut ir_worklist) {
     ir_list_free(&mut (*w).l);
     ir_mem_free((*w).visited as *mut c_void);
 }
-pub unsafe fn ir_worklist_len(w: *const ir_worklist) -> u32 { ir_list_len(&(*w).l) }
-pub unsafe fn ir_worklist_capasity(w: *const ir_worklist) -> u32 { ir_list_capasity(&(*w).l) }
+pub unsafe fn ir_worklist_len(w: *const ir_worklist) -> u32 { ir_list_len(&*(&(*w).l)) }
+pub unsafe fn ir_worklist_capasity(w: *const ir_worklist) -> u32 { ir_list_capasity(&*(&(*w).l)) }
 pub unsafe fn ir_worklist_clear(w: *mut ir_worklist) {
-    ir_list_clear(&mut (*w).l);
+    ir_list_clear(&mut *(&mut (*w).l));
     ir_bitset_clear((*w).visited, ir_bitset_len(ir_worklist_capasity(w)));
 }
 pub unsafe fn ir_worklist_push(w: *mut ir_worklist, val: ir_ref) -> bool {
     debug_assert!(php_zend_type_core::value_is_nonnegative(val) && (val as u32) < ir_worklist_capasity(w));
     if ir_bitset_in((*w).visited, val as u32) { return false; }
     ir_bitset_incl((*w).visited, val as u32);
-    debug_assert!(ir_list_len(&(*w).l) < ir_list_capasity(&(*w).l));
+    debug_assert!(ir_list_len(&*(&(*w).l)) < ir_list_capasity(&*(&(*w).l)));
     ir_list_push_unchecked(&mut (*w).l, val);
     true
 }
@@ -3069,13 +3069,13 @@ pub unsafe fn ir_sparse_set_init(set: *mut ir_sparse_set, size: u32) {
     (*set).data = (ir_mem_malloc(alloc_size) as *mut u32).add(size as usize);
     // IR_DEBUG sparse-part memset not defined in this build.
 }
-pub unsafe fn ir_sparse_set_clear(set: *mut ir_sparse_set) {
+pub fn ir_sparse_set_clear(set: &mut ir_sparse_set) {
     (*set).len = 0;
 }
 pub unsafe fn ir_sparse_set_free(set: *mut ir_sparse_set) {
     ir_mem_free((*set).data.sub((*set).size as usize) as *mut c_void);
 }
-pub unsafe fn ir_sparse_set_empty(set: *const ir_sparse_set) -> bool {
+pub fn ir_sparse_set_empty(set: &ir_sparse_set) -> bool {
     php_zend_type_core::value_is_zero((*set).len)
 }
 pub unsafe fn ir_sparse_set_in(set: *const ir_sparse_set, n: u32) -> bool {
@@ -3551,7 +3551,7 @@ pub unsafe fn ir_find_aliasing_store_i(
                             }
                             (*insn).op1 = IR_UNUSED;
                         }
-                        make_nop(insn);
+                        make_nop(&mut *(insn));
                     }
                     break;
                 } else {
@@ -3655,7 +3655,7 @@ pub unsafe fn ir_find_aliasing_vstore_i(
                         }
                         (*insn).op1 = IR_UNUSED;
                     }
-                    make_nop(insn);
+                    make_nop(&mut *(insn));
                 }
                 break;
             }

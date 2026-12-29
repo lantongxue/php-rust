@@ -56,7 +56,7 @@ unsafe extern "C" fn listformatter_free_obj(object: *mut ::core::ffi::c_void) {
         ulistfmt_close((*obj).handle as *mut UListFormatter);
     }
     (*obj).handle = ::core::ptr::null_mut();
-    intl_error_reset(err_ptr(obj) as *mut intl_error);
+    intl_error_reset(err_ptr(&mut *(obj)) as *mut intl_error);
     zend_object_std_dtor(zo_ptr(obj));
 }
 unsafe extern "C" fn listformatter_create_object(
@@ -64,7 +64,7 @@ unsafe extern "C" fn listformatter_create_object(
 ) -> *mut ::core::ffi::c_void {
     let obj = zend_object_alloc(INTL_OBJECT_SIZE, ce);
     (*obj).handle = ::core::ptr::null_mut();
-    intl_error_reset(err_ptr(obj) as *mut intl_error);
+    intl_error_reset(err_ptr(&mut *(obj)) as *mut intl_error);
     zend_object_std_init(zo_ptr(obj), ce);
     object_properties_init(zo_ptr(obj), ce);
     // obj->zo.handlers = &listformatter_handlers (handlers@24)
@@ -84,7 +84,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter___construct(
     let mut locale_len: usize = 0;
     let mut type_: i64 = 0; // ULISTFMT_TYPE_AND
     let mut width: i64 = 0; // ULISTFMT_WIDTH_WIDE
-    intl_errors_reset(err_ptr(obj));
+    intl_errors_reset(err_ptr(&mut *(obj)));
     if zend_parse_parameters(
         num_args(execute_data),
         b"s|ll\0".as_ptr() as *const ::core::ffi::c_char,
@@ -169,7 +169,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
     {
         return;
     }
-    intl_errors_reset(err_ptr(obj));
+    intl_errors_reset(err_ptr(&mut *(obj)));
     if php_zend_type_core::ptr_is_absent((*obj).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
@@ -213,7 +213,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
                 _efree(*items.add(j as usize) as *mut ::core::ffi::c_void);
             }
             intl_errors_set(
-                err_ptr(obj),
+                err_ptr(&mut *(obj)),
                 status,
                 b"Failed to convert string to UTF-16\0".as_ptr() as *const ::core::ffi::c_char,
             );
@@ -228,7 +228,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
         _efree(items as *mut ::core::ffi::c_void);
         _efree(item_lengths as *mut ::core::ffi::c_void);
         if eg_exception().is_null() {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
         }
         return;
     }
@@ -245,11 +245,11 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
     let mut result: *mut u16 = ::core::ptr::null_mut();
     if php_zend_type_core::value_is_positive(status) && status != U_BUFFER_OVERFLOW_ERROR {
         intl_errors_set(
-            err_ptr(obj),
+            err_ptr(&mut *(obj)),
             status,
             b"Failed to format list\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     } else {
         status = U_ZERO_ERROR;
         result = _safe_emalloc((result_length + 1) as usize, 2, 0) as *mut u16;
@@ -266,23 +266,23 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
             _efree(result as *mut ::core::ffi::c_void);
             result = ::core::ptr::null_mut();
             intl_errors_set(
-                err_ptr(obj),
+                err_ptr(&mut *(obj)),
                 status,
                 b"Failed to format list\0".as_ptr() as *const ::core::ffi::c_char,
             );
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
         } else {
             let ret = intl_convert_utf16_to_utf8(result, result_length, &raw mut status);
             _efree(result as *mut ::core::ffi::c_void);
             result = ::core::ptr::null_mut();
             if php_zend_type_core::ptr_is_absent(ret.is_null()) {
                 intl_errors_set(
-                    err_ptr(obj),
+                    err_ptr(&mut *(obj)),
                     status,
                     b"Failed to convert result to UTF-8\0".as_ptr()
                         as *const ::core::ffi::c_char,
                 );
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
             } else {
                 retval_str(return_value, ret);
             }
@@ -308,7 +308,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_getErrorCode(
         return;
     }
     let obj = fetch_intl_object(this_ptr(execute_data));
-    retval_long(return_value, err_code(obj) as i64);
+    retval_long(&mut *(return_value), err_code(obj) as i64);
 }
 
 #[no_mangle]
@@ -324,7 +324,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_getErrorMessage(
         return;
     }
     let obj = fetch_intl_object(this_ptr(execute_data));
-    let message = intl_error_get_message(err_ptr(obj));
+    let message = intl_error_get_message(err_ptr(&mut *(obj)));
     retval_str(return_value, message);
 }
 

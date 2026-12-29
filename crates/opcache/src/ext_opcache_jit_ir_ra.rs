@@ -2185,7 +2185,7 @@ unsafe fn ir_live_out_push(
         ir_array_grow(&mut (*live_lists).a, (*live_lists).a.size + 1024);
     }
     ir_list_push_unchecked(live_lists, *live_outs.add(b as usize) as ir_ref);
-    *live_outs.add(b as usize) = ir_list_len(live_lists);
+    *live_outs.add(b as usize) = ir_list_len(&*(live_lists));
     ir_list_push_unchecked(live_lists, v as ir_ref);
 }
 
@@ -2249,7 +2249,7 @@ unsafe fn ir_compute_live_sets(
                             p2 = p2.add(1);
                             n2 -= 1;
                         }
-                        if ir_list_len(&fuse_queue) == 0 {
+                        if ir_list_len(&*(&fuse_queue)) == 0 {
                             break;
                         }
                         use2 = ir_list_pop(&mut fuse_queue);
@@ -2265,7 +2265,7 @@ unsafe fn ir_compute_live_sets(
                 p = p.add(1);
                 n -= 1;
             }
-            while ir_list_len(&block_queue) != 0 {
+            while ir_list_len(&*(&block_queue)) != 0 {
                 let b = ir_list_pop(&mut block_queue) as u32;
                 let bb = bb_at(ctx, b);
                 let mut n = (*bb).predecessors_count;
@@ -2281,7 +2281,7 @@ unsafe fn ir_compute_live_sets(
                     let slot = ((*ctx).cfg_blocks_count + 1 + (*insn).op3 as u32) as usize;
                     ir_list_push_unchecked(live_lists, *live_outs.add(slot) as ir_ref);
                     ir_list_push_unchecked(live_lists, v as ir_ref);
-                    *live_outs.add(slot) = ir_list_len(live_lists) - 1;
+                    *live_outs.add(slot) = ir_list_len(&*(live_lists)) - 1;
                     continue;
                 }
                 let mut p = (*ctx).cfg_edges.add((*bb).predecessors as usize);
@@ -2366,7 +2366,7 @@ unsafe fn ir_add_osr_entry_loads(
     if php_zend_type_core::value_is_nonzero(count) {
         ir_list_set(
             list,
-            ir_list_len((*ctx).osr_entry_loads as *mut ir_list) - (count as u32 + 1),
+            ir_list_len(&*((*ctx).osr_entry_loads as *mut ir_list)) - (count as u32 + 1),
             count,
         );
     }

@@ -114,7 +114,7 @@ unsafe fn transliterator_object_init(to: *mut intl_object_layout) {
     if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
-    intl_error_init(err_ptr(to));
+    intl_error_init(err_ptr(&mut *(to)));
 }
 unsafe fn transliterator_object_destroy(to: *mut intl_object_layout) {
     if php_zend_type_core::ptr_is_absent(to.is_null()) {
@@ -124,7 +124,7 @@ unsafe fn transliterator_object_destroy(to: *mut intl_object_layout) {
         utrans_close((*to).handle as *mut UTransliterator);
         (*to).handle = ::core::ptr::null_mut();
     }
-    intl_error_reset(err_ptr(to) as *mut intl_error);
+    intl_error_reset(err_ptr(&mut *(to)) as *mut intl_error);
 }
 unsafe extern "C" fn transliterator_objects_free(object: *mut ::core::ffi::c_void) {
     let to = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
@@ -212,7 +212,7 @@ unsafe fn create_transliterator(
         &raw mut ustr_id_len,
         str_id,
         str_id_len,
-        err_code_ptr(to),
+        err_code_ptr(&mut *(to)),
     );
     if err_code(to) > 0 {
         intl_error_set_code(::core::ptr::null_mut(), err_code(to));
@@ -231,7 +231,7 @@ unsafe fn create_transliterator(
         ::core::ptr::null(),
         -1,
         &raw mut parse_error,
-        err_code_ptr(to),
+        err_code_ptr(&mut *(to)),
     );
     if php_zend_type_core::ptr_is_present(ustr_id.is_null()) {
         _efree(ustr_id as *mut ::core::ffi::c_void);
@@ -258,7 +258,7 @@ unsafe fn create_transliterator(
         zval_ptr_dtor(object);
         return FAILURE;
     }
-    transliterator_object_construct(object, utrans, err_code_ptr(to));
+    transliterator_object_construct(object, utrans, err_code_ptr(&mut *(to)));
     if err_code(to) > 0 {
         intl_error_set_code(::core::ptr::null_mut(), err_code(to));
         intl_error_set_custom_msg(
@@ -280,9 +280,9 @@ unsafe fn check_status_or_null(
 ) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), err_code(to));
     if err_code(to) > 0 {
-        intl_errors_set_custom_msg(err_ptr(to), msg.as_ptr() as *const ::core::ffi::c_char);
+        intl_errors_set_custom_msg(err_ptr(&mut *(to)), msg.as_ptr() as *const ::core::ffi::c_char);
         zval_ptr_dtor(return_value);
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return true;
     }
     false
@@ -309,7 +309,7 @@ pub unsafe extern "C" fn zif_transliterator_create(
     }
     let res = create_transliterator(str_id, str_id_len, direction, return_value);
     if res == FAILURE {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
     }
 }
 
@@ -353,7 +353,7 @@ pub unsafe extern "C" fn zif_transliterator_create_from_rules(
         &raw mut ustr_rules_len,
         str_rules,
         str_rules_len,
-        err_code_ptr(to),
+        err_code_ptr(&mut *(to)),
     );
     if check_status_or_null(
         to,
@@ -369,7 +369,7 @@ pub unsafe extern "C" fn zif_transliterator_create_from_rules(
         ustr_rules,
         ustr_rules_len,
         &raw mut parse_error,
-        err_code_ptr(to),
+        err_code_ptr(&mut *(to)),
     );
     if php_zend_type_core::ptr_is_present(ustr_rules.is_null()) {
         _efree(ustr_rules as *mut ::core::ffi::c_void);
@@ -394,14 +394,14 @@ pub unsafe extern "C" fn zif_transliterator_create_from_rules(
             zend_string_release_ex(parse_error_str.s, false);
         }
         if php_zend_type_core::ptr_is_present(msg.is_null()) {
-            intl_errors_set_custom_msg(err_ptr(to), msg);
+            intl_errors_set_custom_msg(err_ptr(&mut *(to)), msg);
             _efree(msg as *mut ::core::ffi::c_void);
         }
         zval_ptr_dtor(return_value);
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
-    transliterator_object_construct(return_value, utrans, err_code_ptr(to));
+    transliterator_object_construct(return_value, utrans, err_code_ptr(&mut *(to)));
     check_status_or_null(to, b"internal constructor call failed\0", return_value);
 }
 
@@ -430,7 +430,7 @@ pub unsafe extern "C" fn zif_transliterator_create_inverse(
     let to = fetch_and_reset(return_value);
     let utrans = utrans_openInverse(
         (*to_orig).handle as *const UTransliterator,
-        err_code_ptr(to),
+        err_code_ptr(&mut *(to)),
     );
     if check_status_or_null(
         to,
@@ -439,7 +439,7 @@ pub unsafe extern "C" fn zif_transliterator_create_inverse(
     ) {
         return;
     }
-    transliterator_object_construct(return_value, utrans, err_code_ptr(to));
+    transliterator_object_construct(return_value, utrans, err_code_ptr(&mut *(to)));
     check_status_or_null(to, b"internal constructor call failed\0", return_value);
 }
 
@@ -466,7 +466,7 @@ pub unsafe extern "C" fn zif_transliterator_list_ids(
             b"Failed to obtain registered transliterators\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     array_init(return_value);
@@ -486,7 +486,7 @@ pub unsafe extern "C" fn zif_transliterator_list_ids(
     intl_error_set_code(::core::ptr::null_mut(), status);
     if php_zend_type_core::value_is_positive(status) {
         zend_array_destroy((*return_value).value.arr);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         intl_error_set_custom_msg(
             ::core::ptr::null_mut(),
             b"Failed to build array of registered transliterators\0".as_ptr()
@@ -610,7 +610,7 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
                 if php_zend_type_core::ptr_is_present(coerced.is_null()) {
                     zend_string_release_ex(coerced, false);
                 }
-                retval_bool(return_value, false);
+                retval_bool(&mut *(return_value), false);
                 return;
             }
             if php_zend_type_core::ptr_is_present(coerced.is_null()) {
@@ -683,17 +683,17 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
         &raw mut ustr_len,
         str_,
         str_len,
-        err_code_ptr(to),
+        err_code_ptr(&mut *(to)),
     );
     // INTL_METHOD_CHECK_STATUS_OR_GOTO(to, msg, cleanup_object)
     intl_error_set_code(::core::ptr::null_mut(), err_code(to));
     if err_code(to) > 0 {
         intl_errors_set_custom_msg(
-            err_ptr(to),
+            err_ptr(&mut *(to)),
             b"String conversion of string to UTF-16 failed\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         zval_ptr_dtor(&raw mut tmp_object);
         return;
     }
@@ -707,14 +707,14 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
             ustr_len,
         );
         if php_zend_type_core::ptr_is_present(msg.is_null()) {
-            intl_errors_set(err_ptr(to), U_ILLEGAL_ARGUMENT_ERROR, msg);
+            intl_errors_set(err_ptr(&mut *(to)), U_ILLEGAL_ARGUMENT_ERROR, msg);
             _efree(msg as *mut ::core::ffi::c_void);
         }
         // goto cleanup (success = 0)
         if php_zend_type_core::ptr_is_present(ustr.is_null()) {
             _efree(ustr as *mut ::core::ffi::c_void);
         }
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         zval_ptr_dtor(&raw mut tmp_object);
         return;
     }
@@ -732,13 +732,13 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
             capacity,
             start as i32,
             &raw mut temp_limit,
-            err_code_ptr(to),
+            err_code_ptr(&mut *(to)),
         );
         if err_code(to) == U_BUFFER_OVERFLOW_ERROR {
             _efree(uresult as *mut ::core::ffi::c_void);
             uresult = _safe_emalloc(uresult_len as usize, 2, 2) as *mut u16;
             capacity = uresult_len + 1;
-            intl_error_reset(err_ptr(to) as *mut intl_error);
+            intl_error_reset(err_ptr(&mut *(to)) as *mut intl_error);
         } else if err_code(to) == U_STRING_NOT_TERMINATED_WARNING {
             uresult = _safe_erealloc(
                 uresult as *mut ::core::ffi::c_void,
@@ -746,12 +746,12 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
                 2,
                 2,
             ) as *mut u16;
-            intl_error_reset(err_ptr(to) as *mut intl_error);
+            intl_error_reset(err_ptr(&mut *(to)) as *mut intl_error);
             break;
         } else if err_code(to) > 0 {
             intl_error_set_code(::core::ptr::null_mut(), err_code(to));
             intl_errors_set_custom_msg(
-                err_ptr(to),
+                err_ptr(&mut *(to)),
                 b"transliteration failed\0".as_ptr() as *const ::core::ffi::c_char,
             );
             if php_zend_type_core::ptr_is_present(ustr.is_null()) {
@@ -760,7 +760,7 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
             if php_zend_type_core::ptr_is_present(uresult.is_null()) {
                 _efree(uresult as *mut ::core::ffi::c_void);
             }
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             zval_ptr_dtor(&raw mut tmp_object);
             return;
         } else {
@@ -774,15 +774,15 @@ pub unsafe extern "C" fn zif_transliterator_transliterate(
     }
     if success {
         // INTL_METHOD_RETVAL_UTF8(to, uresult, uresult_len, 1)
-        let u8str = intl_convert_utf16_to_utf8(uresult, uresult_len, err_code_ptr(to));
+        let u8str = intl_convert_utf16_to_utf8(uresult, uresult_len, err_code_ptr(&mut *(to)));
         _efree(uresult as *mut ::core::ffi::c_void);
         intl_error_set_code(::core::ptr::null_mut(), err_code(to));
         if err_code(to) > 0 {
             intl_errors_set_custom_msg(
-                err_ptr(to),
+                err_ptr(&mut *(to)),
                 b"Error converting value to UTF-8\0".as_ptr() as *const ::core::ffi::c_char,
             );
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
         } else {
             retval_str(return_value, u8str);
         }
@@ -837,7 +837,7 @@ pub unsafe extern "C" fn zif_transliterator_get_error_code(
         return;
     }
     let to = fetch_intl_object(object);
-    retval_long(return_value, err_code(to) as i64);
+    retval_long(&mut *(return_value), err_code(to) as i64);
 }
 
 #[no_mangle]
@@ -858,7 +858,7 @@ pub unsafe extern "C" fn zif_transliterator_get_error_message(
         return;
     }
     let to = fetch_intl_object(object);
-    let message = intl_error_get_message(err_ptr(to));
+    let message = intl_error_get_message(err_ptr(&mut *(to)));
     retval_str(return_value, message);
 }
 

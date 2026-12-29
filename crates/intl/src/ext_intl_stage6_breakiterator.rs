@@ -521,8 +521,8 @@ pub unsafe extern "C" fn breakiterator_register_BreakIterator_class() {
         None,
         Some(bi_clone_obj),
     );
-    handler_set_debug(&raw mut BI_HANDLERS, bi_get_debug_info);
-    handler_set_compare(&raw mut BI_HANDLERS, bi_compare_objects);
+    handler_set_debug(&mut BI_HANDLERS, bi_get_debug_info);
+    handler_set_compare(&mut BI_HANDLERS, bi_compare_objects);
 
     let rbbi = register_subclass(
         b"IntlRuleBasedBreakIterator\0",
@@ -616,7 +616,7 @@ unsafe fn bi_factory(
             ::core::ptr::null_mut(),
             b"error creating BreakIterator\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     object_init_ex(return_value, RuleBasedBreakIterator_ce_ptr);
@@ -694,7 +694,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getText(
         return;
     }
     if (*bio).text.u1 & 0xff == IS_UNDEF {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
     } else {
         *return_value = (*bio).text;
         z_try_addref(return_value);
@@ -764,7 +764,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_setText(
         IS_STRING_EX
     };
     (*bio).text.u2 = 0;
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 /// INTL_METHOD_CHECK_STATUS for the breakiter layout.
@@ -776,7 +776,7 @@ unsafe fn bi_check_status(
     intl_error_set_code(::core::ptr::null_mut(), (*bio).err.code);
     if php_zend_type_core::value_is_positive((*bio).err.code) {
         intl_errors_set_custom_msg(bio_err(&mut *(bio)), msg.as_ptr() as *const ::core::ffi::c_char);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return true;
     }
     false
@@ -799,7 +799,7 @@ unsafe fn bi_no_args(
     if php_zend_type_core::ptr_is_absent(bio.is_null()) {
         return;
     }
-    retval_long(return_value, f(bio) as i64);
+    retval_long(&mut *(return_value), f(bio) as i64);
 }
 unsafe fn bi_int32_arg(
     execute_data: *mut zend_execute_data,
@@ -832,7 +832,7 @@ unsafe fn bi_int32_arg(
     if php_zend_type_core::ptr_is_absent(bio.is_null()) {
         return;
     }
-    retval_long(return_value, f(bio, arg as i32) as i64);
+    retval_long(&mut *(return_value), f(bio, arg as i32) as i64);
 }
 
 macro_rules! no_args_method {
@@ -886,7 +886,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_next(
         if php_zend_type_core::ptr_is_absent(bio.is_null()) {
             return;
         }
-        retval_long(return_value, bi_next(bio) as i64);
+        retval_long(&mut *(return_value), bi_next(bio) as i64);
     } else {
         bi_int32_arg(execute_data, return_value, bi_next_n);
     }
@@ -920,7 +920,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_isBoundary(
     if php_zend_type_core::ptr_is_absent(bio.is_null()) {
         return;
     }
-    retval_bool(return_value, bi_is_boundary(bio, offset as i32));
+    retval_bool(&mut *(return_value), bi_is_boundary(bio, offset as i32));
 }
 
 #[no_mangle]
@@ -944,7 +944,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getLocale(
             U_ILLEGAL_ARGUMENT_ERROR,
             b"invalid locale type\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let bio = bio_fetch_constructed(execute_data);
@@ -1027,7 +1027,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getErrorCode(
         return;
     }
     let bio = bio_fetch(this_ptr(execute_data));
-    retval_long(return_value, (*bio).err.code as i64);
+    retval_long(&mut *(return_value), (*bio).err.code as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_IntlBreakIterator_getErrorMessage(
@@ -1199,7 +1199,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRules(
             b"Error converting result to UTF-8 string\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     };
     if bin.len() < 48 {
@@ -1236,10 +1236,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRuleStatus(
     if php_zend_type_core::ptr_is_absent(bio.is_null()) {
         return;
     }
-    retval_long(
-        return_value,
-        ubrk_getRuleStatus((*(*bio).biter).ubrk) as i64,
-    );
+    retval_long(&mut *(return_value), ubrk_getRuleStatus((*(*bio).biter).ubrk) as i64);
 }
 
 #[no_mangle]
@@ -1281,7 +1278,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRuleStatusVec(
             (*bio).err.code,
             b"failed obtaining the status values\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     array_init(return_value);
@@ -1314,7 +1311,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getBinaryRules(
             (*bio).err.code,
             b"the rules are too large\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     };
     retval_stringl(
@@ -1341,7 +1338,7 @@ pub unsafe extern "C" fn zim_IntlCodePointBreakIterator_getLastCodePoint(
     if php_zend_type_core::ptr_is_absent(bio.is_null()) {
         return;
     }
-    retval_long(return_value, (*(*bio).biter).last_cp as i64);
+    retval_long(&mut *(return_value), (*(*bio).biter).last_cp as i64);
 }
 
 // ---- BreakIterator plain iterator (foreach over positions) ----
@@ -1374,7 +1371,7 @@ unsafe extern "C" fn bi_iter_move_forward(iter: *mut zend_object_iterator_layout
     }
     let pos = bi_next(bio);
     if pos != DONE {
-        retval_long(&raw mut (*zoi).current, pos as i64);
+        retval_long(&mut (*zoi).current, pos as i64);
     }
 }
 unsafe extern "C" fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
@@ -1384,7 +1381,7 @@ unsafe extern "C" fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
         return;
     }
     let pos = bi_first(bio);
-    retval_long(&raw mut (*zoi).current, pos as i64);
+    retval_long(&mut (*zoi).current, pos as i64);
 }
 unsafe extern "C" fn bi_iter_dtor_self(iter: *mut zend_object_iterator_layout) {
     bi_iter_destroy_it(iter);
@@ -1464,9 +1461,9 @@ unsafe extern "C" fn parts_get_current_key(
 ) {
     let zoi_bit = iter as *mut parts_iter_layout;
     if (*zoi_bit).key_type == 2 && php_zend_type_core::value_is_zero((*iter).index) {
-        retval_long(key, (*zoi_bit).index_right as i64);
+        retval_long(&mut *(key), (*zoi_bit).index_right as i64);
     } else {
-        retval_long(key, (*iter).index as i64);
+        retval_long(&mut *(key), (*iter).index as i64);
     }
 }
 unsafe extern "C" fn parts_move_forward(iter: *mut zend_object_iterator_layout) {
@@ -1563,7 +1560,7 @@ unsafe fn parts_fetch_constructed(
         return ::core::ptr::null_mut();
     }
     let ii = iterator_fetch_no_check(this_ptr(execute_data));
-    intl_error_reset(err_ptr(ii) as *mut intl_error);
+    intl_error_reset(err_ptr(&mut *(ii)) as *mut intl_error);
     if php_zend_type_core::ptr_is_absent((*ii).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),

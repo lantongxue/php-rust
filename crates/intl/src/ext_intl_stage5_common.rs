@@ -750,20 +750,20 @@ pub unsafe fn init_handlers(
     (*handlers).clone_obj = clone_obj;
 }
 
-pub unsafe fn handler_set_debug(
-    handlers: *mut zend_object_handlers,
+pub fn handler_set_debug(
+    handlers: &mut zend_object_handlers,
     f: unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut i32) -> *mut zend_array,
 ) {
     (*handlers).rest[16] = f as *mut ::core::ffi::c_void;
 }
-pub unsafe fn handler_set_compare(
-    handlers: *mut zend_object_handlers,
+pub fn handler_set_compare(
+    handlers: &mut zend_object_handlers,
     f: unsafe extern "C" fn(*mut zval, *mut zval) -> i32,
 ) {
     (*handlers).rest[20] = f as *mut ::core::ffi::c_void;
 }
-pub unsafe fn handler_set_get_gc(
-    handlers: *mut zend_object_handlers,
+pub fn handler_set_get_gc(
+    handlers: &mut zend_object_handlers,
     f: unsafe extern "C" fn(
         *mut ::core::ffi::c_void,
         *mut *mut zval,
@@ -778,7 +778,7 @@ pub unsafe fn handler_set_get_gc(
 pub unsafe fn ce_of_object(obj: *mut ::core::ffi::c_void) -> *mut zend_class_entry {
     *((obj as *const u8).add(16) as *const *mut zend_class_entry)
 }
-pub unsafe fn obj_of_zval(zv: *mut zval) -> *mut ::core::ffi::c_void {
+pub unsafe fn obj_of_zval(mut zv: *mut zval) -> *mut ::core::ffi::c_void {
     (*zv).value.ptr
 }
 
@@ -1241,7 +1241,7 @@ pub unsafe fn check_status_plain(status: UErrorCode, msg: &[u8], rv: *mut zval) 
             ::core::ptr::null_mut(),
             msg.as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(rv, false);
+        retval_bool(&mut *(rv), false);
         return true;
     }
     false
@@ -1257,10 +1257,10 @@ pub unsafe fn try_assign_ref_bool(zv: *mut zval, value: bool) {
         }
         let target = (ref_ as *mut u8).add(8) as *mut zval;
         zval_ptr_safe_dtor(target);
-        retval_bool(target, value);
+        retval_bool(&mut *(target), value);
     } else {
         zval_ptr_safe_dtor(zv);
-        retval_bool(zv, value);
+        retval_bool(&mut *(zv), value);
     }
 }
 

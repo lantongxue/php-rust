@@ -154,7 +154,7 @@ unsafe extern "C" fn calendar_get_debug_info(
         u2: 0,
     };
     if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
-        retval_bool(&raw mut zv, false);
+        retval_bool(&mut zv, false);
         zend_hash_str_update(
             debug_info,
             b"valid\0".as_ptr() as *const ::core::ffi::c_char,
@@ -164,7 +164,7 @@ unsafe extern "C" fn calendar_get_debug_info(
         return debug_info;
     }
     let cal = cal_handle(co);
-    retval_bool(&raw mut zv, true);
+    retval_bool(&mut zv, true);
     zend_hash_str_update(
         debug_info,
         b"valid\0".as_ptr() as *const ::core::ffi::c_char,
@@ -363,7 +363,7 @@ pub unsafe extern "C" fn calendar_register_IntlCalendar_class() {
         None,
         Some(calendar_clone_obj),
     );
-    handler_set_debug(&raw mut CALENDAR_HANDLERS, calendar_get_debug_info);
+    handler_set_debug(&mut CALENDAR_HANDLERS, calendar_get_debug_info);
 
     // IntlGregorianCalendar extends IntlCalendar
     let mut gce: zend_class_entry = ::core::mem::zeroed();
@@ -459,7 +459,7 @@ pub unsafe extern "C" fn zif_intlcal_create_instance(
     let Some(zone_id) =
         process_timezone_argument(timezone_object, timezone_string, ::core::ptr::null_mut())
     else {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     };
     if php_zend_type_core::ptr_is_absent(locale_str.is_null()) {
@@ -473,7 +473,7 @@ pub unsafe extern "C" fn zif_intlcal_create_instance(
             status,
             b"Error creating ICU Calendar object\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     }
     calendar_object_create(return_value, cal);
@@ -510,7 +510,7 @@ pub unsafe extern "C" fn zif_intlcal_get_keyword_values_for_locale(
             status,
             b"error calling underlying method\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     intl_iterator_from_strings(enum_to_vec(en), return_value);
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn zif_intlcal_get_now(
     {
         return;
     }
-    retval_double(return_value, ucal_getNow());
+    retval_double(&mut *(return_value), ucal_getNow());
 }
 
 #[no_mangle]
@@ -594,7 +594,7 @@ unsafe fn field_limit_method(
     if check_status(co, b"Call to ICU method has failed\0", return_value) {
         return;
     }
-    retval_long(return_value, result as i64);
+    retval_long(&mut *(return_value), result as i64);
 }
 
 #[no_mangle]
@@ -678,7 +678,7 @@ pub unsafe extern "C" fn zif_intlcal_get_time(
     if check_status(co, b"error calling ICU Calendar::getTime\0", return_value) {
         return;
     }
-    retval_double(return_value, result);
+    retval_double(&mut *(return_value), result);
 }
 
 #[no_mangle]
@@ -710,14 +710,14 @@ pub unsafe extern "C" fn zif_intlcal_set_time(
             U_ILLEGAL_ARGUMENT_ERROR,
             b"Timestamp must be finite\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     ucal_setMillis(cal_handle(co), time_arg, &raw mut (*co).err.code);
     if check_status(co, b"Call to underlying method failed\0", return_value) {
         return;
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -760,7 +760,7 @@ pub unsafe extern "C" fn zif_intlcal_add(
     if check_status(co, b"Call to underlying method failed\0", return_value) {
         return;
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 unsafe fn set_time_zone_impl(
@@ -770,19 +770,19 @@ unsafe fn set_time_zone_impl(
     return_value: *mut zval,
 ) {
     if php_zend_type_core::ptr_is_absent(timezone_object.is_null()) && php_zend_type_core::ptr_is_absent(timezone_string.is_null()) {
-        retval_bool(return_value, true);
+        retval_bool(&mut *(return_value), true);
         return;
     }
     let Some(zone_id) =
         process_timezone_argument(timezone_object, timezone_string, &raw mut (*co).err)
     else {
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     };
     let u = utf8_to_utf16(zone_id.as_bytes()).unwrap_or_default();
     let mut status: UErrorCode = U_ZERO_ERROR;
     ucal_setTimeZone(cal_handle(co), u.as_ptr(), u.len() as i32, &raw mut status);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -881,7 +881,7 @@ unsafe fn before_after(
     if check_status(co, b"Error calling ICU method\0", return_value) {
         return;
     }
-    retval_bool(return_value, if after { t1 > t2 } else { t1 < t2 });
+    retval_bool(&mut *(return_value), if after { t1 > t2 } else { t1 < t2 });
 }
 
 #[no_mangle]
@@ -1010,7 +1010,7 @@ pub unsafe extern "C" fn zif_intlcal_set(
             );
         }
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1171,7 +1171,7 @@ pub unsafe extern "C" fn zif_intlcal_roll(
     if check_status(co, b"Error calling ICU Calendar::roll\0", return_value) {
         return;
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1207,7 +1207,7 @@ pub unsafe extern "C" fn zif_intlcal_clear(
         }
         ucal_clearField(cal_handle(co), field as i32);
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1247,7 +1247,7 @@ pub unsafe extern "C" fn zif_intlcal_field_difference(
     if check_status(co, b"Call to ICU method has failed\0", return_value) {
         return;
     }
-    retval_long(return_value, result as i64);
+    retval_long(&mut *(return_value), result as i64);
 }
 
 #[no_mangle]
@@ -1280,7 +1280,7 @@ pub unsafe extern "C" fn zif_intlcal_get_day_of_week_type(
     if check_status(co, b"Call to ICU method has failed\0", return_value) {
         return;
     }
-    retval_long(return_value, result as i64);
+    retval_long(&mut *(return_value), result as i64);
 }
 
 #[no_mangle]
@@ -1296,7 +1296,7 @@ pub unsafe extern "C" fn zif_intlcal_get_first_day_of_week(
     if check_status(co, b"Call to ICU method has failed\0", return_value) {
         return;
     }
-    retval_long(return_value, result as i64);
+    retval_long(&mut *(return_value), result as i64);
 }
 
 #[no_mangle]
@@ -1355,7 +1355,7 @@ pub unsafe extern "C" fn zif_intlcal_get_minimal_days_in_first_week(
     if check_status(co, b"Call to ICU method has failed\0", return_value) {
         return;
     }
-    retval_long(return_value, result as i64);
+    retval_long(&mut *(return_value), result as i64);
 }
 
 #[no_mangle]
@@ -1417,7 +1417,7 @@ pub unsafe extern "C" fn zif_intlcal_get_weekend_transition(
     if check_status(co, b"Error calling ICU method\0", return_value) {
         return;
     }
-    retval_long(return_value, res as i64);
+    retval_long(&mut *(return_value), res as i64);
 }
 
 #[no_mangle]
@@ -1433,7 +1433,7 @@ pub unsafe extern "C" fn zif_intlcal_in_daylight_time(
     if check_status(co, b"Error calling ICU method\0", return_value) {
         return;
     }
-    retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
+    retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
 }
 
 #[no_mangle]
@@ -1469,10 +1469,7 @@ pub unsafe extern "C" fn zif_intlcal_is_equivalent_to(
     if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
-    retval_bool(
-        return_value,
-        ucal_equivalentTo(cal_handle(co), cal_handle(other_co)) != 0,
-    );
+    retval_bool(&mut *(return_value), ucal_equivalentTo(cal_handle(co), cal_handle(other_co)) != 0);
 }
 
 #[no_mangle]
@@ -1484,7 +1481,7 @@ pub unsafe extern "C" fn zif_intlcal_is_lenient(
     if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
-    retval_bool(return_value, ucal_getAttribute(cal_handle(co), 0) != 0);
+    retval_bool(&mut *(return_value), ucal_getAttribute(cal_handle(co), 0) != 0);
 }
 
 #[no_mangle]
@@ -1513,7 +1510,7 @@ pub unsafe extern "C" fn zif_intlcal_is_set(
     if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
-    retval_bool(return_value, ucal_isSet(cal_handle(co), field as i32) != 0);
+    retval_bool(&mut *(return_value), ucal_isSet(cal_handle(co), field as i32) != 0);
 }
 
 #[no_mangle]
@@ -1548,13 +1545,13 @@ pub unsafe extern "C" fn zif_intlcal_is_weekend(
         if check_status(co, b"Error calling ICU method\0", return_value) {
             return;
         }
-        retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
+        retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
     } else {
         let ret = ucal_isWeekend(cal_handle(co), date, &raw mut (*co).err.code);
         if check_status(co, b"Error calling ICU method\0", return_value) {
             return;
         }
-        retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
+        retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
     }
 }
 
@@ -1585,7 +1582,7 @@ pub unsafe extern "C" fn zif_intlcal_set_first_day_of_week(
         return;
     }
     ucal_setAttribute(cal_handle(co), 1, dow as i32);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1612,7 +1609,7 @@ pub unsafe extern "C" fn zif_intlcal_set_lenient(
         return;
     }
     ucal_setAttribute(cal_handle(co), 0, is_lenient as i32);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1646,7 +1643,7 @@ pub unsafe extern "C" fn zif_intlcal_set_minimal_days_in_first_week(
         return;
     }
     ucal_setAttribute(cal_handle(co), 2, num_days as i32);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1690,10 +1687,7 @@ pub unsafe extern "C" fn zif_intlcal_equals(
     }
     let mut st2: UErrorCode = U_ZERO_ERROR;
     let t2 = ucal_getMillis(cal_handle(other_co), &raw mut st2);
-    retval_bool(
-        return_value,
-        t1 == t2,
-    );
+    retval_bool(&mut *(return_value), t1 == t2);
 }
 
 #[no_mangle]
@@ -1705,7 +1699,7 @@ pub unsafe extern "C" fn zif_intlcal_get_repeated_wall_time_option(
     if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
-    retval_long(return_value, ucal_getAttribute(cal_handle(co), 3) as i64);
+    retval_long(&mut *(return_value), ucal_getAttribute(cal_handle(co), 3) as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_intlcal_get_skipped_wall_time_option(
@@ -1716,7 +1710,7 @@ pub unsafe extern "C" fn zif_intlcal_get_skipped_wall_time_option(
     if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
-    retval_long(return_value, ucal_getAttribute(cal_handle(co), 4) as i64);
+    retval_long(&mut *(return_value), ucal_getAttribute(cal_handle(co), 4) as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_intlcal_set_repeated_wall_time_option(
@@ -1750,7 +1744,7 @@ pub unsafe extern "C" fn zif_intlcal_set_repeated_wall_time_option(
         return;
     }
     ucal_setAttribute(cal_handle(co), 3, option as i32);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_intlcal_set_skipped_wall_time_option(
@@ -1784,7 +1778,7 @@ pub unsafe extern "C" fn zif_intlcal_set_skipped_wall_time_option(
         return;
     }
     ucal_setAttribute(cal_handle(co), 4, option as i32);
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -1975,7 +1969,7 @@ pub unsafe extern "C" fn zif_intlcal_to_date_time(
             b"The calendar date is out of the range for a 64-bit integer\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     let ts = date as i64;
@@ -2001,7 +1995,7 @@ pub unsafe extern "C" fn zif_intlcal_to_date_time(
         &raw mut timezone_zval,
     ) {
         zval_ptr_dtor(&raw mut ts_zval);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     object_init_ex(return_value, php_date_get_date_ce());
@@ -2019,7 +2013,7 @@ pub unsafe extern "C" fn zif_intlcal_to_date_time(
         zval_ptr_dtor(return_value);
         zval_ptr_dtor(&raw mut ts_zval);
         zval_ptr_dtor(&raw mut timezone_zval);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     zval_ptr_dtor(&raw mut ts_zval);
@@ -2044,7 +2038,7 @@ pub unsafe extern "C" fn zif_intlcal_to_date_time(
                 as *const ::core::ffi::c_char,
         );
         zval_ptr_dtor(return_value);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
     zval_ptr_dtor(&raw mut timezone_zval);
     if retval.u1 & 0xff != IS_UNDEF {
@@ -2070,7 +2064,7 @@ pub unsafe extern "C" fn zif_intlcal_get_error_code(
         return;
     }
     let co = cal_fetch_no_reset(object);
-    retval_long(return_value, (*co).err.code as i64);
+    retval_long(&mut *(return_value), (*co).err.code as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_intlcal_get_error_message(
@@ -2154,7 +2148,7 @@ pub unsafe extern "C" fn zif_intlgregcal_set_gregorian_change(
     if check_status(co, b"error calling ICU method\0", return_value) {
         return;
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -2168,10 +2162,7 @@ pub unsafe extern "C" fn zif_intlgregcal_get_gregorian_change(
         return;
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
-    retval_double(
-        return_value,
-        ucal_getGregorianChange(cal_handle(co), &raw mut status),
-    );
+    retval_double(&mut *(return_value), ucal_getGregorianChange(cal_handle(co), &raw mut status));
 }
 
 #[no_mangle]
@@ -2209,7 +2200,7 @@ pub unsafe extern "C" fn zif_intlgregcal_is_leap_year(
     // GregorianCalendar::isLeapYear: proleptic Gregorian rule.
     let y = year;
     let leap = y % 4 == 0 && (y % 100 != 0 || y % 400 == 0);
-    retval_bool(return_value, leap);
+    retval_bool(&mut *(return_value), leap);
 }
 
 /// set_gregorian_calendar_time_zone: PHP default zone.
@@ -2396,7 +2387,7 @@ unsafe fn greg_constructor_body(
             }
             if !is_constructor {
                 zval_ptr_dtor(return_value);
-                retval_null(return_value);
+                retval_null(&mut *(return_value));
             }
             return;
         };
@@ -2417,7 +2408,7 @@ unsafe fn greg_constructor_body(
             );
             if !is_constructor {
                 zval_ptr_dtor(return_value);
-                retval_null(return_value);
+                retval_null(&mut *(return_value));
             }
             return;
         }
@@ -2443,7 +2434,7 @@ unsafe fn greg_constructor_body(
         if !greg_create_from_fields(&largs, variant, &raw mut tmp) {
             if !is_constructor {
                 zval_ptr_dtor(return_value);
-                retval_null(return_value);
+                retval_null(&mut *(return_value));
             }
             return;
         }

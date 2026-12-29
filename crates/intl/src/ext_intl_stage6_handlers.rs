@@ -127,7 +127,7 @@ unsafe fn rb_extract_value(return_value: *mut zval, source: *mut resourcebundle_
             if rb_check_status(source, b"Failed to retrieve integer value\0", return_value) {
                 return;
             }
-            retval_long(return_value, lfield as i64);
+            retval_long(&mut *(return_value), lfield as i64);
         }
         14 => {
             let mut ilen: i32 = 0;
@@ -168,7 +168,7 @@ unsafe fn rb_check_status(
     intl_error_set_code(::core::ptr::null_mut(), (*rb).err.code);
     if php_zend_type_core::value_is_positive((*rb).err.code) {
         intl_errors_set_custom_msg(rb_err(&mut *(rb)), msg.as_ptr() as *const ::core::ffi::c_char);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return true;
     }
     false
@@ -279,7 +279,7 @@ pub unsafe extern "C" fn zif_resourcebundle_create(
     object_init_ex(return_value, ResourceBundle_ce_ptr);
     if !rb_ctor(execute_data, return_value) {
         zval_ptr_dtor(return_value);
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
     }
 }
 
@@ -356,7 +356,7 @@ unsafe fn rb_array_fetch(
         }
         intl_errors_set_custom_msg(rb_err(&mut *(rb)), pbuf);
         _efree(pbuf as *mut ::core::ffi::c_void);
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return return_value;
     }
     if !fallback
@@ -387,7 +387,7 @@ unsafe fn rb_array_fetch(
         }
         intl_errors_set_custom_msg(rb_err(&mut *(rb)), pbuf);
         _efree(pbuf as *mut ::core::ffi::c_void);
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return return_value;
     }
     rb_extract_value(return_value, rb);
@@ -548,7 +548,7 @@ pub unsafe extern "C" fn zif_resourcebundle_count(
     if php_zend_type_core::ptr_is_absent(rb.is_null()) {
         return;
     }
-    retval_long(return_value, ures_getSize((*rb).me) as i64);
+    retval_long(&mut *(return_value), ures_getSize((*rb).me) as i64);
 }
 
 #[no_mangle]
@@ -587,7 +587,7 @@ pub unsafe extern "C" fn zif_resourcebundle_locales(
             ::core::ptr::null_mut(),
             b"Cannot fetch locales list\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     uenum_reset(icuenum, &raw mut icuerror);
@@ -597,7 +597,7 @@ pub unsafe extern "C" fn zif_resourcebundle_locales(
             ::core::ptr::null_mut(),
             b"Cannot iterate locales list\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     array_init(return_value);
@@ -621,7 +621,7 @@ pub unsafe extern "C" fn zif_resourcebundle_get_error_code(
     if php_zend_type_core::ptr_is_absent(rb.is_null()) {
         return;
     }
-    retval_long(return_value, (*rb).err.code as i64);
+    retval_long(&mut *(return_value), (*rb).err.code as i64);
 }
 
 #[no_mangle]
@@ -732,7 +732,7 @@ unsafe extern "C" fn rb_iterator_key(iter: *mut zend_object_iterator_layout, key
             libc_strlen((*iterator).currentkey),
         );
     } else {
-        retval_long(key, (*iterator).i);
+        retval_long(&mut *(key), (*iterator).i);
     }
 }
 unsafe extern "C" fn rb_iterator_step(iter: *mut zend_object_iterator_layout) {
@@ -813,8 +813,8 @@ pub unsafe extern "C" fn resourcebundle_register_class() {
         None,
         None, // clone_obj NULL: ICU ResourceBundle has no clone
     );
-    handler_set_read_dimension(&raw mut RB_HANDLERS, rb_read_dimension);
-    handler_set_count_elements(&raw mut RB_HANDLERS, rb_count_elements);
+    handler_set_read_dimension(&mut RB_HANDLERS, rb_read_dimension);
+    handler_set_count_elements(&mut RB_HANDLERS, rb_count_elements);
 }
 
 // ================= IntlDatePatternGenerator =================
@@ -834,7 +834,7 @@ unsafe extern "C" fn dtpg_free_obj(object: *mut ::core::ffi::c_void) {
         udatpg_close((*co).handle as *mut UDateTimePatternGenerator);
         (*co).handle = ::core::ptr::null_mut();
     }
-    intl_error_reset(err_ptr(co) as *mut intl_error);
+    intl_error_reset(err_ptr(&mut *(co)) as *mut intl_error);
     zend_object_std_dtor(object);
 }
 unsafe extern "C" fn dtpg_create_object(
@@ -842,7 +842,7 @@ unsafe extern "C" fn dtpg_create_object(
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(INTL_OBJECT_SIZE, INTL_OBJECT_ZO_OFFSET, ce);
     let co = obj as *mut intl_object_layout;
-    intl_error_init(err_ptr(co));
+    intl_error_init(err_ptr(&mut *(co)));
     (*co).handle = ::core::ptr::null_mut();
     let zo = obj.add(INTL_OBJECT_ZO_OFFSET);
     set_handlers(zo, &raw const DTPG_HANDLERS);
@@ -895,10 +895,10 @@ unsafe fn dtpg_ctor(execute_data: *mut zend_execute_data, object: *mut zval) -> 
         return false;
     }
     let dtpgo = dtpg_fetch(object);
-    intl_error_reset(err_ptr(dtpgo) as *mut intl_error);
+    intl_error_reset(err_ptr(&mut *(dtpgo)) as *mut intl_error);
     if php_zend_type_core::ptr_is_present((*dtpgo).handle.is_null()) {
         intl_errors_set(
-            err_ptr(dtpgo),
+            err_ptr(&mut *(dtpgo)),
             U_ILLEGAL_ARGUMENT_ERROR,
             b"Cannot call constructor twice\0".as_ptr() as *const ::core::ffi::c_char,
         );
@@ -912,14 +912,14 @@ unsafe fn dtpg_ctor(execute_data: *mut zend_execute_data, object: *mut zval) -> 
     }
     if locale_is_bogus(bytes_of(locale_str, libc_strlen(locale_str)).as_slice()) {
         intl_errors_set(
-            err_ptr(dtpgo),
+            err_ptr(&mut *(dtpgo)),
             U_ILLEGAL_ARGUMENT_ERROR,
             b"Invalid locale\0".as_ptr() as *const ::core::ffi::c_char,
         );
         return false;
     }
     (*dtpgo).handle =
-        udatpg_open(locale_str, err_code_ptr(dtpgo)) as *mut ::core::ffi::c_void;
+        udatpg_open(locale_str, err_code_ptr(&mut *(dtpgo))) as *mut ::core::ffi::c_void;
     if err_code(dtpgo) > 0 {
         intl_error_set(
             ::core::ptr::null_mut(),
@@ -940,7 +940,7 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator_create(
     object_init_ex(return_value, IntlDatePatternGenerator_ce_ptr);
     if !dtpg_ctor(execute_data, return_value) {
         zval_ptr_dtor(return_value);
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
     }
 }
 #[no_mangle]
@@ -982,7 +982,7 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator_getBestPattern(
     }
     // intl_stringFromChar(skeleton_uncleaned, ...)
     let skeleton_bytes = bytes_of(skeleton_str, skeleton_len);
-    let Some(uncleaned) = utf8_to_utf16_status(&skeleton_bytes, err_code_ptr(dtpgo))
+    let Some(uncleaned) = utf8_to_utf16_status(&skeleton_bytes, err_code_ptr(&mut *(dtpgo)))
     else {
         if check_status(dtpgo, b"Skeleton is not a valid UTF-8 string\0", return_value) {
             return;
@@ -1002,7 +1002,7 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator_getBestPattern(
                 status,
             )
         },
-        err_code_ptr(dtpgo),
+        err_code_ptr(&mut *(dtpgo)),
     );
     if check_status(dtpgo, b"Error getting cleaned skeleton\0", return_value) {
         return;
@@ -1020,7 +1020,7 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator_getBestPattern(
                 status,
             )
         },
-        err_code_ptr(dtpgo),
+        err_code_ptr(&mut *(dtpgo)),
     );
     if check_status(dtpgo, b"Error retrieving pattern\0", return_value) {
         return;
@@ -1030,7 +1030,7 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator_getBestPattern(
     let u8str = intl_convert_utf16_to_utf8(
         result.as_ptr() as *mut u16,
         result.len() as i32,
-        err_code_ptr(dtpgo),
+        err_code_ptr(&mut *(dtpgo)),
     );
     if check_status(dtpgo, b"Error converting result to UTF-8\0", return_value) {
         return;
@@ -1263,13 +1263,13 @@ pub unsafe extern "C" fn zim_Spoofchecker_isSuspicious(
                 errmask,
             );
         }
-        retval_bool(return_value, true);
+        retval_bool(&mut *(return_value), true);
         return;
     }
     if php_zend_type_core::ptr_is_present(error_code.is_null()) {
         try_assign_ref_long(error_code, ret as i64);
     }
-    retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
+    retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
 }
 
 #[no_mangle]
@@ -1310,13 +1310,13 @@ pub unsafe extern "C" fn zim_Spoofchecker_areConfusable(
     }
     if php_zend_type_core::value_is_positive((*co).err.code) {
         spoof_warn(co);
-        retval_bool(return_value, true);
+        retval_bool(&mut *(return_value), true);
         return;
     }
     if php_zend_type_core::ptr_is_present(error_code.is_null()) {
         try_assign_ref_long(error_code, ret as i64);
     }
-    retval_bool(return_value, php_zend_type_core::value_is_nonzero(ret));
+    retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
 }
 
 #[no_mangle]

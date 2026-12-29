@@ -188,7 +188,7 @@ unsafe fn check_status_global(
             msg.map(|m| m.as_ptr() as *const ::core::ffi::c_char)
                 .unwrap_or(::core::ptr::null()),
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return true;
     }
     false
@@ -206,7 +206,7 @@ unsafe fn check_status_or_null(
             msg.map(|m| m.as_ptr() as *const ::core::ffi::c_char)
                 .unwrap_or(::core::ptr::null()),
         );
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return true;
     }
     false
@@ -220,7 +220,7 @@ pub unsafe extern "C" fn zim_IntlChar_chr(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
@@ -234,11 +234,11 @@ pub unsafe extern "C" fn zim_IntlChar_ord(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
-    retval_long(return_value, cp as i64);
+    retval_long(&mut *(return_value), cp as i64);
 }
 
 /// cp + long second arg (hasBinaryProperty/getIntPropertyValue)
@@ -268,14 +268,11 @@ pub unsafe extern "C" fn zim_IntlChar_hasBinaryProperty(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, prop)) = cp_and_long(execute_data) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
-    retval_bool(
-        return_value,
-        u_hasBinaryProperty(cp, prop as i32) != 0,
-    );
+    retval_bool(&mut *(return_value), u_hasBinaryProperty(cp, prop as i32) != 0);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getIntPropertyValue(
@@ -285,14 +282,11 @@ pub unsafe extern "C" fn zim_IntlChar_getIntPropertyValue(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, prop)) = cp_and_long(execute_data) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
-    retval_long(
-        return_value,
-        u_getIntPropertyValue(cp, prop as i32) as i64,
-    );
+    retval_long(&mut *(return_value), u_getIntPropertyValue(cp, prop as i32) as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getIntPropertyMinValue(
@@ -309,10 +303,7 @@ pub unsafe extern "C" fn zim_IntlChar_getIntPropertyMinValue(
     {
         return;
     }
-    retval_long(
-        return_value,
-        u_getIntPropertyMinValue(prop as i32) as i64,
-    );
+    retval_long(&mut *(return_value), u_getIntPropertyMinValue(prop as i32) as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getIntPropertyMaxValue(
@@ -329,10 +320,7 @@ pub unsafe extern "C" fn zim_IntlChar_getIntPropertyMaxValue(
     {
         return;
     }
-    retval_long(
-        return_value,
-        u_getIntPropertyMaxValue(prop as i32) as i64,
-    );
+    retval_long(&mut *(return_value), u_getIntPropertyMaxValue(prop as i32) as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getNumericValue(
@@ -342,11 +330,11 @@ pub unsafe extern "C" fn zim_IntlChar_getNumericValue(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
-    retval_double(return_value, u_getNumericValue(cp));
+    retval_double(&mut *(return_value), u_getNumericValue(cp));
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getBlockCode(
@@ -356,11 +344,11 @@ pub unsafe extern "C" fn zim_IntlChar_getBlockCode(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
-    retval_long(return_value, ublock_getCode(cp) as i64);
+    retval_long(&mut *(return_value), ublock_getCode(cp) as i64);
 }
 
 // ---- enum callbacks ----
@@ -386,9 +374,9 @@ unsafe extern "C" fn enum_char_type_callback(
         u1: IS_UNDEF,
         u2: 0,
     }; 3];
-    retval_long(&raw mut args[0], start as i64);
-    retval_long(&raw mut args[1], limit as i64);
-    retval_long(&raw mut args[2], type_ as i64);
+    retval_long(&mut args[0], start as i64);
+    retval_long(&mut args[1], limit as i64);
+    retval_long(&mut args[2], type_ as i64);
     (*context).fci.retval = &raw mut retval;
     (*context).fci.param_count = 3;
     (*context).fci.params = args.as_mut_ptr();
@@ -447,8 +435,8 @@ unsafe extern "C" fn enum_char_names_callback(
         u1: IS_UNDEF,
         u2: 0,
     }; 3];
-    retval_long(&raw mut args[0], code as i64);
-    retval_long(&raw mut args[1], name_choice as i64);
+    retval_long(&mut args[0], code as i64);
+    retval_long(&mut args[1], name_choice as i64);
     retval_stringl(&raw mut args[2], name, length as usize);
     (*context).fci.retval = &raw mut retval;
     (*context).fci.param_count = 3;
@@ -503,7 +491,7 @@ pub unsafe extern "C" fn zim_IntlChar_enumCharNames(
     let Some((start, limit)) = parsed else {
         zend_release_fcall_info_cache(&raw mut context.fcc);
         if eg_exception().is_null() {
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
         }
         return;
     };
@@ -519,7 +507,7 @@ pub unsafe extern "C" fn zim_IntlChar_enumCharNames(
     if check_status_global(error, None, return_value) {
         return;
     }
-    retval_bool(return_value, true);
+    retval_bool(&mut *(return_value), true);
 }
 
 #[no_mangle]
@@ -544,7 +532,7 @@ pub unsafe extern "C" fn zim_IntlChar_charName(
         return;
     };
     let Some(cp) = convert_cp(s, l) else {
-        retval_null(return_value);
+        retval_null(&mut *(return_value));
         return;
     };
     let buffer_len = u_charName(
@@ -597,7 +585,7 @@ pub unsafe extern "C" fn zim_IntlChar_charFromName(
     if check_status_or_null(error, None, return_value) {
         return;
     }
-    retval_long(return_value, ret as i64);
+    retval_long(&mut *(return_value), ret as i64);
 }
 
 #[no_mangle]
@@ -626,7 +614,7 @@ pub unsafe extern "C" fn zim_IntlChar_getPropertyName(
             ::core::ptr::null_mut(),
             b"Failed to get property name\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 #[no_mangle]
@@ -646,7 +634,7 @@ pub unsafe extern "C" fn zim_IntlChar_getPropertyEnum(
     {
         return;
     }
-    retval_long(return_value, u_getPropertyEnum(alias) as i64);
+    retval_long(&mut *(return_value), u_getPropertyEnum(alias) as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getPropertyValueName(
@@ -676,7 +664,7 @@ pub unsafe extern "C" fn zim_IntlChar_getPropertyValueName(
             ::core::ptr::null_mut(),
             b"Failed to get property name\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
     }
 }
 #[no_mangle]
@@ -698,10 +686,7 @@ pub unsafe extern "C" fn zim_IntlChar_getPropertyValueEnum(
     {
         return;
     }
-    retval_long(
-        return_value,
-        u_getPropertyValueEnum(property as i32, name) as i64,
-    );
+    retval_long(&mut *(return_value), u_getPropertyValueEnum(property as i32, name) as i64);
 }
 
 /// cp + optional long, string-form aware (foldCase/digit)
@@ -732,7 +717,7 @@ pub unsafe extern "C" fn zim_IntlChar_foldCase(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, was_string, options)) = cp_and_opt_long(execute_data, 0) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
@@ -740,7 +725,7 @@ pub unsafe extern "C" fn zim_IntlChar_foldCase(
     if was_string {
         retval_cp_string(return_value, ret);
     } else {
-        retval_long(return_value, ret as i64);
+        retval_long(&mut *(return_value), ret as i64);
     }
 }
 #[no_mangle]
@@ -751,7 +736,7 @@ pub unsafe extern "C" fn zim_IntlChar_digit(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _, radix)) = cp_and_opt_long(execute_data, 10) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
@@ -762,10 +747,10 @@ pub unsafe extern "C" fn zim_IntlChar_digit(
             ::core::ptr::null_mut(),
             b"Invalid digit\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
-    retval_long(return_value, ret as i64);
+    retval_long(&mut *(return_value), ret as i64);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_forDigit(
@@ -784,10 +769,7 @@ pub unsafe extern "C" fn zim_IntlChar_forDigit(
     {
         return;
     }
-    retval_long(
-        return_value,
-        u_forDigit(digit as i32, radix as i8) as i64,
-    );
+    retval_long(&mut *(return_value), u_forDigit(digit as i32, radix as i8) as i64);
 }
 
 unsafe fn retval_version(return_value: *mut zval, version: [u8; 4]) {
@@ -804,7 +786,7 @@ pub unsafe extern "C" fn zim_IntlChar_charAge(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
@@ -839,7 +821,7 @@ pub unsafe extern "C" fn zim_IntlChar_getFC_NFKC_Closure(
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
-            retval_null(return_value);
+            retval_null(&mut *(return_value));
         }
         return;
     };
@@ -885,11 +867,11 @@ macro_rules! bool_method {
             intl_error_reset(::core::ptr::null_mut());
             let Some((cp, _)) = parse_cp_arg(execute_data) else {
                 if eg_exception().is_null() {
-                    retval_null(return_value);
+                    retval_null(&mut *(return_value));
                 }
                 return;
             };
-            retval_bool(return_value, $icu(cp) != 0);
+            retval_bool(&mut *(return_value), $icu(cp) != 0);
         }
     };
 }
@@ -932,11 +914,11 @@ macro_rules! int_method {
             intl_error_reset(::core::ptr::null_mut());
             let Some((cp, _)) = parse_cp_arg(execute_data) else {
                 if eg_exception().is_null() {
-                    retval_null(return_value);
+                    retval_null(&mut *(return_value));
                 }
                 return;
             };
-            retval_long(return_value, $icu(cp) as i64);
+            retval_long(&mut *(return_value), $icu(cp) as i64);
         }
     };
 }
@@ -955,7 +937,7 @@ macro_rules! char_method {
             intl_error_reset(::core::ptr::null_mut());
             let Some((cp, was_string)) = parse_cp_arg(execute_data) else {
                 if eg_exception().is_null() {
-                    retval_null(return_value);
+                    retval_null(&mut *(return_value));
                 }
                 return;
             };
@@ -963,7 +945,7 @@ macro_rules! char_method {
             if was_string {
                 retval_cp_string(return_value, ret);
             } else {
-                retval_long(return_value, ret as i64);
+                retval_long(&mut *(return_value), ret as i64);
             }
         }
     };

@@ -352,24 +352,24 @@ pub unsafe fn fetch_intl_object(zv: *mut zval) -> *mut intl_object_layout {
 pub unsafe fn zo_ptr(intern: *mut intl_object_layout) -> *mut ::core::ffi::c_void {
     (intern as *mut u8).add(INTL_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void
 }
-pub unsafe fn err_ptr(intern: *mut intl_object_layout) -> *mut intl_error_layout {
+pub fn err_ptr(intern: &mut intl_object_layout) -> *mut intl_error_layout {
     &raw mut (*intern).err
 }
 pub unsafe fn err_code(intern: *mut intl_object_layout) -> UErrorCode {
     (*intern).err.code
 }
-pub unsafe fn err_code_ptr(intern: *mut intl_object_layout) -> *mut UErrorCode {
+pub fn err_code_ptr(intern: &mut intl_object_layout) -> *mut UErrorCode {
     &raw mut (*intern).err.code
 }
 
 /// INTL_METHOD_FETCH_OBJECT: fetch + reset object error.
 pub unsafe fn fetch_and_reset(zv: *mut zval) -> *mut intl_object_layout {
     let intern = fetch_intl_object(zv);
-    intl_error_reset(err_ptr(intern) as *mut intl_error);
+    intl_error_reset(err_ptr(&mut *(intern)) as *mut intl_error);
     intern
 }
 
-pub unsafe fn retval_double(rv: *mut zval, v: f64) {
+pub fn retval_double(rv: &mut zval, v: f64) {
     (*rv).value.lval = v.to_bits() as i64;
     (*rv).u1 = IS_DOUBLE;
 }

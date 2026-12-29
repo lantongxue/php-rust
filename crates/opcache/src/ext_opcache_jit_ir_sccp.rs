@@ -1766,7 +1766,7 @@ unsafe fn promote_fp2fp(
             }
         }
         ref_ = (*insn).op1;
-        make_nop(insn);
+        make_nop(&mut *(insn));
         return ref_;
     } else {
         ir_use_list_add(ctx, (*insn).op1, use_);
@@ -1848,7 +1848,7 @@ unsafe fn ir_promote_f2d(
                 debug_assert!(use_count(ctx, ref_) == 1);
                 ir_use_list_remove_one(ctx, (*insn).op1, ref_);
                 clear_uses(ctx, ref_);
-                make_nop(insn);
+                make_nop(&mut *(insn));
                 ir_use_list_add(ctx, old_ref, use_);
                 return old_ref;
             }
@@ -2017,7 +2017,7 @@ unsafe fn ir_promote_i2i(
                     }
                 }
                 ref_ = (*insn).op1;
-                make_nop(insn);
+                make_nop(&mut *(insn));
                 return ref_;
             } else {
                 ir_use_list_add(ctx, (*insn).op1, use_);
@@ -2665,9 +2665,9 @@ unsafe fn ir_merge_blocks(
     debug_assert!(php_zend_type_core::value_is_one((*use_list).count));
     let next = *(*ctx).use_edges.offset((*use_list).refs as isize);
 
-    make_nop(base(ctx, begin));
+    make_nop(&mut *(base(ctx, begin)));
     clear_uses(ctx, begin);
-    make_nop(base(ctx, end));
+    make_nop(&mut *(base(ctx, end)));
     clear_uses(ctx, end);
 
     (*base(ctx, next)).op1 = prev;
@@ -2689,7 +2689,7 @@ unsafe fn ir_remove_unused_vars(ctx: *mut ir_ctx, start: ir_ref, end: ir_ref) {
             let use_insn = base(ctx, use_);
             debug_assert!((*use_insn).op == IR_VAR);
             debug_assert!(use_count(ctx, use_) == 0);
-            make_nop(use_insn);
+            make_nop(&mut *(use_insn));
         }
         p = p.add(1);
         n -= 1;
@@ -2750,17 +2750,17 @@ unsafe fn ir_try_remove_empty_diamond(
             }
         }
 
-        make_nop(root);
+        make_nop(&mut *(root));
         clear_uses(ctx, root_ref);
-        make_nop(start1);
+        make_nop(&mut *(start1));
         clear_uses(ctx, start1_ref);
-        make_nop(start2);
+        make_nop(&mut *(start2));
         clear_uses(ctx, start2_ref);
-        make_nop(end1);
+        make_nop(&mut *(end1));
         clear_uses(ctx, end1_ref);
-        make_nop(end2);
+        make_nop(&mut *(end2));
         clear_uses(ctx, end2_ref);
-        make_nop(insn);
+        make_nop(&mut *(insn));
         clear_uses(ctx, ref_);
 
         if (*base(ctx, (*next).op1)).op == IR_BEGIN
@@ -2818,7 +2818,7 @@ unsafe fn ir_try_remove_empty_diamond(
             }
         }
 
-        make_nop(root);
+        make_nop(&mut *(root));
         clear_uses(ctx, root_ref);
 
         let mut i: ir_ref = 0;
@@ -2828,14 +2828,14 @@ unsafe fn ir_try_remove_empty_diamond(
             let start_ref = (*end).op1;
             let start = base(ctx, start_ref);
 
-            make_nop(start);
+            make_nop(&mut *(start));
             clear_uses(ctx, start_ref);
-            make_nop(end);
+            make_nop(&mut *(end));
             clear_uses(ctx, end_ref);
             i += 1;
         }
 
-        make_nop(insn);
+        make_nop(&mut *(insn));
         clear_uses(ctx, ref_);
 
         if (*base(ctx, (*next).op1)).op == IR_BEGIN
@@ -3025,22 +3025,22 @@ unsafe fn ir_optimize_phi(
                         if !is_const_ref((*insn).op2) {
                             ir_use_list_remove_one(ctx, (*insn).op2, cond_ref);
                         }
-                        make_nop(cond);
+                        make_nop(&mut *(cond));
                         clear_uses(ctx, cond_ref);
                     } else {
                         ir_use_list_remove_one(ctx, cond_ref, root_ref);
                     }
-                    make_nop(root);
+                    make_nop(&mut *(root));
                     clear_uses(ctx, root_ref);
-                    make_nop(start1);
+                    make_nop(&mut *(start1));
                     clear_uses(ctx, start1_ref);
-                    make_nop(start2);
+                    make_nop(&mut *(start2));
                     clear_uses(ctx, start2_ref);
-                    make_nop(end1);
+                    make_nop(&mut *(end1));
                     clear_uses(ctx, end1_ref);
-                    make_nop(end2);
+                    make_nop(&mut *(end2));
                     clear_uses(ctx, end2_ref);
-                    make_nop(merge);
+                    make_nop(&mut *(merge));
                     clear_uses(ctx, merge_ref);
 
                     if (*base(ctx, (*next).op1)).op == IR_BEGIN
@@ -3105,24 +3105,24 @@ unsafe fn ir_optimize_phi(
                         if !is_const_ref((*insn).op1) {
                             ir_use_list_remove_one(ctx, (*insn).op1, cond_ref);
                         }
-                        make_nop(cond);
+                        make_nop(&mut *(cond));
                         clear_uses(ctx, cond_ref);
                     } else {
                         ir_use_list_remove_one(ctx, cond_ref, root_ref);
                     }
-                    make_nop(root);
+                    make_nop(&mut *(root));
                     clear_uses(ctx, root_ref);
-                    make_nop(start1);
+                    make_nop(&mut *(start1));
                     clear_uses(ctx, start1_ref);
-                    make_nop(start2);
+                    make_nop(&mut *(start2));
                     clear_uses(ctx, start2_ref);
-                    make_nop(end1);
+                    make_nop(&mut *(end1));
                     clear_uses(ctx, end1_ref);
-                    make_nop(end2);
+                    make_nop(&mut *(end2));
                     clear_uses(ctx, end2_ref);
-                    make_nop(merge);
+                    make_nop(&mut *(merge));
                     clear_uses(ctx, merge_ref);
-                    make_nop(base(ctx, neg_ref));
+                    make_nop(&mut *(base(ctx, neg_ref)));
                     clear_uses(ctx, neg_ref);
 
                     if (*base(ctx, (*next).op1)).op == IR_BEGIN
@@ -3168,17 +3168,17 @@ unsafe fn ir_optimize_phi(
                     ir_use_list_replace_one(ctx, (*root).op1, root_ref, next_ref);
                     ir_use_list_remove_one(ctx, (*root).op2, root_ref);
 
-                    make_nop(root);
+                    make_nop(&mut *(root));
                     clear_uses(ctx, root_ref);
-                    make_nop(start1);
+                    make_nop(&mut *(start1));
                     clear_uses(ctx, start1_ref);
-                    make_nop(start2);
+                    make_nop(&mut *(start2));
                     clear_uses(ctx, start2_ref);
-                    make_nop(end1);
+                    make_nop(&mut *(end1));
                     clear_uses(ctx, end1_ref);
-                    make_nop(end2);
+                    make_nop(&mut *(end2));
                     clear_uses(ctx, end2_ref);
-                    make_nop(merge);
+                    make_nop(&mut *(merge));
                     clear_uses(ctx, merge_ref);
 
                     ir_bitqueue_add(worklist, ref_ as u32);
@@ -3361,11 +3361,11 @@ unsafe fn ir_try_split_if(
                             if_true_ref,
                         );
 
-                        make_nop(merge);
+                        make_nop(&mut *(merge));
                         clear_uses(ctx, merge_ref);
-                        make_nop(cond);
+                        make_nop(&mut *(cond));
                         clear_uses(ctx, cond_ref);
-                        make_nop(insn);
+                        make_nop(&mut *(insn));
                         clear_uses(ctx, ref_);
 
                         set_optx(if_false, ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1));
@@ -3394,11 +3394,11 @@ unsafe fn ir_try_split_if(
                             if_false_ref,
                         );
 
-                        make_nop(merge);
+                        make_nop(&mut *(merge));
                         clear_uses(ctx, merge_ref);
-                        make_nop(cond);
+                        make_nop(&mut *(cond));
                         clear_uses(ctx, cond_ref);
-                        make_nop(insn);
+                        make_nop(&mut *(insn));
                         clear_uses(ctx, ref_);
 
                         set_optx(if_false, ir_optx(IR_MERGE as u32, IR_VOID as u32, 2));
@@ -3433,7 +3433,7 @@ unsafe fn ir_try_split_if(
                 (*merge).op1 = end2_ref;
                 (*merge).op2 = IR_UNUSED;
 
-                make_nop(cond);
+                make_nop(&mut *(cond));
                 clear_uses(ctx, cond_ref);
 
                 set_optx(insn, ir_optx(IR_END as u32, IR_VOID as u32, 1));
@@ -3552,13 +3552,13 @@ unsafe fn ir_try_split_if_cmp(
                                 if_true_ref,
                             );
 
-                            make_nop(merge);
+                            make_nop(&mut *(merge));
                             clear_uses(ctx, merge_ref);
-                            make_nop(phi);
+                            make_nop(&mut *(phi));
                             clear_uses(ctx, phi_ref);
-                            make_nop(cond);
+                            make_nop(&mut *(cond));
                             clear_uses(ctx, cond_ref);
-                            make_nop(insn);
+                            make_nop(&mut *(insn));
                             clear_uses(ctx, ref_);
 
                             set_optx(if_false, ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1));
@@ -3587,13 +3587,13 @@ unsafe fn ir_try_split_if_cmp(
                                 if_false_ref,
                             );
 
-                            make_nop(merge);
+                            make_nop(&mut *(merge));
                             clear_uses(ctx, merge_ref);
-                            make_nop(phi);
+                            make_nop(&mut *(phi));
                             clear_uses(ctx, phi_ref);
-                            make_nop(cond);
+                            make_nop(&mut *(cond));
                             clear_uses(ctx, cond_ref);
-                            make_nop(insn);
+                            make_nop(&mut *(insn));
                             clear_uses(ctx, ref_);
 
                             set_optx(if_false, ir_optx(IR_MERGE as u32, IR_VOID as u32, 2));
@@ -3639,7 +3639,7 @@ unsafe fn ir_try_split_if_cmp(
                         (*merge).op2 = IR_UNUSED;
 
                         (*cond).op1 = (*phi).op3;
-                        make_nop(phi);
+                        make_nop(&mut *(phi));
                         clear_uses(ctx, phi_ref);
 
                         set_optx(insn, ir_optx(IR_END as u32, IR_VOID as u32, 1));
@@ -3984,7 +3984,7 @@ unsafe fn ir_iter_optimize_guard(
                 }
             }
 
-            make_nop(insn);
+            make_nop(&mut *(insn));
             return;
         }
     }
