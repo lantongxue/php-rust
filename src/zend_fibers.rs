@@ -1549,7 +1549,7 @@ pub unsafe extern "C" fn zim_Fiber___construct(
     let mut fiber: *mut zend_fiber = (*execute_data).This.value.obj as *mut zend_fiber;
     if ((*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
-        || zval_get_type(&raw mut (*fiber).fci.function_name) as ::core::ffi::c_int
+        || zval_get_type(&raw const (*fiber).fci.function_name) as ::core::ffi::c_int
             != 0 as ::core::ffi::c_int)
     {
         zend_throw_error(

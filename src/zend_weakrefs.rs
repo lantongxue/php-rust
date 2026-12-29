@@ -993,7 +993,7 @@ unsafe fn zend_weakref_unregister(
     }
     let mut ht: *mut HashTable = ptr as *mut HashTable;
     zend_hash_index_del(ht, payload as zend_ulong);
-    if zend_hash_num_elements(ht) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(ht)) == 0 as uint32_t {
         (*object).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*object).gc.u.type_info).with_gc_flags_cleared(1 << 7).bits();
         zend_hash_destroy(ht);
         if false {
@@ -1568,7 +1568,7 @@ unsafe extern "C" fn zend_weakmap_read_dimension(
             } else {
                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
             }) as *mut zend_reference;
-            zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+            zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
             (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
             let mut _z1: *mut zval = &raw mut (*_ref).val;
             let mut _z2: *const zval = __zv;
@@ -1708,7 +1708,7 @@ unsafe extern "C" fn zend_weakmap_count_elements(
     let mut wm: *mut zend_weakmap = (object as *mut ::core::ffi::c_char)
         .offset(-(56 as ::core::ffi::c_ulong as isize))
         as *mut zend_weakmap;
-    *count = zend_hash_num_elements(&raw mut (*wm).ht) as zend_long;
+    *count = zend_hash_num_elements(&(*wm).ht) as zend_long;
     return SUCCESS;
 }
 unsafe extern "C" fn zend_weakmap_get_properties_for(
@@ -1795,7 +1795,7 @@ unsafe extern "C" fn zend_weakmap_get_properties_for(
     }) as *mut HashTable;
     _zend_hash_init(
         ht,
-        zend_hash_num_elements(&raw mut (*wm).ht),
+        zend_hash_num_elements(&(*wm).ht),
         Some(zval_ptr_dtor),
         false,
     );

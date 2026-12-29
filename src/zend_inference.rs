@@ -11356,7 +11356,7 @@ pub unsafe extern "C" fn zend_array_type_info(mut zv: *const zval) -> uint32_t {
         }
     }
     let mut current_block_36: u64;
-    if zend_hash_num_elements(ht) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(ht)) == 0 as uint32_t {
         current_block_36 = 6873731126896040597;
     } else {
         current_block_36 = 11875828834189669668;
@@ -40713,7 +40713,7 @@ unsafe fn can_convert_to_double(
                             }
                         }
                         let mut current_block_125: u64;
-                        if zval_get_type(&raw mut orig_op1) as ::core::ffi::c_int
+                        if zval_get_type(&raw const orig_op1) as ::core::ffi::c_int
                             == IS_UNDEF
                         {
                             current_block_125 = 200744462051969938;
@@ -40723,7 +40723,7 @@ unsafe fn can_convert_to_double(
                         match current_block_125 {
                             12705158477165241210 => {
                                 let mut current_block_124: u64;
-                                if zval_get_type(&raw mut orig_op2) as ::core::ffi::c_int
+                                if zval_get_type(&raw const orig_op2) as ::core::ffi::c_int
                                     == IS_UNDEF
                                 {
                                     current_block_124 = 10301740260014665685;
@@ -43682,8 +43682,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
         }
         16408887829146285172 => {
             let mut current_block_146: u64;
-            if zval_get_type(
-                (if (*op_array).fn_flags
+            if zval_get_type((if (*op_array).fn_flags
                     & ((1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int) as uint32_t
                     != 0
                 {
@@ -43691,8 +43690,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                         .offset((*opline).op2.constant as int32_t as isize) as *mut zval
                 } else {
                     (*op_array).literals.offset((*opline).op2.constant as isize)
-                }),
-            ) as ::core::ffi::c_int == IS_CONSTANT_AST
+                }),) as ::core::ffi::c_int == IS_CONSTANT_AST
             {
                 current_block_146 = 3024573345131975588;
             } else {

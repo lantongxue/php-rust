@@ -1785,7 +1785,7 @@ unsafe fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack) {
         if (*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
             == (0x100000 as uint32_t) << GC_INFO_SHIFT
         {
-            if zend_gc_refcount(&raw mut (*ref_0).gc) > 0 as uint32_t {
+            if zend_gc_refcount(&*(&(*ref_0).gc)) > 0 as uint32_t {
                 if !((*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                     == (0 as uint32_t) << GC_INFO_SHIFT)
                 {

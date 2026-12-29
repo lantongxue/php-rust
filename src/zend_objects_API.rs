@@ -682,14 +682,14 @@ pub unsafe extern "C" fn zend_objects_store_del(mut object: *mut zend_object) {
             != Some(zend_objects_destroy_object)
             || !(*(*object).ce).destructor.is_null()
         {
-            zend_gc_set_refcount(&raw mut (*object).gc, 1 as uint32_t);
+            zend_gc_set_refcount(&mut (*object).gc, 1 as uint32_t);
             (*(*object).handlers)
                 .dtor_obj
                 .expect("non-null function pointer")(object);
             zend_gc_delref(&raw mut (*object).gc);
         }
     }
-    if zend_gc_refcount(&raw mut (*object).gc) == 0 as uint32_t {
+    if zend_gc_refcount(&*(&(*object).gc)) == 0 as uint32_t {
         let mut handle: uint32_t = (*object).handle;
         let mut ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
         let ref mut fresh4 = *executor_globals
@@ -699,7 +699,7 @@ pub unsafe extern "C" fn zend_objects_store_del(mut object: *mut zend_object) {
         *fresh4 = (object as uintptr_t | OBJ_BUCKET_INVALID as uintptr_t) as *mut zend_object;
         if crate::zend_type_core::flags_are_clear(zval_gc_flags((*object).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t) {
             (*object).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*object).gc.u.type_info).with_bits_set(1 << 9).bits();
-            zend_gc_set_refcount(&raw mut (*object).gc, 1 as uint32_t);
+            zend_gc_set_refcount(&mut (*object).gc, 1 as uint32_t);
             (*(*object).handlers)
                 .free_obj
                 .expect("non-null function pointer")(object);

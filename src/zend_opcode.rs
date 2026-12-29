@@ -1417,7 +1417,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
             }
             zend_hash_destroy(&raw mut (*ce).properties_info);
             zend_hash_destroy(&raw mut (*ce).function_table);
-            if zend_hash_num_elements(&raw mut (*ce).constants_table) != 0 {
+            if zend_hash_num_elements(&(*ce).constants_table) != 0 {
                 let mut c_0: *mut zend_class_constant =
                     ::core::ptr::null_mut::<zend_class_constant>();
                 let mut __ht_1: *const HashTable = &raw mut (*ce).constants_table;
@@ -1562,7 +1562,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                 _p_3 = _p_3.offset(1);
             }
             zend_hash_destroy(&raw mut (*ce).function_table);
-            if zend_hash_num_elements(&raw mut (*ce).constants_table) != 0 {
+            if zend_hash_num_elements(&(*ce).constants_table) != 0 {
                 let mut c_1: *mut zend_class_constant =
                     ::core::ptr::null_mut::<zend_class_constant>();
                 let mut __ht_4: *const HashTable = &raw mut (*ce).constants_table;
@@ -1585,7 +1585,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                     {
                         c_1 = (*_z_4).value.ptr as *mut zend_class_constant;
                         if (*c_1).ce == ce {
-                            if zval_get_type(&raw mut (*c_1).value) as ::core::ffi::c_int
+                            if zval_get_type(&raw const (*c_1).value) as ::core::ffi::c_int
                                 == IS_CONSTANT_AST
                             {
                                 free((*c_1).value.value.ast as *mut ::core::ffi::c_void);

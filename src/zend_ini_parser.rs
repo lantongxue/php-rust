@@ -708,7 +708,7 @@ unsafe extern "C" fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut
             if crate::zend_type_core::TypeInfo::new(tmp.u1.type_info).kind() == crate::zend_type_core::ZvalKind::ConstantAst {
                 zval_update_constant_ex(&raw mut tmp, ::core::ptr::null_mut::<zend_class_entry>());
             }
-            if zval_get_type(&raw mut tmp) as ::core::ffi::c_int != IS_STRING {
+            if zval_get_type(&raw const tmp) as ::core::ffi::c_int != IS_STRING {
                 _convert_to_string(&raw mut tmp);
             }
             c = &raw mut tmp;

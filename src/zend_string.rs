@@ -280,7 +280,7 @@ pub const IS_STR_PERMANENT: ::core::ffi::c_int =
 pub const IS_STR_VALID_UTF8: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe extern "C" fn zend_gc_refcount(mut p: *const zend_refcounted_h) -> uint32_t {
+pub extern "C" fn zend_gc_refcount(p: &zend_refcounted_h) -> uint32_t {
     return (*p).refcount;
 }
 pub use crate::zend_hash::zend_gc_set_refcount as zend_gc_set_refcount;
@@ -349,7 +349,7 @@ pub unsafe extern "C" fn zend_string_safe_falloc(
     {
         return ret;
     }
-    zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
         | (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
@@ -1029,7 +1029,7 @@ pub unsafe fn zend_add_interned_string(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    zend_gc_set_refcount(&raw mut (*str).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*str).gc, 1 as uint32_t);
     (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(((1 << 6) as u32 | flags) << GC_FLAGS_SHIFT).bits();
     let mut __z: *mut zval = &raw mut val;
     let mut __s: *mut zend_string = str;
@@ -1076,7 +1076,7 @@ pub unsafe extern "C" fn zend_new_interned_string_permanent(
         zend_string_release(str as *mut zend_string);
         return ret;
     }
-    if zend_gc_refcount(&raw mut (*str).gc) > 1 as uint32_t {
+    if zend_gc_refcount(&(*str).gc) > 1 as uint32_t {
         str = zend_init_string_for_interning(str, true_0 != 0);
     }
     return zend_add_interned_string(
@@ -1103,7 +1103,7 @@ pub unsafe extern "C" fn zend_new_interned_string_request(
         zend_string_release(str as *mut zend_string);
         return ret;
     }
-    if zend_gc_refcount(&raw mut (*str).gc) > 1 as uint32_t {
+    if zend_gc_refcount(&(*str).gc) > 1 as uint32_t {
         str = zend_init_string_for_interning(str, false_0 != 0);
     }
     ret = zend_add_interned_string(

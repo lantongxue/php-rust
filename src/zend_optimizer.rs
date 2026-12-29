@@ -2197,8 +2197,7 @@ pub unsafe extern "C" fn zend_fetch_class_const_info(
     if crate::zend_type_core::ptr_is_absent(opline.is_null())
         || crate::zend_type_core::ptr_is_absent(op_array.is_null())
         || (*opline).op2_type as ::core::ffi::c_int != IS_CONST
-        || zval_get_type(
-            (if (*op_array).fn_flags
+        || zval_get_type((if (*op_array).fn_flags
                 & ((1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int) as uint32_t
                 != 0
             {
@@ -2206,8 +2205,7 @@ pub unsafe extern "C" fn zend_fetch_class_const_info(
                     .offset((*opline).op2.constant as int32_t as isize) as *mut zval
             } else {
                 (*op_array).literals.offset((*opline).op2.constant as isize)
-            }),
-        ) as ::core::ffi::c_int
+            }),) as ::core::ffi::c_int
             != IS_STRING
     {
         return ::core::ptr::null::<zend_class_constant>();
@@ -2331,8 +2329,7 @@ pub unsafe extern "C" fn zend_optimizer_get_called_func(
         }
         ZEND_INIT_FCALL_BY_NAME | ZEND_INIT_NS_FCALL_BY_NAME => {
             if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                && zval_get_type(
-                    (if (*op_array).fn_flags
+                && zval_get_type((if (*op_array).fn_flags
                         & ((1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int) as uint32_t
                         != 0
                     {
@@ -2341,8 +2338,7 @@ pub unsafe extern "C" fn zend_optimizer_get_called_func(
                             as *mut zval
                     } else {
                         (*op_array).literals.offset((*opline).op2.constant as isize)
-                    }),
-                ) as ::core::ffi::c_int
+                    }),) as ::core::ffi::c_int
                     == IS_STRING
             {
                 let mut function_name_0: *mut zval =
@@ -2379,8 +2375,7 @@ pub unsafe extern "C" fn zend_optimizer_get_called_func(
         }
         ZEND_INIT_STATIC_METHOD_CALL => {
             if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                && zval_get_type(
-                    (if (*op_array).fn_flags
+                && zval_get_type((if (*op_array).fn_flags
                         & ((1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int) as uint32_t
                         != 0
                     {
@@ -2389,8 +2384,7 @@ pub unsafe extern "C" fn zend_optimizer_get_called_func(
                             as *mut zval
                     } else {
                         (*op_array).literals.offset((*opline).op2.constant as isize)
-                    }),
-                ) as ::core::ffi::c_int
+                    }),) as ::core::ffi::c_int
                     == IS_STRING
             {
                 let mut ce: *mut zend_class_entry =
@@ -2431,8 +2425,7 @@ pub unsafe extern "C" fn zend_optimizer_get_called_func(
         ZEND_INIT_METHOD_CALL => {
             if (*opline).op1_type as ::core::ffi::c_int == IS_UNUSED
                 && (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                && zval_get_type(
-                    (if (*op_array).fn_flags
+                && zval_get_type((if (*op_array).fn_flags
                         & ((1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int) as uint32_t
                         != 0
                     {
@@ -2441,8 +2434,7 @@ pub unsafe extern "C" fn zend_optimizer_get_called_func(
                             as *mut zval
                     } else {
                         (*op_array).literals.offset((*opline).op2.constant as isize)
-                    }),
-                ) as ::core::ffi::c_int
+                    }),) as ::core::ffi::c_int
                     == IS_STRING
                 && crate::zend_type_core::ptr_is_present((*op_array).scope.is_null())
                 && crate::zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t)

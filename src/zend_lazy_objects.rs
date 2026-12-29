@@ -719,7 +719,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
             );
             return ::core::ptr::null_mut::<zend_object>();
         }
-        if zend_object_is_lazy(obj) {
+        if zend_object_is_lazy(&*(obj)) {
             (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
                 & !(IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY))
                 as uint32_t;
@@ -756,7 +756,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
         }
         (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
         if crate::zend_type_core::ptr_is_present((*obj).properties.is_null()) {
-            if (zend_gc_refcount(&raw mut (*(*obj).properties).gc) > 1 as uint32_t)
+            if (zend_gc_refcount(&*(&(*(*obj).properties).gc)) > 1 as uint32_t)
             {
                 if (zval_gc_flags((*(*obj).properties).gc.u.type_info)
                     & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
@@ -1004,8 +1004,8 @@ unsafe fn zend_lazy_object_compatible(
     if !instanceof_function((*lazy_object).ce, (*real_object).ce) {
         return false_0 != 0;
     }
-    if zend_hash_num_elements(&raw mut (*(*lazy_object).ce).properties_info)
-        != zend_hash_num_elements(&raw mut (*(*real_object).ce).properties_info)
+    if zend_hash_num_elements(&(*(*lazy_object).ce).properties_info)
+        != zend_hash_num_elements(&(*(*real_object).ce).properties_info)
     {
         return false_0 != 0;
     }
@@ -1045,7 +1045,7 @@ unsafe fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_ob
         (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
             | (IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY))
             as uint32_t;
-    } else if (zval_get_type(&raw mut retval) as ::core::ffi::c_int != 8 as ::core::ffi::c_int)
+    } else if (zval_get_type(&raw const retval) as ::core::ffi::c_int != 8 as ::core::ffi::c_int)
     {
         (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
             | (IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY))
@@ -1057,7 +1057,7 @@ unsafe fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_ob
             zend_zval_value_name(&raw mut retval),
         );
         zval_ptr_dtor(&raw mut retval);
-    } else if (zval_get_type(&raw mut retval) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
+    } else if (zval_get_type(&raw const retval) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
         || !zend_lazy_object_compatible(retval.value.obj, obj)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1073,7 +1073,7 @@ unsafe fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_ob
         );
         zval_ptr_dtor(&raw mut retval);
     } else if (retval.value.obj == obj
-        || crate::zend_type_core::value_is_nonzero(zend_object_is_lazy(retval.value.obj) as ::core::ffi::c_int))
+        || crate::zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(retval.value.obj)) as ::core::ffi::c_int))
     {
         (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
             | (IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY))
@@ -1136,7 +1136,7 @@ unsafe fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_ob
 pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mut zend_object {
     if zend_lazy_object_initialized(&*(obj)) {
         let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
-        if zend_object_is_lazy((*info).u.instance) {
+        if zend_object_is_lazy(&*((*info).u.instance)) {
             return zend_lazy_object_init((*info).u.instance);
         }
         return (*info).u.instance;
@@ -1383,7 +1383,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
     );
     if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zend_lazy_object_revert_init(obj, properties_table_snapshot, properties_snapshot);
-    } else if zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_NULL {
+    } else if zval_get_type(&raw const retval) as ::core::ffi::c_int != IS_NULL {
         zend_lazy_object_revert_init(obj, properties_table_snapshot, properties_snapshot);
         zval_ptr_dtor(&raw mut retval);
         zend_type_error(
@@ -1627,7 +1627,7 @@ pub unsafe extern "C" fn zend_lazy_object_get_gc(
     }
     zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*info).u.initializer.zv);
     let mut ht: *mut zend_array = ::core::ptr::null_mut::<zend_array>();
-    if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) && zend_hash_num_elements((*zobj).properties) > 0 as uint32_t {
+    if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) && zend_hash_num_elements(&*((*zobj).properties)) > 0 as uint32_t {
         ht = (*zobj).properties as *mut zend_array;
     } else {
         let mut prop: *mut zval = &raw mut (*zobj).properties_table as *mut zval;

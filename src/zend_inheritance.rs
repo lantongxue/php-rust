@@ -2527,7 +2527,7 @@ unsafe fn zend_get_function_declaration(
                             }
                             smart_str_appendc(&raw mut str, '\'' as i32 as ::core::ffi::c_char);
                         } else if zval_get_type(zv) as ::core::ffi::c_int == IS_ARRAY {
-                            if zend_hash_num_elements((*zv).value.arr) == 0 as uint32_t {
+                            if zend_hash_num_elements(&*((*zv).value.arr)) == 0 as uint32_t {
                                 smart_str_appends(
                                     &raw mut str,
                                     b"[]\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3749,7 +3749,7 @@ unsafe fn do_inherit_class_constant(
         c = (*zv).value.ptr as *mut zend_class_constant;
         let mut inherit: bool = do_inherit_constant_check(ce, parent_const, name);
     } else if crate::zend_type_core::flags_are_clear((*parent_const).value.u2.constant_flags, ZEND_ACC_PRIVATE as uint32_t) {
-        if zval_get_type(&raw mut (*parent_const).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+        if zval_get_type(&raw const (*parent_const).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
             (*ce).ce_flags &= !ZEND_ACC_CONSTANTS_UPDATED as uint32_t;
             (*ce).ce_flags |= ZEND_ACC_HAS_AST_CONSTANTS as uint32_t;
             if crate::zend_type_core::flags_any_set((*(*ce).c2rust_unnamed.parent).ce_flags, ZEND_ACC_IMMUTABLE as uint32_t) {
@@ -4041,14 +4041,12 @@ pub unsafe extern "C" fn zend_verify_hooked_property(
     if crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_VIRTUAL as uint32_t)
         && (*prop_info).offset != ZEND_VIRTUAL_PROPERTY_OFFSET
     {
-        if zval_get_type(
-            (*ce).default_properties_table.offset(
+        if zval_get_type((*ce).default_properties_table.offset(
                 ((*prop_info).offset.wrapping_sub((40 as usize).wrapping_add(
                     (::core::mem::size_of::<zval>() as usize).wrapping_mul(0 as usize),
                 ) as uint32_t) as usize)
                     .wrapping_div(::core::mem::size_of::<zval>() as usize) as isize,
-            ) as *mut zval,
-        ) as ::core::ffi::c_int
+            ) as *mut zval) as ::core::ffi::c_int
             == IS_UNDEF
         {
             (*prop_info).offset = ZEND_VIRTUAL_PROPERTY_OFFSET;
@@ -4064,14 +4062,12 @@ pub unsafe extern "C" fn zend_verify_hooked_property(
     }
     if crate::zend_type_core::flags_are_clear((*prop_info).flags, ZEND_ACC_VIRTUAL as uint32_t)
         && !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t)
-        && zval_get_type(
-            (*ce).default_properties_table.offset(
+        && zval_get_type((*ce).default_properties_table.offset(
                 ((*prop_info).offset.wrapping_sub((40 as usize).wrapping_add(
                     (::core::mem::size_of::<zval>() as usize).wrapping_mul(0 as usize),
                 ) as uint32_t) as usize)
                     .wrapping_div(::core::mem::size_of::<zval>() as usize) as isize,
-            ) as *mut zval,
-        ) as ::core::ffi::c_int
+            ) as *mut zval) as ::core::ffi::c_int
             == IS_UNDEF
     {
         (*(*ce).default_properties_table.offset(
@@ -5236,11 +5232,11 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
         }
         _p = _p.offset(1);
     }
-    if zend_hash_num_elements(&raw mut (*parent_ce).properties_info) != 0 {
+    if zend_hash_num_elements(&(*parent_ce).properties_info) != 0 {
         zend_hash_extend(
             &raw mut (*ce).properties_info,
-            zend_hash_num_elements(&raw mut (*ce).properties_info).wrapping_add(
-                zend_hash_num_elements(&raw mut (*parent_ce).properties_info),
+            zend_hash_num_elements(&(*ce).properties_info).wrapping_add(
+                zend_hash_num_elements(&(*parent_ce).properties_info),
             ),
             false,
         );
@@ -5297,12 +5293,12 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
             _p_1 = _p_1.offset(1);
         }
     }
-    if zend_hash_num_elements(&raw mut (*parent_ce).constants_table) != 0 {
+    if zend_hash_num_elements(&(*parent_ce).constants_table) != 0 {
         let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
         zend_hash_extend(
             &raw mut (*ce).constants_table,
-            zend_hash_num_elements(&raw mut (*ce).constants_table).wrapping_add(
-                zend_hash_num_elements(&raw mut (*parent_ce).constants_table),
+            zend_hash_num_elements(&(*ce).constants_table).wrapping_add(
+                zend_hash_num_elements(&(*parent_ce).constants_table),
             ),
             false,
         );
@@ -5331,11 +5327,11 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
             _p_2 = _p_2.offset(1);
         }
     }
-    if zend_hash_num_elements(&raw mut (*parent_ce).function_table) != 0 {
+    if zend_hash_num_elements(&(*parent_ce).function_table) != 0 {
         zend_hash_extend(
             &raw mut (*ce).function_table,
-            zend_hash_num_elements(&raw mut (*ce).function_table)
-                .wrapping_add(zend_hash_num_elements(&raw mut (*parent_ce).function_table)),
+            zend_hash_num_elements(&(*ce).function_table)
+                .wrapping_add(zend_hash_num_elements(&(*parent_ce).function_table)),
             false,
         );
         let mut flags: uint32_t = (ZEND_INHERITANCE_LAZY_CHILD_CLONE
@@ -5565,7 +5561,7 @@ unsafe fn do_inherit_iface_constant(
 ) {
     if do_inherit_constant_check(ce, c, name) {
         let mut ct: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-        if zval_get_type(&raw mut (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+        if zval_get_type(&raw const (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
             (*ce).ce_flags &= !ZEND_ACC_CONSTANTS_UPDATED as uint32_t;
             (*ce).ce_flags |= ZEND_ACC_HAS_AST_CONSTANTS as uint32_t;
             if crate::zend_type_core::flags_any_set((*iface).ce_flags, ZEND_ACC_IMMUTABLE as uint32_t) {
@@ -5734,8 +5730,8 @@ unsafe fn do_interface_implementation(
     }
     zend_hash_extend(
         &raw mut (*ce).properties_info,
-        zend_hash_num_elements(&raw mut (*ce).properties_info)
-            .wrapping_add(zend_hash_num_elements(&raw mut (*iface).properties_info)),
+        zend_hash_num_elements(&(*ce).properties_info)
+            .wrapping_add(zend_hash_num_elements(&(*iface).properties_info)),
         false,
     );
     let mut prop: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
@@ -7126,7 +7122,7 @@ unsafe fn zend_do_traits_constant_binding(
                             ::core::mem::size_of::<zend_class_constant>() as size_t,
                         );
                         constant = ct;
-                        if zval_get_type(&raw mut (*constant).value) as ::core::ffi::c_int
+                        if zval_get_type(&raw const (*constant).value) as ::core::ffi::c_int
                             == IS_CONSTANT_AST
                         {
                             (*ce).ce_flags &= !ZEND_ACC_CONSTANTS_UPDATED as uint32_t;
@@ -11423,14 +11419,14 @@ pub unsafe extern "C" fn zend_do_link_class(
     }
     if zstr_has_ce_cache((*ce).name) {
         if false
-            || ((zend_gc_refcount(&raw mut (*(*ce).name).gc).wrapping_sub(1 as uint32_t) as usize)
+            || ((zend_gc_refcount(&*(&(*(*ce).name).gc)).wrapping_sub(1 as uint32_t) as usize)
                 .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 < compiler_globals.map_ptr_last) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
         {
             let ref mut fresh11 = *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                .offset(zend_gc_refcount(&raw mut (*(*ce).name).gc) as isize)
+                .offset(zend_gc_refcount(&*(&(*(*ce).name).gc)) as isize)
                 as *mut *mut ::core::ffi::c_void
                 as *mut *mut zend_class_entry);
             *fresh11 = ce;
@@ -11855,7 +11851,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
         }
         if zstr_has_ce_cache((*ce).name) {
             if false
-                || ((zend_gc_refcount(&raw mut (*(*ce).name).gc).wrapping_sub(1 as uint32_t)
+                || ((zend_gc_refcount(&*(&(*(*ce).name).gc)).wrapping_sub(1 as uint32_t)
                     as usize)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                     < compiler_globals.map_ptr_last) as ::core::ffi::c_int
@@ -11863,7 +11859,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
                     != 0
             {
                 let ref mut fresh20 = *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                    .offset(zend_gc_refcount(&raw mut (*(*ce).name).gc) as isize)
+                    .offset(zend_gc_refcount(&*(&(*(*ce).name).gc)) as isize)
                     as *mut *mut ::core::ffi::c_void
                     as *mut *mut zend_class_entry);
                 *fresh20 = ce;

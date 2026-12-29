@@ -469,7 +469,7 @@ unsafe fn zho_build_properties_ex(
     let mut ce: *mut zend_class_entry = (*zobj).ce as *mut zend_class_entry;
     let mut properties: *mut zend_array = if false {
         if (if crate::zend_type_core::value_is_nonzero(include_dynamic_props as ::core::ffi::c_int) && crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) {
-            zend_hash_num_elements((*zobj).properties)
+            zend_hash_num_elements(&*((*zobj).properties))
         } else {
             (*ce).default_properties_count as uint32_t
         }) <= HT_MIN_SIZE as uint32_t
@@ -479,7 +479,7 @@ unsafe fn zho_build_properties_ex(
             _zend_new_array(
                 if crate::zend_type_core::value_is_nonzero(include_dynamic_props as ::core::ffi::c_int) && crate::zend_type_core::ptr_is_present((*zobj).properties.is_null())
                 {
-                    zend_hash_num_elements((*zobj).properties)
+                    zend_hash_num_elements(&*((*zobj).properties))
                 } else {
                     (*ce).default_properties_count as uint32_t
                 },
@@ -488,7 +488,7 @@ unsafe fn zho_build_properties_ex(
     } else {
         _zend_new_array(
             if crate::zend_type_core::value_is_nonzero(include_dynamic_props as ::core::ffi::c_int) && crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) {
-                zend_hash_num_elements((*zobj).properties)
+                zend_hash_num_elements(&*((*zobj).properties))
             } else {
                 (*ce).default_properties_count as uint32_t
             },
@@ -741,11 +741,9 @@ unsafe fn zho_build_properties_ex(
                                     prop_info as *mut ::core::ffi::c_void,
                                 );
                             } else {
-                                if (zval_get_type(
-                                    (zobj as *mut ::core::ffi::c_char)
+                                if (zval_get_type((zobj as *mut ::core::ffi::c_char)
                                         .offset((*prop_info).offset as isize)
-                                        as *mut zval,
-                                ) as ::core::ffi::c_int
+                                        as *mut zval) as ::core::ffi::c_int
                                     == 0 as ::core::ffi::c_int)
                                     as ::core::ffi::c_int
                                     as ::core::ffi::c_long
@@ -1018,7 +1016,7 @@ unsafe fn zho_declared_it_fetch_current(mut iter: *mut zend_object_iterator) {
                 } else {
                     _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                 }) as *mut zend_reference;
-                zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                 (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                 let mut _z1_0: *mut zval = &raw mut (*_ref).val;
                 let mut _z2_0: *const zval = __zv;
@@ -1084,7 +1082,7 @@ unsafe fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_iterator) {
         return;
     }
     let mut bucket: *mut Bucket = (*properties).c2rust_unnamed.arData.offset(pos as isize);
-    if (crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*bucket).val) as ::core::ffi::c_int))
+    if (crate::zend_type_core::value_is_zero(zval_get_type(&raw const (*bucket).val) as ::core::ffi::c_int))
     {
         return;
     }
@@ -1097,7 +1095,7 @@ unsafe fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_iterator) {
         return;
     }
     if crate::zend_type_core::value_is_nonzero((*hooked_iter).by_ref as ::core::ffi::c_int)
-        && zval_get_type(&raw mut (*bucket).val) as ::core::ffi::c_int != IS_REFERENCE
+        && zval_get_type(&raw const (*bucket).val) as ::core::ffi::c_int != IS_REFERENCE
     {
         let mut __zv: *mut zval = &raw mut (*bucket).val;
         if !(zval_get_type(__zv) as ::core::ffi::c_int == IS_REFERENCE) {
@@ -1172,7 +1170,7 @@ unsafe fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_iterator) {
             } else {
                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
             }) as *mut zend_reference;
-            zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+            zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
             (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
             let mut _z1: *mut zval = &raw mut (*_ref).val;
             let mut _z2: *const zval = __zv;
@@ -1213,7 +1211,7 @@ unsafe fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_iterator) {
 unsafe fn zho_it_fetch_current(mut iter: *mut zend_object_iterator) {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
-    if zval_get_type(&raw mut (*hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF {
+    if zval_get_type(&raw const (*hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF {
         return;
     }
     loop {
@@ -1225,7 +1223,7 @@ unsafe fn zho_it_fetch_current(mut iter: *mut zend_object_iterator) {
             }
             zho_dynamic_it_fetch_current(iter);
         }
-        if zval_get_type(&raw mut (*hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF
+        if zval_get_type(&raw const (*hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF
             || crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
         {
             break;
@@ -1246,7 +1244,7 @@ unsafe extern "C" fn zho_it_valid(mut iter: *mut zend_object_iterator) -> zend_r
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     zho_it_fetch_current(iter);
-    return (if zval_get_type(&raw mut (*hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF
+    return (if zval_get_type(&raw const (*hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF
     {
         SUCCESS as ::core::ffi::c_int
     } else {
@@ -1316,7 +1314,7 @@ unsafe extern "C" fn zho_it_rewind(mut iter: *mut zend_object_iterator) {
     let mut properties: *mut zend_array =
         (*hooked_iter).declared_props.value.arr as *mut zend_array;
     zend_hash_internal_pointer_reset(properties as *mut HashTable);
-    (*hooked_iter).declared_props_done = zend_hash_num_elements(properties) == 0;
+    (*hooked_iter).declared_props_done = zend_hash_num_elements(&*(properties)) == 0;
     (*hooked_iter).dynamic_props_done = false_0 != 0;
     (*executor_globals
         .ht_iterators
@@ -1457,7 +1455,7 @@ pub unsafe extern "C" fn zend_hooked_object_get_iterator(
     let mut __z_0: *mut zval = &raw mut (*iterator).declared_props;
     (*__z_0).value.arr = __arr as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-    (*iterator).declared_props_done = zend_hash_num_elements(properties) == 0;
+    (*iterator).declared_props_done = zend_hash_num_elements(&*(properties)) == 0;
     zho_dynamic_it_init(iterator);
     (*iterator).current_key.u1.type_info = IS_UNDEF as uint32_t;
     (*iterator).current_data.u1.type_info = IS_UNDEF as uint32_t;

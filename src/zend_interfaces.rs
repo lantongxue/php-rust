@@ -773,7 +773,7 @@ pub unsafe extern "C" fn zend_user_it_new_iterator(
 #[no_mangle]
 pub unsafe extern "C" fn zend_user_it_invalidate_current(mut _iter: *mut zend_object_iterator) {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
-    if !(zval_get_type(&raw mut (*iter).value) as ::core::ffi::c_int == IS_UNDEF) {
+    if !(zval_get_type(&raw const (*iter).value) as ::core::ffi::c_int == IS_UNDEF) {
         zval_ptr_dtor(&raw mut (*iter).value);
         (*iter).value.u1.type_info = IS_UNDEF as uint32_t;
     }
@@ -815,7 +815,7 @@ pub unsafe extern "C" fn zend_user_it_get_current_data(
 ) -> *mut zval {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     let mut object: *mut zval = &raw mut (*iter).it.data;
-    if zval_get_type(&raw mut (*iter).value) as ::core::ffi::c_int == IS_UNDEF {
+    if zval_get_type(&raw const (*iter).value) as ::core::ffi::c_int == IS_UNDEF {
         zend_call_known_instance_method_with_0_params(
             (*(*(*iter).ce).iterator_funcs_ptr).zf_current as *mut zend_function,
             (*object).value.obj as *mut zend_object,
@@ -872,7 +872,7 @@ pub unsafe extern "C" fn zend_user_it_get_gc(
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
-    if zval_get_type(&raw mut (*iter).value) as ::core::ffi::c_int == IS_UNDEF {
+    if zval_get_type(&raw const (*iter).value) as ::core::ffi::c_int == IS_UNDEF {
         *table = &raw mut (*iter).it.data as *mut zval;
         *n = 1 as ::core::ffi::c_int;
     } else {
@@ -1020,7 +1020,7 @@ pub unsafe extern "C" fn zend_user_it_get_new_iterator(
         ::core::ptr::null_mut::<zend_object_iterator>();
     let mut ce_it: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     zend_user_it_new_iterator(ce, object, &raw mut iterator);
-    ce_it = (if zval_get_type(&raw mut iterator) as ::core::ffi::c_int == IS_OBJECT {
+    ce_it = (if zval_get_type(&raw const iterator) as ::core::ffi::c_int == IS_OBJECT {
         (*iterator.value.obj).ce
     } else {
         ::core::ptr::null_mut::<zend_class_entry>()
@@ -1575,10 +1575,10 @@ pub unsafe extern "C" fn zend_user_serialize(
         b"serialize\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut retval,
     );
-    if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF {
+    if zval_get_type(&raw const retval) as ::core::ffi::c_int == IS_UNDEF {
         result = FAILURE;
     } else {
-        match zval_get_type(&raw mut retval) as ::core::ffi::c_int {
+        match zval_get_type(&raw const retval) as ::core::ffi::c_int {
             IS_NULL => return FAILURE as ::core::ffi::c_int,
             IS_STRING => {
                 *buffer = _estrndup(

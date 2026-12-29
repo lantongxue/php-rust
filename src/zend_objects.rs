@@ -455,7 +455,7 @@ unsafe fn _zend_object_std_init(
     mut object: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) {
-    zend_gc_set_refcount(&raw mut (*object).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*object).gc, 1 as uint32_t);
     (*object).gc.u.type_info = GC_OBJECT as uint32_t;
     (*object).ce = ce as *mut zend_class_entry;
     (*object).extra_flags = 0 as uint32_t;
@@ -520,7 +520,7 @@ pub unsafe extern "C" fn zend_object_std_dtor(mut object: *mut zend_object) {
     {
         zend_weakrefs_notify(object);
     }
-    if zend_object_is_lazy(object) {
+    if zend_object_is_lazy(&*(object)) {
         zend_lazy_object_del_info(object);
     }
     zend_object_dtor_dynamic_properties(object);
@@ -631,7 +631,7 @@ pub unsafe extern "C" fn zend_object_std_dtor(mut object: *mut zend_object) {
 pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_object) {
     let mut destructor: *mut zend_function = (*(*object).ce).destructor as *mut zend_function;
     if crate::zend_type_core::ptr_is_present(destructor.is_null()) {
-        if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
+        if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(object)) as ::core::ffi::c_int)
             || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint))
         {
@@ -728,173 +728,173 @@ pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_objec
 pub unsafe extern "C" fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut object: *mut zend_object = (if false {
         if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 8 as usize
         {
             _emalloc_8()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 16 as usize
         {
             _emalloc_16()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 24 as usize
         {
             _emalloc_24()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 32 as usize
         {
             _emalloc_32()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 40 as usize
         {
             _emalloc_40()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 48 as usize
         {
             _emalloc_48()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 56 as usize
         {
             _emalloc_56()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 64 as usize
         {
             _emalloc_64()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 80 as usize
         {
             _emalloc_80()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 96 as usize
         {
             _emalloc_96()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 112 as usize
         {
             _emalloc_112()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 128 as usize
         {
             _emalloc_128()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 160 as usize
         {
             _emalloc_160()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 192 as usize
         {
             _emalloc_192()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 224 as usize
         {
             _emalloc_224()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 256 as usize
         {
             _emalloc_256()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 320 as usize
         {
             _emalloc_320()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 384 as usize
         {
             _emalloc_384()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 448 as usize
         {
             _emalloc_448()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 512 as usize
         {
             _emalloc_512()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 640 as usize
         {
             _emalloc_640()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 768 as usize
         {
             _emalloc_768()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 896 as usize
         {
             _emalloc_896()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 1024 as usize
         {
             _emalloc_1024()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 1280 as usize
         {
             _emalloc_1280()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 1536 as usize
         {
             _emalloc_1536()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 1792 as usize
         {
             _emalloc_1792()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 2048 as usize
         {
             _emalloc_2048()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 2560 as usize
         {
             _emalloc_2560()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 3072 as usize
         {
             _emalloc_3072()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= ZEND_MM_MAX_LARGE_SIZE
         {
             _emalloc_large(
                 (::core::mem::size_of::<zend_object>() as size_t)
-                    .wrapping_add(zend_object_properties_size(ce)),
+                    .wrapping_add(zend_object_properties_size(&mut *(ce))),
             )
         } else {
             _emalloc_huge(
                 (::core::mem::size_of::<zend_object>() as size_t)
-                    .wrapping_add(zend_object_properties_size(ce)),
+                    .wrapping_add(zend_object_properties_size(&mut *(ce))),
             )
         }
     } else {
         _emalloc(
             (::core::mem::size_of::<zend_object>() as size_t)
-                .wrapping_add(zend_object_properties_size(ce)),
+                .wrapping_add(zend_object_properties_size(&mut *(ce))),
         )
     }) as *mut zend_object;
     _zend_object_std_init(object, ce);
@@ -905,177 +905,177 @@ pub unsafe extern "C" fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mu
     let mut object: *mut zend_object = (if true {
         _femalloc(
             (::core::mem::size_of::<zend_object>() as size_t)
-                .wrapping_add(zend_object_properties_size(ce)),
+                .wrapping_add(zend_object_properties_size(&mut *(ce))),
         )
     } else if false {
         if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 8 as usize
         {
             _emalloc_8()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 16 as usize
         {
             _emalloc_16()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 24 as usize
         {
             _emalloc_24()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 32 as usize
         {
             _emalloc_32()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 40 as usize
         {
             _emalloc_40()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 48 as usize
         {
             _emalloc_48()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 56 as usize
         {
             _emalloc_56()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 64 as usize
         {
             _emalloc_64()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 80 as usize
         {
             _emalloc_80()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 96 as usize
         {
             _emalloc_96()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 112 as usize
         {
             _emalloc_112()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 128 as usize
         {
             _emalloc_128()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 160 as usize
         {
             _emalloc_160()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 192 as usize
         {
             _emalloc_192()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 224 as usize
         {
             _emalloc_224()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 256 as usize
         {
             _emalloc_256()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 320 as usize
         {
             _emalloc_320()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 384 as usize
         {
             _emalloc_384()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 448 as usize
         {
             _emalloc_448()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 512 as usize
         {
             _emalloc_512()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 640 as usize
         {
             _emalloc_640()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 768 as usize
         {
             _emalloc_768()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 896 as usize
         {
             _emalloc_896()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 1024 as usize
         {
             _emalloc_1024()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 1280 as usize
         {
             _emalloc_1280()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 1536 as usize
         {
             _emalloc_1536()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 1792 as usize
         {
             _emalloc_1792()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 2048 as usize
         {
             _emalloc_2048()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 2560 as usize
         {
             _emalloc_2560()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= 3072 as usize
         {
             _emalloc_3072()
         } else if (::core::mem::size_of::<zend_object>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= ZEND_MM_MAX_LARGE_SIZE
         {
             _emalloc_large(
                 (::core::mem::size_of::<zend_object>() as size_t)
-                    .wrapping_add(zend_object_properties_size(ce)),
+                    .wrapping_add(zend_object_properties_size(&mut *(ce))),
             )
         } else {
             _emalloc_huge(
                 (::core::mem::size_of::<zend_object>() as size_t)
-                    .wrapping_add(zend_object_properties_size(ce)),
+                    .wrapping_add(zend_object_properties_size(&mut *(ce))),
             )
         }
     } else {
         _emalloc(
             (::core::mem::size_of::<zend_object>() as size_t)
-                .wrapping_add(zend_object_properties_size(ce)),
+                .wrapping_add(zend_object_properties_size(&mut *(ce))),
         )
     }) as *mut zend_object;
     if crate::zend_type_core::ptr_is_absent(object.is_null()) {
@@ -1133,7 +1133,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
         }
     }
     if crate::zend_type_core::ptr_is_present((*old_object).properties.is_null())
-        && (zend_hash_num_elements((*old_object).properties) != 0) as ::core::ffi::c_int
+        && (zend_hash_num_elements(&*((*old_object).properties)) != 0) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
     {
@@ -1147,13 +1147,13 @@ pub unsafe extern "C" fn zend_objects_clone_members(
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         if crate::zend_type_core::ptr_is_absent((*new_object).properties.is_null()) {
             (*new_object).properties = if false {
-                if zend_hash_num_elements((*old_object).properties) <= HT_MIN_SIZE as uint32_t {
+                if zend_hash_num_elements(&*((*old_object).properties)) <= HT_MIN_SIZE as uint32_t {
                     _zend_new_array_0()
                 } else {
-                    _zend_new_array(zend_hash_num_elements((*old_object).properties))
+                    _zend_new_array(zend_hash_num_elements(&*((*old_object).properties)))
                 }
             } else {
-                _zend_new_array(zend_hash_num_elements((*old_object).properties))
+                _zend_new_array(zend_hash_num_elements(&*((*old_object).properties)))
             };
             zend_hash_real_init_mixed((*new_object).properties);
         } else {
@@ -1161,7 +1161,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
                 (*new_object).properties,
                 (*(*new_object).properties)
                     .nNumUsed
-                    .wrapping_add(zend_hash_num_elements((*old_object).properties)),
+                    .wrapping_add(zend_hash_num_elements(&*((*old_object).properties))),
                 false,
             );
         }
@@ -1360,7 +1360,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    if zend_object_is_lazy(old_object) {
+    if zend_object_is_lazy(&*(old_object)) {
         return zend_lazy_object_clone(old_object);
     }
     new_object = zend_objects_new((*old_object).ce as *mut zend_class_entry);

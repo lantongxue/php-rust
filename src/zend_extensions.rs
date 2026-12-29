@@ -790,7 +790,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
     let mut rt_size: size_t = zend_internal_run_time_cache_reserved_size();
     if crate::zend_type_core::value_is_nonzero(rt_size) {
         let mut functions: size_t =
-            zend_hash_num_elements(compiler_globals.function_table) as size_t;
+            zend_hash_num_elements(&*(compiler_globals.function_table)) as size_t;
         let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
         let mut __ht: *const HashTable = compiler_globals.class_table;
         let mut _p: *mut Bucket = (*__ht)
@@ -812,7 +812,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             {
                 ce = (*_z).value.ptr as *mut zend_class_entry;
                 functions = functions
-                    .wrapping_add(zend_hash_num_elements(&raw mut (*ce).function_table) as size_t);
+                    .wrapping_add(zend_hash_num_elements(&(*ce).function_table) as size_t);
             }
             _p = _p.offset(1);
         }

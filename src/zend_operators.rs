@@ -1758,8 +1758,8 @@ pub unsafe extern "C" fn convert_scalar_to_number(mut op: *mut zval) {
                     );
                 }
                 zval_ptr_dtor(op as *mut zval);
-                if zval_get_type(&raw mut dst) as ::core::ffi::c_int == IS_LONG
-                    || zval_get_type(&raw mut dst) as ::core::ffi::c_int == IS_DOUBLE
+                if zval_get_type(&raw const dst) as ::core::ffi::c_int == IS_LONG
+                    || zval_get_type(&raw const dst) as ::core::ffi::c_int == IS_DOUBLE
                 {
                     let mut _z1: *mut zval = op;
                     let mut _z2: *const zval = &raw mut dst;
@@ -2120,7 +2120,7 @@ pub unsafe extern "C" fn convert_to_long(mut op: *mut zval) {
             }
             ConvertDecision::Array => {
                 let tmp: zend_long =
-                    (zend_hash_num_elements((*op).value.arr) != 0) as zend_long;
+                    (zend_hash_num_elements(&*((*op).value.arr)) != 0) as zend_long;
                 zval_ptr_dtor(op as *mut zval);
                 (*op).value.lval = tmp;
                 (*op).u1.type_info = IS_LONG as uint32_t;
@@ -2151,7 +2151,7 @@ pub unsafe extern "C" fn convert_to_long(mut op: *mut zval) {
                     );
                 }
                 zval_ptr_dtor(op as *mut zval);
-                if zval_get_type(&raw mut dst) as ::core::ffi::c_int == IS_LONG {
+                if zval_get_type(&raw const dst) as ::core::ffi::c_int == IS_LONG {
                     (*op).value.lval = dst.value.lval;
                 } else {
                     (*op).value.lval = 1 as zend_long;
@@ -2206,7 +2206,7 @@ pub unsafe extern "C" fn convert_to_double(mut op: *mut zval) {
             }
             ConvertDecision::Array => {
                 let tmp: ::core::ffi::c_double =
-                    (zend_hash_num_elements((*op).value.arr) != 0) as zend_long
+                    (zend_hash_num_elements(&*((*op).value.arr)) != 0) as zend_long
                         as ::core::ffi::c_double;
                 zval_ptr_dtor(op as *mut zval);
                 (*op).value.dval = tmp;
@@ -2238,7 +2238,7 @@ pub unsafe extern "C" fn convert_to_double(mut op: *mut zval) {
                     );
                 }
                 zval_ptr_dtor(op as *mut zval);
-                if zval_get_type(&raw mut dst) as ::core::ffi::c_int == IS_DOUBLE {
+                if zval_get_type(&raw const dst) as ::core::ffi::c_int == IS_DOUBLE {
                     (*op).value.dval = dst.value.dval;
                 } else {
                     (*op).value.dval = 1.0f64;
@@ -2295,7 +2295,7 @@ pub unsafe extern "C" fn convert_to_boolean(mut op: *mut zval) {
                             },
                         }
                     }
-                    _ => IsTrueInput::Array(zend_hash_num_elements((*op).value.arr)),
+                    _ => IsTrueInput::Array(zend_hash_num_elements(&*((*op).value.arr))),
                 };
                 let value = match crate::zend_type_core::is_true_value(input) {
                     IsTrueDecision::Bool(v) => v,
@@ -2801,7 +2801,7 @@ pub unsafe extern "C" fn zval_get_long_func(
                 }
             }
             ArrayCount => {
-                return (if zend_hash_num_elements((*op).value.arr) != 0 {
+                return (if zend_hash_num_elements(&*((*op).value.arr)) != 0 {
                     1 as ::core::ffi::c_int
                 } else {
                     0 as ::core::ffi::c_int
@@ -2834,7 +2834,7 @@ pub unsafe extern "C" fn zval_get_long_func(
                     );
                 }
                 if crate::zend_type_core::get_number_cast_usable(
-                    zval_get_type(&raw mut dst) as i32,
+                    zval_get_type(&raw const dst) as i32,
                     IS_LONG,
                 ) {
                     return dst.value.lval
@@ -2870,7 +2870,7 @@ pub unsafe extern "C" fn zval_get_double_func(
                 );
             }
             ArrayCount => {
-                return if zend_hash_num_elements((*op).value.arr) != 0 {
+                return if zend_hash_num_elements(&*((*op).value.arr)) != 0 {
                     1.0f64
                 } else {
                     0.0f64
@@ -2903,7 +2903,7 @@ pub unsafe extern "C" fn zval_get_double_func(
                     );
                 }
                 if crate::zend_type_core::get_number_cast_usable(
-                    zval_get_type(&raw mut dst) as i32,
+                    zval_get_type(&raw const dst) as i32,
                     IS_DOUBLE,
                 ) {
                     return dst.value.dval
@@ -3038,7 +3038,7 @@ unsafe fn add_function_array(
     match crate::zend_type_core::add_array_decision(
         result == op1,
         (*op1).value.arr == (*op2).value.arr,
-        &|| zend_gc_refcount(&raw mut (*(*op1).value.arr).gc),
+        &|| zend_gc_refcount(&*(&(*(*op1).value.arr).gc)),
     ) {
         crate::zend_type_core::AddArrayDecision::Noop => return,
         crate::zend_type_core::AddArrayDecision::DupToResult => {
@@ -3877,7 +3877,7 @@ pub unsafe extern "C" fn mod_function(
     match crate::zend_type_core::long_operand_decision(
         zval_get_type(op1) as i32,
         if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
-            zval_get_type(&raw mut (*(*op1).value.ref_0).val) as i32
+            zval_get_type(&raw const (*(*op1).value.ref_0).val) as i32
         } else {
             -1
         },
@@ -3928,7 +3928,7 @@ pub unsafe extern "C" fn mod_function(
     match crate::zend_type_core::long_operand_decision(
         zval_get_type(op2) as i32,
         if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
-            zval_get_type(&raw mut (*(*op2).value.ref_0).val) as i32
+            zval_get_type(&raw const (*(*op2).value.ref_0).val) as i32
         } else {
             -1
         },
@@ -4782,7 +4782,7 @@ pub unsafe extern "C" fn shift_left_function(
     match crate::zend_type_core::long_operand_decision(
         zval_get_type(op1) as i32,
         if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
-            zval_get_type(&raw mut (*(*op1).value.ref_0).val) as i32
+            zval_get_type(&raw const (*(*op1).value.ref_0).val) as i32
         } else {
             -1
         },
@@ -4832,7 +4832,7 @@ pub unsafe extern "C" fn shift_left_function(
     match crate::zend_type_core::long_operand_decision(
         zval_get_type(op2) as i32,
         if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
-            zval_get_type(&raw mut (*(*op2).value.ref_0).val) as i32
+            zval_get_type(&raw const (*(*op2).value.ref_0).val) as i32
         } else {
             -1
         },
@@ -4926,7 +4926,7 @@ pub unsafe extern "C" fn shift_right_function(
     match crate::zend_type_core::long_operand_decision(
         zval_get_type(op1) as i32,
         if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
-            zval_get_type(&raw mut (*(*op1).value.ref_0).val) as i32
+            zval_get_type(&raw const (*(*op1).value.ref_0).val) as i32
         } else {
             -1
         },
@@ -4977,7 +4977,7 @@ pub unsafe extern "C" fn shift_right_function(
     match crate::zend_type_core::long_operand_decision(
         zval_get_type(op2) as i32,
         if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
-            zval_get_type(&raw mut (*(*op2).value.ref_0).val) as i32
+            zval_get_type(&raw const (*(*op2).value.ref_0).val) as i32
         } else {
             -1
         },
@@ -5076,7 +5076,7 @@ pub unsafe extern "C" fn concat_function(
     let op1_decision = crate::zend_type_core::concat_operand_decision(
         zval_get_type(op1) as i32,
         if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
-            zval_get_type(&raw mut (*(*op1).value.ref_0).val) as i32
+            zval_get_type(&raw const (*(*op1).value.ref_0).val) as i32
         } else {
             -1
         },
@@ -5175,7 +5175,7 @@ pub unsafe extern "C" fn concat_function(
             let op2_decision = crate::zend_type_core::concat_operand_decision(
                 zval_get_type(op2) as i32,
                 if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
-                    zval_get_type(&raw mut (*(*op2).value.ref_0).val) as i32
+                    zval_get_type(&raw const (*(*op2).value.ref_0).val) as i32
                 } else {
                     -1
                 },
@@ -6553,7 +6553,7 @@ pub unsafe extern "C" fn zend_object_is_true(mut op: *const zval) -> bool {
         .expect("non-null function pointer")(zobj, &raw mut tmp, _IS_BOOL)
         as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
-        return zval_get_type(&raw mut tmp) as ::core::ffi::c_int == IS_TRUE;
+        return zval_get_type(&raw const tmp) as ::core::ffi::c_int == IS_TRUE;
     }
     zend_error(
         E_RECOVERABLE_ERROR,

@@ -501,7 +501,7 @@ pub unsafe extern "C" fn zend_highlight(
                 continue;
             }
             crate::zend_highlight_core::HighlightClass::KeywordOrDefault => {
-                if zval_get_type(&raw mut token) as ::core::ffi::c_int == IS_UNDEF {
+                if zval_get_type(&raw const token) as ::core::ffi::c_int == IS_UNDEF {
                     next_color = (*syntax_highlighter_ini).highlight_keyword;
                 } else {
                     next_color = (*syntax_highlighter_ini).highlight_default;
@@ -526,7 +526,7 @@ pub unsafe extern "C" fn zend_highlight(
             language_scanner_globals.yy_text as *mut ::core::ffi::c_char,
             language_scanner_globals.yy_leng as size_t,
         );
-        if zval_get_type(&raw mut token) as ::core::ffi::c_int == IS_STRING
+        if zval_get_type(&raw const token) as ::core::ffi::c_int == IS_STRING
             && !crate::zend_highlight_core::keep_token_string(token_type)
         {
             zval_ptr_dtor_str(&raw mut token);
@@ -601,7 +601,7 @@ pub unsafe extern "C" fn zend_strip() {
                     language_scanner_globals.yy_text as *mut ::core::ffi::c_char,
                     language_scanner_globals.yy_leng as size_t,
                 );
-                if zval_get_type(&raw mut token) as ::core::ffi::c_int == IS_STRING
+                if zval_get_type(&raw const token) as ::core::ffi::c_int == IS_STRING
                     && !crate::zend_highlight_core::keep_token_string(token_type)
                 {
                     zval_ptr_dtor_str(&raw mut token);

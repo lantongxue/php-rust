@@ -502,7 +502,7 @@ pub unsafe extern "C" fn zend_list_insert(
         _emalloc(::core::mem::size_of::<zend_resource>() as size_t)
     }) as *mut zend_resource;
     let mut __z: *mut zval = ::core::ptr::null_mut::<zval>();
-    zend_gc_set_refcount(&raw mut (*_res).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*_res).gc, 1 as uint32_t);
     (*_res).gc.u.type_info = GC_RESOURCE as uint32_t;
     (*_res).handle = index;
     (*_res).type_0 = type_0;
@@ -548,7 +548,7 @@ unsafe fn zend_resource_dtor(mut res: *mut zend_resource) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_list_close(mut res: *mut zend_resource) {
-    if zend_gc_refcount(&raw mut (*res).gc) <= 0 as uint32_t {
+    if zend_gc_refcount(&*(&(*res).gc)) <= 0 as uint32_t {
         zend_list_free(res);
     } else if (*res).type_0 >= 0 as ::core::ffi::c_int {
         zend_resource_dtor(res);
@@ -1026,7 +1026,7 @@ pub unsafe extern "C" fn zend_register_persistent_resource_ex(
     let mut _res: *mut zend_resource =
         malloc(::core::mem::size_of::<zend_resource>() as size_t) as *mut zend_resource;
     let mut __z: *mut zval = ::core::ptr::null_mut::<zval>();
-    zend_gc_set_refcount(&raw mut (*_res).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*_res).gc, 1 as uint32_t);
     (*_res).gc.u.type_info = (GC_RESOURCE | GC_PERSISTENT << GC_FLAGS_SHIFT) as uint32_t;
     (*_res).handle = -(1 as ::core::ffi::c_int) as zend_long;
     (*_res).type_0 = rsrc_type;
