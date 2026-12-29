@@ -1,3 +1,5 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_open_temporary_file::php_get_temporary_directory;
 use crate::ext_session_session::php_session_valid_key_ex;
 pub type __dirstream = php_zend_layout::Dirstream;
 extern "C" {
@@ -97,7 +99,6 @@ extern "C" {
         __file: *const ::core::ffi::c_char,
         __file_times: *const utimbuf,
     ) -> ::core::ffi::c_int;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn closedir(__dirp: *mut DIR) -> ::core::ffi::c_int;
     fn opendir(__name: *const ::core::ffi::c_char) -> *mut DIR;
     fn readdir(__dirp: *mut DIR) -> *mut dirent;
@@ -119,7 +120,6 @@ extern "C" {
     fn php_session_create_id(
         mod_data: *mut *mut ::core::ffi::c_void,
     ) -> *mut zend_string;
-    fn php_get_temporary_directory() -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

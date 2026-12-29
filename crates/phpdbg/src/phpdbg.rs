@@ -5,6 +5,18 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_getopt::php_getopt;
+use php_c2rust_main::main_main::php_get_version;
+use php_c2rust_main::main_main::php_module_startup;
+use php_c2rust_main::main_main::php_module_shutdown_wrapper;
+use php_c2rust_main::main_output::php_output_activate;
+use php_c2rust_main::main_output::php_output_deactivate;
+use php_c2rust_main::main_sapi::sapi_shutdown;
+use php_c2rust_main::main_sapi::sapi_deactivate;
+use php_c2rust_main::main_streams::_php_stream_get_url_stream_wrappers_hash;
+use php_c2rust_main::main_streams_plain_wrapper::php_stream_stdio_ops;
+use php_c2rust_main::main_variables::php_import_environment_variables;
+use php_c2rust_main::main_variables::php_register_variable;
 use crate::phpdbg_bp::phpdbg_export_breakpoints_to_string;
 use crate::phpdbg_bp::phpdbg_set_breakpoint_file;
 use crate::phpdbg_bp::phpdbg_set_breakpoint_method;
@@ -43,6 +55,35 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn _php_stream_fopen_from_fd(
+        fd: ::core::ffi::c_int,
+        mode: *const ::core::ffi::c_char,
+        persistent_id: *const ::core::ffi::c_char,
+        zero_position: bool,
+    ) -> *mut php_stream;
+    fn sapi_startup(sf: *mut sapi_module_struct);
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    fn php_module_shutdown();
+    fn php_ini_builder_unquoted(
+        b: *mut php_ini_builder,
+        name: *const ::core::ffi::c_char,
+        name_length: size_t,
+        value: *const ::core::ffi::c_char,
+        value_length: size_t,
+    );
+    fn php_ini_builder_prepend(
+        b: *mut php_ini_builder,
+        src: *const ::core::ffi::c_char,
+        length: size_t,
+    );
+    fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
     fn phpdbg_watchpoint_segfault_handler(
         info: *mut siginfo_t,
         context: *mut ::core::ffi::c_void,
@@ -292,72 +333,12 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_get_url_stream_wrappers_hash() -> *mut HashTable;
-    fn php_output_activate() -> ::core::ffi::c_int;
-    fn php_output_deactivate();
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    static mut php_stream_stdio_ops: php_stream_ops;
-    fn _php_stream_fopen_from_fd(
-        fd: ::core::ffi::c_int,
-        mode: *const ::core::ffi::c_char,
-        persistent_id: *const ::core::ffi::c_char,
-        zero_position: bool,
-    ) -> *mut php_stream;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_startup(sf: *mut sapi_module_struct);
-    fn sapi_shutdown();
-    fn sapi_deactivate();
-    static mut php_import_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()>;
-    fn php_register_variable(
-        var: *const ::core::ffi::c_char,
-        val: *const ::core::ffi::c_char,
-        track_vars_array: *mut zval,
-    );
-    fn php_getopt(
-        argc: ::core::ffi::c_int,
-        argv: *const *mut ::core::ffi::c_char,
-        opts: *const opt_struct,
-        optarg: *mut *mut ::core::ffi::c_char,
-        optind: *mut ::core::ffi::c_int,
-        show_err: ::core::ffi::c_int,
-        arg_start: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_get_version(
-        sapi_module_0: *mut sapi_module_struct,
-    ) -> *mut ::core::ffi::c_char;
     fn php_request_startup() -> zend_result;
     fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);
-    fn php_module_startup(
-        sf: *mut sapi_module_struct,
-        additional_module: *mut zend_module_entry,
-    ) -> zend_result;
-    fn php_module_shutdown();
-    fn php_module_shutdown_wrapper(
-        sapi_globals_0: *mut sapi_module_struct,
-    ) -> ::core::ffi::c_int;
     fn zend_vm_kind() -> ::core::ffi::c_int;
-    fn php_ini_builder_prepend(
-        b: *mut php_ini_builder,
-        src: *const ::core::ffi::c_char,
-        length: size_t,
-    );
-    fn php_ini_builder_unquoted(
-        b: *mut php_ini_builder,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        value: *const ::core::ffi::c_char,
-        value_length: size_t,
-    );
-    fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
     fn php_free_shutdown_functions();
 }
 pub type __uint8_t = u8;

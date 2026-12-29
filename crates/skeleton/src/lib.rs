@@ -9,6 +9,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_printf::php_printf;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -37,7 +38,6 @@ extern "C" {
         arg_num: uint32_t,
     ) -> bool;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

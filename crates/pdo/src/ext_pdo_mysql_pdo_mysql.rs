@@ -1,3 +1,4 @@
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 extern "C" {
     fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
     fn php_pdo_register_driver_specific_ce(
@@ -1629,7 +1630,6 @@ pub unsafe extern "C" fn zm_startup_pdo_mysql(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_pdo_mysql(&raw mut pdo_mysql_globals);

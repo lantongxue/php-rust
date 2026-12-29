@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_lob_stream_ops;
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_create_lob_stream;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -15,6 +16,11 @@ pub struct pg_cancel {
     _private: [u8; 0],
 }
 extern "C" {
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
     fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
     fn pdo_pgsql_close_lob_streams(dbh: *mut pdo_dbh_t);
     fn _pdo_pgsql_error(
@@ -150,15 +156,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_memory_open(
-        mode: ::core::ffi::c_int,
-        buf: *mut zend_string,
-    ) -> *mut php_stream;
     fn PQgetCancel(conn: *mut PGconn) -> *mut PGcancel;
     fn PQfreeCancel(cancel: *mut PGcancel);
     fn PQcancel(

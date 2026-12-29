@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_printf::php_printf;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_odbc_odbc_utils::zif_odbc_connection_string_is_quoted;
 use crate::ext_odbc_odbc_utils::zif_odbc_connection_string_should_quote;
 use crate::ext_odbc_odbc_utils::zif_odbc_connection_string_quote;
@@ -11,6 +14,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -340,7 +344,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -353,9 +356,7 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static mut core_globals: _php_core_globals;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -1841,7 +1842,6 @@ pub unsafe extern "C" fn zm_startup_odbc(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_odbc(&raw mut odbc_globals);

@@ -1,4 +1,28 @@
+use php_c2rust_main::main_streams::_php_stream_set_option;
+use php_c2rust_main::main_streams::php_stream_context_set;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_c2rust_main::main_streams::php_stream_context_set_option;
+use php_c2rust_main::main_streams_transports::_php_stream_xport_create;
+use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_setup;
+use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_enable;
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     static mut mysqlnd_globals: zend_mysqlnd_globals;
 
@@ -93,70 +117,16 @@ extern "C" {
     ) -> *mut zval;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
-    fn php_stream_context_set_option(
-        context: *mut php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-        optionvalue: *mut zval,
-    );
-    fn php_stream_context_set(
-        stream: *mut php_stream,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream_context;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn setsockopt(
         __fd: ::core::ffi::c_int,
         __level: ::core::ffi::c_int,
         __optname: ::core::ffi::c_int,
         __optval: *const ::core::ffi::c_void,
         __optlen: socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_xport_create(
-        name: *const ::core::ffi::c_char,
-        namelen: size_t,
-        options: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        timeout: *mut timeval,
-        context: *mut php_stream_context,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-    ) -> *mut php_stream;
-    fn php_stream_xport_crypto_setup(
-        stream: *mut php_stream,
-        crypto_method: php_stream_xport_crypt_method_t,
-        session_stream: *mut php_stream,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_crypto_enable(
-        stream: *mut php_stream,
-        activate: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;

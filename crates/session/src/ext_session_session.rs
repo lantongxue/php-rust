@@ -1,3 +1,9 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_output::php_output_get_start_filename;
+use php_c2rust_main::main_output::php_output_get_start_lineno;
+use php_c2rust_main::main_rfc1867::php_rfc1867_callback;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_snprintf::ap_php_slprintf;
 use crate::ext_session_mod_files::ps_mod_files;
 use crate::ext_session_mod_user::ps_mod_user;
 use crate::ext_session_mod_user_class::zim_SessionHandler_open;
@@ -427,26 +433,17 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn ap_php_slprintf(
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_output_get_start_filename() -> *const ::core::ffi::c_char;
-    fn php_output_get_start_lineno() -> ::core::ffi::c_int;
     fn gettimeofday(
         __tv: *mut timeval,
         __tz: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_header_op(
@@ -460,7 +457,6 @@ extern "C" {
         replace: bool,
     ) -> ::core::ffi::c_int;
     fn sapi_get_request_time() -> ::core::ffi::c_double;
-    static mut php_rfc1867_callback: php_zend_layout::OptExternFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result>;
     fn time(__timer: *mut time_t) -> time_t;
     fn gmtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn php_url_scanner_adapt_single_url(
@@ -8107,7 +8103,6 @@ pub unsafe extern "C" fn zm_startup_session(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_ps(&raw mut ps_globals);

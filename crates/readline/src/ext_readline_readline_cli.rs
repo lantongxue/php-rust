@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_main::php_write;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_readline_readline::php_readline_completion_cb;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -202,7 +204,6 @@ extern "C" {
         retval_ptr: *mut zval,
         string_name: *const ::core::ffi::c_char,
     ) -> zend_result;
-    fn php_write(buf: *mut ::core::ffi::c_void, size: size_t) -> size_t;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,
@@ -1459,7 +1460,6 @@ pub unsafe extern "C" fn zm_startup_cli_readline(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         cli_readline_init_globals(&raw mut cli_readline_globals);

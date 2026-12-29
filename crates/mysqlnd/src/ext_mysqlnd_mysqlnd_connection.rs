@@ -1,3 +1,5 @@
+use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_find;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_values_names;
@@ -170,16 +172,9 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn _php_emit_fd_setsize_warning(max_fd: ::core::ffi::c_int);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

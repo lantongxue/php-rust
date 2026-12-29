@@ -7,6 +7,11 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
     fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
     fn php_firebird_set_error(
         dbh: *mut pdo_dbh_t,
@@ -176,11 +181,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
     fn isc_blob_info(
         _: *mut ISC_STATUS,
         _: *mut isc_blob_handle,

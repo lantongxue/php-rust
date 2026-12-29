@@ -1,4 +1,9 @@
 extern "C" {
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
     fn php_pdo_stmt_set_column_count(stmt: *mut pdo_stmt_t, new_count: ::core::ffi::c_int);
     fn pdo_raise_impl_error(
         dbh: *mut pdo_dbh_t,
@@ -120,11 +125,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
     fn sqlite3_changes(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_stmt_readonly(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
     fn sqlite3_stmt_isexplain(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;

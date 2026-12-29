@@ -5,6 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_output::php_output_activate;
+use php_c2rust_main::main_output::php_output_deactivate;
+use php_c2rust_main::main_variables::php_build_argv;
 use crate::phpdbg::phpdbg_startup_run;
 use crate::phpdbg::phpdbg_register_file_handles;
 use crate::phpdbg_bp::phpdbg_reset_breakpoints;
@@ -53,6 +56,11 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn php_stream_open_for_zend_ex(
+        handle: *mut zend_file_handle,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    static mut output_globals: zend_output_globals;
     fn phpdbg_stack_free(stack: *mut phpdbg_param_t);
     fn phpdbg_stack_execute(
         stack: *mut phpdbg_param_t,
@@ -403,9 +411,6 @@ extern "C" {
     fn zend_generator_update_root(generator: *mut zend_generator) -> *mut zend_generator;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    static mut output_globals: zend_output_globals;
-    fn php_output_activate() -> ::core::ffi::c_int;
-    fn php_output_deactivate();
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     static mut core_globals: _php_core_globals;
     fn virtual_chdir_file(
@@ -413,17 +418,12 @@ extern "C" {
         p_chdir: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     static mut sapi_globals: sapi_globals_struct;
-    fn php_build_argv(s: *const ::core::ffi::c_char, track_vars_array: *mut zval);
     static mut zend_extensions: zend_llist;
     fn zend_append_version_info(extension: *const zend_extension);
     fn zend_register_extension(
         new_extension: *mut zend_extension,
         handle: *mut ::core::ffi::c_void,
     );
-    fn php_stream_open_for_zend_ex(
-        handle: *mut zend_file_handle,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

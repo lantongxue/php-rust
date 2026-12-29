@@ -1,3 +1,6 @@
+use php_c2rust_main::main_streams::_php_stream_passthru;
+use php_c2rust_main::main_streams::_php_stream_opendir;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
 use crate::ext_phar_phar::cached_phars;
 use crate::ext_phar_phar::phar_fix_filepath;
 use crate::ext_phar_phar::phar_split_fname;
@@ -10,6 +13,23 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -129,34 +149,10 @@ extern "C" {
     ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_opendir(
-        path: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_passthru(src: *mut php_stream) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn zend_hash_str_update(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,

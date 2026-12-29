@@ -1,4 +1,21 @@
+use php_c2rust_main::main_variables::php_default_treat_data;
 extern "C" {
+    fn php_register_variable_safe(
+        var: *const ::core::ffi::c_char,
+        val: *const ::core::ffi::c_char,
+        val_len: size_t,
+        track_vars_array: *mut zval,
+    );
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     static mut mbstring_globals: zend_mbstring_globals;
     static mbfl_encoding_pass: mbfl_encoding;
     fn mb_guess_encoding_for_strings(
@@ -51,31 +68,10 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
-    fn php_default_treat_data(
-        arg: ::core::ffi::c_int,
-        str: *mut ::core::ffi::c_char,
-        destArray: *mut zval,
-    );
-    fn php_register_variable_safe(
-        var: *const ::core::ffi::c_char,
-        val: *const ::core::ffi::c_char,
-        val_len: size_t,
-        track_vars_array: *mut zval,
-    );
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
 }
 pub type size_t = usize;

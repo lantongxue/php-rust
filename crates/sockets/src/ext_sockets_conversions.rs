@@ -1,3 +1,4 @@
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::ext_sockets_sockaddr_conv::php_set_inet_addr;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -5,6 +6,12 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn _php_stream_fopen_from_fd(
+        fd: ::core::ffi::c_int,
+        mode: *const ::core::ffi::c_char,
+        persistent_id: *const ::core::ffi::c_char,
+        zero_position: bool,
+    ) -> *mut php_stream;
     fn php_set_inet6_addr(
         sin6: *mut sockaddr_in6,
         string: *mut zend_string,
@@ -187,18 +194,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn _php_stream_fopen_from_fd(
-        fd: ::core::ffi::c_int,
-        mode: *const ::core::ffi::c_char,
-        persistent_id: *const ::core::ffi::c_char,
-        zero_position: bool,
-    ) -> *mut php_stream;
     static mut socket_ce: *mut zend_class_entry;
     fn socket_import_file_descriptor(
         socket: PHP_SOCKET,

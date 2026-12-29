@@ -1,6 +1,25 @@
+use php_c2rust_main::main_streams::_php_stream_printf;
+use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
 use crate::ext_pdo_pdo::pdo_dbstmt_ce;
 use crate::ext_pdo_pdo::pdo_row_ce;
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
     fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn pdo_raise_impl_error(
         dbh: *mut pdo_dbh_t,
@@ -350,26 +369,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_printf(stream: *mut php_stream, fmt: *const ::core::ffi::c_char, ...)
-        -> ssize_t;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_memory_open(mode: ::core::ffi::c_int, buf: *mut zend_string) -> *mut php_stream;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,

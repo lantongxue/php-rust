@@ -1,3 +1,4 @@
+use php_c2rust_main::main_streams::_php_stream_opendir;
 use crate::ext_phar_phar::phar_split_fname;
 use crate::ext_phar_phar::phar_flush;
 use crate::ext_phar_phar::phar_request_initialize;
@@ -11,6 +12,18 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn php_stream_wrapper_log_error(
+        wrapper: *const php_stream_wrapper,
+        options: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -131,23 +144,6 @@ extern "C" {
     );
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn _php_stream_opendir(
-        path: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_stream_wrapper_log_error(
-        wrapper: *const php_stream_wrapper,
-        options: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,

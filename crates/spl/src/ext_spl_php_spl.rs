@@ -83,6 +83,10 @@ pub struct _zend_fiber { _private: [u8; 0] }
 pub struct _zend_fiber_context { _private: [u8; 0] }
 
 extern "C" {
+    fn php_stream_open_for_zend_ex(
+        handle: *mut zend_file_handle,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -294,10 +298,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_stream_open_for_zend_ex(
-        handle: *mut zend_file_handle,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

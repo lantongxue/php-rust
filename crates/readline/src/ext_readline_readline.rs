@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use crate::ext_readline_readline_cli::zm_startup_cli_readline;
 use crate::ext_readline_readline_cli::zm_shutdown_cli_readline;
 use crate::ext_readline_readline_cli::zm_info_cli_readline;
@@ -130,7 +131,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn rl_callback_handler_install(
         _: *const ::core::ffi::c_char,
         _: Option<rl_vcpfunc_t>,

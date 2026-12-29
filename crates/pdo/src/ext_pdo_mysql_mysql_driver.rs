@@ -1,3 +1,4 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use crate::ext_pdo_mysql_mysql_sql_parser::pdo_mysql_scanner;
 use crate::ext_pdo_mysql_pdo_mysql::pdo_mysql_globals;
 use crate::ext_pdo_pdo::php_pdo_parse_data_source;
@@ -119,7 +120,6 @@ extern "C" {
     fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_u64_to_str(num: uint64_t) -> *mut zend_string;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn mysqlnd_connection_init(
         client_flags: size_t,
         persistent: bool,

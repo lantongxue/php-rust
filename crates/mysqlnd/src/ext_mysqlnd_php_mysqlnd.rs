@@ -1,3 +1,4 @@
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_library_end;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_apply_with_argument;
 use crate::ext_mysqlnd_mysqlnd_reverse_api::mysqlnd_reverse_api_get_api_list;
@@ -1328,7 +1329,6 @@ pub unsafe extern "C" fn zm_startup_mysqlnd(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_mysqlnd(&raw mut mysqlnd_globals);

@@ -5,6 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_output::php_output_activate;
+use php_c2rust_main::main_output::php_output_deactivate;
+use php_c2rust_main::main_printf::php_printf;
 use crate::phpdbg_list::phpdbg_list_file;
 use crate::phpdbg_out::phpdbg_out_internal;
 use crate::phpdbg_utils::phpdbg_get_function;
@@ -19,6 +22,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    static mut output_globals: zend_output_globals;
     fn phpdbg_print(
         severity: ::core::ffi::c_int,
         fd: ::core::ffi::c_int,
@@ -85,10 +89,6 @@ extern "C" {
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
-    static mut output_globals: zend_output_globals;
-    fn php_output_activate() -> ::core::ffi::c_int;
-    fn php_output_deactivate();
     fn zend_fetch_debug_backtrace(
         return_value: *mut zval,
         skip_last: ::core::ffi::c_int,

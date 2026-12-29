@@ -1,3 +1,9 @@
+use php_c2rust_main::main_network::php_set_sock_blocking;
+use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
+use php_c2rust_main::main_network::php_network_gethostbyname;
+use php_c2rust_main::main_streams::_php_stream_set_option;
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
+use php_c2rust_main::main_streams_transports::_php_stream_xport_create;
 use crate::ext_sockets_multicast::php_do_setsockopt_ip_mcast;
 use crate::ext_sockets_multicast::php_do_setsockopt_ipv6_mcast;
 use crate::ext_sockets_multicast::php_add4_to_if_index;
@@ -24,6 +30,10 @@ pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
+    fn _php_stream_sock_open_from_socket(
+        socket_0: php_socket_t,
+        persistent_id: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
     fn php_set_inet6_addr(
         sin6: *mut sockaddr_in6,
         string: *mut zend_string,
@@ -285,18 +295,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
     fn socket(
         __domain: ::core::ffi::c_int,
         __type: ::core::ffi::c_int,
@@ -382,17 +380,6 @@ extern "C" {
         __how: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn sockatmark(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn _php_stream_xport_create(
-        name: *const ::core::ffi::c_char,
-        namelen: size_t,
-        options: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        timeout: *mut timeval,
-        context: *mut php_stream_context,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-    ) -> *mut php_stream;
     fn hstrerror(__err_num: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn getaddrinfo(
         __name: *const ::core::ffi::c_char,
@@ -421,13 +408,6 @@ extern "C" {
         __ifindex: ::core::ffi::c_uint,
         __ifname: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn _php_emit_fd_setsize_warning(max_fd: ::core::ffi::c_int);
-    fn _php_stream_sock_open_from_socket(
-        socket_0: php_socket_t,
-        persistent_id: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn php_network_gethostbyname(name: *const ::core::ffi::c_char) -> *mut hostent;
-    fn php_set_sock_blocking(socketd: php_socket_t, block: bool) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

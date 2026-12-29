@@ -11,6 +11,20 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_c2rust_main::main_fopen_wrappers::expand_filepath_with_mode;
+use php_c2rust_main::main_streams::php_stream_read_to_str;
+use php_c2rust_main::main_streams::_php_stream_getc;
+use php_c2rust_main::main_streams::_php_stream_flush;
+use php_c2rust_main::main_streams::_php_stream_tell;
+use php_c2rust_main::main_streams::_php_stream_set_option;
+use php_c2rust_main::main_streams::_php_stream_truncate_set_size;
+use php_c2rust_main::main_streams::_php_stream_passthru;
+use php_c2rust_main::main_streams::_php_stream_opendir;
+use php_c2rust_main::main_streams::_php_stream_readdir;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_c2rust_main::main_streams_glob_wrapper::_php_glob_stream_get_path;
+use php_c2rust_main::main_streams_glob_wrapper::_php_glob_stream_get_count;
+use php_c2rust_main::main_streams_glob_wrapper::php_glob_stream_ops;
 use crate::ext_spl_exceptions::spl_ce_LogicException;
 use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
 use crate::ext_spl_functions::spl_set_private_debug_info_property;
@@ -25,6 +39,30 @@ pub struct _zend_fiber { _private: [u8; 0] }
 pub struct _zend_fiber_context { _private: [u8; 0] }
 
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -232,78 +270,10 @@ extern "C" {
         ...
     );
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn php_stream_read_to_str(stream: *mut php_stream, len: size_t) -> *mut zend_string;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn _php_stream_getc(stream: *mut php_stream) -> ::core::ffi::c_int;
-    fn _php_stream_flush(
-        stream: *mut php_stream,
-        closing: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_opendir(
-        path: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_readdir(
-        dirstream: *mut php_stream,
-        ent: *mut php_stream_dirent,
-    ) -> *mut php_stream_dirent;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_truncate_set_size(
-        stream: *mut php_stream,
-        newsize: size_t,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_passthru(src: *mut php_stream) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    static php_glob_stream_ops: php_stream_ops;
-    fn _php_glob_stream_get_path(
-        stream: *mut php_stream,
-        plen: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_glob_stream_get_count(
-        stream: *mut php_stream,
-        pflags: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn expand_filepath_with_mode(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-        relative_to: *const ::core::ffi::c_char,
-        relative_to_len: size_t,
-        use_realpath: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,

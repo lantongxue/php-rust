@@ -1,3 +1,4 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use crate::ext_mysqli_mysqli::mysqli_link_class_entry;
 use crate::ext_mysqli_mysqli::mysqli_stmt_class_entry;
 use crate::ext_mysqli_mysqli::mysqli_result_class_entry;
@@ -180,7 +181,6 @@ extern "C" {
     fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_add_ref(p: *mut zval);
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn mysqlnd_connection_init(
         client_flags: size_t,
         persistent: bool,

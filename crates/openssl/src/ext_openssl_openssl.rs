@@ -1,3 +1,11 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_main::php_verror;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_streams::php_register_url_stream_wrapper;
+use php_c2rust_main::main_streams::php_unregister_url_stream_wrapper;
+use php_c2rust_main::main_streams_transports::php_stream_xport_register;
+use php_c2rust_main::main_streams_transports::php_stream_xport_unregister;
+use php_c2rust_main::main_streams_xp_socket::php_stream_generic_socket_factory;
 use crate::ext_openssl_openssl_backend_common::php_openssl_add_assoc_name_entry;
 use crate::ext_openssl_openssl_backend_common::php_openssl_add_assoc_asn1_string;
 use crate::ext_openssl_openssl_backend_common::php_openssl_asn1_time_to_time_t;
@@ -449,13 +457,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_verror(
-        docref: *const ::core::ffi::c_char,
-        params: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        args: ::core::ffi::VaList,
-    );
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -468,36 +469,10 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_register_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-        wrapper: *const php_stream_wrapper,
-    ) -> zend_result;
-    fn php_unregister_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_stream_xport_register(
-        protocol: *const ::core::ffi::c_char,
-        factory: php_stream_transport_factory,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_unregister(
-        protocol: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_generic_socket_factory(
-        _: *const ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        _: ::core::ffi::c_int,
-        _: ::core::ffi::c_int,
-        _: *mut timeval,
-        _: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;
     fn OPENSSL_sk_value(
         _: *const OPENSSL_STACK,
@@ -2482,7 +2457,6 @@ pub unsafe extern "C" fn zm_startup_openssl(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_openssl(&raw mut openssl_globals);

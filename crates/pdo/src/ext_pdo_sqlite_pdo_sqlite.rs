@@ -2,6 +2,12 @@ use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_function_internal;
 use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_aggregate_internal;
 use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_collation_internal;
 extern "C" {
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
     fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
     fn php_pdo_register_driver_specific_ce(
         driver: *const pdo_driver_t,
@@ -146,12 +152,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,

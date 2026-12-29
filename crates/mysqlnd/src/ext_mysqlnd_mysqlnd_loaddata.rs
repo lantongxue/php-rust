@@ -1,4 +1,19 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_specific_open_basedir;
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
+use php_c2rust_main::main_streams::_php_stream_opendir;
 extern "C" {
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
 
 
 
@@ -24,32 +39,7 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_opendir(
-        path: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     static mut core_globals: _php_core_globals;
-    fn php_check_open_basedir_ex(
-        path: *const ::core::ffi::c_char,
-        warn: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_check_specific_open_basedir(
-        basedir: *const ::core::ffi::c_char,
-        path: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

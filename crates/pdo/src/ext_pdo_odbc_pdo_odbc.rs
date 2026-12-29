@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_php_ini::cfg_get_string;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -77,10 +78,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    fn cfg_get_string(
-        varname: *const ::core::ffi::c_char,
-        result: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     fn SQLSetEnvAttr(
         EnvironmentHandle: SQLHENV,
         Attribute: SQLINTEGER,

@@ -1,3 +1,4 @@
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_mysqli_mysqli_api::zif_mysqli_affected_rows;
 use crate::ext_mysqli_mysqli_api::zif_mysqli_autocommit;
 use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_bind_param;
@@ -2426,7 +2427,6 @@ pub unsafe extern "C" fn zm_startup_mysqli(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_mysqli(&raw mut mysqli_globals);

@@ -1,3 +1,4 @@
+use php_c2rust_main::main_network::php_network_gethostbyname;
 use crate::ext_sockets_multicast::php_string_to_if_index;
 use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -48,7 +49,6 @@ extern "C" {
         __cp: *const ::core::ffi::c_char,
         __buf: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn php_network_gethostbyname(name: *const ::core::ffi::c_char) -> *mut hostent;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,12 @@
+use php_c2rust_main::main_main::php_get_internal_encoding;
+use php_c2rust_main::main_main::php_get_input_encoding;
+use php_c2rust_main::main_main::php_get_output_encoding;
+use php_c2rust_main::main_main::php_internal_encoding_changed;
+use php_c2rust_main::main_output::php_output_handler_hook;
+use php_c2rust_main::main_rfc1867::rfc1867_post_handler;
+use php_c2rust_main::main_rfc1867::php_rfc1867_set_multibyte_callbacks;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_variables::php_std_post_handler;
 use crate::ext_mbstring_libmbfl_filters_mbfilter_utf16::init_convert_utf16;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_encoding::mbfl_no_encoding2name;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_language::mbfl_name2no_language;
@@ -490,10 +499,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_get_internal_encoding() -> *const ::core::ffi::c_char;
-    fn php_get_input_encoding() -> *const ::core::ffi::c_char;
-    fn php_get_output_encoding() -> *const ::core::ffi::c_char;
-    static mut php_internal_encoding_changed: php_zend_layout::OptExternFn0<()>;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
@@ -501,10 +506,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_output_handler_hook(
-        type_0: php_output_handler_hook_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_add_header_ex(
@@ -570,22 +571,6 @@ extern "C" {
     fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
     fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
     fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    fn rfc1867_post_handler(
-        content_type_dup: *mut ::core::ffi::c_char,
-        arg: *mut ::core::ffi::c_void,
-    );
-    fn php_rfc1867_set_multibyte_callbacks(
-        encoding_translation: php_rfc1867_encoding_translation_t,
-        get_detect_order: php_rfc1867_get_detect_order_t,
-        set_input_encoding: php_rfc1867_set_input_encoding_t,
-        getword: php_rfc1867_getword_t,
-        getword_conf: php_rfc1867_getword_conf_t,
-        basename: php_rfc1867_basename_t,
-    );
-    fn php_std_post_handler(
-        content_type_dup: *mut ::core::ffi::c_char,
-        arg: *mut ::core::ffi::c_void,
-    );
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }
@@ -3359,7 +3344,6 @@ pub unsafe extern "C" fn zm_startup_mbstring(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_mbstring(&raw mut mbstring_globals);

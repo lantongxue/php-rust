@@ -16,6 +16,17 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn memcpy(
@@ -173,17 +184,6 @@ extern "C" {
         ...
     );
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     static mut core_globals: _php_core_globals;
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
@@ -775,13 +775,10 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-#[no_mangle]
 pub static mut php_import_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()> =
     { Some(_php_import_environment_variables) };
-#[no_mangle]
 pub static mut php_load_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()> =
     { Some(_php_load_environment_variables) };
-#[no_mangle]
 pub unsafe extern "C" fn php_register_variable(
     mut var: *const ::core::ffi::c_char,
     mut strval: *const ::core::ffi::c_char,
@@ -878,7 +875,6 @@ unsafe fn php_is_forbidden_variable_name(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_register_variable_ex(
     mut var_name: *const ::core::ffi::c_char,
     mut val: *mut zval,
@@ -1390,7 +1386,6 @@ unsafe fn add_post_vars(
     return SUCCESS;
 }
 pub const SAPI_POST_HANDLER_BUFSIZ: ::core::ffi::c_int = BUFSIZ;
-#[no_mangle]
 pub unsafe extern "C" fn php_std_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
@@ -9642,7 +9637,6 @@ pub unsafe extern "C" fn php_std_post_handler(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_default_input_filter(
     mut arg: ::core::ffi::c_int,
     mut var: *const ::core::ffi::c_char,
@@ -9655,7 +9649,6 @@ pub unsafe extern "C" fn php_default_input_filter(
     }
     return 1 as ::core::ffi::c_uint;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_default_treat_data(
     mut arg: ::core::ffi::c_int,
     mut str: *mut ::core::ffi::c_char,
@@ -9930,7 +9923,6 @@ unsafe extern "C" fn _php_import_environment_variables(mut array_ptr: *mut zval)
 unsafe extern "C" fn _php_load_environment_variables(mut array_ptr: *mut zval) {
     php_import_environment_variables.expect("non-null function pointer")(array_ptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_build_argv(
     mut s: *const ::core::ffi::c_char,
     mut track_vars_array: *mut zval,
@@ -10246,7 +10238,6 @@ unsafe fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mut HashTable
         _count = _count.wrapping_sub(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_hash_environment() -> zend_result {
     memset(
         &raw mut core_globals.http_globals as *mut zval as *mut ::core::ffi::c_void,
@@ -10667,7 +10658,6 @@ unsafe extern "C" fn php_auto_globals_create_request(mut name: *mut zend_string)
     );
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_startup_auto_globals() {
     zend_register_auto_global(
         zend_string_init_interned.expect("non-null function pointer")(

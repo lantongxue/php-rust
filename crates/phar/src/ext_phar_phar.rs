@@ -1,3 +1,15 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_streams::_php_stream_getc;
+use php_c2rust_main::main_streams::_php_stream_flush;
+use php_c2rust_main::main_streams::_php_stream_tell;
+use php_c2rust_main::main_streams::_php_stream_copy_to_stream_ex;
+use php_c2rust_main::main_streams::php_register_url_stream_wrapper;
+use php_c2rust_main::main_streams::php_unregister_url_stream_wrapper;
+use php_c2rust_main::main_streams_filter::php_stream_filter_free;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_flush;
+use php_c2rust_main::main_streams_filter::php_stream_filter_remove;
+use php_c2rust_main::main_streams_plain_wrapper::_php_stream_fopen_tmpfile;
 use crate::ext_phar_func_interceptors::phar_release_functions;
 use crate::ext_phar_func_interceptors::phar_intercept_functions_init;
 use crate::ext_phar_func_interceptors::phar_intercept_functions_shutdown;
@@ -34,6 +46,39 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    fn php_stream_filter_create(
+        filtername: *const ::core::ffi::c_char,
+        filterparams: *mut zval,
+        persistent: uint8_t,
+    ) -> *mut php_stream_filter;
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_filter_append(
+        chain: *mut php_stream_filter_chain,
+        filter: *mut php_stream_filter,
+    );
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn time(__timer: *mut time_t) -> time_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -239,73 +284,12 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn _php_stream_getc(stream: *mut php_stream) -> ::core::ffi::c_int;
-    fn _php_stream_flush(
-        stream: *mut php_stream,
-        closing: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_stream_ex(
-        src: *mut php_stream,
-        dest: *mut php_stream,
-        maxlen: size_t,
-        len: *mut size_t,
-    ) -> zend_result;
-    fn php_register_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-        wrapper: *const php_stream_wrapper,
-    ) -> zend_result;
-    fn php_unregister_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn _php_stream_filter_append(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
-    fn _php_stream_filter_flush(
-        filter: *mut php_stream_filter,
-        finish: bool,
-    ) -> zend_result;
-    fn php_stream_filter_remove(
-        filter: *mut php_stream_filter,
-        call_dtor: bool,
-    ) -> *mut php_stream_filter;
-    fn php_stream_filter_free(filter: *mut php_stream_filter);
-    fn php_stream_filter_create(
-        filtername: *const ::core::ffi::c_char,
-        filterparams: *mut zval,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,
@@ -353,12 +337,10 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn _php_stream_fopen_tmpfile(dummy: ::core::ffi::c_int) -> *mut php_stream;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut sapi_module: sapi_module_struct;
     fn php_crc32_stream_bulk_update(
         crc: *mut uint32_t,
@@ -8168,7 +8150,6 @@ pub unsafe extern "C" fn zm_startup_phar(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_phar(&raw mut phar_globals);

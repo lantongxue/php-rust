@@ -1,6 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_main::php_verror;
+use php_c2rust_main::main_network::php_network_freeaddresses;
+use php_c2rust_main::main_network::php_network_getaddresses;
+use php_c2rust_main::main_snprintf::ap_php_vsnprintf;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -280,13 +284,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_verror(
-        docref: *const ::core::ffi::c_char,
-        params: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        args: ::core::ffi::VaList,
-    );
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -298,12 +295,6 @@ extern "C" {
         _: size_t,
         _: *const ::core::ffi::c_char,
         ...
-    ) -> ::core::ffi::c_int;
-    fn ap_php_vsnprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
@@ -361,13 +352,6 @@ extern "C" {
         _: *mut netsnmp_pdu,
         _: *mut *mut netsnmp_pdu,
     ) -> ::core::ffi::c_int;
-    fn php_network_getaddresses(
-        host: *const ::core::ffi::c_char,
-        socktype: ::core::ffi::c_int,
-        sal: *mut *mut *mut sockaddr,
-        error_string: *mut *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn php_network_freeaddresses(sal: *mut *mut sockaddr);
     fn snmp_hex_to_binary(
         buf: *mut *mut u_char,
         buf_len: *mut size_t,

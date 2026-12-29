@@ -1,3 +1,4 @@
+use php_c2rust_main::main_main::php_error_docref_unchecked;
 use crate::ext_standard_math::_php_math_round;
 use crate::ext_standard_strnatcmp::strnatcmp_ex;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -382,12 +383,6 @@ extern "C" {
         slot: *mut zval,
     ) -> *mut zend_property_info;
     fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_error_docref_unchecked(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,

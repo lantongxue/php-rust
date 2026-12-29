@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_snprintf::ap_php_slprintf;
 use crate::ext_pdo_pdo::php_pdo_parse_data_source;
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -153,12 +154,6 @@ extern "C" {
     fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn ap_php_slprintf(
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,

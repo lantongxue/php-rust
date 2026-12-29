@@ -1,6 +1,17 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_main::php_write;
+use php_c2rust_main::main_output::php_output_discard;
+use php_c2rust_main::main_output::php_output_get_contents;
+use php_c2rust_main::main_output::php_output_get_length;
+use php_c2rust_main::main_output::php_output_start_default;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_streams::_php_stream_passthru;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_c2rust_main::main_streams::php_stream_context_set_option;
+use php_c2rust_main::main_streams_filter::php_stream_filter_remove;
 use crate::ext_soap_php_encoding::defaultEncoding;
 use crate::ext_soap_php_encoding::encode_add_ns;
 use crate::ext_soap_php_encoding::encode_reset_ns;
@@ -25,6 +36,27 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
+    fn php_stream_filter_create(
+        filtername: *const ::core::ffi::c_char,
+        filterparams: *mut zval,
+        persistent: uint8_t,
+    ) -> *mut php_stream_filter;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_filter_append(
+        chain: *mut php_stream_filter_chain,
+        filter: *mut php_stream_filter,
+    );
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     fn to_zval_user(
         ret: *mut zval,
         type_0: encodeTypePtr,
@@ -489,7 +521,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_write(buf: *mut ::core::ffi::c_void, size: size_t) -> size_t;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -503,47 +534,10 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
-    fn php_stream_context_set_option(
-        context: *mut php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-        optionvalue: *mut zval,
-    );
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_passthru(src: *mut php_stream) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_output_discard() -> zend_result;
-    fn php_output_get_contents(p: *mut zval) -> zend_result;
-    fn php_output_get_length(p: *mut zval) -> zend_result;
-    fn php_output_start_default() -> zend_result;
-    fn _php_stream_filter_append(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
-    fn php_stream_filter_remove(
-        filter: *mut php_stream_filter,
-        call_dtor: bool,
-    ) -> *mut php_stream_filter;
-    fn php_stream_filter_create(
-        filtername: *const ::core::ffi::c_char,
-        filterparams: *mut zval,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
     static mut core_globals: _php_core_globals;
     fn php_escape_html_entities(
         old: *const ::core::ffi::c_uchar,
@@ -637,7 +631,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
@@ -2336,7 +2329,6 @@ pub unsafe extern "C" fn zm_startup_soap(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         php_soap_init_globals(&raw mut soap_globals);

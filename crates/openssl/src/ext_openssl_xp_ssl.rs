@@ -1,3 +1,14 @@
+use php_c2rust_main::main_network::php_network_accept_incoming;
+use php_c2rust_main::main_network::php_socket_strerror;
+use php_c2rust_main::main_network::php_set_sock_blocking;
+use php_c2rust_main::main_streams::_php_stream_fill_read_buffer;
+use php_c2rust_main::main_streams::php_stream_notification_notify;
+use php_c2rust_main::main_streams::php_stream_context_get_option;
+use php_c2rust_main::main_streams::php_stream_context_set_option;
+use php_c2rust_main::main_streams::php_stream_context_get_uri_parser;
+use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_setup;
+use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_enable;
+use php_c2rust_main::main_streams_transports::php_stream_xport_shutdown;
 use crate::ext_openssl_openssl::php_openssl_certificate_ce;
 use crate::ext_openssl_openssl::php_openssl_check_path_ex;
 use crate::ext_openssl_openssl::php_openssl_get_stream_from_ssl_handle;
@@ -40,6 +51,26 @@ pub struct ssl_cipher_st {
     _private: [u8; 0],
 }
 extern "C" {
+    static php_stream_socket_ops: php_stream_ops;
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -220,58 +251,10 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_stream_context_get_option(
-        context: *const php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-    ) -> *mut zval;
-    fn php_stream_context_set_option(
-        context: *mut php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-        optionvalue: *mut zval,
-    );
-    fn php_stream_context_get_uri_parser(
-        wrappername: *const ::core::ffi::c_char,
-        context: *mut php_stream_context,
-    ) -> *const php_uri_parser;
-    fn php_stream_notification_notify(
-        context: *mut php_stream_context,
-        notifycode: ::core::ffi::c_int,
-        severity: ::core::ffi::c_int,
-        xmsg: *mut ::core::ffi::c_char,
-        xcode: ::core::ffi::c_int,
-        bytes_sofar: size_t,
-        bytes_max: size_t,
-        ptr: *mut ::core::ffi::c_void,
-    );
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_fill_read_buffer(
-        stream: *mut php_stream,
-        size: size_t,
-    ) -> zend_result;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn gettimeofday(
         __tv: *mut timeval,
         __tz: *mut ::core::ffi::c_void,
@@ -282,19 +265,6 @@ extern "C" {
         __n: size_t,
         __flags: ::core::ffi::c_int,
     ) -> ssize_t;
-    fn php_stream_xport_shutdown(
-        stream: *mut php_stream,
-        how: stream_shutdown_t,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_crypto_setup(
-        stream: *mut php_stream,
-        crypto_method: php_stream_xport_crypt_method_t,
-        session_stream: *mut php_stream,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_crypto_enable(
-        stream: *mut php_stream,
-        activate: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn poll(
         __fds: *mut pollfd,
         __nfds: nfds_t,
@@ -324,23 +294,6 @@ extern "C" {
         st: *mut OPENSSL_STACK,
         func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     );
-    fn php_socket_strerror(
-        err: ::core::ffi::c_long,
-        buf: *mut ::core::ffi::c_char,
-        bufsize: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn php_network_accept_incoming(
-        srvsock: php_socket_t,
-        textaddr: *mut *mut zend_string,
-        addr: *mut *mut sockaddr,
-        addrlen: *mut socklen_t,
-        timeout: *mut timeval,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-        tcp_nodelay: ::core::ffi::c_int,
-    ) -> php_socket_t;
-    static php_stream_socket_ops: php_stream_ops;
-    fn php_set_sock_blocking(socketd: php_socket_t, block: bool) -> zend_result;
     fn ERR_get_error() -> ::core::ffi::c_ulong;
     fn ERR_peek_error() -> ::core::ffi::c_ulong;
     fn ERR_clear_error();

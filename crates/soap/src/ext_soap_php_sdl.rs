@@ -1,6 +1,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_main::php_get_current_user;
+use php_c2rust_main::main_open_temporary_file::php_open_temporary_fd_ex;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_c2rust_main::main_streams::php_stream_context_get_option;
+use php_c2rust_main::main_streams::php_stream_context_set_option;
 use crate::ext_soap_php_encoding::defaultEncoding;
 use crate::ext_soap_php_encoding::numDefaultEncodings;
 use crate::ext_soap_php_encoding::delete_encoder;
@@ -267,20 +272,7 @@ extern "C" {
         resource_type_name: *const ::core::ffi::c_char,
         resource_type: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn php_get_current_user() -> *mut ::core::ffi::c_char;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
-    fn php_stream_context_get_option(
-        context: *const php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-    ) -> *mut zval;
-    fn php_stream_context_set_option(
-        context: *mut php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-        optionvalue: *mut zval,
-    );
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
@@ -310,12 +302,6 @@ extern "C" {
     fn xmlGetLastError() -> xmlErrorPtr;
     static mut xmlFree: xmlFreeFunc;
     fn php_libxml_switch_context(context: *const zval, oldcontext: *mut zval);
-    fn php_open_temporary_fd_ex(
-        dir: *const ::core::ffi::c_char,
-        pfx: *const ::core::ffi::c_char,
-        opened_path_p: *mut *mut zend_string,
-        flags: uint32_t,
-    ) -> ::core::ffi::c_int;
     fn open(
         __file: *const ::core::ffi::c_char,
         __oflag: ::core::ffi::c_int,

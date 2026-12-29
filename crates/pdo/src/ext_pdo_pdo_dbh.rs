@@ -1,3 +1,4 @@
+use php_c2rust_main::main_php_ini::cfg_get_string;
 use crate::ext_pdo_pdo::pdo_dbstmt_ce;
 use crate::ext_pdo_pdo::pdo_exception_ce;
 use crate::ext_pdo_pdo::pdo_driver_hash;
@@ -5,6 +6,19 @@ use crate::ext_pdo_pdo::pdo_driver_specific_ce_hash;
 use crate::ext_pdo_pdo::php_pdo_list_entry;
 use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_state_to_description;
 extern "C" {
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
     fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn pdo_stmt_setup_fetch_mode(
         stmt: *mut pdo_stmt_t,
@@ -335,29 +349,12 @@ extern "C" {
         ...
     ) -> *mut zend_object;
     fn zend_throw_exception_object(exception: *mut zval);
-    fn cfg_get_string(
-        varname: *const ::core::ffi::c_char,
-        result: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     fn zend_internal_run_time_cache_reserved_size() -> size_t;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
