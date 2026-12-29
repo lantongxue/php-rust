@@ -1550,7 +1550,6 @@ pub unsafe extern "C" fn php_openssl_asn1_time_to_time_t(
     _efree(strbuf as *mut ::core::ffi::c_void);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_config_check_syntax(
     mut section_label: *const ::core::ffi::c_char,
     mut config_filename: *const ::core::ffi::c_char,
@@ -1597,7 +1596,6 @@ pub unsafe extern "C" fn php_openssl_config_check_syntax(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_conf_get_string(
     mut conf: *mut CONF,
     mut group: *const ::core::ffi::c_char,
@@ -2212,7 +2210,6 @@ pub unsafe extern "C" fn php_openssl_set_cert_locations(mut return_value: *mut z
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_x509_from_str(
     mut cert_str: *mut zend_string,
     mut arg_num: uint32_t,
@@ -2915,7 +2912,6 @@ pub unsafe extern "C" fn php_openssl_array_to_X509_sk(
     }
     return sk;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_csr_add_subj_entry(
     mut item: *mut zval,
     mut subj: *mut X509_NAME,
@@ -4052,7 +4048,6 @@ pub unsafe extern "C" fn php_openssl_get_md_methods(
         return_value as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_load_cipher_mode(
     mut mode: *mut php_openssl_cipher_mode,
     mut cipher_type: *const EVP_CIPHER,
@@ -4154,7 +4149,6 @@ pub unsafe extern "C" fn php_openssl_validate_iv(
     *free_iv = true;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_cipher_init(
     mut cipher_type: *const EVP_CIPHER,
     mut cipher_ctx: *mut EVP_CIPHER_CTX,
@@ -4366,7 +4360,6 @@ pub unsafe extern "C" fn php_openssl_cipher_init(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_cipher_update(
     mut cipher_type: *const EVP_CIPHER,
     mut cipher_ctx: *mut EVP_CIPHER_CTX,
@@ -4865,7 +4858,6 @@ pub unsafe extern "C" fn php_openssl_decrypt(
     php_openssl_release_evp_cipher(cipher_type);
     return outbuf;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_evp_cipher_by_name_with_warning(
     mut method: *const ::core::ffi::c_char,
 ) -> *const EVP_CIPHER {

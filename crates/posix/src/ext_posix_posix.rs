@@ -903,7 +903,6 @@ extern "C" fn gnu_dev_makedev(
     return __dev;
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut posix_globals: zend_posix_globals = _zend_posix_globals {
     last_error: 0,
 };
@@ -4138,7 +4137,6 @@ pub unsafe extern "C" fn zif_posix_setrlimit(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_get_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

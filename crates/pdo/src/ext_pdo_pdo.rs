@@ -1202,7 +1202,6 @@ pub unsafe extern "C" fn php_pdo_parse_data_source(
     }
     return n_matches;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_pdo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

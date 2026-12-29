@@ -1028,7 +1028,6 @@ pub const PREG_GREP_INVERT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const PREG_JIT: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const PCRE_CACHE_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut php_pcre_version: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
 #[no_mangle]
@@ -3799,7 +3798,6 @@ unsafe fn preg_do_repl_func(
     zval_ptr_dtor(&raw mut retval);
     return result_str;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_pcre_replace(
     mut regex: *mut zend_string,
     mut subject_str: *mut zend_string,

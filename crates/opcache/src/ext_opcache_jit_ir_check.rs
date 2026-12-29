@@ -219,7 +219,6 @@ unsafe fn ir_check_domination(mut ctx: *const ir_ctx, def: ir_ref, use_: ir_ref)
     b1 == b2
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
     let mut i: ir_ref;
     let mut insn: *mut ir_insn;

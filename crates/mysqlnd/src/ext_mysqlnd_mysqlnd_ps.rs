@@ -1252,7 +1252,6 @@ use php_zend_helpers::DBG_ENTER;
 pub static mut mysqlnd_not_bound_as_blob: *const ::core::ffi::c_char =
     b"Can't send long data for non-string/non-binary data types\0" as *const u8
         as *const ::core::ffi::c_char;
-#[no_mangle]
 pub static mut mysqlnd_stmt_not_prepared: *const ::core::ffi::c_char =
     b"Statement not prepared\0" as *const u8 as *const ::core::ffi::c_char;
 unsafe extern "C" fn mysqlnd_stmt_send_cursor_fetch_command(
@@ -2640,7 +2639,6 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_use_result_pub(
     DBG_INF_FMT(b"%p\0" as *const u8 as *const ::core::ffi::c_char, result);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_fetch_stmt_row_cursor(
     mut result: *mut MYSQLND_RES,
     mut row_ptr: *mut *mut zval,

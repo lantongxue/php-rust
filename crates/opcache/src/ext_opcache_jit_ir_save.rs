@@ -15,7 +15,6 @@ extern "C" {
     fn fprintf(stream: *mut libc::FILE, format: *const c_char, ...) -> c_int;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_print_proto(
     ctx: *const ir_ctx,
     func_proto: ir_ref,
@@ -58,7 +57,6 @@ unsafe fn ir_print_call_conv(flags: u32, f: *mut libc::FILE) {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_print_proto_ex(
     flags: u8,
     ret_type: ir_type,
@@ -97,7 +95,6 @@ pub unsafe extern "C" fn ir_print_proto_ex(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_print_func_proto(
     ctx: *const ir_ctx,
     name: *const c_char,
@@ -234,7 +231,6 @@ unsafe fn ir_save_dessa_moves(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_save(
     ctx: *const ir_ctx,
     save_flags: u32,

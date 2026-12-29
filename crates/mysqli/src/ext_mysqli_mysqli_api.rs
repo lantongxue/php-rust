@@ -2613,7 +2613,6 @@ pub unsafe extern "C" fn zif_mysqli_stmt_execute(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn close_stmt_and_copy_errors(
     mut stmt: *mut MY_STMT,
     mut mysql: *mut MY_MYSQL,

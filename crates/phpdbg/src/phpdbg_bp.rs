@@ -2731,7 +2731,6 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
     }
     zend_string_release(path_str as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_resolve_pending_file_break_ex(
     mut file: *const ::core::ffi::c_char,
     mut filelen: uint32_t,
@@ -3152,7 +3151,6 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_opline(mut opline: zend_ulong) {
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_resolve_op_array_break(
     mut brake: *mut phpdbg_breakopline_t,
     mut op_array: *mut zend_op_array,
@@ -3334,7 +3332,6 @@ pub unsafe extern "C" fn phpdbg_resolve_op_array_breaks(
         _p = _p.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_resolve_opline_break(
     mut new_break: *mut phpdbg_breakopline_t,
 ) -> ::core::ffi::c_int {
@@ -6284,7 +6281,6 @@ pub unsafe extern "C" fn phpdbg_find_breakbase(
         &raw mut strkey,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_find_breakbase_ex(
     mut id: zend_ulong,
     mut table: *mut *mut HashTable,

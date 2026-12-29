@@ -606,7 +606,6 @@ pub unsafe extern "C" fn phpdbg_btree_delete(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_clean_recursive(
     mut branch: *mut phpdbg_btree_branch,
     mut depth: zend_ulong,
@@ -644,7 +643,6 @@ pub unsafe extern "C" fn phpdbg_btree_clean(mut tree: *mut phpdbg_btree) {
         (*tree).count = 0 as zend_ulong;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_branch_dump(
     mut branch: *mut phpdbg_btree_branch,
     mut depth: zend_ulong,

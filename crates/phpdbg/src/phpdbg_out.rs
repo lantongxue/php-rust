@@ -520,7 +520,6 @@ pub unsafe extern "C" fn phpdbg_process_print(
     }
     return msgoutlen;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_vprint(
     mut type_0: ::core::ffi::c_int,
     mut fd: ::core::ffi::c_int,

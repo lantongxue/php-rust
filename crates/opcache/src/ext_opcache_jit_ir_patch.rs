@@ -179,7 +179,6 @@ unsafe fn ir_patch_code(
     ret
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_patch(
     code: *const c_void,
     size: usize,

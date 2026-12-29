@@ -1297,7 +1297,6 @@ unsafe fn ir_sccp_transform(
 }
 
 // ir_iter_add_uses (ir_sccp.c:1189-1198).
-#[no_mangle]
 pub unsafe extern "C" fn ir_iter_add_uses(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
@@ -1362,7 +1361,6 @@ unsafe fn ir_iter_remove_insn(
 }
 
 // ir_iter_replace (ir_sccp.c:1253-1295).
-#[no_mangle]
 pub unsafe extern "C" fn ir_iter_replace(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
@@ -1441,7 +1439,6 @@ unsafe fn ir_iter_replace_insn(
 }
 
 // ir_iter_update_op (ir_sccp.c:1325-1342).
-#[no_mangle]
 pub unsafe extern "C" fn ir_iter_update_op(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
@@ -3995,7 +3992,6 @@ unsafe fn ir_iter_optimize_guard(
 }
 
 // ir_iter_opt (ir_sccp.c:3701-3876).
-#[no_mangle]
 pub unsafe extern "C" fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueue) {
     loop {
         let i = ir_bitqueue_pop(worklist);
@@ -4194,7 +4190,6 @@ pub unsafe extern "C" fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueu
 }
 
 // ir_iter_cleanup (ir_sccp.c:3878-3917).
-#[no_mangle]
 pub unsafe extern "C" fn ir_iter_cleanup(ctx: *mut ir_ctx) {
     let mut iter_worklist = ir_bitqueue {
         len: 0,
@@ -4243,7 +4238,6 @@ pub unsafe extern "C" fn ir_iter_cleanup(ctx: *mut ir_ctx) {
 }
 
 // ir_sccp (ir_sccp.c:3919-3943).
-#[no_mangle]
 pub unsafe extern "C" fn ir_sccp(ctx: *mut ir_ctx) -> c_int {
     let mut sccp_worklist = ir_bitqueue {
         len: 0,

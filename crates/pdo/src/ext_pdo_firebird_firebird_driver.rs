@@ -963,12 +963,9 @@ pub const PDO_FB_DIALECT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const PDO_FIREBIRD_HANDLE_INITIALIZER: ::core::ffi::c_uint = 0
     as ::core::ffi::c_uint;
 pub static CHR_LETTER: ::core::ffi::c_char = 1 as ::core::ffi::c_char;
-#[no_mangle]
 pub static CHR_DIGIT: ::core::ffi::c_char = 2 as ::core::ffi::c_char;
-#[no_mangle]
 pub static CHR_IDENT: ::core::ffi::c_char = 4 as ::core::ffi::c_char;
 pub static CHR_QUOTE: ::core::ffi::c_char = 8 as ::core::ffi::c_char;
-#[no_mangle]
 pub static CHR_WHITE: ::core::ffi::c_char = 16 as ::core::ffi::c_char;
 pub static CHR_HEX: ::core::ffi::c_char = 32 as ::core::ffi::c_char;
 pub static CHR_INTRODUCER: ::core::ffi::c_char = 64 as ::core::ffi::c_char;

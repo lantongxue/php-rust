@@ -660,7 +660,6 @@ unsafe fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
     true
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_gdb_unregister_all() {
     __jit_debug_descriptor.action_flag = IR_GDBJIT_UNREGISTER;
     loop {
@@ -680,7 +679,6 @@ pub unsafe extern "C" fn ir_gdb_unregister_all() {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_gdb_present() -> bool {
     let mut ret = false;
     /* __linux__ branch (ir_gdb.c:577-609): netbsd while
@@ -724,7 +722,6 @@ pub unsafe extern "C" fn ir_gdb_present() -> bool {
     ret
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_gdb_register(
     name: *const c_char,
     start: *const c_void,

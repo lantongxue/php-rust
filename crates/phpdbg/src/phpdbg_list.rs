@@ -802,7 +802,6 @@ pub unsafe extern "C" fn phpdbg_list_file(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_list_function(mut fbc: *const zend_function) {
     let mut ops: *const zend_op_array = ::core::ptr::null::<zend_op_array>();
     if (*fbc).type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION {

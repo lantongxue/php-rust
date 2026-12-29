@@ -1971,7 +1971,6 @@ pub static mut mysqli_stmt_class_entry: *mut zend_class_entry =
 #[no_mangle]
 pub static mut mysqli_result_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut mysqli_driver_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
@@ -2121,7 +2120,6 @@ unsafe extern "C" fn mysqli_read_na(
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqli_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
@@ -2206,7 +2204,6 @@ pub unsafe extern "C" fn mysqli_write_property(
     }
     return zend_std_write_property(object, name, value as *mut zval, cache_slot) as *mut zval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqli_add_property(
     mut h: *mut HashTable,
     mut pname: *const ::core::ffi::c_char,
@@ -2450,7 +2447,6 @@ pub unsafe extern "C" fn zm_globals_ctor_mysqli(mut mysqli_globals_0: *mut zend_
     (*mysqli_globals_0).local_infile_directory = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*mysqli_globals_0).rollback_on_cached_plink = false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2755,7 +2751,6 @@ pub unsafe extern "C" fn zm_shutdown_mysqli(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2765,7 +2760,6 @@ pub unsafe extern "C" fn zm_activate_mysqli(
     mysqli_globals.report_mode = (MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT) as zend_long;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

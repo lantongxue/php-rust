@@ -764,7 +764,6 @@ unsafe fn mysqlnd_mbvalid_dispatch(
         _ => return check_null(start, end),
     };
 }
-#[no_mangle]
 pub static mut mysqlnd_charsets: [MYSQLND_CHARSET; 247] = [
     st_mysqlnd_charset {
         nr: 1 as ::core::ffi::c_uint,

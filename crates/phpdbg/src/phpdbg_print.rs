@@ -949,11 +949,9 @@ pub unsafe extern "C" fn phpdbg_do_print_func(
     _efree(lcname as *mut ::core::ffi::c_void);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_print_opcodes_main() {
     phpdbg_print_function_helper(phpdbg_globals.ops as *mut zend_function);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_print_opcodes_function(
     mut function: *const ::core::ffi::c_char,
     mut len: size_t,

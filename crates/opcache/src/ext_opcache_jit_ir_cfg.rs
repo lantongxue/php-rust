@@ -279,7 +279,6 @@ unsafe fn ir_cfg_remove_dead_inputs(
     count
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
     let mut worklist: ir_worklist = ::core::mem::zeroed();
     let mut bb_count: u32 = 0;
@@ -896,7 +895,6 @@ unsafe fn ir_build_dominators_tree_slow(ctx: *mut ir_ctx) -> c_int {
 /* A single pass modification of "A Simple, Fast Dominance Algorithm" by
  * Cooper, Harvey and Kennedy, that relays on IR block ordering.
  * It may fallback to the general slow fixed-point algorithm.  */
-#[no_mangle]
 pub unsafe extern "C" fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
     let mut worklist: ir_list = ::core::mem::zeroed();
     ir_list_init(&mut worklist, (*ctx).cfg_blocks_count / 2);
@@ -1301,7 +1299,6 @@ unsafe fn ir_check_loop_entry_in_preds(ctx: *mut ir_ctx, hdr: u32, work: *mut ir
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
     let blocks = (*ctx).cfg_blocks;
     let edges = (*ctx).cfg_edges;
@@ -2266,7 +2263,6 @@ unsafe fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
     1
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {
     if (*ctx).cfg_blocks_count <= 2 {
         return 1;
@@ -2334,7 +2330,6 @@ pub unsafe extern "C" fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {
 }
 
 /* JMP target optimisation */
-#[no_mangle]
 pub unsafe extern "C" fn ir_skip_empty_target_blocks(ctx: *const ir_ctx, b: u32) -> u32 {
     _ir_skip_empty_blocks(ctx, b)
 }
@@ -2369,7 +2364,6 @@ pub unsafe extern "C" fn ir_next_block(ctx: *const ir_ctx, mut b: u32) -> u32 {
     b
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_get_true_false_blocks(
     ctx: *const ir_ctx,
     b: u32,

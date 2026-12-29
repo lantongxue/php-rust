@@ -215,7 +215,6 @@ unsafe fn dasm_m_free(p: *mut c_void) {
 }
 
 /// Initialize DynASM state.
-#[no_mangle]
 pub unsafe extern "C" fn dasm_init(Dst: *mut *mut dasm_State, maxsection: c_int) {
     let mut psz: usize = 0;
     *Dst = ::core::ptr::null_mut();
@@ -236,7 +235,6 @@ pub unsafe extern "C" fn dasm_init(Dst: *mut *mut dasm_State, maxsection: c_int)
 }
 
 /// Free DynASM state.
-#[no_mangle]
 pub unsafe extern "C" fn dasm_free(Dst: *mut *mut dasm_State) {
     let d: *mut dasm_State = *Dst;
     let mut i: c_int = 0;
@@ -258,7 +256,6 @@ pub unsafe extern "C" fn dasm_free(Dst: *mut *mut dasm_State) {
 
 /// Setup global label array. Must be called before
 /// dasm_setup().
-#[no_mangle]
 pub unsafe extern "C" fn dasm_setupglobal(
     Dst: *mut *mut dasm_State,
     gl: *mut *mut c_void,
@@ -277,7 +274,6 @@ pub unsafe extern "C" fn dasm_setupglobal(
 
 /// Grow PC label array. Can be called after
 /// dasm_setup(), too.
-#[no_mangle]
 pub unsafe extern "C" fn dasm_growpc(Dst: *mut *mut dasm_State, maxpc: c_uint) {
     let d: *mut dasm_State = *Dst;
     let osz: usize = (*d).pcsize;
@@ -296,7 +292,6 @@ pub unsafe extern "C" fn dasm_growpc(Dst: *mut *mut dasm_State, maxpc: c_uint) {
 }
 
 /// Setup encoder.
-#[no_mangle]
 pub unsafe extern "C" fn dasm_setup(
     Dst: *mut *mut dasm_State,
     actionlist: *const c_void,
@@ -587,7 +582,6 @@ pub unsafe extern "C" fn dasm_put(
 /// Pass 2: Link sections, shrink branches/aligns,
 /// fix label offsets. (The DASM_CHECKS block maps
 /// to nothing.)
-#[no_mangle]
 pub unsafe extern "C" fn dasm_link(
     Dst: *mut *mut dasm_State,
     szp: *mut usize,
@@ -797,7 +791,6 @@ unsafe fn dasma_(mut cp: *mut u8, x: isize) -> *mut u8 {
 }
 
 /// Pass 3: Encode sections.
-#[no_mangle]
 pub unsafe extern "C" fn dasm_encode(
     Dst: *mut *mut dasm_State,
     buffer: *mut c_void,
@@ -1150,7 +1143,6 @@ pub unsafe extern "C" fn dasm_encode(
 }
 
 /// Get PC label offset.
-#[no_mangle]
 pub unsafe extern "C" fn dasm_getpclabel(
     Dst: *mut *mut dasm_State,
     pc: c_uint,

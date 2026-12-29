@@ -25,7 +25,6 @@ extern "C" {
     static mut stderr: *mut libc::FILE;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_dump(ctx: *const ir_ctx, f: *mut libc::FILE) {
     let mut i: ir_ref;
     let mut insn: *mut ir_insn;
@@ -470,7 +469,6 @@ pub unsafe extern "C" fn ir_dump_cfg_map(ctx: *const ir_ctx, f: *mut libc::FILE)
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::FILE) {
     if php_zend_type_core::ptr_is_absent((*ctx).live_intervals.is_null()) {
         return;
@@ -676,7 +674,6 @@ pub unsafe extern "C" fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::F
     fprintf(f, c"}\n".as_ptr());
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE) {
     fprintf(f, c"{\n".as_ptr());
     let mut i: ir_ref = IR_UNUSED + 1;

@@ -1545,7 +1545,6 @@ unsafe extern "C" fn odbc_result_free_obj(mut obj: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*result).std);
 }
-#[no_mangle]
 pub static mut odbc_globals: zend_odbc_globals = _zend_odbc_globals {
     allow_persistent: false,
     check_persistent: false,
@@ -1842,7 +1841,6 @@ pub unsafe extern "C" fn zm_globals_ctor_odbc(mut odbc_globals_0: *mut zend_odbc
 unsafe extern "C" fn zm_globals_dtor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
     zend_hash_destroy(&raw mut (*odbc_globals_0).connections);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1934,7 +1932,6 @@ pub unsafe extern "C" fn zm_startup_odbc(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2020,7 +2017,6 @@ pub unsafe extern "C" fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub unsafe extern "C" fn odbc_sql_error(
     mut conn_resource: *mut odbc_connection,
     mut stmt: SQLHANDLE,
@@ -2099,7 +2095,6 @@ pub unsafe extern "C" fn odbc_sql_error(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_odbc_fetch_attribs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2134,7 +2129,6 @@ pub unsafe extern "C" fn php_odbc_fetch_attribs(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn odbc_bindcols(mut result: *mut odbc_result) {
     let mut rc: RETCODE = 0;
     let mut i: ::core::ffi::c_int = 0;
@@ -2371,7 +2365,6 @@ pub unsafe extern "C" fn odbc_bindcols(mut result: *mut odbc_result) {
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn odbc_transact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2471,7 +2464,6 @@ unsafe fn odbc_colattribute_failed(
         pv_num as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn odbc_column_lengths(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3443,7 +3435,6 @@ pub unsafe extern "C" fn zif_odbc_data_source(
         &raw mut desc as *mut UCHAR as *mut ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_odbc_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5408,7 +5399,6 @@ pub unsafe extern "C" fn zif_odbc_pconnect(
 ) {
     odbc_do_connect(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn odbc_sqlconnect(
     mut zv: *mut zval,
     mut db: *mut ::core::ffi::c_char,
@@ -5845,7 +5835,6 @@ pub unsafe extern "C" fn odbc_sqlconnect(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn odbc_do_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6608,7 +6597,6 @@ pub unsafe extern "C" fn zif_odbc_field_type(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_odbc_field_len(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

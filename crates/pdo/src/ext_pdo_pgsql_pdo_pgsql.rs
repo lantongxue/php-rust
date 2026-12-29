@@ -1315,7 +1315,6 @@ pub unsafe extern "C" fn zim_Pdo_Pgsql_setNoticeCallback(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_pdo_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

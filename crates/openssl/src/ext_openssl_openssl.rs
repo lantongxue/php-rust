@@ -2583,7 +2583,6 @@ pub static mut ini_entries: [zend_ini_entry_def; 4] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 4];
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_openssl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2750,7 +2749,6 @@ pub unsafe extern "C" fn zm_startup_openssl(
     // registers the openssl ini table Once (round-20 pattern).
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_globals_ctor_openssl(
     mut openssl_globals_0: *mut zend_openssl_globals,
 ) {
@@ -8327,7 +8325,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_export(
     BIO_free(bio_out);
     php_openssl_dispose_config(&raw mut req);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkey_get_public(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8355,7 +8352,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_get_public(
     }
     php_openssl_pkey_object_init(return_value, pkey, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkey_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8371,7 +8367,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_free(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkey_get_private(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

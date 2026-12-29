@@ -2289,7 +2289,6 @@ static mut redis_deps: [zend_module_dep; 5] = [
 pub static mut redis_globals: zend_redis_globals = _zend_redis_globals {
     salt: [0; 65],
 };
-#[no_mangle]
 pub static mut redis_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
@@ -2324,11 +2323,9 @@ pub static mut redis_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut redis_module_entry;
 }
-#[no_mangle]
 pub static mut redis_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2509,7 +2506,6 @@ unsafe fn redis_sock_throw_exception(mut redis_sock: *mut RedisSock) {
     zend_throw_exception(redis_exception_ce, errmsg, 0 as zend_long);
     _efree(errmsg as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sock_get(
     mut id: *mut zval,
     mut no_throw: ::core::ffi::c_int,
@@ -2528,7 +2524,6 @@ pub unsafe extern "C" fn redis_sock_get(
     }
     return redis_sock;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sock_get_connected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3259,7 +3254,6 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_redis(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3530,7 +3524,6 @@ pub unsafe extern "C" fn zim_Redis___destruct(
         redis_free_reply_callbacks(redis_sock);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3545,7 +3538,6 @@ pub unsafe extern "C" fn zim_Redis_connect(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pconnect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3560,7 +3552,6 @@ pub unsafe extern "C" fn zim_Redis_pconnect(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5480,7 +5471,6 @@ pub unsafe extern "C" fn zim_Redis_exec(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_response_enqueued(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
@@ -5613,7 +5603,6 @@ unsafe fn read_multi_reply_items(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sock_read_multibulk_multi_reply_loop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6590,7 +6579,6 @@ unsafe fn redis_build_scan_cmd(
     }
     return cmd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn generic_scan_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8886,7 +8874,6 @@ pub unsafe extern "C" fn zim_Redis_decrBy(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -1380,7 +1380,6 @@ pub const ERROR_MARKER: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 pub const EODATA_MARKER: ::core::ffi::c_int = 0xfe as ::core::ffi::c_int;
 pub const MARIADB_RPL_VERSION_HACK: [::core::ffi::c_char; 7] =
     { const __S: &[u8; 7] = b"5.5.5-\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub static mut mysqlnd_command_to_text: [*const ::core::ffi::c_char; 33] = [
     b"SLEEP\0" as *const u8 as *const ::core::ffi::c_char,
     b"QUIT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1536,7 +1535,6 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mysqlnd_net_field_length_ll(
     mut packet: *mut *const zend_uchar,
     mut remaining_size: size_t,
@@ -1716,7 +1714,6 @@ pub unsafe extern "C" fn php_mysqlnd_net_store_length(
         (def_temp2 >> 24 as ::core::ffi::c_int) as ::core::ffi::c_char;
     return packet.offset(8 as ::core::ffi::c_int as isize);
 }
-#[no_mangle]
 pub extern "C" fn php_mysqlnd_net_store_length_size(mut length: uint64_t) -> size_t {
     if length < 251 as ::core::ffi::c_longlong as uint64_t {
         return 1 as size_t;
@@ -3726,7 +3723,6 @@ unsafe extern "C" fn php_mysqlnd_eof_read(
     );
     return FAIL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mysqlnd_cmd_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,

@@ -662,7 +662,6 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
     );
     _efree(new as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn summary_print(cmd: *const phpdbg_command_t) {
     let mut summary: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,

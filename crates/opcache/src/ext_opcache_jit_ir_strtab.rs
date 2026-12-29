@@ -186,7 +186,6 @@ unsafe fn ir_strtab_grow_buf(strtab: *mut ir_strtab, len: u32) {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_strtab_init(
     strtab: *mut ir_strtab,
     size: u32,
@@ -220,7 +219,6 @@ pub unsafe extern "C" fn ir_strtab_init(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_strtab_find(
     strtab: *const ir_strtab,
     str_: *const c_char,
@@ -245,7 +243,6 @@ pub unsafe extern "C" fn ir_strtab_find(
     0
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_strtab_lookup(
     strtab: *mut ir_strtab,
     mut str_: *const c_char,
@@ -350,7 +347,6 @@ pub unsafe extern "C" fn ir_strtab_strl(
     (*b).str_
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_strtab_free(strtab: *mut ir_strtab) {
     let hash_size = (-((*strtab).mask as i32)) as u32;
     let data = ((*strtab).data as *mut c_char)

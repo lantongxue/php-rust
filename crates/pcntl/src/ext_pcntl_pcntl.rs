@@ -1098,7 +1098,6 @@ use php_zend_helpers::try_convert_to_string;
 
 static mut QosClass_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
-#[no_mangle]
 pub static mut pcntl_globals: zend_pcntl_globals = _zend_pcntl_globals {
     php_signal_table: _zend_array {
         gc: _zend_refcounted_h {
@@ -1195,7 +1194,6 @@ pub unsafe extern "C" fn zm_globals_ctor_pcntl(
         ::core::mem::size_of::<zend_pcntl_globals>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1225,7 +1223,6 @@ pub unsafe extern "C" fn zm_activate_pcntl(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1247,7 +1244,6 @@ pub unsafe extern "C" fn zm_startup_pcntl(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -5326,7 +5322,6 @@ pub unsafe extern "C" fn zif_pcntl_setpriority(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pcntl_get_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

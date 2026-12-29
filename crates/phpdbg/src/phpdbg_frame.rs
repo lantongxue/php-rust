@@ -745,7 +745,6 @@ pub unsafe extern "C" fn phpdbg_compile_stackframe(
     smart_str_0(&raw mut s);
     return s.s;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_print_cur_frame_info() {
     let mut file_chr: *const ::core::ffi::c_char = zend_get_executed_filename();
     let mut file: *mut zend_string = zend_string_init(

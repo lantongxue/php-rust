@@ -1469,7 +1469,6 @@ unsafe extern "C" fn phar_stream_flush(
         return EOF
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_dostat(
     mut phar: *mut phar_archive_data,
     mut data: *mut phar_entry_info,

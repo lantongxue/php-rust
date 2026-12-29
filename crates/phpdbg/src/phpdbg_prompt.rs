@@ -1622,7 +1622,6 @@ pub unsafe extern "C" fn phpdbg_string_init(mut buffer: *mut ::core::ffi::c_char
         free(state.code as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_try_file_init(
     mut init_file: *mut ::core::ffi::c_char,
     mut init_file_len: size_t,
@@ -1753,7 +1752,6 @@ pub unsafe extern "C" fn phpdbg_init(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_clean(mut full: bool, mut resubmit: bool) {
     if php_zend_type_core::ptr_is_present(phpdbg_globals.ops.is_null()) {
         destroy_op_array(phpdbg_globals.ops);
@@ -2183,7 +2181,6 @@ pub extern "C" fn phpdbg_do_continue(
 ) -> ::core::ffi::c_int {
     return PHPDBG_NEXT;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_skip_line_helper() -> ::core::ffi::c_int {
     let mut ex: *mut zend_execute_data = phpdbg_user_execute_data(
         executor_globals.current_execute_data as *mut zend_execute_data,

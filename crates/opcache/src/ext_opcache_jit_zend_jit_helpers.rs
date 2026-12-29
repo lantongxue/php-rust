@@ -1292,7 +1292,6 @@ pub unsafe extern "C" fn zend_jit_undefined_op_helper(var: u32) -> c_int {
 // zend_jit_undefined_op_helper_write (438-456)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_undefined_op_helper_write(
     ht: *mut HashTable,
     var: u32,
@@ -5223,7 +5222,6 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic_ex(
 /// A reference retval that is not result is returned
 /// untouched (still a reference), unlike
 /// zend_jit_fetch_obj_r_slow_ex.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_obj_is_slow_ex(
     zobj: *mut zend_object,
 ) -> *mut zval {

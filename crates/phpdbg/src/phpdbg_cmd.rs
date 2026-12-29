@@ -1537,7 +1537,6 @@ pub unsafe extern "C" fn phpdbg_stack_verify(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_stack_resolve(
     mut commands: *const phpdbg_command_t,
     mut parent: *const phpdbg_command_t,

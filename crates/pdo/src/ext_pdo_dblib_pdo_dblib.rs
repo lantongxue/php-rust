@@ -817,7 +817,6 @@ pub unsafe extern "C" fn zm_globals_ctor_dblib(
     (*dblib_globals_0).err.sqlstate = &raw mut (*dblib_globals_0).sqlstate
         as *mut ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -836,7 +835,6 @@ pub unsafe extern "C" fn zm_deactivate_pdo_dblib(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

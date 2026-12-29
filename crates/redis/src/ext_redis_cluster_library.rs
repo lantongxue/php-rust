@@ -1424,7 +1424,6 @@ pub unsafe extern "C" fn cluster_read_resp(
         (*c).reply_len,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn cluster_read_sock_resp(
     mut redis_sock: *mut RedisSock,
     mut type_0: REDIS_REPLY_TYPE,
@@ -2162,7 +2161,6 @@ pub unsafe extern "C" fn cluster_hash_key_zstr(
         (*key).len as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn mstime() -> ::core::ffi::c_longlong {
     let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     let mut mst: ::core::ffi::c_longlong = 0;
@@ -2373,7 +2371,6 @@ unsafe fn cluster_node_create(
     redis_sock_set_auth((*node).sock, (*(*c).flags).user, (*(*c).flags).pass);
     return node;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cluster_node_add_slave(
     mut master: *mut redisClusterNode,
     mut slave: *mut redisClusterNode,
@@ -7280,7 +7277,6 @@ pub unsafe extern "C" fn cluster_acl_log_resp(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn cluster_zval_mbulk_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8434,7 +8430,6 @@ pub unsafe extern "C" fn cluster_cache_store(
         le_cluster_slot_cache,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn cluster_cache_clear(mut c: *const redisCluster) {
     if php_zend_type_core::ptr_is_present((*c).cache_key.is_null()) {
         zend_hash_del(

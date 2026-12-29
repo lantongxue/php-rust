@@ -1491,7 +1491,6 @@ pub unsafe extern "C" fn redis_sock_auth_cmd(
     }
     return cmd.s;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sock_auth(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
@@ -2405,7 +2404,6 @@ pub unsafe extern "C" fn redis_unsubscribe_response(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sock_read_multibulk_reply_zval(
     mut redis_sock: *mut RedisSock,
     mut z_tab: *mut zval,
@@ -7731,7 +7729,6 @@ pub unsafe extern "C" fn redis_read_acl_getuser_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_acl_custom_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10301,7 +10298,6 @@ unsafe fn redis_sock_read_zstr(
     );
     return ::core::ptr::null_mut::<zend_string>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_mbulk_reply_loop(
     mut redis_sock: *mut RedisSock,
     mut z_tab: *mut zval,
@@ -12233,7 +12229,6 @@ unsafe fn redis_read_variant_line(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_read_variant_bulk(
     mut redis_sock: *mut RedisSock,
     mut size: ::core::ffi::c_long,

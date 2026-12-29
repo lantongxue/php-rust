@@ -2529,7 +2529,6 @@ unsafe extern "C" fn accelerator_get_scripts(mut return_value: *mut zval) -> ::c
     accelerator_shm_read_unlock();
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_opcache_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -1694,7 +1694,6 @@ unsafe fn create_driver_specific_pdo_object(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_pdo_internal_construct_driver(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

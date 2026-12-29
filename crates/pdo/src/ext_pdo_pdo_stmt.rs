@@ -5809,7 +5809,6 @@ unsafe extern "C" fn dbstmt_get_gc(
         return zend_std_get_properties(object);
     };
 }
-#[no_mangle]
 pub static mut pdo_dbstmt_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -5838,7 +5837,6 @@ pub static mut pdo_dbstmt_object_handlers: zend_object_handlers = _zend_object_h
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut pdo_row_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,

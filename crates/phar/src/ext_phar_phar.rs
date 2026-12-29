@@ -1148,7 +1148,6 @@ unsafe extern "C" fn phar_set_writeable_bit(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_ini_modify_handler(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1701,7 +1700,6 @@ unsafe extern "C" fn destroy_phar_data(mut zv: *mut zval) {
         phar_destroy_phar_data(phar_data);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn destroy_phar_manifest_entry_int(
     mut entry: *mut phar_entry_info,
 ) {
@@ -7576,7 +7574,6 @@ unsafe extern "C" fn phar_zend_stream_fsizer(
 ) -> size_t {
     return (*(handle as *mut phar_archive_data)).halt_offset.wrapping_add(32 as size_t);
 }
-#[no_mangle]
 pub static mut phar_orig_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
 pub unsafe extern "C" fn phar_resolve_path(
     mut filename: *mut zend_string,
@@ -7737,7 +7734,6 @@ pub unsafe extern "C" fn phar_compile_file(
 unsafe extern "C" fn mime_type_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_globals_ctor_phar(
     mut phar_globals_0: *mut zend_phar_globals,
 ) {
@@ -8288,7 +8284,6 @@ pub unsafe extern "C" fn zm_globals_dtor_phar(
 ) {
     zend_hash_destroy(&raw mut (*phar_globals_0).mime_types);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_phar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -8449,7 +8444,6 @@ pub unsafe extern "C" fn phar_request_initialize() {
         phar_globals.cwd_init = false;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_phar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

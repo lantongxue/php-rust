@@ -88,7 +88,6 @@ unsafe fn ir_perf_timestamp() -> u64 {
     (ts.tv_sec as u64 * 1000000000) + ts.tv_nsec as u64
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_perf_jitdump_open() -> c_int {
     let mut filename = [0 as c_char; 64];
     let mut elf_hdr: ir_elf_header = ::core::mem::zeroed();
@@ -173,7 +172,6 @@ pub unsafe extern "C" fn ir_perf_jitdump_open() -> c_int {
     1
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_perf_jitdump_close() -> c_int {
     let mut ret: c_int = 1;
 
@@ -202,7 +200,6 @@ pub unsafe extern "C" fn ir_perf_jitdump_close() -> c_int {
     ret
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_perf_jitdump_register(
     name: *const c_char,
     start: *const c_void,
@@ -246,7 +243,6 @@ pub unsafe extern "C" fn ir_perf_jitdump_register(
     1
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_perf_map_register(
     name: *const c_char,
     start: *const c_void,

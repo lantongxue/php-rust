@@ -777,7 +777,6 @@ unsafe extern "C" fn php_random_int_throw(
 ) -> zend_result {
     return php_random_int(min, max, result, true_0 != 0);
 }
-#[no_mangle]
 pub static mut random_globals: zend_random_globals = _zend_random_globals {
     combined_lcg_seeded: false,
     mt19937_seeded: false,
@@ -795,16 +794,12 @@ pub static mut random_globals: zend_random_globals = _zend_random_globals {
 #[no_mangle]
 pub static mut random_ce_Random_Engine: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut random_ce_Random_CryptoSafeEngine: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut random_ce_Random_Engine_Mt19937: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut random_ce_Random_Engine_PcgOneseq128XslRr64: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut random_ce_Random_Engine_Xoshiro256StarStar: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
@@ -816,7 +811,6 @@ pub static mut random_ce_Random_Randomizer: *mut zend_class_entry =
 #[no_mangle]
 pub static mut random_ce_Random_IntervalBoundary: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut random_ce_Random_RandomError: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
@@ -1159,7 +1153,6 @@ pub unsafe extern "C" fn php_random_status_copy(
 ) -> *mut ::core::ffi::c_void {
     return memcpy(new_status, old_status, (*algo).state_size);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_status_free(
     mut status: *mut ::core::ffi::c_void,
     persistent: bool,
@@ -1170,7 +1163,6 @@ pub unsafe extern "C" fn php_random_status_free(
         _efree(status);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_engine_common_init(
     mut ce: *mut zend_class_entry,
     mut algo: *const php_random_algo,
@@ -1186,13 +1178,11 @@ pub unsafe extern "C" fn php_random_engine_common_init(
     };
     return engine;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_engine_common_free_object(mut object: *mut zend_object) {
     let mut engine: *mut php_random_engine = php_random_engine_from_obj(object);
     php_random_status_free((*engine).engine.state, false_0 != 0);
     zend_object_std_dtor(object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_engine_common_clone_object(
     mut object: *mut zend_object,
 ) -> *mut zend_object {
@@ -1395,7 +1385,6 @@ pub unsafe extern "C" fn php_mt_srand(mut seed: uint32_t) {
         seed,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mt_rand() -> uint32_t {
     return php_random_algo_mt19937
         .generate
@@ -1408,7 +1397,6 @@ pub unsafe extern "C" fn php_mt_rand_range(mut min: zend_long, mut max: zend_lon
         .range
         .expect("non-null function pointer")(php_random_default_status(), min, max);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mt_rand_common(mut min: zend_long, mut max: zend_long) -> zend_long {
     let mut s: *mut php_random_status_state_mt19937 =
         php_random_default_status() as *mut php_random_status_state_mt19937;
@@ -1443,7 +1431,6 @@ pub unsafe extern "C" fn zif_lcg_value(
     (*__z).value.dval = php_combined_lcg();
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mt_srand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1696,7 +1683,6 @@ pub unsafe extern "C" fn zif_mt_rand(
     (*__z_2).value.lval = php_mt_rand_common(min, max);
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mt_getrandmax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2311,7 +2297,6 @@ pub unsafe extern "C" fn random_register_classes() {
     random_ce_Random_IntervalBoundary = register_class_Random_IntervalBoundary();
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2331,7 +2316,6 @@ pub unsafe extern "C" fn zm_shutdown_random(
     php_random_csprng_shutdown();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

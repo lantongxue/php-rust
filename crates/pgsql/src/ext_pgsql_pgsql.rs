@@ -1662,9 +1662,7 @@ pub const PGSQL_NOTICE_ALL: zend_long = 2 as zend_long;
 pub const PGSQL_NOTICE_CLEAR: zend_long = 3 as zend_long;
 pub const PGSQL_STATUS_LONG: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PGSQL_STATUS_STRING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut pgsql_libpq_version: [::core::ffi::c_char; 16] = [0; 16];
-#[no_mangle]
 pub static mut pgsql_globals: zend_pgsql_globals = _zend_pgsql_globals {
     num_links: 0,
     num_persistent: 0,
@@ -2514,7 +2512,6 @@ unsafe fn php_libpq_version(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2636,7 +2633,6 @@ pub unsafe extern "C" fn zm_shutdown_pgsql(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2657,7 +2653,6 @@ pub unsafe extern "C" fn zm_activate_pgsql(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3834,7 +3829,6 @@ pub unsafe extern "C" fn zif_pg_dbname(
 ) {
     php_pgsql_get_link_info(execute_data, return_value, PHP_PG_DBNAME);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4157,7 +4151,6 @@ pub unsafe extern "C" fn zif_pg_ping(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5949,21 +5942,18 @@ unsafe fn php_pgsql_get_result_info(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_num_rows(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_pgsql_get_result_info(execute_data, return_value, PHP_PG_NUM_ROWS);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_num_fields(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_pgsql_get_result_info(execute_data, return_value, PHP_PG_NUM_FIELDS);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_affected_rows(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6742,21 +6732,18 @@ unsafe fn php_pgsql_get_field_info(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_field_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_pgsql_get_field_info(execute_data, return_value, PHP_PG_FIELD_NAME);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_field_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_pgsql_get_field_info(execute_data, return_value, PHP_PG_FIELD_SIZE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_field_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6769,7 +6756,6 @@ pub unsafe extern "C" fn zif_pg_field_type_oid(
 ) {
     php_pgsql_get_field_info(execute_data, return_value, PHP_PG_FIELD_TYPE_OID);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_field_num(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6948,7 +6934,6 @@ unsafe fn field_arg_to_offset(
     }
     return field_offset;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_fetch_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8893,7 +8878,6 @@ pub unsafe extern "C" fn zif_pg_fieldisnull(
 ) {
     php_pgsql_data_info(execute_data, return_value, PHP_PG_DATA_ISNULL, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_free_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8992,7 +8976,6 @@ pub unsafe extern "C" fn zif_pg_free_result(
     pgsql_result_free(pg_result);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_last_oid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9492,7 +9475,6 @@ pub unsafe extern "C" fn zif_pg_untrace(
     PQuntrace(pgsql);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_lo_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9698,7 +9680,6 @@ pub unsafe extern "C" fn zif_pg_lo_create(
     (*__z_2).value.lval = pgsql_oid as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_lo_unlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9845,7 +9826,6 @@ pub unsafe extern "C" fn zif_pg_lo_unlink(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_lo_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10057,7 +10037,6 @@ pub unsafe extern "C" fn zif_pg_lo_open(
     (*pgsql_lofp).conn = pgsql;
     (*pgsql_lofp).lofd = pgsql_lofd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_lo_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10165,7 +10144,6 @@ pub unsafe extern "C" fn zif_pg_lo_close(
     };
 }
 pub const PGSQL_LO_READ_BUF_SIZE: ::core::ffi::c_int = 8192 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_lo_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10330,7 +10308,6 @@ pub unsafe extern "C" fn zif_pg_lo_read(
     (*__z_1).value.str_0 = __s as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_lo_write(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10533,7 +10510,6 @@ pub unsafe extern "C" fn zif_pg_lo_write(
     (*__z_2).value.lval = nbytes as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_lo_read_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10654,7 +10630,6 @@ pub unsafe extern "C" fn zif_pg_lo_read_all(
     (*__z_0).value.lval = tbytes as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_lo_import(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10777,7 +10752,6 @@ pub unsafe extern "C" fn zif_pg_lo_import(
     (*__z_0).value.lval = returned_oid as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_lo_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11873,7 +11847,6 @@ pub unsafe extern "C" fn zif_pg_result_memory_size(
     (*__z_0).value.lval = PQresultMemorySize((*pg_result).result) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_set_client_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12120,7 +12093,6 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
     (*__z_2).value.lval = PQsetClientEncoding(pgsql, encoding) as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pg_client_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -17312,7 +17284,6 @@ pub unsafe extern "C" fn zif_pg_flush(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_pgsql_meta_data(
     mut pg_link: *mut PGconn,
     mut table_name: *const zend_string,
@@ -18183,7 +18154,6 @@ unsafe fn php_pgsql_add_quotes(
         strlen(b"'\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_pgsql_convert(
     mut pg_link: *mut PGconn,
     mut table_name: *const zend_string,
@@ -20396,7 +20366,6 @@ unsafe fn build_tablename(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_pgsql_insert(
     mut pg_link: *mut PGconn,
     mut table: *const zend_string,
@@ -22053,7 +22022,6 @@ pub unsafe extern "C" fn zif_pg_delete(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_pgsql_result2array(
     mut pg_result: *mut PGresult,
     mut ret_array: *mut zval,

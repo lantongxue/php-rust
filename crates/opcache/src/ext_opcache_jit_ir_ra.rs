@@ -453,7 +453,6 @@ const IR_REGSET_FP_C: ir_regset =
 
 /// `const ir_regset ir_scratch_regset[]`
 /// (ir_emit_x86.h:2451-2462).
-#[no_mangle]
 pub static ir_scratch_regset: [ir_regset; 4] = [
     IR_REGSET_GP_C | IR_REGSET_FP_C,
     // IR_REGSET_SCRATCH_X86_64_SYSV
@@ -498,7 +497,6 @@ static IR_CALL_CONV_X86_64_SYSV_FP_PARAMS: [i8; 8] = [
     IR_REG_XMM0, IR_REG_XMM1, IR_REG_XMM2, IR_REG_XMM3,
     IR_REG_XMM4, IR_REG_XMM5, IR_REG_XMM6, IR_REG_XMM7,
 ];
-#[no_mangle]
 pub static ir_call_conv_x86_64_sysv: ir_call_conv_dsc = ir_call_conv_dsc {
     flags: 0b0110, // pass_struct_by_val | sysv_varargs
     shadow_store_size: 0,
@@ -539,7 +537,6 @@ pub static ir_call_conv_x86_64_preserve_none: ir_call_conv_dsc = ir_call_conv_ds
 };
 
 /// ir_get_call_conv_dsc (ir_emit.c:988-1015, x86_64).
-#[no_mangle]
 pub extern "C" fn ir_get_call_conv_dsc(flags: u32) -> *const ir_call_conv_dsc {
     match flags & IR_CALL_CONV_MASK {
         IR_CC_DEFAULT => return &ir_call_conv_x86_64_sysv,
@@ -557,7 +554,6 @@ pub extern "C" fn ir_get_call_conv_dsc(flags: u32) -> *const ir_call_conv_dsc {
 }
 
 /// ir_call_proto (ir_emit.c:66-84).
-#[no_mangle]
 pub unsafe extern "C" fn ir_call_proto(
     ctx: *const ir_ctx,
     insn: *const ir_insn,
@@ -684,7 +680,6 @@ unsafe fn ir_get_args_regs(
 }
 
 /// ir_resolve_sym_name (ir_emit.c:204-216, non-WIN32).
-#[no_mangle]
 pub unsafe extern "C" fn ir_resolve_sym_name(name: *const c_char) -> *mut c_void {
     dlsym(core::ptr::null_mut(), name)
 }
@@ -793,7 +788,6 @@ unsafe fn target_constraints_op2_const(
 /// The switch is on rule & IR_RULE_MASK, mixing rule
 /// values (>= IR_LAST_OP) with op values for simple insns
 /// whose rule is the op itself.
-#[no_mangle]
 pub unsafe extern "C" fn ir_get_target_constraints(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
@@ -1641,7 +1635,6 @@ unsafe fn ir_fix_param_spills(ctx: *mut ir_ctx) {
 }
 
 /// ir_fix_stack_frame (ir_emit_x86.h:30229-30288).
-#[no_mangle]
 pub unsafe extern "C" fn ir_fix_stack_frame(ctx: *mut ir_ctx) {
     let mut additional_size: u32 = 0;
     (*ctx).locals_area_size = (*ctx).stack_frame_size as u32;
@@ -1727,7 +1720,6 @@ pub extern "C" fn ir_regs_number() -> c_int {
 }
 
 /// ir_reg_is_int (ir_ra.c:35-39).
-#[no_mangle]
 pub extern "C" fn ir_reg_is_int(reg: i32) -> bool {
     debug_assert!(php_zend_type_core::value_is_nonnegative(reg) && reg < IR_REG_NUM as i32);
     reg >= IR_REG_GP_FIRST as i32 && reg <= IR_REG_GP_LAST as i32
@@ -1775,7 +1767,6 @@ unsafe fn ir_assign_virtual_registers_slow(ctx: *mut ir_ctx) -> c_int {
 }
 
 /// ir_assign_virtual_registers (ir_ra.c:82-116).
-#[no_mangle]
 pub unsafe extern "C" fn ir_assign_virtual_registers(ctx: *mut ir_ctx) -> c_int {
     if php_zend_type_core::ptr_is_absent((*ctx).rules.is_null()) {
         return ir_assign_virtual_registers_slow(ctx);
@@ -2465,7 +2456,6 @@ unsafe fn ir_add_fusion_ranges(
 
 /// ir_compute_live_ranges (ir_ra.c:1270-1562, #else
 /// variant).
-#[no_mangle]
 pub unsafe extern "C" fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
     if (*ctx).flags2 & IR_LINEAR == 0 || php_zend_type_core::ptr_is_absent((*ctx).vregs.is_null()) {
         return 0;
@@ -3141,7 +3131,6 @@ unsafe fn ir_try_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) 
 }
 
 /// ir_coalesce (ir_ra.c:1913-2116).
-#[no_mangle]
 pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
     let mut count: u32 = 0;
     let mut compact = false;
@@ -3422,7 +3411,6 @@ pub unsafe extern "C" fn ir_compute_dessa_moves(ctx: *mut ir_ctx) -> c_int {
 }
 
 /// ir_gen_dessa_moves (ir_ra.c:2164-2337).
-#[no_mangle]
 pub unsafe extern "C" fn ir_gen_dessa_moves(
     ctx: *mut ir_ctx,
     b: u32,
@@ -3905,7 +3893,6 @@ unsafe fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
 }
 
 /// ir_allocate_spill_slot (ir_ra.c:2661-2664).
-#[no_mangle]
 pub unsafe extern "C" fn ir_allocate_spill_slot(ctx: *mut ir_ctx, type_: ir_type) -> i32 {
     ir_allocate_small_spill_slot(ctx, ir_type_size[type_ as usize] as usize)
 }
@@ -5412,7 +5399,6 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
 }
 
 /// ir_reg_alloc (ir_ra.c:4089-4111).
-#[no_mangle]
 pub unsafe extern "C" fn ir_reg_alloc(ctx: *mut ir_ctx) -> c_int {
     let mut data = ir_reg_alloc_data {
         cc: ir_get_call_conv_dsc((*ctx).flags),

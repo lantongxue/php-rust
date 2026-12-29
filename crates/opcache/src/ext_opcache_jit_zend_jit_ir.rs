@@ -1284,7 +1284,6 @@ pub unsafe fn _add_trace_const(t: *mut zend_jit_trace_info, val: i64) -> i32 {
     i
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_duplicate_exit_point(
     ctx: *mut ir_ctx,
     t: *mut zend_jit_trace_info,
@@ -3281,11 +3280,8 @@ extern "C" {
 // Globals whose real definitions land with
 // zend_jit.c / zend_jit_trace.c; initial values as
 // upstream (profile counter rid starts at -1).
-#[no_mangle]
 pub static mut zend_jit_profile_counter: zend_ulong = 0;
-#[no_mangle]
 pub static mut zend_jit_profile_counter_rid: c_int = -1;
-#[no_mangle]
 pub static mut zend_jit_halt_op: *const zend_op = core::ptr::null();
 
 // zend_string_release (zend_string.h:415-422), a
@@ -36415,7 +36411,6 @@ pub struct zend_jit_func_info_list {
 // zend_jit_dirty_func_infos (zend_jit.c:3010);
 // allocated by JIT startup in the real build, NULL
 // until then, exactly as upstream.
-#[no_mangle]
 pub static mut zend_jit_dirty_func_infos: *mut zend_jit_func_info_list =
     ::core::ptr::null_mut();
 
@@ -58386,7 +58381,6 @@ pub unsafe fn zend_jit_dump_exit_info(
 
 // zend_jit_trace.c:8150-8291. Real body replacing
 // the jit_deferred_abort! stub (module line 3156).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_trace_hot_root(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
@@ -59170,7 +59164,6 @@ pub unsafe fn zend_jit_compile_side_trace(
 }
 
 // zend_jit_trace.c:8520-8689.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_trace_hot_side(
     mut execute_data: *mut zend_execute_data,
     parent_num: u32,
@@ -59963,7 +59956,6 @@ fn trace_counter_handler_ptr(
 // on x86_64 SysV. Real body replacing the module's
 // loud abort stub of the same signature (integrator
 // deletes the stub).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_trace_exit(
     exit_num: u32,
     regs: *mut zend_jit_registers_buf,

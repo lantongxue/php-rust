@@ -2951,7 +2951,6 @@ unsafe extern "C" fn do_validate_timestamps(
     zend_destroy_file_handle(&raw mut ps_handle);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn validate_timestamp_and_record(
     mut persistent_script: *mut zend_persistent_script,
     mut file_handle: *mut zend_file_handle,
@@ -5260,7 +5259,6 @@ pub unsafe extern "C" fn zm_activate_zend_accelerator(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn accel_deactivate() {
     zend_jit_deactivate();
 }
