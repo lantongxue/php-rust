@@ -137,18 +137,10 @@ extern "C" {
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_malloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _erealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
         size: size_t,
@@ -193,13 +185,6 @@ extern "C" {
     fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _ferealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_llist_init(
         l: *mut zend_llist,
         size: size_t,
@@ -235,7 +220,6 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_add(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_str_update(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,
@@ -253,13 +237,11 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
-    fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
     fn zend_hash_copy(
         target: *mut HashTable,
         source: *const HashTable,
@@ -270,12 +252,6 @@ extern "C" {
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn zend_memnstr_ex(
-        haystack: *const ::core::ffi::c_char,
-        needle: *const ::core::ffi::c_char,
-        needle_len: size_t,
-        end: *const ::core::ffi::c_char,
-    ) -> *const ::core::ffi::c_char;
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
     fn zend_register_list_destructors_ex(

@@ -16,12 +16,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -30,14 +24,12 @@ extern "C" {
     fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
         -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strnlen(__string: *const ::core::ffi::c_char, __maxlen: size_t) -> size_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_gcvt(
         value: ::core::ffi::c_double,
         ndigit: ::core::ffi::c_int,
@@ -45,13 +37,8 @@ extern "C" {
         exponent: ::core::ffi::c_char,
         buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn localeconv() -> *mut lconv;
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
-    fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;

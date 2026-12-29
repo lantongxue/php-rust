@@ -15,10 +15,6 @@ extern "C" {
         dst: *mut ::core::ffi::c_void,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
     fn lxb_css_syntax_parser_qualified_push(
         parser: *mut lxb_css_parser_t,

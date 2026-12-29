@@ -27,7 +27,6 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -84,8 +83,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_activate_auto_globals();
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_malloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
@@ -121,9 +118,6 @@ extern "C" {
     fn _emalloc_112() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
@@ -163,19 +157,11 @@ extern "C" {
         len: size_t,
     ) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn zend_new_array_singleton() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn _zend_handle_numeric_str_ex(
-        key: *const ::core::ffi::c_char,
-        length: size_t,
-        idx: *mut zend_ulong,
-    ) -> bool;
-    fn rc_dtor_func(p: *mut zend_refcounted);
-    fn zend_dval_to_lval_slow(d: ::core::ffi::c_double) -> zend_long;
     static mut executor_globals: zend_executor_globals;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
@@ -187,8 +173,6 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_handle_post(arg: *mut ::core::ffi::c_void);

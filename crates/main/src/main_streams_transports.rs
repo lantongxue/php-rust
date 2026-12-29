@@ -43,7 +43,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -66,22 +65,14 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_str_del(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
         -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;

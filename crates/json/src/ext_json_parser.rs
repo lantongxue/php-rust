@@ -45,19 +45,12 @@ extern "C" {
         cache_slot: *mut *mut ::core::ffi::c_void,
     ) -> *mut zval;
     fn object_finit(arg: *mut zval) -> bool;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static zend_empty_array: HashTable;
     fn zend_hash_fupdate(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_index_fupdate(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn zend_hash_next_index_finsert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_fnew_array_0() -> *mut HashTable;
     fn _zend_fnew_array(size: uint32_t) -> *mut HashTable;
-    fn _zend_handle_numeric_str_ex(
-        key: *const ::core::ffi::c_char,
-        length: size_t,
-        idx: *mut zend_ulong,
-    ) -> bool;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;

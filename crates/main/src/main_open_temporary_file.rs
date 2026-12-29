@@ -16,16 +16,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn mkstemp(__template: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn mempcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn fdopen(__fd: ::core::ffi::c_int, __modes: *const ::core::ffi::c_char) -> *mut FILE;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
@@ -64,8 +54,6 @@ extern "C" {
     fn _emalloc_96() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn getcwd(__buf: *mut ::core::ffi::c_char, __size: size_t) -> *mut ::core::ffi::c_char;
     fn php_error_docref(
@@ -86,11 +74,6 @@ extern "C" {
         verify_path: verify_path_func,
         use_realpath: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_random_bytes(
-        bytes: *mut ::core::ffi::c_void,
-        size: size_t,
-        should_throw: bool,
-    ) -> zend_result;
     fn php_random_generate_fallback_seed() -> uint64_t;
     static mut core_globals: _php_core_globals;
 }

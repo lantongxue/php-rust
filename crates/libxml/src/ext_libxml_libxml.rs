@@ -33,17 +33,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -72,7 +61,6 @@ extern "C" {
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
     fn zend_get_callable_name(callable: *mut zval) -> *mut zend_string;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
@@ -94,44 +82,15 @@ extern "C" {
         key_len: size_t,
         str: *const ::core::ffi::c_char,
     );
-    fn add_property_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        l: zend_long,
-    );
     fn add_property_str_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,
         key_len: size_t,
         str: *mut zend_string,
     );
-    fn add_property_string_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-    );
-    fn zend_fcall_info_init(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        callable_name: *mut *mut zend_string,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     fn zend_get_callable_zval_from_fcc(
         fcc: *const zend_fcall_info_cache,
         callable: *mut zval,
-    );
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
     );
     fn zend_wrong_parameters_none_error();
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
@@ -142,30 +101,8 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn zend_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc_1792() -> *mut ::core::ffi::c_void;
     fn _emalloc_32() -> *mut ::core::ffi::c_void;
     fn _emalloc_896() -> *mut ::core::ffi::c_void;
@@ -230,14 +167,6 @@ extern "C" {
     fn _efree_16(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_llist_init(
         l: *mut zend_llist,
         size: size_t,
@@ -271,28 +200,12 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
-    fn _try_convert_to_string(op: *mut zval) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn get_active_function_or_method_name() -> *mut zend_string;
-    fn zend_objects_store_del(object: *mut zend_object);
     fn zend_fetch_resource_ex(
         res: *mut zval,
         resource_type_name: *const ::core::ffi::c_char,
@@ -403,14 +316,6 @@ extern "C" {
     fn xmlSetExternalEntityLoader(f: xmlExternalEntityLoader);
     fn xmlGetExternalEntityLoader() -> xmlExternalEntityLoader;
     fn xmlDictOwns(dict: xmlDictPtr, str: *const xmlChar) -> ::core::ffi::c_int;
-    fn zend_add_attribute(
-        attributes: *mut *mut HashTable,
-        name: *mut zend_string,
-        argc: uint32_t,
-        flags: uint32_t,
-        offset: uint32_t,
-        lineno: uint32_t,
-    ) -> *mut zend_attribute;
     fn xmlSetGenericErrorFunc(
         ctx: *mut ::core::ffi::c_void,
         handler: xmlGenericErrorFunc,
@@ -471,8 +376,6 @@ extern "C" {
     fn xmlSaveDoc(ctxt: xmlSaveCtxtPtr, doc: xmlDocPtr) -> ::core::ffi::c_long;
     fn xmlSaveClose(ctxt: xmlSaveCtxtPtr) -> ::core::ffi::c_int;
     fn xmlRelaxNGCleanupTypes();
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

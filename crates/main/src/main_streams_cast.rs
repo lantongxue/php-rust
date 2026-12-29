@@ -51,7 +51,6 @@ extern "C" {
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn fopencookie(
         __magic_cookie: *mut ::core::ffi::c_void,
         __modes: *const ::core::ffi::c_char,
@@ -62,8 +61,6 @@ extern "C" {
         __off: ::core::ffi::c_long,
         __whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn rewind(__stream: *mut FILE);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

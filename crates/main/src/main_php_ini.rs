@@ -47,11 +47,6 @@ extern "C" {
     fn realloc(__ptr: *mut ::core::ffi::c_void, __size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strcmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -63,11 +58,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn strlcat(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
@@ -150,8 +140,6 @@ extern "C" {
     fn _emalloc_224() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_llist_init(
         l: *mut zend_llist,
         size: size_t,
@@ -175,7 +163,6 @@ extern "C" {
         len: size_t,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_str_find(
@@ -183,11 +170,6 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
-    fn _zend_handle_numeric_str_ex(
-        key: *const ::core::ffi::c_char,
-        length: size_t,
-        idx: *mut zend_ulong,
-    ) -> bool;
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zend_stream_init_fp(
         handle: *mut zend_file_handle,
@@ -195,8 +177,6 @@ extern "C" {
         filename: *const ::core::ffi::c_char,
     );
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn zval_get_double_func(op: *const zval) -> ::core::ffi::c_double;
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
@@ -995,8 +975,7 @@ unsafe fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
     // registers the DL module, zend_startup_modules runs its
     // MINIT after the internal modules (starting now crashed
     // zend_test's MINIT on unregistered SPL interfaces).
-    extern "C" {
-    }
+    
     php_load_extension(
         *(arg as *mut *mut ::core::ffi::c_char),
         MODULE_PERSISTENT,

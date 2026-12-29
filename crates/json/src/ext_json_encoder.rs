@@ -26,11 +26,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
         -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
@@ -53,13 +48,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_gcvt(
         value: ::core::ffi::c_double,
@@ -68,23 +56,8 @@ extern "C" {
         exponent: ::core::ffi::c_char,
         buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
-    fn _is_numeric_string_ex(
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-        lval: *mut zend_long,
-        dval: *mut ::core::ffi::c_double,
-        allow_errors: bool,
-        oflow_info: *mut ::core::ffi::c_int,
-        trailing_data: *mut bool,
-    ) -> uint8_t;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

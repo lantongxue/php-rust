@@ -9,11 +9,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn zend_vstrpprintf(
         max_len: size_t,
@@ -29,8 +24,6 @@ extern "C" {
     );
     fn syslog(__pri: ::core::ffi::c_int, __fmt: *const ::core::ffi::c_char, ...);
     static mut core_globals: _php_core_globals;
-    fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
-    fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

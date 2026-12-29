@@ -19,10 +19,6 @@ extern "C" {
     ) -> *const lxb_tag_data_t;
     static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
     static lexbor_str_res_alpha_character: [size_t; 256];
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lxb_html_tokenizer_validate_close_tag(tkz: *mut lxb_html_tokenizer_t);
     fn lxb_html_tokenizer_state_data_before(
         tkz: *mut lxb_html_tokenizer_t,
@@ -35,16 +31,6 @@ extern "C" {
         id: lxb_html_tokenizer_error_id_t,
     ) -> *mut lxb_html_tokenizer_error_t;
     fn lxb_html_tokenizer_attr_last_duplicate(tkz: *mut lxb_html_tokenizer_t);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

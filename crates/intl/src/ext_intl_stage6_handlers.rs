@@ -21,12 +21,6 @@ use crate::ext_intl_stage6_consts::SPOOF_CONSTS;
 
 extern "C" {
     static mut IntlException_ce_ptr: *mut zend_class_entry;
-    fn zend_throw_exception_ex(
-        ce: *mut zend_class_entry,
-        code: i64,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut ::core::ffi::c_void;
 }
 
 // ================= ResourceBundle =================

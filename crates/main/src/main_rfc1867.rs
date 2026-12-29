@@ -30,7 +30,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -160,8 +159,6 @@ extern "C" {
     fn _efree_224(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_ferealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
@@ -196,14 +193,8 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_add(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_str_add_empty_element(
         ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
@@ -242,8 +233,6 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
-    fn _smart_string_alloc(str: *mut smart_string, len: size_t);
     static mut zend_ce_request_parse_body_exception: *mut zend_class_entry;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,

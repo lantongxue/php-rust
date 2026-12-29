@@ -41,10 +41,6 @@ extern "C" {
         sec: *const lxb_char_t,
         size: size_t,
     ) -> bool;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lxb_html_tokenizer_validate_close_tag(tkz: *mut lxb_html_tokenizer_t);
     fn lxb_html_tokenizer_error_add(
         parse_errors: *mut lexbor_array_obj_t,
@@ -67,11 +63,6 @@ extern "C" {
     fn memmove(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_alloc(

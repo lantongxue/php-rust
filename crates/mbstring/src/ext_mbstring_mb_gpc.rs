@@ -36,16 +36,6 @@ extern "C" {
         error_mode: ::core::ffi::c_uint,
         num_errors: *mut ::core::ffi::c_uint,
     ) -> *mut zend_string;
-
-
-
-
-
-
-
-
-
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
         -> *mut ::core::ffi::c_char;
     fn strtok_r(

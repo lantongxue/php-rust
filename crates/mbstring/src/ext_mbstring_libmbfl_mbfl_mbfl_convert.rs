@@ -17,12 +17,6 @@ extern "C" {
     static mbfl_encoding_8bit: mbfl_encoding;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc_384() -> *mut ::core::ffi::c_void;
     fn _emalloc_80() -> *mut ::core::ffi::c_void;
     fn _emalloc_96() -> *mut ::core::ffi::c_void;
@@ -55,12 +49,6 @@ extern "C" {
     fn _emalloc_64() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mbfl_encoding_utf8: mbfl_encoding;
 }
 pub type size_t = usize;

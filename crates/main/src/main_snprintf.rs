@@ -40,7 +40,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_freedtoa(s: *mut ::core::ffi::c_char);
     fn zend_dtoa(
         _d: ::core::ffi::c_double,
@@ -57,7 +56,6 @@ extern "C" {
         exponent: ::core::ffi::c_char,
         buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn localeconv() -> *mut lconv;
 }
