@@ -55,7 +55,7 @@ static map_op2: [u8; 256] = [
 /// The C `mrm:` label: ModR/M and possibly SIB.
 unsafe fn mrm(mut p: *const u8, mut x: u32, mut result: u32) -> u32 {
     result += x & 15;
-    p = p.add(1);
+    p = p.wrapping_add(1);
     x = *p as u32;
     match x >> 6 {
         0 => {
@@ -75,7 +75,7 @@ unsafe fn mrm(mut p: *const u8, mut x: u32, mut result: u32) -> u32 {
     }
     if (x & 7) == 4 {
         result += 1;
-        if x < 0x40 && (*p.add(1) & 7) == 5 {
+        if x < 0x40 && (*p.wrapping_add(1) & 7) == 5 {
             result += 4;
         }
     }

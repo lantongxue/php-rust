@@ -75,18 +75,18 @@ unsafe fn ir_gcm_schedule_early(
 }
 
 /* Last Common Ancestor */
-unsafe fn ir_gcm_find_lca(ctx: *const ir_ctx, mut b1: u32, mut b2: u32) -> u32 {
-    let mut dom_depth = (*(*ctx).cfg_blocks.add(b2 as usize)).dom_depth;
-    while (*(*ctx).cfg_blocks.add(b1 as usize)).dom_depth > dom_depth {
-        b1 = (*(*ctx).cfg_blocks.add(b1 as usize)).dom_parent;
+unsafe fn ir_gcm_find_lca(mut ctx: *const ir_ctx, mut b1: u32, mut b2: u32) -> u32 {
+    let mut dom_depth = (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_depth;
+    while (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_depth > dom_depth {
+        b1 = (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_parent;
     }
-    dom_depth = (*(*ctx).cfg_blocks.add(b1 as usize)).dom_depth;
-    while (*(*ctx).cfg_blocks.add(b2 as usize)).dom_depth > dom_depth {
-        b2 = (*(*ctx).cfg_blocks.add(b2 as usize)).dom_parent;
+    dom_depth = (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_depth;
+    while (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_depth > dom_depth {
+        b2 = (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_parent;
     }
     while b1 != b2 {
-        b1 = (*(*ctx).cfg_blocks.add(b1 as usize)).dom_parent;
-        b2 = (*(*ctx).cfg_blocks.add(b2 as usize)).dom_parent;
+        b1 = (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_parent;
+        b2 = (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_parent;
     }
     b2
 }
@@ -917,26 +917,26 @@ unsafe fn ir_xlat_binding(ctx: *mut ir_ctx, _xlat: *mut ir_ref) {
     (*binding).count = n2;
 }
 
-unsafe fn ir_count_constant(_xlat: *mut ir_ref, ref_: ir_ref) -> ir_ref {
-    if *_xlat.offset(ref_ as isize) == 0 {
-        *_xlat.offset(ref_ as isize) = ref_; /* this is only a "used constant" marker */
+unsafe fn ir_count_constant(mut _xlat: *mut ir_ref, ref_: ir_ref) -> ir_ref {
+    if *_xlat.wrapping_offset(ref_ as isize) == 0 {
+        *_xlat.wrapping_offset(ref_ as isize) = ref_; /* this is only a "used constant" marker */
         return 1;
     }
     0
 }
 
 unsafe fn ir_is_good_bb_order(
-    ctx: *const ir_ctx,
+    mut ctx: *const ir_ctx,
     b: u32,
-    bb: *const ir_block,
+    mut bb: *const ir_block,
     start: ir_ref,
 ) -> bool {
-    let insn = (*ctx).ir_base.offset(start as isize);
+    let insn = (*ctx).ir_base.wrapping_offset(start as isize);
     let n = (*insn).inputs_count as u32;
-    let mut p = (insn as *const ir_ref).add(1);
+    let mut p = (insn as *const ir_ref).wrapping_add(1);
 
     if php_zend_type_core::value_is_one(n) {
-        return *(*ctx).cfg_map.offset(*p as isize) < b;
+        return *(*ctx).cfg_map.wrapping_offset(*p as isize) < b;
     } else {
         debug_assert!(n > 1);
         let mut n = n;
@@ -944,17 +944,17 @@ unsafe fn ir_is_good_bb_order(
             let input = *p;
 
             if !ir_is_const_ref(input) {
-                let input_b = *(*ctx).cfg_map.offset(input as isize);
+                let input_b = *(*ctx).cfg_map.wrapping_offset(input as isize);
 
                 if input_b < b {
                     /* ordered */
                 } else if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_LOOP_HEADER)
                     && (input_b == b
-                        || (*(*ctx).cfg_blocks.add(input_b as usize)).loop_header == b)
+                        || (*(*ctx).cfg_blocks.wrapping_add(input_b as usize)).loop_header == b)
                 {
                     /* back-edge of reducible loop */
                 } else if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_IRREDUCIBLE_LOOP)
-                    && (*(*ctx).cfg_blocks.add(input_b as usize)).loop_header
+                    && (*(*ctx).cfg_blocks.wrapping_add(input_b as usize)).loop_header
                         == (*bb).loop_header
                 {
                     /* closing edge of irreducible loop */
@@ -962,7 +962,7 @@ unsafe fn ir_is_good_bb_order(
                     return false;
                 }
             }
-            p = p.add(1);
+            p = p.wrapping_add(1);
             n -= 1;
         }
         return true;

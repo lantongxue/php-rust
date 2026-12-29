@@ -771,9 +771,9 @@ pub unsafe extern "C" fn dasm_link(
 // (DASM_ALIGNED_WRITES not selected; the C
 // IR_SET_ALIGNED(1, ...) types).
 #[inline]
-unsafe fn dasmb(cp: *mut *mut u8, x: c_int) {
+unsafe fn dasmb(mut cp: *mut *mut u8, x: c_int) {
     **cp = x as u8;
-    *cp = (*cp).add(1);
+    *cp = (*cp).wrapping_add(1);
 }
 #[inline]
 unsafe fn dasmw(cp: *mut *mut u8, x: c_int) {

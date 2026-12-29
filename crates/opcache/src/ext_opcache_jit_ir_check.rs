@@ -203,19 +203,19 @@ unsafe fn ir_check_input_list(
     false
 }
 
-unsafe fn ir_check_domination(ctx: *const ir_ctx, def: ir_ref, use_: ir_ref) -> bool {
-    let b1 = *(*ctx).cfg_map.add(def as usize);
-    let mut b2 = *(*ctx).cfg_map.add(use_ as usize);
+unsafe fn ir_check_domination(mut ctx: *const ir_ctx, def: ir_ref, use_: ir_ref) -> bool {
+    let b1 = *(*ctx).cfg_map.wrapping_add(def as usize);
+    let mut b2 = *(*ctx).cfg_map.wrapping_add(use_ as usize);
     let blocks = (*ctx).cfg_blocks;
-    let b1_depth = (*blocks.add(b1 as usize)).dom_depth;
-    let mut bb2 = blocks.add(b2 as usize) as *const ir_block;
+    let b1_depth = (*blocks.wrapping_add(b1 as usize)).dom_depth;
+    let mut bb2 = blocks.wrapping_add(b2 as usize) as *const ir_block;
 
     if b1 == b2 {
         return def < use_;
     }
     while (*bb2).dom_depth > b1_depth {
         b2 = (*bb2).dom_parent;
-        bb2 = blocks.add(b2 as usize);
+        bb2 = blocks.wrapping_add(b2 as usize);
     }
     b1 == b2
 }

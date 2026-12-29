@@ -1334,14 +1334,14 @@ unsafe fn ir_is_fp_zero(mut insn: *const ir_insn) -> bool {
 unsafe fn base_m(ctx: *mut ir_ctx, ref_: ir_ref) -> *mut ir_insn {
     (*ctx).ir_base.offset(ref_ as isize)
 }
-unsafe fn rule_at(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
-    *(*ctx).rules.offset(ref_ as isize)
+unsafe fn rule_at(mut ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
+    *(*ctx).rules.wrapping_offset(ref_ as isize)
 }
-unsafe fn set_rule(ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
-    *(*ctx).rules.offset(ref_ as isize) = rule;
+unsafe fn set_rule(mut ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
+    *(*ctx).rules.wrapping_offset(ref_ as isize) = rule;
 }
-unsafe fn use_count(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_ref {
-    (*(*ctx).use_lists.offset(ref_ as isize)).count
+unsafe fn use_count(mut ctx: *mut ir_ctx, ref_: ir_ref) -> ir_ref {
+    (*(*ctx).use_lists.wrapping_offset(ref_ as isize)).count
 }
 
 /// ir_swap_ops (ir_emit_x86.h:3239-3242).
@@ -2034,11 +2034,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             ir_match_fuse_load_commutative_int(
                                 ctx, op1_insn, ref_,
                             );
-                            set_rule(
-                                ctx,
-                                (*insn).op1,
-                                IR_BINOP_INT | IR_MAY_SWAP,
-                            );
+                            set_rule(ctx, (*insn).op1, IR_BINOP_INT | IR_MAY_SWAP);
                         } else {
                             ir_match_fuse_load(ctx, (*op1_insn).op2, ref_);
                             set_rule(ctx, (*insn).op1, IR_BINOP_INT);
@@ -2143,49 +2139,29 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                 // z = MUL(Y, 2|4|8) ...
                                 // ADD(z, imm32) => SKIP ...
                                 // LEA [Y*2|4|8+im32]
-                                set_rule(
-                                    ctx,
-                                    (*insn).op1,
-                                    IR_FUSED | IR_SIMPLE | IR_LEA_SI,
-                                );
+                                set_rule(ctx, (*insn).op1, IR_FUSED | IR_SIMPLE | IR_LEA_SI);
                                 return IR_LEA_SI_O;
                             } else if rule == IR_LEA_SIB
                                 || rule == (IR_FUSED | IR_SIMPLE | IR_LEA_SIB)
                             {
-                                set_rule(
-                                    ctx,
-                                    (*insn).op1,
-                                    IR_FUSED | IR_SIMPLE | IR_LEA_SIB,
-                                );
+                                set_rule(ctx, (*insn).op1, IR_FUSED | IR_SIMPLE | IR_LEA_SIB);
                                 return IR_LEA_SIB_O;
                             } else if rule == IR_LEA_IB
                                 || rule == (IR_FUSED | IR_SIMPLE | IR_LEA_IB)
                             {
-                                set_rule(
-                                    ctx,
-                                    (*insn).op1,
-                                    IR_FUSED | IR_SIMPLE | IR_LEA_IB,
-                                );
+                                set_rule(ctx, (*insn).op1, IR_FUSED | IR_SIMPLE | IR_LEA_IB);
                                 return IR_LEA_IB_O;
                             } else if rule == IR_LEA_B_SI
                                 || rule
                                     == (IR_FUSED | IR_SIMPLE | IR_LEA_B_SI)
                             {
-                                set_rule(
-                                    ctx,
-                                    (*insn).op1,
-                                    IR_FUSED | IR_SIMPLE | IR_LEA_B_SI,
-                                );
+                                set_rule(ctx, (*insn).op1, IR_FUSED | IR_SIMPLE | IR_LEA_B_SI);
                                 return IR_LEA_B_SI_O;
                             } else if rule == IR_LEA_SI_B
                                 || rule
                                     == (IR_FUSED | IR_SIMPLE | IR_LEA_SI_B)
                             {
-                                set_rule(
-                                    ctx,
-                                    (*insn).op1,
-                                    IR_FUSED | IR_SIMPLE | IR_LEA_SI_B,
-                                );
+                                set_rule(ctx, (*insn).op1, IR_FUSED | IR_SIMPLE | IR_LEA_SI_B);
                                 return IR_LEA_SI_B_O;
                             }
                         }
@@ -2206,11 +2182,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                 set_rule(ctx, (*insn).op1, rule);
                             }
                             if rule == IR_LEA_OB {
-                                set_rule(
-                                    ctx,
-                                    (*insn).op1,
-                                    IR_FUSED | IR_SIMPLE | IR_LEA_OB,
-                                );
+                                set_rule(ctx, (*insn).op1, IR_FUSED | IR_SIMPLE | IR_LEA_OB);
                                 if use_count(ctx, (*insn).op2) == 1
                                     || ir_match_fuse_addr_all_useges(
                                         ctx,
@@ -2233,11 +2205,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                         // y = MUL(Y, 2|4|8) ...
                                         // ADD(x, y) => SKIP ...
                                         // SKIP ... LEA
-                                        set_rule(
-                                            ctx,
-                                            (*insn).op2,
-                                            IR_FUSED | IR_SIMPLE | IR_LEA_SI,
-                                        );
+                                        set_rule(ctx, (*insn).op2, IR_FUSED | IR_SIMPLE | IR_LEA_SI);
                                         return IR_LEA_OB_SI;
                                     }
                                 }
@@ -2247,11 +2215,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             } else if rule == IR_LEA_SI
                                 || rule == (IR_FUSED | IR_SIMPLE | IR_LEA_SI)
                             {
-                                set_rule(
-                                    ctx,
-                                    (*insn).op1,
-                                    IR_FUSED | IR_SIMPLE | IR_LEA_SI,
-                                );
+                                set_rule(ctx, (*insn).op1, IR_FUSED | IR_SIMPLE | IR_LEA_SI);
                                 if use_count(ctx, (*insn).op2) == 1 {
                                     rule = rule_at(ctx, (*insn).op2);
                                     if php_zend_type_core::value_is_zero(rule) {
@@ -2265,11 +2229,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                                 | IR_SIMPLE
                                                 | IR_LEA_OB)
                                     {
-                                        set_rule(
-                                            ctx,
-                                            (*insn).op2,
-                                            IR_FUSED | IR_SIMPLE | IR_LEA_OB,
-                                        );
+                                        set_rule(ctx, (*insn).op2, IR_FUSED | IR_SIMPLE | IR_LEA_OB);
                                         return IR_LEA_SI_OB;
                                     }
                                 }
@@ -2289,22 +2249,14 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             if rule == IR_LEA_OB
                                 || rule == (IR_FUSED | IR_SIMPLE | IR_LEA_OB)
                             {
-                                set_rule(
-                                    ctx,
-                                    (*insn).op2,
-                                    IR_FUSED | IR_SIMPLE | IR_LEA_OB,
-                                );
+                                set_rule(ctx, (*insn).op2, IR_FUSED | IR_SIMPLE | IR_LEA_OB);
                                 // x = ADD(X, imm32) ...
                                 // ADD(Y, x) => SKIP ... LEA
                                 return IR_LEA_I_OB;
                             } else if rule == IR_LEA_SI
                                 || rule == (IR_FUSED | IR_SIMPLE | IR_LEA_SI)
                             {
-                                set_rule(
-                                    ctx,
-                                    (*insn).op2,
-                                    IR_FUSED | IR_SIMPLE | IR_LEA_SI,
-                                );
+                                set_rule(ctx, (*insn).op2, IR_FUSED | IR_SIMPLE | IR_LEA_SI);
                                 // x = MUL(X, 2|4|8) ...
                                 // ADD(Y, x) => SKIP ... LEA
                                 return IR_LEA_B_SI;
@@ -2607,11 +2559,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
             if !ir_is_const_ref((*insn).op2) {
                 if (*base_m(ctx, (*insn).op2)).op == IR_PROTO {
                     if ir_is_const_ref((*base_m(ctx, (*insn).op2)).op1) {
-                        set_rule(
-                            ctx,
-                            (*insn).op2,
-                            IR_FUSED | IR_SIMPLE | IR_PROTO as u32,
-                        );
+                        set_rule(ctx, (*insn).op2, IR_FUSED | IR_SIMPLE | IR_PROTO as u32);
                     } else {
                         ir_match_fuse_load(
                             ctx,
@@ -2620,11 +2568,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                         );
                         if rule_at(ctx, (*base_m(ctx, (*insn).op2)).op1) & IR_FUSED != 0
                         {
-                            set_rule(
-                                ctx,
-                                (*insn).op2,
-                                IR_FUSED | IR_SIMPLE | IR_PROTO as u32,
-                            );
+                            set_rule(ctx, (*insn).op2, IR_FUSED | IR_SIMPLE | IR_PROTO as u32);
                         }
                     }
                 } else {
@@ -2759,16 +2703,8 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             // BINOP(l, _) ... RSTORE(l, r,
                             // v) => SKIP ...
                             // SKIP_REG_BINOP ... REG_BINOP
-                            set_rule(
-                                ctx,
-                                (*insn).op2,
-                                IR_FUSED | IR_BINOP_INT,
-                            );
-                            set_rule(
-                                ctx,
-                                (*op_insn).op1,
-                                IR_SKIPPED | IR_RLOAD as u32,
-                            );
+                            set_rule(ctx, (*insn).op2, IR_FUSED | IR_BINOP_INT);
+                            set_rule(ctx, (*op_insn).op1, IR_SKIPPED | IR_RLOAD as u32);
                             return IR_REG_BINOP_INT;
                         } else if (ir_op_flags[(*op_insn).op as usize]
                             & IR_OP_FLAG_COMMUTATIVE != 0)
@@ -2779,16 +2715,8 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             && use_count(ctx, (*op_insn).op2) == 2
                         {
                             ir_swap_ops(op_insn);
-                            set_rule(
-                                ctx,
-                                (*insn).op2,
-                                IR_FUSED | IR_BINOP_INT,
-                            );
-                            set_rule(
-                                ctx,
-                                (*op_insn).op1,
-                                IR_SKIPPED | IR_RLOAD as u32,
-                            );
+                            set_rule(ctx, (*insn).op2, IR_FUSED | IR_BINOP_INT);
+                            set_rule(ctx, (*op_insn).op1, IR_SKIPPED | IR_RLOAD as u32);
                             return IR_REG_BINOP_INT;
                         }
                     }
@@ -2838,16 +2766,8 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                         ctx, op1_insn, ref_,
                                     );
                                 }
-                                set_rule(
-                                    ctx,
-                                    (*op2_insn).op1,
-                                    IR_FUSED | IR_TEST_INT,
-                                );
-                                set_rule(
-                                    ctx,
-                                    (*insn).op2,
-                                    IR_FUSED | IR_SIMPLE | IR_NOP as u32,
-                                );
+                                set_rule(ctx, (*op2_insn).op1, IR_FUSED | IR_TEST_INT);
+                                set_rule(ctx, (*insn).op2, IR_FUSED | IR_SIMPLE | IR_NOP as u32);
                                 return IR_TEST_AND_BRANCH_INT;
                             } else if (*insn).op2 == ref_ - 1
                                 // previous instruction
@@ -2875,11 +2795,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                             ctx, op1_insn, ref_,
                                         );
                                     }
-                                    set_rule(
-                                        ctx,
-                                        (*op2_insn).op1,
-                                        IR_BINOP_INT | IR_MAY_SWAP,
-                                    );
+                                    set_rule(ctx, (*op2_insn).op1, IR_BINOP_INT | IR_MAY_SWAP);
                                 } else {
                                     if use_count(ctx, (*insn).op2) == 1 {
                                         ir_match_fuse_load(
@@ -2888,17 +2804,9 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                             ref_,
                                         );
                                     }
-                                    set_rule(
-                                        ctx,
-                                        (*op2_insn).op1,
-                                        IR_BINOP_INT,
-                                    );
+                                    set_rule(ctx, (*op2_insn).op1, IR_BINOP_INT);
                                 }
-                                set_rule(
-                                    ctx,
-                                    (*insn).op2,
-                                    IR_FUSED | IR_CMP_INT,
-                                );
+                                set_rule(ctx, (*insn).op2, IR_FUSED | IR_CMP_INT);
                                 return IR_JCC_INT;
                             }
                         }
@@ -2932,11 +2840,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                     // c = OVERFLOW(_) ... IF(c) =>
                     // SKIP_OVERFLOW ...
                     // OVERFLOW_AND_BRANCH
-                    set_rule(
-                        ctx,
-                        (*insn).op2,
-                        IR_FUSED | IR_SIMPLE | IR_OVERFLOW as u32,
-                    );
+                    set_rule(ctx, (*insn).op2, IR_FUSED | IR_SIMPLE | IR_OVERFLOW as u32);
                     return IR_OVERFLOW_AND_BRANCH;
                 }
             }
@@ -2958,11 +2862,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             ir_match_fuse_load_commutative_int(
                                 ctx, op2_insn, ref_,
                             );
-                            set_rule(
-                                ctx,
-                                (*insn).op2,
-                                IR_BINOP_INT | IR_MAY_SWAP,
-                            );
+                            set_rule(ctx, (*insn).op2, IR_BINOP_INT | IR_MAY_SWAP);
                         } else {
                             ir_match_fuse_load(ctx, (*op2_insn).op2, ref_);
                             set_rule(ctx, (*insn).op2, IR_BINOP_INT);
@@ -2997,25 +2897,13 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                     // v = MEM_BINOP(_, _);
                                     // IF(v) => MEM_BINOP;
                                     // JCC
-                                    set_rule(
-                                        ctx,
-                                        (*insn).op2,
-                                        IR_FUSED | IR_BINOP_INT,
-                                    );
-                                    set_rule(
-                                        ctx,
-                                        (*op_insn).op1,
-                                        IR_SKIPPED | IR_LOAD as u32,
-                                    );
+                                    set_rule(ctx, (*insn).op2, IR_FUSED | IR_BINOP_INT);
+                                    set_rule(ctx, (*op_insn).op1, IR_SKIPPED | IR_LOAD as u32);
                                     ir_match_fuse_addr(
                                         ctx,
                                         (*store_insn).op2,
                                     );
-                                    set_rule(
-                                        ctx,
-                                        (*insn).op1,
-                                        IR_MEM_BINOP_INT,
-                                    );
+                                    set_rule(ctx, (*insn).op1, IR_MEM_BINOP_INT);
                                     return IR_JCC_INT;
                                 }
                             } else if (ir_op_flags[(*op_insn).op as usize]
@@ -3030,25 +2918,13 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                     && (*store_insn).op1 == (*op_insn).op2
                                 {
                                     ir_swap_ops(op_insn);
-                                    set_rule(
-                                        ctx,
-                                        (*insn).op2,
-                                        IR_FUSED | IR_BINOP_INT,
-                                    );
-                                    set_rule(
-                                        ctx,
-                                        (*op_insn).op1,
-                                        IR_SKIPPED | IR_LOAD as u32,
-                                    );
+                                    set_rule(ctx, (*insn).op2, IR_FUSED | IR_BINOP_INT);
+                                    set_rule(ctx, (*op_insn).op1, IR_SKIPPED | IR_LOAD as u32);
                                     ir_match_fuse_addr(
                                         ctx,
                                         (*store_insn).op2,
                                     );
-                                    set_rule(
-                                        ctx,
-                                        (*insn).op1,
-                                        IR_MEM_BINOP_INT,
-                                    );
+                                    set_rule(ctx, (*insn).op1, IR_MEM_BINOP_INT);
                                     return IR_JCC_INT;
                                 }
                             }
@@ -3145,11 +3021,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                                 ctx, op1_insn, ref_,
                                             );
                                         }
-                                        set_rule(
-                                            ctx,
-                                            (*op2_insn).op1,
-                                            IR_BINOP_INT | IR_MAY_SWAP,
-                                        );
+                                        set_rule(ctx, (*op2_insn).op1, IR_BINOP_INT | IR_MAY_SWAP);
                                     } else {
                                         if use_count(ctx, (*insn).op2)
                                             == 1
@@ -3160,21 +3032,13 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                                 ref_,
                                             );
                                         }
-                                        set_rule(
-                                            ctx,
-                                            (*op2_insn).op1,
-                                            IR_BINOP_INT,
-                                        );
+                                        set_rule(ctx, (*op2_insn).op1, IR_BINOP_INT);
                                     }
                                     // v = BINOP(_, _); c =
                                     // CMP(v, 0) ... IF(c) =>
                                     // BINOP; SKIP_CMP ...
                                     // GUARD_JCC
-                                    set_rule(
-                                        ctx,
-                                        (*insn).op2,
-                                        IR_FUSED | IR_CMP_INT,
-                                    );
+                                    set_rule(ctx, (*insn).op2, IR_FUSED | IR_CMP_INT);
                                     return IR_GUARD_JCC_INT;
                                 }
                             } else if (php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_CODEGEN))
@@ -3215,10 +3079,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                             if ir_in_same_block(
                                                 ctx,
                                                 (*op_insn).op1,
-                                            ) && use_count(
-                                                ctx,
-                                                (*op_insn).op1,
-                                            ) == 2
+                                            ) && use_count(ctx, (*op_insn).op1) == 2
                                                 && (*store_insn).op1
                                                     == (*op_insn).op1
                                             {
@@ -3227,32 +3088,16 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                                 // IF(v) =>
                                                 // MEM_BINOP;
                                                 // GUARD_JCC
-                                                set_rule(
-                                                    ctx,
-                                                    (*op2_insn).op1,
-                                                    IR_FUSED | IR_BINOP_INT,
-                                                );
-                                                set_rule(
-                                                    ctx,
-                                                    (*op_insn).op1,
-                                                    IR_SKIPPED
-                                                        | IR_LOAD as u32,
-                                                );
+                                                set_rule(ctx, (*op2_insn).op1, IR_FUSED | IR_BINOP_INT);
+                                                set_rule(ctx, (*op_insn).op1, IR_SKIPPED
+                                                        | IR_LOAD as u32);
                                                 ir_match_fuse_addr(
                                                     ctx,
                                                     (*store_insn).op2,
                                                 );
-                                                set_rule(
-                                                    ctx,
-                                                    (*insn).op2 - 1,
-                                                    IR_MEM_BINOP_INT,
-                                                );
-                                                set_rule(
-                                                    ctx,
-                                                    (*insn).op2,
-                                                    IR_SKIPPED
-                                                        | IR_NOP as u32,
-                                                );
+                                                set_rule(ctx, (*insn).op2 - 1, IR_MEM_BINOP_INT);
+                                                set_rule(ctx, (*insn).op2, IR_SKIPPED
+                                                        | IR_NOP as u32);
                                                 return IR_GUARD_JCC_INT;
                                             }
                                         } else if (ir_op_flags
@@ -3274,40 +3119,21 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                             if ir_in_same_block(
                                                 ctx,
                                                 (*op_insn).op2,
-                                            ) && use_count(
-                                                ctx,
-                                                (*op_insn).op2,
-                                            ) == 2
+                                            ) && use_count(ctx, (*op_insn).op2) == 2
                                                 && (*store_insn).op1
                                                     == (*op_insn).op2
                                             {
                                                 ir_swap_ops(op_insn);
-                                                set_rule(
-                                                    ctx,
-                                                    (*op2_insn).op1,
-                                                    IR_FUSED | IR_BINOP_INT,
-                                                );
-                                                set_rule(
-                                                    ctx,
-                                                    (*op_insn).op1,
-                                                    IR_SKIPPED
-                                                        | IR_LOAD as u32,
-                                                );
+                                                set_rule(ctx, (*op2_insn).op1, IR_FUSED | IR_BINOP_INT);
+                                                set_rule(ctx, (*op_insn).op1, IR_SKIPPED
+                                                        | IR_LOAD as u32);
                                                 ir_match_fuse_addr(
                                                     ctx,
                                                     (*store_insn).op2,
                                                 );
-                                                set_rule(
-                                                    ctx,
-                                                    (*insn).op2 - 1,
-                                                    IR_MEM_BINOP_INT,
-                                                );
-                                                set_rule(
-                                                    ctx,
-                                                    (*insn).op2,
-                                                    IR_SKIPPED
-                                                        | IR_NOP as u32,
-                                                );
+                                                set_rule(ctx, (*insn).op2 - 1, IR_MEM_BINOP_INT);
+                                                set_rule(ctx, (*insn).op2, IR_SKIPPED
+                                                        | IR_NOP as u32);
                                                 return IR_GUARD_JCC_INT;
                                             }
                                         }
@@ -3345,11 +3171,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                 {
                     // c = OVERFLOW(_) ... GUARD(c) =>
                     // SKIP_OVERFLOW ... GUARD_OVERFLOW
-                    set_rule(
-                        ctx,
-                        (*insn).op2,
-                        IR_FUSED | IR_SIMPLE | IR_OVERFLOW as u32,
-                    );
+                    set_rule(ctx, (*insn).op2, IR_FUSED | IR_SIMPLE | IR_OVERFLOW as u32);
                     return IR_GUARD_OVERFLOW;
                 }
             }

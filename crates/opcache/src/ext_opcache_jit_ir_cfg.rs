@@ -558,9 +558,9 @@ pub unsafe extern "C" fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
     1
 }
 
-unsafe fn ir_remove_predecessor(ctx: *mut ir_ctx, bb: *mut ir_block, from: u32) {
+unsafe fn ir_remove_predecessor(mut ctx: *mut ir_ctx, mut bb: *mut ir_block, from: u32) {
     let mut n: u32 = 0;
-    let mut p = (*ctx).cfg_edges.add((*bb).predecessors as usize);
+    let mut p = (*ctx).cfg_edges.wrapping_add((*bb).predecessors as usize);
     let mut q = p;
     let mut i: u32 = 0;
     while i < (*bb).predecessors_count {
@@ -568,11 +568,11 @@ unsafe fn ir_remove_predecessor(ctx: *mut ir_ctx, bb: *mut ir_block, from: u32) 
             if p != q {
                 *q = *p;
             }
-            q = q.add(1);
+            q = q.wrapping_add(1);
             n += 1;
         }
         i += 1;
-        p = p.add(1);
+        p = p.wrapping_add(1);
     }
     debug_assert!(n != (*bb).predecessors_count);
     (*bb).predecessors_count = n;
@@ -1033,7 +1033,7 @@ pub unsafe extern "C" fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
     1
 }
 
-unsafe fn ir_build_dominators_tree_iterative(ctx: *mut ir_ctx) -> c_int {
+unsafe fn ir_build_dominators_tree_iterative(mut ctx: *mut ir_ctx) -> c_int {
     /* Find immediate dominators */
     let blocks = (*ctx).cfg_blocks;
     let edges = (*ctx).cfg_edges;
@@ -1045,24 +1045,24 @@ unsafe fn ir_build_dominators_tree_iterative(ctx: *mut ir_ctx) -> c_int {
     while b <= blocks_count {
         (*bb).dom_depth = 0;
         b += 1;
-        bb = bb.add(1);
+        bb = bb.wrapping_add(1);
     }
 
     /* Find immediate dominators by iterative fixed-point algorithm */
-    (*blocks.add(1)).dom_parent = 1;
+    (*blocks.wrapping_add(1)).dom_parent = 1;
     loop {
         let mut changed = false;
 
         let mut b: u32 = 2;
-        let mut bb = blocks.add(2);
+        let mut bb = blocks.wrapping_add(2);
         while b <= blocks_count {
             debug_assert!(php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE));
             debug_assert!(php_zend_type_core::value_is_positive((*bb).predecessors_count));
             let mut k = (*bb).predecessors_count;
-            let mut p = edges.add((*bb).predecessors as usize);
+            let mut p = edges.wrapping_add((*bb).predecessors as usize);
             let mut idom = *p;
 
-            if (*blocks.add(idom as usize)).dom_parent == 0 {
+            if (*blocks.wrapping_add(idom as usize)).dom_parent == 0 {
                 let mut skip = false;
                 loop {
                     k -= 1;
@@ -1070,30 +1070,30 @@ unsafe fn ir_build_dominators_tree_iterative(ctx: *mut ir_ctx) -> c_int {
                         skip = true;
                         break;
                     }
-                    p = p.add(1);
+                    p = p.wrapping_add(1);
                     idom = *p;
-                    if (*blocks.add(idom as usize)).dom_parent > 0 {
+                    if (*blocks.wrapping_add(idom as usize)).dom_parent > 0 {
                         break;
                     }
                 }
                 if skip {
                     b += 1;
-                    bb = bb.add(1);
+                    bb = bb.wrapping_add(1);
                     continue;
                 }
             }
             debug_assert!(php_zend_type_core::value_is_nonzero(k));
             k -= 1;
             while php_zend_type_core::value_is_positive(k) {
-                p = p.add(1);
+                p = p.wrapping_add(1);
                 let mut pred_b = *p;
-                if (*blocks.add(pred_b as usize)).dom_parent > 0 {
+                if (*blocks.wrapping_add(pred_b as usize)).dom_parent > 0 {
                     while idom != pred_b {
                         while pred_b > idom {
-                            pred_b = (*blocks.add(pred_b as usize)).dom_parent;
+                            pred_b = (*blocks.wrapping_add(pred_b as usize)).dom_parent;
                         }
                         while idom > pred_b {
-                            idom = (*blocks.add(idom as usize)).dom_parent;
+                            idom = (*blocks.wrapping_add(idom as usize)).dom_parent;
                         }
                     }
                 }
@@ -1104,7 +1104,7 @@ unsafe fn ir_build_dominators_tree_iterative(ctx: *mut ir_ctx) -> c_int {
                 changed = true;
             }
             b += 1;
-            bb = bb.add(1);
+            bb = bb.wrapping_add(1);
         }
         if !changed {
             break;
@@ -1112,38 +1112,38 @@ unsafe fn ir_build_dominators_tree_iterative(ctx: *mut ir_ctx) -> c_int {
     }
 
     /* Build dominators tree */
-    (*blocks.add(1)).dom_parent = 0;
-    (*blocks.add(1)).dom_depth = 0;
+    (*blocks.wrapping_add(1)).dom_parent = 0;
+    (*blocks.wrapping_add(1)).dom_depth = 0;
     let mut b: u32 = 2;
-    let mut bb = blocks.add(2);
+    let mut bb = blocks.wrapping_add(2);
     while b <= blocks_count {
         let idom = (*bb).dom_parent;
-        let idom_bb = blocks.add(idom as usize);
+        let idom_bb = blocks.wrapping_add(idom as usize);
         (*bb).dom_depth = (*idom_bb).dom_depth + 1;
         b += 1;
-        bb = bb.add(1);
+        bb = bb.wrapping_add(1);
     }
 
     /* Construct children lists sorted by block number */
     let mut b = blocks_count;
-    let mut bb = blocks.add(b as usize);
+    let mut bb = blocks.wrapping_add(b as usize);
     while b >= 2 {
-        let idom_bb = blocks.add((*bb).dom_parent as usize);
+        let idom_bb = blocks.wrapping_add((*bb).dom_parent as usize);
         (*bb).dom_next_child = (*idom_bb).dom_child;
         (*idom_bb).dom_child = b;
         b -= 1;
-        bb = bb.sub(1);
+        bb = bb.wrapping_sub(1);
     }
 
     1
 }
 
-unsafe fn ir_dominates(blocks: *const ir_block, b1: u32, mut b2: u32) -> bool {
-    let b1_depth = (*blocks.add(b1 as usize)).dom_depth;
-    let mut bb2 = blocks.add(b2 as usize);
+unsafe fn ir_dominates(mut blocks: *const ir_block, b1: u32, mut b2: u32) -> bool {
+    let b1_depth = (*blocks.wrapping_add(b1 as usize)).dom_depth;
+    let mut bb2 = blocks.wrapping_add(b2 as usize);
     while (*bb2).dom_depth > b1_depth {
         b2 = (*bb2).dom_parent;
-        bb2 = blocks.add(b2 as usize);
+        bb2 = blocks.wrapping_add(b2 as usize);
     }
     b1 == b2
 }
@@ -1541,12 +1541,12 @@ pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
     1
 }
 
-unsafe fn _ir_skip_empty_blocks(ctx: *const ir_ctx, mut b: u32) -> u32 {
+unsafe fn _ir_skip_empty_blocks(mut ctx: *const ir_ctx, mut b: u32) -> u32 {
     loop {
-        let bb = (*ctx).cfg_blocks.add(b as usize);
+        let bb = (*ctx).cfg_blocks.wrapping_add(b as usize);
         if (*bb).flags & (IR_BB_START | IR_BB_ENTRY | IR_BB_EMPTY) == IR_BB_EMPTY {
             debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
-            b = *(*ctx).cfg_edges.add((*bb).successors as usize);
+            b = *(*ctx).cfg_edges.wrapping_add((*bb).successors as usize);
         } else {
             return b;
         }

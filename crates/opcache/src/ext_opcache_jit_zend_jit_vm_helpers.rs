@@ -173,8 +173,8 @@ pub(crate) unsafe fn eg_write_ptr(offset: usize, value: *mut c_void) {
 pub(crate) unsafe fn ex_read_ptr(execute_data: *mut zend_execute_data, offset: usize) -> *mut c_void {
     *((execute_data as *const u8).add(offset) as *const *mut c_void)
 }
-unsafe fn ex_read_u32(execute_data: *mut zend_execute_data, offset: usize) -> u32 {
-    *((execute_data as *const u8).add(offset) as *const u32)
+unsafe fn ex_read_u32(mut execute_data: *mut zend_execute_data, offset: usize) -> u32 {
+    *((execute_data as *const u8).wrapping_add(offset) as *const u32)
 }
 
 /// EX(opline) read.
@@ -225,8 +225,8 @@ pub(crate) unsafe fn gc_delref(mut p: *mut c_void) -> u32 {
 /// (GC_TYPE_INFO(ref) & (GC_INFO_MASK |
 /// (GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT))) == 0,
 /// GC_TYPE_INFO at gc.u.type_info, offset 4.
-unsafe fn gc_may_leak(p: *mut c_void) -> bool {
-    let type_info = *((p as *const u8).add(4) as *const u32);
+unsafe fn gc_may_leak(mut p: *mut c_void) -> bool {
+    let type_info = *((p as *const u8).wrapping_add(4) as *const u32);
     type_info & (GC_INFO_MASK | (GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT)) == 0
 }
 
@@ -1127,20 +1127,20 @@ pub(crate) unsafe fn vmh_ex_opline(
     *((execute_data as *const u8).add(EX_OPLINE_OFFSET) as *const *const zend_op)
 }
 unsafe fn vmh_ex_prev_execute_data(
-    execute_data: *mut zend_execute_data,
+    mut execute_data: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
-    *((execute_data as *const u8).add(EX_PREV_EXECUTE_DATA_OFFSET)
+    *((execute_data as *const u8).wrapping_add(EX_PREV_EXECUTE_DATA_OFFSET)
         as *const *mut zend_execute_data)
 }
 
 // ZEND_CALL_INFO(call) is Z_TYPE_INFO(call->This), the u32
 // at EX_THIS_TYPE_INFO_OFFSET; ZEND_ADD_CALL_FLAG ORs into
 // the same word (zend_compile.h:666-686).
-unsafe fn vmh_call_info(call: *mut zend_execute_data) -> u32 {
-    *((call as *const u8).add(EX_THIS_TYPE_INFO_OFFSET) as *const u32)
+unsafe fn vmh_call_info(mut call: *mut zend_execute_data) -> u32 {
+    *((call as *const u8).wrapping_add(EX_THIS_TYPE_INFO_OFFSET) as *const u32)
 }
-unsafe fn vmh_add_call_flag(call: *mut zend_execute_data, flag: u32) {
-    *((call as *mut u8).add(EX_THIS_TYPE_INFO_OFFSET) as *mut u32) |= flag;
+unsafe fn vmh_add_call_flag(mut call: *mut zend_execute_data, flag: u32) {
+    *((call as *mut u8).wrapping_add(EX_THIS_TYPE_INFO_OFFSET) as *mut u32) |= flag;
 }
 
 // #define TRACE_RECORD(_op, _info, _ptr)
@@ -1557,10 +1557,10 @@ extern "C" {
 // ---- part-A/B helper of the same shape).
 
 unsafe fn vmh_set_ex_opline(
-    execute_data: *mut zend_execute_data,
-    opline: *const zend_op,
+    mut execute_data: *mut zend_execute_data,
+    mut opline: *const zend_op,
 ) {
-    *((execute_data as *mut u8).add(EX_OPLINE_OFFSET)
+    *((execute_data as *mut u8).wrapping_add(EX_OPLINE_OFFSET)
         as *mut *const zend_op) = opline;
 }
 pub(crate) unsafe fn vmh_ex_call(
@@ -1570,10 +1570,10 @@ pub(crate) unsafe fn vmh_ex_call(
         as *const *mut zend_execute_data)
 }
 unsafe fn vmh_ex_return_value(
-    execute_data: *mut zend_execute_data,
+    mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
     *((execute_data as *const u8)
-        .add(EX_RETURN_VALUE_OFFSET) as *const *mut zval)
+        .wrapping_add(EX_RETURN_VALUE_OFFSET) as *const *mut zval)
 }
 // &EX(This)
 fn vmh_ex_this(
@@ -1593,10 +1593,10 @@ fn vmh_ex_var(
 }
 // EX(run_time_cache)
 unsafe fn vmh_ex_run_time_cache(
-    execute_data: *mut zend_execute_data,
+    mut execute_data: *mut zend_execute_data,
 ) -> *mut *mut c_void {
     *((execute_data as *const u8)
-        .add(EX_RUN_TIME_CACHE_OFFSET)
+        .wrapping_add(EX_RUN_TIME_CACHE_OFFSET)
         as *const *mut *mut c_void)
 }
 // EG(current_execute_data)
@@ -1612,40 +1612,40 @@ unsafe fn vmh_eg_current_execute_data(
 // ZEND_CALL_NUM_ARGS(call): call->This.u2.num_args,
 // the u32 at This+12 (EX_THIS_OFFSET+12 == 44).
 unsafe fn vmh_call_num_args(
-    call: *mut zend_execute_data,
+    mut call: *mut zend_execute_data,
 ) -> u32 {
-    *((call as *const u8).add(EX_THIS_OFFSET + 12)
+    *((call as *const u8).wrapping_add(EX_THIS_OFFSET + 12)
         as *const u32)
 }
 // func->common.prop_info / op_array->prop_info
 // (same slot, offset 80; only null-checked).
 unsafe fn vmh_func_prop_info(
-    func: *const zend_function,
+    mut func: *const zend_function,
 ) -> *mut c_void {
-    *((func as *const u8).add(FUNC_PROP_INFO_OFFSET)
+    *((func as *const u8).wrapping_add(FUNC_PROP_INFO_OFFSET)
         as *const *mut c_void)
 }
 unsafe fn vmh_op_array_prop_info(
-    op_array: *const zend_op_array,
+    mut op_array: *const zend_op_array,
 ) -> *mut c_void {
     *((op_array as *const u8)
-        .add(FUNC_PROP_INFO_OFFSET)
+        .wrapping_add(FUNC_PROP_INFO_OFFSET)
         as *const *mut c_void)
 }
 // jit_extension->op_array (offset 152) and
 // jit_extension->func_info.flags (flags@4 of
 // the zend_func_info at offset 0).
 unsafe fn vmh_trace_extension_op_array(
-    jit_extension: *const zend_jit_op_array_trace_extension,
+    mut jit_extension: *const zend_jit_op_array_trace_extension,
 ) -> *const zend_op_array {
     *((jit_extension as *const u8)
-        .add(TRACE_EXTENSION_OP_ARRAY_OFFSET)
+        .wrapping_add(TRACE_EXTENSION_OP_ARRAY_OFFSET)
         as *const *const zend_op_array)
 }
 unsafe fn vmh_func_info_flags(
-    jit_extension: *const zend_jit_op_array_trace_extension,
+    mut jit_extension: *const zend_jit_op_array_trace_extension,
 ) -> u32 {
-    *((jit_extension as *const u8).add(4) as *const u32)
+    *((jit_extension as *const u8).wrapping_add(4) as *const u32)
 }
 // ZEND_OP_TRACE_INFO(opline, offset)
 // (zend_jit_internal.h:360-361).
@@ -2332,9 +2332,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                         //   extended_value &
                         //   ~ZEND_FETCH_REF)
                         let cache_slot: *mut *mut c_void =
-                            (vmh_ex_run_time_cache(
-                                execute_data,
-                            ) as *mut u8)
+                            (vmh_ex_run_time_cache(execute_data) as *mut u8)
                                 .add(
                                     ((*opline)
                                         .extended_value
@@ -2517,9 +2515,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
             if op_array_function_name(op_array).is_null()
                 || php_zend_type_core::flags_any_set(op_array_fn_flags(op_array), ZEND_ACC_CLOSURE)
             {
-                op_array = vmh_trace_extension_op_array(
-                    jit_extension,
-                );
+                op_array = vmh_trace_extension_op_array(jit_extension);
             }
 
             if vmh_ex_prev_execute_data(execute_data)
@@ -2543,10 +2539,8 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                     break 'trace_loop;
                 }
 
-                if !vmh_op_array_prop_info(
-                    vmh_ex_func(execute_data)
-                        as *const zend_op_array,
-                )
+                if !vmh_op_array_prop_info(vmh_ex_func(execute_data)
+                        as *const zend_op_array)
                 .is_null()
                 {
                     stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_PROP_HOOK_CALL;
@@ -2617,20 +2611,14 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                         && jit_globals
                             .max_recursive_returns
                             > 0
-                        && !vmh_ex_prev_execute_data(
-                            execute_data,
-                        )
+                        && !vmh_ex_prev_execute_data(execute_data)
                         .is_null()
                         && !vmh_ex_func(
-                            vmh_ex_prev_execute_data(
-                                execute_data,
-                            ),
+                            vmh_ex_prev_execute_data(execute_data),
                         )
                         .is_null()
                         && func_type(vmh_ex_func(
-                            vmh_ex_prev_execute_data(
-                                execute_data,
-                            ),
+                            vmh_ex_prev_execute_data(execute_data),
                         )) == ZEND_USER_FUNCTION
                         && zend_jit_trace_has_recursive_ret(
                             execute_data,
@@ -2723,15 +2711,11 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                         stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LOOP_EXIT;
                         break 'trace_loop;
                     } else if php_zend_type_core::flags_any_set(start, ZEND_JIT_TRACE_START_ENTER)
-                        && !vmh_ex_prev_execute_data(
-                            execute_data,
-                        )
+                        && !vmh_ex_prev_execute_data(execute_data)
                         .is_null()
                         && vmh_ex_func(execute_data)
                             == vmh_ex_func(
-                                vmh_ex_prev_execute_data(
-                                    execute_data,
-                                ),
+                                vmh_ex_prev_execute_data(execute_data),
                             )
                         && zend_jit_trace_bad_stop_event(
                             orig_opline,
@@ -2798,9 +2782,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
         }
         if vmh_ex_call(execute_data) != prev_call {
             if !vmh_ex_call(execute_data).is_null()
-                && vmh_ex_prev_execute_data(
-                    vmh_ex_call(execute_data),
-                ) == prev_call
+                && vmh_ex_prev_execute_data(vmh_ex_call(execute_data)) == prev_call
             {
                 let mut func: *mut zend_function;
                 let mut info: u32 = 0;
@@ -2826,17 +2808,13 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                     if (php_zend_type_core::ptr_is_absent(jit_extension.is_null())
                         && php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CLOSURE))
                         || (php_zend_type_core::ptr_is_present(jit_extension.is_null())
-                            && vmh_func_info_flags(
-                                jit_extension,
-                            ) & ZEND_FUNC_JIT_ON_HOT_TRACE == 0)
+                            && vmh_func_info_flags(jit_extension) & ZEND_FUNC_JIT_ON_HOT_TRACE == 0)
                         || php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_FAKE_CLOSURE)
                     {
                         func = ::core::ptr::null_mut();
                     } else if php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CLOSURE)
                     {
-                        func = vmh_trace_extension_op_array(
-                            jit_extension,
-                        ) as *mut zend_function;
+                        func = vmh_trace_extension_op_array(jit_extension) as *mut zend_function;
                     }
                 }
 
@@ -2855,10 +2833,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                     )
                 {
                     func = ::core::ptr::null_mut();
-                    vmh_add_call_flag(
-                        vmh_ex_call(execute_data),
-                        ZEND_CALL_MEGAMORPHIC,
-                    );
+                    vmh_add_call_flag(vmh_ex_call(execute_data), ZEND_CALL_MEGAMORPHIC);
                 } else if (is_megamorphic
                     == ZEND_JIT_EXIT_METHOD_CALL
                     || is_megamorphic
@@ -2872,18 +2847,13 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                         == opline.sub(1)
                 {
                     func = ::core::ptr::null_mut();
-                    vmh_add_call_flag(
-                        vmh_ex_call(execute_data),
-                        ZEND_CALL_MEGAMORPHIC,
-                    );
+                    vmh_add_call_flag(vmh_ex_call(execute_data), ZEND_CALL_MEGAMORPHIC);
                 }
                 if php_zend_type_core::ptr_is_absent(func.is_null()) {
                     // ZEND_JIT_TRACE_NUM_ARGS_INFO(
                     //   ZEND_CALL_NUM_ARGS(
                     //     EX(call))) is count<<16.
-                    info = vmh_call_num_args(
-                        vmh_ex_call(execute_data),
-                    ) << 16;
+                    info = vmh_call_num_args(vmh_ex_call(execute_data)) << 16;
                 }
                 trace_record!(
                     'trace_loop,

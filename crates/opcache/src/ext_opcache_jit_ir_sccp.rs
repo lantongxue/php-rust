@@ -56,13 +56,13 @@ fn set_val_u64(insn: &mut ir_insn, v: u64) {
 fn ops_ptr(insn: *const ir_insn) -> *mut ir_ref {
     insn as *mut ir_ref
 }
-unsafe fn use_count(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
-    (*(*ctx).use_lists.offset(ref_ as isize)).count
+unsafe fn use_count(mut ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
+    (*(*ctx).use_lists.wrapping_offset(ref_ as isize)).count
 }
-unsafe fn use_edge(ctx: *const ir_ctx, ref_: ir_ref, j: ir_ref) -> ir_ref {
+unsafe fn use_edge(mut ctx: *const ir_ctx, ref_: ir_ref, j: ir_ref) -> ir_ref {
     *(*ctx)
         .use_edges
-        .offset(((*(*ctx).use_lists.offset(ref_ as isize)).refs + j) as isize)
+        .wrapping_offset(((*(*ctx).use_lists.wrapping_offset(ref_ as isize)).refs + j) as isize)
 }
 fn is_const_ref(ref_: ir_ref) -> bool {
     php_zend_type_core::value_is_negative(ref_)
@@ -70,15 +70,15 @@ fn is_const_ref(ref_: ir_ref) -> bool {
 fn is_foldable_op(op: u8) -> bool {
     op <= IR_LAST_FOLDABLE_OP
 }
-unsafe fn is_top(values: *const ir_sccp_val, ref_: ir_ref) -> bool {
+unsafe fn is_top(mut values: *const ir_sccp_val, ref_: ir_ref) -> bool {
     php_zend_type_core::value_is_nonnegative(ref_) && (*val_at(values, ref_)).op == IR_TOP
 }
-unsafe fn make_bottom(values: *mut ir_sccp_val, ref_: ir_ref) {
+unsafe fn make_bottom(mut values: *mut ir_sccp_val, ref_: ir_ref) {
     debug_assert!(php_zend_type_core::value_is_positive(ref_));
     set_optx(&mut *(val_at(values, ref_)), IR_BOTTOM as u32);
 }
 /// IR_IS_CONST(ref) (ir_sccp.c:27).
-unsafe fn is_const(values: *const ir_sccp_val, ref_: ir_ref) -> bool {
+unsafe fn is_const(mut values: *const ir_sccp_val, ref_: ir_ref) -> bool {
     is_const_ref(ref_) || ir_is_const_op((*val_at(values, ref_)).op)
 }
 

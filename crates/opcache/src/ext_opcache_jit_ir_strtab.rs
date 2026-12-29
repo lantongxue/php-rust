@@ -81,8 +81,8 @@ unsafe fn ir_mem_free(ptr: *mut c_void) {
 /// `((uint32_t*)data)[(int32_t)(h | strtab->mask)]`, where
 /// mask is the negated hash size, so the index is negative
 /// and addresses the table stored before `data`.
-unsafe fn slot(data: *mut c_char, h: u32, mask: u32) -> *mut u32 {
-    (data as *mut u32).offset((h | mask) as i32 as isize)
+fn slot(data: &mut c_char, h: u32, mask: u32) -> *mut u32 {
+    ((data as *mut c_char) as *mut u32).wrapping_offset((h | mask) as i32 as isize)
 }
 
 unsafe fn ir_str_hash(mut str_: *const c_char, len: usize) -> u32 {
@@ -94,7 +94,7 @@ unsafe fn ir_str_hash(mut str_: *const c_char, len: usize) -> u32 {
             .wrapping_shl(5)
             .wrapping_add(h)
             .wrapping_add(*str_ as i32 as u32);
-        str_ = str_.add(1);
+        str_ = str_.wrapping_add(1);
         i += 1;
     }
     h | 0x10000000
@@ -149,8 +149,8 @@ unsafe fn ir_strtab_resize(strtab: *mut ir_strtab) {
     p = (*strtab).data as *mut ir_strtab_bucket;
     loop {
         let h = (*p).h | (*strtab).mask;
-        (*p).next = *slot((*strtab).data as *mut c_char, h, 0);
-        *slot((*strtab).data as *mut c_char, h, 0) = pos;
+        (*p).next = *slot(&mut *((*strtab).data as *mut c_char), h, 0);
+        *slot(&mut *((*strtab).data as *mut c_char), h, 0) = pos;
         pos += ::core::mem::size_of::<ir_strtab_bucket>() as u32;
         p = p.add(1);
         i -= 1;
@@ -228,7 +228,7 @@ pub unsafe extern "C" fn ir_strtab_find(
 ) -> ir_ref {
     let h = ir_str_hash(str_, len as usize);
     let data = (*strtab).data as *const c_char;
-    let mut pos = *slot(data as *mut c_char, h, (*strtab).mask);
+    let mut pos = *slot(&mut *(data as *mut c_char), h, (*strtab).mask);
     let mut p: *mut ir_strtab_bucket;
 
     while pos != IR_INVALID_IDX {
@@ -254,7 +254,7 @@ pub unsafe extern "C" fn ir_strtab_lookup(
 ) -> ir_ref {
     let mut h = ir_str_hash(str_, len as usize);
     let mut data = (*strtab).data as *mut c_char;
-    let mut pos = *slot(data, h, (*strtab).mask);
+    let mut pos = *slot(&mut *(data), h, (*strtab).mask);
     let mut p: *mut ir_strtab_bucket;
 
     while pos != IR_INVALID_IDX {
@@ -299,8 +299,8 @@ pub unsafe extern "C" fn ir_strtab_lookup(
     (*p).len = len;
     (*p).str_ = str_;
     h |= (*strtab).mask;
-    (*p).next = *slot(data, h, 0);
-    *slot(data, h, 0) = pos;
+    (*p).next = *slot(&mut *(data), h, 0);
+    *slot(&mut *(data), h, 0) = pos;
     (*p).val = val;
     val
 }
@@ -314,7 +314,7 @@ pub unsafe extern "C" fn ir_strtab_update(
 ) -> ir_ref {
     let h = ir_str_hash(str_, len as usize);
     let data = (*strtab).data as *mut c_char;
-    let mut pos = *slot(data, h, (*strtab).mask);
+    let mut pos = *slot(&mut *(data), h, (*strtab).mask);
     let mut p: *mut ir_strtab_bucket;
 
     while pos != IR_INVALID_IDX {
