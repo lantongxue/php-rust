@@ -3,7 +3,7 @@ extern "C" {
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
 }
 pub type size_t = usize;
-pub unsafe extern "C" fn php_info_print_css() {
+pub unsafe fn php_info_print_css() {
     let mut __str: *const ::core::ffi::c_char =
         b"body {background-color: #fff; color: #222; font-family: sans-serif;}\n\0" as *const u8
             as *const ::core::ffi::c_char;

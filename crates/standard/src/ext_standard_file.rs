@@ -1155,14 +1155,14 @@ pub unsafe fn php_register_stream_context_dtor() {
         0,
     );
 }
-pub unsafe extern "C" fn zm_shutdown_file(
+pub unsafe fn zm_shutdown_file(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     file_globals_dtor(&raw mut file_globals);
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_flock_common(
+pub unsafe fn php_flock_common(
     mut stream: *mut php_stream,
     mut operation: zend_long,
     mut operation_arg_num: uint32_t,
@@ -6047,7 +6047,7 @@ pub unsafe extern "C" fn zif_ftruncate(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn php_fstat(mut stream: *mut php_stream, mut return_value: *mut zval) {
+pub unsafe fn php_fstat(mut stream: *mut php_stream, mut return_value: *mut zval) {
     let mut stat_ssb: php_stream_statbuf = _php_stream_statbuf {
         sb: stat {
             st_dev: 0,
@@ -6608,7 +6608,7 @@ pub unsafe extern "C" fn php_copy_file(
         ::core::ptr::null_mut::<php_stream_context>(),
     );
 }
-pub unsafe extern "C" fn php_copy_file_ex(
+pub unsafe fn php_copy_file_ex(
     mut src: *const ::core::ffi::c_char,
     mut dest: *const ::core::ffi::c_char,
     mut src_flags: ::core::ffi::c_int,
@@ -6620,7 +6620,7 @@ pub unsafe extern "C" fn php_copy_file_ex(
         ::core::ptr::null_mut::<php_stream_context>(),
     );
 }
-pub unsafe extern "C" fn php_copy_file_ctx(
+pub unsafe fn php_copy_file_ctx(
     mut src: *const ::core::ffi::c_char,
     mut dest: *const ::core::ffi::c_char,
     mut src_flags: ::core::ffi::c_int,
@@ -7375,7 +7375,7 @@ pub unsafe extern "C" fn zif_fputcsv(
     (*__z_5).value.lval = ret as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn php_fputcsv(
+pub unsafe fn php_fputcsv(
     mut stream: *mut php_stream,
     mut fields: *mut zval,
     mut delimiter: ::core::ffi::c_char,
@@ -7894,7 +7894,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
     (*__z_4).value.arr = __arr_4 as *mut zend_array;
     (*__z_4).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-pub unsafe extern "C" fn php_bc_fgetcsv_empty_line() -> *mut HashTable {
+pub unsafe fn php_bc_fgetcsv_empty_line() -> *mut HashTable {
     let mut values: *mut HashTable = if false {
         if 1 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
@@ -8822,7 +8822,7 @@ pub unsafe extern "C" fn zif_realpath(
 }
 pub const PHP_META_HTML401_CHARS: [::core::ffi::c_char; 5] =
     { const __S: &[u8; 5] = b"-_.:\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn php_next_meta_token(
+pub unsafe fn php_next_meta_token(
     mut md: *mut php_meta_tags_data,
 ) -> php_meta_tags_token {
     let mut ch: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

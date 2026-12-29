@@ -746,7 +746,7 @@ pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi:
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
 static mut cmd_max_len: size_t = 0;
-pub unsafe extern "C" fn zm_startup_exec(
+pub unsafe fn zm_startup_exec(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -797,7 +797,7 @@ unsafe fn handle_line(
     }
     return bufl;
 }
-pub unsafe extern "C" fn php_exec(
+pub unsafe fn php_exec(
     mut type_0: ::core::ffi::c_int,
     mut cmd: *const ::core::ffi::c_char,
     mut array: *mut zval,
@@ -1188,7 +1188,7 @@ unsafe fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
         ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
     }
 }
-pub unsafe extern "C" fn php_escape_shell_cmd(
+pub unsafe fn php_escape_shell_cmd(
     mut unescaped_cmd: *const zend_string,
 ) -> *mut zend_string {
     let mut l: size_t = (*unescaped_cmd).len;

@@ -777,7 +777,7 @@ unsafe fn php_set_default_dir(mut res: *mut zend_resource) {
     }
     dir_globals.default_dir = res;
 }
-pub unsafe extern "C" fn zm_activate_dir(
+pub unsafe fn zm_activate_dir(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

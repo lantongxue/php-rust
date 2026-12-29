@@ -627,7 +627,7 @@ static mut php_password_algos: zend_array = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-pub unsafe extern "C" fn php_password_algo_register(
+pub unsafe fn php_password_algo_register(
     mut ident: *const ::core::ffi::c_char,
     mut algo: *const php_password_algo,
 ) -> ::core::ffi::c_int {
@@ -647,7 +647,7 @@ pub unsafe extern "C" fn php_password_algo_register(
         FAILURE as ::core::ffi::c_int
     };
 }
-pub unsafe extern "C" fn php_password_algo_unregister(
+pub unsafe fn php_password_algo_unregister(
     mut ident: *const ::core::ffi::c_char,
 ) {
     zend_hash_str_del(&raw mut php_password_algos, ident, strlen(ident));
@@ -1365,17 +1365,17 @@ pub unsafe extern "C" fn zm_startup_password(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_password(
+pub unsafe fn zm_shutdown_password(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_hash_destroy(&raw mut php_password_algos);
     return SUCCESS;
 }
-pub extern "C" fn php_password_algo_default() -> *const php_password_algo {
+pub fn php_password_algo_default() -> *const php_password_algo {
     return &raw const php_password_algo_bcrypt as *const _;
 }
-pub unsafe extern "C" fn php_password_algo_find(
+pub unsafe fn php_password_algo_find(
     mut ident: *const zend_string,
 ) -> *const php_password_algo {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1409,7 +1409,7 @@ unsafe fn php_password_algo_find_zval(
     }
     return ::core::ptr::null::<php_password_algo>();
 }
-pub unsafe extern "C" fn php_password_algo_extract_ident(
+pub unsafe fn php_password_algo_extract_ident(
     mut hash: *const zend_string,
 ) -> *mut zend_string {
     let mut ident: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -1433,7 +1433,7 @@ pub unsafe extern "C" fn php_password_algo_extract_ident(
         false,
     ) as *mut zend_string;
 }
-pub unsafe extern "C" fn php_password_algo_identify_ex(
+pub unsafe fn php_password_algo_identify_ex(
     mut hash: *const zend_string,
     mut default_algo: *const php_password_algo,
 ) -> *const php_password_algo {

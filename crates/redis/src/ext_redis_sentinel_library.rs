@@ -429,7 +429,7 @@ unsafe extern "C" fn free_redis_sentinel_object(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*obj).std);
 }
-pub unsafe extern "C" fn redis_sentinel_init_object_handlers() {
+pub unsafe fn redis_sentinel_init_object_handlers() {
     memcpy(
         &raw mut redis_sentinel_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

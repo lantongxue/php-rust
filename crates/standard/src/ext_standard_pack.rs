@@ -575,15 +575,15 @@ unsafe fn php_pack(
     );
 }
 #[inline]
-extern "C" fn php_pack_reverse_int16(mut arg: uint16_t) -> uint16_t {
+fn php_pack_reverse_int16(mut arg: uint16_t) -> uint16_t {
     crate::pack_core::reverse_int16(arg)
 }
 #[inline]
-extern "C" fn php_pack_reverse_int32(mut arg: uint32_t) -> uint32_t {
+fn php_pack_reverse_int32(mut arg: uint32_t) -> uint32_t {
     crate::pack_core::reverse_int32(arg)
 }
 #[inline]
-extern "C" fn php_pack_reverse_int64(mut arg: uint64_t) -> uint64_t {
+fn php_pack_reverse_int64(mut arg: uint64_t) -> uint64_t {
     crate::pack_core::reverse_int64(arg)
 }
 unsafe extern "C" fn php_pack_copy_float(

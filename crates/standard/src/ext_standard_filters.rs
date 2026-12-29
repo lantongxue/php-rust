@@ -3763,7 +3763,7 @@ static standard_filters: php_zend_helpers::SyncStatic<[C2RustUnnamed_16; 7]> = p
         },
     ]
 });
-pub unsafe extern "C" fn zm_startup_standard_filters(
+pub unsafe fn zm_startup_standard_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3782,7 +3782,7 @@ pub unsafe extern "C" fn zm_startup_standard_filters(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_standard_filters(
+pub unsafe fn zm_shutdown_standard_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

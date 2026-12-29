@@ -416,7 +416,7 @@ pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_in
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
-pub unsafe extern "C" fn make_sha1_digest(
+pub unsafe fn make_sha1_digest(
     mut sha1str: *mut ::core::ffi::c_char,
     mut digest: *const ::core::ffi::c_uchar,
 ) {

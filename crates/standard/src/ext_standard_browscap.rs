@@ -1970,7 +1970,7 @@ pub unsafe extern "C" fn OnChangeBrowscap(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zm_startup_browscap(
+pub unsafe fn zm_startup_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1991,7 +1991,7 @@ pub unsafe extern "C" fn zm_startup_browscap(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_browscap(
+pub unsafe fn zm_deactivate_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2001,7 +2001,7 @@ pub unsafe extern "C" fn zm_deactivate_browscap(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_browscap(
+pub unsafe fn zm_shutdown_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

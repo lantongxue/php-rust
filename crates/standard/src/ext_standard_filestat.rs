@@ -732,7 +732,7 @@ pub const PHP_STREAM_META_GROUP_NAME: ::core::ffi::c_int = 4 as ::core::ffi::c_i
 pub const PHP_STREAM_META_GROUP: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const PHP_STREAM_META_ACCESS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const S_IXROOT: ::core::ffi::c_int = S_IXUSR | S_IXGRP | S_IXOTH;
-pub unsafe extern "C" fn zm_activate_filestat(
+pub unsafe fn zm_activate_filestat(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -740,7 +740,7 @@ pub unsafe extern "C" fn zm_activate_filestat(
     basic_globals.CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_filestat(
+pub unsafe fn zm_deactivate_filestat(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2067,7 +2067,7 @@ pub unsafe extern "C" fn zif_clearstatcache(
     }
     php_clear_stat_cache(clear_realpath_cache, filename, filename_len);
 }
-pub unsafe extern "C" fn php_stat(
+pub unsafe fn php_stat(
     mut filename: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut return_value: *mut zval,

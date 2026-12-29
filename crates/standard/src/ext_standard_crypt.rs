@@ -361,14 +361,14 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-pub unsafe extern "C" fn zm_startup_crypt(
+pub unsafe fn zm_startup_crypt(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_init_crypt_r();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_crypt(
+pub unsafe fn zm_shutdown_crypt(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

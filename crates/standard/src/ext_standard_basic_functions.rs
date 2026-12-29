@@ -2828,10 +2828,10 @@ unsafe fn basic_globals_dtor(mut basic_globals_p: *mut php_basic_globals) {
     zend_hash_destroy(&raw mut (*basic_globals_p).url_adapt_session_hosts_ht);
     zend_hash_destroy(&raw mut (*basic_globals_p).url_adapt_output_hosts_ht);
 }
-pub extern "C" fn php_get_nan() -> ::core::ffi::c_double {
+pub fn php_get_nan() -> ::core::ffi::c_double {
     return ::core::f32::NAN as ::core::ffi::c_double;
 }
-pub extern "C" fn php_get_inf() -> ::core::ffi::c_double {
+pub fn php_get_inf() -> ::core::ffi::c_double {
     return ::core::f32::INFINITY as ::core::ffi::c_double;
 }
 pub unsafe extern "C" fn zm_startup_basic(
@@ -5337,7 +5337,7 @@ pub unsafe extern "C" fn zif_error_log(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn _php_error_log(
+pub unsafe fn _php_error_log(
     mut opt_err: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,
     mut opt: *const ::core::ffi::c_char,
@@ -5355,7 +5355,7 @@ pub unsafe extern "C" fn _php_error_log(
         headers,
     );
 }
-pub unsafe extern "C" fn _php_error_log_ex(
+pub unsafe fn _php_error_log_ex(
     mut opt_err: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,
     mut message_len: size_t,
@@ -6724,7 +6724,7 @@ pub unsafe extern "C" fn register_user_shutdown_function(
     );
     return true;
 }
-pub unsafe extern "C" fn remove_user_shutdown_function(
+pub unsafe fn remove_user_shutdown_function(
     mut function_name: *const ::core::ffi::c_char,
     mut function_len: size_t,
 ) -> bool {
@@ -6826,7 +6826,7 @@ pub unsafe extern "C" fn append_user_shutdown_function(
     )
     .is_null();
 }
-pub unsafe extern "C" fn php_get_highlight_struct(
+pub unsafe fn php_get_highlight_struct(
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
 ) {
     (*syntax_highlighter_ini).highlight_comment = zend_ini_string_ex(

@@ -747,7 +747,7 @@ unsafe fn php_url_encode_scalar(
 unsafe fn php_url_check_stack_limit() -> bool {
     return zend_call_stack_overflowed(executor_globals.stack_limit);
 }
-pub unsafe extern "C" fn php_url_encode_hash_ex(
+pub unsafe fn php_url_encode_hash_ex(
     mut ht: *mut HashTable,
     mut formstr: *mut smart_str,
     mut num_prefix: *const ::core::ffi::c_char,

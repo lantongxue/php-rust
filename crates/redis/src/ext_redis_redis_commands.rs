@@ -8442,7 +8442,7 @@ pub unsafe extern "C" fn redis_key_str_arr_cmd(
         false,
     );
 }
-pub unsafe extern "C" fn gen_vararg_cmd(
+pub unsafe fn gen_vararg_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
@@ -11999,7 +11999,7 @@ pub unsafe extern "C" fn redis_increx_cmd(
     }
     return cmd;
 }
-pub unsafe extern "C" fn redis_bless_op(
+pub unsafe fn redis_bless_op(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) -> *mut zend_string {
@@ -12074,7 +12074,7 @@ pub unsafe extern "C" fn redis_bless_op(
     }
     return op;
 }
-pub unsafe extern "C" fn redis_bless_parse(
+pub unsafe fn redis_bless_parse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut cluster: zend_bool,
@@ -14354,7 +14354,7 @@ pub unsafe extern "C" fn redis_slowlog_cmd(
     }
     return cmd;
 }
-pub unsafe extern "C" fn redis_get_restore_options(
+pub unsafe fn redis_get_restore_options(
     mut dst: *mut redisRestoreOptions,
     mut ht: *mut HashTable,
 ) {
@@ -20591,7 +20591,7 @@ pub unsafe extern "C" fn redis_geodist_cmd(
     }
     return cmd;
 }
-pub unsafe extern "C" fn get_georadius_store_type(
+pub unsafe fn get_georadius_store_type(
     mut key: *const zend_string,
 ) -> geoStoreType {
     if (*key).len
@@ -21030,7 +21030,7 @@ unsafe fn get_georadius_opts(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn append_georadius_opts(
+pub unsafe fn append_georadius_opts(
     mut cmd: *mut RedisCmd,
     mut opt: *const geoOptions,
 ) -> zend_bool {
@@ -22964,7 +22964,7 @@ pub unsafe extern "C" fn redis_hgetex_cmd(
     );
     return cmd;
 }
-pub unsafe extern "C" fn get_hsetex_expiry_options(
+pub unsafe fn get_hsetex_expiry_options(
     mut dst: *mut redisHSetExOptions,
     mut src: *mut HashTable,
 ) {

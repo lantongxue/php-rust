@@ -812,7 +812,7 @@ pub unsafe extern "C" fn zif_floor(
         }
     };
 }
-pub unsafe extern "C" fn php_math_round_mode_from_enum(
+pub unsafe fn php_math_round_mode_from_enum(
     mut mode: *mut zend_object,
 ) -> ::core::ffi::c_int {
     let mut case_name: *mut zval = zend_enum_fetch_case_name(&mut *(mode));
@@ -3826,7 +3826,7 @@ pub unsafe extern "C" fn zif_base_convert(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn _php_math_number_format(
+pub unsafe fn _php_math_number_format(
     mut d: ::core::ffi::c_double,
     mut dec: ::core::ffi::c_int,
     mut dec_point: ::core::ffi::c_char,
@@ -4831,7 +4831,7 @@ pub const PHP_ROUND_FLOOR: ::core::ffi::c_int = 6;
 pub const PHP_ROUND_TOWARD_ZERO: ::core::ffi::c_int = 7;
 pub const PHP_ROUND_AWAY_FROM_ZERO: ::core::ffi::c_int = 8;
 #[inline(always)]
-extern "C" fn zend_ulong_nlz(mut num: zend_ulong) -> ::core::ffi::c_int {
+fn zend_ulong_nlz(mut num: zend_ulong) -> ::core::ffi::c_int {
     return num.leading_zeros() as i32;
 }
 use php_zend_helpers::zend_enum_fetch_case_name;

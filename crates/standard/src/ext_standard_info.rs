@@ -884,13 +884,13 @@ unsafe fn php_print_gpcse_array(
     }
     zend_string_efree(key as *mut zend_string);
 }
-pub unsafe extern "C" fn php_info_print_style() {
+pub unsafe fn php_info_print_style() {
     php_info_printf(b"<style type=\"text/css\">\n\0" as *const u8 as *const ::core::ffi::c_char);
     php_info_print_css();
     php_info_printf(b"</style>\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
 #[inline]
-extern "C" fn php_is_valid_uname_mode(mut mode: ::core::ffi::c_char) -> bool {
+fn php_is_valid_uname_mode(mut mode: ::core::ffi::c_char) -> bool {
     return mode as ::core::ffi::c_int == 'a' as i32
         || mode as ::core::ffi::c_int == 'm' as i32
         || mode as ::core::ffi::c_int == 'n' as i32
@@ -898,7 +898,7 @@ extern "C" fn php_is_valid_uname_mode(mut mode: ::core::ffi::c_char) -> bool {
         || mode as ::core::ffi::c_int == 's' as i32
         || mode as ::core::ffi::c_int == 'v' as i32;
 }
-pub unsafe extern "C" fn php_get_uname(mut mode: ::core::ffi::c_char) -> *mut zend_string {
+pub unsafe fn php_get_uname(mut mode: ::core::ffi::c_char) -> *mut zend_string {
     let mut php_uname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut buf: utsname = utsname {
         sysname: [0; 65],
@@ -934,7 +934,7 @@ pub unsafe extern "C" fn php_get_uname(mut mode: ::core::ffi::c_char) -> *mut ze
     return zend_string_init(php_uname, strlen(php_uname), false)
         as *mut zend_string;
 }
-pub unsafe extern "C" fn php_print_info_htmlhead() {
+pub unsafe fn php_print_info_htmlhead() {
     php_info_print(
         b"<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"DTD/xhtml1-transitional.dtd\">\n\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -962,7 +962,7 @@ unsafe extern "C" fn module_name_cmp(mut f: *mut Bucket, mut s: *mut Bucket) -> 
         (*((*s).val.value.ptr as *mut zend_module_entry)).name,
     );
 }
-pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
+pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
     let mut env: *mut *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     let mut tmp1: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1661,7 +1661,7 @@ pub unsafe extern "C" fn php_info_print_table_end() {
         php_info_print(b"</table>\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }
-pub unsafe extern "C" fn php_info_print_box_start(mut flag: ::core::ffi::c_int) {
+pub unsafe fn php_info_print_box_start(mut flag: ::core::ffi::c_int) {
     php_info_print_table_start();
     if php_zend_type_core::value_is_nonzero(flag) {
         if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
@@ -1673,13 +1673,13 @@ pub unsafe extern "C" fn php_info_print_box_start(mut flag: ::core::ffi::c_int) 
         php_info_print(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
     };
 }
-pub unsafe extern "C" fn php_info_print_box_end() {
+pub unsafe fn php_info_print_box_end() {
     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
         php_info_print(b"</td></tr>\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn php_info_print_hr() {
+pub unsafe fn php_info_print_hr() {
     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
         php_info_print(b"<hr />\n\0" as *const u8 as *const ::core::ffi::c_char);
     } else {
@@ -1689,7 +1689,7 @@ pub unsafe extern "C" fn php_info_print_hr() {
         );
     };
 }
-pub unsafe extern "C" fn php_info_print_table_colspan_header(
+pub unsafe fn php_info_print_table_colspan_header(
     mut num_cols: ::core::ffi::c_int,
     mut header: *const ::core::ffi::c_char,
 ) {

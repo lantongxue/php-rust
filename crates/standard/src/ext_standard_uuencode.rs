@@ -356,7 +356,7 @@ use php_zend_helpers::zend_string_truncate;
 
 use php_zend_helpers::zend_string_efree;
 
-pub unsafe extern "C" fn php_uuencode(
+pub unsafe fn php_uuencode(
     src: *const ::core::ffi::c_char,
     src_len: size_t,
 ) -> *mut zend_string {
@@ -376,7 +376,7 @@ pub unsafe extern "C" fn php_uuencode(
     let written = php_uuencode::encode(input, output);
     zend_string_truncate(dest, written, false)
 }
-pub unsafe extern "C" fn php_uudecode(
+pub unsafe fn php_uudecode(
     src: *const ::core::ffi::c_char,
     src_len: size_t,
 ) -> *mut zend_string {

@@ -851,7 +851,7 @@ unsafe fn php_assert_init_globals(mut assert_globals_p: *mut zend_assert_globals
     (*assert_globals_p).callback.u1.type_info = IS_UNDEF as uint32_t;
     (*assert_globals_p).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe extern "C" fn zm_startup_assert(
+pub unsafe fn zm_startup_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -863,7 +863,7 @@ pub unsafe extern "C" fn zm_startup_assert(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_assert(
+pub unsafe fn zm_shutdown_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -877,7 +877,7 @@ pub unsafe extern "C" fn zm_shutdown_assert(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_assert(
+pub unsafe fn zm_deactivate_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -887,7 +887,7 @@ pub unsafe extern "C" fn zm_deactivate_assert(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_assert(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_assert(mut zend_module: *mut zend_module_entry) {
     display_ini_entries(zend_module);
 }
 pub unsafe extern "C" fn zif_assert(

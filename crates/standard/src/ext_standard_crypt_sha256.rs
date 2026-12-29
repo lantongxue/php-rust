@@ -108,7 +108,7 @@ pub unsafe extern "C" fn php_sha256_crypt_r(
         _ => ::core::ptr::null_mut(),
     }
 }
-pub unsafe extern "C" fn php_sha256_crypt(
+pub unsafe fn php_sha256_crypt(
     mut key: *const ::core::ffi::c_char,
     mut salt: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {

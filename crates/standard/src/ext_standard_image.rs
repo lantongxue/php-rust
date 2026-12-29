@@ -2291,7 +2291,7 @@ unsafe fn php_handle_avif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     }
     return result;
 }
-pub unsafe extern "C" fn php_is_image_avif(mut stream: *mut php_stream) -> bool {
+pub unsafe fn php_is_image_avif(mut stream: *mut php_stream) -> bool {
     let mut avif_stream: php_avif_stream = php_avif_stream {
         stream: ::core::ptr::null_mut::<php_stream>(),
         buffer: [0; 64],
@@ -2307,7 +2307,7 @@ pub unsafe extern "C" fn php_is_image_avif(mut stream: *mut php_stream) -> bool 
     ) as ::core::ffi::c_uint
         == kAvifInfoOk as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
-pub unsafe extern "C" fn php_image_type_to_mime_type(
+pub unsafe fn php_image_type_to_mime_type(
     mut image_type: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     if let Some(mime) = crate::image_core::image_type_mime(image_type) {
@@ -2531,7 +2531,7 @@ pub unsafe extern "C" fn zif_image_type_to_extension(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn php_getimagetype(
+pub unsafe fn php_getimagetype(
     mut stream: *mut php_stream,
     mut input: *const ::core::ffi::c_char,
     mut filetype: *mut ::core::ffi::c_char,
@@ -3163,7 +3163,7 @@ pub unsafe extern "C" fn zif_getimagesizefromstring(
 ) {
     php_getimagesize_from_any(execute_data, return_value, FROM_DATA);
 }
-pub unsafe extern "C" fn zm_startup_image(
+pub unsafe fn zm_startup_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3175,14 +3175,14 @@ pub unsafe extern "C" fn zm_startup_image(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_image(
+pub unsafe fn zm_shutdown_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_hash_destroy(&raw mut php_image_handlers);
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_image_register_handler(
+pub unsafe fn php_image_register_handler(
     mut handler: *const php_image_handler,
 ) -> ::core::ffi::c_int {
     zend_hash_index_add_ptr(
@@ -3208,7 +3208,7 @@ pub unsafe extern "C" fn php_image_register_handler(
     php_image_handler_next_id = php_image_handler_next_id + 1;
     return fresh1;
 }
-pub unsafe extern "C" fn php_image_unregister_handler(
+pub unsafe fn php_image_unregister_handler(
     mut image_type: ::core::ffi::c_int,
 ) -> zend_result {
     return zend_hash_index_del(&raw mut php_image_handlers, image_type as zend_ulong);

@@ -533,7 +533,7 @@ use php_zend_helpers::phpredis_zval_object;
 pub static mut redis_sentinel_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-pub unsafe extern "C" fn zm_startup_redis_sentinel(
+pub unsafe fn zm_startup_redis_sentinel(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

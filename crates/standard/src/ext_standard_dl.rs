@@ -735,7 +735,7 @@ pub unsafe extern "C" fn php_load_extension(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_dl(
+pub unsafe fn php_dl(
     mut file: *const ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_int,
     mut return_value: *mut zval,
@@ -747,7 +747,7 @@ pub unsafe extern "C" fn php_dl(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
     };
 }
-pub unsafe extern "C" fn zm_info_dl(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_dl(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Dynamic Library Support\0" as *const u8 as *const ::core::ffi::c_char,

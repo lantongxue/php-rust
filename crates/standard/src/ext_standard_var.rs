@@ -2562,7 +2562,7 @@ pub unsafe extern "C" fn php_var_export_ex(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_var_export(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
+pub unsafe fn php_var_export(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -4156,7 +4156,7 @@ pub unsafe extern "C" fn zif_serialize(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn php_unserialize_with_options(
+pub unsafe fn php_unserialize_with_options(
     mut return_value: *mut zval,
     mut buf: *const ::core::ffi::c_char,
     buf_len: size_t,

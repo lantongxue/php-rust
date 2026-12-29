@@ -1223,7 +1223,7 @@ unsafe extern "C" fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
     zend_string_release_ex((*proc_0).command as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
     _efree(proc_0 as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zm_startup_proc_open(
+pub unsafe fn zm_startup_proc_open(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

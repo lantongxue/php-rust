@@ -420,13 +420,13 @@ pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_in
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
-pub unsafe extern "C" fn make_digest(
+pub unsafe fn make_digest(
     mut md5str: *mut ::core::ffi::c_char,
     mut digest: *const ::core::ffi::c_uchar,
 ) {
     make_digest_ex(md5str, digest, 16 as size_t);
 }
-pub unsafe extern "C" fn make_digest_ex(
+pub unsafe fn make_digest_ex(
     mut md5str: *mut ::core::ffi::c_char,
     mut digest: *const ::core::ffi::c_uchar,
     mut len: size_t,

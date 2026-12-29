@@ -900,7 +900,7 @@ unsafe fn redis_pool_add(
     (*pool).head = rpm;
     (*pool).totalWeight += weight;
 }
-pub unsafe extern "C" fn redis_pool_free(mut pool: *mut redis_pool) {
+pub unsafe fn redis_pool_free(mut pool: *mut redis_pool) {
     let mut rpm: *mut redis_pool_member = ::core::ptr::null_mut::<redis_pool_member>();
     let mut next: *mut redis_pool_member = ::core::ptr::null_mut::<redis_pool_member>();
     if php_zend_type_core::ptr_is_absent(pool.is_null()) {
@@ -1099,7 +1099,7 @@ unsafe fn weighted_seed(mut key: *mut zend_string) -> ::core::ffi::c_uint {
     );
     return u.pos;
 }
-pub unsafe extern "C" fn redis_pool_get_sock(
+pub unsafe fn redis_pool_get_sock(
     mut pool: *mut redis_pool,
     mut key: *mut zend_string,
 ) -> *mut redis_pool_member {

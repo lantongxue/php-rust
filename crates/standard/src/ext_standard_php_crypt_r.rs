@@ -199,9 +199,9 @@ pub type zend_object_clone_obj_t = php_zend_layout::NominalObjectCloneObj;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
-pub extern "C" fn php_init_crypt_r() {}
-pub extern "C" fn php_shutdown_crypt_r() {}
-pub unsafe extern "C" fn _crypt_extended_init_r() {
+pub fn php_init_crypt_r() {}
+pub fn php_shutdown_crypt_r() {}
+pub unsafe fn _crypt_extended_init_r() {
     static mut initialized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut current_block_2: u64;
     if php_zend_type_core::value_is_zero(initialized) {
@@ -241,7 +241,7 @@ unsafe fn to64(
         v >>= 6 as ::core::ffi::c_int;
     };
 }
-pub unsafe extern "C" fn php_md5_crypt_r(
+pub unsafe fn php_md5_crypt_r(
     mut pw: *const ::core::ffi::c_char,
     mut salt: *const ::core::ffi::c_char,
     mut out: *mut ::core::ffi::c_char,

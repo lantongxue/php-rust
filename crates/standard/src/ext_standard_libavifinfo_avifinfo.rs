@@ -125,7 +125,7 @@ pub struct AvifInfoInternalTile {
 pub const UINT8_MAX: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
 pub const AVIFINFO_MAX_NUM_READ_BYTES: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-extern "C" fn AvifInfoInternalConvertStatus(
+fn AvifInfoInternalConvertStatus(
     mut s: AvifInfoInternalStatus,
 ) -> AvifInfoStatus {
     return (if s as ::core::ffi::c_uint == kFound as ::core::ffi::c_int as ::core::ffi::c_uint {
@@ -1568,7 +1568,7 @@ unsafe extern "C" fn AvifInfoInternalForwardSkip(
     (*forward).data = (*forward).data.offset(num_bytes as isize);
     (*forward).data_size = (*forward).data_size.wrapping_sub(num_bytes);
 }
-pub unsafe extern "C" fn AvifInfoIdentify(
+pub unsafe fn AvifInfoIdentify(
     mut data: *const uint8_t,
     mut data_size: size_t,
 ) -> AvifInfoStatus {
@@ -1594,7 +1594,7 @@ pub unsafe extern "C" fn AvifInfoIdentify(
         ),
     );
 }
-pub unsafe extern "C" fn AvifInfoGetFeatures(
+pub unsafe fn AvifInfoGetFeatures(
     mut data: *const uint8_t,
     mut data_size: size_t,
     mut features: *mut AvifInfoFeatures,
@@ -1633,7 +1633,7 @@ pub unsafe extern "C" fn AvifInfoGetFeatures(
         features,
     );
 }
-pub unsafe extern "C" fn AvifInfoIdentifyStream(
+pub unsafe fn AvifInfoIdentifyStream(
     mut stream: *mut ::core::ffi::c_void,
     mut read: read_stream_t,
     mut skip: skip_stream_t,

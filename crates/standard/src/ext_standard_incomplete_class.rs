@@ -459,7 +459,7 @@ pub unsafe extern "C" fn php_register_incomplete_class_handlers() {
     )
        ;
 }
-pub unsafe extern "C" fn php_lookup_class_name(mut object: *mut zend_object) -> *mut zend_string {
+pub unsafe fn php_lookup_class_name(mut object: *mut zend_object) -> *mut zend_string {
     if php_zend_type_core::ptr_is_present((*object).properties.is_null()) {
         let mut val: *mut zval = zend_hash_str_find(
             (*object).properties,
@@ -473,7 +473,7 @@ pub unsafe extern "C" fn php_lookup_class_name(mut object: *mut zend_object) -> 
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-pub unsafe extern "C" fn php_store_class_name(mut object: *mut zval, mut name: *mut zend_string) {
+pub unsafe fn php_store_class_name(mut object: *mut zval, mut name: *mut zend_string) {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

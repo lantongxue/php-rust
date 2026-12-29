@@ -3394,7 +3394,7 @@ unsafe fn xx_mainloop(
     }
     (*(*ctx).buf.s).len = rest;
 }
-pub unsafe extern "C" fn php_url_scanner_adapt_single_url(
+pub unsafe fn php_url_scanner_adapt_single_url(
     mut url: *const ::core::ffi::c_char,
     mut urllen: size_t,
     mut name: *const ::core::ffi::c_char,
@@ -3755,7 +3755,7 @@ unsafe fn php_url_scanner_add_var_impl(
         );
     }
 }
-pub unsafe extern "C" fn php_url_scanner_add_session_var(
+pub unsafe fn php_url_scanner_add_session_var(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut value: *const ::core::ffi::c_char,
@@ -3791,7 +3791,7 @@ unsafe fn php_url_scanner_reset_vars_impl(mut is_session: bool) {
         (*(*url_state).url_app.s).len = 0 as size_t;
     }
 }
-pub unsafe extern "C" fn php_url_scanner_reset_session_vars() -> zend_result {
+pub unsafe fn php_url_scanner_reset_session_vars() -> zend_result {
     php_url_scanner_reset_vars_impl(php_zend_type_core::value_is_nonzero(true_0));
     return SUCCESS;
 }
@@ -3999,13 +3999,13 @@ unsafe fn php_url_scanner_reset_var_impl(
     smart_str_free(&raw mut hname);
     return ret as zend_result;
 }
-pub unsafe extern "C" fn php_url_scanner_reset_session_var(
+pub unsafe fn php_url_scanner_reset_session_var(
     mut name: *mut zend_string,
     mut encode: ::core::ffi::c_int,
 ) -> zend_result {
     return php_url_scanner_reset_var_impl(name, encode, php_zend_type_core::value_is_nonzero(true_0));
 }
-pub unsafe extern "C" fn php_url_scanner_reset_var(
+pub unsafe fn php_url_scanner_reset_var(
     mut name: *mut zend_string,
     mut encode: ::core::ffi::c_int,
 ) -> zend_result {
@@ -4022,7 +4022,7 @@ pub unsafe extern "C" fn zm_startup_url_scanner_ex(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_url_scanner_ex(
+pub unsafe fn zm_shutdown_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -4041,7 +4041,7 @@ pub unsafe extern "C" fn zm_activate_url_scanner_ex(
     basic_globals.url_adapt_output_ex.attr_type = 0 as ::core::ffi::c_int;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_url_scanner_ex(
+pub unsafe fn zm_deactivate_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

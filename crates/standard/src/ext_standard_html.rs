@@ -1137,7 +1137,7 @@ unsafe extern "C" fn get_next_char(
     *cursor = pos;
     return this_char;
 }
-pub unsafe extern "C" fn php_next_utf8_char(
+pub unsafe fn php_next_utf8_char(
     mut str: *const ::core::ffi::c_uchar,
     mut str_len: size_t,
     mut cursor: *mut size_t,
@@ -1403,7 +1403,7 @@ unsafe fn map_to_unicode(
         .uni_cp[(code & 0x3f as ::core::ffi::c_uint) as usize] as ::core::ffi::c_uint;
 }
 #[inline]
-extern "C" fn unicode_cp_is_allowed(
+fn unicode_cp_is_allowed(
     mut uni_cp: ::core::ffi::c_uint,
     mut document_type: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1447,7 +1447,7 @@ extern "C" fn unicode_cp_is_allowed(
     };
 }
 #[inline]
-extern "C" fn numeric_entity_is_allowed(
+fn numeric_entity_is_allowed(
     mut uni_cp: ::core::ffi::c_uint,
     mut document_type: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1833,7 +1833,7 @@ unsafe fn traverse_for_entities(
     (*output).len = output_ptr.offset_from(&raw mut (*output).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t;
 }
-extern "C" fn unescape_inverse_map(
+fn unescape_inverse_map(
     mut all: ::core::ffi::c_int,
     mut flags: ::core::ffi::c_int,
 ) -> *const entity_ht {
@@ -1851,7 +1851,7 @@ extern "C" fn unescape_inverse_map(
         }
     };
 }
-extern "C" fn determine_entity_table(
+fn determine_entity_table(
     mut all: ::core::ffi::c_int,
     mut doctype: ::core::ffi::c_int,
 ) -> entity_table_opt {
@@ -1874,7 +1874,7 @@ extern "C" fn determine_entity_table(
     }
     return retval;
 }
-pub unsafe extern "C" fn php_unescape_html_entities(
+pub unsafe fn php_unescape_html_entities(
     mut str: *mut zend_string,
     mut all: ::core::ffi::c_int,
     mut flags: ::core::ffi::c_int,
@@ -1910,7 +1910,7 @@ pub unsafe extern "C" fn php_unescape_html_entities(
     traverse_for_entities(str, ret, all, flags, inverse_map, charset);
     return ret;
 }
-pub unsafe extern "C" fn php_escape_html_entities(
+pub unsafe fn php_escape_html_entities(
     mut old: *const ::core::ffi::c_uchar,
     mut oldlen: size_t,
     mut all: ::core::ffi::c_int,

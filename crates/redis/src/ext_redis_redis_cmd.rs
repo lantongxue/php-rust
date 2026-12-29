@@ -742,7 +742,7 @@ pub unsafe extern "C" fn redis_cmd_reset(
     );
     redis_cmd_cat_str(cmd, kw, kwlen);
 }
-pub unsafe extern "C" fn redis_cmd_free_ctx(mut cmd: *mut RedisCmd) {
+pub unsafe fn redis_cmd_free_ctx(mut cmd: *mut RedisCmd) {
     redis_cmd_ctx_free((*cmd).ctx);
     memset(
         &raw mut (*cmd).ctx as *mut ::core::ffi::c_void,
@@ -1060,7 +1060,7 @@ pub unsafe extern "C" fn redis_cmd_cat_long(
         .offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
     redis_cmd_cat_str(cmd, res, len as size_t);
 }
-pub unsafe extern "C" fn redis_cmd_cat_ulong(
+pub unsafe fn redis_cmd_cat_ulong(
     mut cmd: *mut RedisCmd,
     mut lval: zend_ulong,
 ) {
@@ -1290,7 +1290,7 @@ pub unsafe extern "C" fn redis_cmd_randslot(mut cmd: *mut RedisCmd) {
         (*cmd).slot = (rand() % REDIS_CLUSTER_MOD) as ::core::ffi::c_short;
     }
 }
-pub unsafe extern "C" fn resp_str_cat_str(
+pub unsafe fn resp_str_cat_str(
     mut s: *mut smart_str,
     mut str: *const ::core::ffi::c_char,
     mut len: zend_ulong,
@@ -1313,7 +1313,7 @@ pub unsafe extern "C" fn resp_str_cat_str(
         false,
     );
 }
-pub unsafe extern "C" fn resp_str_cat_cmd(
+pub unsafe fn resp_str_cat_cmd(
     mut s: *mut smart_str,
     mut argc: zend_ulong,
     mut kw: *const ::core::ffi::c_char,
@@ -1330,7 +1330,7 @@ pub unsafe extern "C" fn resp_str_cat_cmd(
     );
     resp_str_cat_str(s, kw, len as zend_ulong);
 }
-pub unsafe extern "C" fn resp_str_cat_zstr(
+pub unsafe fn resp_str_cat_zstr(
     mut s: *mut smart_str,
     mut str: *mut zend_string,
 ) {

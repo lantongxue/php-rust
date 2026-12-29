@@ -845,7 +845,7 @@ pub unsafe extern "C" fn zm_startup_user_filters(
     register_user_filters_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_user_filters(
+pub unsafe fn zm_deactivate_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

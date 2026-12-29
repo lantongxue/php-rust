@@ -668,7 +668,7 @@ pub unsafe extern "C" fn zm_startup_base64_intrin(
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
-extern "C" fn php_base64_encode_avx2_reshuffle(mut in_0: __m256i) -> __m256i {
+fn php_base64_encode_avx2_reshuffle(mut in_0: __m256i) -> __m256i {
     let mut t0: __m256i = _mm256_setzero_si256();
     let mut t1: __m256i = _mm256_setzero_si256();
     let mut t2: __m256i = _mm256_setzero_si256();
@@ -718,7 +718,7 @@ extern "C" fn php_base64_encode_avx2_reshuffle(mut in_0: __m256i) -> __m256i {
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
-extern "C" fn php_base64_encode_avx2_translate(mut in_0: __m256i) -> __m256i {
+fn php_base64_encode_avx2_translate(mut in_0: __m256i) -> __m256i {
     let mut lut: __m256i = _mm256_setzero_si256();
     let mut indices: __m256i = _mm256_setzero_si256();
     let mut mask: __m256i = _mm256_setzero_si256();
@@ -763,7 +763,7 @@ extern "C" fn php_base64_encode_avx2_translate(mut in_0: __m256i) -> __m256i {
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
-extern "C" fn php_base64_encode_ssse3_reshuffle(mut in_0: __m128i) -> __m128i {
+fn php_base64_encode_ssse3_reshuffle(mut in_0: __m128i) -> __m128i {
     let mut t0: __m128i = _mm_setzero_si128();
     let mut t1: __m128i = _mm_setzero_si128();
     let mut t2: __m128i = _mm_setzero_si128();
@@ -797,7 +797,7 @@ extern "C" fn php_base64_encode_ssse3_reshuffle(mut in_0: __m128i) -> __m128i {
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
-extern "C" fn php_base64_encode_ssse3_translate(mut in_0: __m128i) -> __m128i {
+fn php_base64_encode_ssse3_translate(mut in_0: __m128i) -> __m128i {
     let mut mask: __m128i = _mm_setzero_si128();
     let mut indices: __m128i = _mm_setzero_si128();
     let mut lut: __m128i = _mm_setr_epi8(
@@ -929,7 +929,7 @@ pub unsafe extern "C" fn php_base64_encode_ssse3(
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
-extern "C" fn php_base64_decode_avx2_reshuffle(mut in_0: __m256i) -> __m256i {
+fn php_base64_decode_avx2_reshuffle(mut in_0: __m256i) -> __m256i {
     let mut merge_ab_and_bc: __m256i = _mm256_setzero_si256();
     let mut out: __m256i = _mm256_setzero_si256();
     merge_ab_and_bc = _mm256_maddubs_epi16(
@@ -993,7 +993,7 @@ extern "C" fn php_base64_decode_avx2_reshuffle(mut in_0: __m256i) -> __m256i {
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
-extern "C" fn php_base64_decode_ssse3_reshuffle(mut in_0: __m128i) -> __m128i {
+fn php_base64_decode_ssse3_reshuffle(mut in_0: __m128i) -> __m128i {
     let mut merge_ab_and_bc: __m128i = _mm_setzero_si128();
     let mut out: __m128i = _mm_setzero_si128();
     merge_ab_and_bc = _mm_maddubs_epi16(

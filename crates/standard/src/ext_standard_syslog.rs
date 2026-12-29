@@ -320,13 +320,13 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_string;
 
-pub extern "C" fn zm_startup_syslog(
+pub fn zm_startup_syslog(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_syslog(
+pub unsafe fn zm_deactivate_syslog(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

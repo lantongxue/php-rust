@@ -362,7 +362,7 @@ use php_zend_helpers::zend_string_ftruncate;
 
 use php_zend_helpers::zend_string_truncate;
 
-pub unsafe extern "C" fn php_quot_print_decode(
+pub unsafe fn php_quot_print_decode(
     input: *const ::core::ffi::c_uchar,
     length: size_t,
     replace_us_by_ws: ::core::ffi::c_int,
@@ -391,7 +391,7 @@ pub unsafe extern "C" fn php_quot_print_decode(
 }
 
 pub const PHP_QPRINT_MAXL: ::core::ffi::c_int = 75 as ::core::ffi::c_int;
-pub unsafe extern "C" fn php_quot_print_encode(
+pub unsafe fn php_quot_print_encode(
     input: *const ::core::ffi::c_uchar,
     length: size_t,
 ) -> *mut zend_string {

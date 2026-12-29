@@ -774,7 +774,7 @@ unsafe fn php_mail_build_headers_elems(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_string {
+pub unsafe fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_string {
     let mut idx: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1714,7 +1714,7 @@ unsafe extern "C" fn php_mail_detect_multiple_crlf(
     };
     crate::mail_core::detect_multiple_crlf(bytes) as ::core::ffi::c_int
 }
-pub unsafe extern "C" fn php_mail(
+pub unsafe fn php_mail(
     mut to: *const ::core::ffi::c_char,
     mut subject: *const ::core::ffi::c_char,
     mut message: *const ::core::ffi::c_char,
@@ -2225,7 +2225,7 @@ pub unsafe extern "C" fn php_mail(
         return false;
     };
 }
-pub unsafe extern "C" fn zm_info_mail(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_mail(mut zend_module: *mut zend_module_entry) {
     let mut sendmail_path: *mut ::core::ffi::c_char = zend_ini_string_ex(
         b"sendmail_path\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"sendmail_path\0" as *const u8 as *const ::core::ffi::c_char),

@@ -486,7 +486,7 @@ pub unsafe extern "C" fn ValidateFormat(
     }
 }
 pub const STATIC_LIST_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-pub unsafe extern "C" fn php_sscanf_internal(
+pub unsafe fn php_sscanf_internal(
     mut string: *mut ::core::ffi::c_char,
     mut format: *mut ::core::ffi::c_char,
     mut argCount: ::core::ffi::c_int,

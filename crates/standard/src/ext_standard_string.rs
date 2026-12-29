@@ -1557,7 +1557,7 @@ unsafe extern "C" fn php_hex2bin(
         '\0' as i32 as ::core::ffi::c_char;
     str
 }
-pub unsafe extern "C" fn localeconv_r(mut out: *mut lconv) -> *mut lconv {
+pub unsafe fn localeconv_r(mut out: *mut lconv) -> *mut lconv {
     *out = *localeconv();
     return out as *mut lconv;
 }
@@ -2247,7 +2247,7 @@ unsafe fn php_trim_int(
         zend_string_init(trimmed.as_ptr().cast(), trimmed.len(), false)
     }
 }
-pub unsafe extern "C" fn php_trim(
+pub unsafe fn php_trim(
     mut str: *mut zend_string,
     mut what: *const ::core::ffi::c_char,
     mut what_len: size_t,
@@ -3120,7 +3120,7 @@ pub unsafe extern "C" fn zif_explode(
         );
     };
 }
-pub unsafe extern "C" fn php_implode(
+pub unsafe fn php_implode(
     mut glue: *const zend_string,
     mut pieces: *mut HashTable,
     mut return_value: *mut zval,
@@ -4344,7 +4344,7 @@ pub unsafe extern "C" fn zif_basename(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn php_dirname(
+pub unsafe fn php_dirname(
     mut path: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
@@ -4837,7 +4837,7 @@ pub unsafe extern "C" fn zif_pathinfo(
         zval_ptr_dtor(&raw mut tmp);
     };
 }
-pub unsafe extern "C" fn php_stristr(
+pub unsafe fn php_stristr(
     mut s: *const ::core::ffi::c_char,
     mut t: *const ::core::ffi::c_char,
     mut s_len: size_t,
@@ -4872,7 +4872,7 @@ unsafe fn php_strspn_strcspn_common(
         byte_span_core::prefix_len(haystack, mask, must_match)
     }
 }
-pub unsafe extern "C" fn php_strspn(
+pub unsafe fn php_strspn(
     mut haystack: *const ::core::ffi::c_char,
     mut characters: *const ::core::ffi::c_char,
     mut haystack_end: *const ::core::ffi::c_char,
@@ -4886,7 +4886,7 @@ pub unsafe extern "C" fn php_strspn(
         php_zend_type_core::value_is_nonzero(true_0),
     );
 }
-pub unsafe extern "C" fn php_strcspn(
+pub unsafe fn php_strcspn(
     mut haystack: *const ::core::ffi::c_char,
     mut characters: *const ::core::ffi::c_char,
     mut haystack_end: *const ::core::ffi::c_char,
@@ -8833,7 +8833,7 @@ unsafe fn php_byte_translation(
     }
 }
 
-pub unsafe extern "C" fn php_strtr(
+pub unsafe fn php_strtr(
     str: *mut ::core::ffi::c_char,
     len: size_t,
     str_from: *const ::core::ffi::c_char,
@@ -10957,7 +10957,7 @@ pub unsafe extern "C" fn zif_stripslashes(
 }
 
 
-pub unsafe extern "C" fn php_stripcslashes(str: *mut zend_string) {
+pub unsafe fn php_stripcslashes(str: *mut zend_string) {
     let len = (*str).len;
     // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
     let bytes = ::core::slice::from_raw_parts_mut((&raw mut (*str).val).cast::<u8>(), len + 1);
@@ -10969,7 +10969,7 @@ pub unsafe extern "C" fn php_stripcslashes(str: *mut zend_string) {
 }
 
 
-pub unsafe extern "C" fn php_addcslashes_str(
+pub unsafe fn php_addcslashes_str(
     str: *const ::core::ffi::c_char,
     len: size_t,
     what: *const ::core::ffi::c_char,
@@ -10998,7 +10998,7 @@ pub unsafe extern "C" fn php_addcslashes_str(
         new_str
     }
 }
-pub unsafe extern "C" fn php_addcslashes(
+pub unsafe fn php_addcslashes(
     mut str: *mut zend_string,
     mut what: *const ::core::ffi::c_char,
     mut wlength: size_t,
@@ -11088,7 +11088,7 @@ unsafe fn php_addslashes_impl(str: *mut zend_string) -> *mut zend_string {
 }
 
 
-pub unsafe extern "C" fn php_stripslashes(str: *mut zend_string) {
+pub unsafe fn php_stripslashes(str: *mut zend_string) {
     let original_len = (*str).len;
     // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
     let bytes =
@@ -12977,7 +12977,7 @@ pub unsafe extern "C" fn zif_parse_str(
     sapi_module.treat_data.expect("non-null function pointer")(PARSE_STRING, res, arrayArg);
 }
 pub const PHP_TAG_BUF_SIZE: ::core::ffi::c_int = 1023 as ::core::ffi::c_int;
-pub unsafe extern "C" fn php_strip_tags(
+pub unsafe fn php_strip_tags(
     mut rbuf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut allow: *const ::core::ffi::c_char,
@@ -14540,7 +14540,7 @@ pub unsafe extern "C" fn zif_str_rot13(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn php_binary_string_shuffle(
+pub unsafe fn php_binary_string_shuffle(
     mut engine: php_random_algo_with_state,
     mut str: *mut ::core::ffi::c_char,
     mut len: zend_long,

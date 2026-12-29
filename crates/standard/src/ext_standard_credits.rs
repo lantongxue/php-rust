@@ -224,7 +224,7 @@ pub const PHP_CREDITS_FULLPAGE: ::core::ffi::c_int =
 pub const PHP_CREDITS_QA: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
 pub const PHP_CREDITS_WEB: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int;
-pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
+pub unsafe fn php_print_credits(mut flag: ::core::ffi::c_int) {
     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) && php_zend_type_core::flags_any_set(flag, PHP_CREDITS_FULLPAGE) {
         php_print_info_htmlhead();
     }
