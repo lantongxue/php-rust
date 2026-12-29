@@ -2198,7 +2198,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_all(
         );
         return;
     }
-    if php_zend_type_core::value_is_zero(mode) || mode & !MYSQLI_BOTH as zend_long != 0 {
+    if !crate::mysqli_core::fetch_mode_valid(mode) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int
@@ -2724,10 +2724,7 @@ pub unsafe extern "C" fn zif_mysqli_query(
         );
         return;
     }
-    if resultmode & !MYSQLI_ASYNC as zend_long != MYSQLI_USE_RESULT as zend_long
-        && MYSQLI_STORE_RESULT as zend_long
-            != resultmode & !(MYSQLI_ASYNC | MYSQLI_STORE_RESULT_COPY_DATA) as zend_long
-    {
+    if !crate::mysqli_core::result_mode_valid(resultmode) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
                 == IS_OBJECT
@@ -3914,7 +3911,7 @@ pub unsafe extern "C" fn zif_mysqli_begin_transaction(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(flags) {
+    if !crate::mysqli_core::trans_flags_valid(flags) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int

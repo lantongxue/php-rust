@@ -3300,7 +3300,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
         );
         return;
     }
-    if fetchtype < MYSQLI_ASSOC as zend_long || fetchtype > MYSQLI_BOTH as zend_long {
+    if !crate::mysqli_core::fetch_mode_valid(fetchtype) {
         zend_argument_value_error(
             (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 2 as ::core::ffi::c_int - 1 as ::core::ffi::c_int

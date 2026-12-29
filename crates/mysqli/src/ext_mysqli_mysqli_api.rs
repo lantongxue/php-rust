@@ -6442,7 +6442,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_attr_set(
     }
     match attr {
         0 => {
-            if php_zend_type_core::value_is_nonzero(mode_in) && php_zend_type_core::value_is_not_one(mode_in) {
+            if !crate::mysqli_core::stmt_attr_mode_valid(mode_in) {
                 zend_argument_value_error(
                     (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
                         == IS_OBJECT
@@ -6460,9 +6460,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_attr_set(
             mode_p = &raw mut mode_b as *mut ::core::ffi::c_void;
         }
         1 => {
-            match mode_in {
-                0 | 1 => {}
-                _ => {
+            if !crate::mysqli_core::stmt_attr_mode_valid(mode_in) {
                     zend_argument_value_error(
                         (if zval_get_type(&raw mut (*execute_data).This)
                             as ::core::ffi::c_int == IS_OBJECT
@@ -6475,7 +6473,6 @@ pub unsafe extern "C" fn zif_mysqli_stmt_attr_set(
                             as *const u8 as *const ::core::ffi::c_char,
                     );
                     return;
-                }
             }
             mode = mode_in as ::core::ffi::c_ulong;
             mode_p = &raw mut mode as *mut ::core::ffi::c_void;
