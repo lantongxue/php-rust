@@ -83,6 +83,24 @@ pub fn write_escaped(map: &[bool; 256], value: &[u8], flags: i64, out: &mut [u8]
     p
 }
 
+/// ldap_modify_batch entry size: only the keys "attrib",
+/// "modtype" and optionally "values" may be present.
+pub fn modify_batch_entry_size_valid(size: u32) -> bool {
+    size == 2 || size == 3
+}
+
+/// ldap_modify_batch modtype values: LDAP_MODIFY_BATCH_ADD
+/// (1), REMOVE (2), REPLACE (3) and REMOVE_ALL (0x12).
+pub fn modify_batch_modtype_valid(modtype: i64) -> bool {
+    matches!(modtype, 1 | 2 | 3 | 0x12)
+}
+
+/// Whether a modtype is LDAP_MODIFY_BATCH_REMOVE_ALL,
+/// which forbids / does not require the "values" option.
+pub fn modify_batch_is_remove_all(modtype: i64) -> bool {
+    modtype == 0x12
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -110,5 +128,17 @@ mod tests {
         let map = escape_map(0, b"");
         assert_eq!(escaped_len(&map, b"ab", 0, 5), None);
         assert_eq!(escaped_len(&map, b"ab", 0, 6), Some(6));
+        assert!(!modify_batch_entry_size_valid(1));
+        assert!(modify_batch_entry_size_valid(2));
+        assert!(modify_batch_entry_size_valid(3));
+        assert!(!modify_batch_entry_size_valid(4));
+        assert!(modify_batch_modtype_valid(1));
+        assert!(modify_batch_modtype_valid(2));
+        assert!(modify_batch_modtype_valid(3));
+        assert!(modify_batch_modtype_valid(0x12));
+        assert!(!modify_batch_modtype_valid(0));
+        assert!(!modify_batch_modtype_valid(4));
+        assert!(modify_batch_is_remove_all(0x12));
+        assert!(!modify_batch_is_remove_all(2));
     }
 }

@@ -7118,7 +7118,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
             }
             let mut modification: *const HashTable = (*modification_zv).value.arr;
             let mut modification_size: uint32_t = zend_hash_num_elements(modification);
-            if modification_size != 2 as uint32_t && modification_size != 3 as uint32_t {
+            if !crate::ldap_core::modify_batch_entry_size_valid(modification_size) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"a modification entry must only contain the keys \"attrib\", \"modtype\", and \"values\"\0"
@@ -7191,11 +7191,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 return;
             }
             let mut modtype: zend_long = (*modtype_zv).value.lval;
-            if modtype != LDAP_MODIFY_BATCH_ADD as zend_long
-                && modtype != LDAP_MODIFY_BATCH_REMOVE as zend_long
-                && modtype != LDAP_MODIFY_BATCH_REPLACE as zend_long
-                && modtype != LDAP_MODIFY_BATCH_REMOVE_ALL as zend_long
-            {
+            if !crate::ldap_core::modify_batch_modtype_valid(modtype) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"the value for option \"modtype\" must be LDAP_MODIFY_BATCH_ADD, LDAP_MODIFY_BATCH_REMOVE, LDAP_MODIFY_BATCH_REPLACE, or LDAP_MODIFY_BATCH_REMOVE_ALL\0"
@@ -7203,7 +7199,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 );
                 return;
             }
-            if modtype == LDAP_MODIFY_BATCH_REMOVE_ALL as zend_long
+            if crate::ldap_core::modify_batch_is_remove_all(modtype)
                 && modification_size == 3 as uint32_t
             {
                 zend_argument_value_error(
@@ -7219,7 +7215,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 strlen(LDAP_MODIFY_BATCH_VALUES.as_ptr()),
             ) as *mut zval;
             if php_zend_type_core::ptr_is_absent(modification_values_zv.is_null()) {
-                if modtype != LDAP_MODIFY_BATCH_REMOVE_ALL as zend_long {
+                if !crate::ldap_core::modify_batch_is_remove_all(modtype) {
                     zend_argument_value_error(
                         3 as uint32_t,
                         b"a modification entry must contain the \"values\" option when the \"modtype\" option is not LDAP_MODIFY_BATCH_REMOVE_ALL\0"
