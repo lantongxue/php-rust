@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_passthru;
+use php_zend_helpers::sys::{memcmp, strlen, strstr};
 use php_c2rust_main::main_streams::_php_stream_opendir;
 use php_c2rust_main::main_streams::php_stream_context_alloc;
 use crate::ext_phar_phar::cached_phars;
@@ -30,16 +31,6 @@ extern "C" {
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

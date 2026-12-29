@@ -12,6 +12,7 @@
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
 use crate::ext_random_random::php_random_range;
+use php_zend_helpers::sys::{strlen};
 use crate::ext_random_random::random_ce_Random_RandomException;
 use crate::ext_random_random::php_random_bin2hex_le;
 use crate::ext_random_random::php_random_hex2bin_le;
@@ -22,7 +23,6 @@ pub struct _zend_fiber { _private: [u8; 0] }
 pub struct _zend_fiber_context { _private: [u8; 0] }
 
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn object_properties_load(object: *mut zend_object, properties: *mut HashTable);

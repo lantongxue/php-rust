@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{write};
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
@@ -22,11 +23,6 @@ extern "C" {
         data: *mut ::core::ffi::c_void,
         data_size: size_t,
     ) -> *mut zend_mm_heap;
-    fn write(
-        __fd: ::core::ffi::c_int,
-        __buf: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ssize_t;
     fn siglongjmp(__env: *mut __jmp_buf_tag, __val: ::core::ffi::c_int) -> !;
     static mut executor_globals: zend_executor_globals;
 }

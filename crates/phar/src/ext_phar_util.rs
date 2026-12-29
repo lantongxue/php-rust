@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp, strrchr};
 use php_c2rust_main::main_fopen_wrappers::php_resolve_path;
 use php_c2rust_main::main_streams::_php_stream_flush;
 use php_c2rust_main::main_streams::_php_stream_tell;
@@ -86,31 +87,6 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     fn time(__timer: *mut time_t) -> time_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

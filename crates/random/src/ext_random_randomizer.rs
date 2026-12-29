@@ -12,6 +12,7 @@
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
 use php_c2rust_standard::ext_standard_array::php_array_data_shuffle;
+use php_zend_helpers::sys::{memcpy, strlen};
 use php_c2rust_standard::ext_standard_array::php_array_pick_keys;
 use php_c2rust_standard::ext_standard_string::php_binary_string_shuffle;
 use crate::ext_random_engine_mt19937::php_random_algo_mt19937;
@@ -33,12 +34,6 @@ pub struct _zend_fiber { _private: [u8; 0] }
 pub struct _zend_fiber_context { _private: [u8; 0] }
 
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,

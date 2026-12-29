@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_redis_cluster_library::cluster_free_reply;
 use crate::ext_redis_cluster_library::cluster_dist_create;
 use crate::ext_redis_cluster_library::cluster_dist_free;
@@ -1126,17 +1127,6 @@ extern "C" {
         ctx: RedisCmdCtx,
     );
     fn cluster_abort_exec(c: *mut redisCluster) -> ::core::ffi::c_int;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_ini_long(
         name: *const ::core::ffi::c_char,

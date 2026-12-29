@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_crc32::php_crc32_stream_bulk_update;
+use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memmove, memset, strchr, strlen, strncasecmp, strncmp, strrchr, strstr};
 use php_c2rust_standard::ext_standard_info::php_info_print_box_start;
 use php_c2rust_standard::ext_standard_info::php_info_print_box_end;
 use php_c2rust_standard::ext_standard_string::php_stristr;
@@ -92,60 +93,11 @@ extern "C" {
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn time(__timer: *mut time_t) -> time_t;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn strtok_r(
         __s: *mut ::core::ffi::c_char,
         __delim: *const ::core::ffi::c_char,
         __save_ptr: *mut *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,

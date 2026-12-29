@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_printf;
+use php_zend_helpers::sys::{memcpy, memmove, memset, strcmp, strlen, strncmp};
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
 use crate::ext_pdo_pdo::pdo_dbstmt_ce;
 use crate::ext_pdo_pdo::pdo_row_ce;
@@ -34,31 +35,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn pdo_hash_methods(dbh: *mut pdo_dbh_object_t, kind: ::core::ffi::c_int) -> bool;
     fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_cast_object_tostring(

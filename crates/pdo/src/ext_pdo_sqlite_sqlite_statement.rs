@@ -17,7 +17,6 @@ extern "C" {
         file: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
@@ -747,6 +746,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{strlen};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

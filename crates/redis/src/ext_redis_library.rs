@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_serialize;
+use php_zend_helpers::sys::{memcmp, memcpy, strcasecmp, strchr, strlen, strstr, usleep};
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_unserialize;
 use php_c2rust_json::ext_json::php_json_encode;
 use php_c2rust_json::ext_json::php_json_decode_ex;
@@ -95,38 +96,15 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn strcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn strtok_r(
         __s: *mut ::core::ffi::c_char,
         __delim: *const ::core::ffi::c_char,
         __save_ptr: *mut *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -281,7 +259,6 @@ extern "C" {
         l: *mut zend_llist,
         pos: *mut zend_llist_position,
     ) -> *mut ::core::ffi::c_void;
-    fn usleep(__useconds: __useconds_t) -> ::core::ffi::c_int;
     fn zend_string_concat2(
         str1: *const ::core::ffi::c_char,
         str1_len: size_t,

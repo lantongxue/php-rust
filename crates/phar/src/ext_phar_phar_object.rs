@@ -1,4 +1,5 @@
 use php_c2rust_spl::ext_spl_directory::spl_ce_SplFileInfo;
+use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strcmp, strlen, strncmp, strrchr, strstr, unlink};
 use php_c2rust_spl::ext_spl_directory::spl_ce_RecursiveDirectoryIterator;
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_BadMethodCallException;
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_InvalidArgumentException;
@@ -111,40 +112,6 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     static mut basic_globals: php_basic_globals;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_spprintf(
@@ -272,7 +239,6 @@ extern "C" {
     fn _emalloc_128() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn unlink(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn zend_stream_init_filename(
         handle: *mut zend_file_handle,
         filename: *const ::core::ffi::c_char,

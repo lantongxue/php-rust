@@ -18,7 +18,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulong;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn _estrndup(
         s: *const ::core::ffi::c_char,
@@ -363,6 +362,7 @@ pub const PHPDBG_error: phpdbg_tokentype = 256;
 pub const END: phpdbg_tokentype = 0;
 pub const PHPDBG_EMPTY: phpdbg_tokentype = -2;
 use php_zend_helpers::atoi;
+use php_zend_helpers::sys::{strlen};
 #[no_mangle]
 
 pub unsafe extern "C" fn phpdbg_init_lexer(

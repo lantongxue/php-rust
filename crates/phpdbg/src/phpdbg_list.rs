@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_bp::phpdbg_resolve_pending_file_break;
+use php_zend_helpers::sys::{strlen};
 use crate::phpdbg_out::phpdbg_out_internal;
 use crate::phpdbg_utils::phpdbg_current_file;
 use crate::phpdbg_utils::phpdbg_safe_class_lookup;
@@ -28,7 +29,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
     fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,

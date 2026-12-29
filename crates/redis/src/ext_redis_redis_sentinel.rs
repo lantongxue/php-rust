@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_redis_sentinel_library::redis_sentinel_init_object_handlers;
+use php_zend_helpers::sys::{memset, strlen};
 use crate::ext_redis_sentinel_library::create_sentinel_object;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -95,12 +96,6 @@ extern "C" {
         z_tab: *mut zval,
         ctx: RedisCmdCtx,
     ) -> ::core::ffi::c_int;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,

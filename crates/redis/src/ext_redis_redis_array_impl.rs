@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_redis_library::redis_hash_str_find_type;
+use php_zend_helpers::sys::{memcpy, strchr, strcmp, strlen, strrchr};
 use crate::ext_redis_library::redis_conf_double;
 use crate::ext_redis_library::redis_conf_zend_bool;
 use crate::ext_redis_library::redis_conf_long;
@@ -46,24 +47,6 @@ extern "C" {
         __size: size_t,
         __compar: __compar_fn_t,
     );
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_ini_string(
         name: *const ::core::ffi::c_char,
         name_length: size_t,

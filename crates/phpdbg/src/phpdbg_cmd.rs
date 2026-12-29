@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_io::phpdbg_consume_stdin_line;
+use php_zend_helpers::sys::{calloc, free, memcmp, memcpy, strdup, strlen, strncasecmp};
 use crate::phpdbg_out::phpdbg_out_internal;
 use crate::phpdbg_utils::phpdbg_get_prompt;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -28,25 +29,6 @@ extern "C" {
     fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     fn phpdbg_do_ev(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     fn phpdbg_activate_err_buf(active: bool);
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,

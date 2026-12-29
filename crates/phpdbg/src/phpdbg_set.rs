@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_bp::phpdbg_enable_breakpoint;
+use php_zend_helpers::sys::{free, memcmp};
 use crate::phpdbg_bp::phpdbg_disable_breakpoint;
 use crate::phpdbg_bp::phpdbg_enable_breakpoints;
 use crate::phpdbg_bp::phpdbg_disable_breakpoints;
@@ -31,12 +32,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
     fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

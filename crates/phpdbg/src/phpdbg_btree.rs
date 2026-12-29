@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{free, memcpy};
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
@@ -9,12 +10,6 @@ pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,

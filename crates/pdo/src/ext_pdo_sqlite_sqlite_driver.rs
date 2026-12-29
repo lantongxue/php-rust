@@ -1,35 +1,16 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{free, strcmp, strlen, strncasecmp};
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 use crate::ext_pdo_sqlite_sqlite_sql_parser::pdo_sqlite_scanner;
 extern "C" {
     static sqlite_stmt_methods: pdo_stmt_methods;
     fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-
-
-
-
-
-
-
-
-
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn strncpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
         __n: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

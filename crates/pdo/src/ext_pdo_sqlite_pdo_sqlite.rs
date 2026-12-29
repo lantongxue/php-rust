@@ -1,4 +1,5 @@
 use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_function_internal;
+use php_zend_helpers::sys::{memset, strlen};
 use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_aggregate_internal;
 use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_collation_internal;
 extern "C" {
@@ -19,12 +20,6 @@ extern "C" {
     static pdo_sqlite_driver: pdo_driver_t;
     fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut pdo_dbh_ce: *mut zend_class_entry;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_throw_error(

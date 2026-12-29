@@ -1,4 +1,5 @@
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_zend_helpers::sys::{memset, strlen, strncmp};
 use crate::ext_pdo_pdo_dbh::pdo_dbh_init;
 use crate::ext_pdo_pdo_dbh::php_pdo_pdbh_dtor;
 use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_fini_error_table;
@@ -8,17 +9,6 @@ extern "C" {
 
 
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,

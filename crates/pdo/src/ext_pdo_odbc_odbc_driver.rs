@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_odbc::main_php_odbc_utils::php_odbc_connstr_is_quoted;
+use php_zend_helpers::sys::{free, strchr, strlen};
 use php_c2rust_odbc::main_php_odbc_utils::php_odbc_connstr_should_quote;
 use php_c2rust_odbc::main_php_odbc_utils::php_odbc_connstr_estimate_quote_length;
 use php_c2rust_odbc::main_php_odbc_utils::php_odbc_connstr_quote;
@@ -24,16 +25,10 @@ extern "C" {
     static mut pdo_odbc_pool_mode: zend_ulong;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     static odbc_stmt_methods: pdo_stmt_methods;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn strcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,

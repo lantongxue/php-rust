@@ -1,4 +1,5 @@
 use php_c2rust_main::main_php_ini::cfg_get_string;
+use php_zend_helpers::sys::{free, memcpy, memset, strchr, strcmp, strlen, strncmp};
 use crate::ext_pdo_pdo::pdo_dbstmt_ce;
 use crate::ext_pdo_pdo::pdo_exception_ce;
 use crate::ext_pdo_pdo::pdo_driver_hash;
@@ -33,36 +34,6 @@ extern "C" {
         namelen: ::core::ffi::c_int,
     ) -> *mut pdo_driver_t;
     static mut pdo_dbh_ce: *mut zend_class_entry;
-
-
-
-
-
-
-
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_write_property(

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_libpq_version;
+use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen};
 use crate::ext_pdo_pgsql_pgsql_driver::pgsqlCopyFromArray_internal;
 use crate::ext_pdo_pgsql_pgsql_driver::pgsqlCopyFromFile_internal;
 use crate::ext_pdo_pgsql_pgsql_driver::pgsqlCopyToFile_internal;
@@ -40,21 +41,6 @@ extern "C" {
         file: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,

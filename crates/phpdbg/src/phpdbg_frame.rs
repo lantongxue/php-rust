@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_output::php_output_activate;
+use php_zend_helpers::sys::{memset, strlen};
 use php_c2rust_main::main_output::php_output_deactivate;
 use php_c2rust_main::main_printf::php_printf;
 use crate::phpdbg_list::phpdbg_list_file;
@@ -30,12 +31,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;

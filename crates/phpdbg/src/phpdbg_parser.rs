@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{free, malloc, memcpy, strdup, strlen};
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
@@ -24,15 +25,6 @@ extern "C" {
     fn phpdbg_lex(yylval: *mut phpdbg_param_t) -> ::core::ffi::c_int;
     fn phpdbg_init_lexer(stack: *mut phpdbg_param_t, input: *mut ::core::ffi::c_char);
     static mut phpdbg_globals: zend_phpdbg_globals;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn stpcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,

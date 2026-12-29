@@ -1,10 +1,5 @@
-extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+use php_zend_helpers::sys::{memset};
+
 pub type size_t = usize;
 pub type u8_0 = ::core::ffi::c_uchar;
 pub type LZF_HSLOT = ::core::ffi::c_uint;

@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_btree::phpdbg_btree_init;
+use php_zend_helpers::sys::{close, free, malloc, memcmp, memcpy, read};
 use crate::phpdbg_btree::phpdbg_btree_find;
 use crate::phpdbg_btree::phpdbg_btree_find_closest;
 use crate::phpdbg_btree::phpdbg_btree_insert_or_update;
@@ -41,18 +42,6 @@ extern "C" {
         lower_idx: zend_ulong,
         higher_idx: zend_ulong,
     ) -> phpdbg_btree_position;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
@@ -95,12 +84,6 @@ extern "C" {
     fn _emalloc_2048() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn read(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __nbytes: size_t,
-    ) -> ssize_t;
     fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
     fn syscall(__sysno: ::core::ffi::c_long, ...) -> ::core::ffi::c_long;
     static mut zend_known_strings: *mut *mut zend_string;

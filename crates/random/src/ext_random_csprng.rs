@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_random_random::random_ce_Random_RandomException;
+use php_zend_helpers::sys::{close, read, strerror};
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -16,13 +17,6 @@ extern "C" {
         __oflag: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn read(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __nbytes: size_t,
-    ) -> ssize_t;
     fn syscall(__sysno: ::core::ffi::c_long, ...) -> ::core::ffi::c_long;
     fn __errno_location() -> *mut ::core::ffi::c_int;
     fn ap_php_snprintf(

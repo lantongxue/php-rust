@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{access, getpid, isatty, memcpy, strerror, strlen};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -10,13 +11,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn ctermid(__s: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
@@ -84,10 +78,6 @@ extern "C" {
     fn _emalloc_112() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn access(
-        __name: *const ::core::ffi::c_char,
-        __type: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn eaccess(
         __name: *const ::core::ffi::c_char,
         __type: ::core::ffi::c_int,
@@ -105,7 +95,6 @@ extern "C" {
         __name: ::core::ffi::c_int,
     ) -> ::core::ffi::c_long;
     fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
-    fn getpid() -> __pid_t;
     fn getppid() -> __pid_t;
     fn getpgrp() -> __pid_t;
     fn getpgid(__pid: __pid_t) -> __pid_t;
@@ -122,7 +111,6 @@ extern "C" {
     fn setgid(__gid: __gid_t) -> ::core::ffi::c_int;
     fn setegid(__gid: __gid_t) -> ::core::ffi::c_int;
     fn ttyname(__fd: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn getlogin() -> *mut ::core::ffi::c_char;
     fn zend_hash_real_init_packed(ht: *mut HashTable);
     fn zend_hash_str_update(

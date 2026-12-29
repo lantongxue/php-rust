@@ -1,9 +1,5 @@
+use php_zend_helpers::sys::{memcpy};
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;

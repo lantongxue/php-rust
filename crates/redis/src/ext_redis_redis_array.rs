@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_redis_library::redis_conf_double;
+use php_zend_helpers::sys::{memcpy, memset, strcasecmp, strlen};
 use crate::ext_redis_library::redis_conf_zend_bool;
 use crate::ext_redis_library::redis_conf_long;
 use crate::ext_redis_library::redis_conf_string;
@@ -52,21 +53,6 @@ extern "C" {
         key_len: ::core::ffi::c_int,
         out_pos: *mut ::core::ffi::c_int,
     ) -> *mut zval;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     fn zend_get_parameters_array_ex(
         param_count: uint32_t,
