@@ -699,12 +699,8 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
                     ) as ::core::ffi::c_int
                         != 0
                 {
-                    if zend_check_arg_send_type(
-                        (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func,
-                        (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize))
-                            .func_arg_num,
-                        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                    ) {
+                    if zend_check_arg_send_type((*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func, (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize))
+                            .func_arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                         if ((*opline).opcode as ::core::ffi::c_int == ZEND_FETCH_OBJ_FUNC_ARG
                             || (*opline).opcode as ::core::ffi::c_int == ZEND_FETCH_DIM_FUNC_ARG)
                             && (*opline).op1_type as ::core::ffi::c_int == IS_TMP_VAR
@@ -754,11 +750,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
                         as *mut optimizer_call_info,
                     (*opline).op2.num,
                 ) {
-                    if !zend_check_arg_send_type(
-                        (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func,
-                        (*opline).op2.num,
-                        ZEND_SEND_BY_REF as uint32_t,
-                    ) {
+                    if !zend_check_arg_send_type((*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func, (*opline).op2.num, ZEND_SEND_BY_REF as uint32_t) {
                         (*opline).opcode = ZEND_SEND_VAL as uint8_t;
                     }
                 }
@@ -838,17 +830,9 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
                         as *mut optimizer_call_info,
                     (*opline).op2.num,
                 ) {
-                    if zend_check_arg_send_type(
-                        (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func,
-                        (*opline).op2.num,
-                        ZEND_SEND_BY_REF as uint32_t,
-                    ) {
+                    if zend_check_arg_send_type((*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func, (*opline).op2.num, ZEND_SEND_BY_REF as uint32_t) {
                         (*opline).opcode = ZEND_SEND_VAR_NO_REF as uint8_t;
-                    } else if zend_check_arg_send_type(
-                        (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func,
-                        (*opline).op2.num,
-                        ZEND_SEND_PREFER_REF as uint32_t,
-                    ) {
+                    } else if zend_check_arg_send_type((*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func, (*opline).op2.num, ZEND_SEND_PREFER_REF as uint32_t) {
                         (*opline).opcode = ZEND_SEND_VAL as uint8_t;
                     } else {
                         (*opline).opcode = ZEND_SEND_VAR as uint8_t;
@@ -886,11 +870,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
                 ) {
                     (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func_arg_num =
                         -(1 as ::core::ffi::c_int) as uint32_t;
-                    if zend_check_arg_send_type(
-                        (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func,
-                        (*opline).op2.num,
-                        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                    ) {
+                    if zend_check_arg_send_type((*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func, (*opline).op2.num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                         (*opline).opcode = ZEND_SEND_REF as uint8_t;
                     } else {
                         (*opline).opcode = ZEND_SEND_VAR as uint8_t;

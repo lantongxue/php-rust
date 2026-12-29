@@ -1169,7 +1169,7 @@ pub unsafe extern "C" fn dom_token_list_ctor(
 }
 #[no_mangle]
 pub unsafe extern "C" fn dom_token_list_free_obj(mut object: *mut zend_object) {
-    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(object);
+    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *(object));
     zend_object_std_dtor(object);
     if php_zend_type_core::ptr_is_present((*intern).dom.ptr.is_null()) {
         let mut node: xmlNodePtr = dom_token_list_get_element(intern) as xmlNodePtr;
@@ -1293,7 +1293,7 @@ pub unsafe extern "C" fn dom_token_list_read_dimension(
         zend_illegal_container_offset((*(*object).ce).name, offset, type_0);
         return ::core::ptr::null_mut::<zval>();
     } else {
-        dom_token_list_item_read(php_dom_token_list_from_obj(object), rv, index);
+        dom_token_list_item_read(php_dom_token_list_from_obj(&mut *(object)), rv, index);
         return rv;
     };
 }
@@ -1312,9 +1312,7 @@ pub unsafe extern "C" fn dom_token_list_has_dimension(
         zend_illegal_container_offset((*(*object).ce).name, offset, BP_VAR_IS);
         return 0 as ::core::ffi::c_int;
     } else {
-        let mut token_list: *mut dom_token_list_object = php_dom_token_list_from_obj(
-            object,
-        );
+        let mut token_list: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *(object));
         if php_zend_type_core::value_is_nonzero(check_empty) {
             let mut rv: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
@@ -1476,7 +1474,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_item(
         return;
     }
     dom_token_list_item_read(
-        php_dom_token_list_from_obj((*execute_data).This.value.obj as *mut zend_object),
+        php_dom_token_list_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object)),
         return_value,
         index,
     );
@@ -1555,9 +1553,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_contains(
         }
         return;
     }
-    let mut token_list: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*execute_data).This.value.obj as *mut zend_object,
-    );
+    let mut token_list: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     dom_token_list_ensure_set_up_to_date(token_list);
     let mut token_set: *mut HashTable = &raw mut (*token_list).token_set;
     (*return_value).u1.type_info = (if zend_hash_exists(
@@ -1689,9 +1685,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_add(
     if !dom_validate_tokens_varargs(args, argc) {
         return;
     }
-    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*execute_data).This.value.obj as *mut zend_object,
-    );
+    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     dom_token_list_ensure_set_up_to_date(intern);
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     let mut i: uint32_t = 0 as uint32_t;
@@ -1768,9 +1762,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_remove(
     if !dom_validate_tokens_varargs(args, argc) {
         return;
     }
-    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*execute_data).This.value.obj as *mut zend_object,
-    );
+    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     dom_token_list_ensure_set_up_to_date(intern);
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     let mut i: uint32_t = 0 as uint32_t;
@@ -1897,9 +1889,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
     if !dom_validate_token(token) {
         return;
     }
-    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*execute_data).This.value.obj as *mut zend_object,
-    );
+    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     dom_token_list_ensure_set_up_to_date(intern);
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     let mut found_token: *mut zval = zend_hash_find(token_set, token as *mut zend_string)
@@ -2035,9 +2025,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
     if !dom_validate_token(token) || !dom_validate_token(new_token) {
         return;
     }
-    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*execute_data).This.value.obj as *mut zend_object,
-    );
+    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     dom_token_list_ensure_set_up_to_date(intern);
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     let mut found_token: *mut zval = zend_hash_find(token_set, token as *mut zend_string)
@@ -2156,9 +2144,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_count(
         zend_wrong_parameters_none_error();
         return;
     }
-    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*execute_data).This.value.obj as *mut zend_object,
-    );
+    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     dom_token_list_ensure_set_up_to_date(intern);
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = zend_hash_num_elements(&(*intern).token_set)
@@ -2183,9 +2169,7 @@ unsafe extern "C" fn dom_token_list_it_dtor(mut iter: *mut zend_object_iterator)
 }
 unsafe extern "C" fn dom_token_list_it_rewind(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut dom_token_list_it = iter as *mut dom_token_list_it;
-    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*iter).data.value.obj as *mut zend_object,
-    );
+    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
     zend_hash_internal_pointer_reset_ex(
         &raw mut (*object).token_set,
         &raw mut (*iterator).pos,
@@ -2195,9 +2179,7 @@ unsafe extern "C" fn dom_token_list_it_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
     let mut iterator: *mut dom_token_list_it = iter as *mut dom_token_list_it;
-    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*iter).data.value.obj as *mut zend_object,
-    );
+    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
     let mut token_set: *mut HashTable = &raw mut (*object).token_set;
     dom_token_list_ensure_set_up_to_date(object);
     (*iterator).pos = zend_hash_get_current_pos_ex(token_set, (*iterator).pos);
@@ -2211,9 +2193,7 @@ unsafe extern "C" fn dom_token_list_it_get_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
     let mut iterator: *mut dom_token_list_it = iter as *mut dom_token_list_it;
-    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*iter).data.value.obj as *mut zend_object,
-    );
+    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
     dom_token_list_ensure_set_up_to_date(object);
     return zend_hash_get_current_data_ex(
         &raw mut (*object).token_set,
@@ -2225,9 +2205,7 @@ unsafe extern "C" fn dom_token_list_it_get_current_key(
     mut key: *mut zval,
 ) {
     let mut iterator: *mut dom_token_list_it = iter as *mut dom_token_list_it;
-    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*iter).data.value.obj as *mut zend_object,
-    );
+    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
     dom_token_list_ensure_set_up_to_date(object);
     if php_libxml_is_cache_tag_stale(&(*object).cache_tag, &(*iterator).cache_tag)
     {
@@ -2248,9 +2226,7 @@ unsafe extern "C" fn dom_token_list_it_move_forward(
     mut iter: *mut zend_object_iterator,
 ) {
     let mut iterator: *mut dom_token_list_it = iter as *mut dom_token_list_it;
-    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*iter).data.value.obj as *mut zend_object,
-    );
+    let mut object: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
     let mut token_set: *mut HashTable = &raw mut (*object).token_set;
     dom_token_list_ensure_set_up_to_date(object);
     let mut current: HashPosition = (*iterator).pos;
@@ -2308,9 +2284,7 @@ pub unsafe extern "C" fn dom_token_list_get_iterator(
         );
         return ::core::ptr::null_mut::<zend_object_iterator>();
     }
-    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(
-        (*object).value.obj as *mut zend_object,
-    );
+    let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*object).value.obj as *mut zend_object));
     dom_token_list_ensure_set_up_to_date(intern);
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     let mut iterator: *mut dom_token_list_it = (if false {

@@ -2779,18 +2779,10 @@ pub unsafe extern "C" fn zend_call_function(
                 (*call).This.u1.type_info |=
                     ((1 as ::core::ffi::c_int) << 26 as ::core::ffi::c_int) as uint32_t;
             } else {
-                if zend_check_arg_send_type(
-                    func,
-                    i.wrapping_add(1 as uint32_t),
-                    ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                ) {
+                if zend_check_arg_send_type(func, i.wrapping_add(1 as uint32_t), ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                     if !(zval_get_type(arg) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                     {
-                        if !zend_check_arg_send_type(
-                            func,
-                            i.wrapping_add(1 as uint32_t),
-                            ZEND_SEND_PREFER_REF as uint32_t,
-                        ) {
+                        if !zend_check_arg_send_type(func, i.wrapping_add(1 as uint32_t), ZEND_SEND_PREFER_REF as uint32_t) {
                             zend_param_must_be_ref(func, i.wrapping_add(1 as uint32_t));
                             must_wrap = true;
                             if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
@@ -3018,18 +3010,10 @@ pub unsafe extern "C" fn zend_call_function(
                                 as isize,
                         );
                     }
-                    if zend_check_arg_send_type(
-                        func,
-                        arg_num,
-                        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                    ) {
+                    if zend_check_arg_send_type(func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                         if !(zval_get_type(arg_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                         {
-                            if !zend_check_arg_send_type(
-                                func,
-                                arg_num,
-                                ZEND_SEND_PREFER_REF as uint32_t,
-                            ) {
+                            if !zend_check_arg_send_type(func, arg_num, ZEND_SEND_PREFER_REF as uint32_t) {
                                 zend_param_must_be_ref(func, arg_num);
                                 must_wrap_0 = true;
                                 if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int

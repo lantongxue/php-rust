@@ -1582,7 +1582,7 @@ pub(crate) unsafe extern "C" fn zend_check_arg_send_type(
         }
         arg_num = (*zf).common.num_args;
     }
-    return ((*(*zf).common.arg_info.offset(arg_num as isize))
+    return ((*(*zf).common.arg_info.wrapping_offset(arg_num as isize))
         .type_0
         .type_mask
         >> 25 as ::core::ffi::c_int
@@ -7869,11 +7869,7 @@ unsafe fn zend_compile_args(
                 } else if crate::zend_type_core::ptr_is_present(fbc.is_null()) && arg_num != -(1 as ::core::ffi::c_int) as uint32_t {
                     if zend_check_arg_send_type(fbc, arg_num, ZEND_SEND_BY_REF as uint32_t) {
                         opcode = ZEND_SEND_VAR_NO_REF as uint8_t;
-                    } else if zend_check_arg_send_type(
-                        fbc,
-                        arg_num,
-                        ZEND_SEND_PREFER_REF as uint32_t,
-                    ) {
+                    } else if zend_check_arg_send_type(fbc, arg_num, ZEND_SEND_PREFER_REF as uint32_t) {
                         opcode = ZEND_SEND_VAL as uint8_t;
                     } else {
                         opcode = ZEND_SEND_VAR as uint8_t;
@@ -7885,11 +7881,7 @@ unsafe fn zend_compile_args(
                 && !zend_ast_is_short_circuited(arg)
             {
                 if crate::zend_type_core::ptr_is_present(fbc.is_null()) && arg_num != -(1 as ::core::ffi::c_int) as uint32_t {
-                    if zend_check_arg_send_type(
-                        fbc,
-                        arg_num,
-                        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                    ) {
+                    if zend_check_arg_send_type(fbc, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                         zend_compile_var(
                             &raw mut arg_node,
                             arg,
@@ -7973,11 +7965,7 @@ unsafe fn zend_compile_args(
                     if crate::zend_type_core::ptr_is_present(fbc.is_null()) && arg_num != -(1 as ::core::ffi::c_int) as uint32_t {
                         if zend_check_arg_send_type(fbc, arg_num, ZEND_SEND_BY_REF as uint32_t) {
                             opcode = ZEND_SEND_VAR_NO_REF as uint8_t;
-                        } else if zend_check_arg_send_type(
-                            fbc,
-                            arg_num,
-                            ZEND_SEND_PREFER_REF as uint32_t,
-                        ) {
+                        } else if zend_check_arg_send_type(fbc, arg_num, ZEND_SEND_PREFER_REF as uint32_t) {
                             opcode = ZEND_SEND_VAL as uint8_t;
                         } else {
                             opcode = ZEND_SEND_VAR as uint8_t;
@@ -7987,11 +7975,7 @@ unsafe fn zend_compile_args(
                     }
                 } else if arg_node.op_type as ::core::ffi::c_int == IS_CV {
                     if crate::zend_type_core::ptr_is_present(fbc.is_null()) && arg_num != -(1 as ::core::ffi::c_int) as uint32_t {
-                        if zend_check_arg_send_type(
-                            fbc,
-                            arg_num,
-                            ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                        ) {
+                        if zend_check_arg_send_type(fbc, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                             opcode = ZEND_SEND_REF as uint8_t;
                         } else {
                             opcode = ZEND_SEND_VAR as uint8_t;

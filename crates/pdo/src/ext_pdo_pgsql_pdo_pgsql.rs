@@ -951,7 +951,7 @@ pub(crate) unsafe extern "C" fn php_pdo_dbh_fetch_inner(
     mut obj: *mut zend_object,
 ) -> *mut pdo_dbh_t {
     return (*((obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut pdo_dbh_object_t))
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut pdo_dbh_object_t))
         .inner;
 }
 static mut PdoPgsql_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
@@ -1173,9 +1173,7 @@ pub unsafe extern "C" fn zim_Pdo_Pgsql_setNoticeCallback(
     {
         return;
     }
-    let mut dbh: *mut pdo_dbh_t = php_pdo_dbh_fetch_inner(
-        (*execute_data).This.value.obj as *mut zend_object,
-    );
+    let mut dbh: *mut pdo_dbh_t = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
     if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),

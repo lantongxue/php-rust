@@ -1057,9 +1057,7 @@ unsafe fn xdebug_var_export_text_ansi(
                     },
                 );
                 if (*ce).enum_backing_type != IS_UNDEF as uint32_t {
-                    let mut value: *mut zval = zend_enum_fetch_case_value(
-                        (**struc).value.obj as *mut zend_object,
-                    );
+                    let mut value: *mut zval = zend_enum_fetch_case_value(&mut *((**struc).value.obj as *mut zend_object));
                     if (*ce).enum_backing_type == IS_LONG as uint32_t {
                         xdebug_str_add_fmt(
                             str,

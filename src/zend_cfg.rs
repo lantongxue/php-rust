@@ -3088,7 +3088,7 @@ pub(crate) unsafe extern "C" fn zend_worklist_stack_pop(
     mut stack: *mut zend_worklist_stack,
 ) -> ::core::ffi::c_int {
     (*stack).len -= 1;
-    return *(*stack).buf.offset((*stack).len as isize);
+    return *(*stack).buf.wrapping_offset((*stack).len as isize);
 }
 #[inline]
 fn zend_worklist_len(worklist: &zend_worklist) -> ::core::ffi::c_int {

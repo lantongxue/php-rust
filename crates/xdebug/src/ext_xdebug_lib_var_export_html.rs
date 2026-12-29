@@ -904,9 +904,7 @@ pub unsafe extern "C" fn xdebug_var_export_html(
                         as *mut ::core::ffi::c_char,
                 );
                 if (*ce).enum_backing_type != IS_UNDEF as uint32_t {
-                    let mut value: *mut zval = zend_enum_fetch_case_value(
-                        (**struc).value.obj as *mut zend_object,
-                    );
+                    let mut value: *mut zval = zend_enum_fetch_case_value(&mut *((**struc).value.obj as *mut zend_object));
                     if (*ce).enum_backing_type == IS_LONG as uint32_t {
                         xdebug_str_add_fmt(
                             str,
@@ -1374,11 +1372,11 @@ pub unsafe extern "C" fn xdebug_get_zval_synopsis_html(
 use php_zend_helpers::zend_enum_fetch_case_name;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_enum_fetch_case_value(
-    mut zobj: *mut zend_object,
+pub(crate) extern "C" fn zend_enum_fetch_case_value(
+    zobj: &mut zend_object,
 ) -> *mut zval {
     return (&raw mut (*zobj).properties_table as *mut zval)
-        .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
+        .wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut zval;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

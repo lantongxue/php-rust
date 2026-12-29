@@ -9683,11 +9683,7 @@ pub unsafe extern "C" fn zend_fcall_info_args_ex(
             arg = _z;
             if crate::zend_type_core::ptr_is_present(func.is_null())
                 && !(zval_get_type(arg) as ::core::ffi::c_int == IS_REFERENCE)
-                && zend_check_arg_send_type(
-                    func,
-                    n,
-                    ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                ) as ::core::ffi::c_int
+                && zend_check_arg_send_type(func, n, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) as ::core::ffi::c_int
                     != 0
             {
                 let mut _ref: *mut zend_reference = (if false {

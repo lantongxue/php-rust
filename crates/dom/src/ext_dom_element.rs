@@ -1168,9 +1168,7 @@ pub unsafe extern "C" fn dom_element_class_list_read(
     let mut cached_token_list: *mut zval = dom_element_class_list_zval(obj);
     if zval_get_type(cached_token_list) as ::core::ffi::c_int == IS_UNDEF {
         object_init_ex(cached_token_list, dom_token_list_class_entry);
-        let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(
-            (*cached_token_list).value.obj as *mut zend_object,
-        );
+        let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*cached_token_list).value.obj as *mut zend_object));
         dom_token_list_ctor(intern, obj);
     }
     let mut __z: *mut zval = retval;
@@ -6030,11 +6028,11 @@ use php_dom_helpers::dom_minimum_modification_nr_since_parsing;
 use crate::ext_dom_attr::dom_mark_document_cache_as_modified_since_parsing as dom_mark_document_cache_as_modified_since_parsing;
 use crate::ext_dom_attr::dom_mark_ids_modified as dom_mark_ids_modified;
 #[inline]
-pub(crate) unsafe extern "C" fn php_dom_token_list_from_obj(
-    mut obj: *mut zend_object,
+pub(crate) extern "C" fn php_dom_token_list_from_obj(
+    obj: &mut zend_object,
 ) -> *mut dom_token_list_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(96 as ::core::ffi::c_ulong as isize)) as *mut dom_token_list_object;
+    return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
+        .wrapping_offset(-(96 as ::core::ffi::c_ulong as isize)) as *mut dom_token_list_object;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

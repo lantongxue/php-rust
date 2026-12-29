@@ -799,7 +799,7 @@ use crate::dfa_pass::zend_ssa_remove_result_def as zend_ssa_remove_result_def;
 #[inline(always)]
 pub(crate) unsafe extern "C" fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
     let mut var: *mut zend_ssa_var =
-        (*ssa).vars.offset((*ssa_op).op1_def as isize) as *mut zend_ssa_var;
+        (*ssa).vars.wrapping_offset((*ssa_op).op1_def as isize) as *mut zend_ssa_var;
     _zend_ssa_remove_def(&mut *(var));
     (*ssa_op).op1_def = -(1 as ::core::ffi::c_int);
 }
@@ -4824,12 +4824,12 @@ pub(crate) unsafe extern "C" fn scdf_edge(
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,
 ) -> uint32_t {
-    let mut to_block: *const zend_basic_block = (*cfg).blocks.offset(to as isize);
+    let mut to_block: *const zend_basic_block = (*cfg).blocks.wrapping_offset(to as isize);
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*to_block).predecessors_count {
         let mut edge: uint32_t = ((*to_block).predecessor_offset + i) as uint32_t;
-        if *(*cfg).predecessors.offset(edge as isize) == from {
+        if *(*cfg).predecessors.wrapping_offset(edge as isize) == from {
             return edge;
         }
         i += 1;
@@ -4842,7 +4842,7 @@ unsafe fn scdf_is_edge_feasible(
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,
 ) -> bool {
-    let mut edge: uint32_t = scdf_edge(&raw mut (*(*scdf).ssa).cfg, from, to);
+    let mut edge: uint32_t = scdf_edge(&raw const (*(*scdf).ssa).cfg, from, to);
     return zend_bitset_in((*scdf).feasible_edges, edge);
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

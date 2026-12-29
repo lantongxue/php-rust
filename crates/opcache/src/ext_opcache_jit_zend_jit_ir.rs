@@ -36066,7 +36066,7 @@ pub unsafe fn smart_str_fappendl_ex(
     }
     debug_assert!(new_len != usize::MAX);
     memcpy(
-        (zend_string_val((*dest).s) as *mut c_char)
+        (zend_string_val(&*((*dest).s)) as *mut c_char)
             .add(zend_string_len((*dest).s)) as *mut c_void,
         src as *const c_void,
         len,
@@ -36135,7 +36135,7 @@ pub unsafe fn smart_str_appendc_ex(
     persistent: bool,
 ) {
     let new_len = smart_str_alloc(dest, 1, persistent);
-    *(zend_string_val((*dest).s) as *mut c_char).add(new_len - 1) = ch;
+    *(zend_string_val(&*((*dest).s)) as *mut c_char).add(new_len - 1) = ch;
     zend_string_set_len((*dest).s, new_len);
 }
 pub unsafe fn smart_str_appendc(dest: *mut smart_str, ch: c_char) {
@@ -36145,7 +36145,7 @@ pub unsafe fn smart_str_appendc(dest: *mut smart_str, ch: c_char) {
 // smart_str_0 (zend_smart_str.h:106-110).
 pub unsafe fn smart_str_0(str_: *mut smart_str) {
     if php_zend_type_core::ptr_is_present((*str_).s.is_null()) {
-        *(zend_string_val((*str_).s) as *mut c_char)
+        *(zend_string_val(&*((*str_).s)) as *mut c_char)
             .add(zend_string_len((*str_).s)) = 0;
     }
 }
@@ -36176,26 +36176,26 @@ pub unsafe fn zend_jit_trace_name(
                 as *const *mut zend_string);
             smart_str_appendl(
                 &raw mut buf,
-                zend_string_val(scope_name),
+                zend_string_val(&*(scope_name)),
                 zend_string_len(scope_name),
             );
             smart_str_appends(&raw mut buf, c"::".as_ptr());
             smart_str_appendl(
                 &raw mut buf,
-                zend_string_val(function_name),
+                zend_string_val(&*(function_name)),
                 zend_string_len(function_name),
             );
         } else {
             smart_str_appendl(
                 &raw mut buf,
-                zend_string_val(function_name),
+                zend_string_val(&*(function_name)),
                 zend_string_len(function_name),
             );
         }
     } else if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
         smart_str_appendl(
             &raw mut buf,
-            zend_string_val((*op_array).filename),
+            zend_string_val(&*((*op_array).filename)),
             zend_string_len((*op_array).filename),
         );
     }
@@ -41693,12 +41693,10 @@ pub unsafe fn zend_jit_trace_build_tssa(
                 if !op_array_scope(trace_rec_op_array(trace_buffer)).is_null() {
                     // ZSTR_VAL(trace_buffer->op_array
                     // ->scope->name)
-                    zend_string_val(
-                        *((op_array_scope(trace_rec_op_array(trace_buffer))
+                    zend_string_val(&*(*((op_array_scope(trace_rec_op_array(trace_buffer))
                             as *const u8)
                             .add(CE_NAME_OFFSET)
-                            as *const *mut zend_string),
-                    )
+                            as *const *mut zend_string)))
                 } else {
                     c"".as_ptr()
                 },
@@ -41710,14 +41708,14 @@ pub unsafe fn zend_jit_trace_build_tssa(
                 if !op_array_function_name(trace_rec_op_array(trace_buffer))
                     .is_null()
                 {
-                    zend_string_val(op_array_function_name(
+                    zend_string_val(&*(op_array_function_name(
                         trace_rec_op_array(trace_buffer),
-                    ))
+                    )))
                 } else {
                     c"$main".as_ptr()
                 },
                 // ZSTR_VAL(trace_buffer->op_array->filename)
-                zend_string_val((*trace_rec_op_array(trace_buffer)).filename),
+                zend_string_val(&*((*trace_rec_op_array(trace_buffer)).filename)),
                 // trace_buffer[1].opline->lineno
                 (*trace_rec_opline(trace_rec_next(trace_buffer))).lineno
                     as c_int,
@@ -41733,12 +41731,10 @@ pub unsafe fn zend_jit_trace_build_tssa(
                     *((trace_buffer as *const u8).add(TRACE_REC_START_OFFSET)),
                 ),
                 if !op_array_scope(trace_rec_op_array(trace_buffer)).is_null() {
-                    zend_string_val(
-                        *((op_array_scope(trace_rec_op_array(trace_buffer))
+                    zend_string_val(&*(*((op_array_scope(trace_rec_op_array(trace_buffer))
                             as *const u8)
                             .add(CE_NAME_OFFSET)
-                            as *const *mut zend_string),
-                    )
+                            as *const *mut zend_string)))
                 } else {
                     c"".as_ptr()
                 },
@@ -41750,13 +41746,13 @@ pub unsafe fn zend_jit_trace_build_tssa(
                 if !op_array_function_name(trace_rec_op_array(trace_buffer))
                     .is_null()
                 {
-                    zend_string_val(op_array_function_name(
+                    zend_string_val(&*(op_array_function_name(
                         trace_rec_op_array(trace_buffer),
-                    ))
+                    )))
                 } else {
                     c"$main".as_ptr()
                 },
-                zend_string_val((*trace_rec_op_array(trace_buffer)).filename),
+                zend_string_val(&*((*trace_rec_op_array(trace_buffer)).filename)),
                 (*trace_rec_opline(trace_rec_next(trace_buffer))).lineno
                     as c_int,
             );
@@ -43148,7 +43144,7 @@ pub unsafe fn zend_jit_trace_allocate_registers(
                 c"---- TRACE %d Live Ranges \"%s\"\n".as_ptr(),
                 (*zend_jit_traces).id as c_int,
                 if !op_array_function_name(op_array).is_null() {
-                    zend_string_val(op_array_function_name(op_array))
+                    zend_string_val(&*(op_array_function_name(op_array)))
                 } else {
                     c"[main]".as_ptr()
                 },
@@ -56906,7 +56902,7 @@ pub unsafe fn zend_jit_trace_exit_to_vm(
                 )
                     as *mut zend_jit_op_array_trace_extension;
 
-                if (*op_trace_info(opline, (*jit_extension).offset))
+                if (*op_trace_info(&*(opline), (*jit_extension).offset))
                     .orig_handler
                     != (*opline).handler
                 {
@@ -56974,7 +56970,7 @@ pub unsafe fn zend_jit_compile_root_trace(
     zend_shared_alloc_lock();
 
     /* Checks under lock */
-    if (*op_trace_info(opline, offset)).trace_flags & ZEND_JIT_TRACE_JITED != 0
+    if (*op_trace_info(&*(opline), offset)).trace_flags & ZEND_JIT_TRACE_JITED != 0
     {
         ret = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_ALREADY_DONE;
     } else if (*zend_jit_traces).id as zend_long
@@ -57138,7 +57134,7 @@ pub unsafe fn zend_jit_compile_root_trace(
                     // ZEND_JIT_TRACE_NUM++;
                     (*zend_jit_traces).id =
                         (*zend_jit_traces).id.wrapping_add(1);
-                    (*op_trace_info(opline, offset)).trace_flags |=
+                    (*op_trace_info(&*(opline), offset)).trace_flags |=
                         ZEND_JIT_TRACE_JITED;
 
                     ret = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_COMPILED;
@@ -57375,15 +57371,15 @@ pub unsafe fn zend_jit_blacklist_root_trace(
 ) {
     zend_shared_alloc_lock();
 
-    if (*op_trace_info(opline, offset)).trace_flags & ZEND_JIT_TRACE_BLACKLISTED == 0
+    if (*op_trace_info(&*(opline), offset)).trace_flags & ZEND_JIT_TRACE_BLACKLISTED == 0
     {
         shm_unprotect();
         zend_jit_unprotect();
 
         (*(opline as *mut zend_op)).handler =
-            (*op_trace_info(opline, offset)).orig_handler;
+            (*op_trace_info(&*(opline), offset)).orig_handler;
 
-        (*op_trace_info(opline, offset)).trace_flags |=
+        (*op_trace_info(&*(opline), offset)).trace_flags |=
             ZEND_JIT_TRACE_BLACKLISTED;
 
         zend_jit_protect();
@@ -57640,11 +57636,9 @@ pub unsafe fn zend_jit_dump_trace(
                             c" op1(%sobject of class %s)".as_ptr(),
                             ref_,
                             // ZSTR_VAL(p->ce->name)
-                            zend_string_val(
-                                *((trace_rec_ce(p) as *const u8)
+                            zend_string_val(&*(*((trace_rec_ce(p) as *const u8)
                                     .add(CE_NAME_OFFSET)
-                                    as *const *mut zend_string),
-                            ),
+                                    as *const *mut zend_string))),
                         );
                     } else {
                         let type_: *const c_char =
@@ -57694,11 +57688,9 @@ pub unsafe fn zend_jit_dump_trace(
                             c" op2(%sobject of class %s)".as_ptr(),
                             ref_,
                             // ZSTR_VAL(p->ce->name)
-                            zend_string_val(
-                                *((trace_rec_ce(p) as *const u8)
+                            zend_string_val(&*(*((trace_rec_ce(p) as *const u8)
                                     .add(CE_NAME_OFFSET)
-                                        as *const *mut zend_string),
-                            ),
+                                        as *const *mut zend_string))),
                         );
                     } else {
                         // Upstream quirk: the op2 mask
@@ -57818,11 +57810,9 @@ pub unsafe fn zend_jit_dump_trace(
                 b' ' as c_int,
                 if !op_array_scope(op_array).is_null() {
                     // ZSTR_VAL(op_array->scope->name)
-                    zend_string_val(
-                        *((op_array_scope(op_array) as *const u8)
+                    zend_string_val(&*(*((op_array_scope(op_array) as *const u8)
                             .add(CE_NAME_OFFSET)
-                            as *const *mut zend_string),
-                    )
+                            as *const *mut zend_string)))
                 } else {
                     c"".as_ptr()
                 },
@@ -57832,9 +57822,9 @@ pub unsafe fn zend_jit_dump_trace(
                     c"".as_ptr()
                 },
                 if !op_array_function_name(op_array).is_null() {
-                    zend_string_val(op_array_function_name(op_array))
+                    zend_string_val(&*(op_array_function_name(op_array)))
                 } else {
-                    zend_string_val((*op_array).filename)
+                    zend_string_val(&*((*op_array).filename))
                 },
             );
             level = level.wrapping_add(1);
@@ -57879,11 +57869,9 @@ pub unsafe fn zend_jit_dump_trace(
                 level as c_int,
                 b' ' as c_int,
                 if !op_array_scope(op_array).is_null() {
-                    zend_string_val(
-                        *((op_array_scope(op_array) as *const u8)
+                    zend_string_val(&*(*((op_array_scope(op_array) as *const u8)
                             .add(CE_NAME_OFFSET)
-                            as *const *mut zend_string),
-                    )
+                            as *const *mut zend_string)))
                 } else {
                     c"".as_ptr()
                 },
@@ -57893,9 +57881,9 @@ pub unsafe fn zend_jit_dump_trace(
                     c"".as_ptr()
                 },
                 if !op_array_function_name(op_array).is_null() {
-                    zend_string_val(op_array_function_name(op_array))
+                    zend_string_val(&*(op_array_function_name(op_array)))
                 } else {
-                    zend_string_val((*op_array).filename)
+                    zend_string_val(&*((*op_array).filename))
                 },
             );
             if php_zend_type_core::ptr_is_present(tssa.is_null()) && php_zend_type_core::ptr_is_present((*tssa).var_info.is_null()) {
@@ -57953,12 +57941,10 @@ pub unsafe fn zend_jit_dump_trace(
                     if !trace_rec_func(p).is_null()
                         && !func_scope(trace_rec_func(p)).is_null()
                     {
-                        zend_string_val(
-                            *((func_scope(trace_rec_func(p))
+                        zend_string_val(&*(*((func_scope(trace_rec_func(p))
                                 as *const u8)
                                 .add(CE_NAME_OFFSET)
-                                as *const *mut zend_string),
-                        )
+                                as *const *mut zend_string)))
                     } else {
                         c"".as_ptr()
                     },
@@ -57975,11 +57961,9 @@ pub unsafe fn zend_jit_dump_trace(
                             as *const *mut zend_string))
                             .is_null()
                     {
-                        zend_string_val(
-                            *((trace_rec_func(p) as *const u8)
+                        zend_string_val(&*(*((trace_rec_func(p) as *const u8)
                                 .add(FUNC_FUNCTION_NAME_OFFSET)
-                                as *const *mut zend_string),
-                        )
+                                as *const *mut zend_string)))
                     } else {
                         c"???".as_ptr()
                     },
@@ -58004,12 +57988,10 @@ pub unsafe fn zend_jit_dump_trace(
                     if !trace_rec_func(p).is_null()
                         && !func_scope(trace_rec_func(p)).is_null()
                     {
-                        zend_string_val(
-                            *((func_scope(trace_rec_func(p))
+                        zend_string_val(&*(*((func_scope(trace_rec_func(p))
                                 as *const u8)
                                 .add(CE_NAME_OFFSET)
-                                as *const *mut zend_string),
-                        )
+                                as *const *mut zend_string)))
                     } else {
                         c"".as_ptr()
                     },
@@ -58026,11 +58008,9 @@ pub unsafe fn zend_jit_dump_trace(
                             as *const *mut zend_string))
                             .is_null()
                     {
-                        zend_string_val(
-                            *((trace_rec_func(p) as *const u8)
+                        zend_string_val(&*(*((trace_rec_func(p) as *const u8)
                                 .add(FUNC_FUNCTION_NAME_OFFSET)
-                                as *const *mut zend_string),
-                        )
+                                as *const *mut zend_string)))
                     } else {
                         c"???".as_ptr()
                     },
@@ -58716,7 +58696,7 @@ pub unsafe extern "C" fn zend_jit_trace_hot_root(
         /* Lock-free check if the root trace was
            already JIT-ed or blacklist-ed in another
            process */
-        if (*hot_op_trace_info(opline, offset)).trace_flags
+        if (*hot_op_trace_info(&*(opline), offset)).trace_flags
             & (ZEND_JIT_TRACE_JITED | ZEND_JIT_TRACE_BLACKLISTED)
             != 0
         {
@@ -58728,7 +58708,7 @@ pub unsafe extern "C" fn zend_jit_trace_hot_root(
             //     ->counter) (wrapping; signed
             // overflow is UB in C)
             let counter =
-                (*hot_op_trace_info(opline, offset)).counter;
+                (*hot_op_trace_info(&*(opline), offset)).counter;
             *counter = (*counter).wrapping_add(1);
             return 0;
         }
@@ -58740,17 +58720,15 @@ pub unsafe extern "C" fn zend_jit_trace_hot_root(
                     .as_ptr(),
                 trace_num as c_int,
                 zend_jit_trace_star_desc(
-                    (*hot_op_trace_info(opline, offset))
+                    (*hot_op_trace_info(&*(opline), offset))
                         .trace_flags,
                 ),
                 if !op_array_scope(op_array).is_null() {
                     // ZSTR_VAL(EX(func)->op_array.scope
                     //     ->name)
-                    zend_string_val(
-                        *((op_array_scope(op_array) as *const u8)
+                    zend_string_val(&*(*((op_array_scope(op_array) as *const u8)
                             .add(CE_NAME_OFFSET)
-                            as *const *mut zend_string),
-                    )
+                            as *const *mut zend_string)))
                 } else {
                     c"".as_ptr()
                 },
@@ -58760,14 +58738,14 @@ pub unsafe extern "C" fn zend_jit_trace_hot_root(
                     c"".as_ptr()
                 },
                 if !op_array_function_name(op_array).is_null() {
-                    zend_string_val(op_array_function_name(
+                    zend_string_val(&*(op_array_function_name(
                         op_array,
-                    ))
+                    )))
                 } else {
                     c"$main".as_ptr()
                 },
                 // ZSTR_VAL(EX(func)->op_array.filename)
-                zend_string_val((*op_array).filename),
+                zend_string_val(&*((*op_array).filename)),
                 (*opline).lineno as c_int,
             );
         }
@@ -58791,7 +58769,7 @@ pub unsafe extern "C" fn zend_jit_trace_hot_root(
                 execute_data,
                 opline,
                 trace_buffer,
-                (*hot_op_trace_info(opline, offset)).trace_flags
+                (*hot_op_trace_info(&*(opline), offset)).trace_flags
                     & ZEND_JIT_TRACE_START_MASK,
                 0,
                 0,
@@ -58844,16 +58822,14 @@ pub unsafe extern "C" fn zend_jit_trace_hot_root(
                             .as_ptr(),
                         trace_num as c_int,
                         zend_jit_trace_star_desc(
-                            (*hot_op_trace_info(opline, offset))
+                            (*hot_op_trace_info(&*(opline), offset))
                                 .trace_flags,
                         ),
                         if !op_array_scope(op_array).is_null() {
-                            zend_string_val(
-                                *((op_array_scope(op_array)
+                            zend_string_val(&*(*((op_array_scope(op_array)
                                     as *const u8)
                                     .add(CE_NAME_OFFSET)
-                                    as *const *mut zend_string),
-                            )
+                                    as *const *mut zend_string)))
                         } else {
                             c"".as_ptr()
                         },
@@ -58865,13 +58841,11 @@ pub unsafe extern "C" fn zend_jit_trace_hot_root(
                         if !op_array_function_name(op_array)
                             .is_null()
                         {
-                            zend_string_val(
-                                op_array_function_name(op_array),
-                            )
+                            zend_string_val(&*(op_array_function_name(op_array)))
                         } else {
                             c"$main".as_ptr()
                         },
-                        zend_string_val((*op_array).filename),
+                        zend_string_val(&*((*op_array).filename)),
                         (*opline).lineno as c_int,
                     );
                 }
@@ -59496,11 +59470,9 @@ pub unsafe extern "C" fn zend_jit_trace_hot_side(
             parent_num as c_int,
             exit_num as c_int,
             if !op_array_scope(op_array).is_null() {
-                zend_string_val(
-                    *((op_array_scope(op_array) as *const u8)
+                zend_string_val(&*(*((op_array_scope(op_array) as *const u8)
                         .add(CE_NAME_OFFSET)
-                        as *const *mut zend_string),
-                )
+                        as *const *mut zend_string)))
             } else {
                 c"".as_ptr()
             },
@@ -59510,11 +59482,11 @@ pub unsafe extern "C" fn zend_jit_trace_hot_side(
                 c"".as_ptr()
             },
             if !op_array_function_name(op_array).is_null() {
-                zend_string_val(op_array_function_name(op_array))
+                zend_string_val(&*(op_array_function_name(op_array)))
             } else {
                 c"$main".as_ptr()
             },
-            zend_string_val((*op_array).filename),
+            zend_string_val(&*((*op_array).filename)),
             // EX(opline)->lineno
             (*hot_ex_opline(execute_data)).lineno as c_int,
         );
@@ -59688,16 +59660,14 @@ pub unsafe extern "C" fn zend_jit_trace_hot_side(
                             .as_ptr(),
                         trace_num as c_int,
                         zend_jit_trace_star_desc(
-                            (*hot_op_trace_info(opline, offset))
+                            (*hot_op_trace_info(&*(opline), offset))
                                 .trace_flags,
                         ),
                         if !op_array_scope(op_array).is_null() {
-                            zend_string_val(
-                                *((op_array_scope(op_array)
+                            zend_string_val(&*(*((op_array_scope(op_array)
                                     as *const u8)
                                     .add(CE_NAME_OFFSET)
-                                    as *const *mut zend_string),
-                            )
+                                    as *const *mut zend_string)))
                         } else {
                             c"".as_ptr()
                         },
@@ -59709,13 +59679,11 @@ pub unsafe extern "C" fn zend_jit_trace_hot_side(
                         if !op_array_function_name(op_array)
                             .is_null()
                         {
-                            zend_string_val(
-                                op_array_function_name(op_array),
-                            )
+                            zend_string_val(&*(op_array_function_name(op_array)))
                         } else {
                             c"$main".as_ptr()
                         },
-                        zend_string_val((*op_array).filename),
+                        zend_string_val(&*((*op_array).filename)),
                         (*opline).lineno as c_int,
                     );
                 }
@@ -60559,10 +60527,8 @@ pub unsafe extern "C" fn zend_jit_trace_exit(
             trace_num as c_int,
             exit_num as c_int,
             if php_zend_type_core::ptr_is_present(scope.is_null()) {
-                zend_string_val(
-                    *((scope as *const u8).add(CE_NAME_OFFSET)
-                        as *const *mut zend_string),
-                )
+                zend_string_val(&*(*((scope as *const u8).add(CE_NAME_OFFSET)
+                        as *const *mut zend_string)))
             } else {
                 c"".as_ptr()
             },
@@ -60572,11 +60538,11 @@ pub unsafe extern "C" fn zend_jit_trace_exit(
                 c"".as_ptr()
             },
             if !op_array_function_name(ex_op_array).is_null() {
-                zend_string_val(op_array_function_name(ex_op_array))
+                zend_string_val(&*(op_array_function_name(ex_op_array)))
             } else {
                 c"$main".as_ptr()
             },
-            zend_string_val((*ex_op_array).filename),
+            zend_string_val(&*((*ex_op_array).filename)),
             (*ex_opline).lineno as c_int,
         );
     }
@@ -61155,7 +61121,7 @@ pub unsafe fn zend_jit_trace_restart() {
 //     chunk -- signatures already match C,
 //     including the uint32_t optimization_level),
 //     zend_jit_build_cfg, ex_num_to_var
-//     (EX_NUM_TO_VAR), zend_string_val (ZSTR_VAL),
+//     (EX_NUM_TO_VAR), zend_string_val(&*(ZSTR_VAL)),
 //     shm_unprotect / shm_protect (private;
 //     SHM_UNPROTECT / SHM_PROTECT),
 //     trace_counter_handler_ptr (private;
@@ -61797,7 +61763,7 @@ pub unsafe fn zend_jit_allocate_registers(
             stderr,
             c"Live Ranges \"%s\"\n".as_ptr(),
             if !op_array_function_name(op_array).is_null() {
-                zend_string_val(op_array_function_name(op_array))
+                zend_string_val(&*(op_array_function_name(op_array)))
             } else {
                 c"[main]".as_ptr()
             },
@@ -62134,7 +62100,7 @@ pub const CE_CONSTRUCTOR_OFFSET: usize = 256;
 // = zend_arena_checkpoint(&mut *(*cg_arena_ptr())) /
 // zend_arena_release(cg_arena_ptr(),
 // checkpoint); JIT_G(x) = jit_globals.x;
-// ZSTR_VAL(s) = zend_string_val(s);
+// ZSTR_VAL(s) = zend_string_val(&*(s));
 // op_array->fn_flags / scope / function_name
 // / line_start are raw reads at the measured
 // offsets (the view has no such members),
@@ -62257,12 +62223,10 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                         .add(OP_ARRAY_LINE_START_OFFSET)
                         as *const u32) as c_int;
                     let filename_arg =
-                        zend_string_val((*op_array).filename);
+                        zend_string_val(&*((*op_array).filename));
                     let function_name_arg =
                         if !op_array_function_name(op_array).is_null() {
-                            zend_string_val(
-                                op_array_function_name(op_array),
-                            )
+                            zend_string_val(&*(op_array_function_name(op_array)))
                         } else {
                             c"{main}".as_ptr()
                         };
@@ -62275,12 +62239,10 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
                     let scope_name_arg =
                         if !op_array_scope(op_array).is_null() {
                             // ZSTR_VAL(op_array->scope->name)
-                            zend_string_val(
-                                *((op_array_scope(op_array)
+                            zend_string_val(&*(*((op_array_scope(op_array)
                                     as *const u8)
                                     .add(CE_NAME_OFFSET)
-                                    as *const *mut zend_string),
-                            )
+                                    as *const *mut zend_string)))
                         } else {
                             c"".as_ptr()
                         };
@@ -68106,7 +68068,7 @@ unsafe fn zend_string_equals_literal_ci(
 ) -> bool {
     zend_string_len(s) == lit.len()
         && zend_binary_strcasecmp(
-            zend_string_val(s),
+            zend_string_val(&*(s)),
             zend_string_len(s),
             lit.as_ptr() as *const c_char,
             lit.len(),
@@ -68121,9 +68083,9 @@ unsafe fn zend_string_equals_ci(
 ) -> bool {
     zend_string_len(s1) == zend_string_len(s2)
         && zend_binary_strcasecmp(
-            zend_string_val(s1),
+            zend_string_val(&*(s1)),
             zend_string_len(s1),
-            zend_string_val(s2),
+            zend_string_val(&*(s2)),
             zend_string_len(s2),
         ) == 0
 }
@@ -68907,12 +68869,12 @@ pub unsafe fn zend_jit_config(
         let mut end: *mut c_char = ::core::ptr::null_mut();
         // zend_long num = ZEND_STRTOL(ZSTR_VAL(jit),
         //   &end, 10)
-        let num = strtoll(zend_string_val(jit), &raw mut end, 10);
+        let num = strtoll(zend_string_val(&*(jit)), &raw mut end, 10);
         // Short-circuit as in C: a trailing-garbage
         // end pointer never reaches
         // zend_jit_parse_config_num.
         if end as *const c_char
-            != zend_string_val(jit)
+            != zend_string_val(&*(jit))
                 .add(zend_string_len(jit))
             || zend_jit_parse_config_num(num) != SUCCESS
         {
@@ -70054,21 +70016,21 @@ pub unsafe fn zend_jit_func_name(
                 as *const *mut zend_string);
             smart_str_appendl(
                 &raw mut buf,
-                zend_string_val(scope_name),
+                zend_string_val(&*(scope_name)),
                 zend_string_len(scope_name),
             );
             smart_str_appends(&raw mut buf, c"::".as_ptr());
         }
         smart_str_appendl(
             &raw mut buf,
-            zend_string_val(function_name),
+            zend_string_val(&*(function_name)),
             zend_string_len(function_name),
         );
         if php_zend_type_core::flags_any_set(op_array_fn_flags(op_array), ZEND_ACC_CLOSURE) {
             smart_str_appends(&raw mut buf, c":".as_ptr());
             smart_str_appendl(
                 &raw mut buf,
-                zend_string_val((*op_array).filename),
+                zend_string_val(&*((*op_array).filename)),
                 zend_string_len((*op_array).filename),
             );
             smart_str_appends(&raw mut buf, c":".as_ptr());
@@ -70088,7 +70050,7 @@ pub unsafe fn zend_jit_func_name(
         smart_str_appends(&raw mut buf, JIT_PREFIX.as_ptr());
         smart_str_appendl(
             &raw mut buf,
-            zend_string_val((*op_array).filename),
+            zend_string_val(&*((*op_array).filename)),
             zend_string_len((*op_array).filename),
         );
         smart_str_0(&raw mut buf);

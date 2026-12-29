@@ -328,7 +328,7 @@ pub unsafe extern "C" fn scdf_mark_edge_feasible(
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,
 ) {
-    let mut edge: uint32_t = scdf_edge(&raw mut (*(*scdf).ssa).cfg, from, to);
+    let mut edge: uint32_t = scdf_edge(&raw const (*(*scdf).ssa).cfg, from, to);
     if zend_bitset_in((*scdf).feasible_edges, edge) {
         return;
     }

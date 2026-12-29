@@ -583,7 +583,7 @@ pub(crate) unsafe extern "C" fn zend_ssa_remove_result_def(
     mut ssa_op: *mut zend_ssa_op,
 ) {
     let mut var: *mut zend_ssa_var =
-        (*ssa).vars.offset((*ssa_op).result_def as isize) as *mut zend_ssa_var;
+        (*ssa).vars.wrapping_offset((*ssa_op).result_def as isize) as *mut zend_ssa_var;
     _zend_ssa_remove_def(&mut *(var));
     (*ssa_op).result_def = -(1 as ::core::ffi::c_int);
 }
@@ -593,7 +593,7 @@ pub(crate) unsafe extern "C" fn zend_ssa_next_use(
     mut var: ::core::ffi::c_int,
     mut use_0: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    ssa_op = ssa_op.offset(use_0 as isize);
+    ssa_op = ssa_op.wrapping_offset(use_0 as isize);
     if (*ssa_op).op1_use == var {
         return (*ssa_op).op1_use_chain;
     } else if (*ssa_op).op2_use == var {

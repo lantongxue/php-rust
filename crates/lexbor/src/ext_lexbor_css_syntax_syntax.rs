@@ -410,14 +410,14 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
-    mut tkz: *mut lxb_css_syntax_tokenizer_t,
-    mut data: *const lxb_char_t,
+pub(crate) extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
+    tkz: &mut lxb_css_syntax_tokenizer_t,
+    data: &lxb_char_t,
     mut size: size_t,
 ) {
-    (*tkz).in_begin = data;
-    (*tkz).in_p = data;
-    (*tkz).in_end = data.offset(size as isize);
+    (*tkz).in_begin = (data as *const lxb_char_t);
+    (*tkz).in_p = (data as *const lxb_char_t);
+    (*tkz).in_end = (data as *const lxb_char_t).wrapping_offset(size as isize);
 }
 use crate::ext_lexbor_css_declaration::lxb_css_rule_create as lxb_css_rule_create;
 #[inline]
@@ -453,7 +453,7 @@ pub(crate) unsafe extern "C" fn lxb_css_parser_buffer_set(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) {
-    lxb_css_syntax_tokenizer_buffer_set((*parser).tkz, data, length);
+    lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
 }
 static lxb_css_syntax_str_ws: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
         data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,

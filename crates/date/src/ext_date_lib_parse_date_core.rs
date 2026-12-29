@@ -8618,14 +8618,14 @@ pub(crate) unsafe extern "C" fn timelib_eat_spaces(mut ptr: *mut *const ::core::
         }
         match current_block_2 {
             10771263883588581193 => {
-                *ptr = (*ptr).offset(1);
+                *ptr = (*ptr).wrapping_offset(1);
             }
             _ => {
-                if *(*ptr).offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                if *(*ptr).wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == -30i32
-                    && *(*ptr).offset(1 as ::core::ffi::c_int as isize)
+                    && *(*ptr).wrapping_offset(1 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int == -128i32
-                    && *(*ptr).offset(2 as ::core::ffi::c_int as isize)
+                    && *(*ptr).wrapping_offset(2 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int == -81i32
                 {
                     current_block_2 = 12675440807659640239;
@@ -8634,17 +8634,17 @@ pub(crate) unsafe extern "C" fn timelib_eat_spaces(mut ptr: *mut *const ::core::
                 }
                 match current_block_2 {
                     12675440807659640239 => {
-                        *ptr = (*ptr).offset(3 as ::core::ffi::c_int as isize);
+                        *ptr = (*ptr).wrapping_offset(3 as ::core::ffi::c_int as isize);
                     }
                     _ => {
-                        if !(*(*ptr).offset(0 as ::core::ffi::c_int as isize)
+                        if !(*(*ptr).wrapping_offset(0 as ::core::ffi::c_int as isize)
                             as ::core::ffi::c_int == -62i32
-                            && *(*ptr).offset(1 as ::core::ffi::c_int as isize)
+                            && *(*ptr).wrapping_offset(1 as ::core::ffi::c_int as isize)
                                 as ::core::ffi::c_int == -96i32)
                         {
                             break;
                         }
-                        *ptr = (*ptr).offset(2 as ::core::ffi::c_int as isize);
+                        *ptr = (*ptr).wrapping_offset(2 as ::core::ffi::c_int as isize);
                     }
                 }
             }

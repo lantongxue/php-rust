@@ -1968,8 +1968,8 @@ fn set_val_u64(insn: &mut ir_insn, val: u64) {
     (*insn).op2 = val as u32 as ir_ref;
     (*insn).op3 = (val >> 32) as u32 as ir_ref;
 }
-pub(crate) unsafe fn base_insn(ctx: *const ir_ctx, ref_: ir_ref) -> *mut ir_insn {
-    (*ctx).ir_base.offset(ref_ as isize)
+pub(crate) fn base_insn(ctx: &ir_ctx, ref_: ir_ref) -> *mut ir_insn {
+    (*ctx).ir_base.wrapping_offset(ref_ as isize)
 }
 
 /*** Construction: buffer growth, init/free (ir.c:308-487) ***/
@@ -2102,13 +2102,13 @@ pub unsafe extern "C" fn ir_init(
         (consts_limit + insns_limit) as usize * ::core::mem::size_of::<ir_insn>(),
     ) as *mut ir_insn;
     (*ctx).ir_base = buf.offset(consts_limit as isize);
-    make_nop(&mut *(base_insn(ctx, IR_UNUSED)));
-    set_optx(&mut *(base_insn(ctx, IR_NULL)), ir_opt(IR_C_ADDR as u32, IR_ADDR as u32));
-    set_val_u64(&mut *(base_insn(ctx, IR_NULL)), 0);
-    set_optx(&mut *(base_insn(ctx, IR_FALSE)), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
-    set_val_u64(&mut *(base_insn(ctx, IR_FALSE)), 0);
-    set_optx(&mut *(base_insn(ctx, IR_TRUE)), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
-    set_val_u64(&mut *(base_insn(ctx, IR_TRUE)), 1);
+    make_nop(&mut *(base_insn(&*(ctx), IR_UNUSED)));
+    set_optx(&mut *(base_insn(&*(ctx), IR_NULL)), ir_opt(IR_C_ADDR as u32, IR_ADDR as u32));
+    set_val_u64(&mut *(base_insn(&*(ctx), IR_NULL)), 0);
+    set_optx(&mut *(base_insn(&*(ctx), IR_FALSE)), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
+    set_val_u64(&mut *(base_insn(&*(ctx), IR_FALSE)), 0);
+    set_optx(&mut *(base_insn(&*(ctx), IR_TRUE)), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
+    set_val_u64(&mut *(base_insn(&*(ctx), IR_TRUE)), 1);
 }
 
 #[no_mangle]
@@ -2182,7 +2182,7 @@ pub unsafe extern "C" fn ir_free(ctx: *mut ir_ctx) {
 #[no_mangle]
 pub unsafe extern "C" fn ir_unique_const_addr(ctx: *mut ir_ctx, addr: usize) -> ir_ref {
     let ref_ = ir_next_const(ctx);
-    let insn = base_insn(ctx, ref_);
+    let insn = base_insn(&*(ctx), ref_);
     // C: IR_OPT(IR_ADDR, IR_ADDR) — op 6 is IR_C_ADDR.
     set_optx(&mut *(insn), ir_opt(IR_ADDR as u32, IR_ADDR as u32));
     set_val_u64(&mut *(insn), addr as u64);
@@ -2206,7 +2206,7 @@ unsafe fn ir_const_hash_rehash(ctx: *mut ir_ctx) {
     ) as *mut ir_ref;
     let mut ref_ = IR_TRUE - 1;
     while ref_ > -(*ctx).consts_count {
-        let insn = base_insn(ctx, ref_);
+        let insn = base_insn(&*(ctx), ref_);
         let hash = ir_const_hash((*insn).val(), (*insn).optx()) & (*ctx).const_hash_mask;
         (*insn).op1 = *(*ctx).const_hash.add(hash); // prev_const
         *(*ctx).const_hash.add(hash) = ref_;
@@ -2229,7 +2229,7 @@ pub unsafe extern "C" fn ir_const_ex(
     let mut hash = ir_const_hash(val, optx) & (*ctx).const_hash_mask;
     let mut ref_ = *(*ctx).const_hash.add(hash);
     while php_zend_type_core::value_is_nonzero(ref_) {
-        let insn = base_insn(ctx, ref_);
+        let insn = base_insn(&*(ctx), ref_);
         if (*insn).val().u64_ == val.u64_ && (*insn).optx() == optx {
             return ref_;
         }
@@ -2242,7 +2242,7 @@ pub unsafe extern "C" fn ir_const_ex(
     let prev = *(*ctx).const_hash.add(hash);
     *(*ctx).const_hash.add(hash) = -(*ctx).consts_count;
     ref_ = ir_next_const(ctx);
-    let insn = base_insn(ctx, ref_);
+    let insn = base_insn(&*(ctx), ref_);
     (*insn).op1 = prev; // prev_const
     set_optx(&mut *(insn), optx);
     set_val_u64(&mut *(insn), val.u64_);
@@ -2466,7 +2466,7 @@ pub unsafe extern "C" fn ir_emit(
     op3: ir_ref,
 ) -> ir_ref {
     let ref_ = ir_next_insn(ctx);
-    let insn = base_insn(ctx, ref_);
+    let insn = base_insn(&*(ctx), ref_);
     set_optx(&mut *(insn), opt);
     (*insn).op1 = op1;
     (*insn).op2 = op2;
@@ -2511,7 +2511,7 @@ pub unsafe extern "C" fn ir_emit_n(ctx: *mut ir_ctx, opt: u32, count: i32) -> ir
         ir_grow_top(ctx);
     }
     (*ctx).insns_count = ref_ + 1 + count / 4;
-    let insn = base_insn(ctx, ref_);
+    let insn = base_insn(&*(ctx), ref_);
     set_optx(&mut *(insn), opt | ((count as u32) << IR_OPT_INPUTS_SHIFT));
     let mut i = 1;
     let mut p = (insn as *mut ir_ref).add(1);
@@ -2525,13 +2525,13 @@ pub unsafe extern "C" fn ir_emit_n(ctx: *mut ir_ctx, opt: u32, count: i32) -> ir
 
 #[no_mangle]
 pub unsafe extern "C" fn ir_set_op(ctx: *mut ir_ctx, ref_: ir_ref, n: i32, val: ir_ref) {
-    let insn = base_insn(ctx, ref_);
+    let insn = base_insn(&*(ctx), ref_);
     ir_insn_set_op(insn, n, val);
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn ir_get_op(ctx: *const ir_ctx, ref_: ir_ref, n: i32) -> ir_ref {
-    let insn = base_insn(ctx, ref_);
+    let insn = base_insn(&*(ctx), ref_);
     ir_insn_op(insn, n)
 }
 
@@ -2543,7 +2543,7 @@ pub unsafe extern "C" fn ir_param(
     name: *const c_char,
     pos: c_int,
 ) -> ir_ref {
-    debug_assert!((*base_insn(ctx, region)).op == IR_START);
+    debug_assert!((*base_insn(&*(ctx), region)).op == IR_START);
     ir_emit(
         ctx,
         ir_opt(IR_PARAM as u32, type_ as u32),
@@ -2560,7 +2560,7 @@ pub unsafe extern "C" fn ir_var(
     region: ir_ref,
     name: *const c_char,
 ) -> ir_ref {
-    debug_assert!(ir_is_bb_start((*base_insn(ctx, region)).op));
+    debug_assert!(ir_is_bb_start((*base_insn(&*(ctx), region)).op));
     ir_emit(
         ctx,
         ir_opt(IR_VAR as u32, type_ as u32),
@@ -2588,7 +2588,7 @@ pub unsafe extern "C" fn ir_bind(
     if !ir_hashtab_add((*ctx).binding, def as u32, var) {
         def = ir_emit2(
             ctx,
-            ir_opt(IR_COPY as u32, (*base_insn(ctx, def)).type_ as u32),
+            ir_opt(IR_COPY as u32, (*base_insn(&*(ctx), def)).type_ as u32),
             def,
             IR_COPY_HARD,
         );
@@ -2612,7 +2612,7 @@ pub unsafe extern "C" fn ir_build_def_use_lists(ctx: *mut ir_ctx) {
         linked_lists_size * ::core::mem::size_of::<ir_ref>(),
     ) as *mut ir_ref;
     let mut i = IR_UNUSED + 1;
-    let mut insn = base_insn(ctx, i);
+    let mut insn = base_insn(&*(ctx), i);
     while i < (*ctx).insns_count {
         let flags = ir_op_flags[(*insn).op as usize];
         let n: ir_ref;
@@ -2849,7 +2849,7 @@ pub unsafe extern "C" fn ir_replace(ctx: *mut ir_ctx, ref_: ir_ref, new_ref: ir_
         while php_zend_type_core::value_is_nonzero(n) {
             let use_ = *p;
             debug_assert!(use_ != ref_);
-            let insn = base_insn(ctx, use_);
+            let insn = base_insn(&*(ctx), use_);
             let j = ir_insn_find_op(insn, ref_) as i32;
             debug_assert!(php_zend_type_core::value_is_positive(j));
             ir_insn_set_op(insn, j, new_ref);
@@ -2861,7 +2861,7 @@ pub unsafe extern "C" fn ir_replace(ctx: *mut ir_ctx, ref_: ir_ref, new_ref: ir_
         while i < n {
             let use_ = *p;
             debug_assert!(use_ != ref_);
-            let insn = base_insn(ctx, use_);
+            let insn = base_insn(&*(ctx), use_);
             let j = ir_insn_find_op(insn, ref_) as i32;
             debug_assert!(php_zend_type_core::value_is_positive(j));
             ir_insn_set_op(insn, j, new_ref);
@@ -2885,7 +2885,7 @@ pub unsafe extern "C" fn ir_update_op(
     idx: u32,
     new_val: ir_ref,
 ) {
-    let insn = base_insn(ctx, ref_);
+    let insn = base_insn(&*(ctx), ref_);
     let old_val = ir_insn_op(insn, idx as i32);
     debug_assert!(old_val != new_val);
     if php_zend_type_core::value_is_positive(new_val) {
@@ -3206,15 +3206,15 @@ pub unsafe extern "C" fn ir_check_partial_aliasing(
     type2: ir_type,
 ) -> ir_alias {
     debug_assert!(addr1 != addr2);
-    let mut insn1 = base_insn(ctx, addr1) as *const ir_insn;
-    let mut insn2 = base_insn(ctx, addr2) as *const ir_insn;
+    let mut insn1 = base_insn(&*(ctx), addr1) as *const ir_insn;
+    let mut insn2 = base_insn(&*(ctx), addr2) as *const ir_insn;
     let (base1, off1);
     if (*insn1).op != IR_ADD {
         base1 = addr1;
         off1 = IR_UNUSED;
-    } else if (*base_insn(ctx, (*insn1).op2)).op == IR_SYM
-        || (*base_insn(ctx, (*insn1).op2)).op == IR_ALLOCA
-        || (*base_insn(ctx, (*insn1).op2)).op == IR_VADDR
+    } else if (*base_insn(&*(ctx), (*insn1).op2)).op == IR_SYM
+        || (*base_insn(&*(ctx), (*insn1).op2)).op == IR_ALLOCA
+        || (*base_insn(&*(ctx), (*insn1).op2)).op == IR_VADDR
     {
         base1 = (*insn1).op2;
         off1 = (*insn1).op1;
@@ -3226,9 +3226,9 @@ pub unsafe extern "C" fn ir_check_partial_aliasing(
     if (*insn2).op != IR_ADD {
         base2 = addr2;
         off2 = IR_UNUSED;
-    } else if (*base_insn(ctx, (*insn2).op2)).op == IR_SYM
-        || (*base_insn(ctx, (*insn2).op2)).op == IR_ALLOCA
-        || (*base_insn(ctx, (*insn2).op2)).op == IR_VADDR
+    } else if (*base_insn(&*(ctx), (*insn2).op2)).op == IR_SYM
+        || (*base_insn(&*(ctx), (*insn2).op2)).op == IR_ALLOCA
+        || (*base_insn(&*(ctx), (*insn2).op2)).op == IR_VADDR
     {
         base2 = (*insn2).op2;
         off2 = (*insn2).op1;
@@ -3242,18 +3242,18 @@ pub unsafe extern "C" fn ir_check_partial_aliasing(
         if php_zend_type_core::value_is_zero(off1) {
             offset1 = 0;
         } else if ir_is_const_ref(off1)
-            && !ir_is_sym_const((*base_insn(ctx, off1)).op)
+            && !ir_is_sym_const((*base_insn(&*(ctx), off1)).op)
         {
-            offset1 = (*base_insn(ctx, off1)).val().addr;
+            offset1 = (*base_insn(&*(ctx), off1)).val().addr;
         } else {
             return IR_MAY_ALIAS;
         }
         if php_zend_type_core::value_is_zero(off2) {
             offset2 = 0;
         } else if ir_is_const_ref(off2)
-            && !ir_is_sym_const((*base_insn(ctx, off2)).op)
+            && !ir_is_sym_const((*base_insn(&*(ctx), off2)).op)
         {
-            offset2 = (*base_insn(ctx, off2)).val().addr;
+            offset2 = (*base_insn(&*(ctx), off2)).val().addr;
         } else {
             return IR_MAY_ALIAS;
         }
@@ -3273,23 +3273,23 @@ pub unsafe extern "C" fn ir_check_partial_aliasing(
             };
         }
     }
-    insn1 = base_insn(ctx, base1) as *const ir_insn;
-    insn2 = base_insn(ctx, base2) as *const ir_insn;
+    insn1 = base_insn(&*(ctx), base1) as *const ir_insn;
+    insn2 = base_insn(&*(ctx), base2) as *const ir_insn;
     while (*insn1).op == IR_ADD {
-        insn1 = base_insn(ctx, (*insn1).op2) as *const ir_insn;
+        insn1 = base_insn(&*(ctx), (*insn1).op2) as *const ir_insn;
         if (*insn1).op == IR_SYM || (*insn1).op == IR_ALLOCA || (*insn1).op == IR_VADDR
         {
             break;
         }
-        insn1 = base_insn(ctx, (*insn1).op1) as *const ir_insn;
+        insn1 = base_insn(&*(ctx), (*insn1).op1) as *const ir_insn;
     }
     while (*insn2).op == IR_ADD {
-        insn2 = base_insn(ctx, (*insn2).op2) as *const ir_insn;
+        insn2 = base_insn(&*(ctx), (*insn2).op2) as *const ir_insn;
         if (*insn2).op == IR_SYM || (*insn2).op == IR_ALLOCA || (*insn2).op == IR_VADDR
         {
             break;
         }
-        insn2 = base_insn(ctx, (*insn2).op1) as *const ir_insn;
+        insn2 = base_insn(&*(ctx), (*insn2).op1) as *const ir_insn;
     }
     if insn1 == insn2 {
         return IR_MAY_ALIAS;
@@ -3325,7 +3325,7 @@ pub unsafe fn ir_find_aliasing_load_i(
 ) -> ir_ref {
     let mut modified_regset: u32 = 0;
     while ref_ > limit {
-        let insn = base_insn(ctx, ref_) as *const ir_insn;
+        let insn = base_insn(&*(ctx), ref_) as *const ir_insn;
         if (*insn).op == IR_LOAD {
             if (*insn).op2 == addr {
                 if (*insn).type_ as ir_type == type_ {
@@ -3343,12 +3343,12 @@ pub unsafe fn ir_find_aliasing_load_i(
                 }
             }
         } else if (*insn).op == IR_STORE {
-            let type2 = (*base_insn(ctx, (*insn).op3)).type_ as ir_type;
+            let type2 = (*base_insn(&*(ctx), (*insn).op3)).type_ as ir_type;
             if (*insn).op2 == addr {
-                if (*base_insn(ctx, (*insn).op3)).op == IR_RLOAD
+                if (*base_insn(&*(ctx), (*insn).op3)).op == IR_RLOAD
                     && (modified_regset
                         & 1u32.wrapping_shl(
-                            (*base_insn(ctx, (*insn).op3)).op2 as u32,
+                            (*base_insn(&*(ctx), (*insn).op3)).op2 as u32,
                         ))
                         != 0
                 {
@@ -3376,7 +3376,7 @@ pub unsafe fn ir_find_aliasing_load_i(
         } else if (*insn).op == IR_RSTORE {
             modified_regset |= 1u32.wrapping_shl((*insn).op3 as u32);
         } else if (*insn).op == IR_CALL {
-            let func = base_insn(ctx, (*insn).op2) as *const ir_insn;
+            let func = base_insn(&*(ctx), (*insn).op2) as *const ir_insn;
             let func_proto: ir_ref;
             if (*func).op == IR_FUNC || (*func).op == IR_FUNC_ADDR {
                 func_proto = (*func).proto() as ir_ref;
@@ -3427,7 +3427,7 @@ pub unsafe fn ir_find_aliasing_vload_i(
     var: ir_ref,
 ) -> ir_ref {
     while ref_ > var {
-        let insn = base_insn(ctx, ref_) as *const ir_insn;
+        let insn = base_insn(&*(ctx), ref_) as *const ir_insn;
         if (*insn).op == IR_VLOAD {
             if (*insn).op2 == var {
                 if (*insn).type_ as ir_type == type_ {
@@ -3445,7 +3445,7 @@ pub unsafe fn ir_find_aliasing_vload_i(
                 }
             }
         } else if (*insn).op == IR_VSTORE {
-            let type2 = (*base_insn(ctx, (*insn).op3)).type_ as ir_type;
+            let type2 = (*base_insn(&*(ctx), (*insn).op3)).type_ as ir_type;
             if (*insn).op2 == var {
                 if type2 == type_ {
                     return (*insn).op3;
@@ -3464,7 +3464,7 @@ pub unsafe fn ir_find_aliasing_vload_i(
                 }
             }
         } else if (*insn).op == IR_CALL {
-            let func = base_insn(ctx, (*insn).op2) as *const ir_insn;
+            let func = base_insn(&*(ctx), (*insn).op2) as *const ir_insn;
             let func_proto: ir_ref;
             if (*func).op == IR_FUNC || (*func).op == IR_FUNC_ADDR {
                 func_proto = (*func).proto() as ir_ref;
@@ -3510,21 +3510,21 @@ pub unsafe fn ir_find_aliasing_store_i(
     limit: ir_ref,
 ) -> ir_ref {
     let mut next = IR_UNUSED;
-    let type_ = (*base_insn(ctx, val)).type_ as ir_type;
+    let type_ = (*base_insn(&*(ctx), val)).type_ as ir_type;
     let mut guarded = false;
     while ref_ > limit {
-        let mut insn = base_insn(ctx, ref_);
+        let mut insn = base_insn(&*(ctx), ref_);
         let mut check_aliasing: Option<ir_type> = None;
         if (*insn).op == IR_STORE {
             if (*insn).op2 == addr {
-                if (*base_insn(ctx, (*insn).op3)).type_ as ir_type == type_ {
+                if (*base_insn(&*(ctx), (*insn).op3)).type_ as ir_type == type_ {
                     if (*insn).op3 == val {
                         return ref_;
                     }
                     if !guarded {
                         if php_zend_type_core::ptr_is_absent((*ctx).use_lists.is_null()) {
                             if php_zend_type_core::value_is_nonzero(next) {
-                                (*base_insn(ctx, next)).op1 = (*insn).op1;
+                                (*base_insn(&*(ctx), next)).op1 = (*insn).op1;
                             } else {
                                 set_ctx_control(ctx, (*insn).op1);
                             }
@@ -3540,7 +3540,7 @@ pub unsafe fn ir_find_aliasing_store_i(
                                         as isize,
                                 );
                             }
-                            (*base_insn(ctx, next)).op1 = prev;
+                            (*base_insn(&*(ctx), next)).op1 = prev;
                             ir_use_list_remove_one(ctx, ref_, next);
                             ir_use_list_replace_one(ctx, prev, ref_, next);
                             if !ir_is_const_ref((*insn).op2) {
@@ -3559,7 +3559,7 @@ pub unsafe fn ir_find_aliasing_store_i(
                 }
             } else {
                 check_aliasing =
-                    Some((*base_insn(ctx, (*insn).op3)).type_ as ir_type);
+                    Some((*base_insn(&*(ctx), (*insn).op3)).type_ as ir_type);
             }
         } else if (*insn).op == IR_LOAD {
             if (*insn).op2 == addr {
@@ -3574,7 +3574,7 @@ pub unsafe fn ir_find_aliasing_store_i(
         } else if (*insn).op >= IR_START {
             if (*insn).op == IR_BEGIN && php_zend_type_core::value_is_nonzero((*insn).op1) && php_zend_type_core::value_is_zero((*insn).op2) {
                 ref_ = (*insn).op1;
-                insn = base_insn(ctx, ref_);
+                insn = base_insn(&*(ctx), ref_);
             } else {
                 break;
             }
@@ -3620,7 +3620,7 @@ pub unsafe fn ir_find_aliasing_vstore_i(
     let mut next = IR_UNUSED;
     let mut guarded = false;
     while ref_ > limit {
-        let mut insn = base_insn(ctx, ref_);
+        let mut insn = base_insn(&*(ctx), ref_);
         if (*insn).op == IR_VSTORE {
             if (*insn).op2 == var {
                 if (*insn).op3 == val {
@@ -3629,7 +3629,7 @@ pub unsafe fn ir_find_aliasing_vstore_i(
                 if !guarded {
                     if php_zend_type_core::ptr_is_absent((*ctx).use_lists.is_null()) {
                         if php_zend_type_core::value_is_nonzero(next) {
-                            (*base_insn(ctx, next)).op1 = (*insn).op1;
+                            (*base_insn(&*(ctx), next)).op1 = (*insn).op1;
                         } else {
                             set_ctx_control(ctx, (*insn).op1);
                         }
@@ -3644,7 +3644,7 @@ pub unsafe fn ir_find_aliasing_vstore_i(
                                     as isize,
                             );
                         }
-                        (*base_insn(ctx, next)).op1 = prev;
+                        (*base_insn(&*(ctx), next)).op1 = prev;
                         ir_use_list_remove_one(ctx, ref_, next);
                         ir_use_list_replace_one(ctx, prev, ref_, next);
                         if !ir_is_const_ref((*insn).op2) {
@@ -3671,7 +3671,7 @@ pub unsafe fn ir_find_aliasing_vstore_i(
         } else if (*insn).op >= IR_START {
             if (*insn).op == IR_BEGIN && php_zend_type_core::value_is_nonzero((*insn).op1) && php_zend_type_core::value_is_zero((*insn).op2) {
                 ref_ = (*insn).op1;
-                insn = base_insn(ctx, ref_);
+                insn = base_insn(&*(ctx), ref_);
             } else {
                 break;
             }
@@ -3704,7 +3704,7 @@ unsafe fn ir_last_guard(ctx: *mut ir_ctx) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
     let mut ref_ = ctx_control(ctx);
     loop {
-        let insn = base_insn(ctx, ref_);
+        let insn = base_insn(&*(ctx), ref_);
         if ir_is_bb_start((*insn).op)
             || (*insn).op == IR_GUARD
             || (*insn).op == IR_GUARD_NOT
@@ -3727,7 +3727,7 @@ pub unsafe extern "C" fn _ir_param(
     num: ir_ref,
 ) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
-    debug_assert!((*base_insn(ctx, ctx_control(ctx))).op == IR_START);
+    debug_assert!((*base_insn(&*(ctx), ctx_control(ctx))).op == IR_START);
     debug_assert!((*ctx).insns_count == num + 1);
     ir_param(ctx, type_, ctx_control(ctx), name, num)
 }
@@ -3741,10 +3741,10 @@ pub unsafe extern "C" fn _ir_var(
     let mut ref_ = ctx_control(ctx);
     loop {
         debug_assert!(php_zend_type_core::value_is_nonzero(ref_));
-        if ir_is_bb_start((*base_insn(ctx, ref_)).op) {
+        if ir_is_bb_start((*base_insn(&*(ctx), ref_)).op) {
             break;
         }
-        ref_ = (*base_insn(ctx, ref_)).op1;
+        ref_ = (*base_insn(&*(ctx), ref_)).op1;
     }
     ir_var(ctx, type_, ref_, name)
 }
@@ -3758,8 +3758,8 @@ pub unsafe extern "C" fn _ir_phi_2(
 ) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
     debug_assert!(
-        (*base_insn(ctx, ctx_control(ctx))).op == IR_MERGE
-            || (*base_insn(ctx, ctx_control(ctx))).op == IR_LOOP_BEGIN
+        (*base_insn(&*(ctx), ctx_control(ctx))).op == IR_MERGE
+            || (*base_insn(&*(ctx), ctx_control(ctx))).op == IR_LOOP_BEGIN
     );
     if src1 == src2 && src1 != IR_UNUSED {
         return src1;
@@ -3787,8 +3787,8 @@ pub unsafe extern "C" fn _ir_phi_n(
     }
     if php_zend_type_core::flags_are_clear((*ctx).flags, IR_OPT_FOLDING) {
         debug_assert!(
-            (*base_insn(ctx, ctx_control(ctx))).op == IR_MERGE
-                || (*base_insn(ctx, ctx_control(ctx))).op == IR_LOOP_BEGIN
+            (*base_insn(&*(ctx), ctx_control(ctx))).op == IR_MERGE
+                || (*base_insn(&*(ctx), ctx_control(ctx))).op == IR_LOOP_BEGIN
         );
         let ref_ = *inputs;
         if ref_ != IR_UNUSED {
@@ -3821,11 +3821,11 @@ pub unsafe extern "C" fn _ir_phi_set_op(
     mut pos: ir_ref,
     src: ir_ref,
 ) {
-    let insn = base_insn(ctx, phi);
+    let insn = base_insn(&*(ctx), phi);
     debug_assert!((*insn).op == IR_PHI);
     debug_assert!(
-        (*base_insn(ctx, (*insn).op1)).op == IR_MERGE
-            || (*base_insn(ctx, (*insn).op1)).op == IR_LOOP_BEGIN
+        (*base_insn(&*(ctx), (*insn).op1)).op == IR_MERGE
+            || (*base_insn(&*(ctx), (*insn).op1)).op == IR_LOOP_BEGIN
     );
     debug_assert!(php_zend_type_core::value_is_positive(pos) && pos < (*insn).inputs_count as ir_ref);
     pos += 1;
@@ -3844,9 +3844,9 @@ pub unsafe extern "C" fn _ir_start(ctx: *mut ir_ctx) {
 pub unsafe extern "C" fn _ir_entry(ctx: *mut ir_ctx, src: ir_ref, num: ir_ref) {
     debug_assert!(ctx_control(ctx) == 0);
     debug_assert!(
-        php_zend_type_core::flags_any_set(ir_op_flags[(*base_insn(ctx, src)).op as usize], IR_OP_FLAG_TERMINATOR)
-            || (*base_insn(ctx, src)).op == IR_END
-            || (*base_insn(ctx, src)).op == IR_LOOP_END
+        php_zend_type_core::flags_any_set(ir_op_flags[(*base_insn(&*(ctx), src)).op as usize], IR_OP_FLAG_TERMINATOR)
+            || (*base_insn(&*(ctx), src)).op == IR_END
+            || (*base_insn(&*(ctx), src)).op == IR_LOOP_END
     );
     let ref_ = ir_emit2(ctx, IR_ENTRY as u32, src, num);
     set_ctx_control(ctx, ref_);
@@ -3858,9 +3858,9 @@ pub unsafe extern "C" fn _ir_begin(ctx: *mut ir_ctx, src: ir_ref) {
     if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING)
         && php_zend_type_core::value_is_nonzero(src)
         && src + 1 == (*ctx).insns_count
-        && (*base_insn(ctx, src)).op == IR_END
+        && (*base_insn(&*(ctx), src)).op == IR_END
     {
-        let control = (*base_insn(ctx, src)).op1;
+        let control = (*base_insn(&*(ctx), src)).op1;
         set_ctx_control(ctx, control);
         (*ctx).insns_count -= 1;
     } else {
@@ -3870,12 +3870,12 @@ pub unsafe extern "C" fn _ir_begin(ctx: *mut ir_ctx, src: ir_ref) {
 }
 
 unsafe fn _ir_fold_condition(ctx: *const ir_ctx, mut ref_: ir_ref) -> ir_ref {
-    let mut insn = base_insn(ctx, ref_) as *const ir_insn;
+    let mut insn = base_insn(&*(ctx), ref_) as *const ir_insn;
     if (*insn).op == IR_NE && ir_is_const_ref((*insn).op2) {
-        let op2_insn = base_insn(ctx, (*insn).op2) as *const ir_insn;
+        let op2_insn = base_insn(&*(ctx), (*insn).op2) as *const ir_insn;
         if ir_is_type_int((*op2_insn).type_) && (*op2_insn).val().u64_ == 0 {
             ref_ = (*insn).op1;
-            insn = base_insn(ctx, ref_) as *const ir_insn;
+            insn = base_insn(&*(ctx), ref_) as *const ir_insn;
             if (*insn).op == IR_ALLOCA || (*insn).op == IR_VADDR {
                 return IR_TRUE;
             }
@@ -3883,7 +3883,7 @@ unsafe fn _ir_fold_condition(ctx: *const ir_ctx, mut ref_: ir_ref) -> ir_ref {
     } else if (*insn).op == IR_EQ && (*insn).op2 == IR_TRUE {
         ref_ = (*insn).op1;
     } else if (*insn).op == IR_EQ && (*insn).op2 == IR_NULL {
-        let op1_insn = base_insn(ctx, (*insn).op1) as *const ir_insn;
+        let op1_insn = base_insn(&*(ctx), (*insn).op1) as *const ir_insn;
         if (*op1_insn).op == IR_ALLOCA || (*op1_insn).op == IR_VADDR {
             return IR_FALSE;
         }
@@ -3899,7 +3899,7 @@ pub unsafe fn ir_check_dominating_predicates_i(
 ) -> ir_ref {
     let mut prev: *const ir_insn = ::core::ptr::null();
     while ref_ > limit {
-        let insn = base_insn(ctx, ref_) as *const ir_insn;
+        let insn = base_insn(&*(ctx), ref_) as *const ir_insn;
         if (*insn).op == IR_GUARD_NOT {
             if (*insn).op2 == condition {
                 return IR_FALSE;
@@ -3977,7 +3977,7 @@ macro_rules! ir_if_branch {
         pub unsafe extern "C" fn $name(ctx: *mut ir_ctx, if_ref: ir_ref) {
             debug_assert!(ctx_control(ctx) == 0);
             debug_assert!(php_zend_type_core::value_is_nonzero(if_ref));
-            debug_assert!((*base_insn(ctx, if_ref)).op == IR_IF);
+            debug_assert!((*base_insn(&*(ctx), if_ref)).op == IR_IF);
             let ref_ = if $cold {
                 ir_emit2(ctx, $op as u32, if_ref, 1)
             } else {
@@ -4025,7 +4025,7 @@ pub unsafe extern "C" fn _ir_merge_n(
     } else {
         let control = ir_emit_n(ctx, IR_MERGE as u32, n);
         set_ctx_control(ctx, control);
-        let ops = base_insn(ctx, control) as *mut ir_ref;
+        let ops = base_insn(&*(ctx), control) as *mut ir_ref;
         while php_zend_type_core::value_is_nonzero(n) {
             n -= 1;
             *ops.add((n + 1) as usize) = *inputs.offset(n as isize);
@@ -4040,7 +4040,7 @@ pub unsafe extern "C" fn _ir_merge_set_op(
     pos: ir_ref,
     src: ir_ref,
 ) {
-    let insn = base_insn(ctx, merge);
+    let insn = base_insn(&*(ctx), merge);
     debug_assert!((*insn).op == IR_MERGE || (*insn).op == IR_LOOP_BEGIN);
     debug_assert!(php_zend_type_core::value_is_positive(pos) && pos <= (*insn).inputs_count as ir_ref);
     *(insn as *mut ir_ref).add(pos as usize) = src;
@@ -4049,7 +4049,7 @@ pub unsafe extern "C" fn _ir_merge_set_op(
 #[export_name = "_ir_END_LIST"]
 pub unsafe extern "C" fn _ir_end_list(ctx: *mut ir_ctx, list: ir_ref) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
-    debug_assert!(php_zend_type_core::value_is_zero(list) || (*base_insn(ctx, list)).op == IR_END);
+    debug_assert!(php_zend_type_core::value_is_zero(list) || (*base_insn(&*(ctx), list)).op == IR_END);
     let ref_ = ir_emit2(ctx, IR_END as u32, ctx_control(ctx), list);
     set_ctx_control(ctx, IR_UNUSED);
     ref_
@@ -4062,7 +4062,7 @@ pub unsafe extern "C" fn _ir_end_phi_list(
     val: ir_ref,
 ) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
-    debug_assert!(php_zend_type_core::value_is_zero(list) || (*base_insn(ctx, list)).op == IR_END);
+    debug_assert!(php_zend_type_core::value_is_zero(list) || (*base_insn(&*(ctx), list)).op == IR_END);
     let ref_ = ir_emit3(ctx, IR_END as u32, ctx_control(ctx), list, val);
     set_ctx_control(ctx, IR_UNUSED);
     ref_
@@ -4075,7 +4075,7 @@ pub unsafe extern "C" fn _ir_merge_list(ctx: *mut ir_ctx, list: ir_ref) {
         let mut n: u32 = 0;
         debug_assert!(ctx_control(ctx) == 0);
         loop {
-            let insn = base_insn(ctx, ref_);
+            let insn = base_insn(&*(ctx), ref_);
             debug_assert!((*insn).op == IR_END);
             ref_ = (*insn).op2;
             n += 1;
@@ -4085,14 +4085,14 @@ pub unsafe extern "C" fn _ir_merge_list(ctx: *mut ir_ctx, list: ir_ref) {
         }
         debug_assert!(php_zend_type_core::value_is_positive(n));
         if php_zend_type_core::value_is_one(n) {
-            (*base_insn(ctx, list)).op2 = IR_UNUSED;
+            (*base_insn(&*(ctx), list)).op2 = IR_UNUSED;
             _ir_begin(ctx, list);
         } else {
             let control = ir_emit_n(ctx, IR_MERGE as u32, n as i32);
             set_ctx_control(ctx, control);
             ref_ = list;
             while php_zend_type_core::value_is_nonzero(n) {
-                let insn = base_insn(ctx, ref_);
+                let insn = base_insn(&*(ctx), ref_);
                 ir_set_op(ctx, control, n as i32, ref_);
                 ref_ = (*insn).op2;
                 (*insn).op2 = IR_UNUSED;
@@ -4107,7 +4107,7 @@ pub unsafe extern "C" fn _ir_phi_list(ctx: *mut ir_ctx, list: ir_ref) -> ir_ref 
     if list == IR_UNUSED {
         return IR_UNUSED;
     }
-    let end = base_insn(ctx, list);
+    let end = base_insn(&*(ctx), list);
     let phi: ir_ref;
     if php_zend_type_core::value_is_zero((*end).op2) {
         phi = (*end).op3;
@@ -4117,21 +4117,21 @@ pub unsafe extern "C" fn _ir_phi_list(ctx: *mut ir_ctx, list: ir_ref) -> ir_ref 
         _ir_merge_list(ctx, list);
         phi = IR_UNUSED;
     } else {
-        let type_ = (*base_insn(ctx, (*end).op3)).type_;
+        let type_ = (*base_insn(&*(ctx), (*end).op3)).type_;
         _ir_merge_list(ctx, list);
-        let merge = base_insn(ctx, ctx_control(ctx));
+        let merge = base_insn(&*(ctx), ctx_control(ctx));
         debug_assert!((*merge).op == IR_MERGE);
         phi = ir_emit_n(
             ctx,
             ir_opt(IR_PHI as u32, type_ as u32),
             (*merge).inputs_count as i32 + 1,
         );
-        let merge = base_insn(ctx, ctx_control(ctx));
+        let merge = base_insn(&*(ctx), ctx_control(ctx));
         let ops = merge as *const ir_ref;
         ir_set_op(ctx, phi, 1, ctx_control(ctx));
         let mut i = 0;
         while i < (*merge).inputs_count as i32 {
-            let end = base_insn(ctx, *ops.add((i + 1) as usize));
+            let end = base_insn(&*(ctx), *ops.add((i + 1) as usize));
             ir_set_op(ctx, phi, i + 2, (*end).op3);
             (*end).op3 = IR_END as ir_ref;
             i += 1;
@@ -4268,10 +4268,10 @@ pub unsafe extern "C" fn _ir_unreachable(ctx: *mut ir_ctx) {
         IR_UNREACHABLE as u32,
         ctx_control(ctx),
         IR_UNUSED,
-        (*base_insn(ctx, 1)).op1,
+        (*base_insn(&*(ctx), 1)).op1,
     );
     set_ctx_control(ctx, ref_);
-    (*base_insn(ctx, 1)).op1 = ref_;
+    (*base_insn(&*(ctx), 1)).op1 = ref_;
     set_ctx_control(ctx, IR_UNUSED);
 }
 
@@ -4397,7 +4397,7 @@ pub unsafe extern "C" fn _ir_case_default(ctx: *mut ir_ctx, switch_ref: ir_ref) 
 #[export_name = "_ir_RETURN"]
 pub unsafe extern "C" fn _ir_return(ctx: *mut ir_ctx, val: ir_ref) {
     let type_ = if val != IR_UNUSED {
-        (*base_insn(ctx, val)).type_ as ir_type
+        (*base_insn(&*(ctx), val)).type_ as ir_type
     } else {
         IR_VOID as ir_type
     };
@@ -4411,10 +4411,10 @@ pub unsafe extern "C" fn _ir_return(ctx: *mut ir_ctx, val: ir_ref) {
         IR_RETURN as u32,
         ctx_control(ctx),
         val,
-        (*base_insn(ctx, 1)).op1,
+        (*base_insn(&*(ctx), 1)).op1,
     );
     set_ctx_control(ctx, ref_);
-    (*base_insn(ctx, 1)).op1 = ref_;
+    (*base_insn(&*(ctx), 1)).op1 = ref_;
     set_ctx_control(ctx, IR_UNUSED);
 }
 
@@ -4426,10 +4426,10 @@ pub unsafe extern "C" fn _ir_ijmp(ctx: *mut ir_ctx, addr: ir_ref) {
         IR_IJMP as u32,
         ctx_control(ctx),
         addr,
-        (*base_insn(ctx, 1)).op1,
+        (*base_insn(&*(ctx), 1)).op1,
     );
     set_ctx_control(ctx, ref_);
-    (*base_insn(ctx, 1)).op1 = ref_;
+    (*base_insn(&*(ctx), 1)).op1 = ref_;
     set_ctx_control(ctx, IR_UNUSED);
 }
 
@@ -4505,7 +4505,7 @@ pub unsafe extern "C" fn _ir_guard_not(
 pub unsafe extern "C" fn _ir_snapshot(ctx: *mut ir_ctx, n: ir_ref) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
     let snapshot = ir_emit_n(ctx, IR_SNAPSHOT as u32, 1 + n);
-    (*base_insn(ctx, snapshot)).op1 = ctx_control(ctx);
+    (*base_insn(&*(ctx), snapshot)).op1 = ctx_control(ctx);
     set_ctx_control(ctx, snapshot);
     snapshot
 }
@@ -4517,7 +4517,7 @@ pub unsafe extern "C" fn _ir_snapshot_set_op(
     mut pos: ir_ref,
     val: ir_ref,
 ) {
-    let insn = base_insn(ctx, snapshot);
+    let insn = base_insn(&*(ctx), snapshot);
     debug_assert!(val < snapshot);
     debug_assert!((*insn).op == IR_SNAPSHOT);
     pos += 1;
@@ -4640,8 +4640,8 @@ pub unsafe extern "C" fn _ir_rstore(ctx: *mut ir_ctx, reg: ir_ref, val: ir_ref) 
 pub unsafe extern "C" fn _ir_store(ctx: *mut ir_ctx, addr: ir_ref, val: ir_ref) {
     debug_assert!(ctx_control(ctx) != 0);
     if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
-        if (*base_insn(ctx, addr)).op == IR_VADDR {
-            _ir_vstore(ctx, (*base_insn(ctx, addr)).op1, val);
+        if (*base_insn(&*(ctx), addr)).op == IR_VADDR {
+            _ir_vstore(ctx, (*base_insn(&*(ctx), addr)).op1, val);
             return;
         }
         if ir_find_aliasing_store_i(
@@ -5320,7 +5320,7 @@ unsafe fn _ir_fold_cse(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3
             limit = op3;
         }
         while ref_ >= limit {
-            let insn = base_insn(ctx, ref_);
+            let insn = base_insn(&*(ctx), ref_);
             if ((*insn).op as u32 | (((*insn).type_ as u32) << 8)) == opt && (*insn).op1 == op1 && (*insn).op2 == op2 && (*insn).op3 == op3 {
                 return ref_;
             }
@@ -5336,10 +5336,10 @@ unsafe fn _ir_fold_cse(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3
 
 // _ir_fold_cast (ir.c:893-902).
 unsafe fn _ir_fold_cast(ctx: *mut ir_ctx, ref_: ir_ref, type_: ir_type) -> ir_ref {
-    if (*base_insn(ctx, ref_)).type_ as ir_type == type_ {
+    if (*base_insn(&*(ctx), ref_)).type_ as ir_type == type_ {
         ref_
-    } else if ir_is_const_ref(ref_) && !ir_is_sym_const((*base_insn(ctx, ref_)).op) {
-        ir_const(ctx, (*base_insn(ctx, ref_)).val(), type_ as u8)
+    } else if ir_is_const_ref(ref_) && !ir_is_sym_const((*base_insn(&*(ctx), ref_)).op) {
+        ir_const(ctx, (*base_insn(&*(ctx), ref_)).val(), type_ as u8)
     } else {
         ir_emit1(ctx, ir_opt(IR_BITCAST as u32, type_ as u32), ref_)
     }
@@ -6074,7 +6074,7 @@ pub unsafe extern "C" fn ir_folding(
             ref_ = ir_emit(ctx, opt, op1, op2, op3);
             let op = opt & IR_OPT_OP_MASK;
             let prev = (*ctx).prev_insn_chain[op as usize];
-            let insn = base_insn(ctx, ref_);
+            let insn = base_insn(&*(ctx), ref_);
             if php_zend_type_core::value_is_zero(prev) || ref_.wrapping_sub(prev) > 0xffff {
                 (*insn).inputs_count = 0; // prev_insn_offset
             } else {
@@ -6152,7 +6152,7 @@ pub unsafe extern "C" fn ir_fold3(
 #[export_name = "_ir_DIV"]
 pub unsafe extern "C" fn _ir_div(ctx: *mut ir_ctx, type_: ir_type, op1: ir_ref, op2: ir_ref) -> ir_ref {
     let guard = if ir_is_type_fp(type_ as u8)
-        || (ir_is_const_ref(op2) && (*base_insn(ctx, op2)).val().u64_ != 0)
+        || (ir_is_const_ref(op2) && (*base_insn(&*(ctx), op2)).val().u64_ != 0)
     {
         IR_UNUSED
     } else {
@@ -6163,7 +6163,7 @@ pub unsafe extern "C" fn _ir_div(ctx: *mut ir_ctx, type_: ir_type, op1: ir_ref, 
 
 #[export_name = "_ir_MOD"]
 pub unsafe extern "C" fn _ir_mod(ctx: *mut ir_ctx, type_: ir_type, op1: ir_ref, op2: ir_ref) -> ir_ref {
-    let guard = if ir_is_const_ref(op2) && (*base_insn(ctx, op2)).val().u64_ != 0 {
+    let guard = if ir_is_const_ref(op2) && (*base_insn(&*(ctx), op2)).val().u64_ != 0 {
         IR_UNUSED
     } else {
         ir_last_guard(ctx)
@@ -6190,7 +6190,7 @@ pub unsafe extern "C" fn _ir_vload(ctx: *mut ir_ctx, type_: ir_type, var: ir_ref
     if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
         let ref_ = ir_find_aliasing_vload_i(ctx, ctx_control(ctx), type_, var);
         if php_zend_type_core::value_is_nonzero(ref_) {
-            let insn = base_insn(ctx, ref_);
+            let insn = base_insn(&*(ctx), ref_);
             if (*insn).type_ as ir_type == type_ {
                 return ref_;
             } else if ir_type_size[(*insn).type_ as usize] == ir_type_size[type_ as usize] {
@@ -6216,8 +6216,8 @@ pub unsafe extern "C" fn _ir_vload(ctx: *mut ir_ctx, type_: ir_type, var: ir_ref
 pub unsafe extern "C" fn _ir_load(ctx: *mut ir_ctx, type_: ir_type, addr: ir_ref) -> ir_ref {
     debug_assert!(ctx_control(ctx) != 0);
     if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
-        if (*base_insn(ctx, addr)).op == IR_VADDR {
-            return _ir_vload(ctx, type_, (*base_insn(ctx, addr)).op1);
+        if (*base_insn(&*(ctx), addr)).op == IR_VADDR {
+            return _ir_vload(ctx, type_, (*base_insn(&*(ctx), addr)).op1);
         }
         let ref_ = ir_find_aliasing_load_i(
             ctx,
@@ -6227,7 +6227,7 @@ pub unsafe extern "C" fn _ir_load(ctx: *mut ir_ctx, type_: ir_type, addr: ir_ref
             if php_zend_type_core::value_is_positive(addr) { addr } else { 1 },
         );
         if php_zend_type_core::value_is_nonzero(ref_) {
-            let insn = base_insn(ctx, ref_);
+            let insn = base_insn(&*(ctx), ref_);
             if (*insn).type_ as ir_type == type_ {
                 return ref_;
             } else if ir_type_size[(*insn).type_ as usize] == ir_type_size[type_ as usize] {
