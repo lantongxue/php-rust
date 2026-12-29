@@ -122,7 +122,7 @@ pub struct fpm_child_s {
     pub shm_slot_i: ::core::ffi::c_int,
     pub fd_stdout: ::core::ffi::c_int,
     pub fd_stderr: ::core::ffi::c_int,
-    pub tracer: php_zend_layout::OptExternFn1<*mut fpm_child_s, ()>,
+    pub tracer: php_zend_layout::OptRustFn1<*mut fpm_child_s, ()>,
     pub slow_logged: timeval,
     pub idle_kill: bool,
     pub postponed_free: bool,
@@ -168,7 +168,7 @@ pub const FPM_EV_EDGE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 static mut last_faults: *mut time_t = ::core::ptr::null::<time_t>() as *mut time_t;
 static mut fault: ::core::ffi::c_int = 0;
-unsafe extern "C" fn fpm_children_cleanup(
+unsafe fn fpm_children_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
@@ -195,7 +195,7 @@ unsafe fn fpm_child_free(mut child: *mut fpm_child_s) {
     }
     free(child as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn fpm_postponed_child_free(
+unsafe fn fpm_postponed_child_free(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,

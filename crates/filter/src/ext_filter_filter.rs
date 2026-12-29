@@ -230,8 +230,8 @@ extern "C" {
     );
     static mut core_globals: _php_core_globals;
     fn sapi_register_input_filter(
-        input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
-        input_filter_init: php_zend_layout::OptExternFn0<::core::ffi::c_uint>,
+        input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
+        input_filter_init: php_zend_layout::OptRustFn0<::core::ffi::c_uint>,
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
@@ -608,7 +608,7 @@ pub struct _zend_filter_globals {
 pub struct filter_list_entry {
     pub name: *const ::core::ffi::c_char,
     pub id: ::core::ffi::c_int,
-    pub function: php_zend_layout::OptExternFn4<*mut zval, zend_long, *mut zval, *mut ::core::ffi::c_char, zend_result>,
+    pub function: php_zend_layout::OptRustFn4<*mut zval, zend_long, *mut zval, *mut ::core::ffi::c_char, zend_result>,
 }
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
@@ -1189,7 +1189,7 @@ pub unsafe fn zm_info_filter(mut zend_module: *mut zend_module_entry) {
 fn php_find_filter(mut id: zend_long) -> filter_list_entry {
     filter_list[crate::filter_core::find_filter_index(id as i64)]
 }
-unsafe extern "C" fn php_sapi_filter_init() -> ::core::ffi::c_uint {
+unsafe fn php_sapi_filter_init() -> ::core::ffi::c_uint {
     filter_globals.get_array.u1.type_info = IS_UNDEF as uint32_t;
     filter_globals.post_array.u1.type_info = IS_UNDEF as uint32_t;
     filter_globals.cookie_array.u1.type_info = IS_UNDEF as uint32_t;
@@ -1303,7 +1303,7 @@ unsafe fn php_zval_filter(
         }
     }
 }
-unsafe extern "C" fn php_sapi_filter(
+unsafe fn php_sapi_filter(
     mut arg: ::core::ffi::c_int,
     mut var: *const ::core::ffi::c_char,
     mut val: *mut *mut ::core::ffi::c_char,

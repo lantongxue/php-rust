@@ -516,8 +516,8 @@ pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attr
 pub type zend_attribute = _zend_attribute;
 pub type EnchantBroker = str_enchant_broker;
 pub type EnchantDict = str_enchant_dict;
-pub type EnchantBrokerDescribeFn = php_zend_layout::OptExternFn4<*const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_void, ()>;
-pub type EnchantDictDescribeFn = php_zend_layout::OptExternFn5<*const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_void, ()>;
+pub type EnchantBrokerDescribeFn = php_zend_layout::OptRustFn4<*const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_void, ()>;
+pub type EnchantDictDescribeFn = php_zend_layout::OptRustFn5<*const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_void, ()>;
 pub type enchant_dict = _dict_struct;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -742,7 +742,7 @@ pub static mut enchant_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn enumerate_providers_fn(
+unsafe fn enumerate_providers_fn(
     name: *const ::core::ffi::c_char,
     desc: *const ::core::ffi::c_char,
     file: *const ::core::ffi::c_char,
@@ -783,7 +783,7 @@ unsafe extern "C" fn enumerate_providers_fn(
     );
     add_next_index_zval(zdesc, &raw mut tmp_array);
 }
-unsafe extern "C" fn describe_dict_fn(
+unsafe fn describe_dict_fn(
     lang: *const ::core::ffi::c_char,
     name: *const ::core::ffi::c_char,
     desc: *const ::core::ffi::c_char,
@@ -808,7 +808,7 @@ unsafe extern "C" fn describe_dict_fn(
     add_assoc_string(zdesc, b"desc\0" as *const u8 as *const ::core::ffi::c_char, desc);
     add_assoc_string(zdesc, b"file\0" as *const u8 as *const ::core::ffi::c_char, file);
 }
-unsafe extern "C" fn php_enchant_list_dicts_fn(
+unsafe fn php_enchant_list_dicts_fn(
     lang_tag: *const ::core::ffi::c_char,
     provider_name: *const ::core::ffi::c_char,
     provider_desc: *const ::core::ffi::c_char,
@@ -925,7 +925,7 @@ pub unsafe fn zm_startup_enchant(
     register_enchant_symbols(module_number);
     return SUCCESS;
 }
-unsafe extern "C" fn __enumerate_providers_fn(
+unsafe fn __enumerate_providers_fn(
     name: *const ::core::ffi::c_char,
     desc: *const ::core::ffi::c_char,
     file: *const ::core::ffi::c_char,

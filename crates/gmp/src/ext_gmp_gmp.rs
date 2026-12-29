@@ -632,8 +632,8 @@ pub struct _gmp_object {
     pub num: mpz_t,
     pub std: zend_object,
 }
-pub type gmp_binary_op_t = php_zend_layout::OptExternFn3<mpz_ptr, mpz_srcptr, mpz_srcptr, ()>;
-pub type gmp_binary_ui_op_t = php_zend_layout::OptExternFn3<mpz_ptr, mpz_srcptr, gmp_ulong, ()>;
+pub type gmp_binary_op_t = php_zend_layout::OptRustFn3<mpz_ptr, mpz_srcptr, mpz_srcptr, ()>;
+pub type gmp_binary_ui_op_t = php_zend_layout::OptRustFn3<mpz_ptr, mpz_srcptr, gmp_ulong, ()>;
 pub type gmp_ulong = ::core::ffi::c_ulong;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
 pub type php_serialize_data_t = *mut php_serialize_data;
@@ -1185,7 +1185,7 @@ unsafe fn binop_operator_helper(
     }
     if gmp_op
         == Some(
-            __gmpz_tdiv_q,
+            php_zend_helpers::transmute_const(__gmpz_tdiv_q as *const ()),
         )
         && (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
             crate::gmp_core::mpz_sign((*gmp_op2)._mp_size)
@@ -1202,7 +1202,7 @@ unsafe fn binop_operator_helper(
     }
     if gmp_op
         == Some(
-            __gmpz_mod,
+            php_zend_helpers::transmute_const(__gmpz_mod as *const ()),
         )
         && (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
             crate::gmp_core::mpz_sign((*gmp_op2)._mp_size)
@@ -1379,7 +1379,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_ADD => {
             return binop_operator_helper(
                 Some(
-                    __gmpz_add
+                    php_zend_helpers::transmute_const(__gmpz_add as *const ())
                        ,
                 ),
                 result,
@@ -1390,7 +1390,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_SUB => {
             return binop_operator_helper(
                 Some(
-                    __gmpz_sub
+                    php_zend_helpers::transmute_const(__gmpz_sub as *const ())
                        ,
                 ),
                 result,
@@ -1401,7 +1401,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_MUL => {
             return binop_operator_helper(
                 Some(
-                    __gmpz_mul
+                    php_zend_helpers::transmute_const(__gmpz_mul as *const ())
                        ,
                 ),
                 result,
@@ -1412,7 +1412,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_POW => {
             return shift_operator_helper(
                 Some(
-                    __gmpz_pow_ui
+                    php_zend_helpers::transmute_const(__gmpz_pow_ui as *const ())
                        ,
                 ),
                 result,
@@ -1424,7 +1424,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_DIV => {
             return binop_operator_helper(
                 Some(
-                    __gmpz_tdiv_q
+                    php_zend_helpers::transmute_const(__gmpz_tdiv_q as *const ())
                        ,
                 ),
                 result,
@@ -1435,7 +1435,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_MOD => {
             return binop_operator_helper(
                 Some(
-                    __gmpz_mod
+                    php_zend_helpers::transmute_const(__gmpz_mod as *const ())
                        ,
                 ),
                 result,
@@ -1446,7 +1446,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_SL => {
             return shift_operator_helper(
                 Some(
-                    __gmpz_mul_2exp
+                    php_zend_helpers::transmute_const(__gmpz_mul_2exp as *const ())
                        ,
                 ),
                 result,
@@ -1458,7 +1458,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_SR => {
             return shift_operator_helper(
                 Some(
-                    __gmpz_fdiv_q_2exp
+                    php_zend_helpers::transmute_const(__gmpz_fdiv_q_2exp as *const ())
                        ,
                 ),
                 result,
@@ -1470,7 +1470,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_BW_OR => {
             return binop_operator_helper(
                 Some(
-                    __gmpz_ior
+                    php_zend_helpers::transmute_const(__gmpz_ior as *const ())
                        ,
                 ),
                 result,
@@ -1481,7 +1481,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_BW_AND => {
             return binop_operator_helper(
                 Some(
-                    __gmpz_and
+                    php_zend_helpers::transmute_const(__gmpz_and as *const ())
                        ,
                 ),
                 result,
@@ -1492,7 +1492,7 @@ unsafe fn gmp_do_operation_ex(
         ZEND_BW_XOR => {
             return binop_operator_helper(
                 Some(
-                    __gmpz_xor
+                    php_zend_helpers::transmute_const(__gmpz_xor as *const ())
                        ,
                 ),
                 result,
@@ -1686,9 +1686,9 @@ unsafe fn gmp_unserialize(
                     zend_std_get_properties(zobj),
                     (*zv).value.arr,
                     ::core::mem::transmute::<
-                        php_zend_layout::OptExternFn1<*mut zval, ()>,
+                        php_zend_layout::OptRustFn1<*mut zval, ()>,
                         copy_ctor_func_t,
-                    >(Some(zval_add_ref)),
+                    >(Some(php_zend_helpers::transmute_const(zval_add_ref as *const ()))),
                 );
             }
             retval = SUCCESS;

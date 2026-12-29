@@ -91,7 +91,7 @@ pub struct fpm_child_s {
     pub shm_slot_i: ::core::ffi::c_int,
     pub fd_stdout: ::core::ffi::c_int,
     pub fd_stderr: ::core::ffi::c_int,
-    pub tracer: php_zend_layout::OptExternFn1<*mut fpm_child_s, ()>,
+    pub tracer: php_zend_layout::OptRustFn1<*mut fpm_child_s, ()>,
     pub slow_logged: timeval,
     pub idle_kill: bool,
     pub postponed_free: bool,
@@ -144,21 +144,21 @@ static mut children_bury_timer: fpm_event_s = fpm_event_s {
     index: 0,
     which: 0,
 };
-unsafe extern "C" fn fpm_event_cleanup(
+unsafe fn fpm_event_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
     fpm_event_queue_destroy(&raw mut fpm_event_queue_timer);
     fpm_event_queue_destroy(&raw mut fpm_event_queue_fd);
 }
-unsafe extern "C" fn fpm_postponed_children_bury(
+unsafe fn fpm_postponed_children_bury(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
     fpm_children_bury();
 }
-unsafe extern "C" fn fpm_got_signal(
+unsafe fn fpm_got_signal(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
@@ -772,7 +772,7 @@ pub unsafe fn fpm_event_set(
     mut ev: *mut fpm_event_s,
     mut fd: ::core::ffi::c_int,
     mut flags: ::core::ffi::c_int,
-    mut callback: php_zend_layout::OptExternFn3<*mut fpm_event_s, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>,
+    mut callback: php_zend_layout::OptRustFn3<*mut fpm_event_s, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(ev.is_null()) || callback.is_none() || fd < -(1 as ::core::ffi::c_int) {
@@ -784,7 +784,7 @@ pub unsafe fn fpm_event_set(
         ::core::mem::size_of::<fpm_event_s>() as size_t,
     );
     (*ev).fd = fd;
-    (*ev).callback = callback;
+    (*ev).callback = php_zend_helpers::transmute_const(callback);
     (*ev).arg = arg;
     (*ev).flags = flags;
     return 0 as ::core::ffi::c_int;

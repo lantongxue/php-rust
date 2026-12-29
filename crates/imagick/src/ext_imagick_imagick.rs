@@ -1484,7 +1484,7 @@ pub extern "C" fn php_imagick_init_globals(
     (*imagick_globals_0).allow_zero_dimension_images = false;
     (*imagick_globals_0).shutdown_sleep_count = 10 as zend_long;
 }
-unsafe extern "C" fn php_imagick_count_elements(
+unsafe fn php_imagick_count_elements(
     mut object: *mut zend_object,
     mut count: *mut zend_long,
 ) -> ::core::ffi::c_int {
@@ -2032,7 +2032,7 @@ pub unsafe fn zm_startup_imagick(
            ,
     );
     imagick_object_handlers.count_elements = ::core::mem::transmute::<
-        php_zend_layout::OptExternFn2<*mut zend_object, *mut zend_long, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut zend_object, *mut zend_long, ::core::ffi::c_int>,
         zend_object_count_elements_t,
     >(
         Some(

@@ -115,7 +115,7 @@ extern "C" {
     );
     fn evhttp_connection_set_closecb(
         evcon: *mut evhttp_connection,
-        _: php_zend_layout::OptExternFn2<*mut evhttp_connection, *mut ::core::ffi::c_void, ()>,
+        _: php_zend_layout::OptRustFn2<*mut evhttp_connection, *mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     );
     fn evhttp_connection_get_peer(
@@ -411,7 +411,7 @@ unsafe extern "C" fn get_base(mut evcon: *mut php_event_http_conn_t) -> *mut eve
     }
     return evhttp_connection_get_base((*evcon).conn);
 }
-unsafe extern "C" fn _conn_close_cb(
+unsafe fn _conn_close_cb(
     mut conn: *mut evhttp_connection,
     mut arg: *mut ::core::ffi::c_void,
 ) {

@@ -344,7 +344,7 @@ pub struct fpm_child_s {
     pub shm_slot_i: ::core::ffi::c_int,
     pub fd_stdout: ::core::ffi::c_int,
     pub fd_stderr: ::core::ffi::c_int,
-    pub tracer: php_zend_layout::OptExternFn1<*mut fpm_child_s, ()>,
+    pub tracer: php_zend_layout::OptRustFn1<*mut fpm_child_s, ()>,
     pub slow_logged: timeval,
     pub idle_kill: bool,
     pub postponed_free: bool,
@@ -671,7 +671,7 @@ unsafe fn fpm_php_trace_dump(
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_php_trace(mut child: *mut fpm_child_s) {
+pub unsafe fn fpm_php_trace(mut child: *mut fpm_child_s) {
     fpm_scoreboard_update(
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,

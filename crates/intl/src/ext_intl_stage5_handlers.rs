@@ -84,7 +84,7 @@ pub unsafe fn timezone_object_construct(id: String, object: *mut zval) {
     (*to).should_delete = true;
 }
 
-unsafe extern "C" fn timezone_free_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn timezone_free_obj(object: *mut ::core::ffi::c_void) {
     let to = (object as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout;
     if php_zend_type_core::ptr_is_present((*to).handle.is_null()) && (*to).should_delete {
         drop(Box::from_raw((*to).handle as *mut String));
@@ -107,7 +107,7 @@ unsafe extern "C" fn timezone_create_object(
     zo as *mut ::core::ffi::c_void
 }
 
-unsafe extern "C" fn timezone_clone_obj(
+unsafe fn timezone_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let to_orig = (object as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout;
@@ -1298,23 +1298,23 @@ pub struct zoi_with_current_layout {
     pub zoi: zend_object_iterator_layout,
     pub current: zval,
     pub wrapping_obj: zval,
-    pub destroy_it: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
+    pub destroy_it: php_zend_layout::OptRustFn1<*mut zend_object_iterator_layout, ()>,
 }
 #[repr(C)]
 pub struct zend_object_iterator_funcs_layout {
-    pub dtor: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
-    pub valid: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, i32>,
+    pub dtor: php_zend_layout::OptRustFn1<*mut zend_object_iterator_layout, ()>,
+    pub valid: php_zend_layout::OptRustFn1<*mut zend_object_iterator_layout, i32>,
     pub get_current_data:
-        php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, *mut zval>,
+        php_zend_layout::OptRustFn1<*mut zend_object_iterator_layout, *mut zval>,
     pub get_current_key:
-        php_zend_layout::OptExternFn2<*mut zend_object_iterator_layout, *mut zval, ()>,
-    pub move_forward: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
-    pub rewind: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
-    pub invalidate_current: php_zend_layout::OptExternFn1<*mut zend_object_iterator_layout, ()>,
-    pub get_gc: php_zend_layout::OptExternFn3<*mut zend_object_iterator_layout, *mut *mut zval, *mut i32, *mut zend_array>,
+        php_zend_layout::OptRustFn2<*mut zend_object_iterator_layout, *mut zval, ()>,
+    pub move_forward: php_zend_layout::OptRustFn1<*mut zend_object_iterator_layout, ()>,
+    pub rewind: php_zend_layout::OptRustFn1<*mut zend_object_iterator_layout, ()>,
+    pub invalidate_current: php_zend_layout::OptRustFn1<*mut zend_object_iterator_layout, ()>,
+    pub get_gc: php_zend_layout::OptRustFn3<*mut zend_object_iterator_layout, *mut *mut zval, *mut i32, *mut zend_array>,
 }
 
-pub unsafe extern "C" fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layout) {
+pub unsafe fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layout) {
     let zoi = iter as *mut zoi_with_current_layout;
     if (*zoi).current.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*zoi).current);
@@ -1328,7 +1328,7 @@ pub unsafe extern "C" fn zoi_with_current_dtor(iter: *mut zend_object_iterator_l
     // zend_object_iterator_dtor... upstream zoi_with_current_dtor
     // does not efree; the std object free does.
 }
-pub unsafe extern "C" fn zoi_with_current_valid(iter: *mut zend_object_iterator_layout) -> i32 {
+pub unsafe fn zoi_with_current_valid(iter: *mut zend_object_iterator_layout) -> i32 {
     let zoi = iter as *mut zoi_with_current_layout;
     if (*zoi).current.u1 & 0xff == IS_UNDEF {
         FAILURE
@@ -1336,13 +1336,13 @@ pub unsafe extern "C" fn zoi_with_current_valid(iter: *mut zend_object_iterator_
         SUCCESS
     }
 }
-pub unsafe extern "C" fn zoi_with_current_get_current_data(
+pub unsafe fn zoi_with_current_get_current_data(
     iter: *mut zend_object_iterator_layout,
 ) -> *mut zval {
     let zoi = iter as *mut zoi_with_current_layout;
     &raw mut (*zoi).current
 }
-pub unsafe extern "C" fn zoi_with_current_invalidate_current(
+pub unsafe fn zoi_with_current_invalidate_current(
     iter: *mut zend_object_iterator_layout,
 ) {
     let zoi = iter as *mut zoi_with_current_layout;
@@ -1351,7 +1351,7 @@ pub unsafe extern "C" fn zoi_with_current_invalidate_current(
         (*zoi).current.u1 = IS_UNDEF;
     }
 }
-pub unsafe extern "C" fn zoi_with_current_get_gc(
+pub unsafe fn zoi_with_current_get_gc(
     iter: *mut zend_object_iterator_layout,
     table: *mut *mut zval,
     n: *mut i32,
@@ -1364,7 +1364,7 @@ pub unsafe extern "C" fn zoi_with_current_get_gc(
 
 pub use crate::ext_intl_stage5_calendar::cal_fetch_no_reset as iterator_fetch_no_check;
 
-unsafe extern "C" fn string_enum_move_forward(iter: *mut zend_object_iterator_layout) {
+unsafe fn string_enum_move_forward(iter: *mut zend_object_iterator_layout) {
     let zoi = iter as *mut zoi_with_current_layout;
     zoi_with_current_invalidate_current(iter);
     let se = (*iter).data.value.ptr as *mut StringEnum;
@@ -1378,7 +1378,7 @@ unsafe extern "C" fn string_enum_move_forward(iter: *mut zend_object_iterator_la
         );
     }
 }
-unsafe extern "C" fn string_enum_rewind(iter: *mut zend_object_iterator_layout) {
+unsafe fn string_enum_rewind(iter: *mut zend_object_iterator_layout) {
     let zoi = iter as *mut zoi_with_current_layout;
     if (*zoi).current.u1 & 0xff != IS_UNDEF {
         zoi_with_current_invalidate_current(iter);
@@ -1387,7 +1387,7 @@ unsafe extern "C" fn string_enum_rewind(iter: *mut zend_object_iterator_layout) 
     (*se).pos = 0;
     string_enum_move_forward(iter);
 }
-unsafe extern "C" fn string_enum_destroy_it(iter: *mut zend_object_iterator_layout) {
+unsafe fn string_enum_destroy_it(iter: *mut zend_object_iterator_layout) {
     let se = (*iter).data.value.ptr as *mut StringEnum;
     if php_zend_type_core::ptr_is_present(se.is_null()) {
         drop(Box::from_raw(se));
@@ -1529,12 +1529,12 @@ pub unsafe fn intl_register_intliterator_class() {
         &raw const INTLITERATOR_HANDLERS as *const ::core::ffi::c_void;
     // ce->get_iterator @392
     *((class_entry as *mut u8).add(392)
-        as *mut php_zend_layout::OptExternFn3<*mut zend_class_entry, *mut zval, i32, *mut ::core::ffi::c_void>) = Some(intliterator_get_iterator);
+        as *mut php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zval, i32, *mut ::core::ffi::c_void>) = Some(php_zend_helpers::transmute_const(intliterator_get_iterator as *const ()));
     init_handlers(
         &raw mut INTLITERATOR_HANDLERS,
         INTL_OBJECT_ZO_OFFSET as i32,
-        Some(intliterator_free_obj),
-        Some(intliterator_dtor_obj),
+        Some(php_zend_helpers::transmute_const(intliterator_free_obj as *const ())),
+        Some(php_zend_helpers::transmute_const(intliterator_dtor_obj as *const ())),
         None,
     );
     handler_set_get_gc(&mut INTLITERATOR_HANDLERS, intliterator_get_gc);

@@ -81,7 +81,7 @@ extern "C" {
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> u8 {
+pub unsafe fn zval_get_type(mut pz: *const zval) -> u8 {
     (*pz).u1.v.type_0
 }
 
@@ -175,7 +175,7 @@ pub unsafe extern "C" fn zend_string_alloc(len: usize, persistent: bool) -> *mut
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_init(
+pub unsafe fn zend_string_init(
     str: *const ::core::ffi::c_char,
     len: usize,
     persistent: bool,
@@ -799,7 +799,7 @@ pub unsafe fn smart_str_free_ex(str: *mut smart_str, persistent: bool) {
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn smart_str_appendl(
+pub unsafe fn smart_str_appendl(
     dest: *mut smart_str,
     src: *const ::core::ffi::c_char,
     length: usize,
@@ -2514,7 +2514,7 @@ extern "C" {
         base: *mut ::core::ffi::c_void,
         nmemb: size_t,
         siz: size_t,
-        cmp: php_zend_layout::OptExternFn2<*const ::core::ffi::c_void, *const ::core::ffi::c_void, ::core::ffi::c_int>,
+        cmp: php_zend_layout::OptRustFn2<*const ::core::ffi::c_void, *const ::core::ffi::c_void, ::core::ffi::c_int>,
         swp: Option<
             unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void),
         >,
@@ -2526,7 +2526,7 @@ extern "C" {
                 *mut ::core::ffi::c_void,
                 size_t,
                 size_t,
-                php_zend_layout::OptExternFn2<*const ::core::ffi::c_void, *const ::core::ffi::c_void, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*const ::core::ffi::c_void, *const ::core::ffi::c_void, ::core::ffi::c_int>,
                 Option<
                     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void),
                 >,
@@ -6548,8 +6548,8 @@ pub type php_event_t = _php_event_t;
 pub type _php_event_http_conn_t = php_zend_layout::PhpEventHttpConn<zval, HashTable, evhttp_connection, php_event_callback_t, zend_object>;
 pub type _php_imagickdraw_object = php_zend_layout::PhpImagickdrawObject<DrawingWand, zend_object>;
 pub type _php_imagickkernel_object = php_zend_layout::PhpImagickkernelObject<KernelInfo, zend_object>;
-pub type MbToWcharFn = OptExternFn5<*mut *mut core::ffi::c_uchar, *mut usize, *mut u32, usize, *mut core::ffi::c_uint, usize>;
-pub type MbCheckFn = OptExternFn2<*mut core::ffi::c_uchar, usize, bool>;
+pub type MbToWcharFn = OptRustFn5<*mut *mut core::ffi::c_uchar, *mut usize, *mut u32, usize, *mut core::ffi::c_uint, usize>;
+pub type MbCheckFn = OptRustFn2<*mut core::ffi::c_uchar, usize, bool>;
 pub type bufferevent = php_zend_layout::Bufferevent;
 pub type event_config = php_zend_layout::EventConfig;
 pub type _php_event_t = php_zend_layout::PhpEvent<zval, HashTable, zend_object, zend_resource, php_event_callback_t>;
@@ -6582,7 +6582,7 @@ pub unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
         return call;
     };
 }
-use php_zend_layout::{OptExternFn1, OptExternFn2, OptExternFn5};
+use php_zend_layout::{OptRustFn1, OptRustFn2, OptRustFn5};
 extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut phar_globals: zend_phar_globals;
@@ -6616,10 +6616,10 @@ pub type _phar_entry_fp_info = php_zend_layout::PharEntryFpInfo<phar_fp_type>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -6639,5 +6639,5 @@ pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type flush_function_t = php_zend_layout::FlushFunctionT;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
-pub type FlushFunctionT = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
-pub type OutputFunctionT = OptExternFn2<core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>;
+pub type FlushFunctionT = OptRustFn1<*mut core::ffi::c_void, core::ffi::c_int>;
+pub type OutputFunctionT = OptRustFn2<core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>;

@@ -1053,9 +1053,9 @@ pub unsafe fn zim_EventSslContext___construct(
         (*ectx).ht,
         ht_options,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zval, ()>,
+            php_zend_layout::OptRustFn1<*mut zval, ()>,
             copy_ctor_func_t,
-        >(Some(zval_add_ref)),
+        >(Some(php_zend_helpers::transmute_const(zval_add_ref as *const ()))),
     );
     SSL_CTX_set_options((*ectx).ctx, options as uint64_t);
     set_ssl_ctx_options(ectx);

@@ -69,17 +69,17 @@ extern "C" {
     fn evhttp_set_cb(
         http: *mut evhttp,
         path: *const ::core::ffi::c_char,
-        cb: php_zend_layout::OptExternFn2<*mut evhttp_request, *mut ::core::ffi::c_void, ()>,
+        cb: php_zend_layout::OptRustFn2<*mut evhttp_request, *mut ::core::ffi::c_void, ()>,
         cb_arg: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn evhttp_set_gencb(
         http: *mut evhttp,
-        cb: php_zend_layout::OptExternFn2<*mut evhttp_request, *mut ::core::ffi::c_void, ()>,
+        cb: php_zend_layout::OptRustFn2<*mut evhttp_request, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,
     );
     fn evhttp_set_bevcb(
         http: *mut evhttp,
-        cb: php_zend_layout::OptExternFn2<*mut event_base, *mut ::core::ffi::c_void, *mut bufferevent>,
+        cb: php_zend_layout::OptRustFn2<*mut event_base, *mut ::core::ffi::c_void, *mut bufferevent>,
         arg: *mut ::core::ffi::c_void,
     );
     fn evhttp_add_server_alias(
@@ -431,7 +431,7 @@ unsafe fn get_base_from_http(
     }
     return (*b).base;
 }
-unsafe extern "C" fn _http_callback(
+unsafe fn _http_callback(
     mut req: *mut evhttp_request,
     mut arg: *mut ::core::ffi::c_void,
 ) {
@@ -566,7 +566,7 @@ unsafe extern "C" fn _http_callback(
         );
     }
 }
-unsafe extern "C" fn _http_default_callback(
+unsafe fn _http_default_callback(
     mut req: *mut evhttp_request,
     mut arg: *mut ::core::ffi::c_void,
 ) {
@@ -698,7 +698,7 @@ unsafe extern "C" fn _http_default_callback(
         );
     }
 }
-unsafe extern "C" fn _bev_ssl_callback(
+unsafe fn _bev_ssl_callback(
     mut base: *mut event_base,
     mut arg: *mut ::core::ffi::c_void,
 ) -> *mut bufferevent {

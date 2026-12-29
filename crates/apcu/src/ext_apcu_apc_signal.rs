@@ -283,7 +283,7 @@ static mut apc_signal_info: apc_signal_info_t = apc_signal_info_t {
     installed: 0 as ::core::ffi::c_int,
     prev: ::core::ptr::null::<*mut apc_signal_entry_t>() as *mut *mut apc_signal_entry_t,
 };
-unsafe extern "C" fn apc_core_unmap(
+unsafe fn apc_core_unmap(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
@@ -313,7 +313,7 @@ unsafe fn apc_rehandle_signal(
                 Some(
                         ::core::mem::transmute::<
                             *mut ::core::ffi::c_void,
-                            php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
+                            php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                         >(p_sig.handler)
                             .expect("non-null function pointer"),
                     )
@@ -322,7 +322,7 @@ unsafe fn apc_rehandle_signal(
                 Some(
                         ::core::mem::transmute::<
                             *mut ::core::ffi::c_void,
-                            php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
+                            php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
                         >(p_sig.handler)
                             .expect("non-null function pointer"),
                     )
@@ -334,7 +334,7 @@ unsafe fn apc_rehandle_signal(
 }
 unsafe fn apc_register_signal(
     mut signo: ::core::ffi::c_int,
-    mut handler: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
+    mut handler: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
 ) -> ::core::ffi::c_int {
     let mut sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_25 {
@@ -357,7 +357,7 @@ unsafe fn apc_register_signal(
             *mut ::core::ffi::c_void,
         >(sa.__sigaction_handler.sa_handler)
             == ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
+                php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                 *mut ::core::ffi::c_void,
             >(handler)
         {
@@ -549,7 +549,7 @@ unsafe fn apc_register_signal(
             __sighandler_t,
         >(
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
+                php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                 *mut ::core::ffi::c_void,
             >(handler),
         );

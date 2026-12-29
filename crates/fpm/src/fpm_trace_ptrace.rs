@@ -67,7 +67,7 @@ pub const ZLOG_NOTICE: C2RustUnnamed = 2;
 pub const ZLOG_DEBUG: C2RustUnnamed = 1;
 static mut traced_pid: pid_t = 0;
 #[no_mangle]
-pub unsafe extern "C" fn fpm_trace_signal(mut pid: pid_t) -> ::core::ffi::c_int {
+pub unsafe fn fpm_trace_signal(mut pid: pid_t) -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_long
         > ptrace(PTRACE_ATTACH, pid, 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int)
     {

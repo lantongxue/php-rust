@@ -455,7 +455,7 @@ static mut apc_serializers: [apc_serializer_t; 16] = [
         config: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     },
 ];
-pub unsafe extern "C" fn _apc_register_serializer(
+pub unsafe fn _apc_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut serialize: apc_serialize_t,
     mut unserialize: apc_unserialize_t,

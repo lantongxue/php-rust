@@ -1308,7 +1308,7 @@ pub struct gdImageStruct {
     pub interpolation_id: gdInterpolationMethod,
     pub interpolation: interpolation_method,
 }
-pub type interpolation_method = php_zend_layout::OptExternFn2<::core::ffi::c_double, ::core::ffi::c_double, ::core::ffi::c_double>;
+pub type interpolation_method = php_zend_layout::OptRustFn2<::core::ffi::c_double, ::core::ffi::c_double, ::core::ffi::c_double>;
 pub type gdInterpolationMethod = ::core::ffi::c_uint;
 pub const GD_METHOD_COUNT: gdInterpolationMethod = 30;
 pub const GD_WELSH: gdInterpolationMethod = 30;
@@ -1331,7 +1331,7 @@ pub struct gdRect {
     pub width: ::core::ffi::c_int,
     pub height: ::core::ffi::c_int,
 }
-pub type image_filter = php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
+pub type image_filter = php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct gdFTStringExtra {
@@ -1354,13 +1354,13 @@ pub struct gdPoint {
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct gdIOCtx {
-    pub getC: php_zend_layout::OptExternFn1<gdIOCtxPtr, ::core::ffi::c_int>,
-    pub getBuf: php_zend_layout::OptExternFn3<gdIOCtxPtr, *mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int>,
-    pub putC: php_zend_layout::OptExternFn2<gdIOCtxPtr, ::core::ffi::c_int, ()>,
-    pub putBuf: php_zend_layout::OptExternFn3<gdIOCtxPtr, *const ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int>,
-    pub seek: php_zend_layout::OptExternFn2<gdIOCtxPtr, ::core::ffi::c_int, ::core::ffi::c_int>,
-    pub tell: php_zend_layout::OptExternFn1<gdIOCtxPtr, ::core::ffi::c_long>,
-    pub gd_free: php_zend_layout::OptExternFn1<gdIOCtxPtr, ()>,
+    pub getC: php_zend_layout::OptRustFn1<gdIOCtxPtr, ::core::ffi::c_int>,
+    pub getBuf: php_zend_layout::OptRustFn3<gdIOCtxPtr, *mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub putC: php_zend_layout::OptRustFn2<gdIOCtxPtr, ::core::ffi::c_int, ()>,
+    pub putBuf: php_zend_layout::OptRustFn3<gdIOCtxPtr, *const ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub seek: php_zend_layout::OptRustFn2<gdIOCtxPtr, ::core::ffi::c_int, ::core::ffi::c_int>,
+    pub tell: php_zend_layout::OptRustFn1<gdIOCtxPtr, ::core::ffi::c_long>,
+    pub gd_free: php_zend_layout::OptRustFn1<gdIOCtxPtr, ()>,
     pub data: *mut ::core::ffi::c_void,
 }
 pub type gdIOCtxPtr = *mut gdIOCtx;
@@ -6677,7 +6677,7 @@ unsafe fn _php_image_type(mut data: *mut zend_string) -> ::core::ffi::c_int {
 unsafe fn _php_image_create_from_string(
     mut data: *mut zend_string,
     mut tn: *const ::core::ffi::c_char,
-    mut ioctx_func_p: php_zend_layout::OptExternFn1<gdIOCtxPtr, gdImagePtr>,
+    mut ioctx_func_p: php_zend_layout::OptRustFn1<gdIOCtxPtr, gdImagePtr>,
 ) -> gdImagePtr {
     let mut im: gdImagePtr = ::core::ptr::null_mut::<gdImage>();
     let mut io_ctx: *mut gdIOCtx = ::core::ptr::null_mut::<gdIOCtx>();
@@ -6794,7 +6794,7 @@ pub unsafe fn zif_imagecreatefromstring(
                 data,
                 b"JPEG\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
-                    gdImageCreateFromJpegCtx
+                    php_zend_helpers::transmute_const(gdImageCreateFromJpegCtx as *const ())
                        ,
                 ),
             );
@@ -6804,7 +6804,7 @@ pub unsafe fn zif_imagecreatefromstring(
                 data,
                 b"PNG\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
-                    gdImageCreateFromPngCtx
+                    php_zend_helpers::transmute_const(gdImageCreateFromPngCtx as *const ())
                        ,
                 ),
             );
@@ -6814,7 +6814,7 @@ pub unsafe fn zif_imagecreatefromstring(
                 data,
                 b"GIF\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
-                    gdImageCreateFromGifCtx
+                    php_zend_helpers::transmute_const(gdImageCreateFromGifCtx as *const ())
                        ,
                 ),
             );
@@ -6824,7 +6824,7 @@ pub unsafe fn zif_imagecreatefromstring(
                 data,
                 b"WBMP\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
-                    gdImageCreateFromWBMPCtx
+                    php_zend_helpers::transmute_const(gdImageCreateFromWBMPCtx as *const ())
                        ,
                 ),
             );
@@ -6834,7 +6834,7 @@ pub unsafe fn zif_imagecreatefromstring(
                 data,
                 b"GD2\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
-                    gdImageCreateFromGd2Ctx
+                    php_zend_helpers::transmute_const(gdImageCreateFromGd2Ctx as *const ())
                        ,
                 ),
             );
@@ -6844,7 +6844,7 @@ pub unsafe fn zif_imagecreatefromstring(
                 data,
                 b"BMP\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
-                    gdImageCreateFromBmpCtx
+                    php_zend_helpers::transmute_const(gdImageCreateFromBmpCtx as *const ())
                        ,
                 ),
             );
@@ -6854,7 +6854,7 @@ pub unsafe fn zif_imagecreatefromstring(
                 data,
                 b"WEBP\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
-                    gdImageCreateFromWebpCtx
+                    php_zend_helpers::transmute_const(gdImageCreateFromWebpCtx as *const ())
                        ,
                 ),
             );
@@ -6897,8 +6897,8 @@ unsafe fn _php_image_create_from(
     mut return_value: *mut zval,
     mut image_type: ::core::ffi::c_int,
     mut tn: *const ::core::ffi::c_char,
-    mut func_p: php_zend_layout::OptExternFn1<*mut FILE, gdImagePtr>,
-    mut ioctx_func_p: php_zend_layout::OptExternFn1<gdIOCtxPtr, gdImagePtr>,
+    mut func_p: php_zend_layout::OptRustFn1<*mut FILE, gdImagePtr>,
+    mut ioctx_func_p: php_zend_layout::OptRustFn1<gdIOCtxPtr, gdImagePtr>,
 ) {
     let mut current_block: u64;
     let mut file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -7155,8 +7155,8 @@ pub unsafe fn zif_imagecreatefromgif(
         return_value,
         PHP_GDIMG_TYPE_GIF,
         b"GIF\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromGif),
-        Some(gdImageCreateFromGifCtx),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromGif as *const ())),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromGifCtx as *const ())),
     );
 }
 pub unsafe fn zif_imagecreatefromjpeg(
@@ -7168,8 +7168,8 @@ pub unsafe fn zif_imagecreatefromjpeg(
         return_value,
         PHP_GDIMG_TYPE_JPG,
         b"JPEG\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromJpeg),
-        Some(gdImageCreateFromJpegCtx),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromJpeg as *const ())),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromJpegCtx as *const ())),
     );
 }
 pub unsafe fn zif_imagecreatefrompng(
@@ -7181,8 +7181,8 @@ pub unsafe fn zif_imagecreatefrompng(
         return_value,
         PHP_GDIMG_TYPE_PNG,
         b"PNG\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromPng),
-        Some(gdImageCreateFromPngCtx),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromPng as *const ())),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromPngCtx as *const ())),
     );
 }
 pub unsafe fn zif_imagecreatefromwebp(
@@ -7194,8 +7194,8 @@ pub unsafe fn zif_imagecreatefromwebp(
         return_value,
         PHP_GDIMG_TYPE_WEBP,
         b"WEBP\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromWebp),
-        Some(gdImageCreateFromWebpCtx),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromWebp as *const ())),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromWebpCtx as *const ())),
     );
 }
 pub unsafe fn zif_imagecreatefromxbm(
@@ -7207,7 +7207,7 @@ pub unsafe fn zif_imagecreatefromxbm(
         return_value,
         PHP_GDIMG_TYPE_XBM,
         b"XBM\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromXbm),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromXbm as *const ())),
         None,
     );
 }
@@ -7233,8 +7233,8 @@ pub unsafe fn zif_imagecreatefromwbmp(
         return_value,
         PHP_GDIMG_TYPE_WBM,
         b"WBMP\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromWBMP),
-        Some(gdImageCreateFromWBMPCtx),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromWBMP as *const ())),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromWBMPCtx as *const ())),
     );
 }
 pub unsafe fn zif_imagecreatefromgd(
@@ -7246,8 +7246,8 @@ pub unsafe fn zif_imagecreatefromgd(
         return_value,
         PHP_GDIMG_TYPE_GD,
         b"GD\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromGd),
-        Some(gdImageCreateFromGdCtx),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromGd as *const ())),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromGdCtx as *const ())),
     );
 }
 pub unsafe fn zif_imagecreatefromgd2(
@@ -7259,8 +7259,8 @@ pub unsafe fn zif_imagecreatefromgd2(
         return_value,
         PHP_GDIMG_TYPE_GD2,
         b"GD2\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromGd2),
-        Some(gdImageCreateFromGd2Ctx),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromGd2 as *const ())),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromGd2Ctx as *const ())),
     );
 }
 pub unsafe fn zif_imagecreatefromgd2part(
@@ -7285,8 +7285,8 @@ pub unsafe fn zif_imagecreatefrombmp(
         return_value,
         PHP_GDIMG_TYPE_BMP,
         b"BMP\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromBmp),
-        Some(gdImageCreateFromBmpCtx),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromBmp as *const ())),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromBmpCtx as *const ())),
     );
 }
 pub unsafe fn zif_imagecreatefromtga(
@@ -7298,8 +7298,8 @@ pub unsafe fn zif_imagecreatefromtga(
         return_value,
         PHP_GDIMG_TYPE_TGA,
         b"TGA\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(gdImageCreateFromTga),
-        Some(gdImageCreateFromTgaCtx),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromTga as *const ())),
+        Some(php_zend_helpers::transmute_const(gdImageCreateFromTgaCtx as *const ())),
     );
 }
 unsafe fn _php_image_output(
@@ -16541,7 +16541,7 @@ unsafe fn php_imagettftext_common(
         i += 1;
     }
 }
-unsafe extern "C" fn php_image_filter_negate(
+unsafe fn php_image_filter_negate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16563,7 +16563,7 @@ unsafe extern "C" fn php_image_filter_negate(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_grayscale(
+unsafe fn php_image_filter_grayscale(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16587,7 +16587,7 @@ unsafe extern "C" fn php_image_filter_grayscale(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_brightness(
+unsafe fn php_image_filter_brightness(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16753,7 +16753,7 @@ unsafe extern "C" fn php_image_filter_brightness(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_contrast(
+unsafe fn php_image_filter_contrast(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16919,7 +16919,7 @@ unsafe extern "C" fn php_image_filter_contrast(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_colorize(
+unsafe fn php_image_filter_colorize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17197,7 +17197,7 @@ unsafe extern "C" fn php_image_filter_colorize(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_edgedetect(
+unsafe fn php_image_filter_edgedetect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17221,7 +17221,7 @@ unsafe extern "C" fn php_image_filter_edgedetect(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_emboss(
+unsafe fn php_image_filter_emboss(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17243,7 +17243,7 @@ unsafe extern "C" fn php_image_filter_emboss(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_gaussian_blur(
+unsafe fn php_image_filter_gaussian_blur(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17267,7 +17267,7 @@ unsafe extern "C" fn php_image_filter_gaussian_blur(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_selective_blur(
+unsafe fn php_image_filter_selective_blur(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17291,7 +17291,7 @@ unsafe extern "C" fn php_image_filter_selective_blur(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_mean_removal(
+unsafe fn php_image_filter_mean_removal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17315,7 +17315,7 @@ unsafe extern "C" fn php_image_filter_mean_removal(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_smooth(
+unsafe fn php_image_filter_smooth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17481,7 +17481,7 @@ unsafe extern "C" fn php_image_filter_smooth(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_pixelate(
+unsafe fn php_image_filter_pixelate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17685,7 +17685,7 @@ unsafe extern "C" fn php_image_filter_pixelate(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn php_image_filter_scatter(
+unsafe fn php_image_filter_scatter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20564,14 +20564,14 @@ pub unsafe fn zif_imageresolution(
     (*__z_4).value.arr = __arr_2 as *mut zend_array;
     (*__z_4).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-unsafe extern "C" fn _php_image_output_putc(
+unsafe fn _php_image_output_putc(
     mut ctx: *mut gdIOCtx,
     mut c: ::core::ffi::c_int,
 ) {
     let mut ch: ::core::ffi::c_uchar = c as ::core::ffi::c_uchar;
     php_write(&raw mut ch as *mut ::core::ffi::c_void, 1 as size_t);
 }
-unsafe extern "C" fn _php_image_output_putbuf(
+unsafe fn _php_image_output_putbuf(
     mut ctx: *mut gdIOCtx,
     mut buf: *const ::core::ffi::c_void,
     mut l: ::core::ffi::c_int,
@@ -20579,7 +20579,7 @@ unsafe extern "C" fn _php_image_output_putbuf(
     let mut written: size_t = php_write(buf as *mut ::core::ffi::c_void, l as size_t);
     return written as ::core::ffi::c_int;
 }
-unsafe extern "C" fn _php_image_output_ctxfree(mut ctx: *mut gdIOCtx) {
+unsafe fn _php_image_output_ctxfree(mut ctx: *mut gdIOCtx) {
     _efree(ctx as *mut ::core::ffi::c_void);
 }
 unsafe fn _php_image_stream_flush(mut stream_ctx: *mut php_gd_stream_ctx) {
@@ -20593,7 +20593,7 @@ unsafe fn _php_image_stream_flush(mut stream_ctx: *mut php_gd_stream_ctx) {
         (*stream_ctx).buf_len = 0 as size_t;
     }
 }
-unsafe extern "C" fn _php_image_stream_putc(
+unsafe fn _php_image_stream_putc(
     mut ctx: *mut gdIOCtx,
     mut c: ::core::ffi::c_int,
 ) {
@@ -20607,7 +20607,7 @@ unsafe extern "C" fn _php_image_stream_putc(
     (*stream_ctx).buf_len = (*stream_ctx).buf_len.wrapping_add(1);
     (*stream_ctx).buf[fresh4 as usize] = c as ::core::ffi::c_uchar;
 }
-unsafe extern "C" fn _php_image_stream_putbuf(
+unsafe fn _php_image_stream_putbuf(
     mut ctx: *mut gdIOCtx,
     mut buf: *const ::core::ffi::c_void,
     mut l: ::core::ffi::c_int,
@@ -20620,14 +20620,14 @@ unsafe extern "C" fn _php_image_stream_putbuf(
         l as size_t,
     ) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn _php_image_stream_ctxfree(mut ctx: *mut gdIOCtx) {
+unsafe fn _php_image_stream_ctxfree(mut ctx: *mut gdIOCtx) {
     if php_zend_type_core::ptr_is_present((*ctx).data.is_null()) {
         _php_image_stream_flush(ctx as *mut php_gd_stream_ctx);
         (*ctx).data = NULL_0;
     }
     _efree(ctx as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn _php_image_stream_ctxfreeandclose(mut ctx: *mut gdIOCtx) {
+unsafe fn _php_image_stream_ctxfreeandclose(mut ctx: *mut gdIOCtx) {
     if php_zend_type_core::ptr_is_present((*ctx).data.is_null()) {
         _php_image_stream_flush(ctx as *mut php_gd_stream_ctx);
         _php_stream_free((*ctx).data as *mut php_stream, PHP_STREAM_FREE_CLOSE);

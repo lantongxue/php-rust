@@ -137,10 +137,10 @@ pub const INTL_OBJECT_SIZE: usize = 80;
 pub struct zend_object_handlers {
     pub offset: i32,
     pub _pad: i32,
-    pub free_obj: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-    pub dtor_obj: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    pub free_obj: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
+    pub dtor_obj: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     pub clone_obj:
-        php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
+        php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
     pub rest: [*mut ::core::ffi::c_void; 22],
 }
 
@@ -182,7 +182,7 @@ extern "C" {
         src_len: usize,
         status: *mut UErrorCode,
     ) -> *mut zend_string;
-    pub static mut zend_string_init_interned: php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
+    pub static mut zend_string_init_interned: php_zend_layout::OptRustFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
     pub fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,

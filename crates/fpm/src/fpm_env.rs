@@ -168,7 +168,7 @@ unsafe fn fpm_env_conf_wp(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_env_cleanup(
+unsafe fn fpm_env_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {

@@ -608,7 +608,7 @@ pub unsafe extern "C" fn fpm_php_auth_user() -> *mut ::core::ffi::c_char {
 pub unsafe extern "C" fn fpm_php_content_length() -> size_t {
     return sapi_globals.request_info.content_length as size_t;
 }
-unsafe extern "C" fn fpm_php_cleanup(
+unsafe fn fpm_php_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {

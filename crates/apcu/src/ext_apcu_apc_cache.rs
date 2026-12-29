@@ -216,8 +216,8 @@ extern "C" {
     fn scandir(
         __dir: *const ::core::ffi::c_char,
         __namelist: *mut *mut *mut dirent,
-        __selector: php_zend_layout::OptExternFn1<*const dirent, ::core::ffi::c_int>,
-        __cmp: php_zend_layout::OptExternFn2<*mut *const dirent, *mut *const dirent, ::core::ffi::c_int>,
+        __selector: php_zend_layout::OptRustFn1<*const dirent, ::core::ffi::c_int>,
+        __cmp: php_zend_layout::OptRustFn2<*mut *const dirent, *mut *const dirent, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn alphasort(
         __e1: *mut *const dirent,
@@ -502,7 +502,7 @@ pub type _apc_cache_header_t = php_zend_layout::ApcCacheHeader<apc_lock_t, time_
 pub type apc_cache_slam_key_t = php_zend_layout::ApcCacheSlamKey<time_t, pid_t>;
 pub type apc_cache_entry_t = php_zend_layout::ApcCacheEntry<zend_string, zval, uintptr_t, time_t>;
 pub type apc_cache_t = _apc_cache_t;
-pub type apc_cache_updater_t = php_zend_layout::OptExternFn3<*mut apc_cache_t, *mut apc_cache_entry_t, *mut ::core::ffi::c_void, zend_bool>;
+pub type apc_cache_updater_t = php_zend_layout::OptRustFn3<*mut apc_cache_t, *mut apc_cache_entry_t, *mut ::core::ffi::c_void, zend_bool>;
 pub type apc_cache_atomic_updater_t = php_zend_layout::ApcCacheAtomicUpdaterT<apc_cache_t, zend_bool>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -688,7 +688,7 @@ unsafe fn apc_cache_entry_expired(
     return php_zend_type_core::value_is_nonzero(apc_cache_entry_hard_expired(&mut *(entry), t) as ::core::ffi::c_int)
         || php_zend_type_core::value_is_nonzero(apc_cache_entry_soft_expired(&mut *(cache), &mut *(entry), t) as ::core::ffi::c_int);
 }
-unsafe extern "C" fn apc_cache_wlocked_move_entry(
+unsafe fn apc_cache_wlocked_move_entry(
     mut cache: *mut apc_cache_t,
     mut old: *mut apc_cache_entry_t,
     mut new: *mut apc_cache_entry_t,
@@ -9518,7 +9518,7 @@ pub unsafe fn apc_cache_preload(
         &raw mut namelist,
         None,
         Some(
-            alphasort
+            php_zend_helpers::transmute_const(alphasort as *const ())
                ,
         ),
     );
@@ -9622,7 +9622,7 @@ pub unsafe fn apc_cache_clear(mut cache: *mut apc_cache_t) {
     (*(*cache).header).nexpunges = 0 as zend_long;
     apc_cache_wunlock(cache);
 }
-pub unsafe extern "C" fn apc_cache_default_expunge(
+pub unsafe fn apc_cache_default_expunge(
     mut cache: *mut apc_cache_t,
     mut size: size_t,
 ) -> zend_bool {
@@ -9671,7 +9671,7 @@ pub unsafe extern "C" fn apc_cache_default_expunge(
                 (*cache).sma,
                 cache as *mut ::core::ffi::c_void,
                 ::core::mem::transmute::<
-                    php_zend_layout::OptExternFn3<*mut apc_cache_t, *mut apc_cache_entry_t, *mut apc_cache_entry_t, zend_bool>,
+                    php_zend_layout::OptRustFn3<*mut apc_cache_t, *mut apc_cache_entry_t, *mut apc_cache_entry_t, zend_bool>,
                     apc_sma_move_f,
                 >(
                     Some(

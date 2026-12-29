@@ -108,7 +108,7 @@ pub struct fpm_child_s {
     pub shm_slot_i: ::core::ffi::c_int,
     pub fd_stdout: ::core::ffi::c_int,
     pub fd_stderr: ::core::ffi::c_int,
-    pub tracer: php_zend_layout::OptExternFn1<*mut fpm_child_s, ()>,
+    pub tracer: php_zend_layout::OptRustFn1<*mut fpm_child_s, ()>,
     pub slow_logged: timeval,
     pub idle_kill: bool,
     pub postponed_free: bool,
@@ -300,7 +300,7 @@ pub unsafe fn fpm_stdio_flush_child() -> ::core::ffi::c_int {
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     ) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_stdio_child_said(
+unsafe fn fpm_stdio_child_said(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,

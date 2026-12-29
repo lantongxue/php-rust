@@ -160,7 +160,7 @@ extern "C" {
     fn zend_llist_del_element(
         l: *mut zend_llist,
         element: *mut ::core::ffi::c_void,
-        compare: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+        compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
     fn zend_llist_clean(l: *mut zend_llist);
     fn zend_llist_count(l: *mut zend_llist) -> size_t;
@@ -1047,7 +1047,7 @@ pub unsafe fn _php_curl_multi_cleanup_list(
     let mut z_ch: *mut zval = data as *mut zval;
     zval_ptr_dtor(z_ch as *mut zval);
 }
-unsafe extern "C" fn curl_compare_objects(
+unsafe fn curl_compare_objects(
     mut z1: *mut zval,
     mut z2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1214,8 +1214,8 @@ pub unsafe fn zif_curl_multi_remove_handle(
             &raw mut (*mh).easyh,
             z_ch as *mut ::core::ffi::c_void,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
             >(
                 Some(
                     curl_compare_objects

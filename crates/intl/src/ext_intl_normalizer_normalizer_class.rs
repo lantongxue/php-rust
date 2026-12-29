@@ -27,7 +27,7 @@ extern "C" {
     // ext_intl_normalizer_normalizer_normalize.rs
     // zend_string_init_interned is a function-pointer variable
     // in Zend (zend_string.h), not a function.
-    static mut zend_string_init_interned: php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
+    static mut zend_string_init_interned: php_zend_layout::OptRustFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,

@@ -486,7 +486,7 @@ unsafe extern "C" fn php_filter_parse_hex(
         None => false_0 != 0,
     }
 }
-pub unsafe extern "C" fn php_filter_int(
+pub unsafe fn php_filter_int(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -684,7 +684,7 @@ pub unsafe extern "C" fn php_filter_int(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_boolean(
+pub unsafe fn php_filter_boolean(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -720,7 +720,7 @@ pub unsafe extern "C" fn php_filter_boolean(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_float(
+pub unsafe fn php_filter_float(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1133,7 +1133,7 @@ pub unsafe extern "C" fn php_filter_float(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_validate_regexp(
+pub unsafe fn php_filter_validate_regexp(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1266,7 +1266,7 @@ unsafe extern "C" fn php_filter_validate_domain_ex(
         },
     )
 }
-pub unsafe extern "C" fn php_filter_validate_domain(
+pub unsafe fn php_filter_validate_domain(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1322,7 +1322,7 @@ unsafe extern "C" fn php_filter_is_valid_ipv6_hostname(
         None => false,
     }
 }
-pub unsafe extern "C" fn php_filter_validate_url(
+pub unsafe fn php_filter_validate_url(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1470,7 +1470,7 @@ pub unsafe extern "C" fn php_filter_validate_url(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_validate_email(
+pub unsafe fn php_filter_validate_email(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1617,7 +1617,7 @@ unsafe extern "C" fn ipv6_get_status_flags(
     *private = p;
     ret
 }
-pub unsafe extern "C" fn php_filter_validate_ip(
+pub unsafe fn php_filter_validate_ip(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1812,7 +1812,7 @@ pub unsafe extern "C" fn php_filter_validate_ip(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_validate_mac(
+pub unsafe fn php_filter_validate_mac(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,

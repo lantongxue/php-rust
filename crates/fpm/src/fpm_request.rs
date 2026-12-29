@@ -1,3 +1,4 @@
+use crate::fpm_php_trace::fpm_php_trace;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -33,7 +34,6 @@ extern "C" {
         child_index: ::core::ffi::c_int,
         nohang: ::core::ffi::c_int,
     ) -> *mut fpm_scoreboard_proc_s;
-    fn fpm_php_trace(_: *mut fpm_child_s);
     fn fpm_php_script_filename() -> *mut ::core::ffi::c_char;
     fn fpm_php_request_uri() -> *mut ::core::ffi::c_char;
     fn fpm_php_request_method() -> *mut ::core::ffi::c_char;
@@ -95,7 +95,7 @@ pub struct fpm_child_s {
     pub shm_slot_i: ::core::ffi::c_int,
     pub fd_stdout: ::core::ffi::c_int,
     pub fd_stderr: ::core::ffi::c_int,
-    pub tracer: php_zend_layout::OptExternFn1<*mut fpm_child_s, ()>,
+    pub tracer: php_zend_layout::OptRustFn1<*mut fpm_child_s, ()>,
     pub slow_logged: timeval,
     pub idle_kill: bool,
     pub postponed_free: bool,
@@ -166,7 +166,7 @@ pub unsafe extern "C" fn fpm_request_get_stage_name(
     return requests_stages[stage as usize];
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_request_accepting() {
+pub unsafe fn fpm_request_accepting() {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -205,7 +205,7 @@ pub unsafe extern "C" fn fpm_request_accepting() {
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_request_reading_headers() {
+pub unsafe fn fpm_request_reading_headers() {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -429,7 +429,7 @@ pub unsafe extern "C" fn fpm_request_end() {
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_request_finished() {
+pub unsafe fn fpm_request_finished() {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -548,7 +548,7 @@ pub unsafe extern "C" fn fpm_request_check_timed_out(
             );
             (*child).slow_logged = proc_0.accepted;
             (*child).tracer = Some(
-                fpm_php_trace,
+                php_zend_helpers::transmute_const(fpm_php_trace as *const ()),
             );
             fpm_trace_signal((*child).pid);
             zlog_ex(

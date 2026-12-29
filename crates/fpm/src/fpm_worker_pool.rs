@@ -67,7 +67,7 @@ pub struct fpm_child_s {
     pub shm_slot_i: ::core::ffi::c_int,
     pub fd_stdout: ::core::ffi::c_int,
     pub fd_stderr: ::core::ffi::c_int,
-    pub tracer: php_zend_layout::OptExternFn1<*mut fpm_child_s, ()>,
+    pub tracer: php_zend_layout::OptRustFn1<*mut fpm_child_s, ()>,
     pub slow_logged: timeval,
     pub idle_kill: bool,
     pub postponed_free: bool,
@@ -123,7 +123,7 @@ pub unsafe extern "C" fn fpm_worker_pool_free(mut wp: *mut fpm_worker_pool_s) {
     fpm_unix_free_socket_permissions(wp);
     free(wp as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn fpm_worker_pool_cleanup(
+unsafe fn fpm_worker_pool_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {

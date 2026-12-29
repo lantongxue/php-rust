@@ -171,7 +171,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
+        _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
@@ -471,7 +471,7 @@ pub type fpm_worker_pool_config_s = php_zend_layout::FpmWorkerPoolConfigS<key_va
 #[repr(C)]
 pub struct ini_value_parser_s {
     pub name: *mut ::core::ffi::c_char,
-    pub parser: php_zend_layout::OptExternFn3<*mut zval, *mut *mut ::core::ffi::c_void, intptr_t, *mut ::core::ffi::c_char>,
+    pub parser: php_zend_layout::OptRustFn3<*mut zval, *mut *mut ::core::ffi::c_void, intptr_t, *mut ::core::ffi::c_char>,
     pub offset: intptr_t,
 }
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
@@ -1174,7 +1174,7 @@ unsafe fn fpm_conf_expand_pool_name(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_conf_set_boolean(
+unsafe fn fpm_conf_set_boolean(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
@@ -1198,7 +1198,7 @@ unsafe extern "C" fn fpm_conf_set_boolean(
     };
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn fpm_conf_set_string(
+unsafe fn fpm_conf_set_string(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
@@ -1226,7 +1226,7 @@ unsafe extern "C" fn fpm_conf_set_string(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn fpm_conf_set_integer(
+unsafe fn fpm_conf_set_integer(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
@@ -1251,7 +1251,7 @@ unsafe extern "C" fn fpm_conf_set_integer(
         as *mut ::core::ffi::c_int) = atoi(val);
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn fpm_conf_set_time(
+unsafe fn fpm_conf_set_time(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
@@ -1313,7 +1313,7 @@ unsafe extern "C" fn fpm_conf_set_time(
         as *mut ::core::ffi::c_int) = seconds;
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn fpm_conf_set_log_level(
+unsafe fn fpm_conf_set_log_level(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
@@ -1398,7 +1398,7 @@ unsafe extern "C" fn fpm_conf_set_log_level(
         as *mut ::core::ffi::c_int) = log_level;
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn fpm_conf_set_syslog_facility(
+unsafe fn fpm_conf_set_syslog_facility(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
@@ -1689,7 +1689,7 @@ unsafe extern "C" fn fpm_conf_set_syslog_facility(
     return b"invalid value\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char;
 }
-unsafe extern "C" fn fpm_conf_set_rlimit_core(
+unsafe fn fpm_conf_set_rlimit_core(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
@@ -1728,7 +1728,7 @@ unsafe extern "C" fn fpm_conf_set_rlimit_core(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn fpm_conf_set_pm(
+unsafe fn fpm_conf_set_pm(
     mut value: *mut zval,
     mut config: *mut *mut ::core::ffi::c_void,
     mut offset: intptr_t,
@@ -3234,7 +3234,7 @@ unsafe extern "C" fn fpm_conf_post_process(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_conf_cleanup(
+unsafe fn fpm_conf_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
@@ -3707,7 +3707,7 @@ unsafe extern "C" fn fpm_conf_ini_parser_array(
         return;
     }
 }
-unsafe extern "C" fn fpm_conf_ini_parser(
+unsafe fn fpm_conf_ini_parser(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
@@ -3852,7 +3852,7 @@ unsafe extern "C" fn fpm_conf_load_ini_file(
             true,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
+                php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
                 zend_ini_parser_cb_t,
             >(
                 Some(

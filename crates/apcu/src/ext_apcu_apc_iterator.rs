@@ -483,7 +483,7 @@ pub type pcre_cache_entry = _pcre_cache_entry;
 pub struct _apc_iterator_t {
     pub initialized: ::core::ffi::c_short,
     pub format: zend_long,
-    pub fetch: php_zend_layout::OptExternFn1<*mut _apc_iterator_t, size_t>,
+    pub fetch: php_zend_layout::OptRustFn1<*mut _apc_iterator_t, size_t>,
     pub slot_idx: size_t,
     pub chunk_size: size_t,
     pub stack: *mut apc_stack_t,

@@ -113,7 +113,7 @@ extern "C" {
         evcon: *mut evhttp_connection,
     ) -> *mut bufferevent;
     fn evhttp_request_new(
-        cb: php_zend_layout::OptExternFn2<*mut evhttp_request, *mut ::core::ffi::c_void, ()>,
+        cb: php_zend_layout::OptRustFn2<*mut evhttp_request, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,
     ) -> *mut evhttp_request;
     fn evhttp_request_get_connection(req: *mut evhttp_request) -> *mut evhttp_connection;
@@ -430,7 +430,7 @@ unsafe fn _get_http_req_headers(
     }
     return headers;
 }
-unsafe extern "C" fn _req_handler(
+unsafe fn _req_handler(
     mut req: *mut evhttp_request,
     mut arg: *mut ::core::ffi::c_void,
 ) {

@@ -974,7 +974,7 @@ unsafe fn apc_persist_create_entry(
     apc_persist_copy_zval(ctxt, &raw mut (*entry).val);
     return entry;
 }
-unsafe extern "C" fn apc_persist_sma_init_entry(mut entry: *mut apc_cache_entry_t) {
+unsafe fn apc_persist_sma_init_entry(mut entry: *mut apc_cache_entry_t) {
     (*entry).ref_count = 1 as zend_long;
 }
 pub unsafe extern "C" fn apc_persist(
@@ -1080,7 +1080,7 @@ pub unsafe extern "C" fn apc_persist(
         sma,
         ctxt.size,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut apc_cache_entry_t, ()>,
+            php_zend_layout::OptRustFn1<*mut apc_cache_entry_t, ()>,
             apc_sma_malloc_init_f,
         >(
             Some(

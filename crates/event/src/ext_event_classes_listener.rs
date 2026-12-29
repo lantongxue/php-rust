@@ -319,8 +319,8 @@ pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
 pub type in_addr_t = uint32_t;
 pub type zend_bool = bool;
 pub type php_socket_t = ::core::ffi::c_int;
-pub type evconnlistener_cb = php_zend_layout::OptExternFn5<*mut evconnlistener, ::core::ffi::c_int, *mut sockaddr, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>;
-pub type evconnlistener_errorcb = php_zend_layout::OptExternFn2<*mut evconnlistener, *mut ::core::ffi::c_void, ()>;
+pub type evconnlistener_cb = php_zend_layout::OptRustFn5<*mut evconnlistener, ::core::ffi::c_int, *mut sockaddr, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>;
+pub type evconnlistener_errorcb = php_zend_layout::OptRustFn2<*mut evconnlistener, *mut ::core::ffi::c_void, ()>;
 pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_callback_t = _php_event_callback_t;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
@@ -543,7 +543,7 @@ unsafe fn event_listener_func_call_cleanup(
         evutil_closesocket((*cleanup_data).fd);
     }
 }
-unsafe extern "C" fn _php_event_listener_cb(
+unsafe fn _php_event_listener_cb(
     mut listener: *mut evconnlistener,
     mut fd: ::core::ffi::c_int,
     mut address: *mut sockaddr,
@@ -704,7 +704,7 @@ unsafe extern "C" fn _php_event_listener_cb(
             as *mut zval,
     );
 }
-unsafe extern "C" fn listener_error_cb(
+unsafe fn listener_error_cb(
     mut listener: *mut evconnlistener,
     mut ctx: *mut ::core::ffi::c_void,
 ) {

@@ -1291,7 +1291,7 @@ static mut frameless_function_infos_dl_test_frameless: [zend_frameless_function_
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zval, *mut zval, ()>,
+                php_zend_layout::OptRustFn2<*mut zval, *mut zval, ()>,
                 *mut ::core::ffi::c_void,
             >(
                 Some(

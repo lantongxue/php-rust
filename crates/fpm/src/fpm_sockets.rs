@@ -489,7 +489,7 @@ unsafe fn fpm_sockets_get_env_name(
         );
     };
 }
-unsafe extern "C" fn fpm_sockets_cleanup(
+unsafe fn fpm_sockets_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {

@@ -974,7 +974,7 @@ pub unsafe fn zm_startup_miconv(
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         Some(
-            php_iconv_output_handler_init
+            php_zend_helpers::transmute_const(php_iconv_output_handler_init as *const ())
                ,
         ),
     );
@@ -1081,13 +1081,13 @@ unsafe fn php_iconv_output_conflict(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_iconv_output_handler_init(
+unsafe fn php_iconv_output_handler_init(
     mut handler_name: *const ::core::ffi::c_char,
     mut handler_name_len: size_t,
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> *mut php_output_handler {
-    return php_output_handler_create_internal(
+    return php_zend_helpers::transmute_const::<_, *mut php_output_handler>(php_output_handler_create_internal(
         handler_name,
         handler_name_len,
         Some(
@@ -1096,9 +1096,9 @@ unsafe extern "C" fn php_iconv_output_handler_init(
         ),
         chunk_size,
         flags,
-    );
+    ));
 }
-unsafe extern "C" fn php_iconv_output_handler(
+unsafe fn php_iconv_output_handler(
     mut nothing: *mut *mut ::core::ffi::c_void,
     mut output_context: *mut php_output_context,
 ) -> zend_result {

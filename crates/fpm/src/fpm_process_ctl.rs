@@ -131,7 +131,7 @@ pub struct fpm_child_s {
     pub shm_slot_i: ::core::ffi::c_int,
     pub fd_stdout: ::core::ffi::c_int,
     pub fd_stderr: ::core::ffi::c_int,
-    pub tracer: php_zend_layout::OptExternFn1<*mut fpm_child_s, ()>,
+    pub tracer: php_zend_layout::OptRustFn1<*mut fpm_child_s, ()>,
     pub slow_logged: timeval,
     pub idle_kill: bool,
     pub postponed_free: bool,
@@ -195,7 +195,7 @@ static mut saved_argc: ::core::ffi::c_int = 0;
 static mut saved_argv: *mut *mut ::core::ffi::c_char = ::core::ptr::null::<
     *mut ::core::ffi::c_char,
 >() as *mut *mut ::core::ffi::c_char;
-unsafe extern "C" fn fpm_pctl_cleanup(
+unsafe fn fpm_pctl_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
@@ -219,7 +219,7 @@ static mut pctl_event: fpm_event_s = fpm_event_s {
     index: 0,
     which: 0,
 };
-unsafe extern "C" fn fpm_pctl_action(
+unsafe fn fpm_pctl_action(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
@@ -959,7 +959,7 @@ unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut time
         wp = (*wp).next;
     }
 }
-pub unsafe extern "C" fn fpm_pctl_heartbeat(
+pub unsafe fn fpm_pctl_heartbeat(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
@@ -1008,7 +1008,7 @@ pub unsafe extern "C" fn fpm_pctl_heartbeat(
     );
     fpm_event_add(&raw mut heartbeat, fpm_globals.heartbeat as ::core::ffi::c_ulong);
 }
-pub unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
+pub unsafe fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
@@ -1052,7 +1052,7 @@ pub unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
         FPM_IDLE_SERVER_MAINTENANCE_HEARTBEAT as ::core::ffi::c_ulong,
     );
 }
-pub unsafe extern "C" fn fpm_pctl_on_socket_accept(
+pub unsafe fn fpm_pctl_on_socket_accept(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,

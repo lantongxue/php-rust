@@ -318,22 +318,22 @@ pub struct XXH_NAMESPACEXXH3_state_s {
     pub extSecret: *const ::core::ffi::c_uchar,
 }
 pub type XXH3_f_scrambleAcc =
-    php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *const ::core::ffi::c_void, ()>;
-pub type XXH3_f_accumulate_512 = php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *const ::core::ffi::c_void, *const ::core::ffi::c_void, ()>;
+    php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *const ::core::ffi::c_void, ()>;
+pub type XXH3_f_accumulate_512 = php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *const ::core::ffi::c_void, *const ::core::ffi::c_void, ()>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct XXH_NAMESPACEXXH128_hash_t {
     pub low64: XXH64_hash_t,
     pub high64: XXH64_hash_t,
 }
-pub type XXH3_hashLong64_f = php_zend_layout::OptExternFn5<*const ::core::ffi::c_void, size_t, XXH64_hash_t, *const xxh_u8, size_t, XXH64_hash_t>;
+pub type XXH3_hashLong64_f = php_zend_layout::OptRustFn5<*const ::core::ffi::c_void, size_t, XXH64_hash_t, *const xxh_u8, size_t, XXH64_hash_t>;
 pub type xxh_i64 = int64_t;
 pub type XXH3_f_initCustomSecret =
-    php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, xxh_u64, ()>;
-pub type xxh3_reset_with_secret_func_t = php_zend_layout::OptExternFn3<*mut XXH_NAMESPACEXXH3_state_t, *const ::core::ffi::c_void, size_t, XXH_NAMESPACEXXH_errorcode>;
-pub type xxh3_reset_with_seed_func_t = php_zend_layout::OptExternFn2<*mut XXH_NAMESPACEXXH3_state_t, XXH64_hash_t, XXH_NAMESPACEXXH_errorcode>;
+    php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, xxh_u64, ()>;
+pub type xxh3_reset_with_secret_func_t = php_zend_layout::OptRustFn3<*mut XXH_NAMESPACEXXH3_state_t, *const ::core::ffi::c_void, size_t, XXH_NAMESPACEXXH_errorcode>;
+pub type xxh3_reset_with_seed_func_t = php_zend_layout::OptRustFn2<*mut XXH_NAMESPACEXXH3_state_t, XXH64_hash_t, XXH_NAMESPACEXXH_errorcode>;
 pub type PHP_XXH3_128_CTX = PHP_XXH3_CTX;
-pub type XXH3_hashLong128_f = php_zend_layout::OptExternFn5<*const ::core::ffi::c_void, size_t, XXH64_hash_t, *const ::core::ffi::c_void, size_t, XXH_NAMESPACEXXH128_hash_t>;
+pub type XXH3_hashLong128_f = php_zend_layout::OptRustFn5<*const ::core::ffi::c_void, size_t, XXH64_hash_t, *const ::core::ffi::c_void, size_t, XXH_NAMESPACEXXH128_hash_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct XXH_NAMESPACEXXH128_canonical_t {
@@ -1453,7 +1453,7 @@ unsafe extern "C" fn XXH_writeLE64(mut dst: *mut ::core::ffi::c_void, mut v64: x
         ::core::mem::size_of::<xxh_u64>() as size_t,
     );
 }
-unsafe extern "C" fn XXH3_accumulate_512_sse2(
+unsafe fn XXH3_accumulate_512_sse2(
     acc: *mut ::core::ffi::c_void,
     input: *const ::core::ffi::c_void,
     secret: *const ::core::ffi::c_void,
@@ -1470,7 +1470,7 @@ unsafe extern "C" fn XXH3_accumulate_512_sse2(
     php_hash_algorithms::xxh3::accumulate_512(acc_slice, input_slice, secret_slice);
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_scrambleAcc_sse2(
+unsafe fn XXH3_scrambleAcc_sse2(
     acc: *mut ::core::ffi::c_void,
     secret: *const ::core::ffi::c_void,
 ) {
@@ -1481,7 +1481,7 @@ unsafe extern "C" fn XXH3_scrambleAcc_sse2(
     php_hash_algorithms::xxh3::scramble_acc(acc_slice, secret_slice);
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_initCustomSecret_sse2(
+unsafe fn XXH3_initCustomSecret_sse2(
     mut customSecret: *mut ::core::ffi::c_void,
     mut seed64: xxh_u64,
 ) {
@@ -1659,7 +1659,7 @@ unsafe fn XXH3_hashLong_64b_internal(
 }
 pub const XXH_SECRET_MERGEACCS_START: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn XXH3_hashLong_64b_withSecret(
+unsafe fn XXH3_hashLong_64b_withSecret(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
@@ -1715,7 +1715,7 @@ unsafe fn XXH3_hashLong_64b_withSeed_internal(
     );
 }
 #[inline(never)]
-unsafe extern "C" fn XXH3_hashLong_64b_withSeed(
+unsafe fn XXH3_hashLong_64b_withSeed(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed: XXH64_hash_t,
@@ -1861,7 +1861,7 @@ unsafe fn XXH_INLINE_XXH3_64bits_reset(
     return XXH_NAMESPACEXXH_OK;
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_64bits_reset_withSecret(
+unsafe fn XXH_INLINE_XXH3_64bits_reset_withSecret(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
@@ -1879,7 +1879,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_reset_withSecret(
     return XXH_NAMESPACEXXH_OK;
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_64bits_reset_withSeed(
+unsafe fn XXH_INLINE_XXH3_64bits_reset_withSeed(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
@@ -2632,7 +2632,7 @@ unsafe fn XXH3_hashLong_128b_internal(
     return h128;
 }
 #[inline(always)]
-unsafe extern "C" fn XXH3_hashLong_128b_withSecret(
+unsafe fn XXH3_hashLong_128b_withSecret(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
@@ -2688,7 +2688,7 @@ unsafe fn XXH3_hashLong_128b_withSeed_internal(
     );
 }
 #[inline(never)]
-unsafe extern "C" fn XXH3_hashLong_128b_withSeed(
+unsafe fn XXH3_hashLong_128b_withSeed(
     mut input: *const ::core::ffi::c_void,
     mut len: size_t,
     mut seed64: XXH64_hash_t,
@@ -2783,7 +2783,7 @@ unsafe fn XXH_INLINE_XXH3_128bits_withSeed(
     );
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_128bits_reset_withSecret(
+unsafe fn XXH_INLINE_XXH3_128bits_reset_withSecret(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
@@ -2791,7 +2791,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_reset_withSecret(
     return XXH_INLINE_XXH3_64bits_reset_withSecret(statePtr, secret, secretSize);
 }
 #[inline]
-unsafe extern "C" fn XXH_INLINE_XXH3_128bits_reset_withSeed(
+unsafe fn XXH_INLINE_XXH3_128bits_reset_withSeed(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH_errorcode {

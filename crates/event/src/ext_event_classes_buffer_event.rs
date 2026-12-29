@@ -408,8 +408,8 @@ pub type sockaddr_storage = php_zend_layout::SockaddrStorage<sa_family_t>;
 pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type zend_bool = bool;
 pub type php_socket_t = ::core::ffi::c_int;
-pub type bufferevent_data_cb = php_zend_layout::OptExternFn2<*mut bufferevent, *mut ::core::ffi::c_void, ()>;
-pub type bufferevent_event_cb = php_zend_layout::OptExternFn3<*mut bufferevent, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>;
+pub type bufferevent_data_cb = php_zend_layout::OptRustFn2<*mut bufferevent, *mut ::core::ffi::c_void, ()>;
+pub type bufferevent_event_cb = php_zend_layout::OptRustFn3<*mut bufferevent, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>;
 pub type bufferevent_options = ::core::ffi::c_uint;
 pub const BEV_OPT_UNLOCK_CALLBACKS: bufferevent_options = 8;
 pub const BEV_OPT_DEFER_CALLBACKS: bufferevent_options = 4;
@@ -686,21 +686,21 @@ unsafe fn bevent_rw_cb(
         );
     }
 }
-unsafe extern "C" fn bevent_read_cb(
+unsafe fn bevent_read_cb(
     mut bevent: *mut bufferevent,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
     let mut bev: *mut php_event_bevent_t = ptr as *mut php_event_bevent_t;
     bevent_rw_cb(bevent, bev, &raw mut (*bev).cb_read);
 }
-unsafe extern "C" fn bevent_write_cb(
+unsafe fn bevent_write_cb(
     mut bevent: *mut bufferevent,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
     let mut bev: *mut php_event_bevent_t = ptr as *mut php_event_bevent_t;
     bevent_rw_cb(bevent, bev, &raw mut (*bev).cb_write);
 }
-unsafe extern "C" fn bevent_event_cb(
+unsafe fn bevent_event_cb(
     mut bevent: *mut bufferevent,
     mut events: ::core::ffi::c_short,
     mut ptr: *mut ::core::ffi::c_void,

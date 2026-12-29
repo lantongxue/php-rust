@@ -204,7 +204,7 @@ unsafe extern "C" fn calendar_get_debug_info(
             u2: 0,
         };
         array_init(&raw mut ztz_debug);
-        zend_hash_copy(ztz_debug.value.arr, debug_info_tz, Some(zval_add_ref));
+        zend_hash_copy(ztz_debug.value.arr, debug_info_tz, Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())));
         zend_hash_destroy(debug_info_tz);
         _efree(debug_info_tz as *mut ::core::ffi::c_void);
         zend_hash_str_update(
@@ -356,9 +356,9 @@ pub unsafe fn calendar_register_IntlCalendar_class() {
     init_handlers(
         &raw mut CALENDAR_HANDLERS,
         INTL_OBJECT_ZO_OFFSET as i32,
-        Some(calendar_free_obj),
+        Some(php_zend_helpers::transmute_const(calendar_free_obj as *const ())),
         None,
-        Some(calendar_clone_obj),
+        Some(php_zend_helpers::transmute_const(calendar_clone_obj as *const ())),
     );
     handler_set_debug(&mut CALENDAR_HANDLERS, calendar_get_debug_info);
 

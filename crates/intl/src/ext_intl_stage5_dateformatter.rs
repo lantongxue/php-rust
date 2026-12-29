@@ -66,7 +66,7 @@ fn dfo_intern(dfo: *mut dateformatter_object_layout) -> *mut intl_object_layout 
     dfo as *mut intl_object_layout
 }
 
-unsafe extern "C" fn dateformatter_free_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn dateformatter_free_obj(object: *mut ::core::ffi::c_void) {
     let dfo = (object as *mut u8).sub(DATEFORMATTER_ZO_OFFSET)
         as *mut dateformatter_object_layout;
     zend_object_std_dtor(object);
@@ -98,7 +98,7 @@ unsafe extern "C" fn dateformatter_create_object(
     zo as *mut ::core::ffi::c_void
 }
 
-unsafe extern "C" fn dateformatter_clone_obj(
+unsafe fn dateformatter_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let dfo = (object as *mut u8).sub(DATEFORMATTER_ZO_OFFSET)

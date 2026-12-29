@@ -842,7 +842,7 @@ pub unsafe fn collator_convert_object_to_string(
     let zo = (*obj).value.ptr;
     let handlers = *((zo as *const u8).add(24) as *const *const u8);
     // cast_object at handlers offset 144
-    let cast_object: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut zval, i32, i32> = ::core::mem::transmute(*(handlers.add(144) as *const usize));
+    let cast_object: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *mut zval, i32, i32> = ::core::mem::transmute(*(handlers.add(144) as *const usize));
     let zstr = rv;
     let cast_failed = match cast_object {
         Some(f) => f(zo, zstr, IS_STRING as i32) == FAILURE,

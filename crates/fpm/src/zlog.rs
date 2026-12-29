@@ -95,7 +95,7 @@ static mut zlog_level: ::core::ffi::c_int = ZLOG_NOTICE as ::core::ffi::c_int;
 static mut zlog_limit: ::core::ffi::c_int = ZLOG_DEFAULT_LIMIT;
 static mut zlog_buffering: zlog_bool = ZLOG_DEFAULT_BUFFERING as zlog_bool;
 static mut launched: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut external_logger: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()> = None;
+static mut external_logger: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()> = None;
 static level_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 6]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"DEBUG\0" as *const u8 as *const ::core::ffi::c_char,
@@ -113,7 +113,7 @@ pub static syslog_priorities: [::core::ffi::c_int; 6] = [
     LOG_ALERT,
 ];
 pub unsafe fn zlog_set_external_logger(
-    mut logger: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()>,
+    mut logger: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()>,
 ) {
     external_logger = logger;
 }

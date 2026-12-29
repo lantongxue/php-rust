@@ -513,7 +513,7 @@ unsafe extern "C" fn filter_map_apply(mut value: *mut zval, mut map: *const filt
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn php_filter_string(
+pub unsafe fn php_filter_string(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -836,7 +836,7 @@ pub unsafe extern "C" fn php_filter_string(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_encoded(
+pub unsafe fn php_filter_encoded(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -852,7 +852,7 @@ pub unsafe extern "C" fn php_filter_encoded(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_special_chars(
+pub unsafe fn php_filter_special_chars(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1140,7 +1140,7 @@ pub unsafe extern "C" fn php_filter_special_chars(
     php_filter_encode_html(value, &raw mut enc as *mut ::core::ffi::c_uchar);
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_full_special_chars(
+pub unsafe fn php_filter_full_special_chars(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1175,7 +1175,7 @@ pub unsafe extern "C" fn php_filter_full_special_chars(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_unsafe_raw(
+pub unsafe fn php_filter_unsafe_raw(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1470,7 +1470,7 @@ pub unsafe extern "C" fn php_filter_unsafe_raw(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_email(
+pub unsafe fn php_filter_email(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1492,7 +1492,7 @@ pub unsafe extern "C" fn php_filter_email(
     filter_map_apply(value, &raw mut map);
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_url(
+pub unsafe fn php_filter_url(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1514,7 +1514,7 @@ pub unsafe extern "C" fn php_filter_url(
     filter_map_apply(value, &raw mut map);
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_number_int(
+pub unsafe fn php_filter_number_int(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1534,7 +1534,7 @@ pub unsafe extern "C" fn php_filter_number_int(
     filter_map_apply(value, &raw mut map);
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_number_float(
+pub unsafe fn php_filter_number_float(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
@@ -1578,7 +1578,7 @@ pub unsafe extern "C" fn php_filter_number_float(
     filter_map_apply(value, &raw mut map);
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_filter_add_slashes(
+pub unsafe fn php_filter_add_slashes(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,

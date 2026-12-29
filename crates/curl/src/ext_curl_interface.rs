@@ -917,9 +917,9 @@ pub struct curl_slist {
     pub data: *mut ::core::ffi::c_char,
     pub next: *mut curl_slist,
 }
-pub type curl_seek_callback = php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, curl_off_t, ::core::ffi::c_int, ::core::ffi::c_int>;
-pub type curl_read_callback = php_zend_layout::OptExternFn4<*mut ::core::ffi::c_char, size_t, size_t, *mut ::core::ffi::c_void, size_t>;
-pub type curl_free_callback = php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>;
+pub type curl_seek_callback = php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, curl_off_t, ::core::ffi::c_int, ::core::ffi::c_int>;
+pub type curl_read_callback = php_zend_layout::OptRustFn4<*mut ::core::ffi::c_char, size_t, size_t, *mut ::core::ffi::c_void, size_t>;
+pub type curl_free_callback = php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>;
 pub type curl_infotype = ::core::ffi::c_uint;
 pub const CURLINFO_END: curl_infotype = 7;
 pub const CURLINFO_SSL_DATA_OUT: curl_infotype = 6;
@@ -4399,7 +4399,7 @@ pub unsafe fn php_curl_get_long(mut zv: *mut zval) -> zend_long {
         return ret;
     };
 }
-unsafe extern "C" fn read_cb(
+unsafe fn read_cb(
     mut buffer: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut nitems: size_t,
@@ -4427,7 +4427,7 @@ unsafe extern "C" fn read_cb(
     }
     return numread as size_t;
 }
-unsafe extern "C" fn seek_cb(
+unsafe fn seek_cb(
     mut arg: *mut ::core::ffi::c_void,
     mut offset: curl_off_t,
     mut origin: ::core::ffi::c_int,
@@ -4444,7 +4444,7 @@ unsafe extern "C" fn seek_cb(
         CURL_SEEKFUNC_CANTSEEK
     };
 }
-unsafe extern "C" fn free_cb(mut arg: *mut ::core::ffi::c_void) {
+unsafe fn free_cb(mut arg: *mut ::core::ffi::c_void) {
     let mut cb_arg: *mut mime_data_cb_arg = arg as *mut mime_data_cb_arg;
     if php_zend_type_core::ptr_is_present((*cb_arg).stream.is_null()) {
         _php_stream_free((*cb_arg).stream, PHP_STREAM_FREE_CLOSE);

@@ -727,9 +727,9 @@ pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V12;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct igbinary_memory_manager {
-    pub alloc: php_zend_layout::OptExternFn2<size_t, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
-    pub realloc: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
-    pub free: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
+    pub alloc: php_zend_layout::OptRustFn2<size_t, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
+    pub realloc: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
+    pub free: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
     pub context: *mut ::core::ffi::c_void,
 }
 #[derive(Copy, Clone)]

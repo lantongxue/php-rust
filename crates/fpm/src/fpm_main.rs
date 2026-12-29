@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
+use crate::fpm_request::{fpm_request_accepting, fpm_request_finished, fpm_request_reading_headers};
 use php_c2rust_main::main_main::php_handle_auth_data;
 use php_c2rust_main::main_sapi::sapi_add_request_header;
 use php_c2rust_standard::ext_standard_info::php_print_info;
@@ -58,9 +59,9 @@ extern "C" {
     fn fcgi_is_closed(req: *mut fcgi_request) -> ::core::ffi::c_int;
     fn fcgi_init_request(
         listen_socket: ::core::ffi::c_int,
-        on_accept: php_zend_layout::OptExternFn0<()>,
-        on_read: php_zend_layout::OptExternFn0<()>,
-        on_close: php_zend_layout::OptExternFn0<()>,
+        on_accept: php_zend_layout::OptRustFn0<()>,
+        on_read: php_zend_layout::OptRustFn0<()>,
+        on_close: php_zend_layout::OptRustFn0<()>,
     ) -> *mut fcgi_request;
     fn fcgi_end(req: *mut fcgi_request) -> ::core::ffi::c_int;
     fn fcgi_destroy_request(req: *mut fcgi_request);
@@ -127,12 +128,9 @@ extern "C" {
     );
     fn fpm_status_handle_request() -> ::core::ffi::c_int;
     fn fpm_run(max_requests: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_request_reading_headers();
     fn fpm_request_info();
-    fn fpm_request_finished();
     fn fpm_request_executing();
     fn fpm_request_end();
-    fn fpm_request_accepting();
     fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut fpm_globals: fpm_globals_s;
     fn strtol(
@@ -725,8 +723,8 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
-    pub build_id_check: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub build_id_check: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -1227,7 +1225,7 @@ static mut ext_functions: [zend_function_entry; 5] = [_zend_function_entry {
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 5];
-static mut php_php_import_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()> = None;
+static mut php_php_import_environment_variables: php_zend_layout::OptRustFn1<*mut zval, ()> = None;
 static mut parent: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 static mut request_body_fd: ::core::ffi::c_int = 0;
 static mut fpm_is_running: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1937,7 +1935,7 @@ unsafe fn cgi_php_load_env_var_unfilterd(
     let mut array_ptr: *mut zval = arg as *mut zval;
     php_register_variable_safe(var, val, val_len as size_t, array_ptr);
 }
-unsafe extern "C" fn cgi_php_load_environment_variables(mut array_ptr: *mut zval) {
+unsafe fn cgi_php_load_environment_variables(mut array_ptr: *mut zval) {
     php_php_import_environment_variables.expect("non-null function pointer")(array_ptr);
     let mut request: *mut fcgi_request = sapi_globals.server_context
         as *mut fcgi_request;
@@ -1950,7 +1948,7 @@ unsafe extern "C" fn cgi_php_load_environment_variables(mut array_ptr: *mut zval
         array_ptr,
     );
 }
-unsafe extern "C" fn cgi_php_import_environment_variables(mut array_ptr: *mut zval) {
+unsafe fn cgi_php_import_environment_variables(mut array_ptr: *mut zval) {
     let mut request: *mut fcgi_request = ::core::ptr::null_mut::<fcgi_request>();
     if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
             .offset(4 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
@@ -2144,7 +2142,7 @@ unsafe fn sapi_cgi_register_variables(mut track_vars_array: *mut zval) {
         }
     };
 }
-unsafe extern "C" fn sapi_cgi_log_fastcgi(
+unsafe fn sapi_cgi_log_fastcgi(
     mut level: ::core::ffi::c_int,
     mut message: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -5085,7 +5083,7 @@ unsafe fn init_request_info() {
             true,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
+                php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
                 zend_ini_parser_cb_t,
             >(
                 Some(
@@ -5145,7 +5143,7 @@ unsafe fn init_request_info() {
             true,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
+                php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
                 zend_ini_parser_cb_t,
             >(
                 Some(
@@ -5171,7 +5169,7 @@ unsafe fn fpm_init_request(
     );
     return req;
 }
-unsafe extern "C" fn fastcgi_ini_parser(
+unsafe fn fastcgi_ini_parser(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,

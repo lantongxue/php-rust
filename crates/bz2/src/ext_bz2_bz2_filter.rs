@@ -369,8 +369,8 @@ pub struct bz_stream {
     pub total_out_lo32: ::core::ffi::c_uint,
     pub total_out_hi32: ::core::ffi::c_uint,
     pub state: *mut ::core::ffi::c_void,
-    pub bzalloc: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_void>,
-    pub bzfree: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
+    pub bzalloc: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_void>,
+    pub bzfree: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
     pub opaque: *mut ::core::ffi::c_void,
 }
 pub type php_bz2_filter_data = _php_bz2_filter_data;
@@ -445,7 +445,7 @@ pub const BZ_FLUSH_OK: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const BZ_FINISH_OK: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const BZ_STREAM_END: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const BZ_DATA_ERROR: ::core::ffi::c_int = -(4 as ::core::ffi::c_int);
-unsafe extern "C" fn php_bz2_alloc(
+unsafe fn php_bz2_alloc(
     mut opaque: *mut ::core::ffi::c_void,
     mut items: ::core::ffi::c_int,
     mut size: ::core::ffi::c_int,
@@ -456,7 +456,7 @@ unsafe extern "C" fn php_bz2_alloc(
         _safe_emalloc(items as size_t, size as size_t, 0 as size_t)
     };
 }
-unsafe extern "C" fn php_bz2_free(
+unsafe fn php_bz2_free(
     mut opaque: *mut ::core::ffi::c_void,
     mut address: *mut ::core::ffi::c_void,
 ) {

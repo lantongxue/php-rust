@@ -513,9 +513,9 @@ pub unsafe extern "C" fn breakiterator_register_BreakIterator_class() {
     init_handlers(
         &raw mut BI_HANDLERS,
         BI_ZO_OFFSET as i32,
-        Some(bi_free_obj),
+        Some(php_zend_helpers::transmute_const(bi_free_obj as *const ())),
         None,
-        Some(bi_clone_obj),
+        Some(php_zend_helpers::transmute_const(bi_clone_obj as *const ())),
     );
     handler_set_debug(&mut BI_HANDLERS, bi_get_debug_info);
     handler_set_compare(&mut BI_HANDLERS, bi_compare_objects);
@@ -1337,10 +1337,10 @@ unsafe fn bi_iter_prolog(
     }
     bio
 }
-unsafe extern "C" fn bi_iter_destroy_it(iter: *mut zend_object_iterator_layout) {
+unsafe fn bi_iter_destroy_it(iter: *mut zend_object_iterator_layout) {
     zval_ptr_dtor(&raw mut (*iter).data);
 }
-unsafe extern "C" fn bi_iter_move_forward(iter: *mut zend_object_iterator_layout) {
+unsafe fn bi_iter_move_forward(iter: *mut zend_object_iterator_layout) {
     let bio = bi_iter_prolog(iter);
     let zoi = iter as *mut zoi_with_current_layout;
     zoi_with_current_invalidate_current(iter);
@@ -1352,7 +1352,7 @@ unsafe extern "C" fn bi_iter_move_forward(iter: *mut zend_object_iterator_layout
         retval_long(&mut (*zoi).current, pos as i64);
     }
 }
-unsafe extern "C" fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
+unsafe fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
     let bio = bi_iter_prolog(iter);
     let zoi = iter as *mut zoi_with_current_layout;
     if php_zend_type_core::ptr_is_absent((*bio).biter.is_null()) {
@@ -1361,7 +1361,7 @@ unsafe extern "C" fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
     let pos = bi_first(bio);
     retval_long(&mut (*zoi).current, pos as i64);
 }
-unsafe extern "C" fn bi_iter_dtor_self(iter: *mut zend_object_iterator_layout) {
+unsafe fn bi_iter_dtor_self(iter: *mut zend_object_iterator_layout) {
     bi_iter_destroy_it(iter);
 }
 
@@ -1433,7 +1433,7 @@ struct parts_iter_layout {
 }
 
 use self::bi_iter_destroy_it as parts_destroy_it;
-unsafe extern "C" fn parts_get_current_key(
+unsafe fn parts_get_current_key(
     iter: *mut zend_object_iterator_layout,
     key: *mut zval,
 ) {
@@ -1444,7 +1444,7 @@ unsafe extern "C" fn parts_get_current_key(
         retval_long(&mut *(key), (*iter).index as i64);
     }
 }
-unsafe extern "C" fn parts_move_forward(iter: *mut zend_object_iterator_layout) {
+unsafe fn parts_move_forward(iter: *mut zend_object_iterator_layout) {
     let zoi_bit = iter as *mut parts_iter_layout;
     let bio = (*zoi_bit).bio;
     zoi_with_current_invalidate_current(iter);
@@ -1473,7 +1473,7 @@ unsafe extern "C" fn parts_move_forward(iter: *mut zend_object_iterator_layout) 
     *zstr_val(res).add((next - cur) as usize) = 0;
     retval_str(&raw mut (*zoi_bit).zoi_cur.current, res);
 }
-unsafe extern "C" fn parts_rewind(iter: *mut zend_object_iterator_layout) {
+unsafe fn parts_rewind(iter: *mut zend_object_iterator_layout) {
     let zoi_bit = iter as *mut parts_iter_layout;
     let bio = (*zoi_bit).bio;
     if (*zoi_bit).zoi_cur.current.u1 & 0xff != IS_UNDEF {
