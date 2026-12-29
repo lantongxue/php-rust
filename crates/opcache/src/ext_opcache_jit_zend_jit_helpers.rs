@@ -6851,7 +6851,7 @@ pub unsafe extern "C" fn zend_jit_add_arrays_helper(
     op2: *mut HashTable,
 ) -> *mut HashTable {
     let res = zend_array_dup(op1);
-    zend_hash_merge(res, op2, Some(zval_add_ref), false);
+    zend_hash_merge(res, op2, Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())), false);
     res
 }
 

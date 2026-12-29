@@ -726,7 +726,7 @@ pub type ISC_SCHAR = ::core::ffi::c_char;
 pub type isc_db_handle = FB_API_HANDLE;
 pub type isc_stmt_handle = FB_API_HANDLE;
 pub type isc_tr_handle = FB_API_HANDLE;
-pub type ISC_VERSION_CALLBACK = php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ()>;
+pub type ISC_VERSION_CALLBACK = php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ()>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct XSQLVAR {
@@ -2738,7 +2738,7 @@ unsafe extern "C" fn pdo_firebird_set_attribute(
     return false_0 != 0;
 }
 pub const INFO_BUF_LEN: ::core::ffi::c_int = 512 as ::core::ffi::c_int;
-unsafe extern "C" fn php_firebird_info_cb(
+unsafe fn php_firebird_info_cb(
     mut arg: *mut ::core::ffi::c_void,
     mut s: *const ::core::ffi::c_char,
 ) {
@@ -2774,7 +2774,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
             (*val).u1.type_info = (if isc_version(
                 &raw mut (*H).db,
                 Some(
-                    php_firebird_info_cb
+                    php_zend_helpers::transmute_const(php_firebird_info_cb as *const ())
                        ,
                 ),
                 ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -2805,7 +2805,7 @@ unsafe extern "C" fn pdo_firebird_get_attribute(
             if isc_version(
                 &raw mut (*H).db,
                 Some(
-                    php_firebird_info_cb
+                    php_zend_helpers::transmute_const(php_firebird_info_cb as *const ())
                        ,
                 ),
                 &raw mut tmp as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,

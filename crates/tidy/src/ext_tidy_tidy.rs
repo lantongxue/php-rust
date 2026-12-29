@@ -750,10 +750,10 @@ pub type TidyAllocatorVtbl = _TidyAllocatorVtbl;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _TidyAllocatorVtbl {
-    pub alloc: php_zend_layout::OptExternFn2<*mut TidyAllocator, size_t, *mut ::core::ffi::c_void>,
-    pub realloc: php_zend_layout::OptExternFn3<*mut TidyAllocator, *mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
-    pub free: php_zend_layout::OptExternFn2<*mut TidyAllocator, *mut ::core::ffi::c_void, ()>,
-    pub panic: php_zend_layout::OptExternFn2<*mut TidyAllocator, ctmbstr, ()>,
+    pub alloc: php_zend_layout::OptRustFn2<*mut TidyAllocator, size_t, *mut ::core::ffi::c_void>,
+    pub realloc: php_zend_layout::OptRustFn3<*mut TidyAllocator, *mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+    pub free: php_zend_layout::OptRustFn2<*mut TidyAllocator, *mut ::core::ffi::c_void, ()>,
+    pub panic: php_zend_layout::OptRustFn2<*mut TidyAllocator, ctmbstr, ()>,
 }
 pub type TidyDoc = *const _TidyDoc;
 #[derive(Copy, Clone)]
@@ -1107,10 +1107,10 @@ pub const TidyDocumentIO: TidyConfigCategory = 303;
 pub const TidyDisplay: TidyConfigCategory = 302;
 pub const TidyDiagnostics: TidyConfigCategory = 301;
 pub const TidyUnknownCategory: TidyConfigCategory = 300;
-pub type TidyPanic = php_zend_layout::OptExternFn1<ctmbstr, ()>;
-pub type TidyFree = php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>;
-pub type TidyRealloc = php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>;
-pub type TidyMalloc = php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>;
+pub type TidyPanic = php_zend_layout::OptRustFn1<ctmbstr, ()>;
+pub type TidyFree = php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>;
+pub type TidyRealloc = php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>;
+pub type TidyMalloc = php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>;
 pub const INT64_MIN: ::core::ffi::c_long = -(9223372036854775807 as ::core::ffi::c_long)
     - 1 as ::core::ffi::c_long;
 pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
@@ -1401,7 +1401,7 @@ pub static mut tidy_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn php_tidy_malloc(mut len: size_t) -> *mut ::core::ffi::c_void {
+unsafe fn php_tidy_malloc(mut len: size_t) -> *mut ::core::ffi::c_void {
     return if false {
         if len <= 8 as size_t {
             _emalloc_8()
@@ -1472,16 +1472,16 @@ unsafe extern "C" fn php_tidy_malloc(mut len: size_t) -> *mut ::core::ffi::c_voi
         _emalloc(len)
     };
 }
-unsafe extern "C" fn php_tidy_realloc(
+unsafe fn php_tidy_realloc(
     mut buf: *mut ::core::ffi::c_void,
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
     return _erealloc(buf, len);
 }
-unsafe extern "C" fn php_tidy_free(mut buf: *mut ::core::ffi::c_void) {
+unsafe fn php_tidy_free(mut buf: *mut ::core::ffi::c_void) {
     _efree(buf);
 }
-unsafe extern "C" fn php_tidy_panic(mut msg: ctmbstr) {
+unsafe fn php_tidy_panic(mut msg: ctmbstr) {
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_ERROR,
@@ -3084,7 +3084,7 @@ pub unsafe fn zm_startup_tidy(
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         Some(
-            php_tidy_output_handler_init
+            php_zend_helpers::transmute_const(php_tidy_output_handler_init as *const ())
                ,
         ),
     );
@@ -3203,10 +3203,10 @@ unsafe fn php_tidy_clean_output_start(
             php_zend_type_core::ptr_is_present(h.is_null())
         }
     {
-        php_output_handler_start(h);
+        php_output_handler_start(php_zend_helpers::transmute_const(h as *const ()));
     }
 }
-unsafe extern "C" fn php_tidy_output_handler_init(
+unsafe fn php_tidy_output_handler_init(
     mut handler_name: *const ::core::ffi::c_char,
     mut handler_name_len: size_t,
     mut chunk_size: size_t,
@@ -3224,7 +3224,7 @@ unsafe extern "C" fn php_tidy_output_handler_init(
     if !tidy_globals.clean_output {
         tidy_globals.clean_output = true;
     }
-    return php_output_handler_create_internal(
+    return php_zend_helpers::transmute_const::<_, *mut php_output_handler>(php_output_handler_create_internal(
         handler_name,
         handler_name_len,
         Some(
@@ -3233,9 +3233,9 @@ unsafe extern "C" fn php_tidy_output_handler_init(
         ),
         chunk_size,
         flags,
-    );
+    ));
 }
-unsafe extern "C" fn php_tidy_output_handler(
+unsafe fn php_tidy_output_handler(
     mut nothing: *mut *mut ::core::ffi::c_void,
     mut output_context: *mut php_output_context,
 ) -> zend_result {

@@ -951,7 +951,7 @@ pub unsafe extern "C" fn phpdbg_do_info_constants(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phpdbg_arm_auto_global(mut ptrzv: *mut zval) -> ::core::ffi::c_int {
+unsafe fn phpdbg_arm_auto_global(mut ptrzv: *mut zval) -> ::core::ffi::c_int {
     let mut auto_global: *mut zend_auto_global = (*ptrzv).value.ptr
         as *mut zend_auto_global;
     if (*auto_global).armed {
@@ -1015,7 +1015,7 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
         zend_hash_apply(
             compiler_globals.auto_globals,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut zval, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn1<*mut zval, ::core::ffi::c_int>,
                 apply_func_t,
             >(
                 Some(

@@ -158,9 +158,9 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_stream_open_function: php_zend_layout::OptExternFn1<*mut zend_file_handle, zend_result>;
-    static mut zend_resolve_path: php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>;
-    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
+    static mut zend_stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
+    static mut zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
+    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
     fn zend_register_ini_entries_ex(
         ini_entry: *const zend_ini_entry_def,
@@ -1005,7 +1005,7 @@ pub static mut phar_globals: zend_phar_globals = _zend_phar_globals {
         pDestructor: None,
     },
 };
-static mut phar_save_resolve_path: php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string> = None;
+static mut phar_save_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> = None;
 unsafe extern "C" fn phar_set_writeable_bit(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
@@ -7416,7 +7416,7 @@ unsafe fn phar_zend_stream_fsizer(
 ) -> size_t {
     return (*(handle as *mut phar_archive_data)).halt_offset.wrapping_add(32 as size_t);
 }
-pub static mut phar_orig_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
+pub static mut phar_orig_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
 pub unsafe extern "C" fn phar_resolve_path(
     mut filename: *mut zend_string,
 ) -> *mut zend_string {
@@ -8163,13 +8163,13 @@ pub unsafe fn zm_startup_phar(
     }
     phar_orig_compile_file = zend_compile_file;
     zend_compile_file = Some(
-        phar_compile_file
+        php_zend_helpers::transmute_const(phar_compile_file as *const ())
            ,
     )
        ;
     phar_save_resolve_path = zend_resolve_path;
     zend_resolve_path = Some(
-        phar_resolve_path,
+        php_zend_helpers::transmute_const(phar_resolve_path as *const ()),
     );
     phar_object_init();
     phar_intercept_functions_init();
@@ -8189,7 +8189,7 @@ pub unsafe fn zm_shutdown_phar(
     phar_intercept_functions_shutdown();
     if zend_compile_file
         == Some(
-            phar_compile_file
+            php_zend_helpers::transmute_const(phar_compile_file as *const ())
                ,
         )
     {

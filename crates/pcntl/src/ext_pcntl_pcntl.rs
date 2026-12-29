@@ -31,7 +31,7 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_is_callable_ex(
@@ -1181,7 +1181,7 @@ pub static mut pcntl_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut orig_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> = None;
+static mut orig_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
 pub unsafe fn zm_globals_ctor_pcntl(
     mut pcntl_globals_0: *mut zend_pcntl_globals,
 ) {
@@ -5580,7 +5580,7 @@ unsafe extern "C" fn pcntl_signal_dispatch() {
     zend_fiber_switch_unblock();
     sigprocmask(SIG_SETMASK, &raw mut old_mask, ::core::ptr::null_mut::<sigset_t>());
 }
-unsafe extern "C" fn pcntl_signal_dispatch_tick_function(
+unsafe fn pcntl_signal_dispatch_tick_function(
     mut dummy_int: ::core::ffi::c_int,
     mut dummy_pointer: *mut ::core::ffi::c_void,
 ) {
@@ -6478,7 +6478,7 @@ pub unsafe fn zif_pcntl_getcpu(
     (*__z).value.lval = sched_getcpu() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn pcntl_interrupt_function(mut execute_data: *mut zend_execute_data) {
+unsafe fn pcntl_interrupt_function(mut execute_data: *mut zend_execute_data) {
     pcntl_signal_dispatch();
     if orig_interrupt_function.is_some() {
         orig_interrupt_function.expect("non-null function pointer")(execute_data);

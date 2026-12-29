@@ -13111,7 +13111,7 @@ unsafe fn coerce_hash_field(
 }
 unsafe fn build_hash_context_ht(
     mut htsrc: *mut HashTable,
-    mut cb: php_zend_layout::OptExternFn1<*const zval, zend_bool>,
+    mut cb: php_zend_layout::OptRustFn1<*const zval, zend_bool>,
 ) -> *mut HashTable {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -13318,7 +13318,7 @@ unsafe fn build_hash_context_ht(
     }
     return ht;
 }
-unsafe extern "C" fn hmget_filter(mut zv: *const zval) -> zend_bool {
+unsafe fn hmget_filter(mut zv: *const zval) -> zend_bool {
     return zval_get_type(zv) as ::core::ffi::c_int == IS_STRING
         && (*(*zv).value.str_0).len > 0 as size_t
         || zval_get_type(zv) as ::core::ffi::c_int == IS_LONG;

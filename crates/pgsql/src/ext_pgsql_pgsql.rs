@@ -2198,7 +2198,7 @@ unsafe extern "C" fn _php_pgsql_notice_handler(
     }) as uint32_t;
     zend_hash_next_index_insert((*link).notices, &raw mut tmp);
 }
-unsafe extern "C" fn _rollback_transactions(mut el: *mut zval) -> ::core::ffi::c_int {
+unsafe fn _rollback_transactions(mut el: *mut zval) -> ::core::ffi::c_int {
     let mut link: *mut PGconn = ::core::ptr::null_mut::<PGconn>();
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     let mut rsrc: *mut zend_resource = (*el).value.res;
@@ -2661,7 +2661,7 @@ pub unsafe fn zm_deactivate_pgsql(
     zend_hash_apply(
         &raw mut executor_globals.persistent_list,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zval, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn1<*mut zval, ::core::ffi::c_int>,
             apply_func_t,
         >(
             Some(

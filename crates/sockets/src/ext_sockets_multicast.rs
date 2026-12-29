@@ -464,8 +464,8 @@ unsafe fn php_do_mcast_opt(
     let mut opt_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut if_index: ::core::ffi::c_uint = 0;
     let mut retval: ::core::ffi::c_int = 0;
-    let mut mcast_req_fun: php_zend_layout::OptExternFn5<*mut php_socket, ::core::ffi::c_int, *mut sockaddr, socklen_t, ::core::ffi::c_uint, ::core::ffi::c_int> = None;
-    let mut mcast_sreq_fun: php_zend_layout::OptExternFn7<*mut php_socket, ::core::ffi::c_int, *mut sockaddr, socklen_t, *mut sockaddr, socklen_t, ::core::ffi::c_uint, ::core::ffi::c_int> = None;
+    let mut mcast_req_fun: php_zend_layout::OptRustFn5<*mut php_socket, ::core::ffi::c_int, *mut sockaddr, socklen_t, ::core::ffi::c_uint, ::core::ffi::c_int> = None;
+    let mut mcast_sreq_fun: php_zend_layout::OptRustFn7<*mut php_socket, ::core::ffi::c_int, *mut sockaddr, socklen_t, *mut sockaddr, socklen_t, ::core::ffi::c_uint, ::core::ffi::c_int> = None;
     match optname {
         PHP_MCAST_JOIN_GROUP => {
             mcast_req_fun = Some(
@@ -870,7 +870,7 @@ pub unsafe fn php_do_setsockopt_ipv6_mcast(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_mcast_join(
+pub unsafe fn php_mcast_join(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -886,7 +886,7 @@ pub unsafe extern "C" fn php_mcast_join(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn php_mcast_leave(
+pub unsafe fn php_mcast_leave(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -902,7 +902,7 @@ pub unsafe extern "C" fn php_mcast_leave(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn php_mcast_join_source(
+pub unsafe fn php_mcast_join_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -922,7 +922,7 @@ pub unsafe extern "C" fn php_mcast_join_source(
         JOIN_SOURCE,
     );
 }
-pub unsafe extern "C" fn php_mcast_leave_source(
+pub unsafe fn php_mcast_leave_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -942,7 +942,7 @@ pub unsafe extern "C" fn php_mcast_leave_source(
         LEAVE_SOURCE,
     );
 }
-pub unsafe extern "C" fn php_mcast_block_source(
+pub unsafe fn php_mcast_block_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -962,7 +962,7 @@ pub unsafe extern "C" fn php_mcast_block_source(
         BLOCK_SOURCE,
     );
 }
-pub unsafe extern "C" fn php_mcast_unblock_source(
+pub unsafe fn php_mcast_unblock_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,

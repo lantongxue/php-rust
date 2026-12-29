@@ -333,8 +333,8 @@ extern "C" {
     fn php_pcre2_config(_: uint32_t, _: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     #[link_name = "pcre2_general_context_create_8"]
     fn php_pcre2_general_context_create(
-        _: php_zend_layout::OptExternFn2<size_t, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
-        _: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
+        _: php_zend_layout::OptRustFn2<size_t, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
+        _: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
         _: *mut ::core::ffi::c_void,
     ) -> *mut pcre2_general_context_8;
     #[link_name = "pcre2_jit_compile_8"]
@@ -672,7 +672,7 @@ pub type pcre2_code_8 = pcre2_real_code_8;
 pub type pcre2_match_data_8 = pcre2_real_match_data_8;
 pub type pcre2_jit_stack_8 = pcre2_real_jit_stack_8;
 pub type php_pcre2_jit_callback =
-    php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut pcre2_jit_stack_8>;
+    php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut pcre2_jit_stack_8>;
 pub type pcre_cache_entry = _pcre_cache_entry;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1164,7 +1164,7 @@ unsafe fn php_free_pcre_cache(mut data: *mut zval) {
     php_pcre2_code_free((*pce).re);
     free(pce as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn php_pcre_malloc(
+unsafe fn php_pcre_malloc(
     mut size: size_t,
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
@@ -1240,7 +1240,7 @@ unsafe extern "C" fn php_pcre_malloc(
         _emalloc(size)
     };
 }
-unsafe extern "C" fn php_pcre_free(
+unsafe fn php_pcre_free(
     mut block: *mut ::core::ffi::c_void,
     mut data: *mut ::core::ffi::c_void,
 ) {
@@ -1250,7 +1250,7 @@ unsafe extern "C" fn php_pcre_free(
         _efree(block);
     };
 }
-unsafe extern "C" fn php_pcre_emalloc(
+unsafe fn php_pcre_emalloc(
     mut size: size_t,
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
@@ -1326,7 +1326,7 @@ unsafe extern "C" fn php_pcre_emalloc(
         _emalloc(size)
     };
 }
-unsafe extern "C" fn php_pcre_efree(
+unsafe fn php_pcre_efree(
     mut block: *mut ::core::ffi::c_void,
     mut data: *mut ::core::ffi::c_void,
 ) {
@@ -3556,7 +3556,7 @@ pub unsafe fn zif_preg_match(
 ) {
     php_do_pcre_match(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zflf_preg_match_2(
+pub unsafe fn zflf_preg_match_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
@@ -5370,7 +5370,7 @@ pub unsafe fn zif_preg_replace(
 ) {
     preg_replace_common(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zflf_preg_replace_3(
+pub unsafe fn zflf_preg_replace_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
@@ -8793,7 +8793,7 @@ static mut frameless_function_infos_preg_match: [zend_frameless_function_info; 2
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, ()>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_preg_match_2,
@@ -8810,7 +8810,7 @@ static mut frameless_function_infos_preg_replace: [zend_frameless_function_info;
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
-                php_zend_layout::OptExternFn4<*mut zval, *mut zval, *mut zval, *mut zval, ()>,
+                php_zend_layout::OptRustFn4<*mut zval, *mut zval, *mut zval, *mut zval, ()>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 zflf_preg_replace_3

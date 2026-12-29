@@ -568,7 +568,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn OBJ_NAME_do_all_sorted(
         type_0: ::core::ffi::c_int,
-        fn_0: php_zend_layout::OptExternFn2<*const OBJ_NAME, *mut ::core::ffi::c_void, ()>,
+        fn_0: php_zend_layout::OptRustFn2<*const OBJ_NAME, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,
     );
     fn OBJ_nid2ln(n: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
@@ -831,10 +831,10 @@ pub type X509V3_CONF_METHOD = X509V3_CONF_METHOD_st;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct X509V3_CONF_METHOD_st {
-    pub get_string: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_char>,
-    pub get_section: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, *mut stack_st_CONF_VALUE>,
-    pub free_string: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, ()>,
-    pub free_section: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut stack_st_CONF_VALUE, ()>,
+    pub get_string: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *mut ::core::ffi::c_char>,
+    pub get_section: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, *mut stack_st_CONF_VALUE>,
+    pub free_string: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, ()>,
+    pub free_section: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut stack_st_CONF_VALUE, ()>,
 }
 pub type X509_REQ = X509_req_st;
 pub type X509V3_CTX = v3_ext_ctx;
@@ -847,15 +847,15 @@ pub type CONF_METHOD = conf_method_st;
 #[repr(C)]
 pub struct conf_method_st {
     pub name: *const ::core::ffi::c_char,
-    pub create: php_zend_layout::OptExternFn1<*mut CONF_METHOD, *mut CONF>,
-    pub init: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
-    pub destroy: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
-    pub destroy_data: php_zend_layout::OptExternFn1<*mut CONF, ::core::ffi::c_int>,
-    pub load_bio: php_zend_layout::OptExternFn3<*mut CONF, *mut BIO, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
-    pub dump: php_zend_layout::OptExternFn2<*const CONF, *mut BIO, ::core::ffi::c_int>,
-    pub is_number: php_zend_layout::OptExternFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
-    pub to_int: php_zend_layout::OptExternFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
-    pub load: php_zend_layout::OptExternFn3<*mut CONF, *const ::core::ffi::c_char, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
+    pub create: php_zend_layout::OptRustFn1<*mut CONF_METHOD, *mut CONF>,
+    pub init: php_zend_layout::OptRustFn1<*mut CONF, ::core::ffi::c_int>,
+    pub destroy: php_zend_layout::OptRustFn1<*mut CONF, ::core::ffi::c_int>,
+    pub destroy_data: php_zend_layout::OptRustFn1<*mut CONF, ::core::ffi::c_int>,
+    pub load_bio: php_zend_layout::OptRustFn3<*mut CONF, *mut BIO, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
+    pub dump: php_zend_layout::OptRustFn2<*const CONF, *mut BIO, ::core::ffi::c_int>,
+    pub is_number: php_zend_layout::OptRustFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub to_int: php_zend_layout::OptRustFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub load: php_zend_layout::OptRustFn3<*mut CONF, *const ::core::ffi::c_char, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
 }
 pub type CONF = conf_st;
 pub type ENGINE = engine_st;
@@ -917,7 +917,7 @@ pub struct X509_info_st {
     pub enc_data: *mut ::core::ffi::c_char,
 }
 pub type X509_INFO = X509_info_st;
-pub type sk_X509_INFO_freefunc = php_zend_layout::OptExternFn1<*mut X509_INFO, ()>;
+pub type sk_X509_INFO_freefunc = php_zend_layout::OptRustFn1<*mut X509_INFO, ()>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct CONF_VALUE {
@@ -1184,23 +1184,23 @@ pub const V_ASN1_GENERALIZEDTIME: ::core::ffi::c_int = 24 as ::core::ffi::c_int;
 pub const MBSTRING_FLAG: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 pub const MBSTRING_UTF8: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn ossl_check_X509_type(mut ptr: *mut X509) -> *mut X509 {
+fn ossl_check_X509_type(mut ptr: *mut X509) -> *mut X509 {
     return ptr;
 }
 #[inline]
-extern "C" fn ossl_check_const_X509_sk_type(
+fn ossl_check_const_X509_sk_type(
     mut sk: *const stack_st_X509,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;
 }
 #[inline]
-extern "C" fn ossl_check_X509_sk_type(
+fn ossl_check_X509_sk_type(
     mut sk: *mut stack_st_X509,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_X509_freefunc_type(
+unsafe fn ossl_check_X509_freefunc_type(
     mut fr: sk_X509_freefunc,
 ) -> OPENSSL_sk_freefunc {
     return ::core::mem::transmute::<sk_X509_freefunc, OPENSSL_sk_freefunc>(fr);
@@ -1228,19 +1228,19 @@ pub const GEN_EMAIL: ::core::ffi::c_int = 1;
 pub const GEN_DNS: ::core::ffi::c_int = 2;
 pub const GEN_URI: ::core::ffi::c_int = 6;
 #[inline]
-extern "C" fn ossl_check_const_GENERAL_NAME_sk_type(
+fn ossl_check_const_GENERAL_NAME_sk_type(
     mut sk: *const stack_st_GENERAL_NAME,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;
 }
 #[inline]
-extern "C" fn ossl_check_GENERAL_NAME_sk_type(
+fn ossl_check_GENERAL_NAME_sk_type(
     mut sk: *mut stack_st_GENERAL_NAME,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe extern "C" fn ossl_check_GENERAL_NAME_freefunc_type(
+unsafe fn ossl_check_GENERAL_NAME_freefunc_type(
     mut fr: sk_GENERAL_NAME_freefunc,
 ) -> OPENSSL_sk_freefunc {
     return ::core::mem::transmute::<sk_GENERAL_NAME_freefunc, OPENSSL_sk_freefunc>(fr);
@@ -2536,7 +2536,7 @@ pub unsafe fn php_openssl_load_all_certs_from_file(
     OPENSSL_sk_pop_free(
         ossl_check_X509_INFO_sk_type(sk),
         ossl_check_X509_INFO_freefunc_type(
-            Some(X509_INFO_free),
+            Some(php_zend_helpers::transmute_const(X509_INFO_free as *const ())),
         ),
     );
     OPENSSL_sk_pop_free(
@@ -3957,13 +3957,13 @@ pub unsafe extern "C" fn php_openssl_bio_new_file(
     }
     return bio;
 }
-pub unsafe extern "C" fn php_openssl_add_method_or_alias(
+pub unsafe fn php_openssl_add_method_or_alias(
     mut name: *const OBJ_NAME,
     mut arg: *mut ::core::ffi::c_void,
 ) {
     add_next_index_string(arg as *mut zval, (*name).name as *mut ::core::ffi::c_char);
 }
-pub unsafe extern "C" fn php_openssl_add_method(
+pub unsafe fn php_openssl_add_method(
     mut name: *const OBJ_NAME,
     mut arg: *mut ::core::ffi::c_void,
 ) {

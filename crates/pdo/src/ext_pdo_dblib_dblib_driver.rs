@@ -1613,22 +1613,22 @@ unsafe fn pdo_dblib_handle_factory(
         }
         dberrhandle(
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn6<*mut DBPROCESS, ::core::ffi::c_int, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn6<*mut DBPROCESS, ::core::ffi::c_int, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int>,
                 EHANDLEFUNC,
             >(
                 Some(
-                    pdo_dblib_error_handler
+                    php_zend_helpers::transmute_const(pdo_dblib_error_handler as *const ())
                        ,
                 ),
             ),
         );
         dbmsghandle(
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn8<*mut DBPROCESS, DBINT, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn8<*mut DBPROCESS, DBINT, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
                 MHANDLEFUNC,
             >(
                 Some(
-                    pdo_dblib_msg_handler
+                    php_zend_helpers::transmute_const(pdo_dblib_msg_handler as *const ())
                        ,
                 ),
             ),

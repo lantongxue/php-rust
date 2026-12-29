@@ -138,7 +138,7 @@ extern "C" {
         _: ::core::ffi::c_int,
         _: *const ::core::ffi::c_void,
         n: ::core::ffi::c_int,
-        _: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        _: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     ) -> ::core::ffi::c_int;
     fn sqlite3_bind_int64(
         _: *mut sqlite3_stmt,
@@ -151,7 +151,7 @@ extern "C" {
         _: ::core::ffi::c_int,
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        _: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     ) -> ::core::ffi::c_int;
     fn sqlite3_bind_parameter_index(
         _: *mut sqlite3_stmt,
@@ -1129,7 +1129,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_param_hook(
                                 (*(*parameter).value.str_0).len as ::core::ffi::c_int,
                                 ::core::mem::transmute::<
                                     isize,
-                                    php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+                                    php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
                                 >(
                                     -(1 as ::core::ffi::c_int) as isize
                                 ),
@@ -1176,7 +1176,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_param_hook(
                                     (*(*parameter).value.str_0).len as ::core::ffi::c_int,
                                     ::core::mem::transmute::<
                                         isize,
-                                        php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+                                        php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
                                     >(
                                         -(1 as ::core::ffi::c_int) as isize
                                     ),

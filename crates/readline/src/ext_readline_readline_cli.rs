@@ -488,9 +488,9 @@ pub type rl_completion_func_t = php_zend_layout::RlCompletionFuncT;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct cli_shell_callbacks_t {
-    pub cli_shell_write: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t>,
-    pub cli_shell_ub_write: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t>,
-    pub cli_shell_run: php_zend_layout::OptExternFn0<::core::ffi::c_int>,
+    pub cli_shell_write: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t>,
+    pub cli_shell_ub_write: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t>,
+    pub cli_shell_run: php_zend_layout::OptRustFn0<::core::ffi::c_int>,
 }
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -617,7 +617,7 @@ pub static mut cli_readline_globals: zend_cli_readline_globals = _zend_cli_readl
 };
 static mut php_last_char: ::core::ffi::c_char = '\0' as i32 as ::core::ffi::c_char;
 static mut pager_pipe: *mut FILE = ::core::ptr::null::<FILE>() as *mut FILE;
-unsafe extern "C" fn readline_shell_write(
+unsafe fn readline_shell_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: size_t,
 ) -> size_t {
@@ -643,7 +643,7 @@ unsafe extern "C" fn readline_shell_write(
     }
     return -(1 as ::core::ffi::c_int) as size_t;
 }
-unsafe extern "C" fn readline_shell_ub_write(
+unsafe fn readline_shell_ub_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: size_t,
 ) -> size_t {
@@ -1167,7 +1167,7 @@ unsafe extern "C" fn cli_code_completion(
         ),
     );
 }
-unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
+unsafe fn readline_shell_run() -> ::core::ffi::c_int {
     let mut line: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1476,10 +1476,10 @@ pub unsafe fn zm_startup_cli_readline(
     // from the per-request MINIT (harness Once, round-20 pattern);
     // the dlsym shell callback installation below stays.
     cb = ::core::ptr::null_mut::<cli_shell_callbacks_t>();
-    let mut get_callbacks: php_zend_layout::OptExternFn0<*mut cli_shell_callbacks_t> = None;
+    let mut get_callbacks: php_zend_layout::OptRustFn0<*mut cli_shell_callbacks_t> = None;
     get_callbacks = ::core::mem::transmute::<
         *mut ::core::ffi::c_void,
-        php_zend_layout::OptExternFn0<*mut cli_shell_callbacks_t>,
+        php_zend_layout::OptRustFn0<*mut cli_shell_callbacks_t>,
     >(
         dlsym(
             RTLD_DEFAULT,
@@ -1513,10 +1513,10 @@ pub unsafe fn zm_shutdown_cli_readline(
     >();
     zend_unregister_ini_entries_ex(module_number, type_0);
     cb = ::core::ptr::null_mut::<cli_shell_callbacks_t>();
-    let mut get_callbacks: php_zend_layout::OptExternFn0<*mut cli_shell_callbacks_t> = None;
+    let mut get_callbacks: php_zend_layout::OptRustFn0<*mut cli_shell_callbacks_t> = None;
     get_callbacks = ::core::mem::transmute::<
         *mut ::core::ffi::c_void,
-        php_zend_layout::OptExternFn0<*mut cli_shell_callbacks_t>,
+        php_zend_layout::OptRustFn0<*mut cli_shell_callbacks_t>,
     >(
         dlsym(
             RTLD_DEFAULT,

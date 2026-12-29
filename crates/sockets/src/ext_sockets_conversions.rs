@@ -905,7 +905,7 @@ pub unsafe fn allocations_dispose(mut allocations: *mut *mut zend_llist) {
 }
 unsafe fn from_array_iterate(
     mut arr: *const zval,
-    mut func: php_zend_layout::OptExternFn4<*mut zval, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void, *mut ser_context, ()>,
+    mut func: php_zend_layout::OptRustFn4<*mut zval, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void, *mut ser_context, ()>,
     mut args: *mut *mut ::core::ffi::c_void,
     mut ctx: *mut ser_context,
 ) -> ::core::ffi::c_uint {
@@ -2721,7 +2721,7 @@ unsafe extern "C" fn from_zval_write_msghdr_buffer_size(
     (*(*msghdr).msg_iov.offset(0 as ::core::ffi::c_int as isize)).iov_len = lval
         as size_t;
 }
-unsafe extern "C" fn from_zval_write_iov_array_aux(
+unsafe fn from_zval_write_iov_array_aux(
     mut elem: *mut zval,
     mut i: ::core::ffi::c_uint,
     mut args: *mut *mut ::core::ffi::c_void,
@@ -3378,7 +3378,7 @@ pub unsafe extern "C" fn calculate_scm_rights_space(
     return (num_elems as size_t)
         .wrapping_mul(::core::mem::size_of::<::core::ffi::c_int>() as size_t);
 }
-unsafe extern "C" fn from_zval_write_fd_array_aux(
+unsafe fn from_zval_write_fd_array_aux(
     mut elem: *mut zval,
     mut i: ::core::ffi::c_uint,
     mut args: *mut *mut ::core::ffi::c_void,

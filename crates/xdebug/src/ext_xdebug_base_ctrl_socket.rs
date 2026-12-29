@@ -401,7 +401,7 @@ pub type _xdebug_xml_text_node = php_zend_layout::XdebugXmlTextNode;
 #[repr(C)]
 pub struct xdebug_ctrl_cmd {
     pub name: *const ::core::ffi::c_char,
-    pub handler: php_zend_layout::OptExternFn2<*mut *mut xdebug_xml_node, *mut xdebug_dbgp_arg, ()>,
+    pub handler: php_zend_layout::OptRustFn2<*mut *mut xdebug_xml_node, *mut xdebug_dbgp_arg, ()>,
     pub flags: ::core::ffi::c_int,
 }
 #[derive(Copy, Clone)]
@@ -701,7 +701,7 @@ unsafe fn handle_command(
     free(cmd as *mut ::core::ffi::c_void);
     xdebug_cmd_arg_dtor(args);
 }
-unsafe extern "C" fn xdebug_ctrl_handle_ps(
+unsafe fn xdebug_ctrl_handle_ps(
     mut retval: *mut *mut xdebug_xml_node,
     mut args: *mut xdebug_dbgp_arg,
 ) {
@@ -804,7 +804,7 @@ unsafe extern "C" fn xdebug_ctrl_handle_ps(
     xdebug_xml_add_child(response, memory);
     xdebug_xml_add_child(*retval, response);
 }
-unsafe extern "C" fn xdebug_ctrl_handle_pause(
+unsafe fn xdebug_ctrl_handle_pause(
     mut retval: *mut *mut xdebug_xml_node,
     mut args: *mut xdebug_dbgp_arg,
 ) {

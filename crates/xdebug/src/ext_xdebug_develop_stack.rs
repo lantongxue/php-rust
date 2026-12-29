@@ -53,7 +53,7 @@ extern "C" {
     fn xdebug_hash_apply_with_argument(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
+        cb: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
         argument: *mut ::core::ffi::c_void,
     );
     static mut xdebug_globals: zend_xdebug_globals;
@@ -1772,7 +1772,7 @@ unsafe fn get_var_format_string(
         return &raw mut text_var_formats as *mut *const ::core::ffi::c_char
     };
 }
-unsafe extern "C" fn xdebug_dump_used_var_with_contents(
+unsafe fn xdebug_dump_used_var_with_contents(
     mut htmlq: *mut ::core::ffi::c_void,
     mut he: *mut xdebug_hash_element,
     mut argument: *mut ::core::ffi::c_void,

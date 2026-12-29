@@ -706,7 +706,7 @@ pub static mut pdo_dblib_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn pdo_dblib_error_handler(
+pub unsafe fn pdo_dblib_error_handler(
     mut dbproc: *mut DBPROCESS,
     mut severity: ::core::ffi::c_int,
     mut dberr: ::core::ffi::c_int,
@@ -763,7 +763,7 @@ pub unsafe extern "C" fn pdo_dblib_error_handler(
     return INT_CANCEL;
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_dblib_msg_handler(
+pub unsafe fn pdo_dblib_msg_handler(
     mut dbproc: *mut DBPROCESS,
     mut msgno: DBINT,
     mut msgstate: ::core::ffi::c_int,
@@ -920,22 +920,22 @@ pub unsafe fn zm_startup_pdo_dblib(
     }
     dberrhandle(
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn6<*mut DBPROCESS, ::core::ffi::c_int, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn6<*mut DBPROCESS, ::core::ffi::c_int, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int>,
             EHANDLEFUNC,
         >(
             Some(
-                pdo_dblib_error_handler
+                php_zend_helpers::transmute_const(pdo_dblib_error_handler as *const ())
                    ,
             ),
         ),
     );
     dbmsghandle(
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn8<*mut DBPROCESS, DBINT, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn8<*mut DBPROCESS, DBINT, ::core::ffi::c_int, ::core::ffi::c_int, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, *mut ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
             MHANDLEFUNC,
         >(
             Some(
-                pdo_dblib_msg_handler
+                php_zend_helpers::transmute_const(pdo_dblib_msg_handler as *const ())
                    ,
             ),
         ),

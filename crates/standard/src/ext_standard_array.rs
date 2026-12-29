@@ -15565,7 +15565,7 @@ unsafe fn php_array_replace_wrapper(
             zend_hash_merge(
                 dest,
                 (*arg).value.arr,
-                Some(zval_add_ref),
+                Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())),
                 true,
             );
             i = i.wrapping_add(1);
@@ -19648,7 +19648,7 @@ unsafe fn php_array_intersect(
                             intersect_data_compare_func,
                         ),
                         ::core::mem::transmute::<
-                            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
+                            php_zend_layout::OptRustFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
                             php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
@@ -19664,7 +19664,7 @@ unsafe fn php_array_intersect(
                             intersect_key_compare_func,
                         ),
                         ::core::mem::transmute::<
-                            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
+                            php_zend_layout::OptRustFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
                             php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
@@ -20617,7 +20617,7 @@ unsafe fn php_array_diff(
                             diff_data_compare_func,
                         ),
                         ::core::mem::transmute::<
-                            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
+                            php_zend_layout::OptRustFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
                             php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
@@ -20633,7 +20633,7 @@ unsafe fn php_array_diff(
                             diff_key_compare_func,
                         ),
                         ::core::mem::transmute::<
-                            php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
+                            php_zend_layout::OptRustFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
                             php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())

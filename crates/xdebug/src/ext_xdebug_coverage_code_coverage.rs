@@ -43,7 +43,7 @@ extern "C" {
     fn xdebug_hash_apply(
         h: *mut xdebug_hash,
         user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
+        cb: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
     );
     fn xdebug_hash_add_or_update(
         h: *mut xdebug_hash,
@@ -1922,7 +1922,7 @@ unsafe extern "C" fn xdebug_lineno_cmp(
         return 0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn add_line(
+unsafe fn add_line(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
 ) {
@@ -2170,7 +2170,7 @@ unsafe fn add_paths(
     );
     _efree(paths as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn add_cc_function(
+unsafe fn add_cc_function(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
 ) {
@@ -2215,7 +2215,7 @@ unsafe extern "C" fn add_cc_function(
     }
     _efree(function_info as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn add_file(
+unsafe fn add_file(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
 ) {

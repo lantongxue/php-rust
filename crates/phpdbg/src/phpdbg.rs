@@ -228,15 +228,15 @@ extern "C" {
     fn zend_mm_get_heap() -> *mut zend_mm_heap;
     fn zend_mm_set_custom_handlers(
         heap: *mut zend_mm_heap,
-        _malloc: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
-        _free: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-        _realloc: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+        _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
+        _free: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
+        _realloc: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
     fn zend_mm_get_custom_handlers(
         heap: *mut zend_mm_heap,
-        _malloc: *mut php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void>,
-        _free: *mut php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-        _realloc: *mut php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
+        _malloc: *mut php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
+        _free: *mut php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
+        _realloc: *mut php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
     fn write(
         __fd: ::core::ffi::c_int,
@@ -288,7 +288,7 @@ extern "C" {
     fn zend_signal_startup();
     fn zend_signal(
         signo: ::core::ffi::c_int,
-        handler: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
+        handler: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
     );
     fn zend_sigaction(
         signo: ::core::ffi::c_int,
@@ -304,7 +304,7 @@ extern "C" {
     fn siglongjmp(__env: *mut __jmp_buf_tag, __val: ::core::ffi::c_int) -> !;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_lineno() -> uint32_t;
     fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
@@ -3352,7 +3352,7 @@ unsafe fn phpdbg_welcome(mut cleaning: bool) {
     }
 }
 #[inline]
-unsafe extern "C" fn phpdbg_sigint_handler(mut signo: ::core::ffi::c_int) {
+unsafe fn phpdbg_sigint_handler(mut signo: ::core::ffi::c_int) {
     if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_INTERACTIVE) {
         if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_SIGNALED) {
             let mut mem: [::core::ffi::c_char; 4194305] = [0; 4194305];
@@ -3426,12 +3426,12 @@ unsafe extern "C" fn phpdbg_signal_handler(
 unsafe extern "C" fn phpdbg_sighup_handler(mut sig: ::core::ffi::c_int) -> ! {
     exit(0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn phpdbg_malloc_wrapper(
+pub unsafe fn phpdbg_malloc_wrapper(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return _zend_mm_alloc(zend_mm_get_heap(), size);
 }
-pub unsafe extern "C" fn phpdbg_free_wrapper(mut p: *mut ::core::ffi::c_void) {
+pub unsafe fn phpdbg_free_wrapper(mut p: *mut ::core::ffi::c_void) {
     let mut heap: *mut zend_mm_heap = zend_mm_get_heap();
     if !((heap == p as *mut zend_mm_heap))
     {
@@ -3439,7 +3439,7 @@ pub unsafe extern "C" fn phpdbg_free_wrapper(mut p: *mut ::core::ffi::c_void) {
         _zend_mm_free(heap, p);
     }
 }
-pub unsafe extern "C" fn phpdbg_realloc_wrapper(
+pub unsafe fn phpdbg_realloc_wrapper(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -3543,9 +3543,9 @@ unsafe fn main_0(
     >();
     let mut show_help: bool = false;
     let mut show_version: bool = false;
-    let mut _malloc: php_zend_layout::OptExternFn1<size_t, *mut ::core::ffi::c_void> = None;
-    let mut _free: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()> = None;
-    let mut _realloc: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void> = None;
+    let mut _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void> = None;
+    let mut _free: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()> = None;
+    let mut _realloc: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void> = None;
     let mut wrapper: php_stream_wrapper = _php_stream_wrapper {
         wops: ::core::ptr::null::<php_stream_wrapper_ops>(),
         abstract_0: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -3848,7 +3848,7 @@ unsafe fn main_0(
                     SIGHUP,
                     ::core::mem::transmute::<
                         Option<unsafe extern "C" fn(::core::ffi::c_int) -> !>,
-                        php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>,
+                        php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
                     >(
                         Some(
                             phpdbg_sighup_handler
@@ -3865,9 +3865,9 @@ unsafe fn main_0(
                 );
                 use_mm_wrappers = _malloc.is_none() && _realloc.is_none()
                     && _free.is_none();
-                phpdbg_globals.original_free_function = _free;
+                phpdbg_globals.original_free_function = php_zend_helpers::transmute_const(_free);
                 _free = Some(
-                    phpdbg_watch_efree
+                    php_zend_helpers::transmute_const(phpdbg_watch_efree as *const ())
                        ,
                 );
                 if use_mm_wrappers {
@@ -3889,7 +3889,7 @@ unsafe fn main_0(
                 } else {
                     zend_mm_set_custom_handlers(mm_heap, _malloc, _free, _realloc);
                 }
-                _free = phpdbg_globals.original_free_function;
+                _free = php_zend_helpers::transmute_const(phpdbg_globals.original_free_function);
                 phpdbg_init_list();
                 phpdbg_globals.sapi_name_ptr = sapi_name;
                 if php_zend_type_core::ptr_is_present(exec.is_null()) {
@@ -4220,7 +4220,7 @@ unsafe fn main_0(
                     phpdbg_globals.io[PHPDBG_STDIN as usize].fd = fileno(stdin);
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd = fileno(stdout);
                     phpdbg_globals.io[PHPDBG_STDERR as usize].fd = fileno(stderr);
-                    phpdbg_globals.php_stdiop_write = php_stream_stdio_ops.write;
+                    phpdbg_globals.php_stdiop_write = php_zend_helpers::transmute_const(php_stream_stdio_ops.write);
                     php_stream_stdio_ops.write = Some(
                         php_zend_helpers::transmute_const(phpdbg_stdiop_write as *const ())
                            ,

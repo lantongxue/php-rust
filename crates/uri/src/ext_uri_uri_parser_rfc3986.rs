@@ -423,7 +423,7 @@ pub struct UriMemoryManagerStruct {
 pub type UriFuncFree = php_zend_layout::UriFuncFree<UriMemoryManagerStruct>;
 pub type UriFuncReallocarray = php_zend_layout::UriFuncReallocarray<UriMemoryManagerStruct>;
 pub type UriFuncRealloc = php_zend_layout::UriFuncRealloc<UriMemoryManagerStruct>;
-pub type UriFuncCalloc = php_zend_layout::OptExternFn3<*mut UriMemoryManagerStruct, size_t, size_t, *mut ::core::ffi::c_void>;
+pub type UriFuncCalloc = php_zend_layout::OptRustFn3<*mut UriMemoryManagerStruct, size_t, size_t, *mut ::core::ffi::c_void>;
 pub type UriFuncMalloc = php_zend_layout::UriFuncMalloc<UriMemoryManagerStruct>;
 pub type UriUriA = UriUriStructA;
 pub type UriUriStructA = php_zend_layout::Uriuristructa<UriTextRangeA, UriHostDataA, UriPathSegmentA, UriBool>;
@@ -580,7 +580,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_malloc(
         _emalloc(size)
     };
 }
-unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_calloc(
+unsafe fn php_uri_parser_rfc3986_memory_manager_calloc(
     mut memory_manager: *mut UriMemoryManager,
     mut nmemb: size_t,
     mut size: size_t,

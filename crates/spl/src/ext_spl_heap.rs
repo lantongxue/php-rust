@@ -531,9 +531,9 @@ pub struct _spl_ptr_heap {
     pub max_size: size_t,
     pub elem_size: size_t,
 }
-pub type spl_ptr_heap_cmp_func = php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, *mut zval, ::core::ffi::c_int>;
-pub type spl_ptr_heap_dtor_func = php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>;
-pub type spl_ptr_heap_ctor_func = php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>;
+pub type spl_ptr_heap_cmp_func = php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, *mut zval, ::core::ffi::c_int>;
+pub type spl_ptr_heap_dtor_func = php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>;
+pub type spl_ptr_heap_ctor_func = php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>;
 pub type spl_heap_object = _spl_heap_object;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -741,21 +741,21 @@ unsafe fn spl_heap_elem_copy(
         memcpy(to, from, ::core::mem::size_of::<zval>() as size_t);
     };
 }
-unsafe extern "C" fn spl_ptr_heap_zval_dtor(mut elem: *mut ::core::ffi::c_void) {
+unsafe fn spl_ptr_heap_zval_dtor(mut elem: *mut ::core::ffi::c_void) {
     zval_ptr_dtor(elem as *mut zval);
 }
-unsafe extern "C" fn spl_ptr_heap_zval_ctor(mut elem: *mut ::core::ffi::c_void) {
+unsafe fn spl_ptr_heap_zval_ctor(mut elem: *mut ::core::ffi::c_void) {
     let mut _pz: *mut zval = elem as *mut zval;
     if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
 }
-unsafe extern "C" fn spl_ptr_heap_pqueue_elem_dtor(mut elem: *mut ::core::ffi::c_void) {
+unsafe fn spl_ptr_heap_pqueue_elem_dtor(mut elem: *mut ::core::ffi::c_void) {
     let mut pq_elem: *mut spl_pqueue_elem = elem as *mut spl_pqueue_elem;
     zval_ptr_dtor(&raw mut (*pq_elem).data);
     zval_ptr_dtor(&raw mut (*pq_elem).priority);
 }
-unsafe extern "C" fn spl_ptr_heap_pqueue_elem_ctor(mut elem: *mut ::core::ffi::c_void) {
+unsafe fn spl_ptr_heap_pqueue_elem_ctor(mut elem: *mut ::core::ffi::c_void) {
     let mut pq_elem: *mut spl_pqueue_elem = elem as *mut spl_pqueue_elem;
     let mut _pz: *mut zval = &raw mut (*pq_elem).data;
     if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
@@ -862,7 +862,7 @@ unsafe fn spl_pqueue_extract_helper(
     }
     unreachable!();
 }
-unsafe extern "C" fn spl_ptr_heap_zval_max_cmp(
+unsafe fn spl_ptr_heap_zval_max_cmp(
     mut x: *mut ::core::ffi::c_void,
     mut y: *mut ::core::ffi::c_void,
     mut object: *mut zval,
@@ -896,7 +896,7 @@ unsafe extern "C" fn spl_ptr_heap_zval_max_cmp(
     }
     return zend_compare(a as *mut zval, b as *mut zval);
 }
-unsafe extern "C" fn spl_ptr_heap_zval_min_cmp(
+unsafe fn spl_ptr_heap_zval_min_cmp(
     mut x: *mut ::core::ffi::c_void,
     mut y: *mut ::core::ffi::c_void,
     mut object: *mut zval,
@@ -930,7 +930,7 @@ unsafe extern "C" fn spl_ptr_heap_zval_min_cmp(
     }
     return zend_compare(b as *mut zval, a as *mut zval);
 }
-unsafe extern "C" fn spl_ptr_pqueue_elem_cmp(
+unsafe fn spl_ptr_pqueue_elem_cmp(
     mut x: *mut ::core::ffi::c_void,
     mut y: *mut ::core::ffi::c_void,
     mut object: *mut zval,
@@ -971,7 +971,7 @@ unsafe extern "C" fn spl_ptr_pqueue_elem_cmp(
     }
     return zend_compare(a_priority_p as *mut zval, b_priority_p as *mut zval);
 }
-unsafe extern "C" fn spl_ptr_pqueue_elem_cmp_long(
+unsafe fn spl_ptr_pqueue_elem_cmp_long(
     mut x: *mut ::core::ffi::c_void,
     mut y: *mut ::core::ffi::c_void,
     mut object: *mut zval,
@@ -986,7 +986,7 @@ unsafe extern "C" fn spl_ptr_pqueue_elem_cmp_long(
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn spl_ptr_pqueue_elem_cmp_double(
+unsafe fn spl_ptr_pqueue_elem_cmp_double(
     mut x: *mut ::core::ffi::c_void,
     mut y: *mut ::core::ffi::c_void,
     mut object: *mut zval,
@@ -1483,8 +1483,8 @@ unsafe fn spl_heap_object_get_debug_info(
     zend_hash_copy(
         debug_info,
         properties,
-        ::core::mem::transmute::<php_zend_layout::OptExternFn1<*mut zval, ()>, copy_ctor_func_t>(
-            Some(zval_add_ref),
+        ::core::mem::transmute::<php_zend_layout::OptRustFn1<*mut zval, ()>, copy_ctor_func_t>(
+            Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())),
         ),
     );
     let mut __z: *mut zval = &raw mut tmp;

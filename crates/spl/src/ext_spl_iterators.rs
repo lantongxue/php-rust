@@ -784,7 +784,7 @@ pub type C2RustUnnamed_22 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_23 = ::core::ffi::c_uint;
 pub const CIT_HAS_CHILDREN: C2RustUnnamed_23 = 131072;
 pub type C2RustUnnamed_24 = ::core::ffi::c_uint;
-pub type spl_iterator_apply_func_t = php_zend_layout::OptExternFn2<*mut zend_object_iterator, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
+pub type spl_iterator_apply_func_t = php_zend_layout::OptRustFn2<*mut zend_object_iterator, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct spl_iterator_apply_info {
@@ -6670,7 +6670,7 @@ pub unsafe fn spl_iterator_apply(
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
 }
-unsafe extern "C" fn spl_iterator_to_array_apply(
+unsafe fn spl_iterator_to_array_apply(
     mut iter: *mut zend_object_iterator,
     mut puser: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -6715,7 +6715,7 @@ unsafe extern "C" fn spl_iterator_to_array_apply(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn spl_iterator_to_values_apply(
+unsafe fn spl_iterator_to_values_apply(
     mut iter: *mut zend_object_iterator,
     mut puser: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -6887,7 +6887,7 @@ pub unsafe fn zif_iterator_to_array(
         return_value as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn spl_iterator_count_apply(
+unsafe fn spl_iterator_count_apply(
     mut iter: *mut zend_object_iterator,
     mut puser: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -6982,7 +6982,7 @@ pub unsafe fn zif_iterator_count(
     (*__z_0).value.lval = count;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn spl_iterator_func_apply(
+unsafe fn spl_iterator_func_apply(
     mut iter: *mut zend_object_iterator,
     mut puser: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

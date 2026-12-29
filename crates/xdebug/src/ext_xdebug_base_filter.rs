@@ -412,7 +412,7 @@ pub unsafe fn xdebug_filter_register_constants(
         module_number,
     );
 }
-unsafe extern "C" fn xdebug_filter_match_path_include(
+unsafe fn xdebug_filter_match_path_include(
     mut fse: *mut function_stack_entry,
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
@@ -429,7 +429,7 @@ unsafe extern "C" fn xdebug_filter_match_path_include(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_filter_match_path_exclude(
+unsafe fn xdebug_filter_match_path_exclude(
     mut fse: *mut function_stack_entry,
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
@@ -446,7 +446,7 @@ unsafe extern "C" fn xdebug_filter_match_path_exclude(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_filter_match_namespace_include(
+unsafe fn xdebug_filter_match_namespace_include(
     mut fse: *mut function_stack_entry,
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
@@ -472,7 +472,7 @@ unsafe extern "C" fn xdebug_filter_match_namespace_include(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_filter_match_namespace_exclude(
+unsafe fn xdebug_filter_match_namespace_exclude(
     mut fse: *mut function_stack_entry,
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
@@ -558,7 +558,7 @@ pub unsafe extern "C" fn xdebug_filter_run_internal(
         op_array: ::core::ptr::null_mut::<zend_op_array>(),
         soap_error_cb: None,
     };
-    let mut filter_to_run: php_zend_layout::OptExternFn3<*mut function_stack_entry, *mut ::core::ffi::c_uchar, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
+    let mut filter_to_run: php_zend_layout::OptRustFn3<*mut function_stack_entry, *mut ::core::ffi::c_uchar, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
     le = (*filters).head;
     match type_0 {
         XDEBUG_PATH_INCLUDE => {

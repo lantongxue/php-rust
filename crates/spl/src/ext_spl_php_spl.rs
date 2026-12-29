@@ -130,7 +130,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
+    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn destroy_op_array(op_array: *mut zend_op_array);
     fn zend_destroy_static_vars(op_array: *mut zend_op_array);
     fn zend_parse_parameters(
@@ -293,7 +293,7 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_autoload:
-        php_zend_layout::OptExternFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry>;
+        php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry>;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn zend_lookup_class_ex(
         name: *mut zend_string,
@@ -3682,7 +3682,7 @@ pub unsafe fn zm_startup_spl(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_autoload = Some(
-        spl_perform_autoload
+        php_zend_helpers::transmute_const(spl_perform_autoload as *const ())
            ,
     )
        ;

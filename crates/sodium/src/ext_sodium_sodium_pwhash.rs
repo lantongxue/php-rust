@@ -268,11 +268,11 @@ pub type zend_constant = _zend_constant;
 #[repr(C)]
 pub struct _php_password_algo {
     pub name: *const ::core::ffi::c_char,
-    pub hash: php_zend_layout::OptExternFn2<*const zend_string, *mut zend_array, *mut zend_string>,
-    pub verify: php_zend_layout::OptExternFn2<*const zend_string, *const zend_string, bool>,
-    pub needs_rehash: php_zend_layout::OptExternFn2<*const zend_string, *mut zend_array, bool>,
-    pub get_info: php_zend_layout::OptExternFn2<*mut zval, *const zend_string, ::core::ffi::c_int>,
-    pub valid: php_zend_layout::OptExternFn1<*const zend_string, bool>,
+    pub hash: php_zend_layout::OptRustFn2<*const zend_string, *mut zend_array, *mut zend_string>,
+    pub verify: php_zend_layout::OptRustFn2<*const zend_string, *const zend_string, bool>,
+    pub needs_rehash: php_zend_layout::OptRustFn2<*const zend_string, *mut zend_array, bool>,
+    pub get_info: php_zend_layout::OptRustFn2<*mut zval, *const zend_string, ::core::ffi::c_int>,
+    pub valid: php_zend_layout::OptRustFn1<*const zend_string, bool>,
 }
 pub type php_password_algo = _php_password_algo;
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
@@ -448,7 +448,7 @@ unsafe fn php_sodium_argon2_hash(
         as ::core::ffi::c_char;
     return ret;
 }
-unsafe extern "C" fn php_sodium_argon2_verify(
+unsafe fn php_sodium_argon2_verify(
     mut password: *const zend_string,
     mut hash: *const zend_string,
 ) -> bool {
@@ -463,7 +463,7 @@ unsafe extern "C" fn php_sodium_argon2_verify(
         (*password).len as ::core::ffi::c_ulonglong,
     ) == 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sodium_argon2_needs_rehash(
+unsafe fn php_sodium_argon2_needs_rehash(
     mut hash: *const zend_string,
     mut options: *mut zend_array,
 ) -> bool {
@@ -480,7 +480,7 @@ unsafe extern "C" fn php_sodium_argon2_needs_rehash(
         memlimit,
     ) != 0;
 }
-unsafe extern "C" fn php_sodium_argon2_get_info(
+unsafe fn php_sodium_argon2_get_info(
     mut return_value: *mut zval,
     mut hash: *const zend_string,
 ) -> ::core::ffi::c_int {
@@ -547,7 +547,7 @@ unsafe extern "C" fn php_sodium_argon2_get_info(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sodium_argon2i_hash(
+unsafe fn php_sodium_argon2i_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {
@@ -575,7 +575,7 @@ static sodium_algo_argon2i: php_zend_helpers::SyncStatic<php_password_algo> = ph
         valid: None,
     }
 });
-unsafe extern "C" fn php_sodium_argon2id_hash(
+unsafe fn php_sodium_argon2id_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {

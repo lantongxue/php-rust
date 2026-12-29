@@ -3,6 +3,7 @@
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams::_php_stream_getc;
 use crate::ext_redis_library::redis_empty_ctx;
+use crate::ext_redis_library::redis_read_acl_getuser_reply;
 use crate::ext_redis_library::redis_parse_info_response;
 use crate::ext_redis_library::redis_parse_client_list_response;
 use crate::ext_redis_library::redis_deserialize_vgetattr_reply;
@@ -87,11 +88,6 @@ extern "C" {
         redis_sock: *mut RedisSock,
         zret: *mut zval,
         count: ::core::ffi::c_long,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_acl_getuser_reply(
-        redis_sock: *mut RedisSock,
-        zret: *mut zval,
-        len: ::core::ffi::c_long,
     ) -> ::core::ffi::c_int;
     fn redis_unpack(
         redis_sock: *const RedisSock,
@@ -843,7 +839,7 @@ pub type CLUSTER_REDIR_TYPE = ::core::ffi::c_uint;
 pub const REDIR_ASK: CLUSTER_REDIR_TYPE = 2;
 pub const REDIR_MOVED: CLUSTER_REDIR_TYPE = 1;
 pub const REDIR_NONE: CLUSTER_REDIR_TYPE = 0;
-pub type mbulk_cb = php_zend_layout::OptExternFn4<*mut RedisSock, *mut zval, ::core::ffi::c_longlong, RedisCmdCtx, ::core::ffi::c_int>;
+pub type mbulk_cb = php_zend_layout::OptRustFn4<*mut RedisSock, *mut zval, ::core::ffi::c_longlong, RedisCmdCtx, ::core::ffi::c_int>;
 pub type redisSlotRange = php_zend_layout::Redisslotrange;
 pub type redisCachedHost = php_zend_layout::Rediscachedhost<zend_string>;
 pub type redisCachedMaster = php_zend_layout::Rediscachedmaster<redisCachedHost, redisSlotRange>;
@@ -7151,7 +7147,7 @@ unsafe fn cluster_acl_custom_resp(
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
-    mut cb: php_zend_layout::OptExternFn3<*mut RedisSock, *mut zval, ::core::ffi::c_long, ::core::ffi::c_int>,
+    mut cb: php_zend_layout::OptRustFn3<*mut RedisSock, *mut zval, ::core::ffi::c_long, ::core::ffi::c_int>,
 ) {
     let mut z_ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -7239,7 +7235,7 @@ pub unsafe extern "C" fn cluster_acl_getuser_resp(
         c,
         ctx,
         Some(
-            redis_read_acl_getuser_reply
+            php_zend_helpers::transmute_const(redis_read_acl_getuser_reply as *const ())
                ,
         ),
     );
@@ -7257,7 +7253,7 @@ pub unsafe extern "C" fn cluster_acl_log_resp(
         c,
         ctx,
         Some(
-            redis_read_acl_log_reply
+            php_zend_helpers::transmute_const(redis_read_acl_log_reply as *const ())
                ,
         ),
     );
@@ -7732,7 +7728,7 @@ pub unsafe extern "C" fn cluster_mbulk_assoc_resp(
         ctx,
     );
 }
-unsafe extern "C" fn mbulk_resp_loop_dbl(
+unsafe fn mbulk_resp_loop_dbl(
     mut redis_sock: *mut RedisSock,
     mut z_result: *mut zval,
     mut count: ::core::ffi::c_longlong,
@@ -7760,7 +7756,7 @@ unsafe extern "C" fn mbulk_resp_loop_dbl(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbulk_resp_loop_raw(
+unsafe fn mbulk_resp_loop_raw(
     mut redis_sock: *mut RedisSock,
     mut z_result: *mut zval,
     mut count: ::core::ffi::c_longlong,
@@ -7785,7 +7781,7 @@ unsafe extern "C" fn mbulk_resp_loop_raw(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbulk_resp_loop(
+unsafe fn mbulk_resp_loop(
     mut redis_sock: *mut RedisSock,
     mut z_result: *mut zval,
     mut count: ::core::ffi::c_longlong,
@@ -7819,7 +7815,7 @@ unsafe extern "C" fn mbulk_resp_loop(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbulk_resp_loop_zipstr(
+unsafe fn mbulk_resp_loop_zipstr(
     mut redis_sock: *mut RedisSock,
     mut z_result: *mut zval,
     mut count: ::core::ffi::c_longlong,
@@ -7868,7 +7864,7 @@ unsafe extern "C" fn mbulk_resp_loop_zipstr(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbulk_resp_loop_zipdbl(
+unsafe fn mbulk_resp_loop_zipdbl(
     mut redis_sock: *mut RedisSock,
     mut z_result: *mut zval,
     mut count: ::core::ffi::c_longlong,
@@ -7933,7 +7929,7 @@ unsafe extern "C" fn mbulk_resp_loop_zipdbl(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbulk_resp_loop_assoc(
+unsafe fn mbulk_resp_loop_assoc(
     mut redis_sock: *mut RedisSock,
     mut z_result: *mut zval,
     mut count: ::core::ffi::c_longlong,

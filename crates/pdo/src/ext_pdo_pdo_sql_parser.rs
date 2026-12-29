@@ -1207,16 +1207,16 @@ pub unsafe extern "C" fn pdo_parse_params(
     let mut placeholders: *mut placeholder = ::core::ptr::null_mut::<placeholder>();
     let mut placetail: *mut placeholder = ::core::ptr::null_mut::<placeholder>();
     let mut plc: *mut placeholder = ::core::ptr::null_mut::<placeholder>();
-    let mut scan: php_zend_layout::OptExternFn1<*mut pdo_scanner_t, ::core::ffi::c_int> = None;
+    let mut scan: php_zend_layout::OptRustFn1<*mut pdo_scanner_t, ::core::ffi::c_int> = None;
     let mut custom_quote: custom_quote = custom_quote {
         pos: ::core::ptr::null::<::core::ffi::c_char>(),
         len: 0 as size_t,
     };
     scan = (if (*(*(*stmt).dbh).methods).scanner.is_some() {
-        (*(*(*stmt).dbh).methods).scanner
+        php_zend_helpers::transmute_const((*(*(*stmt).dbh).methods).scanner)
            
     } else {
-        Some(default_scanner)
+        Some(php_zend_helpers::transmute_const(default_scanner as *const ()))
     });
     s.cur = &raw mut (*inquery).val as *mut ::core::ffi::c_char;
     s.end = s

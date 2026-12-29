@@ -266,7 +266,7 @@ unsafe fn find_preferred_mmap_base(
             php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>,
             uintptr_t,
         >(Some(
-            execute_ex,
+            php_zend_helpers::transmute_const(execute_ex as *const ()),
         )) >= start
         {
             if last_free_addr.wrapping_add(requested_size as uintptr_t) <= start {
@@ -288,7 +288,7 @@ unsafe fn find_preferred_mmap_base(
                 php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>,
                 uintptr_t,
             >(Some(
-                execute_ex,
+                php_zend_helpers::transmute_const(execute_ex as *const ()),
             )) < end
             {
                 if last_candidate != MAP_FAILED as uintptr_t {

@@ -1194,7 +1194,7 @@ pub unsafe fn phpdbg_get_property_key(
     return strchr(key.offset(1 as ::core::ffi::c_int as isize), 0 as ::core::ffi::c_int)
         .offset(1 as ::core::ffi::c_int as isize);
 }
-unsafe extern "C" fn phpdbg_parse_variable_arg_wrapper(
+unsafe fn phpdbg_parse_variable_arg_wrapper(
     mut name: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut keyname: *mut ::core::ffi::c_char,
@@ -1220,7 +1220,7 @@ pub unsafe fn phpdbg_parse_variable(
         parent,
         i,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn7<*mut ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char, size_t, *mut HashTable, *mut zval, phpdbg_parse_var_func, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn7<*mut ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char, size_t, *mut HashTable, *mut zval, phpdbg_parse_var_func, ::core::ffi::c_int>,
             phpdbg_parse_var_with_arg_func,
         >(
             Some(

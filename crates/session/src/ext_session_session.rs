@@ -1054,7 +1054,7 @@ pub type ps_serializer = ps_serializer_struct;
 #[repr(C)]
 pub struct php_session_cache_limiter_t {
     pub name: *mut ::core::ffi::c_char,
-    pub func: php_zend_layout::OptExternFn0<()>,
+    pub func: php_zend_layout::OptRustFn0<()>,
 }
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
@@ -1399,7 +1399,7 @@ pub static mut ps_globals: zend_ps_globals = _php_ps_globals {
     session_vars: ::core::ptr::null::<zend_string>() as *mut zend_string,
     in_rfc1867_update: false,
 };
-static mut php_session_rfc1867_orig_callback: php_zend_layout::OptExternFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result> = None;
+static mut php_session_rfc1867_orig_callback: php_zend_layout::OptRustFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result> = None;
 pub static mut php_session_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -4224,7 +4224,7 @@ unsafe fn last_modified() {
 }
 pub const LAST_MODIFIED: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"Last-Modified: \0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const EXPIRES: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Expires: \0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn _php_cache_limiter_public() {
+unsafe fn _php_cache_limiter_public() {
     let mut buf: [::core::ffi::c_char; 513] = [0; 513];
     let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     let mut now: time_t = 0;
@@ -4265,7 +4265,7 @@ unsafe extern "C" fn _php_cache_limiter_public() {
     );
     last_modified();
 }
-unsafe extern "C" fn _php_cache_limiter_private_no_expire() {
+unsafe fn _php_cache_limiter_private_no_expire() {
     let mut buf: [::core::ffi::c_char; 513] = [0; 513];
     ap_php_snprintf(
         &raw mut buf as *mut ::core::ffi::c_char,
@@ -4282,7 +4282,7 @@ unsafe extern "C" fn _php_cache_limiter_private_no_expire() {
     );
     last_modified();
 }
-unsafe extern "C" fn _php_cache_limiter_private() {
+unsafe fn _php_cache_limiter_private() {
     sapi_add_header_ex(
         b"Expires: Thu, 19 Nov 1981 08:52:00 GMT\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -4295,7 +4295,7 @@ unsafe extern "C" fn _php_cache_limiter_private() {
     );
     _php_cache_limiter_private_no_expire();
 }
-unsafe extern "C" fn _php_cache_limiter_nocache() {
+unsafe fn _php_cache_limiter_nocache() {
     sapi_add_header_ex(
         b"Expires: Thu, 19 Nov 1981 08:52:00 GMT\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -8439,7 +8439,7 @@ unsafe fn php_session_rfc1867_cleanup(
     php_session_flush(1 as ::core::ffi::c_int);
     ps_globals.in_rfc1867_update = false_0 != 0;
 }
-unsafe extern "C" fn php_session_rfc1867_callback(
+unsafe fn php_session_rfc1867_callback(
     mut event: ::core::ffi::c_uint,
     mut event_data: *mut ::core::ffi::c_void,
     mut extra: *mut *mut ::core::ffi::c_void,

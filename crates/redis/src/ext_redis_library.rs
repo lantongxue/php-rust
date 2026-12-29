@@ -7562,7 +7562,7 @@ pub unsafe extern "C" fn redis_acl_response(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_read_acl_log_reply(
+pub unsafe fn redis_read_acl_log_reply(
     mut redis_sock: *mut RedisSock,
     mut zret: *mut zval,
     mut count: ::core::ffi::c_long,
@@ -7594,7 +7594,7 @@ pub unsafe extern "C" fn redis_read_acl_log_reply(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn redis_read_acl_getuser_reply(
+pub unsafe fn redis_read_acl_getuser_reply(
     mut redis_sock: *mut RedisSock,
     mut zret: *mut zval,
     mut count: ::core::ffi::c_long,
@@ -7658,7 +7658,7 @@ pub unsafe fn redis_acl_custom_reply(
     mut redis_sock: *mut RedisSock,
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
-    mut cb: php_zend_layout::OptExternFn3<*mut RedisSock, *mut zval, ::core::ffi::c_long, ::core::ffi::c_int>,
+    mut cb: php_zend_layout::OptRustFn3<*mut RedisSock, *mut zval, ::core::ffi::c_long, ::core::ffi::c_int>,
 ) -> ::core::ffi::c_int {
     let mut type_0: REDIS_REPLY_TYPE = 0 as REDIS_REPLY_TYPE;
     let mut res: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;

@@ -272,7 +272,7 @@ static mut random_fd: zend_atomic_int = zend_atomic_int_s {
     value: -(1 as ::core::ffi::c_int),
 };
 #[no_mangle]
-pub unsafe extern "C" fn php_random_bytes_ex(
+pub unsafe fn php_random_bytes_ex(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut errstr: *mut ::core::ffi::c_char,

@@ -192,8 +192,8 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut zend_compile_string: php_zend_layout::OptExternFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
+    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
+    static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn destroy_op_array(op_array: *mut zend_op_array);
     fn zend_user_exception_handler();
     static mut module_registry: HashTable;
@@ -378,7 +378,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
+    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_eval_stringl(
@@ -415,7 +415,7 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     fn virtual_chdir_file(
         path: *const ::core::ffi::c_char,
-        p_chdir: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+        p_chdir: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     static mut sapi_globals: sapi_globals_struct;
     static mut zend_extensions: zend_llist;
@@ -895,8 +895,8 @@ pub struct _zend_extension {
     pub fcall_end_handler: fcall_end_handler_func_t,
     pub op_array_ctor: op_array_ctor_func_t,
     pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
-    pub build_id_check: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub build_id_check: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     pub op_array_persist_calc: op_array_persist_calc_func_t,
     pub op_array_persist: op_array_persist_func_t,
     pub reserved5: *mut ::core::ffi::c_void,
@@ -1784,7 +1784,7 @@ pub unsafe extern "C" fn phpdbg_do_exec(
                 virtual_chdir_file(
                     res,
                     Some(
-                        chdir
+                        php_zend_helpers::transmute_const(chdir as *const ())
                            ,
                     ),
                 );
@@ -3638,7 +3638,7 @@ pub unsafe extern "C" fn phpdbg_do_sh(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn add_module_info(
+unsafe fn add_module_info(
     mut module: *mut zend_module_entry,
 ) -> ::core::ffi::c_int {
     phpdbg_print(
@@ -3755,15 +3755,15 @@ pub unsafe fn phpdbg_load_module_or_extension(
         let mut module_entry: *mut zend_module_entry = ::core::ptr::null_mut::<
             zend_module_entry,
         >();
-        let mut get_module: php_zend_layout::OptExternFn0<*mut zend_module_entry> = None;
+        let mut get_module: php_zend_layout::OptRustFn0<*mut zend_module_entry> = None;
         get_module = ::core::mem::transmute::<
             *mut ::core::ffi::c_void,
-            php_zend_layout::OptExternFn0<*mut zend_module_entry>,
+            php_zend_layout::OptRustFn0<*mut zend_module_entry>,
         >(dlsym(handle, b"get_module\0" as *const u8 as *const ::core::ffi::c_char));
         if get_module.is_none() {
             get_module = ::core::mem::transmute::<
                 *mut ::core::ffi::c_void,
-                php_zend_layout::OptExternFn0<*mut zend_module_entry>,
+                php_zend_layout::OptRustFn0<*mut zend_module_entry>,
             >(
                 dlsym(
                     handle,
@@ -3960,7 +3960,7 @@ pub unsafe fn phpdbg_do_dl(
         zend_hash_apply(
             &raw mut module_registry,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut zend_module_entry, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn1<*mut zend_module_entry, ::core::ffi::c_int>,
                 apply_func_t,
             >(
                 Some(
@@ -4434,7 +4434,7 @@ unsafe fn list_code() {
         _efree(file as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
+pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
     let mut current_block: u64;
     let mut original_in_execution: bool = phpdbg_globals.in_execution;
     if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STOPPING)
@@ -5026,9 +5026,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
             && (*(*(*execute_data).call).func).type_0 as ::core::ffi::c_int
                 == ZEND_USER_FUNCTION
         {
-            zend_execute_ex = Some(
-                execute_ex,
-            );
+            zend_execute_ex = Some(php_zend_helpers::transmute_const(execute_ex as *const ()));
         }
         phpdbg_globals.vmret = zend_vm_call_opcode_handler(execute_data);
         zend_execute_ex = Some(

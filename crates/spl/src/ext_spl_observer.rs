@@ -1486,8 +1486,8 @@ unsafe fn spl_object_storage_debug_info(mut obj: *mut zend_object) -> *mut HashT
     zend_hash_copy(
         debug_info,
         props,
-        ::core::mem::transmute::<php_zend_layout::OptExternFn1<*mut zval, ()>, copy_ctor_func_t>(
-            Some(zval_add_ref),
+        ::core::mem::transmute::<php_zend_layout::OptRustFn1<*mut zval, ()>, copy_ctor_func_t>(
+            Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())),
         ),
     );
     let mut __arr: *mut zend_array = if false {

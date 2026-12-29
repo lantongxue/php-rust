@@ -224,7 +224,7 @@ pub type php_random_bytes_insecure_state_for_zend = _php_random_bytes_insecure_s
 use php_zend_helpers::zend_mempcpy;
 
 #[no_mangle]
-pub unsafe extern "C" fn php_random_bytes_insecure_for_zend(
+pub unsafe fn php_random_bytes_insecure_for_zend(
     mut opaque_state: *mut zend_random_bytes_insecure_state,
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,

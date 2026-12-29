@@ -558,7 +558,7 @@ pub const LXB_STATUS_ERROR_OBJECT_IS_NULL: C2RustUnnamed_16 = 3;
 pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed_16 = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed_16 = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed_16 = 0;
-pub type lexbor_serialize_cb_f = php_zend_layout::OptExternFn3<*const lxb_char_t, size_t, *mut ::core::ffi::c_void, lxb_status_t>;
+pub type lexbor_serialize_cb_f = php_zend_layout::OptRustFn3<*const lxb_char_t, size_t, *mut ::core::ffi::c_void, lxb_status_t>;
 pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
 pub type lexbor_mem = php_lexbor_layout::LexborMem;
@@ -1276,7 +1276,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
         lxb_url_serialize_host_ipv4(
             (*lexbor_uri).host.u.ipv4,
             Some(
-                serialize_to_smart_str_callback
+                php_zend_helpers::transmute_const(serialize_to_smart_str_callback as *const ())
                    ,
             ),
             &raw mut host_str as *mut ::core::ffi::c_void,
@@ -1302,7 +1302,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
         lxb_url_serialize_host_ipv6(
             &raw const (*lexbor_uri).host.u.ipv6 as *const uint16_t,
             Some(
-                serialize_to_smart_str_callback
+                php_zend_helpers::transmute_const(serialize_to_smart_str_callback as *const ())
                    ,
             ),
             &raw mut host_str_0 as *mut ::core::ffi::c_void,
@@ -1338,7 +1338,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
                     &raw mut lexbor_idna,
                     &raw const (*lexbor_uri).host,
                     Some(
-                        serialize_to_smart_str_callback
+                        php_zend_helpers::transmute_const(serialize_to_smart_str_callback as *const ())
                            ,
                     ),
                     &raw mut host_str_1 as *mut ::core::ffi::c_void,
@@ -1750,7 +1750,7 @@ unsafe fn php_uri_parser_whatwg_to_string(
                 &raw mut lexbor_idna,
                 lexbor_uri,
                 Some(
-                    serialize_to_smart_str_callback
+                    php_zend_helpers::transmute_const(serialize_to_smart_str_callback as *const ())
                        ,
                 ),
                 &raw mut uri_str as *mut ::core::ffi::c_void,
@@ -1762,7 +1762,7 @@ unsafe fn php_uri_parser_whatwg_to_string(
             lxb_url_serialize(
                 lexbor_uri,
                 Some(
-                    serialize_to_smart_str_callback
+                    php_zend_helpers::transmute_const(serialize_to_smart_str_callback as *const ())
                        ,
                 ),
                 &raw mut uri_str as *mut ::core::ffi::c_void,

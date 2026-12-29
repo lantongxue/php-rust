@@ -698,7 +698,7 @@ pub type zend_snmp_globals = _zend_snmp_globals;
 pub struct _zend_snmp_globals {
     pub valueretrieval: ::core::ffi::c_int,
 }
-pub type php_snmp_write_t = php_zend_layout::OptExternFn2<*mut php_snmp_object, *mut zval, ::core::ffi::c_int>;
+pub type php_snmp_write_t = php_zend_layout::OptRustFn2<*mut php_snmp_object, *mut zval, ::core::ffi::c_int>;
 pub type php_snmp_object = _php_snmp_object;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -728,7 +728,7 @@ pub struct snmp_session {
     pub remote_port: u_short,
     pub localname: *mut ::core::ffi::c_char,
     pub local_port: u_short,
-    pub authenticator: php_zend_layout::OptExternFn4<*mut u_char, *mut size_t, *mut u_char, size_t, *mut u_char>,
+    pub authenticator: php_zend_layout::OptRustFn4<*mut u_char, *mut size_t, *mut u_char, size_t, *mut u_char>,
     pub callback: netsnmp_callback,
     pub callback_magic: *mut ::core::ffi::c_void,
     pub s_errno: ::core::ffi::c_int,
@@ -898,7 +898,7 @@ pub struct netsnmp_trap_stats_s {
     pub sent_last_timeout: u_long,
 }
 pub type oid = ::core::ffi::c_ulong;
-pub type netsnmp_callback = php_zend_layout::OptExternFn5<::core::ffi::c_int, *mut netsnmp_session, ::core::ffi::c_int, *mut netsnmp_pdu, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
+pub type netsnmp_callback = php_zend_layout::OptRustFn5<::core::ffi::c_int, *mut netsnmp_session, ::core::ffi::c_int, *mut netsnmp_pdu, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
 pub type netsnmp_pdu = snmp_pdu;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -954,7 +954,7 @@ pub struct variable_list {
     pub name_loc: [oid; 128],
     pub buf: [u_char; 40],
     pub data: *mut ::core::ffi::c_void,
-    pub dataFreeHook: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    pub dataFreeHook: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     pub index: ::core::ffi::c_int,
 }
 #[derive(Copy, Clone)]
@@ -984,7 +984,7 @@ pub struct _ptp_snmp_prop_handler {
     pub read_func: php_snmp_read_t,
     pub write_func: php_snmp_write_t,
 }
-pub type php_snmp_read_t = php_zend_layout::OptExternFn2<*mut php_snmp_object, *mut zval, ::core::ffi::c_int>;
+pub type php_snmp_read_t = php_zend_layout::OptRustFn2<*mut php_snmp_object, *mut zval, ::core::ffi::c_int>;
 pub type php_snmp_session = snmp_session;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1052,8 +1052,8 @@ pub struct tree {
     pub varbinds: *mut varbind_list,
     pub hint: *mut ::core::ffi::c_char,
     pub units: *mut ::core::ffi::c_char,
-    pub printomat: php_zend_layout::OptExternFn8<*mut *mut u_char, *mut size_t, *mut size_t, ::core::ffi::c_int, *const netsnmp_variable_list, *const enum_list, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ::core::ffi::c_int>,
-    pub printer: php_zend_layout::OptExternFn5<*mut ::core::ffi::c_char, *const netsnmp_variable_list, *const enum_list, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ()>,
+    pub printomat: php_zend_layout::OptRustFn8<*mut *mut u_char, *mut size_t, *mut size_t, ::core::ffi::c_int, *const netsnmp_variable_list, *const enum_list, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ::core::ffi::c_int>,
+    pub printer: php_zend_layout::OptRustFn5<*mut ::core::ffi::c_char, *const netsnmp_variable_list, *const enum_list, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ()>,
     pub description: *mut ::core::ffi::c_char,
     pub reference: *mut ::core::ffi::c_char,
     pub reported: ::core::ffi::c_int,
@@ -6557,7 +6557,7 @@ unsafe fn php_snmp_get_property_ptr_ptr(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn php_snmp_read_info(
+unsafe fn php_snmp_read_info(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6612,7 +6612,7 @@ unsafe extern "C" fn php_snmp_read_info(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_read_max_oids(
+unsafe fn php_snmp_read_max_oids(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6625,7 +6625,7 @@ unsafe extern "C" fn php_snmp_read_max_oids(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_read_oid_increasing_check(
+unsafe fn php_snmp_read_oid_increasing_check(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6636,7 +6636,7 @@ unsafe extern "C" fn php_snmp_read_oid_increasing_check(
     }) as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_read_quick_print(
+unsafe fn php_snmp_read_quick_print(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6647,7 +6647,7 @@ unsafe extern "C" fn php_snmp_read_quick_print(
     }) as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_read_enum_print(
+unsafe fn php_snmp_read_enum_print(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6658,7 +6658,7 @@ unsafe extern "C" fn php_snmp_read_enum_print(
     }) as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_read_valueretrieval(
+unsafe fn php_snmp_read_valueretrieval(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6667,7 +6667,7 @@ unsafe extern "C" fn php_snmp_read_valueretrieval(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_read_oid_output_format(
+unsafe fn php_snmp_read_oid_output_format(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6676,7 +6676,7 @@ unsafe extern "C" fn php_snmp_read_oid_output_format(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_read_exceptions_enabled(
+unsafe fn php_snmp_read_exceptions_enabled(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6685,7 +6685,7 @@ unsafe extern "C" fn php_snmp_read_exceptions_enabled(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_write_max_oids(
+unsafe fn php_snmp_write_max_oids(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6705,7 +6705,7 @@ unsafe extern "C" fn php_snmp_write_max_oids(
     (*snmp_object).max_oids = lval as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_write_valueretrieval(
+unsafe fn php_snmp_write_valueretrieval(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6724,7 +6724,7 @@ unsafe extern "C" fn php_snmp_write_valueretrieval(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_write_quick_print(
+unsafe fn php_snmp_write_quick_print(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6753,7 +6753,7 @@ unsafe extern "C" fn php_snmp_write_quick_print(
     };
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_write_enum_print(
+unsafe fn php_snmp_write_enum_print(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6781,7 +6781,7 @@ unsafe extern "C" fn php_snmp_write_enum_print(
     };
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_write_oid_increasing_check(
+unsafe fn php_snmp_write_oid_increasing_check(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6810,7 +6810,7 @@ unsafe extern "C" fn php_snmp_write_oid_increasing_check(
     };
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_snmp_write_oid_output_format(
+unsafe fn php_snmp_write_oid_output_format(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6829,7 +6829,7 @@ unsafe extern "C" fn php_snmp_write_oid_output_format(
         }
     };
 }
-unsafe extern "C" fn php_snmp_write_exceptions_enabled(
+unsafe fn php_snmp_write_exceptions_enabled(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -6850,7 +6850,7 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_snmp_read_info
+                php_zend_helpers::transmute_const(php_snmp_read_info as *const ())
                    ,
             ),
             write_func: None,
@@ -6860,11 +6860,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_snmp_read_max_oids
+                php_zend_helpers::transmute_const(php_snmp_read_max_oids as *const ())
                    ,
             ),
             write_func: Some(
-                php_snmp_write_max_oids
+                php_zend_helpers::transmute_const(php_snmp_write_max_oids as *const ())
                    ,
             ),
         },
@@ -6873,11 +6873,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_snmp_read_valueretrieval
+                php_zend_helpers::transmute_const(php_snmp_read_valueretrieval as *const ())
                    ,
             ),
             write_func: Some(
-                php_snmp_write_valueretrieval
+                php_zend_helpers::transmute_const(php_snmp_write_valueretrieval as *const ())
                    ,
             ),
         },
@@ -6886,11 +6886,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_snmp_read_quick_print
+                php_zend_helpers::transmute_const(php_snmp_read_quick_print as *const ())
                    ,
             ),
             write_func: Some(
-                php_snmp_write_quick_print
+                php_zend_helpers::transmute_const(php_snmp_write_quick_print as *const ())
                    ,
             ),
         },
@@ -6899,11 +6899,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_snmp_read_enum_print
+                php_zend_helpers::transmute_const(php_snmp_read_enum_print as *const ())
                    ,
             ),
             write_func: Some(
-                php_snmp_write_enum_print
+                php_zend_helpers::transmute_const(php_snmp_write_enum_print as *const ())
                    ,
             ),
         },
@@ -6912,11 +6912,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_snmp_read_oid_output_format
+                php_zend_helpers::transmute_const(php_snmp_read_oid_output_format as *const ())
                    ,
             ),
             write_func: Some(
-                php_snmp_write_oid_output_format
+                php_zend_helpers::transmute_const(php_snmp_write_oid_output_format as *const ())
                    ,
             ),
         },
@@ -6925,11 +6925,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_snmp_read_oid_increasing_check
+                php_zend_helpers::transmute_const(php_snmp_read_oid_increasing_check as *const ())
                    ,
             ),
             write_func: Some(
-                php_snmp_write_oid_increasing_check
+                php_zend_helpers::transmute_const(php_snmp_write_oid_increasing_check as *const ())
                    ,
             ),
         },
@@ -6938,11 +6938,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_snmp_read_exceptions_enabled
+                php_zend_helpers::transmute_const(php_snmp_read_exceptions_enabled as *const ())
                    ,
             ),
             write_func: Some(
-                php_snmp_write_exceptions_enabled
+                php_zend_helpers::transmute_const(php_snmp_write_exceptions_enabled as *const ())
                    ,
             ),
         },

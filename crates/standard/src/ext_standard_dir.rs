@@ -2043,9 +2043,9 @@ pub unsafe fn zif_scandir(
             context,
             ::core::mem::transmute::<
                 *mut ::core::ffi::c_void,
-                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
             >(::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 php_zend_helpers::transmute_const(php_stream_dirent_alphasort as *const ())
@@ -2068,9 +2068,9 @@ pub unsafe fn zif_scandir(
             context,
             ::core::mem::transmute::<
                 *mut ::core::ffi::c_void,
-                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
             >(::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
+                php_zend_layout::OptRustFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
                 *mut ::core::ffi::c_void,
             >(Some(
                 php_zend_helpers::transmute_const(php_stream_dirent_alphasortr as *const ())

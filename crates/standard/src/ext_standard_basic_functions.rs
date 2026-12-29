@@ -2773,7 +2773,7 @@ pub static mut basic_functions_module: zend_module_entry = {
 // Round 18: made pub — the harness inits basic_globals.putenv_ht
 // per request (the RINIT equivalent, PHP_RINIT_FUNCTION(basic))
 // and passes this destructor to _zend_hash_init.
-pub unsafe extern "C" fn php_putenv_destructor(mut zv: *mut zval) {
+pub unsafe fn php_putenv_destructor(mut zv: *mut zval) {
     let mut pe: *mut putenv_entry = (*zv).value.ptr as *mut putenv_entry;
     if php_zend_type_core::ptr_is_present((*pe).previous_value.is_null()) {
         putenv((*pe).previous_value);
@@ -6193,7 +6193,7 @@ unsafe fn user_tick_function_call(mut tick_fe: *mut user_tick_function_entry) {
         (*tick_fe).calling = php_zend_type_core::value_is_nonzero(false_0);
     }
 }
-unsafe extern "C" fn run_user_tick_functions(
+unsafe fn run_user_tick_functions(
     mut tick_count: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
