@@ -4331,10 +4331,7 @@ unsafe extern "C" fn zend_ffi_cdata_read_dim(
     if ((*type_0).kind as ::core::ffi::c_uint
         == ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
-        if (dim as zend_ulong >= (*type_0).c2rust_unnamed.array.length as zend_ulong)
-            && ((php_zend_type_core::value_is_negative(dim))
-                || (php_zend_type_core::value_is_nonzero((*type_0).c2rust_unnamed.array.length)))
-        {
+        if crate::ffi_core::array_index_out_of_bounds(dim, (*type_0).c2rust_unnamed.array.length as u64) {
             zend_throw_error(
                 zend_ffi_exception_ce as *mut zend_class_entry,
                 b"C array index out of bounds\0" as *const u8
@@ -4435,10 +4432,7 @@ unsafe extern "C" fn zend_ffi_cdata_write_dim(
     if ((*type_0).kind as ::core::ffi::c_uint
         == ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
-        if (dim as zend_ulong >= (*type_0).c2rust_unnamed.array.length as zend_ulong)
-            && ((php_zend_type_core::value_is_negative(dim))
-                || (php_zend_type_core::value_is_nonzero((*type_0).c2rust_unnamed.array.length)))
-        {
+        if crate::ffi_core::array_index_out_of_bounds(dim, (*type_0).c2rust_unnamed.array.length as u64) {
             zend_throw_error(
                 zend_ffi_exception_ce as *mut zend_class_entry,
                 b"C array index out of bounds\0" as *const u8
@@ -13707,7 +13701,7 @@ pub unsafe extern "C" fn zim_FFI_memcpy(
         }
         return;
     }
-    if (php_zend_type_core::value_is_negative(size)) {
+    if !crate::ffi_core::size_nonnegative(size) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -13925,7 +13919,7 @@ pub unsafe extern "C" fn zim_FFI_memcmp(
         }
         return;
     }
-    if (php_zend_type_core::value_is_negative(size)) {
+    if !crate::ffi_core::size_nonnegative(size) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -14213,7 +14207,7 @@ pub unsafe extern "C" fn zim_FFI_memset(
         }
         return;
     }
-    if (php_zend_type_core::value_is_negative(size)) {
+    if !crate::ffi_core::size_nonnegative(size) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -14385,7 +14379,7 @@ pub unsafe extern "C" fn zim_FFI_string(
     type_0 = ((*cdata).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
     if !size_is_null {
-        if (php_zend_type_core::value_is_negative(size)) {
+        if !crate::ffi_core::size_nonnegative(size) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be greater than or equal to 0\0" as *const u8

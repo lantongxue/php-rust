@@ -53,6 +53,20 @@ pub fn is_scalar_kind(kind: u32) -> bool {
     kind < 15
 }
 
+
+/// FFI memcpy/memset/memcmp/string size argument must be
+/// greater than or equal to 0.
+pub fn size_nonnegative(size: i64) -> bool {
+    size >= 0
+}
+
+/// C array index out of bounds: unsigned comparison against
+/// the length, but a zero length (flexible array) only rejects
+/// negative indices upstream.
+pub fn array_index_out_of_bounds(dim: i64, length: u64) -> bool {
+    (dim as u64 >= length) && (dim < 0 || length != 0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -76,5 +90,15 @@ mod tests {
         assert!(!array_length_compatible(4, 5));
         assert!(is_scalar_kind(14));
         assert!(!is_scalar_kind(15));
+
+        assert!(size_nonnegative(0));
+        assert!(!size_nonnegative(-1));
+        assert!(!array_index_out_of_bounds(0, 3));
+        assert!(!array_index_out_of_bounds(2, 3));
+        assert!(array_index_out_of_bounds(3, 3));
+        assert!(array_index_out_of_bounds(-1, 3));
+        assert!(!array_index_out_of_bounds(100, 0));
+        assert!(array_index_out_of_bounds(-1, 0));
+
     }
 }
