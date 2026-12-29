@@ -84,7 +84,7 @@ unsafe fn lexbor_plog_push(
 unsafe fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
     return lexbor_array_obj_length(&raw mut (*plog).list);
 }
-pub unsafe extern "C" fn lexbor_plog_init(
+pub unsafe fn lexbor_plog_init(
     mut plog: *mut lexbor_plog_t,
     mut init_size: size_t,
     mut struct_size: size_t,
@@ -116,13 +116,13 @@ pub unsafe extern "C" fn lexbor_plog_destroy(
     }
     return plog;
 }
-pub unsafe extern "C" fn lexbor_plog_create_noi() -> *mut lexbor_plog_t {
+pub unsafe fn lexbor_plog_create_noi() -> *mut lexbor_plog_t {
     return lexbor_plog_create();
 }
-pub unsafe extern "C" fn lexbor_plog_clean_noi(mut plog: *mut lexbor_plog_t) {
+pub unsafe fn lexbor_plog_clean_noi(mut plog: *mut lexbor_plog_t) {
     lexbor_plog_clean(plog);
 }
-pub unsafe extern "C" fn lexbor_plog_push_noi(
+pub unsafe fn lexbor_plog_push_noi(
     mut plog: *mut lexbor_plog_t,
     mut data: *const lxb_char_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -130,6 +130,6 @@ pub unsafe extern "C" fn lexbor_plog_push_noi(
 ) -> *mut ::core::ffi::c_void {
     return lexbor_plog_push(plog, data, ctx, id);
 }
-pub unsafe extern "C" fn lexbor_plog_length_noi(mut plog: *mut lexbor_plog_t) -> size_t {
+pub unsafe fn lexbor_plog_length_noi(mut plog: *mut lexbor_plog_t) -> size_t {
     return lexbor_plog_length(plog);
 }

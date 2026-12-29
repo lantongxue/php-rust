@@ -971,7 +971,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_end_of_file(
 ) -> bool {
     return lxb_html_tree_insertion_mode_in_body(tree, token);
 }
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_anything_else(
+pub unsafe fn lxb_html_tree_insertion_mode_in_table_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

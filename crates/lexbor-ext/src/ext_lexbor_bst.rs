@@ -61,11 +61,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe extern "C" fn lexbor_bst_create() -> *mut lexbor_bst_t {
+pub unsafe fn lexbor_bst_create() -> *mut lexbor_bst_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_bst_t>() as size_t)
         as *mut lexbor_bst_t;
 }
-pub unsafe extern "C" fn lexbor_bst_init(
+pub unsafe fn lexbor_bst_init(
     mut bst: *mut lexbor_bst_t,
     mut size: size_t,
 ) -> lxb_status_t {
@@ -89,14 +89,14 @@ pub unsafe extern "C" fn lexbor_bst_init(
     (*bst).tree_length = 0 as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lexbor_bst_clean(mut bst: *mut lexbor_bst_t) {
+pub unsafe fn lexbor_bst_clean(mut bst: *mut lexbor_bst_t) {
     if php_zend_type_core::ptr_is_present(bst.is_null()) {
         lexbor_dobject_clean((*bst).dobject);
         (*bst).root = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
         (*bst).tree_length = 0 as size_t;
     }
 }
-pub unsafe extern "C" fn lexbor_bst_destroy(
+pub unsafe fn lexbor_bst_destroy(
     mut bst: *mut lexbor_bst_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_bst_t {
@@ -109,7 +109,7 @@ pub unsafe extern "C" fn lexbor_bst_destroy(
     }
     return bst;
 }
-pub unsafe extern "C" fn lexbor_bst_entry_make(
+pub unsafe fn lexbor_bst_entry_make(
     mut bst: *mut lexbor_bst_t,
     mut size: size_t,
 ) -> *mut lexbor_bst_entry_t {
@@ -122,7 +122,7 @@ pub unsafe extern "C" fn lexbor_bst_entry_make(
     (*bst).tree_length = (*bst).tree_length.wrapping_add(1);
     return new_entry;
 }
-pub unsafe extern "C" fn lexbor_bst_insert(
+pub unsafe fn lexbor_bst_insert(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut *mut lexbor_bst_entry_t,
     mut size: size_t,
@@ -172,7 +172,7 @@ pub unsafe extern "C" fn lexbor_bst_insert(
     }
     return ::core::ptr::null_mut::<lexbor_bst_entry_t>();
 }
-pub unsafe extern "C" fn lexbor_bst_insert_not_exists(
+pub unsafe fn lexbor_bst_insert_not_exists(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut *mut lexbor_bst_entry_t,
     mut size: size_t,
@@ -206,7 +206,7 @@ pub unsafe extern "C" fn lexbor_bst_insert_not_exists(
     }
     return ::core::ptr::null_mut::<lexbor_bst_entry_t>();
 }
-pub unsafe extern "C" fn lexbor_bst_search(
+pub unsafe fn lexbor_bst_search(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut lexbor_bst_entry_t,
     mut size: size_t,
@@ -222,7 +222,7 @@ pub unsafe extern "C" fn lexbor_bst_search(
     }
     return ::core::ptr::null_mut::<lexbor_bst_entry_t>();
 }
-pub unsafe extern "C" fn lexbor_bst_search_close(
+pub unsafe fn lexbor_bst_search_close(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut lexbor_bst_entry_t,
     mut size: size_t,
@@ -240,7 +240,7 @@ pub unsafe extern "C" fn lexbor_bst_search_close(
     }
     return max;
 }
-pub unsafe extern "C" fn lexbor_bst_remove(
+pub unsafe fn lexbor_bst_remove(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut *mut lexbor_bst_entry_t,
     mut size: size_t,
@@ -257,7 +257,7 @@ pub unsafe extern "C" fn lexbor_bst_remove(
     }
     return NULL;
 }
-pub unsafe extern "C" fn lexbor_bst_remove_close(
+pub unsafe fn lexbor_bst_remove_close(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut *mut lexbor_bst_entry_t,
     mut size: size_t,
@@ -289,7 +289,7 @@ pub unsafe extern "C" fn lexbor_bst_remove_close(
     }
     return NULL;
 }
-pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
+pub unsafe fn lexbor_bst_remove_by_pointer(
     mut bst: *mut lexbor_bst_t,
     mut entry: *mut lexbor_bst_entry_t,
     mut root: *mut *mut lexbor_bst_entry_t,
@@ -394,14 +394,14 @@ pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
     }
     return value;
 }
-pub unsafe extern "C" fn lexbor_bst_serialize(
+pub unsafe fn lexbor_bst_serialize(
     mut bst: *mut lexbor_bst_t,
     mut callback: lexbor_callback_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
     lexbor_bst_serialize_entry((*bst).root, callback, ctx, 0 as size_t);
 }
-pub unsafe extern "C" fn lexbor_bst_serialize_entry(
+pub unsafe fn lexbor_bst_serialize_entry(
     mut entry: *mut lexbor_bst_entry_t,
     mut callback: lexbor_callback_f,
     mut ctx: *mut ::core::ffi::c_void,

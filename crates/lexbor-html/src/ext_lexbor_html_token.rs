@@ -213,12 +213,12 @@ unsafe fn lxb_html_token_create_eof(
 ) -> *mut lxb_html_token_t {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_t;
 }
-pub unsafe extern "C" fn lxb_html_token_create(
+pub unsafe fn lxb_html_token_create(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_t {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_t;
 }
-pub unsafe extern "C" fn lxb_html_token_destroy(
+pub unsafe fn lxb_html_token_destroy(
     mut token: *mut lxb_html_token_t,
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_t {
@@ -244,7 +244,7 @@ pub unsafe extern "C" fn lxb_html_token_attr_append(
     (*token).attr_last = attr;
     return attr;
 }
-pub unsafe extern "C" fn lxb_html_token_attr_remove(
+pub unsafe fn lxb_html_token_attr_remove(
     mut token: *mut lxb_html_token_t,
     mut attr: *mut lxb_html_token_attr_t,
 ) {
@@ -263,7 +263,7 @@ pub unsafe extern "C" fn lxb_html_token_attr_remove(
     (*attr).next = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     (*attr).prev = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
 }
-pub unsafe extern "C" fn lxb_html_token_attr_delete(
+pub unsafe fn lxb_html_token_attr_delete(
     mut token: *mut lxb_html_token_t,
     mut attr: *mut lxb_html_token_attr_t,
     mut dobj: *mut lexbor_dobject_t,
@@ -526,7 +526,7 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
     }
     return LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_html_token_find_attr(
+pub unsafe fn lxb_html_token_find_attr(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut token: *mut lxb_html_token_t,
     mut name: *const lxb_char_t,
@@ -548,10 +548,10 @@ pub unsafe extern "C" fn lxb_html_token_find_attr(
     }
     return ::core::ptr::null_mut::<lxb_html_token_attr_t>();
 }
-pub unsafe extern "C" fn lxb_html_token_clean_noi(mut token: *mut lxb_html_token_t) {
+pub unsafe fn lxb_html_token_clean_noi(mut token: *mut lxb_html_token_t) {
     lxb_html_token_clean(token);
 }
-pub unsafe extern "C" fn lxb_html_token_create_eof_noi(
+pub unsafe fn lxb_html_token_create_eof_noi(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_t {
     return lxb_html_token_create_eof(dobj);

@@ -26,7 +26,7 @@ pub unsafe extern "C" fn lexbor_printf_size(
     ret = lexbor_vprintf_size(format, va);
     return ret;
 }
-pub unsafe extern "C" fn lexbor_vprintf_size(
+pub unsafe fn lexbor_vprintf_size(
     mut format: *const ::core::ffi::c_char,
     mut va: ::core::ffi::VaList<'_>,
 ) -> size_t {
@@ -99,7 +99,7 @@ pub unsafe extern "C" fn lexbor_sprintf(
     ret = lexbor_vsprintf(dst, size, format, va);
     return ret;
 }
-pub unsafe extern "C" fn lexbor_vsprintf(
+pub unsafe fn lexbor_vsprintf(
     mut dst: *mut lxb_char_t,
     mut size: size_t,
     mut format: *const ::core::ffi::c_char,

@@ -1885,7 +1885,7 @@ unsafe fn lxb_css_property_state_angle(
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
 }
-pub unsafe extern "C" fn lxb_css_property_state_width_handler(
+pub unsafe fn lxb_css_property_state_width_handler(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut width: *mut lxb_css_property_width_t,
@@ -5602,7 +5602,7 @@ pub unsafe extern "C" fn lxb_css_property_state_dominant_baseline(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-pub unsafe extern "C" fn lxb_css_property_state_alignment_baseline_h(
+pub unsafe fn lxb_css_property_state_alignment_baseline_h(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ab: *mut lxb_css_property_alignment_baseline_t,
@@ -5626,7 +5626,7 @@ pub unsafe extern "C" fn lxb_css_property_state_alignment_baseline_h(
         _ => return false_0 != 0,
     };
 }
-pub unsafe extern "C" fn lxb_css_property_state_baseline_shift_h(
+pub unsafe fn lxb_css_property_state_baseline_shift_h(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut bs: *mut lxb_css_property_baseline_shift_t,
@@ -6178,7 +6178,7 @@ pub unsafe extern "C" fn lxb_css_property_state_text_overflow(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-pub unsafe extern "C" fn lxb_css_property_state_text_decoration_line_h(
+pub unsafe fn lxb_css_property_state_text_decoration_line_h(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut tdl: *mut lxb_css_property_text_decoration_line_t,
@@ -6318,7 +6318,7 @@ pub unsafe extern "C" fn lxb_css_property_state_text_decoration_line(
         _ => return lxb_css_parser_failed(parser),
     };
 }
-pub unsafe extern "C" fn lxb_css_property_state_text_decoration_style_h(
+pub unsafe fn lxb_css_property_state_text_decoration_style_h(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut tds: *mut lxb_css_property_text_decoration_style_t,

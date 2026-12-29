@@ -5739,7 +5739,7 @@ static lxb_str_rp: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers
         length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     });
-pub unsafe extern "C" fn lxb_css_value_by_id(
+pub unsafe fn lxb_css_value_by_id(
     mut id: uintptr_t,
 ) -> *const lxb_css_data_t {
     if id < LXB_CSS_VALUE__LAST_ENTRY as ::core::ffi::c_int as uintptr_t {
@@ -5764,7 +5764,7 @@ pub unsafe extern "C" fn lxb_css_value_by_name(
     }
     return (*entry).value as uintptr_t as lxb_css_value_type_t;
 }
-pub unsafe extern "C" fn lxb_css_value_serialize(
+pub unsafe fn lxb_css_value_serialize(
     mut type_0: lxb_css_value_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -5778,7 +5778,7 @@ pub unsafe extern "C" fn lxb_css_value_serialize(
         .offset(type_0 as isize) as *const lxb_css_data_t;
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
 }
-pub unsafe extern "C" fn lxb_css_value_percentage_sr(
+pub unsafe fn lxb_css_value_percentage_sr(
     mut percent: *const lxb_css_value_percentage_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -5804,7 +5804,7 @@ pub unsafe extern "C" fn lxb_css_value_percentage_sr(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_value_length_sr(
+pub unsafe fn lxb_css_value_length_sr(
     mut len: *const lxb_css_value_length_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -5840,7 +5840,7 @@ pub unsafe extern "C" fn lxb_css_value_length_sr(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_value_number_sr(
+pub unsafe fn lxb_css_value_number_sr(
     mut number: *const lxb_css_value_number_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -5862,7 +5862,7 @@ pub unsafe extern "C" fn lxb_css_value_number_sr(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_value_integer_sr(
+pub unsafe fn lxb_css_value_integer_sr(
     mut integer: *const lxb_css_value_integer_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -5923,7 +5923,7 @@ pub unsafe extern "C" fn lxb_css_value_number_percentage_sr(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_value_length_type_sr(
+pub unsafe fn lxb_css_value_length_type_sr(
     mut lt: *const lxb_css_value_length_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -5935,7 +5935,7 @@ pub unsafe extern "C" fn lxb_css_value_length_type_sr(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_value_percentage_type_sr(
+pub unsafe fn lxb_css_value_percentage_type_sr(
     mut pt: *const lxb_css_value_percentage_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -5995,7 +5995,7 @@ pub unsafe extern "C" fn lxb_css_value_number_length_percentage_type_sr(
         _ => return lxb_css_value_serialize((*nlp).type_0, cb, ctx),
     };
 }
-pub unsafe extern "C" fn lxb_css_value_angle_sr(
+pub unsafe fn lxb_css_value_angle_sr(
     mut angle: *const lxb_css_value_angle_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -6019,7 +6019,7 @@ pub unsafe extern "C" fn lxb_css_value_angle_sr(
     data = lxb_css_unit_by_id((*angle).unit as lxb_css_type_t);
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
 }
-pub unsafe extern "C" fn lxb_css_value_hue_sr(
+pub unsafe fn lxb_css_value_hue_sr(
     mut hue: *const lxb_css_value_hue_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

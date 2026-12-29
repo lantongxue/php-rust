@@ -8,21 +8,21 @@ pub type size_t = usize;
 pub type int64_t = __int64_t;
 pub type uint32_t = __uint32_t;
 pub type lxb_char_t = ::core::ffi::c_uchar;
-pub unsafe extern "C" fn lexbor_conv_float_to_data(
+pub unsafe fn lexbor_conv_float_to_data(
     mut num: ::core::ffi::c_double,
     mut buf: *mut lxb_char_t,
     mut len: size_t,
 ) -> size_t {
     return lexbor_dtoa(num, buf, len);
 }
-pub unsafe extern "C" fn lexbor_conv_long_to_data(
+pub unsafe fn lexbor_conv_long_to_data(
     mut num: ::core::ffi::c_long,
     mut buf: *mut lxb_char_t,
     mut len: size_t,
 ) -> size_t {
     return lexbor_conv_int64_to_data(num as int64_t, buf, len);
 }
-pub unsafe extern "C" fn lexbor_conv_int64_to_data(
+pub unsafe fn lexbor_conv_int64_to_data(
     mut num: int64_t,
     mut buf: *mut lxb_char_t,
     mut len: size_t,
@@ -73,7 +73,7 @@ pub unsafe extern "C" fn lexbor_conv_int64_to_data(
     }
     return length;
 }
-pub unsafe extern "C" fn lexbor_conv_data_to_double(
+pub unsafe fn lexbor_conv_data_to_double(
     mut start: *mut *const lxb_char_t,
     mut len: size_t,
 ) -> ::core::ffi::c_double {
@@ -189,7 +189,7 @@ pub unsafe extern "C" fn lexbor_conv_data_to_double(
     }
     return num;
 }
-pub unsafe extern "C" fn lexbor_conv_data_to_ulong(
+pub unsafe fn lexbor_conv_data_to_ulong(
     mut data: *mut *const lxb_char_t,
     mut length: size_t,
 ) -> ::core::ffi::c_ulong {
@@ -215,7 +215,7 @@ pub unsafe extern "C" fn lexbor_conv_data_to_ulong(
     *data = p;
     return number;
 }
-pub unsafe extern "C" fn lexbor_conv_data_to_long(
+pub unsafe fn lexbor_conv_data_to_long(
     mut data: *mut *const lxb_char_t,
     mut length: size_t,
 ) -> ::core::ffi::c_long {
@@ -269,7 +269,7 @@ pub unsafe extern "C" fn lexbor_conv_data_to_long(
         number
     }) as ::core::ffi::c_long;
 }
-pub unsafe extern "C" fn lexbor_conv_data_to_uint(
+pub unsafe fn lexbor_conv_data_to_uint(
     mut data: *mut *const lxb_char_t,
     mut length: size_t,
 ) -> ::core::ffi::c_uint {
@@ -295,7 +295,7 @@ pub unsafe extern "C" fn lexbor_conv_data_to_uint(
     *data = p;
     return number;
 }
-pub unsafe extern "C" fn lexbor_conv_dec_to_hex(
+pub unsafe fn lexbor_conv_dec_to_hex(
     mut number: uint32_t,
     mut out: *mut lxb_char_t,
     mut length: size_t,

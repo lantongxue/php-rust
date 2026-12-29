@@ -719,7 +719,7 @@ pub unsafe extern "C" fn lxb_css_rule_destroy(
     }
     return NULL;
 }
-pub unsafe extern "C" fn lxb_css_rule_serialize(
+pub unsafe fn lxb_css_rule_serialize(
     mut rule: *const lxb_css_rule_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -761,7 +761,7 @@ pub unsafe extern "C" fn lxb_css_rule_serialize(
     }
     return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_rule_serialize_chain(
+pub unsafe fn lxb_css_rule_serialize_chain(
     mut rule: *const lxb_css_rule_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -998,7 +998,7 @@ pub unsafe extern "C" fn lxb_css_rule_at_destroy(
     }
     return at;
 }
-pub unsafe extern "C" fn lxb_css_rule_at_serialize(
+pub unsafe fn lxb_css_rule_at_serialize(
     mut at: *const lxb_css_rule_at_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1062,7 +1062,7 @@ pub unsafe extern "C" fn lxb_css_rule_at_serialize(
     }
     return (*data).serialize.expect("non-null function pointer")((*at).u.user, cb, ctx);
 }
-pub unsafe extern "C" fn lxb_css_rule_at_serialize_name(
+pub unsafe fn lxb_css_rule_at_serialize_name(
     mut at: *const lxb_css_rule_at_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1092,7 +1092,7 @@ pub unsafe extern "C" fn lxb_css_rule_style_destroy(
     }
     return style;
 }
-pub unsafe extern "C" fn lxb_css_rule_style_serialize(
+pub unsafe fn lxb_css_rule_style_serialize(
     mut style: *const lxb_css_rule_style_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1171,7 +1171,7 @@ pub unsafe extern "C" fn lxb_css_rule_style_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_rule_bad_style_destroy(
+pub unsafe fn lxb_css_rule_bad_style_destroy(
     mut bad: *mut lxb_css_rule_bad_style_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_bad_style_t {
@@ -1188,7 +1188,7 @@ pub unsafe extern "C" fn lxb_css_rule_bad_style_destroy(
     }
     return bad;
 }
-pub unsafe extern "C" fn lxb_css_rule_bad_style_serialize(
+pub unsafe fn lxb_css_rule_bad_style_serialize(
     mut bad: *const lxb_css_rule_bad_style_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1260,7 +1260,7 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_list_destroy(
     (*list).last = ::core::ptr::null_mut::<lxb_css_rule_t>();
     return list;
 }
-pub unsafe extern "C" fn lxb_css_rule_declaration_list_serialize(
+pub unsafe fn lxb_css_rule_declaration_list_serialize(
     mut list: *const lxb_css_rule_declaration_list_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1318,7 +1318,7 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_destroy(
     }
     return declr;
 }
-pub unsafe extern "C" fn lxb_css_rule_declaration_serialize(
+pub unsafe fn lxb_css_rule_declaration_serialize(
     mut declaration: *const lxb_css_rule_declaration_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1440,7 +1440,7 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_rule_declaration_serialize_name(
+pub unsafe fn lxb_css_rule_declaration_serialize_name(
     mut declr: *const lxb_css_rule_declaration_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

@@ -560,7 +560,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_declarations(
     (*parser).stage = LXB_CSS_PARSER_END;
     return ::core::ptr::null_mut::<lxb_css_rule_declaration_list_t>();
 }
-pub unsafe extern "C" fn lxb_css_syntax_consume_list_rules(
+pub unsafe fn lxb_css_syntax_consume_list_rules(
     mut parser: *mut lxb_css_parser_t,
     mut list_rules: *const lxb_css_syntax_cb_list_rules_t,
     mut back: lxb_css_parser_state_f,
@@ -569,7 +569,7 @@ pub unsafe extern "C" fn lxb_css_syntax_consume_list_rules(
 ) -> *mut lxb_css_syntax_rule_t {
     return lxb_css_syntax_parser_list_rules_push(parser, list_rules, back, ctx, stop);
 }
-pub unsafe extern "C" fn lxb_css_syntax_consume_at_rule(
+pub unsafe fn lxb_css_syntax_consume_at_rule(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut at_rule: *const lxb_css_syntax_cb_at_rule_t,
@@ -603,7 +603,7 @@ pub unsafe extern "C" fn lxb_css_syntax_consume_at_rule(
         false_0 != 0,
     );
 }
-pub unsafe extern "C" fn lxb_css_syntax_consume_qualified_rule(
+pub unsafe fn lxb_css_syntax_consume_qualified_rule(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut qualified: *const lxb_css_syntax_cb_qualified_rule_t,
@@ -646,7 +646,7 @@ pub unsafe extern "C" fn lxb_css_syntax_consume_qualified_rule(
         false_0 != 0,
     );
 }
-pub unsafe extern "C" fn lxb_css_syntax_consume_block(
+pub unsafe fn lxb_css_syntax_consume_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut block: *const lxb_css_syntax_cb_block_t,
@@ -672,7 +672,7 @@ pub unsafe extern "C" fn lxb_css_syntax_consume_block(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_syntax_parser_block_push(parser, block, back, ctx);
 }
-pub unsafe extern "C" fn lxb_css_syntax_consume_declarations(
+pub unsafe fn lxb_css_syntax_consume_declarations(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut declr: *const lxb_css_syntax_cb_declarations_t,
@@ -716,7 +716,7 @@ pub unsafe extern "C" fn lxb_css_syntax_consume_declarations(
         false_0 != 0,
     );
 }
-pub unsafe extern "C" fn lxb_css_syntax_consume_components(
+pub unsafe fn lxb_css_syntax_consume_components(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut comp: *const lxb_css_syntax_cb_components_t,
@@ -805,7 +805,7 @@ pub unsafe extern "C" fn lxb_css_syntax_stack_expand(
     (*parser).rules = p.offset(cur_len as isize);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_syntax_codepoint_to_ascii(
+pub unsafe fn lxb_css_syntax_codepoint_to_ascii(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut cp: lxb_codepoint_t,
 ) {
@@ -856,7 +856,7 @@ pub unsafe extern "C" fn lxb_css_syntax_codepoint_to_ascii(
     }
     *(*tkz).pos = '\0' as i32 as lxb_char_t;
 }
-pub unsafe extern "C" fn lxb_css_syntax_ident_serialize(
+pub unsafe fn lxb_css_syntax_ident_serialize(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut cb: lexbor_serialize_cb_f,
@@ -933,7 +933,7 @@ pub unsafe extern "C" fn lxb_css_syntax_ident_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_syntax_string_serialize(
+pub unsafe fn lxb_css_syntax_string_serialize(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1081,7 +1081,7 @@ pub unsafe extern "C" fn lxb_css_syntax_string_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_syntax_ident_or_string_serialize(
+pub unsafe fn lxb_css_syntax_ident_or_string_serialize(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut cb: lexbor_serialize_cb_f,

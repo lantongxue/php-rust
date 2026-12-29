@@ -354,7 +354,7 @@ pub unsafe extern "C" fn lxb_html_encoding_destroy(
     }
     return em;
 }
-pub unsafe extern "C" fn lxb_html_encoding_prescan(
+pub unsafe fn lxb_html_encoding_prescan(
     mut em: *mut lxb_html_encoding_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -673,7 +673,7 @@ unsafe fn lxb_html_encoding_meta(
     }
     return data;
 }
-pub unsafe extern "C" fn lxb_html_encoding_content(
+pub unsafe fn lxb_html_encoding_content(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut name_end: *mut *const lxb_char_t,
@@ -894,24 +894,24 @@ unsafe fn lxb_html_get_attribute(
     *value = ::core::ptr::null::<lxb_char_t>();
     return data;
 }
-pub unsafe extern "C" fn lxb_html_encoding_create_noi() -> *mut lxb_html_encoding_t {
+pub unsafe fn lxb_html_encoding_create_noi() -> *mut lxb_html_encoding_t {
     return lxb_html_encoding_create();
 }
-pub unsafe extern "C" fn lxb_html_encoding_clean_noi(mut em: *mut lxb_html_encoding_t) {
+pub unsafe fn lxb_html_encoding_clean_noi(mut em: *mut lxb_html_encoding_t) {
     lxb_html_encoding_clean(em);
 }
-pub unsafe extern "C" fn lxb_html_encoding_meta_entry_noi(
+pub unsafe fn lxb_html_encoding_meta_entry_noi(
     mut em: *mut lxb_html_encoding_t,
     mut idx: size_t,
 ) -> *mut lxb_html_encoding_entry_t {
     return lxb_html_encoding_meta_entry(em, idx);
 }
-pub unsafe extern "C" fn lxb_html_encoding_meta_length_noi(
+pub unsafe fn lxb_html_encoding_meta_length_noi(
     mut em: *mut lxb_html_encoding_t,
 ) -> size_t {
     return lxb_html_encoding_meta_length(em);
 }
-pub unsafe extern "C" fn lxb_html_encoding_meta_result_noi(
+pub unsafe fn lxb_html_encoding_meta_result_noi(
     mut em: *mut lxb_html_encoding_t,
 ) -> *mut lexbor_array_obj_t {
     return lxb_html_encoding_meta_result(&mut *(em));

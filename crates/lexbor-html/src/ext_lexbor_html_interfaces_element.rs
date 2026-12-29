@@ -154,7 +154,7 @@ pub unsafe extern "C" fn lxb_html_element_interface_destroy(
     lxb_dom_node_interface_destroy(element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_element_t>();
 }
-pub unsafe extern "C" fn lxb_html_element_inner_html_set(
+pub unsafe fn lxb_html_element_inner_html_set(
     mut element: *mut lxb_html_element_t,
     mut html: *const lxb_char_t,
     mut size: size_t,

@@ -1305,7 +1305,7 @@ static mut lxb_css_selectors_pseudo_element_function_shs: [lexbor_shs_entry_t; 6
         next: 0 as size_t,
     },
 ];
-pub unsafe extern "C" fn lxb_css_selector_pseudo_class_by_name(
+pub unsafe fn lxb_css_selector_pseudo_class_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_selectors_pseudo_data_t {
@@ -1345,7 +1345,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_class_function_by_id(
         as *const lxb_css_selectors_pseudo_data_func_t)
         .offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
 }
-pub unsafe extern "C" fn lxb_css_selector_pseudo_element_by_name(
+pub unsafe fn lxb_css_selector_pseudo_element_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_selectors_pseudo_data_t {
@@ -1399,7 +1399,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_function_by_id(
         as *const lxb_css_selectors_pseudo_data_func_t)
         .offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
 }
-pub unsafe extern "C" fn lxb_css_selector_pseudo_function_can_empty(
+pub unsafe fn lxb_css_selector_pseudo_function_can_empty(
     mut id: ::core::ffi::c_uint,
     mut is_class: bool,
 ) -> bool {

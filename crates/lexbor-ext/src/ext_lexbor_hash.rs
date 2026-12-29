@@ -258,11 +258,11 @@ unsafe fn _lexbor_hash_entry_create(
     }
     return entry;
 }
-pub unsafe extern "C" fn lexbor_hash_create() -> *mut lexbor_hash_t {
+pub unsafe fn lexbor_hash_create() -> *mut lexbor_hash_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_hash_t>() as size_t)
         as *mut lexbor_hash_t;
 }
-pub unsafe extern "C" fn lexbor_hash_init(
+pub unsafe fn lexbor_hash_init(
     mut hash: *mut lexbor_hash_t,
     mut table_size: size_t,
     mut struct_size: size_t,
@@ -294,12 +294,12 @@ pub unsafe extern "C" fn lexbor_hash_init(
     (*hash).struct_size = struct_size;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lexbor_hash_clean(mut hash: *mut lexbor_hash_t) {
+pub unsafe fn lexbor_hash_clean(mut hash: *mut lexbor_hash_t) {
     lexbor_dobject_clean((*hash).entries);
     lexbor_mraw_clean((*hash).mraw);
     lexbor_hash_table_clean(hash);
 }
-pub unsafe extern "C" fn lexbor_hash_destroy(
+pub unsafe fn lexbor_hash_destroy(
     mut hash: *mut lexbor_hash_t,
     mut destroy_obj: bool,
 ) -> *mut lexbor_hash_t {
@@ -352,7 +352,7 @@ pub unsafe extern "C" fn lexbor_hash_insert(
     (*entry).next = _lexbor_hash_entry_create(hash, (*insert).copy, key, length);
     return (*entry).next as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn lexbor_hash_insert_by_entry(
+pub unsafe fn lexbor_hash_insert_by_entry(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
     mut search: *const lexbor_hash_search_t,
@@ -389,7 +389,7 @@ pub unsafe extern "C" fn lexbor_hash_insert_by_entry(
     (*item).next = entry;
     return entry as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn lexbor_hash_remove(
+pub unsafe fn lexbor_hash_remove(
     mut hash: *mut lexbor_hash_t,
     mut search: *const lexbor_hash_search_t,
     mut key: *const lxb_char_t,
@@ -418,7 +418,7 @@ pub unsafe extern "C" fn lexbor_hash_search(
         (*search).cmp,
     );
 }
-pub unsafe extern "C" fn lexbor_hash_remove_by_hash_id(
+pub unsafe fn lexbor_hash_remove_by_hash_id(
     mut hash: *mut lexbor_hash_t,
     mut hash_id: uint32_t,
     mut key: *const lxb_char_t,
@@ -461,7 +461,7 @@ pub unsafe extern "C" fn lexbor_hash_remove_by_hash_id(
         entry = (*entry).next;
     }
 }
-pub unsafe extern "C" fn lexbor_hash_search_by_hash_id(
+pub unsafe fn lexbor_hash_search_by_hash_id(
     mut hash: *mut lexbor_hash_t,
     mut hash_id: uint32_t,
     mut key: *const lxb_char_t,

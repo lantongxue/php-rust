@@ -378,7 +378,7 @@ static lxb_css_syntax_anb_pipe: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_p
         ),
     }
 });
-pub unsafe extern "C" fn lxb_css_syntax_anb_parse(
+pub unsafe fn lxb_css_syntax_anb_parse(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
@@ -763,7 +763,7 @@ unsafe fn lxb_css_syntax_anb_state_ident_data(
     lxb_css_syntax_parser_consume(parser);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_syntax_anb_serialize(
+pub unsafe fn lxb_css_syntax_anb_serialize(
     mut anb: *mut lxb_css_syntax_anb_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -869,7 +869,7 @@ pub unsafe extern "C" fn lxb_css_syntax_anb_serialize(
         ctx,
     );
 }
-pub unsafe extern "C" fn lxb_css_syntax_anb_serialize_char(
+pub unsafe fn lxb_css_syntax_anb_serialize_char(
     mut anb: *mut lxb_css_syntax_anb_t,
     mut out_length: *mut size_t,
 ) -> *mut lxb_char_t {

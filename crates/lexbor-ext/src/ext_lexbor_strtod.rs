@@ -85,7 +85,7 @@ extern "C" fn lexbor_diyfp_shift_left(
     };
 }
 #[inline]
-extern "C" fn lexbor_diyfp_shift_right(
+fn lexbor_diyfp_shift_right(
     mut v: lexbor_diyfp_t,
     mut shift: ::core::ffi::c_uint,
 ) -> lexbor_diyfp_t {
@@ -192,7 +192,7 @@ unsafe fn lexbor_strtod_diyfp_read(
     };
 }
 #[inline]
-extern "C" fn lexbor_strtod_adjust_pow10(
+fn lexbor_strtod_adjust_pow10(
     mut exp: ::core::ffi::c_int,
 ) -> lexbor_diyfp_t {
     match exp {
@@ -261,7 +261,7 @@ extern "C" fn lexbor_strtod_adjust_pow10(
     };
 }
 #[inline]
-extern "C" fn lexbor_strtod_diyfp_sgnd_size(
+fn lexbor_strtod_diyfp_sgnd_size(
     mut order: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if order >= LEXBOR_DBL_EXPONENT_DENORMAL + LEXBOR_SIGNIFICAND_SIZE {
@@ -359,7 +359,7 @@ unsafe fn lexbor_strtod_diyfp_strtod(
     }
     return lexbor_diyfp_2d(rounded);
 }
-pub unsafe extern "C" fn lexbor_strtod_internal(
+pub unsafe fn lexbor_strtod_internal(
     mut start: *const lxb_char_t,
     mut length: size_t,
     mut exp: ::core::ffi::c_int,

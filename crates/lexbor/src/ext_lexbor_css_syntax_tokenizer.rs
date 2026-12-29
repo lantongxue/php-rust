@@ -1223,13 +1223,13 @@ static lxb_css_syntax_state_res_map: php_zend_helpers::SyncStatic<[lxb_css_synta
     ]
 });
 static lxb_css_syntax_tokenizer_important: [lxb_char_t; 10] = { const __S: &[u8; 10] = b"important\0"; let mut __a = [0 as lxb_char_t; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-pub unsafe extern "C" fn lxb_css_syntax_tokenizer_create() -> *mut lxb_css_syntax_tokenizer_t {
+pub unsafe fn lxb_css_syntax_tokenizer_create() -> *mut lxb_css_syntax_tokenizer_t {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_syntax_tokenizer_t>() as size_t,
     ) as *mut lxb_css_syntax_tokenizer_t;
 }
-pub unsafe extern "C" fn lxb_css_syntax_tokenizer_init(
+pub unsafe fn lxb_css_syntax_tokenizer_init(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
@@ -1276,7 +1276,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_init(
         as ::core::ffi::c_uint;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_syntax_tokenizer_clean(
+pub unsafe fn lxb_css_syntax_tokenizer_clean(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
     lexbor_mraw_clean((*tkz).mraw);
@@ -1292,7 +1292,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_clean(
     (*tkz).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_syntax_tokenizer_destroy(
+pub unsafe fn lxb_css_syntax_tokenizer_destroy(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_tokenizer_t {
     if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
@@ -1310,7 +1310,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_destroy(
     return lexbor_free(tkz as *mut ::core::ffi::c_void)
         as *mut lxb_css_syntax_tokenizer_t;
 }
-pub unsafe extern "C" fn lxb_css_syntax_tokenizer_token(
+pub unsafe fn lxb_css_syntax_tokenizer_token(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_token_t {
     let mut status: lxb_status_t = 0;
@@ -1366,7 +1366,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_token(
     }
     return token;
 }
-pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_colon(
+pub unsafe fn lxb_css_syntax_tokenizer_lookup_colon(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> bool {
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -1405,7 +1405,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_colon(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_important(
+pub unsafe fn lxb_css_syntax_tokenizer_lookup_important(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut stop: lxb_css_syntax_token_type_t,
     stop_ch: lxb_char_t,
@@ -1493,7 +1493,7 @@ unsafe fn lxb_css_syntax_tokenizer_lookup_important_end(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
+pub unsafe fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut stop: lxb_css_syntax_token_type_t,
     stop_ch: lxb_char_t,
@@ -1546,7 +1546,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn lxb_css_syntax_tokenizer_status_noi(
+pub unsafe fn lxb_css_syntax_tokenizer_status_noi(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
     return lxb_css_syntax_tokenizer_status(&*(tkz));

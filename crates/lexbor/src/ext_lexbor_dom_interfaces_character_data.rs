@@ -147,7 +147,7 @@ use php_lexbor_helpers::lexbor_str_size;
 
 use php_lexbor_helpers::lxb_dom_document_owner;
 
-pub unsafe extern "C" fn lxb_dom_character_data_interface_create(
+pub unsafe fn lxb_dom_character_data_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_character_data_t {
     let mut element: *mut lxb_dom_character_data_t = ::core::ptr::null_mut::<
@@ -165,7 +165,7 @@ pub unsafe extern "C" fn lxb_dom_character_data_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_CHARACTER_DATA;
     return element;
 }
-pub unsafe extern "C" fn lxb_dom_character_data_interface_clone(
+pub unsafe fn lxb_dom_character_data_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut ch_data: *const lxb_dom_character_data_t,
 ) -> *mut lxb_dom_character_data_t {
@@ -183,7 +183,7 @@ pub unsafe extern "C" fn lxb_dom_character_data_interface_clone(
     }
     return new;
 }
-pub unsafe extern "C" fn lxb_dom_character_data_interface_destroy(
+pub unsafe fn lxb_dom_character_data_interface_destroy(
     mut character_data: *mut lxb_dom_character_data_t,
 ) -> *mut lxb_dom_character_data_t {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
@@ -199,7 +199,7 @@ pub unsafe extern "C" fn lxb_dom_character_data_interface_destroy(
     lexbor_str_destroy(&raw mut data, (*doc).text, false_0 != 0);
     return ::core::ptr::null_mut::<lxb_dom_character_data_t>();
 }
-pub unsafe extern "C" fn lxb_dom_character_data_interface_copy(
+pub unsafe fn lxb_dom_character_data_interface_copy(
     mut dst: *mut lxb_dom_character_data_t,
     mut src: *const lxb_dom_character_data_t,
 ) -> lxb_status_t {

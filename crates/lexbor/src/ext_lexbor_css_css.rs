@@ -325,13 +325,13 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
-pub unsafe extern "C" fn lxb_css_memory_create() -> *mut lxb_css_memory_t {
+pub unsafe fn lxb_css_memory_create() -> *mut lxb_css_memory_t {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_memory_t>() as size_t,
     ) as *mut lxb_css_memory_t;
 }
-pub unsafe extern "C" fn lxb_css_memory_init(
+pub unsafe fn lxb_css_memory_init(
     mut memory: *mut lxb_css_memory_t,
     mut prepare_count: size_t,
 ) -> lxb_status_t {
@@ -398,7 +398,7 @@ pub unsafe extern "C" fn lxb_css_memory_init(
     lxb_css_memory_destroy(memory, false_0 != 0);
     return status;
 }
-pub unsafe extern "C" fn lxb_css_memory_clean(mut memory: *mut lxb_css_memory_t) {
+pub unsafe fn lxb_css_memory_clean(mut memory: *mut lxb_css_memory_t) {
     if php_zend_type_core::ptr_is_present((*memory).objs.is_null()) {
         lexbor_dobject_clean((*memory).objs);
     }
@@ -409,7 +409,7 @@ pub unsafe extern "C" fn lxb_css_memory_clean(mut memory: *mut lxb_css_memory_t)
         lexbor_mraw_clean((*memory).tree);
     }
 }
-pub unsafe extern "C" fn lxb_css_memory_destroy(
+pub unsafe fn lxb_css_memory_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_memory_t {
@@ -430,7 +430,7 @@ pub unsafe extern "C" fn lxb_css_memory_destroy(
     }
     return memory;
 }
-pub unsafe extern "C" fn lxb_css_memory_ref_inc(
+pub unsafe fn lxb_css_memory_ref_inc(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_memory_t {
     if (SIZE_MAX as size_t).wrapping_sub((*memory).ref_count) == 0 as size_t {
@@ -439,12 +439,12 @@ pub unsafe extern "C" fn lxb_css_memory_ref_inc(
     (*memory).ref_count = (*memory).ref_count.wrapping_add(1);
     return memory;
 }
-pub unsafe extern "C" fn lxb_css_memory_ref_dec(mut memory: *mut lxb_css_memory_t) {
+pub unsafe fn lxb_css_memory_ref_dec(mut memory: *mut lxb_css_memory_t) {
     if php_zend_type_core::value_is_positive((*memory).ref_count) {
         (*memory).ref_count = (*memory).ref_count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn lxb_css_memory_ref_dec_destroy(
+pub unsafe fn lxb_css_memory_ref_dec_destroy(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_memory_t {
     if php_zend_type_core::value_is_positive((*memory).ref_count) {
@@ -482,7 +482,7 @@ pub unsafe extern "C" fn lxb_css_make_data(
     *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_serialize_char_handler(
+pub unsafe fn lxb_css_serialize_char_handler(
     mut style: *const ::core::ffi::c_void,
     mut cb: lxb_css_style_serialize_f,
     mut out_length: *mut size_t,
@@ -535,7 +535,7 @@ pub unsafe extern "C" fn lxb_css_serialize_char_handler(
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
 }
-pub unsafe extern "C" fn lxb_css_serialize_str_handler(
+pub unsafe fn lxb_css_serialize_str_handler(
     mut style: *const ::core::ffi::c_void,
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,

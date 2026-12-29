@@ -68,11 +68,11 @@ extern "C" fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
         size
     };
 }
-pub unsafe extern "C" fn lexbor_mem_create() -> *mut lexbor_mem_t {
+pub unsafe fn lexbor_mem_create() -> *mut lexbor_mem_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_mem_t>() as size_t)
         as *mut lexbor_mem_t;
 }
-pub unsafe extern "C" fn lexbor_mem_init(
+pub unsafe fn lexbor_mem_init(
     mut mem: *mut lexbor_mem_t,
     mut min_chunk_size: size_t,
 ) -> lxb_status_t {
@@ -91,7 +91,7 @@ pub unsafe extern "C" fn lexbor_mem_init(
     (*mem).chunk_first = (*mem).chunk;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lexbor_mem_clean(mut mem: *mut lexbor_mem_t) {
+pub unsafe fn lexbor_mem_clean(mut mem: *mut lexbor_mem_t) {
     let mut prev: *mut lexbor_mem_chunk_t = ::core::ptr::null_mut::<
         lexbor_mem_chunk_t,
     >();
@@ -114,7 +114,7 @@ pub unsafe extern "C" fn lexbor_mem_clean(mut mem: *mut lexbor_mem_t) {
     (*mem).chunk = (*mem).chunk_first;
     (*mem).chunk_length = 1 as size_t;
 }
-pub unsafe extern "C" fn lexbor_mem_destroy(
+pub unsafe fn lexbor_mem_destroy(
     mut mem: *mut lexbor_mem_t,
     mut destroy_self: bool,
 ) -> *mut lexbor_mem_t {
@@ -141,7 +141,7 @@ pub unsafe extern "C" fn lexbor_mem_destroy(
     }
     return mem;
 }
-pub unsafe extern "C" fn lexbor_mem_chunk_init(
+pub unsafe fn lexbor_mem_chunk_init(
     mut mem: *mut lexbor_mem_t,
     mut chunk: *mut lexbor_mem_chunk_t,
     mut length: size_t,
@@ -162,7 +162,7 @@ pub unsafe extern "C" fn lexbor_mem_chunk_init(
     ) as *mut uint8_t;
     return (*chunk).data;
 }
-pub unsafe extern "C" fn lexbor_mem_chunk_make(
+pub unsafe fn lexbor_mem_chunk_make(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,
 ) -> *mut lexbor_mem_chunk_t {
@@ -178,7 +178,7 @@ pub unsafe extern "C" fn lexbor_mem_chunk_make(
     }
     return chunk;
 }
-pub unsafe extern "C" fn lexbor_mem_chunk_destroy(
+pub unsafe fn lexbor_mem_chunk_destroy(
     mut mem: *mut lexbor_mem_t,
     mut chunk: *mut lexbor_mem_chunk_t,
     mut self_destroy: bool,
@@ -195,7 +195,7 @@ pub unsafe extern "C" fn lexbor_mem_chunk_destroy(
     }
     return chunk;
 }
-pub unsafe extern "C" fn lexbor_mem_alloc(
+pub unsafe fn lexbor_mem_alloc(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -221,7 +221,7 @@ pub unsafe extern "C" fn lexbor_mem_alloc(
         .offset((*(*mem).chunk).length.wrapping_sub(length) as isize) as *mut uint8_t
         as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn lexbor_mem_calloc(
+pub unsafe fn lexbor_mem_calloc(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -231,24 +231,24 @@ pub unsafe extern "C" fn lexbor_mem_calloc(
     }
     return data;
 }
-pub unsafe extern "C" fn lexbor_mem_current_length_noi(
+pub unsafe fn lexbor_mem_current_length_noi(
     mut mem: *mut lexbor_mem_t,
 ) -> size_t {
     return lexbor_mem_current_length(mem);
 }
-pub unsafe extern "C" fn lexbor_mem_current_size_noi(
+pub unsafe fn lexbor_mem_current_size_noi(
     mut mem: *mut lexbor_mem_t,
 ) -> size_t {
     return lexbor_mem_current_size(mem);
 }
-pub unsafe extern "C" fn lexbor_mem_chunk_length_noi(
+pub unsafe fn lexbor_mem_chunk_length_noi(
     mut mem: *mut lexbor_mem_t,
 ) -> size_t {
     return lexbor_mem_chunk_length(&*(mem));
 }
-pub unsafe extern "C" fn lexbor_mem_align_noi(mut size: size_t) -> size_t {
+pub unsafe fn lexbor_mem_align_noi(mut size: size_t) -> size_t {
     return lexbor_mem_align(size);
 }
-pub extern "C" fn lexbor_mem_align_floor_noi(mut size: size_t) -> size_t {
+pub fn lexbor_mem_align_floor_noi(mut size: size_t) -> size_t {
     return lexbor_mem_align_floor(size);
 }

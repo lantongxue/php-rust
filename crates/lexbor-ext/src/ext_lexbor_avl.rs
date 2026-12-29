@@ -63,11 +63,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe extern "C" fn lexbor_avl_create() -> *mut lexbor_avl_t {
+pub unsafe fn lexbor_avl_create() -> *mut lexbor_avl_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_avl_t>() as size_t)
         as *mut lexbor_avl_t;
 }
-pub unsafe extern "C" fn lexbor_avl_init(
+pub unsafe fn lexbor_avl_init(
     mut avl: *mut lexbor_avl_t,
     mut chunk_len: size_t,
     mut struct_size: size_t,
@@ -88,11 +88,11 @@ pub unsafe extern "C" fn lexbor_avl_init(
     (*avl).nodes = lexbor_dobject_create();
     return lexbor_dobject_init((*avl).nodes, chunk_len, struct_size);
 }
-pub unsafe extern "C" fn lexbor_avl_clean(mut avl: *mut lexbor_avl_t) {
+pub unsafe fn lexbor_avl_clean(mut avl: *mut lexbor_avl_t) {
     (*avl).last_right = ::core::ptr::null_mut::<lexbor_avl_node_t>();
     lexbor_dobject_clean((*avl).nodes);
 }
-pub unsafe extern "C" fn lexbor_avl_destroy(
+pub unsafe fn lexbor_avl_destroy(
     mut avl: *mut lexbor_avl_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_avl_t {
@@ -105,7 +105,7 @@ pub unsafe extern "C" fn lexbor_avl_destroy(
     }
     return avl;
 }
-pub unsafe extern "C" fn lexbor_avl_node_make(
+pub unsafe fn lexbor_avl_node_make(
     mut avl: *mut lexbor_avl_t,
     mut type_0: size_t,
     mut value: *mut ::core::ffi::c_void,
@@ -119,14 +119,14 @@ pub unsafe extern "C" fn lexbor_avl_node_make(
     (*node).value = value;
     return node;
 }
-pub unsafe extern "C" fn lexbor_avl_node_clean(mut node: *mut lexbor_avl_node_t) {
+pub unsafe fn lexbor_avl_node_clean(mut node: *mut lexbor_avl_node_t) {
     memset(
         node as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lexbor_avl_node_t>() as size_t,
     );
 }
-pub unsafe extern "C" fn lexbor_avl_node_destroy(
+pub unsafe fn lexbor_avl_node_destroy(
     mut avl: *mut lexbor_avl_t,
     mut node: *mut lexbor_avl_node_t,
     mut self_destroy: bool,
@@ -260,7 +260,7 @@ unsafe fn lexbor_avl_node_balance(
     }
     return (*node).parent;
 }
-pub unsafe extern "C" fn lexbor_avl_insert(
+pub unsafe fn lexbor_avl_insert(
     mut avl: *mut lexbor_avl_t,
     mut scope: *mut *mut lexbor_avl_node_t,
     mut type_0: size_t,
@@ -377,7 +377,7 @@ unsafe fn lexbor_avl_rotate_for_delete(
         balance_node = lexbor_avl_node_balance(balance_node, scope);
     }
 }
-pub unsafe extern "C" fn lexbor_avl_remove(
+pub unsafe fn lexbor_avl_remove(
     mut avl: *mut lexbor_avl_t,
     mut scope: *mut *mut lexbor_avl_node_t,
     mut type_0: size_t,
@@ -401,7 +401,7 @@ pub unsafe extern "C" fn lexbor_avl_remove(
     }
     return NULL;
 }
-pub unsafe extern "C" fn lexbor_avl_remove_by_node(
+pub unsafe fn lexbor_avl_remove_by_node(
     mut avl: *mut lexbor_avl_t,
     mut root: *mut *mut lexbor_avl_node_t,
     mut node: *mut lexbor_avl_node_t,
@@ -410,7 +410,7 @@ pub unsafe extern "C" fn lexbor_avl_remove_by_node(
     lexbor_avl_rotate_for_delete(node, (*avl).last_right, root);
     lexbor_dobject_free((*avl).nodes, node as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn lexbor_avl_search(
+pub unsafe fn lexbor_avl_search(
     mut avl: *mut lexbor_avl_t,
     mut node: *mut lexbor_avl_node_t,
     mut type_0: size_t,
@@ -426,7 +426,7 @@ pub unsafe extern "C" fn lexbor_avl_search(
     }
     return ::core::ptr::null_mut::<lexbor_avl_node_t>();
 }
-pub unsafe extern "C" fn lexbor_avl_foreach(
+pub unsafe fn lexbor_avl_foreach(
     mut avl: *mut lexbor_avl_t,
     mut scope: *mut *mut lexbor_avl_node_t,
     mut cb: lexbor_avl_node_f,
@@ -507,7 +507,7 @@ pub unsafe extern "C" fn lexbor_avl_foreach(
         }
     };
 }
-pub unsafe extern "C" fn lexbor_avl_foreach_recursion(
+pub unsafe fn lexbor_avl_foreach_recursion(
     mut avl: *mut lexbor_avl_t,
     mut scope: *mut lexbor_avl_node_t,
     mut callback: lexbor_avl_node_f,

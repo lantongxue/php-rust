@@ -96,7 +96,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_error_add(
     (*entry).pos = pos;
     return entry;
 }
-pub unsafe extern "C" fn lxb_html_tokenizer_error_to_string(
+pub unsafe fn lxb_html_tokenizer_error_to_string(
     mut id: lxb_html_tokenizer_error_id_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

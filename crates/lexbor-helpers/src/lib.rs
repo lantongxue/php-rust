@@ -40,7 +40,7 @@ pub unsafe extern "C" fn lxb_dom_document_owner(
     return (*(document as *mut lxb_dom_node_t)).owner_document;
 }
 
-pub extern "C" fn lxb_html_tag_is_void(mut tag_id: lxb_tag_id_t) -> bool {
+pub fn lxb_html_tag_is_void(mut tag_id: lxb_tag_id_t) -> bool {
     match tag_id {
         18 | 23 | 32 | 40 | 55 | 100 | 105 | 106 | 115 | 124 | 168 | 190 | 196 => {
             return true_0 != 0;
@@ -66,7 +66,7 @@ pub unsafe extern "C" fn lexbor_array_obj_get(
         as *mut ::core::ffi::c_void;
 }
 
-pub unsafe extern "C" fn lexbor_array_get(
+pub unsafe fn lexbor_array_get(
     mut array: *mut lexbor_array_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -76,7 +76,7 @@ pub unsafe extern "C" fn lexbor_array_get(
     return *(*array).list.offset(idx as isize);
 }
 
-pub unsafe extern "C" fn lexbor_array_length(mut array: *mut lexbor_array_t) -> size_t {
+pub unsafe fn lexbor_array_length(mut array: *mut lexbor_array_t) -> size_t {
     return (*array).length;
 }
 
@@ -102,7 +102,7 @@ pub unsafe extern "C" fn lexbor_mraw_data_size(
         ) as *mut size_t);
 }
 
-pub unsafe extern "C" fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
+pub unsafe fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
     return lexbor_mraw_data_size((*str).data as *mut ::core::ffi::c_void);
 }
 
@@ -150,7 +150,7 @@ pub unsafe extern "C" fn lxb_dom_document_destroy_interface(
         .expect("non-null function pointer")(intrfc);
 }
 
-pub unsafe extern "C" fn lxb_html_token_clean(mut token: *mut lxb_html_token_t) {
+pub unsafe fn lxb_html_token_clean(mut token: *mut lxb_html_token_t) {
     memset(
         token as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,

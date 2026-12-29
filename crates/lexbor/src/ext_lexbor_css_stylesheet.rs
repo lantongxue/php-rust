@@ -340,7 +340,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe extern "C" fn lxb_css_stylesheet_create(
+pub unsafe fn lxb_css_stylesheet_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_stylesheet_t {
     let mut status: lxb_status_t = 0;
@@ -367,7 +367,7 @@ pub unsafe extern "C" fn lxb_css_stylesheet_create(
     (*stylesheet).memory = memory;
     return stylesheet;
 }
-pub unsafe extern "C" fn lxb_css_stylesheet_destroy(
+pub unsafe fn lxb_css_stylesheet_destroy(
     mut sst: *mut lxb_css_stylesheet_t,
     mut destroy_memory: bool,
 ) -> *mut lxb_css_stylesheet_t {
@@ -384,7 +384,7 @@ pub unsafe extern "C" fn lxb_css_stylesheet_destroy(
     lexbor_mraw_free((*(*sst).memory).mraw, sst as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<lxb_css_stylesheet_t>();
 }
-pub unsafe extern "C" fn lxb_css_stylesheet_parse(
+pub unsafe fn lxb_css_stylesheet_parse(
     mut sst: *mut lxb_css_stylesheet_t,
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,

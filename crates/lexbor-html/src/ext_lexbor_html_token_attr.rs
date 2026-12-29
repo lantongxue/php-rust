@@ -43,12 +43,12 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 use php_lexbor_helpers::lexbor_hash_entry_str;
 
-pub unsafe extern "C" fn lxb_html_token_attr_create(
+pub unsafe fn lxb_html_token_attr_create(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_attr_t {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_attr_t;
 }
-pub unsafe extern "C" fn lxb_html_token_attr_clean(
+pub unsafe fn lxb_html_token_attr_clean(
     mut attr: *mut lxb_html_token_attr_t,
 ) {
     memset(
@@ -57,14 +57,14 @@ pub unsafe extern "C" fn lxb_html_token_attr_clean(
         ::core::mem::size_of::<lxb_html_token_attr_t>() as size_t,
     );
 }
-pub unsafe extern "C" fn lxb_html_token_attr_destroy(
+pub unsafe fn lxb_html_token_attr_destroy(
     mut attr: *mut lxb_html_token_attr_t,
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_attr_t {
     return lexbor_dobject_free(dobj, attr as *mut ::core::ffi::c_void)
         as *mut lxb_html_token_attr_t;
 }
-pub unsafe extern "C" fn lxb_html_token_attr_name(
+pub unsafe fn lxb_html_token_attr_name(
     mut attr: *mut lxb_html_token_attr_t,
     mut length: *mut size_t,
 ) -> *const lxb_char_t {

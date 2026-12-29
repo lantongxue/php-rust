@@ -88,7 +88,7 @@ extern "C" fn lexbor_diyfp_shift_left(
     };
 }
 #[inline]
-extern "C" fn lexbor_diyfp_sub(
+fn lexbor_diyfp_sub(
     mut lhs: lexbor_diyfp_t,
     mut rhs: lexbor_diyfp_t,
 ) -> lexbor_diyfp_t {
@@ -160,7 +160,7 @@ unsafe fn lexbor_grisu2_round(
     }
 }
 #[inline]
-extern "C" fn lexbor_dec_count(mut n: uint32_t) -> ::core::ffi::c_int {
+fn lexbor_dec_count(mut n: uint32_t) -> ::core::ffi::c_int {
     if n < 10 as uint32_t {
         return 1 as ::core::ffi::c_int;
     }
@@ -337,7 +337,7 @@ unsafe fn lexbor_grisu2_gen(
     return p.offset_from(begin) as ::core::ffi::c_long as size_t;
 }
 #[inline]
-extern "C" fn lexbor_diyfp_normalize_boundary(
+fn lexbor_diyfp_normalize_boundary(
     mut v: lexbor_diyfp_t,
 ) -> lexbor_diyfp_t {
     while v.significand & LEXBOR_DBL_HIDDEN_BIT << 1 as ::core::ffi::c_int
@@ -603,7 +603,7 @@ unsafe fn lexbor_prettify(
     );
     return size.wrapping_add(length as size_t).wrapping_add(2 as size_t);
 }
-pub unsafe extern "C" fn lexbor_dtoa(
+pub unsafe fn lexbor_dtoa(
     mut value: ::core::ffi::c_double,
     mut begin: *mut lxb_char_t,
     mut len: size_t,

@@ -54,11 +54,11 @@ use php_lexbor_helpers::lexbor_array_length;
 fn lexbor_array_size(array: &lexbor_array_t) -> size_t {
     return array.size;
 }
-pub unsafe extern "C" fn lexbor_array_create() -> *mut lexbor_array_t {
+pub unsafe fn lexbor_array_create() -> *mut lexbor_array_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_array_t>() as size_t)
         as *mut lexbor_array_t;
 }
-pub unsafe extern "C" fn lexbor_array_init(
+pub unsafe fn lexbor_array_init(
     mut array: *mut lexbor_array_t,
     mut size: size_t,
 ) -> lxb_status_t {
@@ -78,12 +78,12 @@ pub unsafe extern "C" fn lexbor_array_init(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lexbor_array_clean(mut array: *mut lexbor_array_t) {
+pub unsafe fn lexbor_array_clean(mut array: *mut lexbor_array_t) {
     if php_zend_type_core::ptr_is_present(array.is_null()) {
         (*array).length = 0 as size_t;
     }
 }
-pub unsafe extern "C" fn lexbor_array_destroy(
+pub unsafe fn lexbor_array_destroy(
     mut array: *mut lexbor_array_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_array_t {
@@ -101,7 +101,7 @@ pub unsafe extern "C" fn lexbor_array_destroy(
     }
     return array;
 }
-pub unsafe extern "C" fn lexbor_array_expand(
+pub unsafe fn lexbor_array_expand(
     mut array: *mut lexbor_array_t,
     mut up_to: size_t,
 ) -> *mut *mut ::core::ffi::c_void {
@@ -151,7 +151,7 @@ pub unsafe extern "C" fn lexbor_array_pop(
     (*array).length = (*array).length.wrapping_sub(1);
     return *(*array).list.offset((*array).length as isize);
 }
-pub unsafe extern "C" fn lexbor_array_insert(
+pub unsafe fn lexbor_array_insert(
     mut array: *mut lexbor_array_t,
     mut idx: size_t,
     mut value: *mut ::core::ffi::c_void,
@@ -197,7 +197,7 @@ pub unsafe extern "C" fn lexbor_array_insert(
     (*array).length = (*array).length.wrapping_add(1);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lexbor_array_set(
+pub unsafe fn lexbor_array_set(
     mut array: *mut lexbor_array_t,
     mut idx: size_t,
     mut value: *mut ::core::ffi::c_void,
@@ -249,18 +249,18 @@ pub unsafe extern "C" fn lexbor_array_delete(
     );
     (*array).length = (*array).length.wrapping_sub(length);
 }
-pub unsafe extern "C" fn lexbor_array_get_noi(
+pub unsafe fn lexbor_array_get_noi(
     mut array: *mut lexbor_array_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
     return lexbor_array_get(array, idx);
 }
-pub unsafe extern "C" fn lexbor_array_length_noi(
+pub unsafe fn lexbor_array_length_noi(
     mut array: *mut lexbor_array_t,
 ) -> size_t {
     return lexbor_array_length(array);
 }
-pub unsafe extern "C" fn lexbor_array_size_noi(
+pub unsafe fn lexbor_array_size_noi(
     mut array: *mut lexbor_array_t,
 ) -> size_t {
     return lexbor_array_size(&*(array));

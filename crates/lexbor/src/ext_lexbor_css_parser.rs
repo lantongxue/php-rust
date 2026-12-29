@@ -527,7 +527,7 @@ unsafe extern "C" fn lxb_css_syntax_returned(
 ) -> *mut ::core::ffi::c_void {
     return (*(*parser).rules).returned;
 }
-pub unsafe extern "C" fn lxb_css_parser_create() -> *mut lxb_css_parser_t {
+pub unsafe fn lxb_css_parser_create() -> *mut lxb_css_parser_t {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_parser_t>() as size_t,
@@ -601,7 +601,7 @@ pub unsafe extern "C" fn lxb_css_parser_init(
     (*parser).token_end.type_0 = LXB_CSS_SYNTAX_TOKEN__END;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_parser_selectors_init(
+pub unsafe fn lxb_css_parser_selectors_init(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
@@ -615,7 +615,7 @@ pub unsafe extern "C" fn lxb_css_parser_selectors_init(
     }
     return status;
 }
-pub unsafe extern "C" fn lxb_css_parser_selectors_destroy(
+pub unsafe fn lxb_css_parser_selectors_destroy(
     mut parser: *mut lxb_css_parser_t,
 ) {
     if php_zend_type_core::ptr_is_present((*parser).selectors.is_null()) {
@@ -637,7 +637,7 @@ pub unsafe extern "C" fn lxb_css_parser_clean(mut parser: *mut lxb_css_parser_t)
     (*parser).str_0.length = 0 as size_t;
     (*parser).fake_null = false_0 != 0;
 }
-pub unsafe extern "C" fn lxb_css_parser_erase(mut parser: *mut lxb_css_parser_t) {
+pub unsafe fn lxb_css_parser_erase(mut parser: *mut lxb_css_parser_t) {
     lxb_css_parser_clean(parser);
     if php_zend_type_core::ptr_is_present((*parser).memory.is_null()) {
         lxb_css_memory_clean((*parser).memory);
@@ -680,7 +680,7 @@ pub unsafe extern "C" fn lxb_css_parser_destroy(
     }
     return parser;
 }
-pub unsafe extern "C" fn lxb_css_parser_states_push(
+pub unsafe fn lxb_css_parser_states_push(
     mut parser: *mut lxb_css_parser_t,
     mut state: lxb_css_parser_state_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -852,7 +852,7 @@ pub unsafe extern "C" fn lxb_css_parser_unexpected_data(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn lxb_css_parser_unexpected_data_status(
+pub unsafe fn lxb_css_parser_unexpected_data_status(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> lxb_status_t {
@@ -897,164 +897,164 @@ pub unsafe extern "C" fn lxb_css_parser_memory_fail_status(
     (*parser).loop_0 = false_0 != 0;
     return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_parser_status_noi(
+pub unsafe fn lxb_css_parser_status_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
     return lxb_css_parser_status(&*(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_memory_noi(
+pub unsafe fn lxb_css_parser_memory_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_memory_t {
     return lxb_css_parser_memory(&*(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_memory_set_noi(
+pub unsafe fn lxb_css_parser_memory_set_noi(
     mut parser: *mut lxb_css_parser_t,
     mut memory: *mut lxb_css_memory_t,
 ) {
     lxb_css_parser_memory_set(&mut *(parser), memory);
 }
-pub unsafe extern "C" fn lxb_css_parser_selectors_noi(
+pub unsafe fn lxb_css_parser_selectors_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_selectors_t {
     return lxb_css_parser_selectors(&*(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_selectors_set_noi(
+pub unsafe fn lxb_css_parser_selectors_set_noi(
     mut parser: *mut lxb_css_parser_t,
     mut selectors: *mut lxb_css_selectors_t,
 ) {
     lxb_css_parser_selectors_set(&mut *(parser), selectors);
 }
-pub unsafe extern "C" fn lxb_css_parser_is_running_noi(
+pub unsafe fn lxb_css_parser_is_running_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     return lxb_css_parser_is_running(&mut *(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_status_is_unexpected_data_noi(
+pub unsafe fn lxb_css_parser_status_is_unexpected_data_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     return lxb_css_parser_status_is_unexpected_data(&mut *(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_failed_set_noi(
+pub unsafe fn lxb_css_parser_failed_set_noi(
     mut parser: *mut lxb_css_parser_t,
     mut is: bool,
 ) {
     lxb_css_parser_failed_set(parser, is);
 }
-pub unsafe extern "C" fn lxb_css_parser_failed_set_by_id_noi(
+pub unsafe fn lxb_css_parser_failed_set_by_id_noi(
     mut parser: *mut lxb_css_parser_t,
     mut idx: ::core::ffi::c_int,
     mut is: bool,
 ) {
     lxb_css_parser_failed_set_by_id(parser, idx, is);
 }
-pub unsafe extern "C" fn lxb_css_parser_is_failed_noi(
+pub unsafe fn lxb_css_parser_is_failed_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     return lxb_css_parser_is_failed(parser);
 }
-pub unsafe extern "C" fn lxb_css_parser_set_ok_noi(mut parser: *mut lxb_css_parser_t) {
+pub unsafe fn lxb_css_parser_set_ok_noi(mut parser: *mut lxb_css_parser_t) {
     lxb_css_parser_set_ok(parser);
 }
-pub unsafe extern "C" fn lxb_css_parser_buffer_noi(
+pub unsafe fn lxb_css_parser_buffer_noi(
     mut parser: *mut lxb_css_parser_t,
     mut length: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_css_parser_buffer(parser, length);
 }
-pub unsafe extern "C" fn lxb_css_parser_buffer_set_noi(
+pub unsafe fn lxb_css_parser_buffer_set_noi(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) {
     lxb_css_parser_buffer_set(parser, data, length);
 }
-pub unsafe extern "C" fn lxb_css_parser_state_noi(
+pub unsafe fn lxb_css_parser_state_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_css_parser_state_f {
     return lxb_css_parser_state(parser);
 }
-pub unsafe extern "C" fn lxb_css_parser_state_set_noi(
+pub unsafe fn lxb_css_parser_state_set_noi(
     mut parser: *mut lxb_css_parser_t,
     mut state: lxb_css_parser_state_f,
 ) {
     lxb_css_parser_state_set(parser, state);
 }
-pub unsafe extern "C" fn lxb_css_parser_current_rule_noi(
+pub unsafe fn lxb_css_parser_current_rule_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_syntax_rule_t {
     return lxb_css_parser_current_rule(&*(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_rule_deep_noi(
+pub unsafe fn lxb_css_parser_rule_deep_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> size_t {
     return lxb_css_parser_rule_deep(parser);
 }
-pub unsafe extern "C" fn lxb_css_parser_states_pop_noi(
+pub unsafe fn lxb_css_parser_states_pop_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
     return lxb_css_parser_states_pop(&mut *(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_states_to_root_noi(
+pub unsafe fn lxb_css_parser_states_to_root_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
     return lxb_css_parser_states_to_root(parser);
 }
-pub unsafe extern "C" fn lxb_css_parser_states_set_back_noi(
+pub unsafe fn lxb_css_parser_states_set_back_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     return lxb_css_parser_states_set_back(parser);
 }
-pub unsafe extern "C" fn lxb_css_parser_states_clean_noi(
+pub unsafe fn lxb_css_parser_states_clean_noi(
     mut parser: *mut lxb_css_parser_t,
 ) {
     lxb_css_parser_states_clean(&mut *(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_states_current_noi(
+pub unsafe fn lxb_css_parser_states_current_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
     return lxb_css_parser_states_current(&*(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_states_set_noi(
+pub unsafe fn lxb_css_parser_states_set_noi(
     mut states: *mut lxb_css_parser_state_t,
     mut state: lxb_css_parser_state_f,
     mut context: *mut ::core::ffi::c_void,
 ) {
     lxb_css_parser_states_set(states, state, context);
 }
-pub unsafe extern "C" fn lxb_css_parser_states_up_noi(
+pub unsafe fn lxb_css_parser_states_up_noi(
     mut parser: *mut lxb_css_parser_t,
 ) {
     lxb_css_parser_states_up(&mut *(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_states_down_noi(
+pub unsafe fn lxb_css_parser_states_down_noi(
     mut parser: *mut lxb_css_parser_t,
 ) {
     lxb_css_parser_states_down(&mut *(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_log_noi(
+pub unsafe fn lxb_css_parser_log_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_log_t {
     return lxb_css_parser_log(&*(parser));
 }
-pub unsafe extern "C" fn lxb_css_parser_token_end_noi(
+pub unsafe fn lxb_css_parser_token_end_noi(
     mut parser: *mut lxb_css_parser_t,
     mut offset: size_t,
 ) -> *const lxb_css_syntax_token_t {
     return lxb_css_parser_token_end(&mut *(parser), offset);
 }
-pub unsafe extern "C" fn lxb_css_parser_set_context_noi(
+pub unsafe fn lxb_css_parser_set_context_noi(
     mut parser: *mut lxb_css_parser_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
     lxb_css_parser_set_context(parser, ctx);
 }
-pub unsafe extern "C" fn lxb_css_syntax_set_return_noi(
+pub unsafe fn lxb_css_syntax_set_return_noi(
     mut parser: *mut lxb_css_parser_t,
     mut value: *mut ::core::ffi::c_void,
 ) {
     lxb_css_syntax_set_return(parser, value);
 }
-pub unsafe extern "C" fn lxb_css_syntax_returned_noi(
+pub unsafe fn lxb_css_syntax_returned_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_syntax_returned(parser);

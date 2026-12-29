@@ -5571,7 +5571,7 @@ pub unsafe extern "C" fn lxb_css_property_by_id(
     return (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
         .offset(id as isize) as *const lxb_css_entry_data_t;
 }
-pub unsafe extern "C" fn lxb_css_property_initial_by_id(
+pub unsafe fn lxb_css_property_initial_by_id(
     mut id: uintptr_t,
 ) -> *const ::core::ffi::c_void {
     if id >= LXB_CSS_PROPERTY__LAST_ENTRY as ::core::ffi::c_int as uintptr_t {
@@ -5579,7 +5579,7 @@ pub unsafe extern "C" fn lxb_css_property_initial_by_id(
     }
     return lxb_css_property_data[id as usize].initial;
 }
-pub unsafe extern "C" fn lxb_css_property_destroy(
+pub unsafe fn lxb_css_property_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut style: *mut ::core::ffi::c_void,
     mut type_0: lxb_css_property_type_t,
@@ -5596,7 +5596,7 @@ pub unsafe extern "C" fn lxb_css_property_destroy(
         .destroy
         .expect("non-null function pointer")(memory, style, self_destroy);
 }
-pub unsafe extern "C" fn lxb_css_property_serialize(
+pub unsafe fn lxb_css_property_serialize(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_property_type_t,
     mut cb: lexbor_serialize_cb_f,
@@ -5611,7 +5611,7 @@ pub unsafe extern "C" fn lxb_css_property_serialize(
     }
     return (*data).serialize.expect("non-null function pointer")(style, cb, ctx);
 }
-pub unsafe extern "C" fn lxb_css_property_serialize_str(
+pub unsafe fn lxb_css_property_serialize_str(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_property_type_t,
     mut mraw: *mut lexbor_mraw_t,
@@ -5626,7 +5626,7 @@ pub unsafe extern "C" fn lxb_css_property_serialize_str(
     }
     return lxb_css_serialize_str_handler(style, str, mraw, (*data).serialize);
 }
-pub unsafe extern "C" fn lxb_css_property_serialize_name(
+pub unsafe fn lxb_css_property_serialize_name(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_property_type_t,
     mut cb: lexbor_serialize_cb_f,
@@ -5646,7 +5646,7 @@ pub unsafe extern "C" fn lxb_css_property_serialize_name(
     }
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
 }
-pub unsafe extern "C" fn lxb_css_property_serialize_name_str(
+pub unsafe fn lxb_css_property_serialize_name_str(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_property_type_t,
     mut mraw: *mut lexbor_mraw_t,
@@ -5749,7 +5749,7 @@ pub unsafe extern "C" fn lxb_css_property__undef_serialize_name(
     }
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
 }
-pub unsafe extern "C" fn lxb_css_property__undef_serialize_value(
+pub unsafe fn lxb_css_property__undef_serialize_value(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -5814,7 +5814,7 @@ pub unsafe extern "C" fn lxb_css_property__custom_serialize_name(
             "non-null function pointer",
         )((*custom).name.data, (*custom).name.length, ctx);
 }
-pub unsafe extern "C" fn lxb_css_property__custom_serialize_value(
+pub unsafe fn lxb_css_property__custom_serialize_value(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

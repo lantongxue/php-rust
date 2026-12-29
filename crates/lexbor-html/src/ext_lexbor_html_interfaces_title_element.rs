@@ -198,7 +198,7 @@ pub unsafe extern "C" fn lxb_html_title_element_interface_destroy(
     }
     return ::core::ptr::null_mut::<lxb_html_title_element_t>();
 }
-pub unsafe extern "C" fn lxb_html_title_element_text(
+pub unsafe fn lxb_html_title_element_text(
     mut title: *mut lxb_html_title_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -221,7 +221,7 @@ pub unsafe extern "C" fn lxb_html_title_element_text(
     }
     return ::core::ptr::null::<lxb_char_t>();
 }
-pub unsafe extern "C" fn lxb_html_title_element_strict_text(
+pub unsafe fn lxb_html_title_element_strict_text(
     mut title: *mut lxb_html_title_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

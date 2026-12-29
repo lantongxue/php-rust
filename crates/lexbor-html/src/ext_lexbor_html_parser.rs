@@ -664,7 +664,7 @@ pub unsafe extern "C" fn lxb_html_parser_destroy(
     (*parser).tree = lxb_html_tree_unref((*parser).tree);
     return lexbor_free(parser as *mut ::core::ffi::c_void) as *mut lxb_html_parser_t;
 }
-pub unsafe extern "C" fn lxb_html_parser_ref(
+pub unsafe fn lxb_html_parser_ref(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_parser_t {
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
@@ -686,7 +686,7 @@ pub unsafe extern "C" fn lxb_html_parser_unref(
     }
     return ::core::ptr::null_mut::<lxb_html_parser_t>();
 }
-pub unsafe extern "C" fn lxb_html_parse(
+pub unsafe fn lxb_html_parse(
     mut parser: *mut lxb_html_parser_t,
     mut html: *const lxb_char_t,
     mut size: size_t,
@@ -705,7 +705,7 @@ pub unsafe extern "C" fn lxb_html_parse(
     lxb_html_document_interface_destroy(document);
     return ::core::ptr::null_mut::<lxb_html_document_t>();
 }
-pub unsafe extern "C" fn lxb_html_parse_fragment(
+pub unsafe fn lxb_html_parse_fragment(
     mut parser: *mut lxb_html_parser_t,
     mut element: *mut lxb_html_element_t,
     mut html: *const lxb_char_t,
@@ -720,7 +720,7 @@ pub unsafe extern "C" fn lxb_html_parse_fragment(
         size,
     );
 }
-pub unsafe extern "C" fn lxb_html_parse_fragment_by_tag_id(
+pub unsafe fn lxb_html_parse_fragment_by_tag_id(
     mut parser: *mut lxb_html_parser_t,
     mut document: *mut lxb_html_document_t,
     mut tag_id: lxb_tag_id_t,
@@ -970,7 +970,7 @@ pub unsafe extern "C" fn lxb_html_parse_chunk_prepare(
     }
     return (*parser).status;
 }
-pub unsafe extern "C" fn lxb_html_parse_chunk_begin(
+pub unsafe fn lxb_html_parse_chunk_begin(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_document_t {
     let mut document: *mut lxb_html_document_t = ::core::ptr::null_mut::<
@@ -1028,32 +1028,32 @@ pub unsafe extern "C" fn lxb_html_parse_chunk_end(
     (*parser).state = LXB_HTML_PARSER_STATE_END;
     return (*parser).status;
 }
-pub unsafe extern "C" fn lxb_html_parser_tokenizer_noi(
+pub unsafe fn lxb_html_parser_tokenizer_noi(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_tokenizer_t {
     return lxb_html_parser_tokenizer(&*(parser));
 }
-pub unsafe extern "C" fn lxb_html_parser_tree_noi(
+pub unsafe fn lxb_html_parser_tree_noi(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_tree_t {
     return lxb_html_parser_tree(&*(parser));
 }
-pub unsafe extern "C" fn lxb_html_parser_status_noi(
+pub unsafe fn lxb_html_parser_status_noi(
     mut parser: *mut lxb_html_parser_t,
 ) -> lxb_status_t {
     return lxb_html_parser_status(&*(parser));
 }
-pub unsafe extern "C" fn lxb_html_parser_state_noi(
+pub unsafe fn lxb_html_parser_state_noi(
     mut parser: *mut lxb_html_parser_t,
 ) -> lxb_status_t {
     return lxb_html_parser_state(&mut *(parser));
 }
-pub unsafe extern "C" fn lxb_html_parser_scripting_noi(
+pub unsafe fn lxb_html_parser_scripting_noi(
     mut parser: *mut lxb_html_parser_t,
 ) -> bool {
     return lxb_html_parser_scripting(parser);
 }
-pub unsafe extern "C" fn lxb_html_parser_scripting_set_noi(
+pub unsafe fn lxb_html_parser_scripting_set_noi(
     mut parser: *mut lxb_html_parser_t,
     mut scripting: bool,
 ) {

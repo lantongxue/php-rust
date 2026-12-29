@@ -762,7 +762,7 @@ static mut lxb_css_at_rule_shs: [lexbor_shs_entry_t; 6] = [lexbor_shs_entry_t {
     key_len: 0,
     next: 0,
 }; 6];
-pub unsafe extern "C" fn lxb_css_at_rule_by_name(
+pub unsafe fn lxb_css_at_rule_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_entry_at_rule_data_t {
@@ -777,7 +777,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_by_name(
     }
     return (*entry).value as *const lxb_css_entry_at_rule_data_t;
 }
-pub unsafe extern "C" fn lxb_css_at_rule_by_id(
+pub unsafe fn lxb_css_at_rule_by_id(
     mut id: uintptr_t,
 ) -> *const lxb_css_entry_at_rule_data_t {
     return (&raw const lxb_css_at_rule_data as *const lxb_css_entry_at_rule_data_t)
@@ -865,7 +865,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_create(
         }
     };
 }
-pub unsafe extern "C" fn lxb_css_at_rule_destroy(
+pub unsafe fn lxb_css_at_rule_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut value: *mut ::core::ffi::c_void,
     mut type_0: lxb_css_at_rule_type_t,
@@ -911,7 +911,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_convert_to_undef(
         (*at).prelude_end,
     );
 }
-pub unsafe extern "C" fn lxb_css_at_rule_serialize(
+pub unsafe fn lxb_css_at_rule_serialize(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_at_rule_type_t,
     mut cb: lexbor_serialize_cb_f,
@@ -926,7 +926,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize(
     }
     return (*data).serialize.expect("non-null function pointer")(style, cb, ctx);
 }
-pub unsafe extern "C" fn lxb_css_at_rule_serialize_str(
+pub unsafe fn lxb_css_at_rule_serialize_str(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_at_rule_type_t,
     mut mraw: *mut lexbor_mraw_t,
@@ -941,7 +941,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize_str(
     }
     return lxb_css_serialize_str_handler(style, str, mraw, (*data).serialize);
 }
-pub unsafe extern "C" fn lxb_css_at_rule_serialize_name(
+pub unsafe fn lxb_css_at_rule_serialize_name(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_at_rule_type_t,
     mut cb: lexbor_serialize_cb_f,
@@ -963,7 +963,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize_name(
     }
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
 }
-pub unsafe extern "C" fn lxb_css_at_rule_serialize_name_str(
+pub unsafe fn lxb_css_at_rule_serialize_name_str(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_at_rule_type_t,
     mut mraw: *mut lexbor_mraw_t,

@@ -628,7 +628,7 @@ static lexbor_cached_powers: php_zend_helpers::SyncStatic<[lexbor_diyfp_cpe_t; 8
         },
     ]);
 pub const LEXBOR_DIYFP_D_1_LOG2_10: ::core::ffi::c_double = 0.30102999566398114f64;
-pub unsafe extern "C" fn lexbor_cached_power_dec(
+pub unsafe fn lexbor_cached_power_dec(
     mut exp: ::core::ffi::c_int,
     mut dec_exp: *mut ::core::ffi::c_int,
 ) -> lexbor_diyfp_t {
@@ -644,7 +644,7 @@ pub unsafe extern "C" fn lexbor_cached_power_dec(
         exp: (*cp).bin_exp as ::core::ffi::c_int,
     };
 }
-pub unsafe extern "C" fn lexbor_cached_power_bin(
+pub unsafe fn lexbor_cached_power_bin(
     mut exp: ::core::ffi::c_int,
     mut dec_exp: *mut ::core::ffi::c_int,
 ) -> lexbor_diyfp_t {

@@ -794,7 +794,7 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_ATTRIBUTE;
     return attr;
 }
-pub unsafe extern "C" fn lxb_dom_attr_interface_clone(
+pub unsafe fn lxb_dom_attr_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut attr: *const lxb_dom_attr_t,
 ) -> *mut lxb_dom_attr_t {
@@ -882,7 +882,7 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_destroy(
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
 }
-pub unsafe extern "C" fn lxb_dom_attr_set_name(
+pub unsafe fn lxb_dom_attr_set_name(
     mut attr: *mut lxb_dom_attr_t,
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -908,7 +908,7 @@ pub unsafe extern "C" fn lxb_dom_attr_set_name(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_dom_attr_set_name_ns(
+pub unsafe fn lxb_dom_attr_set_name_ns(
     mut attr: *mut lxb_dom_attr_t,
     mut link: *const lxb_char_t,
     mut link_length: size_t,
@@ -958,7 +958,7 @@ pub unsafe extern "C" fn lxb_dom_attr_set_name_ns(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_dom_attr_set_value(
+pub unsafe fn lxb_dom_attr_set_value(
     mut attr: *mut lxb_dom_attr_t,
     mut value: *const lxb_char_t,
     mut value_len: size_t,
@@ -1060,7 +1060,7 @@ pub unsafe extern "C" fn lxb_dom_attr_clone_name_value(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_dom_attr_compare(
+pub unsafe fn lxb_dom_attr_compare(
     mut first: *mut lxb_dom_attr_t,
     mut second: *mut lxb_dom_attr_t,
 ) -> bool {
@@ -1087,7 +1087,7 @@ pub unsafe extern "C" fn lxb_dom_attr_compare(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn lxb_dom_attr_remove(mut attr: *mut lxb_dom_attr_t) {
+pub unsafe fn lxb_dom_attr_remove(mut attr: *mut lxb_dom_attr_t) {
     let mut element: *mut lxb_dom_element_t = (*attr).owner;
     let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
         .owner_document;
@@ -1164,7 +1164,7 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name_append(
     (*data).attr_id = data as uintptr_t as lxb_dom_attr_id_t;
     return data;
 }
-pub unsafe extern "C" fn lxb_dom_attr_data_undef() -> *const lxb_dom_attr_data_t {
+pub unsafe fn lxb_dom_attr_data_undef() -> *const lxb_dom_attr_data_t {
     return (&raw const lxb_dom_attr_res_data_default as *const lxb_dom_attr_data_t)
         .offset(LXB_DOM_ATTR__UNDEF as ::core::ffi::c_int as isize)
         as *const lxb_dom_attr_data_t;
@@ -1205,7 +1205,7 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_local_name(
     return lexbor_hash_search(hash, lexbor_hash_search_lower, name, length)
         as *const lxb_dom_attr_data_t;
 }
-pub unsafe extern "C" fn lxb_dom_attr_data_by_qualified_name(
+pub unsafe fn lxb_dom_attr_data_by_qualified_name(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -1249,13 +1249,13 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
-pub unsafe extern "C" fn lxb_dom_attr_local_name_noi(
+pub unsafe fn lxb_dom_attr_local_name_noi(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_dom_attr_local_name(attr, len);
 }
-pub unsafe extern "C" fn lxb_dom_attr_value_noi(
+pub unsafe fn lxb_dom_attr_value_noi(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

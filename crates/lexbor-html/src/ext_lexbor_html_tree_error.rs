@@ -83,7 +83,7 @@ static mut errors: [lexbor_str_t; 42] = [lexbor_str_t {
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub unsafe extern "C" fn lxb_html_tree_error_add(
+pub unsafe fn lxb_html_tree_error_add(
     mut parse_errors: *mut lexbor_array_obj_t,
     mut token: *mut lxb_html_token_t,
     mut id: lxb_html_tree_error_id_t,
@@ -103,7 +103,7 @@ pub unsafe extern "C" fn lxb_html_tree_error_add(
         as size_t;
     return entry;
 }
-pub unsafe extern "C" fn lxb_html_tree_error_to_string(
+pub unsafe fn lxb_html_tree_error_to_string(
     mut id: lxb_html_tree_error_id_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

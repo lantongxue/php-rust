@@ -1025,13 +1025,13 @@ pub unsafe extern "C" fn lxb_css_state_blank(
 pub extern "C" fn lxb_css_state_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t {
     return &raw const lxb_css_state_list_rules as *const _;
 }
-pub extern "C" fn lxb_css_state_cb_at_rule() -> *const lxb_css_syntax_cb_at_rule_t {
+pub fn lxb_css_state_cb_at_rule() -> *const lxb_css_syntax_cb_at_rule_t {
     return &raw const lxb_css_state_at_rule as *const _;
 }
-pub extern "C" fn lxb_css_state_cb_qualified_rule() -> *const lxb_css_syntax_cb_qualified_rule_t {
+pub fn lxb_css_state_cb_qualified_rule() -> *const lxb_css_syntax_cb_qualified_rule_t {
     return &raw const lxb_css_state_qualified_rule as *const _;
 }
-pub extern "C" fn lxb_css_state_cb_block() -> *const lxb_css_syntax_cb_block_t {
+pub fn lxb_css_state_cb_block() -> *const lxb_css_syntax_cb_block_t {
     return &raw const lxb_css_state_block as *const _;
 }
 #[no_mangle]

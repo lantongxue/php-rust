@@ -292,7 +292,7 @@ static mut lxb_css_unit_duration_shs: [lexbor_shs_entry_t; 6] = [lexbor_shs_entr
     key_len: 0,
     next: 0,
 }; 6];
-pub unsafe extern "C" fn lxb_css_unit_absolute_relative_by_name(
+pub unsafe fn lxb_css_unit_absolute_relative_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_data_t {
@@ -307,7 +307,7 @@ pub unsafe extern "C" fn lxb_css_unit_absolute_relative_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-pub unsafe extern "C" fn lxb_css_unit_absolute_by_name(
+pub unsafe fn lxb_css_unit_absolute_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_data_t {
@@ -322,7 +322,7 @@ pub unsafe extern "C" fn lxb_css_unit_absolute_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-pub unsafe extern "C" fn lxb_css_unit_relative_by_name(
+pub unsafe fn lxb_css_unit_relative_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_data_t {
@@ -337,7 +337,7 @@ pub unsafe extern "C" fn lxb_css_unit_relative_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-pub unsafe extern "C" fn lxb_css_unit_angle_by_name(
+pub unsafe fn lxb_css_unit_angle_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_data_t {
@@ -352,7 +352,7 @@ pub unsafe extern "C" fn lxb_css_unit_angle_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-pub unsafe extern "C" fn lxb_css_unit_frequency_by_name(
+pub unsafe fn lxb_css_unit_frequency_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_data_t {
@@ -367,7 +367,7 @@ pub unsafe extern "C" fn lxb_css_unit_frequency_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-pub unsafe extern "C" fn lxb_css_unit_resolution_by_name(
+pub unsafe fn lxb_css_unit_resolution_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_data_t {
@@ -382,7 +382,7 @@ pub unsafe extern "C" fn lxb_css_unit_resolution_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-pub unsafe extern "C" fn lxb_css_unit_duration_by_name(
+pub unsafe fn lxb_css_unit_duration_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_data_t {
@@ -397,7 +397,7 @@ pub unsafe extern "C" fn lxb_css_unit_duration_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-pub unsafe extern "C" fn lxb_css_unit_by_id(
+pub unsafe fn lxb_css_unit_by_id(
     mut id: lxb_css_type_t,
 ) -> *const lxb_css_data_t {
     return (&raw const lxb_css_unit_data as *const lxb_css_data_t).offset(id as isize)

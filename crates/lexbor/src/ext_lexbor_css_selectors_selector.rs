@@ -1365,7 +1365,7 @@ pub unsafe extern "C" fn lxb_css_selector_destroy(
         lexbor_dobject_free((*memory).objs, selector as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn lxb_css_selector_destroy_chain(
+pub unsafe fn lxb_css_selector_destroy_chain(
     mut selector: *mut lxb_css_selector_t,
 ) {
     let mut next: *mut lxb_css_selector_t = ::core::ptr::null_mut::<
@@ -1406,7 +1406,7 @@ pub unsafe extern "C" fn lxb_css_selector_list_create(
     (*list).memory = mem;
     return list;
 }
-pub unsafe extern "C" fn lxb_css_selector_list_remove(
+pub unsafe fn lxb_css_selector_list_remove(
     mut list: *mut lxb_css_selector_list_t,
 ) {
     if php_zend_type_core::ptr_is_present((*list).next.is_null()) {
@@ -1540,7 +1540,7 @@ extern "C" fn lxb_css_selector_destroy_pseudo_element_function(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
 ) {}
-pub unsafe extern "C" fn lxb_css_selector_serialize(
+pub unsafe fn lxb_css_selector_serialize(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1548,7 +1548,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize(
     return lxb_selector_serialize_map[(*selector).type_0 as usize]
         .expect("non-null function pointer")(selector, cb, ctx);
 }
-pub unsafe extern "C" fn lxb_css_selector_serialize_chain(
+pub unsafe fn lxb_css_selector_serialize_chain(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1632,7 +1632,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_selector_serialize_chain_char(
+pub unsafe fn lxb_css_selector_serialize_chain_char(
     mut selector: *mut lxb_css_selector_t,
     mut out_length: *mut size_t,
 ) -> *mut lxb_char_t {
@@ -1678,7 +1678,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain_char(
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
 }
-pub unsafe extern "C" fn lxb_css_selector_serialize_list(
+pub unsafe fn lxb_css_selector_serialize_list(
     mut list: *mut lxb_css_selector_list_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1688,7 +1688,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_selector_serialize_list_char(
+pub unsafe fn lxb_css_selector_serialize_list_char(
     mut list: *mut lxb_css_selector_list_t,
     mut out_length: *mut size_t,
 ) -> *mut lxb_char_t {
@@ -1769,7 +1769,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain_char(
+pub unsafe fn lxb_css_selector_serialize_list_chain_char(
     mut list: *mut lxb_css_selector_list_t,
     mut out_length: *mut size_t,
 ) -> *mut lxb_char_t {
@@ -2343,7 +2343,7 @@ unsafe fn lxb_css_selector_serialize_pseudo_single(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_selector_serialize_anb_of(
+pub unsafe fn lxb_css_selector_serialize_anb_of(
     mut anbof: *mut lxb_css_selector_anb_of_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -2371,7 +2371,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_anb_of(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_selector_combinator(
+pub unsafe fn lxb_css_selector_combinator(
     mut selector: *mut lxb_css_selector_t,
     mut out_length: *mut size_t,
 ) -> *mut lxb_char_t {
@@ -2420,7 +2420,7 @@ pub unsafe extern "C" fn lxb_css_selector_combinator(
         }
     };
 }
-pub unsafe extern "C" fn lxb_css_selector_list_append(
+pub unsafe fn lxb_css_selector_list_append(
     mut list: *mut lxb_css_selector_list_t,
     mut selector: *mut lxb_css_selector_t,
 ) {

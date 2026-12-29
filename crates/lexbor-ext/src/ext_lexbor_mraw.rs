@@ -147,7 +147,7 @@ unsafe fn lexbor_mraw_dup(
     }
     return data;
 }
-pub unsafe extern "C" fn lexbor_mraw_create() -> *mut lexbor_mraw_t {
+pub unsafe fn lexbor_mraw_create() -> *mut lexbor_mraw_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_mraw_t>() as size_t)
         as *mut lexbor_mraw_t;
 }
@@ -195,14 +195,14 @@ pub unsafe extern "C" fn lexbor_mraw_init(
     (*mraw).ref_count = 0 as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lexbor_mraw_clean(mut mraw: *mut lexbor_mraw_t) {
+pub unsafe fn lexbor_mraw_clean(mut mraw: *mut lexbor_mraw_t) {
     if php_zend_type_core::ptr_is_present(mraw.is_null()) {
         lexbor_mem_clean((*mraw).mem);
         lexbor_bst_clean((*mraw).cache);
         (*mraw).ref_count = 0 as size_t;
     }
 }
-pub unsafe extern "C" fn lexbor_mraw_destroy(
+pub unsafe fn lexbor_mraw_destroy(
     mut mraw: *mut lexbor_mraw_t,
     mut destroy_self: bool,
 ) -> *mut lexbor_mraw_t {
@@ -533,7 +533,7 @@ unsafe fn lexbor_mraw_realloc_tail(
     (*chunk).length = (*chunk).size;
     return NULL;
 }
-pub unsafe extern "C" fn lexbor_mraw_realloc(
+pub unsafe fn lexbor_mraw_realloc(
     mut mraw: *mut lexbor_mraw_t,
     mut data: *mut ::core::ffi::c_void,
     mut new_size: size_t,
@@ -688,18 +688,18 @@ pub unsafe extern "C" fn lexbor_mraw_free(
     (*mraw).ref_count = (*mraw).ref_count.wrapping_sub(1);
     return NULL;
 }
-pub unsafe extern "C" fn lexbor_mraw_data_size_noi(
+pub unsafe fn lexbor_mraw_data_size_noi(
     mut data: *mut ::core::ffi::c_void,
 ) -> size_t {
     return lexbor_mraw_data_size(data);
 }
-pub unsafe extern "C" fn lexbor_mraw_data_size_set_noi(
+pub unsafe fn lexbor_mraw_data_size_set_noi(
     mut data: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
     lexbor_mraw_data_size_set(data, size);
 }
-pub unsafe extern "C" fn lexbor_mraw_dup_noi(
+pub unsafe fn lexbor_mraw_dup_noi(
     mut mraw: *mut lexbor_mraw_t,
     mut src: *const ::core::ffi::c_void,
     mut size: size_t,

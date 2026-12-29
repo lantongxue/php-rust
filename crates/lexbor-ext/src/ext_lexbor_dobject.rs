@@ -83,13 +83,13 @@ unsafe fn lexbor_dobject_cache_length(
 ) -> size_t {
     return lexbor_array_length((*dobject).cache);
 }
-pub unsafe extern "C" fn lexbor_dobject_create() -> *mut lexbor_dobject_t {
+pub unsafe fn lexbor_dobject_create() -> *mut lexbor_dobject_t {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lexbor_dobject_t>() as size_t,
     ) as *mut lexbor_dobject_t;
 }
-pub unsafe extern "C" fn lexbor_dobject_init(
+pub unsafe fn lexbor_dobject_init(
     mut dobject: *mut lexbor_dobject_t,
     mut chunk_size: size_t,
     mut struct_size: size_t,
@@ -118,14 +118,14 @@ pub unsafe extern "C" fn lexbor_dobject_init(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lexbor_dobject_clean(mut dobject: *mut lexbor_dobject_t) {
+pub unsafe fn lexbor_dobject_clean(mut dobject: *mut lexbor_dobject_t) {
     if php_zend_type_core::ptr_is_present(dobject.is_null()) {
         (*dobject).allocated = 0 as ::core::ffi::c_ulong as size_t;
         lexbor_mem_clean((*dobject).mem);
         lexbor_array_clean((*dobject).cache);
     }
 }
-pub unsafe extern "C" fn lexbor_dobject_destroy(
+pub unsafe fn lexbor_dobject_destroy(
     mut dobject: *mut lexbor_dobject_t,
     mut destroy_self: bool,
 ) -> *mut lexbor_dobject_t {
@@ -139,7 +139,7 @@ pub unsafe extern "C" fn lexbor_dobject_destroy(
     }
     return dobject;
 }
-pub unsafe extern "C" fn lexbor_dobject_alloc(
+pub unsafe fn lexbor_dobject_alloc(
     mut dobject: *mut lexbor_dobject_t,
 ) -> *mut ::core::ffi::c_void {
     let mut data: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
@@ -182,7 +182,7 @@ pub unsafe extern "C" fn lexbor_dobject_free(
     }
     return data;
 }
-pub unsafe extern "C" fn lexbor_dobject_by_absolute_position(
+pub unsafe fn lexbor_dobject_by_absolute_position(
     mut dobject: *mut lexbor_dobject_t,
     mut pos: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -206,12 +206,12 @@ pub unsafe extern "C" fn lexbor_dobject_by_absolute_position(
     return (*chunk).data.offset(chunk_pos.wrapping_rem((*chunk).size) as isize)
         as *mut uint8_t as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn lexbor_dobject_allocated_noi(
+pub unsafe fn lexbor_dobject_allocated_noi(
     mut dobject: *mut lexbor_dobject_t,
 ) -> size_t {
     return lexbor_dobject_allocated(&*(dobject));
 }
-pub unsafe extern "C" fn lexbor_dobject_cache_length_noi(
+pub unsafe fn lexbor_dobject_cache_length_noi(
     mut dobject: *mut lexbor_dobject_t,
 ) -> size_t {
     return lexbor_dobject_cache_length(dobject);

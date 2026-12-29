@@ -330,7 +330,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_remove_by_node(
         break;
     }
 }
-pub unsafe extern "C" fn lxb_html_tree_active_formatting_find_by_node(
+pub unsafe fn lxb_html_tree_active_formatting_find_by_node(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
     mut return_pos: *mut size_t,
