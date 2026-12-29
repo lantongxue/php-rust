@@ -536,7 +536,7 @@ unsafe extern "C" fn php_json_implement_json_serializable(
     (*class_type).ce_flags |= ZEND_ACC_USE_GUARDS as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zm_startup_json(
+pub unsafe fn zm_startup_json(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -552,12 +552,12 @@ pub unsafe extern "C" fn zm_startup_json(
     register_json_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_globals_ctor_json(mut json_globals_0: *mut zend_json_globals) {
+pub unsafe fn zm_globals_ctor_json(mut json_globals_0: *mut zend_json_globals) {
     (*json_globals_0).encoder_depth = 0 as ::core::ffi::c_int;
     (*json_globals_0).error_code = PHP_JSON_ERROR_NONE;
     (*json_globals_0).encode_max_depth = PHP_JSON_PARSER_DEFAULT_DEPTH;
 }
-unsafe extern "C" fn zm_activate_json(
+unsafe fn zm_activate_json(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -590,8 +590,8 @@ pub static mut json_module_entry: zend_module_entry = unsafe {
         globals_size: ::core::mem::size_of::<zend_json_globals>() as size_t,
         globals_ptr: &raw const json_globals as *mut zend_json_globals as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_json_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_json_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_json,
         )),
@@ -604,7 +604,7 @@ pub static mut json_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn zm_info_json(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_json(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

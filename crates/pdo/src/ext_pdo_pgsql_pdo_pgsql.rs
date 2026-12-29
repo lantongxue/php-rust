@@ -1288,7 +1288,7 @@ pub unsafe fn zim_Pdo_Pgsql_setNoticeCallback(
         return;
     };
 }
-pub unsafe extern "C" fn zm_startup_pdo_pgsql(
+pub unsafe fn zm_startup_pdo_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1352,14 +1352,14 @@ pub unsafe extern "C" fn zm_startup_pdo_pgsql(
     }
     return php_pdo_register_driver_specific_ce(&raw const pdo_pgsql_driver, PdoPgsql_ce);
 }
-pub unsafe extern "C" fn zm_shutdown_pdo_pgsql(
+pub unsafe fn zm_shutdown_pdo_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_pdo_unregister_driver(&raw const pdo_pgsql_driver);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_pdo_pgsql(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_pdo_pgsql(mut zend_module: *mut zend_module_entry) {
     let mut buf: [::core::ffi::c_char; 16] = [0; 16];
     php_info_print_table_start();
     php_info_print_table_row(

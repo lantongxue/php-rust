@@ -852,7 +852,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 15] = [_zend_ini_entry_def {
 pub unsafe fn apc_is_enabled() -> zend_bool {
     return apcu_globals.enabled;
 }
-unsafe extern "C" fn zm_info_apcu(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_apcu(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -935,7 +935,7 @@ unsafe extern "C" fn zm_info_apcu(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn zm_startup_apcu(
+pub unsafe fn zm_startup_apcu(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1216,7 +1216,7 @@ pub unsafe extern "C" fn zm_startup_apcu(
     apc_iterator_init(module_number);
     return SUCCESS;
 }
-unsafe extern "C" fn zm_shutdown_apcu(
+unsafe fn zm_shutdown_apcu(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1249,7 +1249,7 @@ unsafe extern "C" fn zm_shutdown_apcu(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_apcu(
+pub unsafe fn zm_activate_apcu(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

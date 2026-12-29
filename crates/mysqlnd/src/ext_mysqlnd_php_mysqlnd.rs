@@ -1138,7 +1138,7 @@ unsafe fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) {
         _p = _p.offset(1);
     }
 }
-pub unsafe extern "C" fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
     php_info_print_table_row(
@@ -1278,7 +1278,7 @@ pub static mut mysqlnd_globals: zend_mysqlnd_globals = _zend_mysqlnd_globals {
     collect_statistics: false,
     collect_memory_statistics: false,
 };
-pub unsafe extern "C" fn zm_globals_ctor_mysqlnd(mut mysqlnd_globals_0: *mut zend_mysqlnd_globals) {
+pub unsafe fn zm_globals_ctor_mysqlnd(mut mysqlnd_globals_0: *mut zend_mysqlnd_globals) {
     (*mysqlnd_globals_0).collect_statistics = php_zend_type_core::value_is_nonzero(TRUE);
     (*mysqlnd_globals_0).collect_memory_statistics = php_zend_type_core::value_is_nonzero(FALSE);
     (*mysqlnd_globals_0).debug = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1320,7 +1320,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 11] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 11];
-pub unsafe extern "C" fn zm_startup_mysqlnd(
+pub unsafe fn zm_startup_mysqlnd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1341,7 +1341,7 @@ pub unsafe extern "C" fn zm_startup_mysqlnd(
     mysqlnd_library_init();
     return SUCCESS;
 }
-unsafe extern "C" fn zm_shutdown_mysqlnd(
+unsafe fn zm_shutdown_mysqlnd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1390,8 +1390,8 @@ pub static mut mysqlnd_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const mysqlnd_globals as *mut zend_mysqlnd_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_mysqlnd_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_mysqlnd_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_mysqlnd,
         )),

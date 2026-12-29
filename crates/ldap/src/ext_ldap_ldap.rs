@@ -3149,17 +3149,17 @@ pub static mut ini_entries: [zend_ini_entry_def; 2] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 2];
-pub unsafe extern "C" fn zm_globals_ctor_ldap(mut ldap_globals_0: *mut zend_ldap_globals) {
+pub unsafe fn zm_globals_ctor_ldap(mut ldap_globals_0: *mut zend_ldap_globals) {
     (*ldap_globals_0).num_links = 0 as zend_long;
 }
-pub unsafe extern "C" fn zm_activate_ldap(
+pub unsafe fn zm_activate_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     ldap_globals.tls_newctx = true_0 != 0;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_startup_ldap(
+pub unsafe fn zm_startup_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3257,14 +3257,14 @@ pub unsafe extern "C" fn zm_startup_ldap(
     ldap_module_entry.type_0 = type_0 as ::core::ffi::c_uchar;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_ldap(
+pub unsafe fn zm_shutdown_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_ldap(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_ldap(mut zend_module: *mut zend_module_entry) {
     let mut tmp: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
     php_info_print_table_row(
@@ -10352,8 +10352,8 @@ pub static mut ldap_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const ldap_globals as *mut zend_ldap_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_ldap_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_ldap_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_ldap

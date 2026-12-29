@@ -4183,7 +4183,7 @@ pub unsafe fn zim_HashContext___debugInfo(
         &raw mut tmp,
     );
 }
-pub unsafe extern "C" fn zm_startup_hash(
+pub unsafe fn zm_startup_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -4464,14 +4464,14 @@ pub unsafe extern "C" fn hash_register_classes() {
         Some(php_hashcontext_clone);
 }
 
-pub unsafe extern "C" fn zm_shutdown_hash(
+pub unsafe fn zm_shutdown_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_hash_destroy(&raw mut php_hash_hashtable);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_hash(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_hash(mut zend_module: *mut zend_module_entry) {
     let mut buffer: [::core::ffi::c_char; 2048] = [0; 2048];
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s: *mut ::core::ffi::c_char = &raw mut buffer as *mut ::core::ffi::c_char;

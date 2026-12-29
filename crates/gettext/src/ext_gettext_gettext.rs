@@ -418,7 +418,7 @@ pub static mut php_gettext_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_info_php_gettext(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_php_gettext(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

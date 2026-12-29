@@ -3233,7 +3233,7 @@ pub unsafe fn zim_RedisBlessScanIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zm_startup_redis(
+pub unsafe fn zm_startup_redis(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3301,7 +3301,7 @@ pub unsafe extern "C" fn zm_startup_redis(
 fn get_available_serializers() -> *const ::core::ffi::c_char {
     return b"php, json, igbinary, msgpack\0" as *const u8 as *const ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn zm_info_redis(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_redis(mut zend_module: *mut zend_module_entry) {
     let mut names: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,

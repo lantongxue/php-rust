@@ -1693,8 +1693,8 @@ pub static mut date_module_entry: zend_module_entry = unsafe {
         globals_size: ::core::mem::size_of::<zend_date_globals>() as size_t,
         globals_ptr: &raw const date_globals as *mut zend_date_globals as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_date_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_date_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_date,
         )),
@@ -1709,7 +1709,7 @@ pub static mut date_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn zm_globals_ctor_date(mut date_globals_0: *mut zend_date_globals) {
+unsafe fn zm_globals_ctor_date(mut date_globals_0: *mut zend_date_globals) {
     (*date_globals_0).default_timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*date_globals_0).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*date_globals_0).tzcache = ::core::ptr::null_mut::<HashTable>();
@@ -1719,7 +1719,7 @@ unsafe extern "C" fn _php_date_tzinfo_dtor(mut zv: *mut zval) {
     let mut tzi: *mut timelib_tzinfo = (*zv).value.ptr as *mut timelib_tzinfo;
     timelib_tzinfo_dtor(tzi);
 }
-pub unsafe extern "C" fn zm_activate_date(
+pub unsafe fn zm_activate_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1731,7 +1731,7 @@ pub unsafe extern "C" fn zm_activate_date(
     date_globals.last_errors = ::core::ptr::null_mut::<timelib_error_container>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_date(
+pub unsafe fn zm_deactivate_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1741,7 +1741,7 @@ pub unsafe extern "C" fn zm_deactivate_date(
     date_globals.timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_post_zend_deactivate_date() -> zend_result {
+pub unsafe fn zm_post_zend_deactivate_date() -> zend_result {
     if php_zend_type_core::ptr_is_present(date_globals.tzcache.is_null()) {
         zend_hash_destroy(date_globals.tzcache);
         if false {
@@ -1827,7 +1827,7 @@ pub unsafe extern "C" fn zm_post_zend_deactivate_date() -> zend_result {
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_startup_date(
+pub unsafe fn zm_startup_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1843,7 +1843,7 @@ pub unsafe extern "C" fn zm_startup_date(
     date_globals.last_errors = ::core::ptr::null_mut::<timelib_error_container>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_date(
+pub unsafe fn zm_shutdown_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1854,7 +1854,7 @@ pub unsafe extern "C" fn zm_shutdown_date(
     date_globals.default_timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_date(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_date(mut zend_module: *mut zend_module_entry) {
     let mut tzdb: *const timelib_tzdb = if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
         php_date_global_timezone_db as *const timelib_tzdb
     } else {

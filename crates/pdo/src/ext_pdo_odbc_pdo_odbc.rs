@@ -692,7 +692,7 @@ pub static mut pdo_odbc_module_entry: zend_module_entry = {
 pub static mut pdo_odbc_pool_on: zend_ulong = SQL_CP_OFF as zend_ulong;
 #[no_mangle]
 pub static mut pdo_odbc_pool_mode: zend_ulong = SQL_CP_ONE_PER_HENV as zend_ulong;
-pub unsafe extern "C" fn zm_startup_pdo_odbc(
+pub unsafe fn zm_startup_pdo_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -801,14 +801,14 @@ pub unsafe extern "C" fn zm_startup_pdo_odbc(
     );
     return php_pdo_register_driver_specific_ce(&raw const pdo_odbc_driver, pdo_odbc_ce);
 }
-pub unsafe extern "C" fn zm_shutdown_pdo_odbc(
+pub unsafe fn zm_shutdown_pdo_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_pdo_unregister_driver(&raw const pdo_odbc_driver);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_pdo_odbc(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_pdo_odbc(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

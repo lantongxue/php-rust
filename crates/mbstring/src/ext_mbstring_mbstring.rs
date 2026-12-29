@@ -1926,14 +1926,14 @@ pub static mut mbstring_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const mbstring_globals as *mut zend_mbstring_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_mbstring_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_mbstring_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_mbstring,
         )),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_mbstring_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_mbstring_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_dtor_mbstring,
         )),
@@ -3269,7 +3269,7 @@ unsafe extern "C" fn mbstring_internal_encoding_changed_hook() {
         _php_mb_ini_mbstring_http_input_set(encoding_1, strlen(encoding_1));
     }
 }
-pub unsafe extern "C" fn zm_globals_ctor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
+pub unsafe fn zm_globals_ctor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
     (*mbstring_globals_0).language = mbfl_no_language_uni;
     (*mbstring_globals_0).internal_encoding = ::core::ptr::null::<mbfl_encoding>();
     (*mbstring_globals_0).current_internal_encoding = (*mbstring_globals_0).internal_encoding;
@@ -3312,7 +3312,7 @@ pub unsafe extern "C" fn zm_globals_ctor_mbstring(mut mbstring_globals_0: *mut z
     (*mbstring_globals_0).http_input_set = false;
     (*mbstring_globals_0).all_encodings_list = ::core::ptr::null_mut::<HashTable>();
 }
-unsafe extern "C" fn zm_globals_dtor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
+unsafe fn zm_globals_dtor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
     if php_zend_type_core::ptr_is_present((*mbstring_globals_0).http_input_list.is_null()) {
         free((*mbstring_globals_0).http_input_list as *mut ::core::ffi::c_void);
     }
@@ -3324,7 +3324,7 @@ unsafe extern "C" fn zm_globals_dtor_mbstring(mut mbstring_globals_0: *mut zend_
     }
     php_mb_regex_globals_free((*mbstring_globals_0).mb_regex_globals as *mut zend_mb_regex_globals);
 }
-pub unsafe extern "C" fn zm_startup_mbstring(
+pub unsafe fn zm_startup_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3386,7 +3386,7 @@ pub unsafe extern "C" fn zm_startup_mbstring(
     init_convert_utf16();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_mbstring(
+pub unsafe fn zm_shutdown_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3396,7 +3396,7 @@ pub unsafe extern "C" fn zm_shutdown_mbstring(
     php_internal_encoding_changed = None;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_mbstring(
+pub unsafe fn zm_activate_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3412,7 +3412,7 @@ pub unsafe extern "C" fn zm_activate_mbstring(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_mbstring(
+pub unsafe fn zm_deactivate_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3443,7 +3443,7 @@ pub unsafe extern "C" fn zm_deactivate_mbstring(
     zm_deactivate_mb_regex(type_0, module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_mbstring(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_mbstring(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

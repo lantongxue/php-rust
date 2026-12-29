@@ -2601,7 +2601,7 @@ static mut default_doc_props: libxml_doc_props = _libxml_doc_props {
 pub static mut dom_globals: zend_dom_globals = _zend_dom_globals {
     suppress_warnings: false,
 };
-pub unsafe extern "C" fn zm_globals_ctor_dom(mut dom_globals_0: *mut zend_dom_globals) {
+pub unsafe fn zm_globals_ctor_dom(mut dom_globals_0: *mut zend_dom_globals) {
     (*dom_globals_0).suppress_warnings = false_0 != 0;
 }
 pub unsafe fn dom_get_doc_props(
@@ -3612,8 +3612,8 @@ pub static mut dom_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const dom_globals as *mut zend_dom_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_dom_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_dom_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_dom,
@@ -3628,7 +3628,7 @@ pub static mut dom_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_startup_dom(
+pub unsafe fn zm_startup_dom(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -7848,7 +7848,7 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_dom(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_dom(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -7892,7 +7892,7 @@ pub unsafe extern "C" fn zm_info_dom(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zm_shutdown_dom(
+pub unsafe fn zm_shutdown_dom(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

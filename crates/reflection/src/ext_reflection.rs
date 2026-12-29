@@ -20654,7 +20654,7 @@ pub unsafe fn zim_ReflectionConstant___toString(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zm_startup_reflection(
+pub unsafe fn zm_startup_reflection(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -20832,7 +20832,7 @@ pub unsafe extern "C" fn zm_startup_reflection(
     reflection_globals.key_initialized = false;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_reflection(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_reflection(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

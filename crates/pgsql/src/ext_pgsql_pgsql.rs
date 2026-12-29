@@ -1792,8 +1792,8 @@ pub static mut pgsql_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const pgsql_globals as *mut zend_pgsql_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_pgsql_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_pgsql_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_pgsql
@@ -2351,7 +2351,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 7] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 7];
-pub unsafe extern "C" fn zm_globals_ctor_pgsql(
+pub unsafe fn zm_globals_ctor_pgsql(
     mut pgsql_globals_0: *mut zend_pgsql_globals,
 ) {
     let mut i: size_t = 0 as size_t;
@@ -2508,7 +2508,7 @@ unsafe fn php_libpq_version(
         );
     };
 }
-pub unsafe extern "C" fn zm_startup_pgsql(
+pub unsafe fn zm_startup_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2615,7 +2615,7 @@ pub unsafe extern "C" fn zm_startup_pgsql(
     register_pgsql_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_pgsql(
+pub unsafe fn zm_shutdown_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2628,7 +2628,7 @@ pub unsafe extern "C" fn zm_shutdown_pgsql(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_pgsql(
+pub unsafe fn zm_activate_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2648,7 +2648,7 @@ pub unsafe extern "C" fn zm_activate_pgsql(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_pgsql(
+pub unsafe fn zm_deactivate_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2672,7 +2672,7 @@ pub unsafe extern "C" fn zm_deactivate_pgsql(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_pgsql(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_pgsql(mut zend_module: *mut zend_module_entry) {
     let mut buf: [::core::ffi::c_char; 256] = [0; 256];
     php_info_print_table_start();
     php_info_print_table_row(

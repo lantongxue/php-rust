@@ -7711,7 +7711,7 @@ unsafe fn register_classes() {
         ZEND_ACC_PUBLIC,
     );
 }
-pub unsafe extern "C" fn zm_startup_event(
+pub unsafe fn zm_startup_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -9082,7 +9082,7 @@ pub unsafe extern "C" fn zm_startup_event(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_event(
+pub unsafe fn zm_shutdown_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -9096,19 +9096,19 @@ pub unsafe extern "C" fn zm_shutdown_event(
     zend_hash_destroy(&raw mut classes);
     return SUCCESS;
 }
-pub extern "C" fn zm_activate_event(
+pub fn zm_activate_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return SUCCESS;
 }
-pub extern "C" fn zm_deactivate_event(
+pub fn zm_deactivate_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_event(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_event(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_header(
         2 as ::core::ffi::c_int,

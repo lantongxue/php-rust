@@ -1288,7 +1288,7 @@ pub fn php_igbinary_init_globals(
     (*igbinary_globals_0).compact_strings = 1 as ::core::ffi::c_int != 0;
     (*igbinary_globals_0).unserialize_max_depth = 4096 as zend_long;
 }
-pub unsafe extern "C" fn zm_startup_igbinary(
+pub unsafe fn zm_startup_igbinary(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1322,14 +1322,14 @@ pub unsafe extern "C" fn zm_startup_igbinary(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_igbinary(
+pub unsafe fn zm_shutdown_igbinary(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_igbinary(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_igbinary(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

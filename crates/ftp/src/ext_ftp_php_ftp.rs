@@ -1057,7 +1057,7 @@ unsafe extern "C" fn ftp_object_destroy(mut zobj: *mut zend_object) {
     }
     zend_object_std_dtor(zobj);
 }
-pub unsafe extern "C" fn zm_startup_ftp(
+pub unsafe fn zm_startup_ftp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1083,7 +1083,7 @@ pub unsafe extern "C" fn zm_startup_ftp(
     register_ftp_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_ftp(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_ftp(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

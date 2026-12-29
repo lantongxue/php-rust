@@ -878,7 +878,7 @@ unsafe fn forget_persistent_resource_id_numbers(
     (*stream).ctx = ::core::ptr::null_mut::<zend_resource>();
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zm_post_zend_deactivate_streams() -> zend_result {
+pub unsafe fn zm_post_zend_deactivate_streams() -> zend_result {
     let mut el: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = &raw mut executor_globals.persistent_list;
     let mut _count: uint32_t = (*__ht).nNumUsed;

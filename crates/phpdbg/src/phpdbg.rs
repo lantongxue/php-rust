@@ -1449,7 +1449,7 @@ unsafe fn php_phpdbg_globals_ctor(mut pg: *mut zend_phpdbg_globals) {
     (*pg).watch_userfaultfd = 0 as ::core::ffi::c_int;
     (*pg).watch_userfault_thread = 0 as pthread_t;
 }
-unsafe extern "C" fn zm_startup_phpdbg(
+unsafe fn zm_startup_phpdbg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1555,7 +1555,7 @@ unsafe extern "C" fn zm_startup_phpdbg(
     register_phpdbg_symbols(module_number);
     return SUCCESS;
 }
-unsafe extern "C" fn zm_shutdown_phpdbg(
+unsafe fn zm_shutdown_phpdbg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1596,7 +1596,7 @@ unsafe extern "C" fn zm_shutdown_phpdbg(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn zm_activate_phpdbg(
+unsafe fn zm_activate_phpdbg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1627,7 +1627,7 @@ unsafe extern "C" fn zm_activate_phpdbg(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn zm_deactivate_phpdbg(
+unsafe fn zm_deactivate_phpdbg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1637,7 +1637,7 @@ unsafe extern "C" fn zm_deactivate_phpdbg(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn zm_post_zend_deactivate_phpdbg() -> zend_result {
+unsafe fn zm_post_zend_deactivate_phpdbg() -> zend_result {
     phpdbg_release_watch_elements();
     return SUCCESS;
 }

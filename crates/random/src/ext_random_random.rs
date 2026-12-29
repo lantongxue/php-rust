@@ -2091,7 +2091,7 @@ pub unsafe extern "C" fn php_random_generate_fallback_seed_ex(
 pub unsafe extern "C" fn php_random_generate_fallback_seed() -> uint64_t {
     return php_random_generate_fallback_seed_ex(&raw mut random_globals.fallback_seed_state);
 }
-unsafe extern "C" fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals) {
+unsafe fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals) {
     (*random_globals_0).fallback_seed_state.initialized = false_0 != 0;
 }
 /// Per-request Random class registration (round 14):
@@ -2220,7 +2220,7 @@ pub unsafe extern "C" fn random_register_classes() {
     random_ce_Random_IntervalBoundary = register_class_Random_IntervalBoundary();
 }
 
-pub unsafe extern "C" fn zm_startup_random(
+pub unsafe fn zm_startup_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2232,14 +2232,14 @@ pub unsafe extern "C" fn zm_startup_random(
     // runs Once).
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_random(
+pub unsafe fn zm_shutdown_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_random_csprng_shutdown();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_random(
+pub unsafe fn zm_activate_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2277,8 +2277,8 @@ pub static mut random_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const random_globals as *mut zend_random_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_random_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_random_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_random,
         )),

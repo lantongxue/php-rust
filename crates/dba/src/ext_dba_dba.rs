@@ -1076,16 +1076,16 @@ pub static mut dba_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const dba_globals as *mut zend_dba_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_dba_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_dba_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_dba,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_dba_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_dba_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_dba,
@@ -1889,7 +1889,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 2] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 2];
-pub unsafe extern "C" fn zm_globals_ctor_dba(mut dba_globals_0: *mut zend_dba_globals) {
+pub unsafe fn zm_globals_ctor_dba(mut dba_globals_0: *mut zend_dba_globals) {
     (*dba_globals_0).default_handler = b"\0" as *const u8 as *const ::core::ffi::c_char;
     (*dba_globals_0).default_hptr = ::core::ptr::null::<dba_handler>();
     _zend_hash_init(
@@ -1899,10 +1899,10 @@ pub unsafe extern "C" fn zm_globals_ctor_dba(mut dba_globals_0: *mut zend_dba_gl
         true,
     );
 }
-unsafe extern "C" fn zm_globals_dtor_dba(mut dba_globals_0: *mut zend_dba_globals) {
+unsafe fn zm_globals_dtor_dba(mut dba_globals_0: *mut zend_dba_globals) {
     zend_hash_destroy(&raw mut (*dba_globals_0).connections);
 }
-pub unsafe extern "C" fn zm_startup_dba(
+pub unsafe fn zm_startup_dba(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1962,14 +1962,14 @@ pub unsafe extern "C" fn zm_startup_dba(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_dba(
+pub unsafe fn zm_shutdown_dba(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
     let mut handlers: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,

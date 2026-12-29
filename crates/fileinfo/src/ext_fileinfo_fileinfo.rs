@@ -708,7 +708,7 @@ pub unsafe extern "C" fn finfo_objects_new(
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
 }
-pub unsafe extern "C" fn zm_startup_finfo(
+pub unsafe fn zm_startup_finfo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -765,7 +765,7 @@ pub static mut fileinfo_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_info_fileinfo(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_fileinfo(mut zend_module: *mut zend_module_entry) {
     let mut magic_ver: [::core::ffi::c_char; 15] = [0; 15];
     let mut raw_version: ::core::ffi::c_int = magic_version();
     ap_php_snprintf(

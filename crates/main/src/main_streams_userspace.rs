@@ -647,7 +647,7 @@ unsafe extern "C" fn stream_wrapper_dtor(mut rsrc: *mut zend_resource) {
     _efree((*uwrap).protoname as *mut ::core::ffi::c_void);
     _efree(uwrap as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zm_startup_user_streams(
+pub unsafe fn zm_startup_user_streams(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

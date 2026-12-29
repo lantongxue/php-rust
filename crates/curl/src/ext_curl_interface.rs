@@ -2251,8 +2251,8 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const curl_globals as *mut zend_curl_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_curl_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_curl_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_curl
@@ -2260,8 +2260,8 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_curl_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_curl_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_curl
@@ -2276,7 +2276,7 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_globals_ctor_curl(
+pub unsafe fn zm_globals_ctor_curl(
     mut curl_globals_0: *mut zend_curl_globals,
 ) {
     _zend_hash_init(
@@ -2286,7 +2286,7 @@ pub unsafe extern "C" fn zm_globals_ctor_curl(
         true,
     );
 }
-pub unsafe extern "C" fn zm_globals_dtor_curl(
+pub unsafe fn zm_globals_dtor_curl(
     mut curl_globals_0: *mut zend_curl_globals,
 ) {
     zend_hash_destroy(&raw mut (*curl_globals_0).persistent_curlsh);
@@ -2339,7 +2339,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 2] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 2];
-pub unsafe extern "C" fn zm_info_curl(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_curl(mut zend_module: *mut zend_module_entry) {
     let mut d: *mut curl_version_info_data = ::core::ptr::null_mut::<
         curl_version_info_data,
     >();
@@ -2579,7 +2579,7 @@ pub unsafe extern "C" fn zm_info_curl(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn zm_startup_curl(
+pub unsafe fn zm_startup_curl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2782,7 +2782,7 @@ pub unsafe extern "C" fn curl_cast_object(
     }
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
 }
-pub unsafe extern "C" fn zm_shutdown_curl(
+pub unsafe fn zm_shutdown_curl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

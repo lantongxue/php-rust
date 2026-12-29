@@ -958,7 +958,7 @@ pub unsafe extern "C" fn php_mb_regex_globals_free(mut pglobals: *mut zend_mb_re
         _efree(pglobals as *mut ::core::ffi::c_void);
     };
 }
-pub unsafe extern "C" fn zm_startup_mb_regex(
+pub unsafe fn zm_startup_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -981,7 +981,7 @@ pub unsafe fn zm_shutdown_mb_regex(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zm_activate_mb_regex(
+pub unsafe fn zm_activate_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -997,7 +997,7 @@ pub unsafe extern "C" fn zm_activate_mb_regex(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zm_deactivate_mb_regex(
+pub unsafe fn zm_deactivate_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1025,7 +1025,7 @@ pub unsafe extern "C" fn zm_deactivate_mb_regex(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zm_info_mb_regex(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_mb_regex(mut zend_module: *mut zend_module_entry) {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
     php_info_print_table_row(

@@ -1164,8 +1164,8 @@ pub static mut pcntl_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const pcntl_globals as *mut zend_pcntl_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_pcntl_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_pcntl_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_pcntl
@@ -1182,7 +1182,7 @@ pub static mut pcntl_module_entry: zend_module_entry = unsafe {
     }
 };
 static mut orig_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> = None;
-pub unsafe extern "C" fn zm_globals_ctor_pcntl(
+pub unsafe fn zm_globals_ctor_pcntl(
     mut pcntl_globals_0: *mut zend_pcntl_globals,
 ) {
     memset(
@@ -1191,7 +1191,7 @@ pub unsafe extern "C" fn zm_globals_ctor_pcntl(
         ::core::mem::size_of::<zend_pcntl_globals>() as size_t,
     );
 }
-pub unsafe extern "C" fn zm_activate_pcntl(
+pub unsafe fn zm_activate_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1220,7 +1220,7 @@ pub unsafe extern "C" fn zm_activate_pcntl(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_startup_pcntl(
+pub unsafe fn zm_startup_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1241,7 +1241,7 @@ pub unsafe extern "C" fn zm_startup_pcntl(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_pcntl(
+pub unsafe fn zm_deactivate_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1321,7 +1321,7 @@ pub unsafe extern "C" fn zm_deactivate_pcntl(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_pcntl(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_pcntl(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

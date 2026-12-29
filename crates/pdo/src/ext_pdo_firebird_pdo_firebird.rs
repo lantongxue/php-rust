@@ -693,7 +693,7 @@ pub static mut pdo_firebird_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_startup_pdo_firebird(
+pub unsafe fn zm_startup_pdo_firebird(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -739,14 +739,14 @@ pub unsafe extern "C" fn zm_startup_pdo_firebird(
         PdoFirebird_ce,
     );
 }
-pub unsafe extern "C" fn zm_shutdown_pdo_firebird(
+pub unsafe fn zm_shutdown_pdo_firebird(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_pdo_unregister_driver(&raw const pdo_firebird_driver);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_pdo_firebird(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_pdo_firebird(mut zend_module: *mut zend_module_entry) {
     let mut version: [::core::ffi::c_char; 64] = [0; 64];
     let mut api_version: [::core::ffi::c_char; 8] = [0; 8];
     isc_get_client_version(&raw mut version as *mut ISC_SCHAR);

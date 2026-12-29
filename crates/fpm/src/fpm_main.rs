@@ -5273,7 +5273,7 @@ unsafe fn php_cgi_globals_ctor(
     (*php_cgi_globals_0).error_header = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*php_cgi_globals_0).fpm_config = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn zm_startup_cgi(
+unsafe fn zm_startup_cgi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -5285,7 +5285,7 @@ unsafe extern "C" fn zm_startup_cgi(
     );
     return SUCCESS;
 }
-unsafe extern "C" fn zm_shutdown_cgi(
+unsafe fn zm_shutdown_cgi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -5293,7 +5293,7 @@ unsafe extern "C" fn zm_shutdown_cgi(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-unsafe extern "C" fn zm_info_cgi(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_cgi(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

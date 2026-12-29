@@ -1603,8 +1603,8 @@ pub static mut odbc_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const odbc_globals as *mut zend_odbc_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_odbc_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_odbc_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_odbc
@@ -1612,8 +1612,8 @@ pub static mut odbc_module_entry: zend_module_entry = unsafe {
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_odbc_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_odbc_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_odbc
@@ -1815,7 +1815,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 8] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 8];
-pub unsafe extern "C" fn zm_globals_ctor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
+pub unsafe fn zm_globals_ctor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
     (*odbc_globals_0).num_persistent = 0 as zend_long;
     _zend_hash_init(
         &raw mut (*odbc_globals_0).connections,
@@ -1824,10 +1824,10 @@ pub unsafe extern "C" fn zm_globals_ctor_odbc(mut odbc_globals_0: *mut zend_odbc
         true,
     );
 }
-unsafe extern "C" fn zm_globals_dtor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
+unsafe fn zm_globals_dtor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
     zend_hash_destroy(&raw mut (*odbc_globals_0).connections);
 }
-pub unsafe extern "C" fn zm_startup_odbc(
+pub unsafe fn zm_startup_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1917,7 +1917,7 @@ pub unsafe extern "C" fn zm_startup_odbc(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_odbc(
+pub unsafe fn zm_activate_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1936,20 +1936,20 @@ pub unsafe extern "C" fn zm_activate_odbc(
     );
     return SUCCESS;
 }
-pub extern "C" fn zm_deactivate_odbc(
+pub fn zm_deactivate_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_odbc(
+pub unsafe fn zm_shutdown_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
     php_info_print_table_row(

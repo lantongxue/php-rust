@@ -2222,8 +2222,8 @@ pub static mut libxml_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const libxml_globals as *mut zend_libxml_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_libxml_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_libxml_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_libxml
@@ -2679,7 +2679,7 @@ pub unsafe fn php_libxml_node_free_list(mut node: xmlNodePtr) {
         }
     }
 }
-pub unsafe extern "C" fn zm_globals_ctor_libxml(
+pub unsafe fn zm_globals_ctor_libxml(
     mut libxml_globals_0: *mut zend_libxml_globals,
 ) {
     (*libxml_globals_0).stream_context.u1.type_info = IS_UNDEF as uint32_t;
@@ -3575,7 +3575,7 @@ pub unsafe fn php_libxml_switch_context(
         (*_z1_0).u1.type_info = _t_0;
     }
 }
-pub unsafe extern "C" fn zm_startup_libxml(
+pub unsafe fn zm_startup_libxml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3625,7 +3625,7 @@ pub unsafe extern "C" fn zm_startup_libxml(
     php_libxml_register_image_svg_handler();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_libxml(
+pub unsafe fn zm_activate_libxml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3653,7 +3653,7 @@ pub unsafe extern "C" fn zm_activate_libxml(
     libxml_globals.entity_loader_disabled = false_0 != 0;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_libxml(
+pub unsafe fn zm_deactivate_libxml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3662,7 +3662,7 @@ pub unsafe extern "C" fn zm_deactivate_libxml(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_libxml(
+pub unsafe fn zm_shutdown_libxml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3674,7 +3674,7 @@ pub unsafe extern "C" fn zm_shutdown_libxml(
     php_libxml_shutdown();
     return php_libxml_unregister_image_svg_handler();
 }
-pub unsafe extern "C" fn php_libxml_post_deactivate() -> zend_result {
+pub unsafe fn php_libxml_post_deactivate() -> zend_result {
     if php_libxml_per_request_initialization {
         xmlSetGenericErrorFunc(NULL_1, None);
         xmlParserInputBufferCreateFilenameDefault(None);
@@ -3691,7 +3691,7 @@ pub unsafe extern "C" fn php_libxml_post_deactivate() -> zend_result {
     xmlResetLastError();
     return SUCCESS;
 }
-unsafe extern "C" fn zm_info_libxml(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_libxml(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

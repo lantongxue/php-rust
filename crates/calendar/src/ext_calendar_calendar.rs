@@ -477,14 +477,14 @@ pub static mut calendar_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_startup_calendar(
+pub unsafe fn zm_startup_calendar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     register_calendar_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_calendar(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_calendar(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

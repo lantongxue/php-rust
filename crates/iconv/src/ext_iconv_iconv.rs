@@ -839,8 +839,8 @@ pub static mut iconv_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const iconv_globals as *mut zend_iconv_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_iconv_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_iconv_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_iconv
@@ -856,7 +856,7 @@ pub static mut iconv_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_globals_ctor_iconv(
+pub unsafe fn zm_globals_ctor_iconv(
     mut iconv_globals_0: *mut zend_iconv_globals,
 ) {
     (*iconv_globals_0).input_encoding = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -945,7 +945,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 4] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 4];
-pub unsafe extern "C" fn zm_startup_miconv(
+pub unsafe fn zm_startup_miconv(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -989,7 +989,7 @@ pub unsafe extern "C" fn zm_startup_miconv(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_miconv(
+pub unsafe fn zm_shutdown_miconv(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -997,7 +997,7 @@ pub unsafe extern "C" fn zm_shutdown_miconv(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_miconv(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_miconv(mut zend_module: *mut zend_module_entry) {
     let mut iconv_impl: *const zval = ::core::ptr::null::<zval>();
     let mut iconv_ver: *const zval = ::core::ptr::null::<zval>();
     iconv_impl = zend_get_constant_str(

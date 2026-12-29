@@ -1408,7 +1408,7 @@ unsafe fn php_pcre_shutdown_pcre2() {
     }
     pcre2_init_ok = 0 as uint8_t;
 }
-pub unsafe extern "C" fn zm_globals_ctor_pcre(mut pcre_globals_0: *mut zend_pcre_globals) {
+pub unsafe fn zm_globals_ctor_pcre(mut pcre_globals_0: *mut zend_pcre_globals) {
     _zend_hash_init(
         &raw mut (*pcre_globals_0).pcre_cache,
         0 as uint32_t,
@@ -1429,7 +1429,7 @@ pub unsafe extern "C" fn zm_globals_ctor_pcre(mut pcre_globals_0: *mut zend_pcre
         true,
     );
 }
-unsafe extern "C" fn zm_globals_dtor_pcre(mut pcre_globals_0: *mut zend_pcre_globals) {
+unsafe fn zm_globals_dtor_pcre(mut pcre_globals_0: *mut zend_pcre_globals) {
     zend_hash_destroy(&raw mut (*pcre_globals_0).pcre_cache);
     php_pcre_shutdown_pcre2();
     zend_hash_destroy(&raw mut char_tables);
@@ -1501,7 +1501,7 @@ unsafe fn _pcre2_config_str(mut what: uint32_t) -> *mut ::core::ffi::c_char {
     }
     return ret;
 }
-unsafe extern "C" fn zm_info_pcre(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_pcre(mut zend_module: *mut zend_module_entry) {
     let mut flag: uint32_t = 0 as uint32_t;
     let mut jit_target: *mut ::core::ffi::c_char =
         _pcre2_config_str(PCRE2_CONFIG_JITTARGET as uint32_t);
@@ -1559,7 +1559,7 @@ unsafe extern "C" fn zm_info_pcre(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn zm_startup_pcre(
+pub unsafe fn zm_startup_pcre(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1581,7 +1581,7 @@ pub unsafe extern "C" fn zm_startup_pcre(
     // table is rebuilt per request, but zm_startup_pcre runs Once).
     return SUCCESS;
 }
-unsafe extern "C" fn zm_shutdown_pcre(
+unsafe fn zm_shutdown_pcre(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1589,7 +1589,7 @@ unsafe extern "C" fn zm_shutdown_pcre(
     free(php_pcre_version as *mut ::core::ffi::c_void);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_pcre(
+pub unsafe fn zm_activate_pcre(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1617,7 +1617,7 @@ pub unsafe extern "C" fn zm_activate_pcre(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_pcre(
+pub unsafe fn zm_deactivate_pcre(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -7330,14 +7330,14 @@ pub static mut pcre_module_entry: zend_module_entry = unsafe {
         globals_size: ::core::mem::size_of::<zend_pcre_globals>() as size_t,
         globals_ptr: &raw const pcre_globals as *mut zend_pcre_globals as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_pcre_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_pcre_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_pcre,
         )),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_pcre_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_pcre_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_dtor_pcre,
         )),

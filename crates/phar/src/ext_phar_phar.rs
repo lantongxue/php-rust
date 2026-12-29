@@ -7576,7 +7576,7 @@ pub unsafe extern "C" fn phar_compile_file(
 unsafe extern "C" fn mime_type_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
 }
-pub unsafe extern "C" fn zm_globals_ctor_phar(
+pub unsafe fn zm_globals_ctor_phar(
     mut phar_globals_0: *mut zend_phar_globals,
 ) {
     let mut mime: phar_mime_type = _phar_mime_type {
@@ -8121,12 +8121,12 @@ pub unsafe extern "C" fn zm_globals_ctor_phar(
     );
     phar_restore_orig_functions();
 }
-pub unsafe extern "C" fn zm_globals_dtor_phar(
+pub unsafe fn zm_globals_dtor_phar(
     mut phar_globals_0: *mut zend_phar_globals,
 ) {
     zend_hash_destroy(&raw mut (*phar_globals_0).mime_types);
 }
-pub unsafe extern "C" fn zm_startup_phar(
+pub unsafe fn zm_startup_phar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -8179,7 +8179,7 @@ pub unsafe extern "C" fn zm_startup_phar(
         &raw const php_stream_phar_wrapper as *const _,
     );
 }
-pub unsafe extern "C" fn zm_shutdown_phar(
+pub unsafe fn zm_shutdown_phar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -8284,7 +8284,7 @@ pub unsafe extern "C" fn phar_request_initialize() {
         phar_globals.cwd_init = false;
     }
 }
-pub unsafe extern "C" fn zm_deactivate_phar(
+pub unsafe fn zm_deactivate_phar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -8337,7 +8337,7 @@ pub unsafe extern "C" fn zm_deactivate_phar(
     phar_globals.request_done = true;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_phar(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_phar(mut zend_module: *mut zend_module_entry) {
     phar_request_initialize();
     php_info_print_table_start();
     php_info_print_table_row(
@@ -8504,8 +8504,8 @@ pub static mut phar_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const phar_globals as *mut zend_phar_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_phar_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_phar_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_phar
@@ -8513,8 +8513,8 @@ pub static mut phar_module_entry: zend_module_entry = unsafe {
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_phar_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_phar_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_phar

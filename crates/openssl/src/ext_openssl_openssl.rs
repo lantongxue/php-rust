@@ -2155,8 +2155,8 @@ pub static mut openssl_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const openssl_globals as *mut zend_openssl_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_openssl_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_openssl_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_openssl
@@ -2164,8 +2164,8 @@ pub static mut openssl_module_entry: zend_module_entry = unsafe {
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_openssl_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_openssl_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_openssl
@@ -2444,7 +2444,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 4] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 4];
-pub unsafe extern "C" fn zm_startup_openssl(
+pub unsafe fn zm_startup_openssl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2609,14 +2609,14 @@ pub unsafe extern "C" fn zm_startup_openssl(
     // registers the openssl ini table Once (round-20 pattern).
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_globals_ctor_openssl(
+pub unsafe fn zm_globals_ctor_openssl(
     mut openssl_globals_0: *mut zend_openssl_globals,
 ) {
     (*openssl_globals_0).errors = ::core::ptr::null_mut::<php_openssl_errors>();
     (*openssl_globals_0).errors_mark = ::core::ptr::null_mut::<php_openssl_errors>();
     php_openssl_backend_init_libctx(&raw mut (*openssl_globals_0).ctx);
 }
-pub unsafe extern "C" fn zm_globals_dtor_openssl(
+pub unsafe fn zm_globals_dtor_openssl(
     mut openssl_globals_0: *mut zend_openssl_globals,
 ) {
     if php_zend_type_core::ptr_is_present((*openssl_globals_0).errors.is_null()) {
@@ -2635,7 +2635,7 @@ pub unsafe extern "C" fn zm_globals_dtor_openssl(
     }
     php_openssl_backend_destroy_libctx(&raw mut (*openssl_globals_0).ctx);
 }
-pub unsafe extern "C" fn zm_info_openssl(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_openssl(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -2660,7 +2660,7 @@ pub unsafe extern "C" fn zm_info_openssl(mut zend_module: *mut zend_module_entry
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn zm_shutdown_openssl(
+pub unsafe fn zm_shutdown_openssl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

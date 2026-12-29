@@ -980,7 +980,7 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
     | PHP_STREAM_FREE_RELEASE_STREAM;
 pub const MAX_IFD_NESTING_LEVEL: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const MAX_IFD_TAGS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1130,7 +1130,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 7] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 7];
-pub unsafe extern "C" fn zm_globals_ctor_exif(mut exif_globals_0: *mut zend_exif_globals) {
+pub unsafe fn zm_globals_ctor_exif(mut exif_globals_0: *mut zend_exif_globals) {
     (*exif_globals_0).encode_unicode = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*exif_globals_0).decode_unicode_be = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*exif_globals_0).decode_unicode_le = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1139,7 +1139,7 @@ pub unsafe extern "C" fn zm_globals_ctor_exif(mut exif_globals_0: *mut zend_exif
     (*exif_globals_0).decode_jis_le = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*exif_globals_0).tag_table_cache = ::core::ptr::null_mut::<HashTable>();
 }
-pub unsafe extern "C" fn zm_startup_exif(
+pub unsafe fn zm_startup_exif(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1163,7 +1163,7 @@ pub unsafe extern "C" fn zm_startup_exif(
     register_exif_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_exif(
+pub unsafe fn zm_shutdown_exif(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1223,8 +1223,8 @@ pub static mut exif_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const exif_globals as *mut zend_exif_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_exif_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_exif_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_exif

@@ -1195,7 +1195,7 @@ pub unsafe fn php_pdo_parse_data_source(
     }
     return n_matches;
 }
-pub unsafe extern "C" fn zm_startup_pdo(
+pub unsafe fn zm_startup_pdo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1223,7 +1223,7 @@ pub unsafe extern "C" fn zm_startup_pdo(
     pdo_stmt_init();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_pdo(
+pub unsafe fn zm_shutdown_pdo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1232,7 +1232,7 @@ pub unsafe extern "C" fn zm_shutdown_pdo(
     pdo_sqlstate_fini_error_table();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_pdo(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_pdo(mut zend_module: *mut zend_module_entry) {
     let mut drivers: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut ldrivers: *mut ::core::ffi::c_char =
         _estrdup(b"\0" as *const u8 as *const ::core::ffi::c_char);

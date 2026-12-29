@@ -3557,8 +3557,8 @@ pub static mut bcmath_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const bcmath_globals as *mut zend_bcmath_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_bcmath_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_bcmath_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_bcmath
@@ -3566,8 +3566,8 @@ pub static mut bcmath_module_entry: zend_module_entry = unsafe {
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_bcmath_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_bcmath_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_bcmath
@@ -3613,7 +3613,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 2] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 2];
-pub unsafe extern "C" fn zm_globals_ctor_bcmath(
+pub unsafe fn zm_globals_ctor_bcmath(
     mut bcmath_globals_0: *mut zend_bcmath_globals,
 ) {
     (*bcmath_globals_0).bc_precision = 0 as ::core::ffi::c_int;
@@ -3621,7 +3621,7 @@ pub unsafe extern "C" fn zm_globals_ctor_bcmath(
     (*bcmath_globals_0).arena_offset = 0 as size_t;
     bc_init_numbers();
 }
-unsafe extern "C" fn zm_globals_dtor_bcmath(
+unsafe fn zm_globals_dtor_bcmath(
     mut bcmath_globals_0: *mut zend_bcmath_globals,
 ) {
     bc_force_free_number(&raw mut (*bcmath_globals_0)._zero_);
@@ -3630,7 +3630,7 @@ unsafe extern "C" fn zm_globals_dtor_bcmath(
     (*bcmath_globals_0).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*bcmath_globals_0).arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zm_startup_bcmath(
+pub unsafe fn zm_startup_bcmath(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3655,14 +3655,14 @@ pub unsafe extern "C" fn zm_startup_bcmath(
     bcmath_number_register_class();
     return SUCCESS;
 }
-unsafe extern "C" fn zm_shutdown_bcmath(
+unsafe fn zm_shutdown_bcmath(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-unsafe extern "C" fn zm_info_bcmath(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_bcmath(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

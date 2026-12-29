@@ -1917,7 +1917,7 @@ unsafe fn accel_is_readable(
         orig_is_readable.expect("non-null function pointer")(execute_data, return_value);
     };
 }
-unsafe extern "C" fn zm_startup_zend_accelerator(
+unsafe fn zm_startup_zend_accelerator(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2012,7 +2012,7 @@ pub unsafe fn zend_accel_override_file_functions() {
         }
     }
 }
-unsafe extern "C" fn zm_shutdown_zend_accelerator(
+unsafe fn zm_shutdown_zend_accelerator(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2020,7 +2020,7 @@ unsafe extern "C" fn zm_shutdown_zend_accelerator(
     accel_shutdown();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     if php_zend_type_core::value_is_nonzero(accel_globals.accelerator_enabled as ::core::ffi::c_int)
         || php_zend_type_core::value_is_nonzero(file_cache_only as ::core::ffi::c_int)

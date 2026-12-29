@@ -5016,7 +5016,7 @@ unsafe fn accel_reset_pcre_cache() {
         _p = _p.offset(1);
     }
 }
-pub unsafe extern "C" fn zm_activate_zend_accelerator(
+pub unsafe fn zm_activate_zend_accelerator(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -5200,7 +5200,7 @@ pub unsafe extern "C" fn zm_activate_zend_accelerator(
 pub unsafe extern "C" fn accel_deactivate() {
     zend_jit_deactivate();
 }
-pub unsafe extern "C" fn accel_post_deactivate() -> zend_result {
+pub unsafe fn accel_post_deactivate() -> zend_result {
     if php_zend_type_core::ptr_is_present(accel_globals.cwd.is_null()) {
         zend_string_release_ex(
             accel_globals.cwd as *mut zend_string,

@@ -35,6 +35,10 @@ pub type ExternFn1<A, R> = unsafe extern "C" fn(A) -> R;
 pub type ExternFn2<A, B, R> = unsafe extern "C" fn(A, B) -> R;
 pub type ExternFn3<A, B, C, R> = unsafe extern "C" fn(A, B, C) -> R;
 pub type ExternFn4<A, B, C, D, R> = unsafe extern "C" fn(A, B, C, D) -> R;
+/// Rust-ABI optional fn pointer (round 152: internal tables only).
+pub type OptRustFn0<R> = Option<unsafe fn() -> R>;
+pub type OptRustFn1<A, R> = Option<unsafe fn(A) -> R>;
+pub type OptRustFn2<A, B, R> = Option<unsafe fn(A, B) -> R>;
 
 /// zval u2 union (zend_types.h).
 #[derive(Copy, Clone)]
@@ -652,17 +656,17 @@ pub struct ZendModuleEntry<IniEntry, ModuleDep, FunctionEntry, Result> {
     pub deps: *const ModuleDep,
     pub name: *const core::ffi::c_char,
     pub functions: *const FunctionEntry,
-    pub module_startup_func: OptExternFn2<core::ffi::c_int, core::ffi::c_int, Result>,
-    pub module_shutdown_func: OptExternFn2<core::ffi::c_int, core::ffi::c_int, Result>,
-    pub request_startup_func: OptExternFn2<core::ffi::c_int, core::ffi::c_int, Result>,
-    pub request_shutdown_func: OptExternFn2<core::ffi::c_int, core::ffi::c_int, Result>,
-    pub info_func: OptExternFn1<*mut Self, ()>,
+    pub module_startup_func: OptRustFn2<core::ffi::c_int, core::ffi::c_int, Result>,
+    pub module_shutdown_func: OptRustFn2<core::ffi::c_int, core::ffi::c_int, Result>,
+    pub request_startup_func: OptRustFn2<core::ffi::c_int, core::ffi::c_int, Result>,
+    pub request_shutdown_func: OptRustFn2<core::ffi::c_int, core::ffi::c_int, Result>,
+    pub info_func: OptRustFn1<*mut Self, ()>,
     pub version: *const core::ffi::c_char,
     pub globals_size: usize,
     pub globals_ptr: *mut core::ffi::c_void,
-    pub globals_ctor: OptExternFn1<*mut core::ffi::c_void, ()>,
-    pub globals_dtor: OptExternFn1<*mut core::ffi::c_void, ()>,
-    pub post_deactivate_func: OptExternFn0<Result>,
+    pub globals_ctor: OptRustFn1<*mut core::ffi::c_void, ()>,
+    pub globals_dtor: OptRustFn1<*mut core::ffi::c_void, ()>,
+    pub post_deactivate_func: OptRustFn0<Result>,
     pub module_started: core::ffi::c_int,
     pub type_0: core::ffi::c_uchar,
     pub handle: *mut core::ffi::c_void,

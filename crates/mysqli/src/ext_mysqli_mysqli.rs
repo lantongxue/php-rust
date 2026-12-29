@@ -2401,7 +2401,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 12] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 12];
-pub unsafe extern "C" fn zm_globals_ctor_mysqli(mut mysqli_globals_0: *mut zend_mysqli_globals) {
+pub unsafe fn zm_globals_ctor_mysqli(mut mysqli_globals_0: *mut zend_mysqli_globals) {
     (*mysqli_globals_0).num_links = 0 as zend_long;
     (*mysqli_globals_0).max_links = -(1 as ::core::ffi::c_int) as zend_long;
     (*mysqli_globals_0).num_active_persistent = 0 as zend_long;
@@ -2418,7 +2418,7 @@ pub unsafe extern "C" fn zm_globals_ctor_mysqli(mut mysqli_globals_0: *mut zend_
     (*mysqli_globals_0).local_infile_directory = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*mysqli_globals_0).rollback_on_cached_plink = false_0 != 0;
 }
-pub unsafe extern "C" fn zm_startup_mysqli(
+pub unsafe fn zm_startup_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2708,7 +2708,7 @@ pub unsafe extern "C" fn zm_startup_mysqli(
     mysqlnd_reverse_api_register_api(&raw const mysqli_reverse_api as *const _);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_mysqli(
+pub unsafe fn zm_shutdown_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2721,7 +2721,7 @@ pub unsafe extern "C" fn zm_shutdown_mysqli(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_mysqli(
+pub unsafe fn zm_activate_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2730,7 +2730,7 @@ pub unsafe extern "C" fn zm_activate_mysqli(
     mysqli_globals.report_mode = (MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT) as zend_long;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_mysqli(
+pub unsafe fn zm_deactivate_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2739,7 +2739,7 @@ pub unsafe extern "C" fn zm_deactivate_mysqli(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_mysqli(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_mysqli(mut zend_module: *mut zend_module_entry) {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
     php_info_print_table_row(
@@ -2841,8 +2841,8 @@ pub static mut mysqli_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const mysqli_globals as *mut zend_mysqli_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_mysqli_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_mysqli_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(
             zm_globals_ctor_mysqli,
         )),

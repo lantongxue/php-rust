@@ -1003,8 +1003,8 @@ pub static mut intl_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const intl_globals as *mut zend_intl_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_intl_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_intl_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_intl
@@ -1020,14 +1020,14 @@ pub static mut intl_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_globals_ctor_intl(mut intl_globals_0: *mut zend_intl_globals) {
+pub unsafe fn zm_globals_ctor_intl(mut intl_globals_0: *mut zend_intl_globals) {
     memset(
         intl_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_intl_globals>() as size_t,
     );
 }
-pub unsafe extern "C" fn zm_startup_intl(
+pub unsafe fn zm_startup_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1075,7 +1075,7 @@ pub unsafe extern "C" fn zm_startup_intl(
     return SUCCESS;
 }
 pub const EXPLICIT_CLEANUP_ENV_VAR: [::core::ffi::c_char; 22] = { const __S: &[u8; 22] = b"INTL_EXPLICIT_CLEANUP\0"; let mut __a = [0 as ::core::ffi::c_char; 22]; let mut __i = 0usize; while __i < 22 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn zm_shutdown_intl(
+pub unsafe fn zm_shutdown_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1094,13 +1094,13 @@ pub unsafe extern "C" fn zm_shutdown_intl(
     }
     return SUCCESS;
 }
-pub extern "C" fn zm_activate_intl(
+pub fn zm_activate_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_intl(
+pub unsafe fn zm_deactivate_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1112,7 +1112,7 @@ pub unsafe extern "C" fn zm_deactivate_intl(
     intl_error_reset(::core::ptr::null_mut::<intl_error>());
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_intl(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_intl(mut zend_module: *mut zend_module_entry) {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let mut tzdata_ver: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,

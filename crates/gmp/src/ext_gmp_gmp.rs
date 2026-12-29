@@ -882,16 +882,16 @@ pub static mut gmp_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const gmp_globals as *mut zend_gmp_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_gmp_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_gmp_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_gmp,
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_gmp_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_gmp_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_gmp,
@@ -1697,7 +1697,7 @@ unsafe extern "C" fn gmp_unserialize(
     php_var_unserialize_destroy(unserialize_data);
     return retval as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zm_globals_ctor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
+pub unsafe fn zm_globals_ctor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
     (*gmp_globals_0).rand_initialized = false;
     __gmpz_init(
         &raw mut *(&raw mut (*gmp_globals_0).zpp_arg as *mut mpz_t)
@@ -1712,7 +1712,7 @@ pub unsafe extern "C" fn zm_globals_ctor_gmp(mut gmp_globals_0: *mut zend_gmp_gl
             .offset(2 as ::core::ffi::c_int as isize) as mpz_ptr,
     );
 }
-unsafe extern "C" fn zm_globals_dtor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
+unsafe fn zm_globals_dtor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
     __gmpz_clear(
         &raw mut *(&raw mut (*gmp_globals_0).zpp_arg as *mut mpz_t)
             .offset(0 as ::core::ffi::c_int as isize) as mpz_ptr,
@@ -1726,7 +1726,7 @@ unsafe extern "C" fn zm_globals_dtor_gmp(mut gmp_globals_0: *mut zend_gmp_global
             .offset(2 as ::core::ffi::c_int as isize) as mpz_ptr,
     );
 }
-pub unsafe extern "C" fn zm_startup_gmp(
+pub unsafe fn zm_startup_gmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1776,7 +1776,7 @@ pub unsafe extern "C" fn zm_startup_gmp(
     register_gmp_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_gmp(
+pub unsafe fn zm_deactivate_gmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1786,7 +1786,7 @@ pub unsafe extern "C" fn zm_deactivate_gmp(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_gmp(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_gmp(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

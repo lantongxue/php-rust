@@ -1757,7 +1757,7 @@ pub unsafe fn zim_Pdo_Sqlite_createCollation(
         ),
     );
 }
-pub unsafe extern "C" fn zm_startup_pdo_sqlite(
+pub unsafe fn zm_startup_pdo_sqlite(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1830,14 +1830,14 @@ pub unsafe extern "C" fn zm_startup_pdo_sqlite(
     }
     return php_pdo_register_driver_specific_ce(&raw const pdo_sqlite_driver, pdosqlite_ce);
 }
-pub unsafe extern "C" fn zm_shutdown_pdo_sqlite(
+pub unsafe fn zm_shutdown_pdo_sqlite(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_pdo_unregister_driver(&raw const pdo_sqlite_driver);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_pdo_sqlite(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_pdo_sqlite(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

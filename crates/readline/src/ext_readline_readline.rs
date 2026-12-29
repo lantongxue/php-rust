@@ -469,7 +469,7 @@ pub static mut readline_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_startup_readline(
+pub unsafe fn zm_startup_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -479,13 +479,13 @@ pub unsafe extern "C" fn zm_startup_readline(
     register_readline_symbols(module_number);
     return zm_startup_cli_readline(type_0, module_number);
 }
-pub unsafe extern "C" fn zm_shutdown_readline(
+pub unsafe fn zm_shutdown_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return zm_shutdown_cli_readline(type_0, module_number);
 }
-pub unsafe extern "C" fn zm_deactivate_readline(
+pub unsafe fn zm_deactivate_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -498,7 +498,7 @@ pub unsafe extern "C" fn zm_deactivate_readline(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_readline(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_readline(mut zend_module: *mut zend_module_entry) {
     zm_info_cli_readline(zend_module);
 }
 pub unsafe fn zif_readline(

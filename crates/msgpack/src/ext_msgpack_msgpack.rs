@@ -679,7 +679,7 @@ pub unsafe extern "C" fn msgpack_init_globals(
     (*msgpack_globals_0).serialize.var_hash = NULL;
     (*msgpack_globals_0).serialize.level = 0 as ::core::ffi::c_uint;
 }
-pub unsafe extern "C" fn zm_startup_msgpack(
+pub unsafe fn zm_startup_msgpack(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -738,14 +738,14 @@ pub unsafe extern "C" fn zm_startup_msgpack(
     );
     return SUCCESS;
 }
-unsafe extern "C" fn zm_shutdown_msgpack(
+unsafe fn zm_shutdown_msgpack(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-unsafe extern "C" fn zm_info_msgpack(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_msgpack(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

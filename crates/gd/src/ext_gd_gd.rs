@@ -1885,7 +1885,7 @@ pub unsafe extern "C" fn php_gd_error_method(
         args, // round 504: args is already core VaList (php_verror decl/definition ABI); c2rust as_va_list does not exist on it
     );
 }
-pub unsafe extern "C" fn zm_startup_gd(
+pub unsafe fn zm_startup_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1913,21 +1913,21 @@ pub unsafe extern "C" fn zm_startup_gd(
     register_gd_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_gd(
+pub unsafe fn zm_shutdown_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_gd(
+pub unsafe fn zm_deactivate_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     gdFontCacheShutdown();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_gd(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_gd(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

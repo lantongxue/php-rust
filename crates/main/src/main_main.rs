@@ -4043,7 +4043,7 @@ unsafe fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
     }
     php_shutdown_ticks(core_globals_0);
 }
-pub unsafe extern "C" fn zm_info_php_core(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_php_core(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     // Round 606: php-rust display branding (see
     // ext_standard_info.rs); this row also serves --ri core.

@@ -689,8 +689,8 @@ pub static mut pdo_dblib_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const dblib_globals as *mut zend_dblib_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_dblib_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_dblib_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_dblib
@@ -803,7 +803,7 @@ pub unsafe fn pdo_dblib_err_dtor(mut err: *mut pdo_dblib_err) {
         (*err).oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zm_globals_ctor_dblib(
+pub unsafe fn zm_globals_ctor_dblib(
     mut dblib_globals_0: *mut zend_dblib_globals,
 ) {
     memset(
@@ -814,7 +814,7 @@ pub unsafe extern "C" fn zm_globals_ctor_dblib(
     (*dblib_globals_0).err.sqlstate = &raw mut (*dblib_globals_0).sqlstate
         as *mut ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn zm_deactivate_pdo_dblib(
+pub unsafe fn zm_deactivate_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -832,7 +832,7 @@ pub unsafe extern "C" fn zm_deactivate_pdo_dblib(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_startup_pdo_dblib(
+pub unsafe fn zm_startup_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -942,7 +942,7 @@ pub unsafe extern "C" fn zm_startup_pdo_dblib(
     );
     return php_pdo_register_driver_specific_ce(&raw const pdo_dblib_driver, PdoDblib_ce);
 }
-pub unsafe extern "C" fn zm_shutdown_pdo_dblib(
+pub unsafe fn zm_shutdown_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -950,7 +950,7 @@ pub unsafe extern "C" fn zm_shutdown_pdo_dblib(
     dbexit();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_pdo_dblib(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_pdo_dblib(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

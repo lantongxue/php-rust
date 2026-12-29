@@ -878,7 +878,7 @@ unsafe extern "C" fn php_enchant_dict_free(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(object);
 }
-pub unsafe extern "C" fn zm_startup_enchant(
+pub unsafe fn zm_startup_enchant(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -933,7 +933,7 @@ unsafe extern "C" fn __enumerate_providers_fn(
 ) {
     php_info_print_table_row(3 as ::core::ffi::c_int, name, desc, file);
 }
-pub unsafe extern "C" fn zm_info_enchant(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_enchant(mut zend_module: *mut zend_module_entry) {
     let mut pbroker: *mut EnchantBroker = ::core::ptr::null_mut::<EnchantBroker>();
     pbroker = enchant_broker_init();
     php_info_print_table_start();

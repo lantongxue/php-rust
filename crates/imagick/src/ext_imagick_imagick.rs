@@ -1740,7 +1740,7 @@ unsafe fn checkImagickVersion() {
         imageMagickLibraryVersion as ::core::ffi::c_ulong,
     );
 }
-pub unsafe extern "C" fn zm_startup_imagick(
+pub unsafe fn zm_startup_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2196,7 +2196,7 @@ pub unsafe extern "C" fn zm_startup_imagick(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_imagick(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_imagick(mut zend_module: *mut zend_module_entry) {
     let mut formats: smart_string = smart_string {
         c: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         len: 0,
@@ -2311,7 +2311,7 @@ pub unsafe extern "C" fn zm_info_imagick(mut zend_module: *mut zend_module_entry
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn zm_shutdown_imagick(
+pub unsafe fn zm_shutdown_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2319,7 +2319,7 @@ pub unsafe extern "C" fn zm_shutdown_imagick(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_imagick(
+pub unsafe fn zm_activate_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2329,7 +2329,7 @@ pub unsafe extern "C" fn zm_activate_imagick(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_imagick(
+pub unsafe fn zm_deactivate_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
