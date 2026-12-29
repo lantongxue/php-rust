@@ -485,7 +485,7 @@ unsafe fn zend_string_separate(
         || zend_gc_refcount(&(*s).gc) > 1 as uint32_t
     {
         if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-            zend_gc_delref(&raw mut (*s).gc);
+            zend_gc_delref(&mut (*s).gc);
         }
         return zend_string_init(
             &raw mut (*s).val as *mut ::core::ffi::c_char,

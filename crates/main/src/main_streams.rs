@@ -1005,7 +1005,7 @@ pub unsafe extern "C" fn php_stream_from_persistent_id(
                     {
                         regentry = (*_z).value.ptr as *mut zend_resource;
                         if (*regentry).ptr == (*le).ptr {
-                            zend_gc_addref(&raw mut (*regentry).gc);
+                            zend_gc_addref(&mut (*regentry).gc);
                             (**stream).res = regentry;
                             return PHP_STREAM_PERSISTENT_SUCCESS;
                         }
@@ -1013,7 +1013,7 @@ pub unsafe extern "C" fn php_stream_from_persistent_id(
                     _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
                     _count = _count.wrapping_sub(1);
                 }
-                zend_gc_addref(&raw mut (*le).gc);
+                zend_gc_addref(&mut (*le).gc);
                 (**stream).res =
                     zend_register_resource(*stream as *mut ::core::ffi::c_void, le_pstream);
             }
@@ -4322,7 +4322,7 @@ pub unsafe extern "C" fn php_stream_context_set(
     }) as *mut php_stream_context;
     if php_zend_type_core::ptr_is_present(context.is_null()) {
         (*stream).ctx = (*context).res;
-        zend_gc_addref(&raw mut (*(*context).res).gc);
+        zend_gc_addref(&mut (*(*context).res).gc);
     } else {
         (*stream).ctx = ::core::ptr::null_mut::<zend_resource>();
     }
@@ -4447,7 +4447,7 @@ pub unsafe extern "C" fn php_stream_context_set_option(
         let mut __z: *mut zval = __zv;
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-        zend_gc_try_delref(&raw mut (*_arr).gc);
+        zend_gc_try_delref(&mut (*_arr).gc);
     }
     wrapperhash = zend_hash_str_find(
         (*context).options.value.arr,
@@ -4492,7 +4492,7 @@ pub unsafe extern "C" fn php_stream_context_set_option(
         let mut __z_1: *mut zval = __zv_0;
         (*__z_1).value.arr = __arr_1 as *mut zend_array;
         (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-        zend_gc_try_delref(&raw mut (*_arr_0).gc);
+        zend_gc_try_delref(&mut (*_arr_0).gc);
     }
     zend_hash_str_update(
         (*wrapperhash).value.arr as *mut HashTable,
@@ -4526,7 +4526,7 @@ pub unsafe extern "C" fn php_stream_context_unset_option(
         let mut __z: *mut zval = __zv;
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-        zend_gc_try_delref(&raw mut (*_arr).gc);
+        zend_gc_try_delref(&mut (*_arr).gc);
     }
     let mut __zv_0: *mut zval = wrapperhash;
     let mut _arr_0: *mut zend_array = (*__zv_0).value.arr as *mut zend_array;
@@ -4538,7 +4538,7 @@ pub unsafe extern "C" fn php_stream_context_unset_option(
         let mut __z_0: *mut zval = __zv_0;
         (*__z_0).value.arr = __arr_0 as *mut zend_array;
         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-        zend_gc_try_delref(&raw mut (*_arr_0).gc);
+        zend_gc_try_delref(&mut (*_arr_0).gc);
     }
     zend_hash_str_del(
         (*wrapperhash).value.arr as *mut HashTable,

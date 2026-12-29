@@ -1847,7 +1847,7 @@ pub unsafe extern "C" fn msgpack_unserialize_map_item(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-                        zend_gc_addref(&raw mut (*_gc_0).gc);
+                        zend_gc_addref(&mut (*_gc_0).gc);
                     }
                     zend_call_known_instance_method_with_1_params(
                         (*ce).__unserialize as *mut zend_function,
@@ -2152,7 +2152,7 @@ pub unsafe extern "C" fn msgpack_unserialize_map_item(
                     );
                     let mut __z: *mut zval = *container;
                     let mut __o: *mut zend_object = enum_instance;
-                    zend_gc_addref(&raw mut (*__o).gc);
+                    zend_gc_addref(&mut (*__o).gc);
                     (*__z).value.obj = __o as *mut zend_object;
                     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
                     zval_ptr_dtor(key as *mut zval);
@@ -2234,7 +2234,7 @@ pub unsafe extern "C" fn msgpack_unserialize_map_item(
                     (*_z1_1).value.counted = _gc_1;
                     (*_z1_1).u1.type_info = _t_1;
                     if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-                        zend_gc_addref(&raw mut (*_gc_1).gc);
+                        zend_gc_addref(&mut (*_gc_1).gc);
                     }
                     if type_0
                         == MSGPACK_SERIALIZE_TYPE_OBJECT_REFERENCE as ::core::ffi::c_int

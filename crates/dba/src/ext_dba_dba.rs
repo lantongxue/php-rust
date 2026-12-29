@@ -1792,7 +1792,7 @@ unsafe fn dba_close_connection(mut connection: *mut dba_connection) {
             (*connection).hash as *mut zend_string,
         ) as *mut zend_resource;
         if php_zend_type_core::ptr_is_present(le.is_null()) {
-            zend_gc_delref(&raw mut (*le).gc);
+            zend_gc_delref(&mut (*le).gc);
         }
     }
     (*connection).info = ::core::ptr::null_mut::<dba_info>();
@@ -2428,7 +2428,7 @@ unsafe fn php_dba_open(
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 return;
             }
-            zend_gc_addref(&raw mut (*le).gc);
+            zend_gc_addref(&mut (*le).gc);
             object_init_ex(return_value, dba_connection_ce);
             let mut connection: *mut dba_connection = dba_connection_from_obj(
                 (*return_value).value.obj as *mut zend_object,
@@ -2735,7 +2735,7 @@ unsafe fn php_dba_open(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         connection_0 = dba_connection_from_obj(
             (*return_value).value.obj as *mut zend_object,
@@ -2981,7 +2981,7 @@ unsafe fn php_dba_open(
                                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                                 return;
                             }
-                            zend_gc_addref(&raw mut (*le_0).gc);
+                            zend_gc_addref(&mut (*le_0).gc);
                         }
                         zend_hash_add_new(
                             &raw mut dba_globals.connections,

@@ -97,13 +97,13 @@ pub extern "C" fn zend_gc_set_refcount(p: &mut zend_refcounted_h, rc: u32) -> u3
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_gc_delref(p: *mut zend_refcounted_h) -> u32 {
+pub extern "C" fn zend_gc_delref(p: &mut zend_refcounted_h) -> u32 {
     (*p).refcount = (*p).refcount.wrapping_sub(1);
     (*p).refcount
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_gc_addref(p: *mut zend_refcounted_h) -> u32 {
+pub extern "C" fn zend_gc_addref(p: &mut zend_refcounted_h) -> u32 {
     (*p).refcount = (*p).refcount.wrapping_add(1);
     (*p).refcount
 }
@@ -127,12 +127,12 @@ pub extern "C" fn zend_hash_num_elements(ht: &HashTable) -> u32 {
 
 #[inline(always)]
 pub unsafe extern "C" fn zval_addref_p(pz: *mut zval) -> u32 {
-    zend_gc_addref(&raw mut (*(*pz).value.counted).gc)
+    zend_gc_addref(&mut (*(*pz).value.counted).gc)
 }
 
 #[inline(always)]
 pub unsafe extern "C" fn zval_delref_p(pz: *mut zval) -> u32 {
-    zend_gc_delref(&raw mut (*(*pz).value.counted).gc)
+    zend_gc_delref(&mut (*(*pz).value.counted).gc)
 }
 
 #[inline(always)]
@@ -196,7 +196,7 @@ pub unsafe extern "C" fn zend_string_release_ex(s: *mut zend_string, persistent:
     if php_zend_type_core::flags_are_clear(
         zval_gc_flags((*s).gc.u.type_info),
         IS_STR_INTERNED as u32,
-    ) && zend_gc_delref(&raw mut (*s).gc) == 0 as u32
+    ) && zend_gc_delref(&mut (*s).gc) == 0 as u32
     {
         if persistent {
             free(s as *mut ::core::ffi::c_void);
@@ -211,7 +211,7 @@ pub unsafe extern "C" fn zend_string_release(s: *mut zend_string) {
     if php_zend_type_core::flags_are_clear(
         zval_gc_flags((*s).gc.u.type_info),
         IS_STR_INTERNED as u32,
-    ) && zend_gc_delref(&raw mut (*s).gc) == 0 as u32
+    ) && zend_gc_delref(&mut (*s).gc) == 0 as u32
     {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as u32
@@ -230,7 +230,7 @@ pub unsafe extern "C" fn zend_string_copy(s: *mut zend_string) -> *mut zend_stri
         zval_gc_flags((*s).gc.u.type_info),
         IS_STR_INTERNED as u32,
     ) {
-        zend_gc_addref(&raw mut (*s).gc);
+        zend_gc_addref(&mut (*s).gc);
     }
     s
 }
@@ -494,7 +494,7 @@ pub unsafe extern "C" fn zend_parse_arg_array_ht(
                 & ((1 as ::core::ffi::c_int) << 6) as u32
                 == 0
             {
-                zend_gc_delref(&raw mut (*(*zobj).properties).gc);
+                zend_gc_delref(&mut (*(*zobj).properties).gc);
             }
             (*zobj).properties = zend_array_dup((*zobj).properties);
         }
@@ -536,7 +536,7 @@ pub unsafe extern "C" fn zend_string_addref(s: *mut zend_string) -> u32 {
         zval_gc_flags((*s).gc.u.type_info),
         IS_STR_INTERNED as u32,
     ) {
-        return zend_gc_addref(&raw mut (*s).gc);
+        return zend_gc_addref(&mut (*s).gc);
     }
     1
 }
@@ -644,7 +644,7 @@ pub unsafe extern "C" fn zend_string_frealloc(
         zval_gc_flags((*s).gc.u.type_info),
         IS_STR_INTERNED as u32,
     ) {
-        zend_gc_delref(&raw mut (*s).gc);
+        zend_gc_delref(&mut (*s).gc);
     }
     ret
 }
@@ -883,7 +883,7 @@ pub unsafe extern "C" fn add_next_index_zval(arg: *mut zval, value: *mut zval) -
 
 #[inline(always)]
 pub unsafe extern "C" fn zend_object_release(obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 {
+    if zend_gc_delref(&mut (*obj).gc) == 0 {
         zend_objects_store_del(obj);
     } else if (*(obj as *mut zend_refcounted)).gc.u.type_info
         & (0xfffffc00u32 | ((1u32 << 4) << 0))
@@ -1211,7 +1211,7 @@ pub unsafe extern "C" fn zend_array_release(array: *mut zend_array) {
     if php_zend_type_core::flags_are_clear(
         zval_gc_flags((*array).gc.u.type_info),
         IS_ARRAY_IMMUTABLE,
-    ) && zend_gc_delref(&raw mut (*array).gc) == 0
+    ) && zend_gc_delref(&mut (*array).gc) == 0
     {
         zend_array_destroy(array);
     }
@@ -1308,7 +1308,7 @@ pub unsafe extern "C" fn zend_string_ftruncate(
         zval_gc_flags((*s).gc.u.type_info),
         IS_STR_INTERNED as u32,
     ) {
-        zend_gc_delref(&raw mut (*s).gc);
+        zend_gc_delref(&mut (*s).gc);
     }
     ret
 }
@@ -1766,7 +1766,7 @@ pub unsafe extern "C" fn zend_string_fextend(
         zval_gc_flags((*s).gc.u.type_info),
         IS_STR_INTERNED as u32,
     ) {
-        zend_gc_delref(&raw mut (*s).gc);
+        zend_gc_delref(&mut (*s).gc);
     }
     ret
 }
@@ -2134,7 +2134,7 @@ pub extern "C" fn zend_call_stack_overflowed(
     zend_call_stack_position() as usize <= stack_limit as usize
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_lazy_object_must_init(obj: *const zend_object) -> bool {
+pub unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> bool {
     zend_object_is_lazy(&*(obj))
 }
 #[inline(always)]
@@ -2392,10 +2392,10 @@ pub unsafe extern "C" fn zend_fcc_addref(fcc: *mut zend_fcall_info_cache) {
         (*fcc).function_handler = copy;
     }
     if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
-        zend_gc_addref(&raw mut (*(*fcc).object).gc);
+        zend_gc_addref(&mut (*(*fcc).object).gc);
     }
     if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
-        zend_gc_addref(&raw mut (*(*fcc).closure).gc);
+        zend_gc_addref(&mut (*(*fcc).closure).gc);
     }
 }
 #[inline(always)]
@@ -2457,7 +2457,7 @@ pub unsafe extern "C" fn zend_unwrap_reference(op: *mut zval) {
         (*op).value.counted = gc;
         (*op).u1.type_info = t;
         if php_zend_type_core::flags_any_set(t, 0xff00 as uint32_t) {
-            zend_gc_addref(&raw mut (*gc).gc);
+            zend_gc_addref(&mut (*gc).gc);
         }
     }
 }
@@ -2937,7 +2937,7 @@ pub unsafe extern "C" fn zend_gc_try_addref(p: *mut zend_refcounted_h) {
 pub unsafe extern "C" fn i_zval_ptr_dtor(zval_ptr: *mut zval) {
     if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
-        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
+        if zend_gc_delref(&mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
         } else {
             gc_check_possible_root(ref_0);
@@ -3458,12 +3458,12 @@ pub unsafe extern "C" fn zend_strnieq(
     mut ptr2: *const ::core::ffi::c_char,
     mut num: size_t,
 ) -> bool {
-    let mut end: *const ::core::ffi::c_char = ptr1.offset(num as isize);
+    let mut end: *const ::core::ffi::c_char = ptr1.wrapping_offset(num as isize);
     while ptr1 < end {
         let fresh0 = ptr1;
-        ptr1 = ptr1.offset(1);
+        ptr1 = ptr1.wrapping_offset(1);
         let fresh1 = ptr2;
-        ptr2 = ptr2.offset(1);
+        ptr2 = ptr2.wrapping_offset(1);
         if zend_tolower_map[*fresh0 as ::core::ffi::c_uchar as usize]
             as ::core::ffi::c_int
             != zend_tolower_map[*fresh1 as ::core::ffi::c_uchar as usize]
@@ -3539,11 +3539,7 @@ pub unsafe extern "C" fn zend_memnistr(
                 == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
                     as ::core::ffi::c_int
         {
-            if zend_strnieq(
-                needle.offset(1 as ::core::ffi::c_int as isize),
-                p.offset(1 as ::core::ffi::c_int as isize),
-                needle_len.wrapping_sub(2 as size_t),
-            ) {
+            if zend_strnieq(needle.offset(1 as ::core::ffi::c_int as isize), p.offset(1 as ::core::ffi::c_int as isize), needle_len.wrapping_sub(2 as size_t)) {
                 return p;
             }
         }
@@ -4680,7 +4676,7 @@ pub unsafe extern "C" fn php_event_copy_callback(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     (*cb).fci_cache = empty_fcall_info_cache;
 }
@@ -5058,7 +5054,7 @@ pub unsafe extern "C" fn zend_string_safe_frealloc(
             .wrapping_add(1 as size_t),
     );
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        zend_gc_delref(&raw mut (*s).gc);
+        zend_gc_delref(&mut (*s).gc);
     }
     return ret;
 }
@@ -5455,7 +5451,7 @@ pub unsafe extern "C" fn php_event_copy_zval(mut zdst: *mut zval, mut zsrc: *mut
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     } else {
         (*zdst).u1.type_info = IS_UNDEF as uint32_t;
@@ -5490,7 +5486,7 @@ pub unsafe extern "C" fn php_event_base_zval_copy(mut dst: *mut zval, mut zbase:
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     if zval_get_type(dst) as ::core::ffi::c_int == IS_OBJECT {
         let ref mut fresh0 = (*php_event_base_fetch_object(
@@ -5507,7 +5503,7 @@ pub unsafe extern "C" fn php_event_bind_base_obj(
 ) {
     let mut old: *mut zend_object = *slot;
     *slot = (*zbase).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (**slot).gc);
+    zend_gc_addref(&mut (**slot).gc);
     let ref mut fresh0 = (*php_event_base_fetch_object(*slot)).bound_events;
     *fresh0 = (*fresh0).wrapping_add(1);
     if !old.is_null() {
@@ -6208,7 +6204,7 @@ pub unsafe extern "C" fn pdo_declare_deprecated_class_constant_long(
 
 pub unsafe extern "C" fn zend_hash_release(mut array: *mut zend_array) {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
-        if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
+        if zend_gc_delref(&mut (*array).gc) == 0 as uint32_t {
             zend_hash_destroy(array as *mut HashTable);
             if zval_gc_flags((*array).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t

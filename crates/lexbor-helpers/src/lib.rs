@@ -84,7 +84,7 @@ pub unsafe extern "C" fn lexbor_mraw_data_size(
     mut data: *mut ::core::ffi::c_void,
 ) -> size_t {
     return *((data as *mut uint8_t)
-        .offset(
+        .wrapping_offset(
             -((if (::core::mem::size_of::<size_t>() as usize)
                 .wrapping_rem(LEXBOR_MEM_ALIGN_STEP as usize) != 0 as usize
             {

@@ -520,7 +520,7 @@ use php_zend_helpers::zend_string_forget_hash_val;
 #[inline(always)]
 unsafe fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return zend_gc_delref(&raw mut (*s).gc);
+        return zend_gc_delref(&mut (*s).gc);
     }
     return 1 as uint32_t;
 }

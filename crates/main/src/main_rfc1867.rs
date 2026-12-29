@@ -3083,7 +3083,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                                     IS_INTERNED_STRING_EX
                                                                         as uint32_t;
                                                             } else {
-                                                                zend_gc_addref(&raw mut (*__s).gc);
+                                                                zend_gc_addref(&mut (*__s).gc);
                                                                 (*__z_0).u1.type_info =
                                                                     IS_STRING_EX as uint32_t;
                                                             }

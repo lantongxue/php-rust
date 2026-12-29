@@ -2878,10 +2878,10 @@ unsafe fn php_curl_call_callback(
     let mut object: *mut zend_object = (*fcc).object;
     let mut closure: *mut zend_object = (*fcc).closure;
     if php_zend_type_core::ptr_is_present(object.is_null()) {
-        zend_gc_addref(&raw mut (*object).gc);
+        zend_gc_addref(&mut (*object).gc);
     }
     if php_zend_type_core::ptr_is_present(closure.is_null()) {
-        zend_gc_addref(&raw mut (*closure).gc);
+        zend_gc_addref(&mut (*closure).gc);
     }
     let mut was_in_callback: bool = (*ch).in_callback;
     (*ch).in_callback = true_0 != 0;
@@ -2939,7 +2939,7 @@ unsafe extern "C" fn curl_write(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            zend_gc_addref(&raw mut (*ch).std.gc);
+            zend_gc_addref(&mut (*ch).std.gc);
             let mut __z: *mut zval = (&raw mut argv as *mut zval)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
             (*__z).value.obj = &raw mut (*ch).std as *mut zend_object;
@@ -2997,7 +2997,7 @@ unsafe extern "C" fn curl_fnmatch(
     if php_zend_type_core::ptr_is_absent((*ch).handlers.fnmatch.function_handler.is_null()) {
         return rval;
     }
-    zend_gc_addref(&raw mut (*ch).std.gc);
+    zend_gc_addref(&mut (*ch).std.gc);
     let mut __z: *mut zval = (&raw mut argv as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.obj = &raw mut (*ch).std as *mut zend_object;
@@ -3069,7 +3069,7 @@ unsafe extern "C" fn curl_progress(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    zend_gc_addref(&raw mut (*ch).std.gc);
+    zend_gc_addref(&mut (*ch).std.gc);
     let mut __z: *mut zval = (&raw mut args as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.obj = &raw mut (*ch).std as *mut zend_object;
@@ -3131,7 +3131,7 @@ unsafe extern "C" fn curl_xferinfo(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    zend_gc_addref(&raw mut (*ch).std.gc);
+    zend_gc_addref(&mut (*ch).std.gc);
     let mut __z: *mut zval = (&raw mut argv as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.obj = &raw mut (*ch).std as *mut zend_object;
@@ -3193,7 +3193,7 @@ unsafe extern "C" fn curl_prereqfunction(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    zend_gc_addref(&raw mut (*ch).std.gc);
+    zend_gc_addref(&mut (*ch).std.gc);
     let mut __z: *mut zval = (&raw mut args as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.obj = &raw mut (*ch).std as *mut zend_object;
@@ -3290,7 +3290,7 @@ unsafe extern "C" fn curl_ssh_hostkeyfunction(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    zend_gc_addref(&raw mut (*ch).std.gc);
+    zend_gc_addref(&mut (*ch).std.gc);
     let mut __z: *mut zval = (&raw mut args as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.obj = &raw mut (*ch).std as *mut zend_object;
@@ -3384,13 +3384,13 @@ unsafe extern "C" fn curl_read(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            zend_gc_addref(&raw mut (*ch).std.gc);
+            zend_gc_addref(&mut (*ch).std.gc);
             let mut __z: *mut zval = (&raw mut argv as *mut zval)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
             (*__z).value.obj = &raw mut (*ch).std as *mut zend_object;
             (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
             if php_zend_type_core::ptr_is_present((*read_handler).res.is_null()) {
-                zend_gc_addref(&raw mut (*(*read_handler).res).gc);
+                zend_gc_addref(&mut (*(*read_handler).res).gc);
                 let mut __z_0: *mut zval = (&raw mut argv as *mut zval)
                     .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
                 (*__z_0).value.res = (*read_handler).res;
@@ -3481,7 +3481,7 @@ unsafe extern "C" fn curl_write_header(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            zend_gc_addref(&raw mut (*ch).std.gc);
+            zend_gc_addref(&mut (*ch).std.gc);
             let mut __z: *mut zval = (&raw mut argv as *mut zval)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
             (*__z).value.obj = &raw mut (*ch).std as *mut zend_object;
@@ -3548,7 +3548,7 @@ unsafe extern "C" fn curl_debug(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     }; 3];
-    zend_gc_addref(&raw mut (*ch).std.gc);
+    zend_gc_addref(&mut (*ch).std.gc);
     let mut __z: *mut zval = (&raw mut args as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.obj = &raw mut (*ch).std as *mut zend_object;
@@ -4462,7 +4462,7 @@ pub unsafe extern "C" fn _php_setup_easy_copy_handlers(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     _efree((*ch).to_free as *mut ::core::ffi::c_void);
     (*ch).to_free = (*source).to_free;
@@ -4770,7 +4770,7 @@ unsafe fn build_mime_structure_from_hash(
                     (*_z1).value.counted = _gc;
                     (*_z1).u1.type_info = _t;
                     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc).gc);
+                        zend_gc_addref(&mut (*_gc).gc);
                     }
                     let mut stream: *mut php_stream = ::core::ptr::null_mut::<
                         php_stream,
@@ -5090,7 +5090,7 @@ unsafe fn build_mime_structure_from_hash(
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
                 if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc_0).gc);
+                    zend_gc_addref(&mut (*_gc_0).gc);
                 }
                 part = curl_mime_addpart(mime);
                 if php_zend_type_core::ptr_is_absent(part.is_null()) {
@@ -5667,7 +5667,7 @@ unsafe fn _php_curl_setopt(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             return SUCCESS;
         }
@@ -5739,7 +5739,7 @@ unsafe fn _php_curl_setopt(
                         (*_z1_0).value.counted = _gc_0;
                         (*_z1_0).u1.type_info = _t_0;
                         if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc_0).gc);
+                            zend_gc_addref(&mut (*_gc_0).gc);
                         }
                     } else {
                         zend_value_error(
@@ -5783,7 +5783,7 @@ unsafe fn _php_curl_setopt(
                         (*_z1_1).value.counted = _gc_1;
                         (*_z1_1).u1.type_info = _t_1;
                         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc_1).gc);
+                            zend_gc_addref(&mut (*_gc_1).gc);
                         }
                     } else {
                         zend_value_error(
@@ -5820,7 +5820,7 @@ unsafe fn _php_curl_setopt(
                         (*_z1_2).value.counted = _gc_2;
                         (*_z1_2).u1.type_info = _t_2;
                         if php_zend_type_core::flags_any_set(_t_2, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc_2).gc);
+                            zend_gc_addref(&mut (*_gc_2).gc);
                         }
                     }
                     current_block_223 = 8554725522516090488;
@@ -5846,7 +5846,7 @@ unsafe fn _php_curl_setopt(
                         (*_z1_3).value.counted = _gc_3;
                         (*_z1_3).u1.type_info = _t_3;
                         if php_zend_type_core::flags_any_set(_t_3, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc_3).gc);
+                            zend_gc_addref(&mut (*_gc_3).gc);
                         }
                     } else {
                         zend_value_error(
@@ -6133,7 +6133,7 @@ unsafe fn _php_curl_setopt(
                 if php_zend_type_core::ptr_is_present((*ch).share.is_null()) {
                     zend_object_release(&raw mut (*(*ch).share).std);
                 }
-                zend_gc_addref(&raw mut (*sh).std.gc);
+                zend_gc_addref(&mut (*sh).std.gc);
                 (*ch).share = sh as *mut _php_curlsh;
                 current_block_327 = 16516148468001521837;
             }
@@ -6691,7 +6691,7 @@ pub unsafe extern "C" fn zif_curl_exec(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;
@@ -7447,7 +7447,7 @@ pub unsafe extern "C" fn zif_curl_getinfo(
                     {
                         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
-                        zend_gc_addref(&raw mut (*__s).gc);
+                        zend_gc_addref(&mut (*__s).gc);
                         (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
                     }
                     return;
@@ -7493,7 +7493,7 @@ pub unsafe extern "C" fn zif_curl_getinfo(
                     (*_z1).value.counted = _gc;
                     (*_z1).u1.type_info = _t;
                     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc).gc);
+                        zend_gc_addref(&mut (*_gc).gc);
                     }
                     return;
                 } else {
@@ -17132,7 +17132,7 @@ unsafe fn register_curl_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_2).gc);
+        zend_gc_addref(&mut (*__s_2).gc);
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh5 = (*(&raw mut (*attribute_Deprecated_func_curl_share_close_0).args

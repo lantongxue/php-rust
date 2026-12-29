@@ -6267,7 +6267,7 @@ pub unsafe extern "C" fn odbc_do_connect(
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
                 if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc_0).gc);
+                    zend_gc_addref(&mut (*_gc_0).gc);
                 }
             }
             current_block = 15115612870595956036;
@@ -6302,7 +6302,7 @@ pub unsafe extern "C" fn odbc_do_connect(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
             }
         }

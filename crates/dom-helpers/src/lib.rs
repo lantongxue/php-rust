@@ -53,8 +53,8 @@ pub unsafe extern "C" fn php_dom_follow_spec_node(mut node: *const xmlNode) -> b
     return false_0 != 0;
 }
 
-pub unsafe extern "C" fn php_libxml_invalidate_cache_tag(
-    mut cache_tag: *mut php_libxml_cache_tag,
+pub extern "C" fn php_libxml_invalidate_cache_tag(
+    cache_tag: &mut php_libxml_cache_tag,
 ) {
     (*cache_tag).modification_nr = (*cache_tag).modification_nr.wrapping_add(1);
 }
@@ -63,7 +63,7 @@ pub unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
     mut doc_ptr: *mut php_libxml_ref_obj,
 ) {
     if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
-        php_libxml_invalidate_cache_tag(&raw mut (*doc_ptr).cache_tag);
+        php_libxml_invalidate_cache_tag(&mut (*doc_ptr).cache_tag);
     }
 }
 

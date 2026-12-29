@@ -1577,7 +1577,7 @@ unsafe fn igsd_defer_wakeup(
     (*igsd).deferred_count = (*igsd).deferred_count.wrapping_add(1);
     let mut c: *mut deferred_call = (*igsd).deferred.offset(fresh5 as isize)
         as *mut deferred_call;
-    zend_gc_addref(&raw mut (*object).gc);
+    zend_gc_addref(&mut (*object).gc);
     (*c).data.wakeup = object;
     (*c).is_unserialize = 0 as ::core::ffi::c_int != 0;
     return 0 as ::core::ffi::c_int;
@@ -1598,7 +1598,7 @@ unsafe fn igsd_defer_unserialize(
     let mut c: *mut deferred_call = (*igsd).deferred.offset(fresh6 as isize)
         as *mut deferred_call;
     let mut call: *mut deferred_unserialize_call = &raw mut (*c).data.unserialize;
-    zend_gc_addref(&raw mut (*object).gc);
+    zend_gc_addref(&mut (*object).gc);
     (*call).object = object;
     (*call).param = param;
     (*c).is_unserialize = 1 as ::core::ffi::c_int != 0;
@@ -1920,7 +1920,7 @@ unsafe fn igsd_addref_and_defer_dtor(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     return 0 as ::core::ffi::c_int;
 }
@@ -3431,7 +3431,7 @@ unsafe fn igbinary_serialize_array(
                 && (*z).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
             {
                 h_held = h;
-                zend_gc_addref(&raw mut (*h_held).gc);
+                zend_gc_addref(&mut (*h_held).gc);
             }
             let mut __ht: *const HashTable = h;
             let mut __h: zend_ulong = 0;
@@ -3534,7 +3534,7 @@ unsafe fn igbinary_serialize_array(
                             zend_array_release(h as *mut zend_array);
                         }
                     } else if !h_held.is_null()
-                        && zend_gc_delref(&raw mut (*h_held).gc) == 0 as uint32_t
+                        && zend_gc_delref(&mut (*h_held).gc) == 0 as uint32_t
                     {
                         zend_array_destroy(h_held);
                     }
@@ -3548,7 +3548,7 @@ unsafe fn igbinary_serialize_array(
         if !h.is_null() {
             zend_array_release(h as *mut zend_array);
         }
-    } else if !h_held.is_null() && zend_gc_delref(&raw mut (*h_held).gc) == 0 as uint32_t
+    } else if !h_held.is_null() && zend_gc_delref(&mut (*h_held).gc) == 0 as uint32_t
     {
         zend_array_destroy(h_held);
     }
@@ -5426,7 +5426,7 @@ unsafe fn igbinary_unserialize_extremely_long_chararray(
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
     (*igsd).buffer_ptr = (*igsd).buffer_ptr.offset(l as isize);
-    zend_gc_addref(&raw mut (*zstr).gc);
+    zend_gc_addref(&mut (*zstr).gc);
     let ref mut fresh2 = *(*igsd).strings.offset((*igsd).strings_count as isize);
     *fresh2 = zstr;
     (*igsd).strings_count = (*igsd).strings_count.wrapping_add(1 as size_t);
@@ -5545,7 +5545,7 @@ unsafe extern "C" fn igbinary_unserialize_chararray(
             l,
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
-        zend_gc_addref(&raw mut (*zstr).gc);
+        zend_gc_addref(&mut (*zstr).gc);
     }
     (*igsd).buffer_ptr = (*igsd).buffer_ptr.offset(l as isize);
     let ref mut fresh1 = *(*igsd).strings.offset((*igsd).strings_count as isize);
@@ -6336,7 +6336,7 @@ unsafe fn igbinary_unserialize_restore_prop_default(
                 == 8 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         } else {
             zval_copy_ctor_func(_z1 as *mut zval);
         }
@@ -7076,7 +7076,7 @@ unsafe extern "C" fn igbinary_unserialize_object_enum_case(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     return 0 as ::core::ffi::c_int;
 }
@@ -8775,7 +8775,7 @@ unsafe extern "C" fn igbinary_unserialize_ref(
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
                 if _t_2 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-                    zend_gc_addref(&raw mut (*_gc_2).gc);
+                    zend_gc_addref(&mut (*_gc_2).gc);
                 }
             }
             _ => {}

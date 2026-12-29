@@ -4206,7 +4206,7 @@ unsafe fn php_ldap_do_search(
                                                         let mut __z_2: *mut zval = __zv_2;
                                                         (*__z_2).value.arr = __arr_2 as *mut zend_array;
                                                         (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
-                                                        zend_gc_try_delref(&raw mut (*_arr_2).gc);
+                                                        zend_gc_try_delref(&mut (*_arr_2).gc);
                                                     }
                                                 }
                                                 if !zend_parse_arg_array(
@@ -4386,7 +4386,7 @@ unsafe fn php_ldap_do_search(
                                                                                                                     let mut __z_7: *mut zval = __zv_7;
                                                                                                                     (*__z_7).value.arr = __arr_7 as *mut zend_array;
                                                                                                                     (*__z_7).u1.type_info = IS_ARRAY_EX as uint32_t;
-                                                                                                                    zend_gc_try_delref(&raw mut (*_arr_7).gc);
+                                                                                                                    zend_gc_try_delref(&mut (*_arr_7).gc);
                                                                                                                 }
                                                                                                             }
                                                                                                             if !zend_parse_arg_array_ht(
@@ -5255,7 +5255,7 @@ pub unsafe extern "C" fn zif_ldap_first_entry(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         (*resultentry).data = entry;
         (*resultentry).ber = ::core::ptr::null_mut::<BerElement>();
@@ -5311,7 +5311,7 @@ pub unsafe extern "C" fn zif_ldap_next_entry(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         (*resultentry_next).data = entry_next;
         (*resultentry_next).ber = ::core::ptr::null_mut::<BerElement>();
@@ -6410,7 +6410,7 @@ unsafe fn php_ldap_do_modify(
                         let mut __z_0: *mut zval = __zv;
                         (*__z_0).value.arr = __arr as *mut zend_array;
                         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-                        zend_gc_try_delref(&raw mut (*_arr).gc);
+                        zend_gc_try_delref(&mut (*_arr).gc);
                     }
                     let mut num_values: uint32_t = zend_hash_num_elements(&*((*attribute_values).value.arr));
                     if php_zend_type_core::value_is_zero(num_values) {
@@ -7110,7 +7110,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 let mut __z: *mut zval = __zv;
                 (*__z).value.arr = __arr as *mut zend_array;
                 (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-                zend_gc_try_delref(&raw mut (*_arr).gc);
+                zend_gc_try_delref(&mut (*_arr).gc);
             }
             let mut modification: *const HashTable = (*modification_zv).value.arr;
             let mut modification_size: uint32_t = zend_hash_num_elements(&*(modification));
@@ -7249,7 +7249,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                     let mut __z_0: *mut zval = __zv_0;
                     (*__z_0).value.arr = __arr_0 as *mut zend_array;
                     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-                    zend_gc_try_delref(&raw mut (*_arr_0).gc);
+                    zend_gc_try_delref(&mut (*_arr_0).gc);
                 }
                 let mut modification_values: *const HashTable = (*modification_values_zv)
                     .value
@@ -8816,7 +8816,7 @@ pub unsafe extern "C" fn zif_ldap_first_reference(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         (*resultentry).data = entry;
         (*resultentry).ber = ::core::ptr::null_mut::<BerElement>();
@@ -8872,7 +8872,7 @@ pub unsafe extern "C" fn zif_ldap_next_reference(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         (*resultentry_next).data = entry_next;
         (*resultentry_next).ber = ::core::ptr::null_mut::<BerElement>();

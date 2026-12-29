@@ -2181,7 +2181,7 @@ unsafe fn php_tcp_sockop_accept(
         if php_zend_type_core::ptr_is_present((*xparam).outputs.client.is_null()) {
             (*(*xparam).outputs.client).ctx = (*stream).ctx;
             if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
-                zend_gc_addref(&raw mut (*(*stream).ctx).gc);
+                zend_gc_addref(&mut (*(*stream).ctx).gc);
             }
         }
     }

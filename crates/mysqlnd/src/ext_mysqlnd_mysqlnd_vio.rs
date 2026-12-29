@@ -2249,7 +2249,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         );
     }
     php_stream_context_set(net_stream, context);
-    zend_gc_delref(&raw mut (*(*context).res).gc);
+    zend_gc_delref(&mut (*(*context).res).gc);
     if php_stream_xport_crypto_setup(
         net_stream,
         STREAM_CRYPTO_METHOD_TLS_CLIENT,

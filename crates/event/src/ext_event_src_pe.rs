@@ -336,7 +336,7 @@ unsafe fn _prop_write_zval(mut pz: *mut zval, mut value: *mut zval) {
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
         } else {
             let mut _z1_0: *mut zval = __z;
@@ -354,7 +354,7 @@ unsafe fn _prop_write_zval(mut pz: *mut zval, mut value: *mut zval) {
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_1).gc);
+            zend_gc_addref(&mut (*_gc_1).gc);
         }
         if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv as *mut zval);
@@ -373,7 +373,7 @@ unsafe fn _prop_read_zval(mut pz: *mut zval, mut retval: *mut zval) {
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     };
 }
@@ -572,7 +572,7 @@ unsafe extern "C" fn event_bevent_input_prop_read(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     return retval;
 }
@@ -606,7 +606,7 @@ unsafe extern "C" fn event_bevent_output_prop_read(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     return retval;
 }

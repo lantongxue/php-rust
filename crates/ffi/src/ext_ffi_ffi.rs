@@ -2651,7 +2651,7 @@ unsafe extern "C" fn zend_ffi_cdata_to_zval(
                                 cdata = zend_ffi_cdata_to_zval_slow_ptr(ptr, type_0, flags);
                             }
                         } else {
-                            zend_gc_addref(&raw mut (*cdata).std.gc);
+                            zend_gc_addref(&mut (*cdata).std.gc);
                         }
                         let mut __z_13: *mut zval = rv;
                         (*__z_13).value.obj = &raw mut (*cdata).std as *mut zend_object;
@@ -2672,7 +2672,7 @@ unsafe extern "C" fn zend_ffi_cdata_to_zval(
             cdata = zend_ffi_cdata_to_zval_slow(ptr, type_0, flags);
         }
     } else {
-        zend_gc_addref(&raw mut (*cdata).std.gc);
+        zend_gc_addref(&mut (*cdata).std.gc);
     }
     let mut __z_14: *mut zval = rv;
     (*__z_14).value.obj = &raw mut (*cdata).std as *mut zend_object;
@@ -14587,7 +14587,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getName(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;
@@ -14937,7 +14937,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldNames(
             if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
             }
             zend_hash_next_index_insert_new(ht, &raw mut zv);

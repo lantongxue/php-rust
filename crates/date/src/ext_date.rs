@@ -5102,7 +5102,7 @@ unsafe extern "C" fn date_object_period_get_iterator(
     zend_iterator_init(iterator as *mut zend_object_iterator);
     let mut __z: *mut zval = &raw mut (*iterator).intern.data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).intern.funcs = &raw const date_period_it_funcs;
@@ -5837,7 +5837,7 @@ unsafe fn date_interval_object_to_hash(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_hash_str_update(
@@ -5967,7 +5967,7 @@ unsafe extern "C" fn date_object_get_properties_interval(
         as ::core::ffi::c_long
         != 0
     {
-        zend_gc_try_delref(&raw mut (*props).gc);
+        zend_gc_try_delref(&mut (*props).gc);
         (*object).properties = zend_array_dup(props);
         props = (*object).properties;
     }
@@ -9303,7 +9303,7 @@ pub unsafe extern "C" fn zif_date_modify(
     }
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -9395,7 +9395,7 @@ pub unsafe extern "C" fn zim_DateTime_modify(
     zend_restore_error_handling(&raw mut zeh);
     let mut __z_0: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -9549,7 +9549,7 @@ pub unsafe extern "C" fn zif_date_add(
     php_date_add(object, interval, return_value);
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -9707,7 +9707,7 @@ pub unsafe extern "C" fn zif_date_sub(
     php_date_sub(object, interval, return_value);
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -9748,7 +9748,7 @@ pub unsafe extern "C" fn zim_DateTime_sub(
     zend_restore_error_handling(&raw mut zeh);
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -9968,7 +9968,7 @@ pub unsafe extern "C" fn zif_date_timezone_set(
     php_date_timezone_set(object, timezone_object, return_value);
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -10176,7 +10176,7 @@ pub unsafe extern "C" fn zif_date_time_set(
     php_date_time_set(object, h, i, s, ms, return_value);
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -10431,7 +10431,7 @@ pub unsafe extern "C" fn zif_date_date_set(
     php_date_date_set(object, y, m, d, return_value);
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -10649,7 +10649,7 @@ pub unsafe extern "C" fn zif_date_isodate_set(
     php_date_isodate_set(object, y, w, d, return_value);
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -10853,7 +10853,7 @@ pub unsafe extern "C" fn zif_date_timestamp_set(
     php_date_timestamp_set(object, timestamp, return_value);
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -11127,7 +11127,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
     php_date_set_time_fraction(&mut *((*dateobj).time), us as ::core::ffi::c_int);
     let mut __z_0: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -26532,7 +26532,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_2).gc);
+        zend_gc_addref(&mut (*__s_2).gc);
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh3 = (*(&raw mut (*attribute_Deprecated_func_gmstrftime_0).args
@@ -26644,7 +26644,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_6).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_6).gc);
+        zend_gc_addref(&mut (*__s_6).gc);
         (*__z_6).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh7 = (*(&raw mut (*attribute_Deprecated_func_date_sunset_0).args
@@ -26806,7 +26806,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_12).gc);
+        zend_gc_addref(&mut (*__s_12).gc);
         (*__z_12).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh13 = (*(&raw mut (*attribute_Deprecated_const_SUNFUNCS_RET_STRING_0).args
@@ -26854,7 +26854,7 @@ pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ff
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_14).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_14).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_14).gc);
+        zend_gc_addref(&mut (*__s_14).gc);
         (*__z_14).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh15 = (*(&raw mut (*attribute_Deprecated_const_SUNFUNCS_RET_DOUBLE_0).args

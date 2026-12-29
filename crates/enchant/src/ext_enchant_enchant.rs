@@ -1209,7 +1209,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_dict(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -1263,7 +1263,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_pwl_dict(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -4218,7 +4218,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_12).gc);
+        zend_gc_addref(&mut (*__s_12).gc);
         (*__z_12).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh13 = (*(&raw mut (*attribute_Deprecated_const_ENCHANT_ISPELL_0).args

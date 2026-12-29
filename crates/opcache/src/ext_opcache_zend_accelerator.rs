@@ -3366,10 +3366,10 @@ unsafe extern "C" fn accel_new_interned_key(mut key: *mut zend_string) -> *mut z
     if zend_accel_in_shm(key as *mut ::core::ffi::c_void) {
         return key;
     }
-    zend_gc_addref(&raw mut (*key).gc);
+    zend_gc_addref(&mut (*key).gc);
     new_key = accel_new_interned_string(key);
     if (new_key == key) {
-        zend_gc_delref(&raw mut (*key).gc);
+        zend_gc_delref(&mut (*key).gc);
         new_key = zend_shared_alloc(
             (24 as size_t)
                 .wrapping_add((*key).len)
@@ -7685,7 +7685,7 @@ unsafe extern "C" fn preload_remove_empty_includes() {
                             {
                                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                             } else {
-                                zend_gc_addref(&raw mut (*__s).gc);
+                                zend_gc_addref(&mut (*__s).gc);
                                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                             }
                         }

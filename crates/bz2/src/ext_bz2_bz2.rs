@@ -726,7 +726,7 @@ unsafe fn zend_string_safe_frealloc(
             .wrapping_add(1 as size_t),
     );
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        zend_gc_delref(&raw mut (*s).gc);
+        zend_gc_delref(&mut (*s).gc);
     }
     return ret;
 }
@@ -1098,7 +1098,7 @@ pub unsafe extern "C" fn _php_stream_bz2open_from_BZFILE(
     (*self_0).stream_res = ::core::ptr::null_mut::<zend_resource>();
     if php_zend_type_core::ptr_is_present(innerstream.is_null()) {
         (*self_0).stream_res = (*innerstream).res;
-        zend_gc_addref(&raw mut (*(*innerstream).res).gc);
+        zend_gc_addref(&mut (*(*innerstream).res).gc);
     }
     (*self_0).bz_file = bz;
     return _php_stream_alloc(

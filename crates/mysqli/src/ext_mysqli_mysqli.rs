@@ -2189,7 +2189,7 @@ pub unsafe extern "C" fn mysqli_write_property(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 if !zend_verify_property_type(
                     prop,
@@ -17576,7 +17576,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_12).gc);
+        zend_gc_addref(&mut (*__s_12).gc);
         (*__z_12).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh13 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_DATA_TRUNCATED_0).args
@@ -17622,7 +17622,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_14).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_14).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_14).gc);
+        zend_gc_addref(&mut (*__s_14).gc);
         (*__z_14).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh15 =
@@ -17670,7 +17670,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_16).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_16).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_16).gc);
+        zend_gc_addref(&mut (*__s_16).gc);
         (*__z_16).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh17 =
@@ -17719,7 +17719,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_18).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_18).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_18).gc);
+        zend_gc_addref(&mut (*__s_18).gc);
         (*__z_18).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh19 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_SERVER_QUERY_WAS_SLOW_0)
@@ -17767,7 +17767,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_20).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_20).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_20).gc);
+        zend_gc_addref(&mut (*__s_20).gc);
         (*__z_20).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh21 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_SERVER_PS_OUT_PARAMS_0)
@@ -17871,7 +17871,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_24).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_24).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_24).gc);
+        zend_gc_addref(&mut (*__s_24).gc);
         (*__z_24).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh25 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_LOG_0).args
@@ -17919,7 +17919,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_26).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_26).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_26).gc);
+        zend_gc_addref(&mut (*__s_26).gc);
         (*__z_26).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh27 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_TABLES_0).args
@@ -17967,7 +17967,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_28).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_28).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_28).gc);
+        zend_gc_addref(&mut (*__s_28).gc);
         (*__z_28).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh29 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_HOSTS_0).args
@@ -18015,7 +18015,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_30).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_30).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_30).gc);
+        zend_gc_addref(&mut (*__s_30).gc);
         (*__z_30).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh31 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_STATUS_0).args
@@ -18063,7 +18063,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_32).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_32).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_32).gc);
+        zend_gc_addref(&mut (*__s_32).gc);
         (*__z_32).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh33 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_THREADS_0).args
@@ -18111,7 +18111,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_34).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_34).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_34).gc);
+        zend_gc_addref(&mut (*__s_34).gc);
         (*__z_34).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh35 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_REPLICA_0).args
@@ -18159,7 +18159,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_36).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_36).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_36).gc);
+        zend_gc_addref(&mut (*__s_36).gc);
         (*__z_36).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh37 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_SLAVE_0).args
@@ -18207,7 +18207,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_38).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_38).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_38).gc);
+        zend_gc_addref(&mut (*__s_38).gc);
         (*__z_38).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh39 = (*(&raw mut (*attribute_Deprecated_const_MYSQLI_REFRESH_MASTER_0).args
@@ -18256,7 +18256,7 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_40).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_40).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_40).gc);
+        zend_gc_addref(&mut (*__s_40).gc);
         (*__z_40).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh41 =

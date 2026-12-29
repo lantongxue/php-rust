@@ -396,7 +396,7 @@ pub unsafe extern "C" fn dom_parent_node_children_read(
     }
     let mut __z: *mut zval = retval;
     let mut __o: *mut zend_object = (*cached_children).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return SUCCESS;

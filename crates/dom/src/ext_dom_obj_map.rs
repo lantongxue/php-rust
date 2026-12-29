@@ -650,7 +650,7 @@ unsafe extern "C" fn dom_map_get_nodeset_item(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         return;
     } else {
@@ -702,7 +702,7 @@ unsafe fn dom_map_cache_obj(
     let mut cached_obj: *mut dom_object = php_dom_obj_from_obj(
         (*return_value).value.obj as *mut zend_object,
     );
-    zend_gc_addref(&raw mut (*cached_obj).std.gc);
+    zend_gc_addref(&mut (*cached_obj).std.gc);
     if php_dom_is_cache_tag_stale_from_node(
         &raw mut (*map).cache_tag,
         itemnode as *const xmlNode,
@@ -1002,7 +1002,7 @@ pub unsafe extern "C" fn php_dom_create_obj_map(
     mut handler: *const php_dom_obj_map_handler,
 ) {
     let mut mapptr: *mut dom_nnodemap_object = (*intern).ptr as *mut dom_nnodemap_object;
-    zend_gc_addref(&raw mut (*basenode).std.gc);
+    zend_gc_addref(&mut (*basenode).std.gc);
     let mut doc: xmlDocPtr = (if php_zend_type_core::ptr_is_present((*basenode).document.is_null()) {
         (*(*basenode).document).ptr
     } else {

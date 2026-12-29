@@ -1210,7 +1210,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                             let mut __z_2: *mut zval = __zv;
                             (*__z_2).value.arr = __arr_2 as *mut zend_array;
                             (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
-                            zend_gc_try_delref(&raw mut (*_arr).gc);
+                            zend_gc_try_delref(&mut (*_arr).gc);
                         }
                     }
                 }
@@ -10236,7 +10236,7 @@ unsafe fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mut HashTable
                     let mut __z_0: *mut zval = __zv;
                     (*__z_0).value.arr = __arr as *mut zend_array;
                     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-                    zend_gc_try_delref(&raw mut (*_arr).gc);
+                    zend_gc_try_delref(&mut (*_arr).gc);
                 }
                 php_autoglobal_merge(
                     (*dest_entry).value.arr as *mut HashTable,

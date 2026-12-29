@@ -627,7 +627,7 @@ unsafe fn bevent_rw_cb(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     if !zend_is_callable(&raw mut zcallable, 0 as uint32_t, &raw mut func_name) {
         zend_string_release(func_name as *mut zend_string);
@@ -645,7 +645,7 @@ unsafe fn bevent_rw_cb(
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
         if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_0).gc);
+            zend_gc_addref(&mut (*_gc_0).gc);
         }
     }
     if zval_get_type(&raw mut (*bev).data) as ::core::ffi::c_int == IS_UNDEF {
@@ -659,7 +659,7 @@ unsafe fn bevent_rw_cb(
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_1).gc);
+            zend_gc_addref(&mut (*_gc_1).gc);
         }
     }
     zend_fcall_info_init(
@@ -748,7 +748,7 @@ unsafe extern "C" fn bevent_event_cb(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     if !zend_is_callable(&raw mut zcallable, 0 as uint32_t, &raw mut func_name) {
         zend_string_release(func_name as *mut zend_string);
@@ -766,7 +766,7 @@ unsafe extern "C" fn bevent_event_cb(
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
         if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_0).gc);
+            zend_gc_addref(&mut (*_gc_0).gc);
         }
     }
     let mut __z: *mut zval = (&raw mut argv as *mut zval)
@@ -784,7 +784,7 @@ unsafe extern "C" fn bevent_event_cb(
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_1).gc);
+            zend_gc_addref(&mut (*_gc_1).gc);
         }
     }
     zend_fcall_info_init(
@@ -1018,7 +1018,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent___construct(
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
         if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_0).gc);
+            zend_gc_addref(&mut (*_gc_0).gc);
         }
     } else {
         (*bev).data.u1.type_info = IS_UNDEF as uint32_t;
@@ -1176,7 +1176,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_createPair(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         php_event_base_zval_copy(
             &raw mut (**(&raw mut b as *mut *mut php_event_bevent_t).offset(i as isize))

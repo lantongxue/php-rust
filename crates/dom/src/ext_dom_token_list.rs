@@ -1079,7 +1079,7 @@ unsafe fn dom_token_list_get_attr(
 unsafe fn dom_token_list_update(mut intern: *mut dom_token_list_object) {
     let mut attr: *const xmlAttr = dom_token_list_get_attr(intern);
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
-    php_libxml_invalidate_cache_tag(&raw mut (*intern).cache_tag);
+    php_libxml_invalidate_cache_tag(&mut (*intern).cache_tag);
     php_libxml_invalidate_node_list_cache((*intern).dom.document);
     if php_zend_type_core::ptr_is_absent(attr.is_null()) && zend_hash_num_elements(&*(token_set)) == 0 as uint32_t {
         return;
@@ -1138,7 +1138,7 @@ unsafe fn dom_token_list_ensure_set_up_to_date(
         &raw mut should_free,
     );
     if xmlStrEqual(value, (*intern).cached_string as *const xmlChar) == 0 {
-        php_libxml_invalidate_cache_tag(&raw mut (*intern).cache_tag);
+        php_libxml_invalidate_cache_tag(&mut (*intern).cache_tag);
         _efree((*intern).cached_string as *mut ::core::ffi::c_void);
         let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
         zend_hash_destroy(token_set);
@@ -1224,7 +1224,7 @@ unsafe fn dom_token_list_item_read(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
     } else {
@@ -2362,7 +2362,7 @@ pub unsafe extern "C" fn dom_token_list_get_iterator(
     zend_hash_internal_pointer_reset_ex(token_set, &raw mut (*iterator).pos);
     let mut __z: *mut zval = &raw mut (*iterator).it.data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).it.funcs = &raw const dom_token_list_it_funcs;

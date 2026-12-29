@@ -3383,7 +3383,7 @@ unsafe fn php_libxml_external_entity_loader(
                             as *const ::core::ffi::c_char,
                     );
                 } else {
-                    zend_gc_addref(&raw mut (*(*stream).res).gc);
+                    zend_gc_addref(&mut (*(*stream).res).gc);
                     (*pib).context = stream as *mut ::core::ffi::c_void;
                     (*pib).readcallback = Some(
                         php_libxml_streams_IO_read
@@ -3830,7 +3830,7 @@ pub unsafe extern "C" fn zif_libxml_set_streams_context(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     }
 }

@@ -1173,7 +1173,7 @@ pub unsafe extern "C" fn dom_element_class_list_read(
     }
     let mut __z: *mut zval = retval;
     let mut __o: *mut zend_object = (*cached_token_list).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return SUCCESS;
@@ -2214,7 +2214,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttributeNode(
         == XML_NAMESPACE_DECL as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut original: xmlNsPtr = attrp as xmlNsPtr;
-        zend_gc_addref(&raw mut (*intern).std.gc);
+        zend_gc_addref(&mut (*intern).std.gc);
         php_dom_create_fake_namespace_decl(nodep, original, return_value, intern);
     } else {
         php_dom_create_object(attrp, return_value, intern);
@@ -3323,7 +3323,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttributeNodeNS(
             let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
             nsptr = dom_get_nsdecl(elemp as *mut xmlNode, name as *mut xmlChar);
             if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
-                zend_gc_addref(&raw mut (*intern).std.gc);
+                zend_gc_addref(&mut (*intern).std.gc);
                 php_dom_create_fake_namespace_decl(elemp, nsptr, return_value, intern);
             } else {
                 (*return_value).u1.type_info = IS_NULL as uint32_t;
@@ -5610,7 +5610,7 @@ unsafe fn dom_element_get_in_scope_namespace_info(
                     {
                         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
-                        zend_gc_addref(&raw mut (*__s).gc);
+                        zend_gc_addref(&mut (*__s).gc);
                         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                     }
                 } else {

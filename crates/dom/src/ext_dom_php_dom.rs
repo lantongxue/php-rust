@@ -4058,7 +4058,7 @@ pub unsafe extern "C" fn dom_write_property(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         if !zend_verify_property_type(
             prop,
@@ -4442,7 +4442,7 @@ unsafe extern "C" fn dom_object_namespace_node_clone_obj(
     );
     if php_zend_type_core::ptr_is_present((*intern).parent_intern.is_null()) {
         (*clone_intern).parent_intern = (*intern).parent_intern;
-        zend_gc_addref(&raw mut (*(*clone_intern).parent_intern).std.gc);
+        zend_gc_addref(&mut (*(*clone_intern).parent_intern).std.gc);
     }
     let mut original_node: xmlNodePtr = dom_object_get_node(&raw mut (*intern).dom);
     if php_zend_type_core::ptr_is_present(original_node.is_null()) {
@@ -9061,7 +9061,7 @@ pub unsafe extern "C" fn php_dom_create_object(
     if php_zend_type_core::ptr_is_present(intern.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __o: *mut zend_object = &raw mut (*intern).std;
-        zend_gc_addref(&raw mut (*__o).gc);
+        zend_gc_addref(&mut (*__o).gc);
         (*__z).value.obj = __o as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
         return true_0 != 0;

@@ -3462,7 +3462,7 @@ unsafe fn dom_document_adopt_node(
     }
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = &raw mut (*dom_object_nodep).std;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }

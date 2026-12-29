@@ -1432,7 +1432,7 @@ unsafe extern "C" fn msgpack_serialize_object(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         zend_call_known_instance_method_with_0_params(
             (*ce).__serialize as *mut zend_function,

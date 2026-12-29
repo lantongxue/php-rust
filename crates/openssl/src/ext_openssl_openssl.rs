@@ -26289,7 +26289,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_4).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_4).gc);
+        zend_gc_addref(&mut (*__s_4).gc);
         (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh5 = (*(&raw mut (*attribute_Deprecated_func_openssl_free_key_0).args

@@ -1756,7 +1756,7 @@ pub unsafe extern "C" fn zif_curl_multi_getcontent(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_0).gc);
+            zend_gc_addref(&mut (*__s_0).gc);
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;

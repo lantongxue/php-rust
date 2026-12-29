@@ -658,7 +658,7 @@ unsafe fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_prefix_map) {
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             list = (*_z).value.ptr as *mut HashTable;
-            if zend_gc_delref(&raw mut (*list).gc) == 0 as uint32_t {
+            if zend_gc_delref(&mut (*list).gc) == 0 as uint32_t {
                 let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut __ht_0: *const HashTable = list;
                 let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -695,7 +695,7 @@ unsafe fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_prefix_map) {
 }
 #[inline(always)]
 unsafe fn dom_xml_ns_prefix_map_dtor(mut map: *mut dom_xml_ns_prefix_map) {
-    if zend_gc_delref(&raw mut (*(*map).ht).gc) == 0 as uint32_t {
+    if zend_gc_delref(&mut (*(*map).ht).gc) == 0 as uint32_t {
         dom_xml_ns_prefix_map_destroy(map);
     }
 }
@@ -705,7 +705,7 @@ unsafe fn dom_xml_ns_prefix_map_copy(
     mut src: *const dom_xml_ns_prefix_map,
 ) {
     (*dst).ht = (*src).ht;
-    zend_gc_addref(&raw mut (*(*dst).ht).gc);
+    zend_gc_addref(&mut (*(*dst).ht).gc);
 }
 #[inline(always)]
 unsafe fn dom_xml_local_prefix_map_ctor(
@@ -786,7 +786,7 @@ unsafe fn dom_xml_ns_prefix_map_add(
         ns = b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar;
     }
     if zend_gc_refcount(&(*(*map).ht).gc) > 1 as uint32_t {
-        zend_gc_delref(&raw mut (*(*map).ht).gc);
+        zend_gc_delref(&mut (*(*map).ht).gc);
         (*map).ht = zend_array_dup((*map).ht);
         let mut list: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         let mut __ht: *const HashTable = (*map).ht;
@@ -808,7 +808,7 @@ unsafe fn dom_xml_ns_prefix_map_add(
             if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 list = (*_z).value.ptr as *mut HashTable;
-                zend_gc_addref(&raw mut (*list).gc);
+                zend_gc_addref(&mut (*list).gc);
             }
             _p = _p.offset(1);
         }
@@ -898,7 +898,7 @@ unsafe fn dom_xml_ns_prefix_map_add(
             list_0 as *mut ::core::ffi::c_void,
         );
     } else if zend_gc_refcount(&(*list_0).gc) > 1 as uint32_t {
-        zend_gc_delref(&raw mut (*list_0).gc);
+        zend_gc_delref(&mut (*list_0).gc);
         list_0 = zend_array_dup(list_0);
         let mut __ht_0: *const HashTable = list_0;
         let mut _idx: zend_ulong = 0 as zend_ulong;
