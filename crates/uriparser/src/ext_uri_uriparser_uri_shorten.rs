@@ -1,4 +1,40 @@
+use crate::ext_uri_uriparser_uri_common::uriConstPwdA;
+use crate::ext_uri_uriparser_uri_common::uriConstParentA;
 extern "C" {
+    fn uriResetUriW(uri: *mut UriUriW);
+    fn uriResetUriA(uri: *mut UriUriA);
+    fn uriRangeEqualsW(a: *const UriTextRangeW, b: *const UriTextRangeW) -> bool;
+    fn uriRangeEqualsA(a: *const UriTextRangeA, b: *const UriTextRangeA) -> bool;
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
+    fn uriFreeUriMembersMmW(
+        uri: *mut UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriFixAmbiguityW(uri: *mut UriUriW, memory: *mut UriMemoryManager) -> UriBool;
+    fn uriFixAmbiguityA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> UriBool;
+    fn uriCopyPathW(
+        dest: *mut UriUriW,
+        source: *const UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    fn uriCopyPathA(
+        dest: *mut UriUriA,
+        source: *const UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    fn uriCopyAuthorityW(
+        dest: *mut UriUriW,
+        source: *const UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    fn uriCopyAuthorityA(
+        dest: *mut UriUriA,
+        source: *const UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    static uriConstPwdW: *const wchar_t;
+    static uriConstParentW: *const wchar_t;
+    static mut defaultMemoryManager: UriMemoryManager;
     fn memcmp(
         __s1: *const ::core::ffi::c_void,
         __s2: *const ::core::ffi::c_void,
@@ -8,42 +44,6 @@ extern "C" {
         uri: *mut UriUriA,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
-    fn uriFreeUriMembersMmW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    static uriConstPwdA: *const ::core::ffi::c_char;
-    static uriConstParentA: *const ::core::ffi::c_char;
-    fn uriResetUriA(uri: *mut UriUriA);
-    fn uriRangeEqualsA(a: *const UriTextRangeA, b: *const UriTextRangeA) -> bool;
-    fn uriCopyPathA(
-        dest: *mut UriUriA,
-        source: *const UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyAuthorityA(
-        dest: *mut UriUriA,
-        source: *const UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriFixAmbiguityA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> UriBool;
-    static uriConstPwdW: *const wchar_t;
-    static uriConstParentW: *const wchar_t;
-    fn uriResetUriW(uri: *mut UriUriW);
-    fn uriRangeEqualsW(a: *const UriTextRangeW, b: *const UriTextRangeW) -> bool;
-    fn uriCopyPathW(
-        dest: *mut UriUriW,
-        source: *const UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyAuthorityW(
-        dest: *mut UriUriW,
-        source: *const UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriFixAmbiguityW(uri: *mut UriUriW, memory: *mut UriMemoryManager) -> UriBool;
-    static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

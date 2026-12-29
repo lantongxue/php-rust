@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_xsl_php_xsl::xsl_prop_max_template_depth;
+use crate::ext_xsl_php_xsl::xsl_prop_max_template_vars;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -22,6 +24,8 @@ pub struct _xsltSecurityPrefs {
 }
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    fn xsl_free_sheet(intern: *mut xsl_object);
+    fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -182,10 +186,6 @@ extern "C" {
         ...
     );
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
-    fn xsl_free_sheet(intern: *mut xsl_object);
-    fn xsl_prop_max_template_depth(object: *mut zend_object) -> *mut zval;
-    fn xsl_prop_max_template_vars(object: *mut zend_object) -> *mut zval;
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlFreeDoc(cur: xmlDocPtr);
@@ -1462,7 +1462,6 @@ unsafe fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2064,7 +2063,6 @@ unsafe fn php_xsl_apply_stylesheet(
     (*intern).transform_depth = (*intern).transform_depth.wrapping_sub(1);
     return newdocp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_transformToDoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2145,7 +2143,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_transformToDoc(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_transformToUri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2188,7 +2185,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_transformToUri(
     (*__z).value.lval = ret as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_transformToXml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2297,7 +2293,6 @@ unsafe fn xsl_create_parameter_key(
     );
     return clark_str;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2615,7 +2610,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_getParameter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2661,7 +2655,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_getParameter(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_removeParameter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2697,7 +2690,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_removeParameter(
     }
     zend_string_release_ex(key as *mut zend_string, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2787,7 +2779,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctions(
         None,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctionNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2989,7 +2980,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctionNS(
         zend_release_fcall_info_cache(&raw mut fcc);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_setProfiling(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3017,7 +3007,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setProfiling(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_setSecurityPrefs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3041,7 +3030,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setSecurityPrefs(
     (*__z).value.lval = oldSecurityPrefs;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_getSecurityPrefs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3064,7 +3052,6 @@ pub unsafe extern "C" fn zim_XSLTProcessor_getSecurityPrefs(
     (*__z).value.lval = (*intern).securityPrefs;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XSLTProcessor_hasExsltSupport(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

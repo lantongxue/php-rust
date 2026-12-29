@@ -1,3 +1,4 @@
+use crate::ext_xml_compat::php_XML_ErrorString;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -13,6 +14,49 @@ pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
 pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
 extern "C" {
+    fn php_XML_SetUserData(_: XML_Parser, _: *mut ::core::ffi::c_void);
+    fn php_XML_SetUnparsedEntityDeclHandler(
+        _: XML_Parser,
+        _: XML_UnparsedEntityDeclHandler,
+    );
+    fn php_XML_SetStartNamespaceDeclHandler(
+        _: XML_Parser,
+        _: XML_StartNamespaceDeclHandler,
+    );
+    fn php_XML_SetProcessingInstructionHandler(
+        _: XML_Parser,
+        _: XML_ProcessingInstructionHandler,
+    );
+    fn php_XML_SetNotationDeclHandler(_: XML_Parser, _: XML_NotationDeclHandler);
+    fn php_XML_SetExternalEntityRefHandler(
+        _: XML_Parser,
+        _: XML_ExternalEntityRefHandler,
+    );
+    fn php_XML_SetEndNamespaceDeclHandler(_: XML_Parser, _: XML_EndNamespaceDeclHandler);
+    fn php_XML_SetElementHandler(
+        _: XML_Parser,
+        _: XML_StartElementHandler,
+        _: XML_EndElementHandler,
+    );
+    fn php_XML_SetDefaultHandler(_: XML_Parser, _: XML_DefaultHandler);
+    fn php_XML_SetCharacterDataHandler(_: XML_Parser, _: XML_CharacterDataHandler);
+    fn php_XML_ParserFree(_: XML_Parser);
+    fn php_XML_ParserCreate_MM(
+        _: *const XML_Char,
+        _: *const XML_Memory_Handling_Suite,
+        _: *const XML_Char,
+    ) -> XML_Parser;
+    fn php_XML_Parse(
+        _: XML_Parser,
+        _: *const XML_Char,
+        data_len: ::core::ffi::c_int,
+        is_final: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn php_XML_GetErrorCode(_: XML_Parser) -> ::core::ffi::c_int;
+    fn php_XML_GetCurrentLineNumber(_: XML_Parser) -> ::core::ffi::c_int;
+    fn php_XML_GetCurrentColumnNumber(_: XML_Parser) -> ::core::ffi::c_int;
+    fn php_XML_GetCurrentByteIndex(_: XML_Parser) -> ::core::ffi::c_long;
+    fn XML_GetUserData(_: XML_Parser) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -289,50 +333,6 @@ extern "C" {
         status: *mut zend_result,
     ) -> ::core::ffi::c_uint;
     fn xmlDictSetLimit(dict: xmlDictPtr, limit: size_t) -> size_t;
-    fn php_XML_ParserCreate_MM(
-        _: *const XML_Char,
-        _: *const XML_Memory_Handling_Suite,
-        _: *const XML_Char,
-    ) -> XML_Parser;
-    fn php_XML_SetUserData(_: XML_Parser, _: *mut ::core::ffi::c_void);
-    fn XML_GetUserData(_: XML_Parser) -> *mut ::core::ffi::c_void;
-    fn php_XML_SetElementHandler(
-        _: XML_Parser,
-        _: XML_StartElementHandler,
-        _: XML_EndElementHandler,
-    );
-    fn php_XML_SetCharacterDataHandler(_: XML_Parser, _: XML_CharacterDataHandler);
-    fn php_XML_SetProcessingInstructionHandler(
-        _: XML_Parser,
-        _: XML_ProcessingInstructionHandler,
-    );
-    fn php_XML_SetDefaultHandler(_: XML_Parser, _: XML_DefaultHandler);
-    fn php_XML_SetUnparsedEntityDeclHandler(
-        _: XML_Parser,
-        _: XML_UnparsedEntityDeclHandler,
-    );
-    fn php_XML_SetNotationDeclHandler(_: XML_Parser, _: XML_NotationDeclHandler);
-    fn php_XML_SetExternalEntityRefHandler(
-        _: XML_Parser,
-        _: XML_ExternalEntityRefHandler,
-    );
-    fn php_XML_SetStartNamespaceDeclHandler(
-        _: XML_Parser,
-        _: XML_StartNamespaceDeclHandler,
-    );
-    fn php_XML_SetEndNamespaceDeclHandler(_: XML_Parser, _: XML_EndNamespaceDeclHandler);
-    fn php_XML_Parse(
-        _: XML_Parser,
-        _: *const XML_Char,
-        data_len: ::core::ffi::c_int,
-        is_final: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_XML_GetErrorCode(_: XML_Parser) -> ::core::ffi::c_int;
-    fn php_XML_ErrorString(_: ::core::ffi::c_int) -> *const XML_Char;
-    fn php_XML_GetCurrentLineNumber(_: XML_Parser) -> ::core::ffi::c_int;
-    fn php_XML_GetCurrentColumnNumber(_: XML_Parser) -> ::core::ffi::c_int;
-    fn php_XML_GetCurrentByteIndex(_: XML_Parser) -> ::core::ffi::c_long;
-    fn php_XML_ParserFree(_: XML_Parser);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

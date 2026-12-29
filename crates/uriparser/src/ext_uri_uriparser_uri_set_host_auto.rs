@@ -1,20 +1,28 @@
 extern "C" {
-    fn uriIsWellFormedHostIp4A(
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-    ) -> UriBool;
+    fn uriSetHostRegNameMmW(
+        uri: *mut UriUriW,
+        first: *const wchar_t,
+        afterLast: *const wchar_t,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
     fn uriSetHostRegNameMmA(
         uri: *mut UriUriA,
         first: *const ::core::ffi::c_char,
         afterLast: *const ::core::ffi::c_char,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
     fn uriIsWellFormedHostIp4W(
         first: *const wchar_t,
         afterLast: *const wchar_t,
     ) -> UriBool;
-    fn uriSetHostRegNameMmW(
+    fn uriIsWellFormedHostIp4A(
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+    ) -> UriBool;
+    fn uriInternalSetHostMmW(
         uri: *mut UriUriW,
+        hostType: UriHostType,
         first: *const wchar_t,
         afterLast: *const wchar_t,
         memory: *mut UriMemoryManager,
@@ -26,15 +34,7 @@ extern "C" {
         afterLast: *const ::core::ffi::c_char,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
-    fn uriInternalSetHostMmW(
-        uri: *mut UriUriW,
-        hostType: UriHostType,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
     static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

@@ -1,36 +1,16 @@
+use crate::ext_uri_uriparser_uri_escape::uriEscapeExA;
+use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExA;
+use crate::ext_uri_uriparser_uri_escape::uriEscapeExW;
+use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExW;
 extern "C" {
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
+    static mut defaultMemoryManager: UriMemoryManager;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn uriEscapeExA(
-        inFirst: *const ::core::ffi::c_char,
-        inAfterLast: *const ::core::ffi::c_char,
-        out: *mut ::core::ffi::c_char,
-        spaceToPlus: UriBool,
-        normalizeBreaks: UriBool,
-    ) -> *mut ::core::ffi::c_char;
-    fn uriUnescapeInPlaceExA(
-        inout: *mut ::core::ffi::c_char,
-        plusToSpace: UriBool,
-        breakConversion: UriBreakConversion,
-    ) -> *const ::core::ffi::c_char;
-    fn uriEscapeExW(
-        inFirst: *const wchar_t,
-        inAfterLast: *const wchar_t,
-        out: *mut wchar_t,
-        spaceToPlus: UriBool,
-        normalizeBreaks: UriBool,
-    ) -> *mut wchar_t;
-    fn uriUnescapeInPlaceExW(
-        inout: *mut wchar_t,
-        plusToSpace: UriBool,
-        breakConversion: UriBreakConversion,
-    ) -> *const wchar_t;
-    static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
     fn wcslen(__s: *const wchar_t) -> ::core::ffi::c_ulong;
 }
 pub type UriBool = ::core::ffi::c_int;

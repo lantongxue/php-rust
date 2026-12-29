@@ -1,4 +1,40 @@
 extern "C" {
+    fn uriParseSingleUriExMmW(
+        uri: *mut UriUriW,
+        first: *const wchar_t,
+        afterLast: *const wchar_t,
+        errorPos: *mut *const wchar_t,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
+    fn uriMakeOwnerMmW(
+        uri: *mut UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriHasHostW(uri: *const UriUriW) -> UriBool;
+    fn uriFreeUriPathW(
+        uri: *mut UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriFreeUriPathA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriFreeUriMembersMmW(
+        uri: *mut UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriFixPathNoSchemeW(uri: *mut UriUriW, memory: *mut UriMemoryManager) -> UriBool;
+    fn uriFixPathNoSchemeA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> UriBool;
+    fn uriEnsureThatPathIsNotMistakenForHostW(
+        uri: *mut UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    fn uriEnsureThatPathIsNotMistakenForHostA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    static mut defaultMemoryManager: UriMemoryManager;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -20,42 +56,6 @@ extern "C" {
         uri: *mut UriUriA,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
-    fn uriHasHostW(uri: *const UriUriW) -> UriBool;
-    fn uriParseSingleUriExMmW(
-        uri: *mut UriUriW,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        errorPos: *mut *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFreeUriMembersMmW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriMakeOwnerMmW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFreeUriPathA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFixPathNoSchemeA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> UriBool;
-    fn uriEnsureThatPathIsNotMistakenForHostA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriFreeUriPathW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFixPathNoSchemeW(uri: *mut UriUriW, memory: *mut UriMemoryManager) -> UriBool;
-    fn uriEnsureThatPathIsNotMistakenForHostW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

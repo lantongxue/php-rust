@@ -1,4 +1,24 @@
+use crate::ext_uri_uriparser_uri_common::uriSafeToPointToA;
+use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
+use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
+use crate::ext_uri_uriparser_uri_parse_base::uriWriteQuadToDoubleByte;
+use crate::ext_uri_uriparser_uri_parse_base::uriGetOctetValue;
 extern "C" {
+    static uriSafeToPointToW: *const wchar_t;
+    fn uriResetUriW(uri: *mut UriUriW);
+    fn uriResetUriA(uri: *mut UriUriA);
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
+    fn uriFreeUriPathW(
+        uri: *mut UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriFreeUriPathA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriFixEmptyTrailSegmentW(uri: *mut UriUriW, memory: *mut UriMemoryManager);
+    fn uriFixEmptyTrailSegmentA(uri: *mut UriUriA, memory: *mut UriMemoryManager);
+    static mut defaultMemoryManager: UriMemoryManager;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -10,41 +30,6 @@ extern "C" {
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn uriParseIpFourAddressA(
-        octetOutput: *mut ::core::ffi::c_uchar,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn uriParseIpFourAddressW(
-        octetOutput: *mut ::core::ffi::c_uchar,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-    ) -> ::core::ffi::c_int;
-    static uriSafeToPointToA: *const ::core::ffi::c_char;
-    fn uriResetUriA(uri: *mut UriUriA);
-    fn uriFreeUriPathA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFixEmptyTrailSegmentA(uri: *mut UriUriA, memory: *mut UriMemoryManager);
-    static uriSafeToPointToW: *const wchar_t;
-    fn uriResetUriW(uri: *mut UriUriW);
-    fn uriFreeUriPathW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFixEmptyTrailSegmentW(uri: *mut UriUriW, memory: *mut UriMemoryManager);
-    static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriWriteQuadToDoubleByte(
-        hexDigits: *const ::core::ffi::c_uchar,
-        digitCount: ::core::ffi::c_int,
-        output: *mut ::core::ffi::c_uchar,
-    );
-    fn uriGetOctetValue(
-        digits: *const ::core::ffi::c_uchar,
-        digitCount: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_uchar;
     fn wcslen(__s: *const wchar_t) -> ::core::ffi::c_ulong;
 }
 pub type UriBool = ::core::ffi::c_int;

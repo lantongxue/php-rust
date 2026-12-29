@@ -158,7 +158,6 @@ pub const ZENDUNDEF: zendtokentype = 257;
 pub const ZENDerror: zendtokentype = 256;
 pub const END: zendtokentype = 0;
 pub const ZENDEMPTY: zendtokentype = -2;
-#[no_mangle]
 pub extern "C" fn get_token_type_name(
     token_type: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {

@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::test::zend_test_globals;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -108,7 +109,6 @@ extern "C" {
     fn zend_fiber_stack_base(stack: *mut zend_fiber_stack) -> *mut ::core::ffi::c_void;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_object_std_dtor(object: *mut zend_object);
-    static mut zend_test_globals: zend_zend_test_globals;
     fn zend_exception_set_previous(
         exception: *mut zend_object,
         add_previous: *mut zend_object,
@@ -1302,7 +1302,6 @@ unsafe extern "C" fn zim__ZendTestFiber_pipeTo(
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_fiber_init() {
     zend_test_fiber_class = register_class__ZendTestFiber();
     (*zend_test_fiber_class).c2rust_unnamed_0.create_object = Some(

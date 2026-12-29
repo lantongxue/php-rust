@@ -1,28 +1,28 @@
 extern "C" {
-    fn uriResetUriA(uri: *mut UriUriA);
-    fn uriCopyRangeAsNeededA(
-        destRange: *mut UriTextRangeA,
-        sourceRange: *const UriTextRangeA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
     fn uriResetUriW(uri: *mut UriUriW);
-    fn uriCopyRangeAsNeededW(
-        destRange: *mut UriTextRangeW,
-        sourceRange: *const UriTextRangeW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriPreventLeakageA(
-        uri: *mut UriUriA,
-        revertMask: ::core::ffi::c_uint,
-        memory: *mut UriMemoryManager,
-    );
+    fn uriResetUriA(uri: *mut UriUriA);
     fn uriPreventLeakageW(
         uri: *mut UriUriW,
         revertMask: ::core::ffi::c_uint,
         memory: *mut UriMemoryManager,
     );
+    fn uriPreventLeakageA(
+        uri: *mut UriUriA,
+        revertMask: ::core::ffi::c_uint,
+        memory: *mut UriMemoryManager,
+    );
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
+    fn uriCopyRangeAsNeededW(
+        destRange: *mut UriTextRangeW,
+        sourceRange: *const UriTextRangeW,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    fn uriCopyRangeAsNeededA(
+        destRange: *mut UriTextRangeA,
+        sourceRange: *const UriTextRangeA,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    static mut defaultMemoryManager: UriMemoryManager;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

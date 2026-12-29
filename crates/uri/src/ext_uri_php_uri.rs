@@ -1,6 +1,17 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_uri_php_uri_common::php_uri_property_read_helper;
+use crate::ext_uri_php_uri_common::php_uri_property_write_str_helper;
+use crate::ext_uri_php_uri_common::php_uri_property_write_str_or_null_helper;
+use crate::ext_uri_php_uri_common::php_uri_property_write_long_or_null_helper;
+use crate::ext_uri_uri_parser_php_parse_url::php_uri_parser_php_parse_url;
+use crate::ext_uri_uri_parser_rfc3986::php_uri_parser_rfc3986_userinfo_read;
+use crate::ext_uri_uri_parser_rfc3986::php_uri_parser_rfc3986_userinfo_write;
+use crate::ext_uri_uri_parser_rfc3986::php_uri_parser_rfc3986;
+use crate::ext_uri_uri_parser_whatwg::zm_activate_uri_parser_whatwg;
+use crate::ext_uri_uri_parser_whatwg::zm_post_zend_deactivate_uri_parser_whatwg;
+use crate::ext_uri_uri_parser_whatwg::php_uri_parser_whatwg;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -192,27 +203,6 @@ extern "C" {
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_objects_clone_members(new_object: *mut zend_object, old_object: *mut zend_object);
     fn zend_object_std_dtor(object: *mut zend_object);
-    fn php_uri_property_read_helper(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        property_name: php_uri_property_name,
-        component_read_mode: php_uri_component_read_mode,
-    );
-    fn php_uri_property_write_str_helper(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        property_name: php_uri_property_name,
-    );
-    fn php_uri_property_write_str_or_null_helper(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        property_name: php_uri_property_name,
-    );
-    fn php_uri_property_write_long_or_null_helper(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        property_name: php_uri_property_name,
-    );
     static mut zend_ce_throwable: *mut zend_class_entry;
     static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
@@ -250,24 +240,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static php_uri_parser_whatwg: php_uri_parser;
-    fn zm_activate_uri_parser_whatwg(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_post_zend_deactivate_uri_parser_whatwg() -> zend_result;
-    static php_uri_parser_rfc3986: php_uri_parser;
-    fn php_uri_parser_rfc3986_userinfo_read(
-        uri: *mut ::core::ffi::c_void,
-        read_mode: php_uri_component_read_mode,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn php_uri_parser_rfc3986_userinfo_write(
-        uri: *mut ::core::ffi::c_void,
-        value: *mut zval,
-        errors: *mut zval,
-    ) -> zend_result;
-    static php_uri_parser_php_parse_url: php_uri_parser;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -784,19 +756,14 @@ pub static mut php_uri_ce_comparison_mode: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut php_uri_ce_exception: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_uri_ce_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_uri_ce_invalid_uri_exception: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_uri_ce_whatwg_invalid_url_exception: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_uri_ce_whatwg_url_validation_error_type: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_uri_ce_whatwg_url_validation_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut object_handlers_rfc3986_uri: zend_object_handlers = _zend_object_handlers {

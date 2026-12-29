@@ -12,6 +12,8 @@ pub struct zip_file {
     _private: [u8; 0],
 }
 extern "C" {
+    fn php_zip_archive_release(archive: *mut php_zip_archive);
+    fn php_zip_archive_addref(archive: *mut php_zip_archive);
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -99,8 +101,6 @@ extern "C" {
         suffix: *const ::core::ffi::c_char,
         sufflen: size_t,
     ) -> *mut zend_string;
-    fn php_zip_archive_addref(archive: *mut php_zip_archive);
-    fn php_zip_archive_release(archive: *mut php_zip_archive);
     fn zip_close(_: *mut zip_t) -> ::core::ffi::c_int;
     fn zip_error_fini(_: *mut zip_error_t);
     fn zip_error_strerror(_: *mut zip_error_t) -> *const ::core::ffi::c_char;
@@ -1133,7 +1133,6 @@ static zip_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = p
         stream_metadata: None,
     }
 });
-#[no_mangle]
 pub static php_stream_zip_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
         wops: &raw const zip_stream_wops as *const _,

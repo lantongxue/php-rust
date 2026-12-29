@@ -1,4 +1,31 @@
 extern "C" {
+    fn uriParseSingleUriExMmW(
+        uri: *mut UriUriW,
+        first: *const wchar_t,
+        afterLast: *const wchar_t,
+        errorPos: *mut *const wchar_t,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
+    fn uriInternalSetHostMmW(
+        uri: *mut UriUriW,
+        hostType: UriHostType,
+        first: *const wchar_t,
+        afterLast: *const wchar_t,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriInternalSetHostMmA(
+        uri: *mut UriUriA,
+        hostType: UriHostType,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriFreeUriMembersMmW(
+        uri: *mut UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    static mut defaultMemoryManager: UriMemoryManager;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -13,33 +40,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn uriFreeUriMembersMmA(
         uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriParseSingleUriExMmW(
-        uri: *mut UriUriW,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        errorPos: *mut *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFreeUriMembersMmW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriInternalSetHostMmA(
-        uri: *mut UriUriA,
-        hostType: UriHostType,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriInternalSetHostMmW(
-        uri: *mut UriUriW,
-        hostType: UriHostType,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
 }

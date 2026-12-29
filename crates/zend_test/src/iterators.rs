@@ -749,7 +749,6 @@ unsafe extern "C" fn zim_ZendTest_Iterators_TraversableTest_getIterator(
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_iterators_init() {
     traversable_test_ce = register_class_ZendTest_Iterators_TraversableTest(
         zend_ce_aggregate,

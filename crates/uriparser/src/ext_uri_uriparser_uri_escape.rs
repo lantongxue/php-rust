@@ -1,11 +1,8 @@
+use crate::ext_uri_uriparser_uri_common::uriHexdigToIntA;
+use crate::ext_uri_uriparser_uri_common::uriHexToLetterExA;
+use crate::ext_uri_uriparser_uri_common::uriHexdigToIntW;
+use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
 extern "C" {
-    fn uriHexdigToIntA(hexdig: ::core::ffi::c_char) -> ::core::ffi::c_uchar;
-    fn uriHexToLetterExA(
-        value: ::core::ffi::c_uint,
-        uppercase: UriBool,
-    ) -> ::core::ffi::c_char;
-    fn uriHexdigToIntW(hexdig: wchar_t) -> ::core::ffi::c_uchar;
-    fn uriHexToLetterExW(value: ::core::ffi::c_uint, uppercase: UriBool) -> wchar_t;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type wchar_t = i32;
@@ -34,7 +31,6 @@ pub unsafe extern "C" fn uriEscapeA(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriEscapeExA(
     mut inFirst: *const ::core::ffi::c_char,
     mut inAfterLast: *const ::core::ffi::c_char,
@@ -173,7 +169,6 @@ pub unsafe extern "C" fn uriUnescapeInPlaceA(
 ) -> *const ::core::ffi::c_char {
     return uriUnescapeInPlaceExA(inout, URI_FALSE, URI_BR_DONT_TOUCH);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriUnescapeInPlaceExA(
     mut inout: *mut ::core::ffi::c_char,
     mut plusToSpace: UriBool,
@@ -345,7 +340,6 @@ pub unsafe extern "C" fn uriEscapeW(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriEscapeExW(
     mut inFirst: *const wchar_t,
     mut inAfterLast: *const wchar_t,
@@ -478,7 +472,6 @@ pub unsafe extern "C" fn uriEscapeExW(
 pub unsafe extern "C" fn uriUnescapeInPlaceW(mut inout: *mut wchar_t) -> *const wchar_t {
     return uriUnescapeInPlaceExW(inout, URI_FALSE, URI_BR_DONT_TOUCH);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriUnescapeInPlaceExW(
     mut inout: *mut wchar_t,
     mut plusToSpace: UriBool,

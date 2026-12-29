@@ -1,24 +1,24 @@
 extern "C" {
-    fn uriMakeOwnerMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
     fn uriMakeOwnerMmW(
         uri: *mut UriUriW,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
-    fn uriCopyRangeAsNeededA(
-        destRange: *mut UriTextRangeA,
-        sourceRange: *const UriTextRangeA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
     fn uriCopyRangeAsNeededW(
         destRange: *mut UriTextRangeW,
         sourceRange: *const UriTextRangeW,
         memory: *mut UriMemoryManager,
     ) -> UriBool;
+    fn uriCopyRangeAsNeededA(
+        destRange: *mut UriTextRangeA,
+        sourceRange: *const UriTextRangeA,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
     static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
+    fn uriMakeOwnerMmA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

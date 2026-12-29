@@ -1,4 +1,7 @@
 // The format strings below need a static, NUL-terminated status message.
+use crate::ext_zlib_zlib_filter::php_zlib_filter_factory;
+use crate::ext_zlib_zlib_fopen_wrapper::php_stream_gzopen;
+use crate::ext_zlib_zlib_fopen_wrapper::php_stream_gzip_wrapper;
 fn rust_zlib_error_message(status: ::core::ffi::c_int) -> *const ::core::ffi::c_char {
     zlib_rs::ReturnCode::try_from_c_int(status)
         .map_or(c"".as_ptr(), |code| code.error_message())
@@ -359,16 +362,6 @@ extern "C" {
         version: *const ::core::ffi::c_char,
         stream_size: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_stream_gzopen(
-        wrapper: *mut php_stream_wrapper,
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    static php_stream_gzip_wrapper: php_stream_wrapper;
-    static php_zlib_filter_factory: php_stream_filter_factory;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

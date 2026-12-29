@@ -64,13 +64,10 @@ pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const URI_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
-#[no_mangle]
 pub static mut uriSafeToPointToA: *const ::core::ffi::c_char = b"X\0" as *const u8
     as *const ::core::ffi::c_char;
-#[no_mangle]
 pub static mut uriConstPwdA: *const ::core::ffi::c_char = b".\0" as *const u8
     as *const ::core::ffi::c_char;
-#[no_mangle]
 pub static mut uriConstParentA: *const ::core::ffi::c_char = b"..\0" as *const u8
     as *const ::core::ffi::c_char;
 #[no_mangle]
@@ -614,13 +611,11 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsAbsoluteA(
     }
     return uriRemoveDotSegmentsExA(uri, ABSOLUTE, (*uri).owner, memory);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriHexdigToIntA(
     mut hexdig: ::core::ffi::c_char,
 ) -> ::core::ffi::c_uchar {
     return crate::uriparser_core::hexdig_to_int(hexdig as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriHexToLetterExA(
     mut value: ::core::ffi::c_uint,
     mut uppercase: UriBool,
@@ -1411,7 +1406,6 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsAbsoluteW(
     }
     return uriRemoveDotSegmentsExW(uri, ABSOLUTE, (*uri).owner, memory);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_uchar {
     match hexdig {
         48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {
@@ -1429,7 +1423,6 @@ pub unsafe extern "C" fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_
         _ => return 0 as ::core::ffi::c_uchar,
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriHexToLetterExW(
     mut value: ::core::ffi::c_uint,
     mut uppercase: UriBool,

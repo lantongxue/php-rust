@@ -1,3 +1,7 @@
+use crate::ext_uri_uriparser_uri_escape::uriEscapeExA;
+use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExA;
+use crate::ext_uri_uriparser_uri_escape::uriEscapeExW;
+use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExW;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -10,30 +14,6 @@ extern "C" {
         __n: size_t,
     ) -> ::core::ffi::c_int;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn uriEscapeExA(
-        inFirst: *const ::core::ffi::c_char,
-        inAfterLast: *const ::core::ffi::c_char,
-        out: *mut ::core::ffi::c_char,
-        spaceToPlus: UriBool,
-        normalizeBreaks: UriBool,
-    ) -> *mut ::core::ffi::c_char;
-    fn uriUnescapeInPlaceExA(
-        inout: *mut ::core::ffi::c_char,
-        plusToSpace: UriBool,
-        breakConversion: UriBreakConversion,
-    ) -> *const ::core::ffi::c_char;
-    fn uriEscapeExW(
-        inFirst: *const wchar_t,
-        inAfterLast: *const wchar_t,
-        out: *mut wchar_t,
-        spaceToPlus: UriBool,
-        normalizeBreaks: UriBool,
-    ) -> *mut wchar_t;
-    fn uriUnescapeInPlaceExW(
-        inout: *mut wchar_t,
-        plusToSpace: UriBool,
-        breakConversion: UriBreakConversion,
-    ) -> *const wchar_t;
     fn wcsncmp(
         __s1: *const wchar_t,
         __s2: *const wchar_t,

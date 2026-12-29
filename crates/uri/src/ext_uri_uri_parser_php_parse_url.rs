@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_uri_php_uri::php_uri_ce_invalid_uri_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -44,7 +45,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    static mut php_uri_ce_invalid_uri_exception: *mut zend_class_entry;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
@@ -473,7 +473,6 @@ unsafe extern "C" fn uri_parser_php_parse_url_destroy(mut uri: *mut ::core::ffi:
     }
     php_url_free(parse_url_uri);
 }
-#[no_mangle]
 pub static php_uri_parser_php_parse_url: php_zend_helpers::SyncStatic<php_uri_parser> = php_zend_helpers::SyncStatic({
     php_uri_parser {
         name: PHP_URI_PARSER_PHP_PARSE_URL.as_ptr(),

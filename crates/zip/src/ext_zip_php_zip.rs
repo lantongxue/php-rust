@@ -1,3 +1,4 @@
+use crate::ext_zip_zip_stream::php_stream_zip_wrapper;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -23,6 +24,12 @@ pub struct zip_source {
     _private: [u8; 0],
 }
 extern "C" {
+    fn php_stream_zip_open(
+        obj: *mut ze_zip_object,
+        sb: *mut zip_stat,
+        mode: *const ::core::ffi::c_char,
+        flags: zip_flags_t,
+    ) -> *mut php_stream;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -610,13 +617,6 @@ extern "C" {
         method: zip_uint16_t,
         encode: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_stream_zip_open(
-        obj: *mut ze_zip_object,
-        sb: *mut zip_stat,
-        mode: *const ::core::ffi::c_char,
-        flags: zip_flags_t,
-    ) -> *mut php_stream;
-    static php_stream_zip_wrapper: php_stream_wrapper;
     static mut zend_ce_countable: *mut zend_class_entry;
     fn php_glob(
         _: *const ::core::ffi::c_char,

@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_uri_php_uri::php_uri_ce_error;
+use crate::ext_uri_php_uri::php_uri_ce_invalid_uri_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -116,8 +118,6 @@ extern "C" {
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    static mut php_uri_ce_error: *mut zend_class_entry;
-    static mut php_uri_ce_invalid_uri_exception: *mut zend_class_entry;
     fn uriHasHostA(uri: *const UriUriA) -> UriBool;
     fn uriParseSingleUriExMmA(
         uri: *mut UriUriA,
@@ -795,7 +795,6 @@ unsafe extern "C" fn php_uri_parser_rfc3986_scheme_write(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_parser_rfc3986_userinfo_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
@@ -820,7 +819,6 @@ pub unsafe extern "C" fn php_uri_parser_rfc3986_userinfo_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_parser_rfc3986_userinfo_write(
     mut uri: *mut ::core::ffi::c_void,
     mut value: *mut zval,
@@ -1747,7 +1745,6 @@ unsafe extern "C" fn php_uri_parser_rfc3986_destroy(mut uri: *mut ::core::ffi::c
     uriFreeUriMembersMmA(&raw mut (*uriparser_uris).normalized_uri, (*mm));
     _efree(uriparser_uris as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub static php_uri_parser_rfc3986: php_zend_helpers::SyncStatic<php_uri_parser> = php_zend_helpers::SyncStatic({
     php_uri_parser {
         name: PHP_URI_PARSER_RFC3986.as_ptr(),

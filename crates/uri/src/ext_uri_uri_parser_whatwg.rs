@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_uri_php_uri::php_uri_ce_whatwg_invalid_url_exception;
+use crate::ext_uri_php_uri::php_uri_ce_whatwg_url_validation_error_type;
+use crate::ext_uri_php_uri::php_uri_ce_whatwg_url_validation_error;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -124,9 +127,6 @@ extern "C" {
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    static mut php_uri_ce_whatwg_invalid_url_exception: *mut zend_class_entry;
-    static mut php_uri_ce_whatwg_url_validation_error_type: *mut zend_class_entry;
-    static mut php_uri_ce_whatwg_url_validation_error: *mut zend_class_entry;
     fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
     fn lexbor_mraw_destroy(mraw: *mut lexbor_mraw_t, destroy_self: bool) -> *mut lexbor_mraw_t;
     fn lexbor_str_init_append(
@@ -1591,7 +1591,6 @@ unsafe extern "C" fn php_uri_parser_whatwg_fragment_write(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_uri_parser_whatwg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1627,7 +1626,6 @@ pub unsafe extern "C" fn zm_activate_uri_parser_whatwg(
     );
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_post_zend_deactivate_uri_parser_whatwg() -> zend_result {
     lxb_unicode_idna_destroy(&raw mut lexbor_idna, false_0 != 0);
     memset(
@@ -1800,7 +1798,6 @@ unsafe extern "C" fn php_uri_parser_whatwg_destroy(mut uri: *mut ::core::ffi::c_
     let mut lexbor_uri: *mut lxb_url_t = uri as *mut lxb_url_t;
     lxb_url_destroy(lexbor_uri);
 }
-#[no_mangle]
 pub static php_uri_parser_whatwg: php_zend_helpers::SyncStatic<php_uri_parser> = php_zend_helpers::SyncStatic({
     php_uri_parser {
         name: PHP_URI_PARSER_WHATWG.as_ptr(),

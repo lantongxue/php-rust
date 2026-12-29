@@ -1,4 +1,35 @@
+use crate::ext_uri_uriparser_uri_common::uriHexdigToIntA;
+use crate::ext_uri_uriparser_uri_common::uriHexToLetterExA;
+use crate::ext_uri_uriparser_uri_common::uriHexdigToIntW;
+use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
+use crate::ext_uri_uriparser_uri_normalize_base::uriIsUnreserved;
 extern "C" {
+    fn uriRemoveDotSegmentsExW(
+        uri: *mut UriUriW,
+        relative: UriBool,
+        pathOwned: UriBool,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    fn uriRemoveDotSegmentsExA(
+        uri: *mut UriUriA,
+        relative: UriBool,
+        pathOwned: UriBool,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
+    fn uriFixEmptyTrailSegmentW(uri: *mut UriUriW, memory: *mut UriMemoryManager);
+    fn uriFixEmptyTrailSegmentA(uri: *mut UriUriA, memory: *mut UriMemoryManager);
+    fn uriCopyRangeW(
+        destRange: *mut UriTextRangeW,
+        sourceRange: *const UriTextRangeW,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    fn uriCopyRangeA(
+        destRange: *mut UriTextRangeA,
+        sourceRange: *const UriTextRangeA,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    static mut defaultMemoryManager: UriMemoryManager;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -9,40 +40,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn uriIsUnreserved(code: ::core::ffi::c_int) -> UriBool;
-    fn uriCopyRangeA(
-        destRange: *mut UriTextRangeA,
-        sourceRange: *const UriTextRangeA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriRemoveDotSegmentsExA(
-        uri: *mut UriUriA,
-        relative: UriBool,
-        pathOwned: UriBool,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriHexdigToIntA(hexdig: ::core::ffi::c_char) -> ::core::ffi::c_uchar;
-    fn uriHexToLetterExA(
-        value: ::core::ffi::c_uint,
-        uppercase: UriBool,
-    ) -> ::core::ffi::c_char;
-    fn uriFixEmptyTrailSegmentA(uri: *mut UriUriA, memory: *mut UriMemoryManager);
-    fn uriCopyRangeW(
-        destRange: *mut UriTextRangeW,
-        sourceRange: *const UriTextRangeW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriRemoveDotSegmentsExW(
-        uri: *mut UriUriW,
-        relative: UriBool,
-        pathOwned: UriBool,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriHexdigToIntW(hexdig: wchar_t) -> ::core::ffi::c_uchar;
-    fn uriHexToLetterExW(value: ::core::ffi::c_uint, uppercase: UriBool) -> wchar_t;
-    fn uriFixEmptyTrailSegmentW(uri: *mut UriUriW, memory: *mut UriMemoryManager);
-    static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

@@ -734,7 +734,6 @@ unsafe fn try_open_rust_gzip(
     Some(stream)
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_gzopen(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
@@ -1001,7 +1000,6 @@ static gzip_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = 
         stream_metadata: None,
     }
 });
-#[no_mangle]
 pub static php_stream_gzip_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
         wops: &raw const gzip_stream_wops as *const _,

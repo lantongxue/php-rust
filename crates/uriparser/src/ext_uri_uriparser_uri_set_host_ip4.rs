@@ -1,26 +1,18 @@
+use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
+use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
 extern "C" {
-    fn uriParseIpFourAddressA(
-        octetOutput: *mut ::core::ffi::c_uchar,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn uriParseIpFourAddressW(
-        octetOutput: *mut ::core::ffi::c_uchar,
+    fn uriInternalSetHostMmW(
+        uri: *mut UriUriW,
+        hostType: UriHostType,
         first: *const wchar_t,
         afterLast: *const wchar_t,
+        memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
     fn uriInternalSetHostMmA(
         uri: *mut UriUriA,
         hostType: UriHostType,
         first: *const ::core::ffi::c_char,
         afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriInternalSetHostMmW(
-        uri: *mut UriUriW,
-        hostType: UriHostType,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
 }

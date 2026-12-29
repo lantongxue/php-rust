@@ -6,6 +6,16 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fiber::zend_test_fiber_init;
+use crate::iterators::zend_test_iterators_init;
+use crate::object_handlers::zend_test_object_handlers_init;
+use crate::observer::zend_test_observer_init;
+use crate::observer::zend_test_observer_shutdown;
+use crate::observer::zend_test_observer_ginit;
+use crate::observer::zend_test_observer_gshutdown;
+use crate::zend_mm_custom_handlers::zend_test_mm_custom_handlers_rshutdown;
+use crate::zend_mm_custom_handlers::zend_test_mm_custom_handlers_rinit;
+use crate::zend_mm_custom_handlers::zend_test_mm_custom_handlers_minit;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -537,19 +547,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn zend_test_fiber_init();
-    fn zend_test_observer_init(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn zend_test_observer_shutdown(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn zend_test_observer_ginit(zend_test_globals_0: *mut zend_zend_test_globals);
-    fn zend_test_observer_gshutdown(zend_test_globals_0: *mut zend_zend_test_globals);
-    fn zend_test_iterators_init();
-    fn zend_test_object_handlers_init();
     fn zend_mark_internal_attribute(
         ce: *mut zend_class_entry,
     ) -> *mut zend_internal_attribute;
@@ -614,12 +611,6 @@ extern "C" {
         data: *const ::core::ffi::c_void,
         size: size_t,
     ) -> zend_result;
-    fn zend_test_mm_custom_handlers_minit(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn zend_test_mm_custom_handlers_rinit();
-    fn zend_test_mm_custom_handlers_rshutdown();
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn _php_stream_free(
@@ -1493,7 +1484,6 @@ fn zend_call_stack_limit(
 }
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const LOG_DEBUG: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut zend_test_globals: zend_zend_test_globals = _zend_zend_test_globals {
     observer_enabled: 0,
     observer_show_output: 0,

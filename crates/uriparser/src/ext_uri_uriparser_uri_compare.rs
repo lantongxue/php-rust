@@ -1,13 +1,13 @@
 extern "C" {
+    fn uriRangeEqualsW(a: *const UriTextRangeW, b: *const UriTextRangeW) -> bool;
+    fn uriRangeEqualsA(a: *const UriTextRangeA, b: *const UriTextRangeA) -> bool;
+    fn uriHasHostW(uri: *const UriUriW) -> UriBool;
     fn memcmp(
         __s1: *const ::core::ffi::c_void,
         __s2: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> ::core::ffi::c_int;
     fn uriHasHostA(uri: *const UriUriA) -> UriBool;
-    fn uriHasHostW(uri: *const UriUriW) -> UriBool;
-    fn uriRangeEqualsA(a: *const UriTextRangeA, b: *const UriTextRangeA) -> bool;
-    fn uriRangeEqualsW(a: *const UriTextRangeW, b: *const UriTextRangeW) -> bool;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

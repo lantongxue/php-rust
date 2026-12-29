@@ -1,16 +1,13 @@
+use crate::ext_uri_uriparser_uri_common::uriHexToLetterExA;
+use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
 extern "C" {
+    fn uriHasHostW(uri: *const UriUriW) -> UriBool;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn uriHasHostA(uri: *const UriUriA) -> UriBool;
-    fn uriHasHostW(uri: *const UriUriW) -> UriBool;
-    fn uriHexToLetterExA(
-        value: ::core::ffi::c_uint,
-        uppercase: UriBool,
-    ) -> ::core::ffi::c_char;
-    fn uriHexToLetterExW(value: ::core::ffi::c_uint, uppercase: UriBool) -> wchar_t;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

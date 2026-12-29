@@ -1,6 +1,6 @@
 extern "C" {
-    fn uriPushToStack(parser: *mut UriIp4Parser, digit: ::core::ffi::c_uchar);
     fn uriStackToOctet(parser: *mut UriIp4Parser, octet: *mut ::core::ffi::c_uchar);
+    fn uriPushToStack(parser: *mut UriIp4Parser, digit: ::core::ffi::c_uchar);
 }
 pub type wchar_t = i32;
 pub type UriIp4Parser = UriIp4ParserStruct;
@@ -20,7 +20,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-#[no_mangle]
 pub unsafe extern "C" fn uriParseIpFourAddressA(
     mut octetOutput: *mut ::core::ffi::c_uchar,
     mut first: *const ::core::ffi::c_char,
@@ -241,7 +240,6 @@ unsafe fn uriParseDecOctetFourA(
         _ => return first,
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseIpFourAddressW(
     mut octetOutput: *mut ::core::ffi::c_uchar,
     mut first: *const wchar_t,

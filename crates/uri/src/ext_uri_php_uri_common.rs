@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_uri_php_uri::php_uri_ce_error;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -58,7 +59,6 @@ extern "C" {
         class_name: *const ::core::ffi::c_char,
         prop_name: *const ::core::ffi::c_char,
     );
-    static mut php_uri_ce_error: *mut zend_class_entry;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
@@ -532,7 +532,6 @@ unsafe extern "C" fn get_known_string_by_property_name(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_property_read_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -625,7 +624,6 @@ unsafe fn php_uri_property_write_helper(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_property_write_str_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -705,7 +703,6 @@ pub unsafe extern "C" fn php_uri_property_write_str_helper(
         }) as uint32_t;
     php_uri_property_write_helper(execute_data, return_value, property_name, &raw mut zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_property_write_str_or_null_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -789,7 +786,6 @@ pub unsafe extern "C" fn php_uri_property_write_str_or_null_helper(
     }
     php_uri_property_write_helper(execute_data, return_value, property_name, &raw mut zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_property_write_long_or_null_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

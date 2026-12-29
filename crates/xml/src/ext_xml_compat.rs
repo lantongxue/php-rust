@@ -1420,7 +1420,6 @@ static error_mapping: php_zend_helpers::SyncStatic<[*const XML_Char; 102]> = php
     b"Missing encoding in text declaration\0" as *const u8 as *const ::core::ffi::c_char
         as *const XML_Char,
 ]);
-#[no_mangle]
 pub unsafe extern "C" fn php_XML_ErrorString(
     mut code: ::core::ffi::c_int,
 ) -> *const XML_Char {

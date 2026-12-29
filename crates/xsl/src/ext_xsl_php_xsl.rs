@@ -1,6 +1,19 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_importStylesheet;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_transformToDoc;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_transformToUri;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_transformToXml;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_setParameter;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_getParameter;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_removeParameter;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_registerPHPFunctions;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_registerPHPFunctionNS;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_setProfiling;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_setSecurityPrefs;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_getSecurityPrefs;
+use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_hasExsltSupport;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -14,6 +27,14 @@ pub struct _xsltCompMatch {
     _private: [u8; 0],
 }
 extern "C" {
+    fn xsl_ext_function_string_php(
+        ctxt: xmlXPathParserContextPtr,
+        nargs: ::core::ffi::c_int,
+    );
+    fn xsl_ext_function_object_php(
+        ctxt: xmlXPathParserContextPtr,
+        nargs: ::core::ffi::c_int,
+    );
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -225,66 +246,6 @@ extern "C" {
         name: *const xmlChar,
         URI: *const xmlChar,
     ) -> ::core::ffi::c_int;
-    fn xsl_ext_function_string_php(
-        ctxt: xmlXPathParserContextPtr,
-        nargs: ::core::ffi::c_int,
-    );
-    fn xsl_ext_function_object_php(
-        ctxt: xmlXPathParserContextPtr,
-        nargs: ::core::ffi::c_int,
-    );
-    fn zim_XSLTProcessor_importStylesheet(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_transformToDoc(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_transformToUri(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_transformToXml(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_setParameter(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_getParameter(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_removeParameter(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_hasExsltSupport(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_registerPHPFunctions(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_registerPHPFunctionNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_setProfiling(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_setSecurityPrefs(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_XSLTProcessor_getSecurityPrefs(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
     fn xsltSetGenericErrorFunc(
         ctx: *mut ::core::ffi::c_void,
         handler: xmlGenericErrorFunc,
@@ -1307,14 +1268,12 @@ pub unsafe extern "C" fn xsl_objects_new(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     return &raw mut (*intern).std;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xsl_prop_max_template_depth(
     mut object: *mut zend_object,
 ) -> *mut zval {
     return (&raw mut (*object).properties_table as *mut zval)
         .offset(2 as ::core::ffi::c_int as isize) as *mut zval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xsl_prop_max_template_vars(
     mut object: *mut zend_object,
 ) -> *mut zval {

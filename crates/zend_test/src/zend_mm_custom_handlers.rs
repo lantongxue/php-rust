@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::test::zend_test_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
@@ -59,7 +60,6 @@ extern "C" {
         _gc: *mut php_zend_layout::OptExternFn0<size_t>,
         _shutdown: *mut php_zend_layout::OptExternFn2<bool, bool, ()>,
     );
-    static mut zend_test_globals: zend_zend_test_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -399,11 +399,9 @@ pub unsafe extern "C" fn zend_test_mm_custom_handlers_shutdown() {
         zend_test_globals.original_heap,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_mm_custom_handlers_rshutdown() {
     zend_test_mm_custom_handlers_shutdown();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_mm_custom_handlers_rinit() {
     if php_zend_type_core::value_is_nonzero(zend_test_globals.zend_mm_custom_handlers_enabled) {
         zend_test_mm_custom_handlers_init();
@@ -441,7 +439,6 @@ static mut ini_entries: [zend_ini_entry_def; 2] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 2];
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_mm_custom_handlers_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::test::zend_test_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
@@ -116,7 +117,6 @@ extern "C" {
     ) -> zend_result;
     static mut zend_ce_fiber: *mut zend_class_entry;
     fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
-    static mut zend_test_globals: zend_zend_test_globals;
     fn zend_observer_fcall_register(_: zend_observer_fcall_init);
     fn zend_observer_add_begin_handler(
         function: *mut zend_function,
@@ -1262,7 +1262,6 @@ static mut ini_entries: [zend_ini_entry_def; 21] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 21];
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_observer_init(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1359,7 +1358,6 @@ pub unsafe extern "C" fn zend_test_observer_init(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_observer_shutdown(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1377,7 +1375,6 @@ pub unsafe extern "C" fn zend_test_observer_shutdown(
         zend_unregister_ini_entries_ex(module_number, type_0);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_observer_ginit(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
@@ -1391,7 +1388,6 @@ pub unsafe extern "C" fn zend_test_observer_ginit(
         true,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_observer_gshutdown(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
