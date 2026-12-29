@@ -11,6 +11,61 @@ pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
+    fn lxb_html_tree_unref(tree: *mut lxb_html_tree_t) -> *mut lxb_html_tree_t;
+    fn lxb_html_tree_reset_insertion_mode_appropriately(tree: *mut lxb_html_tree_t);
+    fn lxb_html_tree_insertion_mode_in_template(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_init(
+        tree: *mut lxb_html_tree_t,
+        tkz: *mut lxb_html_tokenizer_t,
+    ) -> lxb_status_t;
+    fn lxb_html_tree_destroy(tree: *mut lxb_html_tree_t) -> *mut lxb_html_tree_t;
+    fn lxb_html_tree_create() -> *mut lxb_html_tree_t;
+    fn lxb_html_tree_clean(tree: *mut lxb_html_tree_t);
+    fn lxb_html_tokenizer_unref(
+        tkz: *mut lxb_html_tokenizer_t,
+    ) -> *mut lxb_html_tokenizer_t;
+    fn lxb_html_tokenizer_set_state_by_tag(
+        tkz: *mut lxb_html_tokenizer_t,
+        scripting: bool,
+        tag_id: lxb_tag_id_t,
+        ns: lxb_ns_id_t,
+    );
+    fn lxb_html_tokenizer_init(tkz: *mut lxb_html_tokenizer_t) -> lxb_status_t;
+    fn lxb_html_tokenizer_end(tkz: *mut lxb_html_tokenizer_t) -> lxb_status_t;
+    fn lxb_html_tokenizer_destroy(
+        tkz: *mut lxb_html_tokenizer_t,
+    ) -> *mut lxb_html_tokenizer_t;
+    fn lxb_html_tokenizer_create() -> *mut lxb_html_tokenizer_t;
+    fn lxb_html_tokenizer_clean(tkz: *mut lxb_html_tokenizer_t);
+    fn lxb_html_tokenizer_chunk(
+        tkz: *mut lxb_html_tokenizer_t,
+        data: *const lxb_char_t,
+        size: size_t,
+    ) -> lxb_status_t;
+    fn lxb_html_tokenizer_begin(tkz: *mut lxb_html_tokenizer_t) -> lxb_status_t;
+    fn lxb_html_interface_destroy(
+        intrfc: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lxb_html_interface_create(
+        document: *mut lxb_html_document_t,
+        tag_id: lxb_tag_id_t,
+        ns: lxb_ns_id_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lxb_html_html_element_interface_destroy(
+        html_element: *mut lxb_html_html_element_t,
+    ) -> *mut lxb_html_html_element_t;
+    fn lxb_html_form_element_interface_destroy(
+        form_element: *mut lxb_html_form_element_t,
+    ) -> *mut lxb_html_form_element_t;
+    fn lxb_html_document_interface_destroy(
+        document: *mut lxb_html_document_t,
+    ) -> *mut lxb_html_document_t;
+    fn lxb_html_document_interface_create(
+        document: *mut lxb_html_document_t,
+    ) -> *mut lxb_html_document_t;
     fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lexbor_array_push(
@@ -26,64 +81,9 @@ extern "C" {
         element: *mut lxb_dom_element_t,
     );
     fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lxb_html_tokenizer_create() -> *mut lxb_html_tokenizer_t;
-    fn lxb_html_tokenizer_init(tkz: *mut lxb_html_tokenizer_t) -> lxb_status_t;
-    fn lxb_html_tokenizer_unref(
-        tkz: *mut lxb_html_tokenizer_t,
-    ) -> *mut lxb_html_tokenizer_t;
-    fn lxb_html_tokenizer_clean(tkz: *mut lxb_html_tokenizer_t);
-    fn lxb_html_tokenizer_destroy(
-        tkz: *mut lxb_html_tokenizer_t,
-    ) -> *mut lxb_html_tokenizer_t;
-    fn lxb_html_tokenizer_begin(tkz: *mut lxb_html_tokenizer_t) -> lxb_status_t;
-    fn lxb_html_tokenizer_chunk(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        size: size_t,
-    ) -> lxb_status_t;
-    fn lxb_html_tokenizer_end(tkz: *mut lxb_html_tokenizer_t) -> lxb_status_t;
-    fn lxb_html_tokenizer_set_state_by_tag(
-        tkz: *mut lxb_html_tokenizer_t,
-        scripting: bool,
-        tag_id: lxb_tag_id_t,
-        ns: lxb_ns_id_t,
-    );
-    fn lxb_html_interface_create(
-        document: *mut lxb_html_document_t,
-        tag_id: lxb_tag_id_t,
-        ns: lxb_ns_id_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_html_interface_destroy(
-        intrfc: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_html_document_interface_create(
-        document: *mut lxb_html_document_t,
-    ) -> *mut lxb_html_document_t;
-    fn lxb_html_document_interface_destroy(
-        document: *mut lxb_html_document_t,
-    ) -> *mut lxb_html_document_t;
     fn lxb_html_document_destroy(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_document_t;
-    fn lxb_html_tree_create() -> *mut lxb_html_tree_t;
-    fn lxb_html_tree_init(
-        tree: *mut lxb_html_tree_t,
-        tkz: *mut lxb_html_tokenizer_t,
-    ) -> lxb_status_t;
-    fn lxb_html_tree_unref(tree: *mut lxb_html_tree_t) -> *mut lxb_html_tree_t;
-    fn lxb_html_tree_clean(tree: *mut lxb_html_tree_t);
-    fn lxb_html_tree_destroy(tree: *mut lxb_html_tree_t) -> *mut lxb_html_tree_t;
-    fn lxb_html_tree_reset_insertion_mode_appropriately(tree: *mut lxb_html_tree_t);
-    fn lxb_html_html_element_interface_destroy(
-        html_element: *mut lxb_html_html_element_t,
-    ) -> *mut lxb_html_html_element_t;
-    fn lxb_html_form_element_interface_destroy(
-        form_element: *mut lxb_html_form_element_t,
-    ) -> *mut lxb_html_form_element_t;
-    fn lxb_html_tree_insertion_mode_in_template(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

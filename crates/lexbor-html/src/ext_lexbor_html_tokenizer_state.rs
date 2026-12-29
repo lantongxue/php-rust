@@ -6,8 +6,24 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_tokenizer_state_comment::lxb_html_tokenizer_state_comment_before_start;
+use crate::ext_lexbor_html_tokenizer_state_doctype::lxb_html_tokenizer_state_doctype_before;
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 extern "C" {
+    fn lxb_html_tokenizer_validate_close_tag(tkz: *mut lxb_html_tokenizer_t);
+    fn lxb_html_tokenizer_error_add(
+        parse_errors: *mut lexbor_array_obj_t,
+        pos: *const lxb_char_t,
+        id: lxb_html_tokenizer_error_id_t,
+    ) -> *mut lxb_html_tokenizer_error_t;
+    fn lxb_html_tokenizer_current_namespace(
+        tkz: *mut lxb_html_tokenizer_t,
+    ) -> lxb_ns_id_t;
+    fn lxb_html_tokenizer_attr_last_duplicate(tkz: *mut lxb_html_tokenizer_t);
+    fn lxb_html_token_attr_append(
+        token: *mut lxb_html_token_t,
+        dobj: *mut lexbor_dobject_t,
+    ) -> *mut lxb_html_token_attr_t;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -46,30 +62,6 @@ extern "C" {
         sec: *const lxb_char_t,
         size: size_t,
     ) -> bool;
-    fn lxb_html_token_attr_append(
-        token: *mut lxb_html_token_t,
-        dobj: *mut lexbor_dobject_t,
-    ) -> *mut lxb_html_token_attr_t;
-    fn lxb_html_tokenizer_error_add(
-        parse_errors: *mut lexbor_array_obj_t,
-        pos: *const lxb_char_t,
-        id: lxb_html_tokenizer_error_id_t,
-    ) -> *mut lxb_html_tokenizer_error_t;
-    fn lxb_html_tokenizer_current_namespace(
-        tkz: *mut lxb_html_tokenizer_t,
-    ) -> lxb_ns_id_t;
-    fn lxb_html_tokenizer_attr_last_duplicate(tkz: *mut lxb_html_tokenizer_t);
-    fn lxb_html_tokenizer_validate_close_tag(tkz: *mut lxb_html_tokenizer_t);
-    fn lxb_html_tokenizer_state_comment_before_start(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_doctype_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
     static lexbor_str_res_map_num: [lxb_char_t; 256];
     static lexbor_str_res_map_hex: [lxb_char_t; 256];
     static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
@@ -80110,7 +80102,6 @@ unsafe extern "C" fn lxb_html_tokenizer_state_tag_name(
     }
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_state_before_attribute_name(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
@@ -80976,7 +80967,6 @@ unsafe extern "C" fn lxb_html_tokenizer_state_after_attribute_value_quoted(
     );
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_state_cr(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
@@ -80996,7 +80986,6 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_cr(
     (*tkz).state = (*tkz).state_return;
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_state_self_closing_start_tag(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
@@ -81669,7 +81658,6 @@ unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section_end(
     );
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_state_char_ref(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,

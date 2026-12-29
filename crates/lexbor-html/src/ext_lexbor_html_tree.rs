@@ -6,11 +6,147 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_tree_error::lxb_html_tree_error_add;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
+    fn lxb_html_tree_open_elements_remove_by_node(
+        tree: *mut lxb_html_tree_t,
+        node: *mut lxb_dom_node_t,
+    );
+    fn lxb_html_tree_open_elements_pop_until_tag_id(
+        tree: *mut lxb_html_tree_t,
+        tag_id: lxb_tag_id_t,
+        ns: lxb_ns_id_t,
+        exclude: bool,
+    );
+    fn lxb_html_tree_open_elements_pop_until_node(
+        tree: *mut lxb_html_tree_t,
+        node: *mut lxb_dom_node_t,
+        exclude: bool,
+    );
+    fn lxb_html_tree_open_elements_find_reverse(
+        tree: *mut lxb_html_tree_t,
+        tag_id: lxb_tag_id_t,
+        ns: lxb_ns_id_t,
+        return_index: *mut size_t,
+    ) -> *mut lxb_dom_node_t;
+    fn lxb_html_tree_open_elements_find_by_node_reverse(
+        tree: *mut lxb_html_tree_t,
+        node: *mut lxb_dom_node_t,
+        return_pos: *mut size_t,
+    ) -> bool;
+    fn lxb_html_tree_open_elements_find_by_node(
+        tree: *mut lxb_html_tree_t,
+        node: *mut lxb_dom_node_t,
+        return_pos: *mut size_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_text(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_initial(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_table_body(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_table(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_row(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_head(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_frameset(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_column_group(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_cell(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_caption(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_body(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_foreign_content(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_before_head(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_after_head(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_active_formatting_remove_by_node(
+        tree: *mut lxb_html_tree_t,
+        node: *mut lxb_dom_node_t,
+    );
+    fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_element_t;
+    fn lxb_html_tree_active_formatting_find_by_node_reverse(
+        tree: *mut lxb_html_tree_t,
+        node: *mut lxb_dom_node_t,
+        return_pos: *mut size_t,
+    ) -> bool;
+    fn lxb_html_tokenizer_unref(
+        tkz: *mut lxb_html_tokenizer_t,
+    ) -> *mut lxb_html_tokenizer_t;
+    fn lxb_html_tokenizer_state_rcdata_before(
+        tkz: *mut lxb_html_tokenizer_t,
+        data: *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> *const lxb_char_t;
+    fn lxb_html_tokenizer_state_rawtext_before(
+        tkz: *mut lxb_html_tokenizer_t,
+        data: *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> *const lxb_char_t;
+    fn lxb_html_tokenizer_ref(
+        tkz: *mut lxb_html_tokenizer_t,
+    ) -> *mut lxb_html_tokenizer_t;
+    fn lxb_html_token_make_text(
+        token: *mut lxb_html_token_t,
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+    ) -> lxb_status_t;
+    fn lxb_html_token_doctype_parse(
+        token: *mut lxb_html_token_t,
+        doc_type: *mut lxb_dom_document_type_t,
+    ) -> lxb_status_t;
+    fn lxb_html_tag_is_category(
+        tag_id: lxb_tag_id_t,
+        ns: lxb_ns_id_t,
+        cat: lxb_html_tag_category_t,
+    ) -> bool;
+    fn lxb_html_interface_destroy(
+        intrfc: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lxb_html_interface_create(
+        document: *mut lxb_html_document_t,
+        tag_id: lxb_tag_id_t,
+        ns: lxb_ns_id_t,
+    ) -> *mut ::core::ffi::c_void;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -99,136 +235,6 @@ extern "C" {
         array: *mut lexbor_array_obj_t,
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
-    fn lxb_html_token_make_text(
-        token: *mut lxb_html_token_t,
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-    ) -> lxb_status_t;
-    fn lxb_html_token_doctype_parse(
-        token: *mut lxb_html_token_t,
-        doc_type: *mut lxb_dom_document_type_t,
-    ) -> lxb_status_t;
-    fn lxb_html_tokenizer_ref(
-        tkz: *mut lxb_html_tokenizer_t,
-    ) -> *mut lxb_html_tokenizer_t;
-    fn lxb_html_tokenizer_unref(
-        tkz: *mut lxb_html_tokenizer_t,
-    ) -> *mut lxb_html_tokenizer_t;
-    fn lxb_html_interface_create(
-        document: *mut lxb_html_document_t,
-        tag_id: lxb_tag_id_t,
-        ns: lxb_ns_id_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_html_interface_destroy(
-        intrfc: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_html_tag_is_category(
-        tag_id: lxb_tag_id_t,
-        ns: lxb_ns_id_t,
-        cat: lxb_html_tag_category_t,
-    ) -> bool;
-    fn lxb_html_tree_error_add(
-        parse_errors: *mut lexbor_array_obj_t,
-        token: *mut lxb_html_token_t,
-        id: lxb_html_tree_error_id_t,
-    ) -> *mut lxb_html_tree_error_t;
-    fn lxb_html_tree_insertion_mode_initial(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_before_head(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_head(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_after_head(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_body(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_text(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_table(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_caption(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_column_group(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_table_body(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_row(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_cell(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_frameset(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_foreign_content(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_open_elements_remove_by_node(
-        tree: *mut lxb_html_tree_t,
-        node: *mut lxb_dom_node_t,
-    );
-    fn lxb_html_tree_open_elements_pop_until_tag_id(
-        tree: *mut lxb_html_tree_t,
-        tag_id: lxb_tag_id_t,
-        ns: lxb_ns_id_t,
-        exclude: bool,
-    );
-    fn lxb_html_tree_open_elements_pop_until_node(
-        tree: *mut lxb_html_tree_t,
-        node: *mut lxb_dom_node_t,
-        exclude: bool,
-    );
-    fn lxb_html_tree_open_elements_find_by_node(
-        tree: *mut lxb_html_tree_t,
-        node: *mut lxb_dom_node_t,
-        return_pos: *mut size_t,
-    ) -> bool;
-    fn lxb_html_tree_open_elements_find_by_node_reverse(
-        tree: *mut lxb_html_tree_t,
-        node: *mut lxb_dom_node_t,
-        return_pos: *mut size_t,
-    ) -> bool;
-    fn lxb_html_tree_open_elements_find_reverse(
-        tree: *mut lxb_html_tree_t,
-        tag_id: lxb_tag_id_t,
-        ns: lxb_ns_id_t,
-        return_index: *mut size_t,
-    ) -> *mut lxb_dom_node_t;
-    fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_element_t;
-    fn lxb_html_tree_active_formatting_remove_by_node(
-        tree: *mut lxb_html_tree_t,
-        node: *mut lxb_dom_node_t,
-    );
-    fn lxb_html_tree_active_formatting_find_by_node_reverse(
-        tree: *mut lxb_html_tree_t,
-        node: *mut lxb_dom_node_t,
-        return_pos: *mut size_t,
-    ) -> bool;
     fn lxb_dom_element_attr_append(
         element: *mut lxb_dom_element_t,
         attr: *mut lxb_dom_attr_t,
@@ -242,16 +248,6 @@ extern "C" {
         qualified_name: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_dom_attr_t;
-    fn lxb_html_tokenizer_state_rawtext_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_rcdata_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
     fn lxb_dom_attr_local_name_append(
         hash: *mut lexbor_hash_t,
         name: *const lxb_char_t,

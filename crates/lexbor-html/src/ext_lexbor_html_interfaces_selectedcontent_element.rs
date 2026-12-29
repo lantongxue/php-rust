@@ -181,8 +181,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_html_document_original_ref;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn lxb_html_selectedcontent_element_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_selectedcontent_element_t {

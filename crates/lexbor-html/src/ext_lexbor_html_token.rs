@@ -6,6 +6,8 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_token_attr::lxb_html_token_attr_create;
+use crate::ext_lexbor_html_token_attr::lxb_html_token_attr_destroy;
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
@@ -41,13 +43,6 @@ extern "C" {
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_dom_attr_data_t;
-    fn lxb_html_token_attr_create(
-        dobj: *mut lexbor_dobject_t,
-    ) -> *mut lxb_html_token_attr_t;
-    fn lxb_html_token_attr_destroy(
-        attr: *mut lxb_html_token_attr_t,
-        dobj: *mut lexbor_dobject_t,
-    ) -> *mut lxb_html_token_attr_t;
     static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
 }
 pub type size_t = usize;
@@ -218,7 +213,6 @@ unsafe fn lxb_html_token_create_eof(
 ) -> *mut lxb_html_token_t {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_create(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_t {
@@ -250,7 +244,6 @@ pub unsafe extern "C" fn lxb_html_token_attr_append(
     (*token).attr_last = attr;
     return attr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_attr_remove(
     mut token: *mut lxb_html_token_t,
     mut attr: *mut lxb_html_token_attr_t,
@@ -270,7 +263,6 @@ pub unsafe extern "C" fn lxb_html_token_attr_remove(
     (*attr).next = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     (*attr).prev = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_attr_delete(
     mut token: *mut lxb_html_token_t,
     mut attr: *mut lxb_html_token_attr_t,

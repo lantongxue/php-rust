@@ -43,7 +43,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 use php_lexbor_helpers::lexbor_hash_entry_str;
 
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_attr_create(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_attr_t {
@@ -58,7 +57,6 @@ pub unsafe extern "C" fn lxb_html_token_attr_clean(
         ::core::mem::size_of::<lxb_html_token_attr_t>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_attr_destroy(
     mut attr: *mut lxb_html_token_attr_t,
     mut dobj: *mut lexbor_dobject_t,

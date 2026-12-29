@@ -123,8 +123,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 use php_lexbor_helpers::lxb_html_document_original_ref;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn lxb_html_meter_element_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_meter_element_t {

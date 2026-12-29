@@ -6,6 +6,9 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_token::lxb_html_token_create;
+use crate::ext_lexbor_html_token::lxb_html_token_attr_remove;
+use crate::ext_lexbor_html_token_attr::lxb_html_token_attr_destroy;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
@@ -13,6 +16,36 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
+    fn lxb_html_tokenizer_state_script_data_before(
+        tkz: *mut lxb_html_tokenizer_t,
+        data: *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> *const lxb_char_t;
+    fn lxb_html_tokenizer_state_rcdata_before(
+        tkz: *mut lxb_html_tokenizer_t,
+        data: *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> *const lxb_char_t;
+    fn lxb_html_tokenizer_state_rawtext_before(
+        tkz: *mut lxb_html_tokenizer_t,
+        data: *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> *const lxb_char_t;
+    fn lxb_html_tokenizer_state_plaintext_before(
+        tkz: *mut lxb_html_tokenizer_t,
+        data: *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> *const lxb_char_t;
+    fn lxb_html_tokenizer_state_data_before(
+        tkz: *mut lxb_html_tokenizer_t,
+        data: *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> *const lxb_char_t;
+    fn lxb_html_tokenizer_error_add(
+        parse_errors: *mut lexbor_array_obj_t,
+        pos: *const lxb_char_t,
+        id: lxb_html_tokenizer_error_id_t,
+    ) -> *mut lxb_html_tokenizer_error_t;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -65,45 +98,6 @@ extern "C" {
         hash: *mut lexbor_hash_t,
         destroy_obj: bool,
     ) -> *mut lexbor_hash_t;
-    fn lxb_html_token_attr_destroy(
-        attr: *mut lxb_html_token_attr_t,
-        dobj: *mut lexbor_dobject_t,
-    ) -> *mut lxb_html_token_attr_t;
-    fn lxb_html_token_create(dobj: *mut lexbor_dobject_t) -> *mut lxb_html_token_t;
-    fn lxb_html_token_attr_remove(
-        token: *mut lxb_html_token_t,
-        attr: *mut lxb_html_token_attr_t,
-    );
-    fn lxb_html_tokenizer_error_add(
-        parse_errors: *mut lexbor_array_obj_t,
-        pos: *const lxb_char_t,
-        id: lxb_html_tokenizer_error_id_t,
-    ) -> *mut lxb_html_tokenizer_error_t;
-    fn lxb_html_tokenizer_state_data_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_plaintext_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_rcdata_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_rawtext_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_script_data_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

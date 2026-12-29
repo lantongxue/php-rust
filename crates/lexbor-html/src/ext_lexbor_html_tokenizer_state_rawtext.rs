@@ -6,8 +6,23 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_before_attribute_name;
+use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_cr;
+use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_self_closing_start_tag;
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 extern "C" {
+    fn lxb_html_tokenizer_validate_close_tag(tkz: *mut lxb_html_tokenizer_t);
+    fn lxb_html_tokenizer_state_data_before(
+        tkz: *mut lxb_html_tokenizer_t,
+        data: *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> *const lxb_char_t;
+    fn lxb_html_tokenizer_error_add(
+        parse_errors: *mut lexbor_array_obj_t,
+        pos: *const lxb_char_t,
+        id: lxb_html_tokenizer_error_id_t,
+    ) -> *mut lxb_html_tokenizer_error_t;
+    fn lxb_html_tokenizer_attr_last_duplicate(tkz: *mut lxb_html_tokenizer_t);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -22,33 +37,6 @@ extern "C" {
         dst: *mut ::core::ffi::c_void,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_html_tokenizer_error_add(
-        parse_errors: *mut lexbor_array_obj_t,
-        pos: *const lxb_char_t,
-        id: lxb_html_tokenizer_error_id_t,
-    ) -> *mut lxb_html_tokenizer_error_t;
-    fn lxb_html_tokenizer_attr_last_duplicate(tkz: *mut lxb_html_tokenizer_t);
-    fn lxb_html_tokenizer_validate_close_tag(tkz: *mut lxb_html_tokenizer_t);
-    fn lxb_html_tokenizer_state_data_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_before_attribute_name(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_self_closing_start_tag(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_cr(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
     static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
     static lexbor_str_res_alpha_character: [size_t; 256];
     fn lxb_tag_append_lower(

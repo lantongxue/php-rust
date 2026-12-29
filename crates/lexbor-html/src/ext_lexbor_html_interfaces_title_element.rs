@@ -163,8 +163,8 @@ unsafe fn lxb_dom_document_destroy_struct(
     return lexbor_mraw_free((*document).mraw, structure);
 }
 use php_lexbor_helpers::lxb_html_document_original_ref;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn lxb_html_title_element_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_title_element_t {
@@ -198,7 +198,6 @@ pub unsafe extern "C" fn lxb_html_title_element_interface_destroy(
     }
     return ::core::ptr::null_mut::<lxb_html_title_element_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_title_element_text(
     mut title: *mut lxb_html_title_element_t,
     mut len: *mut size_t,
@@ -222,7 +221,6 @@ pub unsafe extern "C" fn lxb_html_title_element_text(
     }
     return ::core::ptr::null::<lxb_char_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_title_element_strict_text(
     mut title: *mut lxb_html_title_element_t,
     mut len: *mut size_t,
