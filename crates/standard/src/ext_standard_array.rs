@@ -2923,7 +2923,7 @@ pub unsafe extern "C" fn zif_count(
         }
         return;
     }
-    if mode != PHP_COUNT_NORMAL as zend_long && mode != PHP_COUNT_RECURSIVE as zend_long {
+    if !crate::array_core::count_mode_valid(mode) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be either COUNT_NORMAL or COUNT_RECURSIVE\0" as *const u8
@@ -11037,17 +11037,14 @@ pub unsafe extern "C" fn zif_extract(
         }
     }
     extract_type &= 0xff as zend_long;
-    if extract_type < PHP_EXTR_OVERWRITE as zend_long
-        || extract_type > PHP_EXTR_IF_EXISTS as zend_long
-    {
+    if !crate::array_core::extract_type_valid(extract_type) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be a valid extract type\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if extract_type > PHP_EXTR_SKIP as zend_long
-        && extract_type <= PHP_EXTR_PREFIX_IF_EXISTS as zend_long
+    if crate::array_core::extract_prefix_required(extract_type)
         && (*execute_data).This.u2.num_args < 3 as uint32_t
     {
         zend_argument_value_error(
@@ -21567,8 +21564,8 @@ pub unsafe extern "C" fn zif_array_multisort(
                 k = k.wrapping_add(1);
             }
         } else if zval_get_type(arg) as ::core::ffi::c_int == IS_LONG {
-            match (*arg).value.lval & !PHP_SORT_FLAG_CASE as zend_long {
-                4 | 3 => {
+            match crate::array_core::multisort_flag_kind((*arg).value.lval) {
+                1 => {
                     if parse_state[MULTISORT_ORDER as usize] == 1 as ::core::ffi::c_int {
                         sort_order = if (*arg).value.lval == PHP_SORT_DESC as zend_long {
                             PHP_SORT_DESC
@@ -21588,7 +21585,7 @@ pub unsafe extern "C" fn zif_array_multisort(
                         return;
                     }
                 }
-                0 | 1 | 2 | 6 | 5 => {
+                2 => {
                     if parse_state[MULTISORT_TYPE as usize] == 1 as ::core::ffi::c_int {
                         sort_type = (*arg).value.lval as ::core::ffi::c_int;
                         parse_state[MULTISORT_TYPE as usize] = 0 as ::core::ffi::c_int;
@@ -21975,7 +21972,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
             }
         }
     }
-    if php_zend_type_core::value_is_nonpositive(num_req) || num_req > num_avail as zend_long {
+    if !crate::array_core::rand_count_valid(num_req, num_avail as zend_long) {
         if !silent {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -24586,7 +24583,7 @@ pub unsafe extern "C" fn zif_array_chunk(
         }
         return;
     }
-    if size < 1 as zend_long {
+    if !crate::array_core::chunk_size_valid(size) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,

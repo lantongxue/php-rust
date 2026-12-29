@@ -87,9 +87,32 @@ pub fn sort_kind(sort_type: i64) -> i64 {
     }
 }
 
+
+/// count() mode: COUNT_NORMAL(0)/COUNT_RECURSIVE(1).
+pub fn count_mode_valid(mode: i64) -> bool { matches!(mode, 0 | 1) }
+/// extract() type after EXTR_REFS strip: EXTR_OVERWRITE(0)
+/// ..=EXTR_IF_EXISTS(6); prefix arg required for 2..=5.
+pub fn extract_type_valid(t: i64) -> bool { (0..=6).contains(&t) }
+pub fn extract_prefix_required(t: i64) -> bool { (2..=5).contains(&t) }
+/// array_multisort flag kind (SORT_FLAG_CASE bit stripped):
+/// 1 = order (ASC 4/DESC 3), 2 = type (0,1,2,5,6), 0 = invalid.
+pub fn multisort_flag_kind(flag: i64) -> i64 {
+    match flag & !8 {
+        3 | 4 => 1,
+        0 | 1 | 2 | 5 | 6 => 2,
+        _ => 0,
+    }
+}
+/// array_rand requested count: 1..=available.
+pub fn rand_count_valid(num_req: i64, num_avail: i64) -> bool {
+    (1..=num_avail).contains(&num_req)
+}
+/// array_chunk size must be positive.
+pub fn chunk_size_valid(size: i64) -> bool { size >= 1 }
+
 #[cfg(test)]
 mod tests {
-    use super::{pick_indices, shuffle_indices, sort_kind, PickError};
+    use super::{chunk_size_valid, count_mode_valid, extract_prefix_required, extract_type_valid, multisort_flag_kind, pick_indices, rand_count_valid, shuffle_indices, sort_kind, PickError};
 
     #[test]
     fn sequence_and_bail() {
@@ -179,5 +202,17 @@ mod tests {
         // num_req 0 (complement of full pick): no draws
         let picked = pick_indices(3, 0, 50, |_| panic!(), || false).ok().unwrap();
         assert_eq!(picked, [false, false, false]);
+        assert!(count_mode_valid(0) && count_mode_valid(1) && !count_mode_valid(2));
+        assert!(extract_type_valid(0) && extract_type_valid(6) && !extract_type_valid(7) && !extract_type_valid(-1));
+        assert!(!extract_prefix_required(1) && extract_prefix_required(2) && extract_prefix_required(5) && !extract_prefix_required(6));
+        assert_eq!(multisort_flag_kind(3), 1);
+        assert_eq!(multisort_flag_kind(4 | 8), 1);
+        assert_eq!(multisort_flag_kind(6), 2);
+        assert_eq!(multisort_flag_kind(2 | 8), 2);
+        assert_eq!(multisort_flag_kind(7), 0);
+        assert_eq!(multisort_flag_kind(-1), 0);
+        assert!(rand_count_valid(1, 3) && rand_count_valid(3, 3));
+        assert!(!rand_count_valid(0, 3) && !rand_count_valid(4, 3));
+        assert!(chunk_size_valid(1) && !chunk_size_valid(0));
     }
 }
