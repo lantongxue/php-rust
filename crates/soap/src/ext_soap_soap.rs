@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
+use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_main::php_write;
 use php_c2rust_main::main_output::php_output_discard;
@@ -36,6 +38,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
+    fn php_uri_struct_free(uri: *mut php_uri);
     fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
@@ -539,13 +542,6 @@ extern "C" {
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
-    fn php_escape_html_entities(
-        old: *const ::core::ffi::c_uchar,
-        oldlen: size_t,
-        all: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        hint_charset: *const ::core::ffi::c_char,
-    ) -> *mut zend_string;
     static mut file_globals: php_file_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
@@ -570,7 +566,6 @@ extern "C" {
         duplicate: bool,
         replace: bool,
     ) -> ::core::ffi::c_int;
-    fn php_uri_struct_free(uri: *mut php_uri);
     fn xmlCharStrdup(cur: *const ::core::ffi::c_char) -> *mut xmlChar;
     fn xmlBuildQName(
         ncname: *const xmlChar,
@@ -656,7 +651,6 @@ extern "C" {
         arg1: *mut zval,
         arg2: *mut zval,
     ) -> *mut zval;
-    static mut php_ce_incomplete_class: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

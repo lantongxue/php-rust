@@ -57,6 +57,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    static mut basic_globals: php_basic_globals;
     fn _php_stream_seek(
         stream: *mut php_stream,
         offset: zend_off_t,
@@ -220,7 +221,6 @@ extern "C" {
         filename: *const ::core::ffi::c_char,
         filename_len: size_t,
     );
-    static mut basic_globals: php_basic_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

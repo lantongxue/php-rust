@@ -48,6 +48,9 @@ pub struct _zend_fiber { _private: [u8; 0] }
 pub struct _zend_fiber_context { _private: [u8; 0] }
 
 extern "C" {
+    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
+    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
+    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -196,9 +199,6 @@ extern "C" {
         should_throw: bool,
     ) -> zend_result;
     static php_random_algo_pcgoneseq128xslrr64: php_random_algo;
-    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
-    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
-    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

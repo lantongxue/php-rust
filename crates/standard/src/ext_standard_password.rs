@@ -627,7 +627,6 @@ static mut php_password_algos: zend_array = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_password_algo_register(
     mut ident: *const ::core::ffi::c_char,
     mut algo: *const php_password_algo,
@@ -1376,7 +1375,6 @@ pub unsafe extern "C" fn zm_shutdown_password(
 pub extern "C" fn php_password_algo_default() -> *const php_password_algo {
     return &raw const php_password_algo_bcrypt as *const _;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_password_algo_find(
     mut ident: *const zend_string,
 ) -> *const php_password_algo {

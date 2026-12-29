@@ -279,7 +279,6 @@ use php_zend_helpers::zend_string_copy;
 use php_zend_helpers::zend_string_release_ex;
 
 pub const INCOMPLETE_CLASS_MSG: [::core::ffi::c_char; 236] = { const __S: &[u8; 236] = b"The script tried to %s on an incomplete object. Please ensure that the class definition \"%s\" of the object you are trying to operate on was loaded _before_ unserialize() gets called or provide an autoloader to load the class definition\0"; let mut __a = [0 as ::core::ffi::c_char; 236]; let mut __i = 0usize; while __i < 236 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub static mut php_ce_incomplete_class: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut php_incomplete_object_handlers: zend_object_handlers = _zend_object_handlers {
@@ -460,7 +459,6 @@ pub unsafe extern "C" fn php_register_incomplete_class_handlers() {
     )
        ;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_lookup_class_name(mut object: *mut zend_object) -> *mut zend_string {
     if php_zend_type_core::ptr_is_present((*object).properties.is_null()) {
         let mut val: *mut zval = zend_hash_str_find(
@@ -475,7 +473,6 @@ pub unsafe extern "C" fn php_lookup_class_name(mut object: *mut zend_object) -> 
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_store_class_name(mut object: *mut zval, mut name: *mut zend_string) {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },

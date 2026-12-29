@@ -1,3 +1,8 @@
+use php_c2rust_standard::ext_standard_crc32::php_crc32_stream_bulk_update;
+use php_c2rust_standard::ext_standard_info::php_info_print_box_start;
+use php_c2rust_standard::ext_standard_info::php_info_print_box_end;
+use php_c2rust_standard::ext_standard_string::php_stristr;
+use php_c2rust_standard::ext_standard_var::php_unserialize_with_options;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_c2rust_main::main_streams::_php_stream_getc;
@@ -46,6 +51,13 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    fn php_var_serialize_init() -> php_serialize_data_t;
+    fn php_var_serialize_destroy(d: php_serialize_data_t);
+    fn php_var_serialize(
+        buf: *mut smart_str,
+        struc: *mut zval,
+        data: *mut php_serialize_data_t,
+    );
     fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
@@ -342,39 +354,12 @@ extern "C" {
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     static mut sapi_module: sapi_module_struct;
-    fn php_crc32_stream_bulk_update(
-        crc: *mut uint32_t,
-        fp: *mut php_stream,
-        nr: size_t,
-    ) -> zend_result;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn php_var_serialize(
-        buf: *mut smart_str,
-        struc: *mut zval,
-        data: *mut php_serialize_data_t,
-    );
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_unserialize_with_options(
-        return_value: *mut zval,
-        buf: *const ::core::ffi::c_char,
-        buf_len: size_t,
-        options: *mut HashTable,
-        function_name: *const ::core::ffi::c_char,
-    );
-    fn php_stristr(
-        s: *const ::core::ffi::c_char,
-        t: *const ::core::ffi::c_char,
-        s_len: size_t,
-        t_len: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_info_print_box_start(bg: ::core::ffi::c_int);
-    fn php_info_print_box_end();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

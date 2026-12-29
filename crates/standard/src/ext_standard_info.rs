@@ -1,3 +1,5 @@
+use crate::ext_standard_html::php_escape_html_entities;
+use crate::ext_standard_url::php_url_encode;
 use php_c2rust_main::main_main::php_build_date;
 use php_c2rust_main::main_main::php_build_provider;
 use php_c2rust_main::main_output::php_output_end;
@@ -193,19 +195,11 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn php_stream_xport_get_hash() -> *mut HashTable;
-    fn php_escape_html_entities(
-        old: *const ::core::ffi::c_uchar,
-        oldlen: size_t,
-        all: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        hint_charset: *const ::core::ffi::c_char,
-    ) -> *mut zend_string;
     static mut sapi_module: sapi_module_struct;
     fn time(__timer: *mut time_t) -> time_t;
     fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);
     fn uname(__name: *mut utsname) -> ::core::ffi::c_int;
-    fn php_url_encode(s: *const ::core::ffi::c_char, len: size_t) -> *mut zend_string;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -710,7 +704,6 @@ unsafe fn php_info_print_stream_hash(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_info_print_module(mut zend_module: *mut zend_module_entry) {
     if (*zend_module).info_func.is_some() || php_zend_type_core::ptr_is_present((*zend_module).version.is_null()) {
         if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
@@ -969,7 +962,6 @@ unsafe extern "C" fn module_name_cmp(mut f: *mut Bucket, mut s: *mut Bucket) -> 
         (*((*s).val.value.ptr as *mut zend_module_entry)).name,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
     let mut env: *mut *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
@@ -1669,7 +1661,6 @@ pub unsafe extern "C" fn php_info_print_table_end() {
         php_info_print(b"</table>\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_info_print_box_start(mut flag: ::core::ffi::c_int) {
     php_info_print_table_start();
     if php_zend_type_core::value_is_nonzero(flag) {
@@ -1682,7 +1673,6 @@ pub unsafe extern "C" fn php_info_print_box_start(mut flag: ::core::ffi::c_int) 
         php_info_print(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_info_print_box_end() {
     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
         php_info_print(b"</td></tr>\n\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1699,7 +1689,6 @@ pub unsafe extern "C" fn php_info_print_hr() {
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_info_print_table_colspan_header(
     mut num_cols: ::core::ffi::c_int,
     mut header: *const ::core::ffi::c_char,

@@ -36,6 +36,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    static mut basic_globals: php_basic_globals;
     fn _php_stream_open_wrapper_ex(
         path: *const ::core::ffi::c_char,
         mode: *const ::core::ffi::c_char,
@@ -218,7 +219,6 @@ extern "C" {
     fn realpath_cache_get_buckets() -> *mut *mut realpath_cache_bucket;
     fn statvfs(__file: *const ::core::ffi::c_char, __buf: *mut statvfs) -> ::core::ffi::c_int;
     fn getgrnam(__name: *const ::core::ffi::c_char) -> *mut group;
-    static mut basic_globals: php_basic_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2067,7 +2067,6 @@ pub unsafe extern "C" fn zif_clearstatcache(
     }
     php_clear_stat_cache(clear_realpath_cache, filename, filename_len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stat(
     mut filename: *mut zend_string,
     mut type_0: ::core::ffi::c_int,

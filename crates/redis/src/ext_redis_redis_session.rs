@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_url::php_url_free;
+use php_c2rust_standard::ext_standard_url::php_url_parse_ex;
 use crate::ext_redis_cluster_library::cluster_free_reply;
 use crate::ext_redis_cluster_library::cluster_hash_key_zstr;
 use crate::ext_redis_cluster_library::free_seed_array;
@@ -245,8 +247,6 @@ extern "C" {
     ) -> *mut zend_string;
     fn php_session_valid_key(key: *const ::core::ffi::c_char) -> zend_result;
     static mut sapi_module: sapi_module_struct;
-    fn php_url_free(theurl: *mut php_url);
-    fn php_url_parse_ex(str: *const ::core::ffi::c_char, length: size_t) -> *mut php_url;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

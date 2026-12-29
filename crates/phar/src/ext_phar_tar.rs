@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_string::php_stristr;
 use php_c2rust_main::main_streams::_php_stream_tell;
 use php_c2rust_main::main_streams::_php_stream_copy_to_stream_ex;
 use php_c2rust_main::main_streams_filter::_php_stream_filter_flush;
@@ -214,12 +215,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
     static mut phar_globals: zend_phar_globals;
-    fn php_stristr(
-        s: *const ::core::ffi::c_char,
-        t: *const ::core::ffi::c_char,
-        s_len: size_t,
-        t_len: size_t,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

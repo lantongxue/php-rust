@@ -11,6 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_c2rust_standard::ext_standard_array::php_array_data_shuffle;
+use php_c2rust_standard::ext_standard_array::php_array_pick_keys;
+use php_c2rust_standard::ext_standard_string::php_binary_string_shuffle;
 use crate::ext_random_engine_mt19937::php_random_algo_mt19937;
 use crate::ext_random_engine_user::php_random_algo_user;
 use crate::ext_random_gammasection::php_random_gammasection_closed_open;
@@ -146,19 +149,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn zend_objects_store_del(object: *mut zend_object);
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
-    fn php_array_data_shuffle(engine: php_random_algo_with_state, array: *mut zval) -> bool;
-    fn php_array_pick_keys(
-        engine: php_random_algo_with_state,
-        input: *mut zval,
-        num_req: zend_long,
-        retval: *mut zval,
-        silent: bool,
-    ) -> bool;
-    fn php_binary_string_shuffle(
-        engine: php_random_algo_with_state,
-        str: *mut ::core::ffi::c_char,
-        len: zend_long,
-    ) -> bool;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,

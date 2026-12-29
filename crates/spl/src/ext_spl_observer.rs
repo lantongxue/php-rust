@@ -11,6 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
+use crate::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_c2rust_standard::ext_standard_array::php_count_recursive;
 use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
 use crate::ext_spl_functions::spl_set_private_debug_info_property;
 use crate::ext_spl_iterators::spl_ce_SeekableIterator;
@@ -24,6 +27,21 @@ pub struct php_unserialize_data { _private: [u8; 0] }
 pub struct php_serialize_data { _private: [u8; 0] }
 
 extern "C" {
+    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
+    fn var_replace(var_hash: *mut php_unserialize_data_t, ozval: *mut zval, nzval: *mut zval);
+    fn var_push_dtor(var_hash: *mut php_unserialize_data_t, val: *mut zval);
+    fn php_var_serialize_init() -> php_serialize_data_t;
+    fn php_var_serialize_destroy(d: php_serialize_data_t);
+    fn php_var_serialize(buf: *mut smart_str, struc: *mut zval, data: *mut php_serialize_data_t);
+    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
+    fn php_var_unserialize_init() -> php_unserialize_data_t;
+    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    fn php_var_unserialize(
+        rval: *mut zval,
+        p: *mut *const ::core::ffi::c_uchar,
+        max: *const ::core::ffi::c_uchar,
+        var_hash: *mut php_unserialize_data_t,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -241,21 +259,6 @@ extern "C" {
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_objects_clone_members(new_object: *mut zend_object, old_object: *mut zend_object);
     fn zend_object_std_dtor(object: *mut zend_object);
-    fn php_count_recursive(ht: *mut HashTable) -> zend_long;
-    fn php_var_serialize(buf: *mut smart_str, struc: *mut zval, data: *mut php_serialize_data_t);
-    fn php_var_unserialize(
-        rval: *mut zval,
-        p: *mut *const ::core::ffi::c_uchar,
-        max: *const ::core::ffi::c_uchar,
-        var_hash: *mut php_unserialize_data_t,
-    ) -> ::core::ffi::c_int;
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    fn var_replace(var_hash: *mut php_unserialize_data_t, ozval: *mut zval, nzval: *mut zval);
-    fn var_push_dtor(var_hash: *mut php_unserialize_data_t, val: *mut zval);
-    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn zend_throw_exception(
@@ -292,9 +295,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut spl_ce_InvalidArgumentException: *mut zend_class_entry;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

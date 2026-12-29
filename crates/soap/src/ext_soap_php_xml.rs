@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_disable_entity_loader;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlBuf = php_xml_layout::Xmlbuf;
@@ -37,7 +38,6 @@ extern "C" {
     fn xmlParseDocument(ctxt: xmlParserCtxtPtr) -> ::core::ffi::c_int;
     fn xmlFreeParserCtxt(ctxt: xmlParserCtxtPtr);
     fn xmlResetLastError();
-    fn php_libxml_disable_entity_loader(disable: bool) -> bool;
     fn xmlCreateFileParserCtxt(filename: *const ::core::ffi::c_char) -> xmlParserCtxtPtr;
     fn xmlCreateMemoryParserCtxt(
         buffer: *const ::core::ffi::c_char,

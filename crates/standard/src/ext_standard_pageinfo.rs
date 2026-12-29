@@ -19,12 +19,12 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    static mut basic_globals: php_basic_globals;
     fn zend_wrong_parameters_none_error();
     fn getpid() -> __pid_t;
     fn getuid() -> __uid_t;
     fn getgid() -> __gid_t;
     fn sapi_get_stat() -> *mut zend_stat_t;
-    static mut basic_globals: php_basic_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

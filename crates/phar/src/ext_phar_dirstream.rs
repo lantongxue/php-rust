@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_url::php_url_free;
 use php_c2rust_main::main_streams::_php_stream_opendir;
 use crate::ext_phar_phar::phar_split_fname;
 use crate::ext_phar_phar::phar_flush;
@@ -195,7 +196,6 @@ extern "C" {
         renumber: bool,
     );
     static mut phar_globals: zend_phar_globals;
-    fn php_url_free(theurl: *mut php_url);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_password::php_password_algo_register;
+use php_c2rust_standard::ext_standard_password::php_password_algo_find;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -84,11 +86,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_password_algo_register(
-        _: *const ::core::ffi::c_char,
-        _: *const php_password_algo,
-    ) -> ::core::ffi::c_int;
-    fn php_password_algo_find(_: *const zend_string) -> *const php_password_algo;
     fn crypto_pwhash_str_alg(
         out: *mut ::core::ffi::c_char,
         passwd: *const ::core::ffi::c_char,

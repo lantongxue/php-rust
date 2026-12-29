@@ -1,3 +1,8 @@
+use php_c2rust_standard::ext_standard_basic_functions::remove_user_shutdown_function;
+use php_c2rust_standard::ext_standard_url::php_url_encode;
+use php_c2rust_standard::ext_standard_url_scanner_ex::php_url_scanner_adapt_single_url;
+use php_c2rust_standard::ext_standard_url_scanner_ex::php_url_scanner_add_session_var;
+use php_c2rust_standard::ext_standard_url_scanner_ex::php_url_scanner_reset_session_var;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_output::php_output_get_start_filename;
 use php_c2rust_main::main_output::php_output_get_start_lineno;
@@ -25,6 +30,38 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    fn register_user_shutdown_function(
+        function_name: *const ::core::ffi::c_char,
+        function_len: size_t,
+        shutdown_function_entry: *mut php_shutdown_function_entry,
+    ) -> bool;
+    fn php_var_unserialize_set_incomplete_classes_only(
+        d: php_unserialize_data_t,
+        incomplete_classes_only: bool,
+    );
+    fn php_var_serialize_set_incomplete_classes_only(
+        d: php_serialize_data_t,
+        incomplete_classes_only: bool,
+    );
+    fn append_user_shutdown_function(
+        shutdown_function_entry: *mut php_shutdown_function_entry,
+    ) -> bool;
+    fn php_var_serialize_init() -> php_serialize_data_t;
+    fn php_var_serialize_destroy(d: php_serialize_data_t);
+    fn php_var_serialize(
+        buf: *mut smart_str,
+        struc: *mut zval,
+        data: *mut php_serialize_data_t,
+    );
+    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
+    fn php_var_unserialize_init() -> php_unserialize_data_t;
+    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    fn php_var_unserialize(
+        rval: *mut zval,
+        p: *mut *const ::core::ffi::c_uchar,
+        max: *const ::core::ffi::c_uchar,
+        var_hash: *mut php_unserialize_data_t,
+    ) -> ::core::ffi::c_int;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -459,66 +496,11 @@ extern "C" {
     fn sapi_get_request_time() -> ::core::ffi::c_double;
     fn time(__timer: *mut time_t) -> time_t;
     fn gmtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
-    fn php_url_scanner_adapt_single_url(
-        url: *const ::core::ffi::c_char,
-        urllen: size_t,
-        name: *const ::core::ffi::c_char,
-        value: *const ::core::ffi::c_char,
-        newlen: *mut size_t,
-        encode: bool,
-    ) -> *mut ::core::ffi::c_char;
-    fn php_url_scanner_add_session_var(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        value: *const ::core::ffi::c_char,
-        value_len: size_t,
-        encode: bool,
-    ) -> zend_result;
-    fn php_url_scanner_reset_session_var(
-        name: *mut zend_string,
-        encode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn register_user_shutdown_function(
-        function_name: *const ::core::ffi::c_char,
-        function_len: size_t,
-        shutdown_function_entry: *mut php_shutdown_function_entry,
-    ) -> bool;
-    fn remove_user_shutdown_function(
-        function_name: *const ::core::ffi::c_char,
-        function_len: size_t,
-    ) -> bool;
-    fn append_user_shutdown_function(
-        shutdown_function_entry: *mut php_shutdown_function_entry,
-    ) -> bool;
     fn php_random_bytes(
         bytes: *mut ::core::ffi::c_void,
         size: size_t,
         should_throw: bool,
     ) -> zend_result;
-    fn php_var_serialize(
-        buf: *mut smart_str,
-        struc: *mut zval,
-        data: *mut php_serialize_data_t,
-    );
-    fn php_var_unserialize(
-        rval: *mut zval,
-        p: *mut *const ::core::ffi::c_uchar,
-        max: *const ::core::ffi::c_uchar,
-        var_hash: *mut php_unserialize_data_t,
-    ) -> ::core::ffi::c_int;
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_set_incomplete_classes_only(
-        d: php_serialize_data_t,
-        incomplete_classes_only: bool,
-    );
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    fn php_var_unserialize_set_incomplete_classes_only(
-        d: php_unserialize_data_t,
-        incomplete_classes_only: bool,
-    );
-    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
     fn php_random_generate_fallback_seed() -> uint64_t;
     static php_random_algo_pcgoneseq128xslrr64: php_random_algo;
     fn php_random_range(
@@ -541,7 +523,6 @@ extern "C" {
     fn php_info_print_table_end();
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_url_encode(s: *const ::core::ffi::c_char, len: size_t) -> *mut zend_string;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,

@@ -11,6 +11,14 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_directory::spl_ce_SplFileInfo;
+use crate::ext_spl_directory::spl_ce_RecursiveDirectoryIterator;
+use crate::ext_spl_exceptions::spl_ce_BadMethodCallException;
+use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
+use crate::ext_spl_exceptions::spl_ce_RuntimeException;
+use crate::ext_spl_iterators::spl_ce_RecursiveIterator;
+use crate::ext_spl_iterators::spl_ce_RecursiveIteratorIterator;
+use crate::ext_spl_iterators::spl_ce_RegexIterator;
 use crate::ext_spl_array::spl_ce_ArrayIterator;
 use crate::ext_spl_array::spl_ce_RecursiveArrayIterator;
 use crate::ext_spl_array::spl_ce_ArrayObject;
@@ -83,6 +91,7 @@ pub struct _zend_fiber { _private: [u8; 0] }
 pub struct _zend_fiber_context { _private: [u8; 0] }
 
 extern "C" {
+    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
     fn php_stream_open_for_zend_ex(
         handle: *mut zend_file_handle,
         mode: ::core::ffi::c_int,
@@ -301,15 +310,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static mut spl_ce_SplFileInfo: *mut zend_class_entry;
-    static mut spl_ce_RecursiveDirectoryIterator: *mut zend_class_entry;
-    static mut spl_ce_RecursiveIterator: *mut zend_class_entry;
-    static mut spl_ce_RecursiveIteratorIterator: *mut zend_class_entry;
-    static mut spl_ce_RegexIterator: *mut zend_class_entry;
-    static mut spl_ce_BadMethodCallException: *mut zend_class_entry;
-    static mut spl_ce_InvalidArgumentException: *mut zend_class_entry;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -11,6 +11,15 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_RuntimeException;
+use crate::ext_spl_iterators::spl_ce_RecursiveIterator;
+use php_c2rust_standard::ext_standard_file::php_flock_common;
+use php_c2rust_standard::ext_standard_file::php_fstat;
+use php_c2rust_standard::ext_standard_file::php_fputcsv;
+use php_c2rust_standard::ext_standard_file::php_bc_fgetcsv_empty_line;
+use php_c2rust_standard::ext_standard_filestat::php_stat;
+use php_c2rust_standard::ext_standard_scanf::php_sscanf_internal;
+use php_c2rust_standard::ext_standard_string::php_basename;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath_with_mode;
 use php_c2rust_main::main_streams::php_stream_read_to_str;
 use php_c2rust_main::main_streams::_php_stream_getc;
@@ -39,6 +48,19 @@ pub struct _zend_fiber { _private: [u8; 0] }
 pub struct _zend_fiber_context { _private: [u8; 0] }
 
 extern "C" {
+    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
+    fn php_fgetcsv(
+        stream: *mut php_stream,
+        delimiter: ::core::ffi::c_char,
+        enclosure: ::core::ffi::c_char,
+        escape_char: ::core::ffi::c_int,
+        buf_len: size_t,
+        buf: *mut ::core::ffi::c_char,
+    ) -> *mut HashTable;
+    fn php_csv_handle_escape_argument(
+        escape_str: *const zend_string,
+        arg_num: uint32_t,
+    ) -> ::core::ffi::c_int;
     fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,
@@ -278,51 +300,7 @@ extern "C" {
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_fstat(stream: *mut php_stream, return_value: *mut zval);
-    fn php_flock_common(
-        stream: *mut php_stream,
-        operation: zend_long,
-        operation_arg_num: uint32_t,
-        wouldblock: *mut zval,
-        return_value: *mut zval,
-    );
-    fn php_bc_fgetcsv_empty_line() -> *mut HashTable;
-    fn php_csv_handle_escape_argument(
-        escape_str: *const zend_string,
-        arg_num: uint32_t,
-    ) -> ::core::ffi::c_int;
-    fn php_fgetcsv(
-        stream: *mut php_stream,
-        delimiter: ::core::ffi::c_char,
-        enclosure: ::core::ffi::c_char,
-        escape_char: ::core::ffi::c_int,
-        buf_len: size_t,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut HashTable;
-    fn php_fputcsv(
-        stream: *mut php_stream,
-        fields: *mut zval,
-        delimiter: ::core::ffi::c_char,
-        enclosure: ::core::ffi::c_char,
-        escape_char: ::core::ffi::c_int,
-        eol_str: *mut zend_string,
-    ) -> ssize_t;
     static mut file_globals: php_file_globals;
-    fn php_stat(filename: *mut zend_string, type_0: ::core::ffi::c_int, return_value: *mut zval);
-    fn php_sscanf_internal(
-        string: *mut ::core::ffi::c_char,
-        format: *mut ::core::ffi::c_char,
-        argCount: ::core::ffi::c_int,
-        args: *mut zval,
-        varStart: ::core::ffi::c_int,
-        return_value: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn php_basename(
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        suffix: *const ::core::ffi::c_char,
-        sufflen: size_t,
-    ) -> *mut zend_string;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -350,9 +328,6 @@ extern "C" {
         arg1: *mut zval,
         arg2: *mut zval,
     ) -> *mut zval;
-    static mut spl_ce_RecursiveIterator: *mut zend_class_entry;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -995,14 +970,12 @@ static mut spl_filesystem_object_check_handlers: zend_object_handlers = _zend_ob
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut spl_ce_SplFileInfo: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut spl_ce_DirectoryIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut spl_ce_FilesystemIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_RecursiveDirectoryIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut spl_ce_GlobIterator: *mut zend_class_entry =

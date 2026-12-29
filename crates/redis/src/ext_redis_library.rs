@@ -28,6 +28,21 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    fn php_var_serialize_init() -> php_serialize_data_t;
+    fn php_var_serialize_destroy(d: php_serialize_data_t);
+    fn php_var_serialize(
+        buf: *mut smart_str,
+        struc: *mut zval,
+        data: *mut php_serialize_data_t,
+    );
+    fn php_var_unserialize_init() -> php_unserialize_data_t;
+    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    fn php_var_unserialize(
+        rval: *mut zval,
+        p: *mut *const ::core::ffi::c_uchar,
+        max: *const ::core::ffi::c_uchar,
+        var_hash: *mut php_unserialize_data_t,
+    ) -> ::core::ffi::c_int;
     fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,
@@ -407,21 +422,6 @@ extern "C" {
         __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
     fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
-    fn php_var_serialize(
-        buf: *mut smart_str,
-        struc: *mut zval,
-        data: *mut php_serialize_data_t,
-    );
-    fn php_var_unserialize(
-        rval: *mut zval,
-        p: *mut *const ::core::ffi::c_uchar,
-        max: *const ::core::ffi::c_uchar,
-        var_hash: *mut php_unserialize_data_t,
-    ) -> ::core::ffi::c_int;
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn poll(

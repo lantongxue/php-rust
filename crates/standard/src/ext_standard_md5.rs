@@ -420,14 +420,12 @@ pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_in
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
-#[no_mangle]
 pub unsafe extern "C" fn make_digest(
     mut md5str: *mut ::core::ffi::c_char,
     mut digest: *const ::core::ffi::c_uchar,
 ) {
     make_digest_ex(md5str, digest, 16 as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn make_digest_ex(
     mut md5str: *mut ::core::ffi::c_char,
     mut digest: *const ::core::ffi::c_uchar,
@@ -781,8 +779,8 @@ pub unsafe extern "C" fn PHP_MD5InitArgs(ctx: *mut PHP_MD5_CTX, _args: *mut Hash
     // Context memory may not be initialized yet.
     { ctx.write(PHP_MD5_CTX::new()) };
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn PHP_MD5Update(
     ctx: *mut PHP_MD5_CTX,
     data: *const ::core::ffi::c_void,
@@ -793,8 +791,8 @@ pub unsafe extern "C" fn PHP_MD5Update(
         { (*ctx).update(::core::slice::from_raw_parts(data.cast::<u8>(), size)) }
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX) {
     let digest = { (*ctx).finalize_and_clear() };
     // A C caller can give us uninitialized output storage.

@@ -1137,7 +1137,6 @@ unsafe extern "C" fn get_next_char(
     *cursor = pos;
     return this_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_next_utf8_char(
     mut str: *const ::core::ffi::c_uchar,
     mut str_len: size_t,
@@ -1911,7 +1910,6 @@ pub unsafe extern "C" fn php_unescape_html_entities(
     traverse_for_entities(str, ret, all, flags, inverse_map, charset);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_escape_html_entities(
     mut old: *const ::core::ffi::c_uchar,
     mut oldlen: size_t,

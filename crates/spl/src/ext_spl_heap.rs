@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_RuntimeException;
 use crate::ext_spl_functions::spl_set_private_debug_info_property;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
@@ -181,7 +182,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

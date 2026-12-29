@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_basic_functions::php_get_nan;
+use php_c2rust_standard::ext_standard_basic_functions::php_get_inf;
 use crate::ext_soap_php_xml::soap_xmlParseMemory;
 use crate::ext_soap_php_xml::get_attribute_any_ns;
 use crate::ext_soap_php_xml::get_node_with_attribute_recursive_ex;
@@ -304,8 +306,6 @@ extern "C" {
         length: size_t,
         idx: *mut zend_ulong,
     ) -> bool;
-    fn php_get_nan() -> ::core::ffi::c_double;
-    fn php_get_inf() -> ::core::ffi::c_double;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn php_base64_encode_ex(
         _: *const ::core::ffi::c_uchar,

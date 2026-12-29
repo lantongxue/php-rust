@@ -1,3 +1,5 @@
+use php_c2rust_standard::ext_standard_crc32::php_crc32_stream_bulk_update;
+use php_c2rust_standard::ext_standard_string::php_stristr;
 use php_c2rust_main::main_streams::_php_stream_flush;
 use php_c2rust_main::main_streams::_php_stream_tell;
 use php_c2rust_main::main_streams::_php_stream_copy_to_stream_ex;
@@ -206,17 +208,6 @@ extern "C" {
         len: size_t,
     ) -> *mut zval;
     static mut phar_globals: zend_phar_globals;
-    fn php_crc32_stream_bulk_update(
-        crc: *mut uint32_t,
-        fp: *mut php_stream,
-        nr: size_t,
-    ) -> zend_result;
-    fn php_stristr(
-        s: *const ::core::ffi::c_char,
-        t: *const ::core::ffi::c_char,
-        s_len: size_t,
-        t_len: size_t,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

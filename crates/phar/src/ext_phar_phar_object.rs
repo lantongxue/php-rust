@@ -1,3 +1,12 @@
+use php_c2rust_spl::ext_spl_directory::spl_ce_SplFileInfo;
+use php_c2rust_spl::ext_spl_directory::spl_ce_RecursiveDirectoryIterator;
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_BadMethodCallException;
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_InvalidArgumentException;
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_c2rust_spl::ext_spl_iterators::spl_ce_RecursiveIteratorIterator;
+use php_c2rust_spl::ext_spl_iterators::spl_ce_RegexIterator;
+use php_c2rust_spl::ext_spl_iterators::spl_iterator_apply;
+use php_c2rust_standard::ext_standard_basic_functions::php_get_highlight_struct;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_streams::_php_stream_stat;
 use php_c2rust_main::main_streams::_php_stream_tell;
@@ -53,6 +62,18 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
+    fn spl_filesystem_object_get_path(
+        intern: *const spl_filesystem_object,
+    ) -> *mut zend_string;
+    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
+    fn php_var_serialize_init() -> php_serialize_data_t;
+    fn php_var_serialize_destroy(d: php_serialize_data_t);
+    fn php_var_serialize(
+        buf: *mut smart_str,
+        struc: *mut zval,
+        data: *mut php_serialize_data_t,
+    );
+    static mut basic_globals: php_basic_globals;
     fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
@@ -412,39 +433,12 @@ extern "C" {
         verify_path: verify_path_func,
         use_realpath: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut spl_ce_SplFileInfo: *mut zend_class_entry;
-    static mut spl_ce_RecursiveDirectoryIterator: *mut zend_class_entry;
-    fn spl_filesystem_object_get_path(
-        intern: *const spl_filesystem_object,
-    ) -> *mut zend_string;
     static mut phar_globals: zend_phar_globals;
-    static mut spl_ce_BadMethodCallException: *mut zend_class_entry;
-    static mut spl_ce_InvalidArgumentException: *mut zend_class_entry;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    static mut spl_ce_RecursiveIteratorIterator: *mut zend_class_entry;
-    static mut spl_ce_RegexIterator: *mut zend_class_entry;
-    fn spl_iterator_apply(
-        obj: *mut zval,
-        apply_func: spl_iterator_apply_func_t,
-        puser: *mut ::core::ffi::c_void,
-    ) -> zend_result;
     fn highlight_file(
         filename: *const ::core::ffi::c_char,
         syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
     ) -> zend_result;
-    fn php_get_highlight_struct(
-        syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
-    );
-    static mut basic_globals: php_basic_globals;
-    fn php_var_serialize(
-        buf: *mut smart_str,
-        struc: *mut zval,
-        data: *mut php_serialize_data_t,
-    );
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_header_op(

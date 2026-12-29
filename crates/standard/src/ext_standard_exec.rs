@@ -1188,7 +1188,6 @@ unsafe fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
         ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_escape_shell_cmd(
     mut unescaped_cmd: *const zend_string,
 ) -> *mut zend_string {

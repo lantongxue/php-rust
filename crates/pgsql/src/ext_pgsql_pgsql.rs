@@ -24,6 +24,16 @@ pub struct pg_cancel {
     _private: [u8; 0],
 }
 extern "C" {
+    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
+    fn php_pcre_pce_incref(_: *mut pcre_cache_entry);
+    fn php_pcre_pce_decref(_: *mut pcre_cache_entry);
+    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
+    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    fn php_pcre_create_match_data(
+        _: uint32_t,
+        _: *mut pcre2_code_8,
+    ) -> *mut pcre2_match_data_8;
     fn _php_stream_alloc(
         ops: *const php_stream_ops,
         abstract_0: *mut ::core::ffi::c_void,
@@ -532,16 +542,6 @@ extern "C" {
         _: *mut pcre2_match_data_8,
         _: *mut pcre2_match_context_8,
     ) -> ::core::ffi::c_int;
-    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_pce_incref(_: *mut pcre_cache_entry);
-    fn php_pcre_pce_decref(_: *mut pcre_cache_entry);
-    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
-    fn php_pcre_create_match_data(
-        _: uint32_t,
-        _: *mut pcre2_code_8,
-    ) -> *mut pcre2_match_data_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
     fn PQconnectStart(conninfo: *const ::core::ffi::c_char) -> *mut PGconn;
     fn PQconnectPoll(conn: *mut PGconn) -> PostgresPollingStatusType;
     fn PQconnectdb(conninfo: *const ::core::ffi::c_char) -> *mut PGconn;

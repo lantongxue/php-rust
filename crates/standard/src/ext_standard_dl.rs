@@ -735,7 +735,6 @@ pub unsafe extern "C" fn php_load_extension(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dl(
     mut file: *const ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_int,

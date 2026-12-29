@@ -1,3 +1,5 @@
+use crate::ext_standard_string::php_basename;
+use crate::ext_standard_url::php_raw_url_decode_ex;
 use php_c2rust_main::main_network::_php_stream_sock_open_host;
 use php_c2rust_main::main_streams::_php_stream_printf;
 use php_c2rust_main::main_streams::php_stream_context_set;
@@ -34,6 +36,14 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn php_uri_struct_free(uri: *mut php_uri);
+    fn php_uri_parse_to_struct(
+        uri_parser: *const php_uri_parser,
+        uri_str: *const ::core::ffi::c_char,
+        uri_str_len: size_t,
+        read_mode: php_uri_component_read_mode,
+        silent: bool,
+    ) -> *mut php_uri;
     fn _php_stream_alloc(
         ops: *const php_stream_ops,
         abstract_0: *mut ::core::ffi::c_void,
@@ -158,26 +168,7 @@ extern "C" {
     fn time(__timer: *mut time_t) -> time_t;
     fn mktime(__tp: *mut tm) -> time_t;
     fn gmtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
-    fn php_basename(
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        suffix: *const ::core::ffi::c_char,
-        sufflen: size_t,
-    ) -> *mut zend_string;
     static mut file_globals: php_file_globals;
-    fn php_raw_url_decode_ex(
-        dest: *mut ::core::ffi::c_char,
-        src: *const ::core::ffi::c_char,
-        src_len: size_t,
-    ) -> size_t;
-    fn php_uri_parse_to_struct(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        read_mode: php_uri_component_read_mode,
-        silent: bool,
-    ) -> *mut php_uri;
-    fn php_uri_struct_free(uri: *mut php_uri);
 }
 pub type size_t = usize;
 pub type __int8_t = i8;
@@ -2661,7 +2652,6 @@ static ftp_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = p
         stream_metadata: None,
     }
 });
-#[no_mangle]
 pub static php_stream_ftp_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
         wops: &raw const ftp_stream_wops as *const _,

@@ -1,3 +1,4 @@
+use crate::ext_standard_string::php_trim;
 use php_c2rust_main::main_snprintf::ap_php_slprintf;
 use php_c2rust_main::main_streams::_php_stream_set_option;
 use php_c2rust_main::main_streams::php_stream_context_set;
@@ -47,6 +48,15 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    fn php_uri_struct_free(uri: *mut php_uri);
+    fn php_uri_parse_to_struct(
+        uri_parser: *const php_uri_parser,
+        uri_str: *const ::core::ffi::c_char,
+        uri_str_len: size_t,
+        read_mode: php_uri_component_read_mode,
+        silent: bool,
+    ) -> *mut php_uri;
+    static mut basic_globals: php_basic_globals;
     fn php_stream_wrapper_log_error(
         wrapper: *const php_stream_wrapper,
         options: ::core::ffi::c_int,
@@ -248,24 +258,9 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut basic_globals: php_basic_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_append_printf(dest: *mut smart_str, format: *const ::core::ffi::c_char, ...);
-    fn php_uri_parse_to_struct(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        read_mode: php_uri_component_read_mode,
-        silent: bool,
-    ) -> *mut php_uri;
-    fn php_uri_struct_free(uri: *mut php_uri);
-    fn php_trim(
-        str: *mut zend_string,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-        mode: ::core::ffi::c_int,
-    ) -> *mut zend_string;
     fn php_base64_encode_ex(
         _: *const ::core::ffi::c_uchar,
         _: size_t,
@@ -3134,7 +3129,6 @@ static http_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = 
         stream_metadata: None,
     }
 });
-#[no_mangle]
 pub static php_stream_http_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
         wops: &raw const http_stream_wops as *const _,

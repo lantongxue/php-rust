@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_switch_context;
+use php_c2rust_standard::ext_standard_md5::make_digest;
 use php_c2rust_main::main_main::php_get_current_user;
 use php_c2rust_main::main_open_temporary_file::php_open_temporary_fd_ex;
 use php_c2rust_main::main_streams::php_stream_context_alloc;
@@ -35,6 +37,13 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
+    fn PHP_MD5Update(
+        ctx: *mut PHP_MD5_CTX,
+        data: *const ::core::ffi::c_void,
+        size: size_t,
+    );
+    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
+    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
     static mut soap_globals: zend_soap_globals;
     fn sdl_guess_convert_zval(
@@ -278,17 +287,6 @@ extern "C" {
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn time(__timer: *mut time_t) -> time_t;
-    fn make_digest(
-        md5str: *mut ::core::ffi::c_char,
-        digest: *const ::core::ffi::c_uchar,
-    );
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     static mut file_globals: php_file_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
@@ -301,7 +299,6 @@ extern "C" {
     ) -> xmlNsPtr;
     fn xmlGetLastError() -> xmlErrorPtr;
     static mut xmlFree: xmlFreeFunc;
-    fn php_libxml_switch_context(context: *const zval, oldcontext: *mut zval);
     fn open(
         __file: *const ::core::ffi::c_char,
         __oflag: ::core::ffi::c_int,

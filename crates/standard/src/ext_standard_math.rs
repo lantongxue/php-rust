@@ -515,7 +515,6 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zval_get_double;
 
-#[no_mangle]
 pub static mut rounding_mode_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
@@ -813,7 +812,6 @@ pub unsafe extern "C" fn zif_floor(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_math_round_mode_from_enum(
     mut mode: *mut zend_object,
 ) -> ::core::ffi::c_int {

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_c2rust_main::main_main::php_verror;
 use php_c2rust_main::main_network::php_network_freeaddresses;
 use php_c2rust_main::main_network::php_network_getaddresses;
@@ -412,7 +413,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
     fn inet_ntop(
         __af: ::core::ffi::c_int,
         __cp: *const ::core::ffi::c_void,

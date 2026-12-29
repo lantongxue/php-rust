@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_md5::make_digest;
 use php_c2rust_main::main_streams::_php_stream_getc;
 use php_c2rust_main::main_streams::php_stream_context_alloc;
 use php_c2rust_main::main_streams::php_stream_context_get_option;
@@ -20,6 +21,22 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn PHP_MD5Update(
+        ctx: *mut PHP_MD5_CTX,
+        data: *const ::core::ffi::c_void,
+        size: size_t,
+    );
+    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
+    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
+    fn php_uri_struct_free(uri: *mut php_uri);
+    fn php_uri_parse_to_struct(
+        uri_parser: *const php_uri_parser,
+        uri_str: *const ::core::ffi::c_char,
+        uri_str_len: size_t,
+        read_mode: php_uri_component_read_mode,
+        silent: bool,
+    ) -> *mut php_uri;
+    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,
@@ -307,29 +324,9 @@ extern "C" {
         _: size_t,
         flags: zend_long,
     ) -> *mut zend_string;
-    fn make_digest(
-        md5str: *mut ::core::ffi::c_char,
-        digest: *const ::core::ffi::c_uchar,
-    );
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     static mut file_globals: php_file_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn php_uri_parse_to_struct(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        read_mode: php_uri_component_read_mode,
-        silent: bool,
-    ) -> *mut php_uri;
-    fn php_uri_struct_free(uri: *mut php_uri);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

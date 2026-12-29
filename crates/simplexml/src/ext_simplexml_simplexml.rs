@@ -1,3 +1,12 @@
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_register_export;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_import_node;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
+use php_c2rust_spl::ext_spl_iterators::spl_ce_RecursiveIterator;
+use php_c2rust_standard::ext_standard_string::php_trim;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -173,29 +182,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_trim(
-        str: *mut zend_string,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-        mode: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn php_libxml_increment_node_ptr(
-        object: *mut php_libxml_node_object,
-        node: xmlNodePtr,
-        private_data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_increment_doc_ref(
-        object: *mut php_libxml_node_object,
-        docp: xmlDocPtr,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_import_node(object: *mut zval) -> xmlNodePtr;
-    fn php_libxml_register_export(
-        ce: *const zend_class_entry,
-        export_function: php_libxml_export_node,
-    ) -> *mut zval;
-    fn php_libxml_node_free_resource(node: xmlNodePtr);
-    fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
-    fn php_libxml_attr_value(attr: *const xmlAttr, free_0: *mut bool) -> *mut xmlChar;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlSplitQName2(name: *const xmlChar, prefix: *mut *mut xmlChar) -> *mut xmlChar;
@@ -297,7 +283,6 @@ extern "C" {
         arg1: *mut zval,
         arg2: *mut zval,
     ) -> *mut zval;
-    static mut spl_ce_RecursiveIterator: *mut zend_class_entry;
     fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);
     fn xmlXPathNewContext(doc: xmlDocPtr) -> xmlXPathContextPtr;
     fn xmlXPathFreeContext(ctxt: xmlXPathContextPtr);

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use crate::ext_redis_cluster_library::le_cluster_slot_cache;
 use crate::ext_redis_cluster_library::cluster_cache_free;
 use crate::ext_redis_library::redis_empty_ctx;
@@ -1519,7 +1520,6 @@ extern "C" {
         message: *const ::core::ffi::c_char,
         code: zend_long,
     ) -> *mut zend_object;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
     static mut zend_ce_iterator: *mut zend_class_entry;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);

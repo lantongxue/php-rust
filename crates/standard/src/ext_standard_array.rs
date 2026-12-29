@@ -37,6 +37,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    static mut basic_globals: php_basic_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -392,7 +393,6 @@ extern "C" {
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
     fn php_random_default_algo() -> *const php_random_algo;
     fn php_random_default_status() -> *mut ::core::ffi::c_void;
-    static mut basic_globals: php_basic_globals;
     fn zend_clear_exception();
 }
 pub type size_t = usize;
@@ -2736,7 +2736,6 @@ pub unsafe extern "C" fn zif_ksort(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_count_recursive(mut ht: *mut HashTable) -> zend_long {
     let mut cnt: zend_long = 0 as zend_long;
     let mut element: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -12616,7 +12615,6 @@ pub unsafe extern "C" fn zif_range(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_array_data_shuffle(
     mut engine: php_random_algo_with_state,
     mut array: *mut zval,
@@ -21636,7 +21634,6 @@ pub unsafe extern "C" fn zif_array_multisort(
     _efree(arrays as *mut ::core::ffi::c_void);
     array_globals.multisort_func = old_multisort_func;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_array_pick_keys(
     mut engine: php_random_algo_with_state,
     mut input: *mut zval,

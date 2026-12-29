@@ -1,3 +1,19 @@
+use crate::ext_standard_file::zif_fclose;
+use crate::ext_standard_file::zif_feof;
+use crate::ext_standard_file::zif_fgets;
+use crate::ext_standard_file::zif_fgetc;
+use crate::ext_standard_file::zif_fwrite;
+use crate::ext_standard_file::zif_fflush;
+use crate::ext_standard_file::zif_rewind;
+use crate::ext_standard_file::zif_ftell;
+use crate::ext_standard_file::zif_fseek;
+use crate::ext_standard_file::zif_fpassthru;
+use crate::ext_standard_file::zif_fread;
+use crate::ext_standard_ftp_fopen_wrapper::php_stream_ftp_wrapper;
+use crate::ext_standard_http_fopen_wrapper::php_stream_http_wrapper;
+use crate::ext_standard_incomplete_class::php_ce_incomplete_class;
+use crate::ext_standard_mail::php_mail;
+use crate::ext_standard_math::rounding_mode_ce;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_getopt::php_optidx;
 use php_c2rust_main::main_getopt::php_getopt;
@@ -1054,7 +1070,6 @@ extern "C" {
         syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
         str_name: *const ::core::ffi::c_char,
     );
-    static mut rounding_mode_ce: *mut zend_class_entry;
     fn setlocale(
         __category: ::core::ffi::c_int,
         __locale: *const ::core::ffi::c_char,
@@ -1063,13 +1078,6 @@ extern "C" {
         type_0: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> zend_result;
-    fn php_mail(
-        to: *const ::core::ffi::c_char,
-        subject: *const ::core::ffi::c_char,
-        message: *const ::core::ffi::c_char,
-        headers: *const ::core::ffi::c_char,
-        extra_cmd: *const ::core::ffi::c_char,
-    ) -> bool;
     fn getservbyname(
         __name: *const ::core::ffi::c_char,
         __proto: *const ::core::ffi::c_char,
@@ -1080,21 +1088,9 @@ extern "C" {
     ) -> *mut servent;
     fn getprotobyname(__name: *const ::core::ffi::c_char) -> *mut protoent;
     fn getprotobynumber(__proto: ::core::ffi::c_int) -> *mut protoent;
-    fn zif_fclose(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_feof(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fread(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fgetc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fgets(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fwrite(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fflush(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rewind(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ftell(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fseek(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fpassthru(execute_data: *mut zend_execute_data, return_value: *mut zval);
     static mut file_globals: php_file_globals;
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static mut php_ce_incomplete_class: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
@@ -1127,8 +1123,6 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __len: socklen_t,
     ) -> *const ::core::ffi::c_char;
-    static php_stream_http_wrapper: php_stream_wrapper;
-    static php_stream_ftp_wrapper: php_stream_wrapper;
     fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval);
 }
 pub type size_t = usize;
@@ -2834,11 +2828,9 @@ unsafe fn basic_globals_dtor(mut basic_globals_p: *mut php_basic_globals) {
     zend_hash_destroy(&raw mut (*basic_globals_p).url_adapt_session_hosts_ht);
     zend_hash_destroy(&raw mut (*basic_globals_p).url_adapt_output_hosts_ht);
 }
-#[no_mangle]
 pub extern "C" fn php_get_nan() -> ::core::ffi::c_double {
     return ::core::f32::NAN as ::core::ffi::c_double;
 }
-#[no_mangle]
 pub extern "C" fn php_get_inf() -> ::core::ffi::c_double {
     return ::core::f32::INFINITY as ::core::ffi::c_double;
 }
@@ -6732,7 +6724,6 @@ pub unsafe extern "C" fn register_user_shutdown_function(
     );
     return true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn remove_user_shutdown_function(
     mut function_name: *const ::core::ffi::c_char,
     mut function_len: size_t,
@@ -6835,7 +6826,6 @@ pub unsafe extern "C" fn append_user_shutdown_function(
     )
     .is_null();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_highlight_struct(
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
 ) {

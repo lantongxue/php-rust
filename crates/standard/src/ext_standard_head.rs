@@ -820,7 +820,6 @@ pub unsafe extern "C" fn php_header() -> bool {
         return php_zend_type_core::value_is_nonzero(true_0);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_setcookie(
     mut name: *mut zend_string,
     mut value: *mut zend_string,

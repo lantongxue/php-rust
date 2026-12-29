@@ -715,7 +715,6 @@ pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi:
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static php_sig_gif: [::core::ffi::c_char; 3] = [
     'G' as i32 as ::core::ffi::c_char,
     'I' as i32 as ::core::ffi::c_char,
@@ -727,7 +726,6 @@ pub static php_sig_psd: [::core::ffi::c_char; 4] = [
     'P' as i32 as ::core::ffi::c_char,
     'S' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_bmp: [::core::ffi::c_char; 2] = [
     'B' as i32 as ::core::ffi::c_char,
     'M' as i32 as ::core::ffi::c_char,
@@ -742,13 +740,11 @@ pub static php_sig_swc: [::core::ffi::c_char; 3] = [
     'W' as i32 as ::core::ffi::c_char,
     'S' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_jpg: [::core::ffi::c_char; 3] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_char,
     0xd8 as ::core::ffi::c_int as ::core::ffi::c_char,
     0xff as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_png: [::core::ffi::c_char; 8] = [
     0x89 as ::core::ffi::c_int as ::core::ffi::c_char,
     0x50 as ::core::ffi::c_int as ::core::ffi::c_char,
@@ -802,14 +798,12 @@ pub static php_sig_ico: [::core::ffi::c_char; 4] = [
     0x1 as ::core::ffi::c_int as ::core::ffi::c_char,
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_riff: [::core::ffi::c_char; 4] = [
     'R' as i32 as ::core::ffi::c_char,
     'I' as i32 as ::core::ffi::c_char,
     'F' as i32 as ::core::ffi::c_char,
     'F' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_webp: [::core::ffi::c_char; 4] = [
     'W' as i32 as ::core::ffi::c_char,
     'E' as i32 as ::core::ffi::c_char,
@@ -2297,7 +2291,6 @@ unsafe fn php_handle_avif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     }
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_is_image_avif(mut stream: *mut php_stream) -> bool {
     let mut avif_stream: php_avif_stream = php_avif_stream {
         stream: ::core::ptr::null_mut::<php_stream>(),
@@ -2314,7 +2307,6 @@ pub unsafe extern "C" fn php_is_image_avif(mut stream: *mut php_stream) -> bool 
     ) as ::core::ffi::c_uint
         == kAvifInfoOk as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_image_type_to_mime_type(
     mut image_type: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
@@ -2539,7 +2531,6 @@ pub unsafe extern "C" fn zif_image_type_to_extension(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_getimagetype(
     mut stream: *mut php_stream,
     mut input: *const ::core::ffi::c_char,
@@ -3191,7 +3182,6 @@ pub unsafe extern "C" fn zm_shutdown_image(
     zend_hash_destroy(&raw mut php_image_handlers);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_image_register_handler(
     mut handler: *const php_image_handler,
 ) -> ::core::ffi::c_int {
@@ -3218,7 +3208,6 @@ pub unsafe extern "C" fn php_image_register_handler(
     php_image_handler_next_id = php_image_handler_next_id + 1;
     return fresh1;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_image_unregister_handler(
     mut image_type: ::core::ffi::c_int,
 ) -> zend_result {

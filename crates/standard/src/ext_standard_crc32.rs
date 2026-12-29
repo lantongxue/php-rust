@@ -349,7 +349,6 @@ pub unsafe extern "C" fn php_crc32_bulk_update(
     };
     php_hash_algorithms::crc::update(crc, input, php_hash_algorithms::crc::Variant::Crc32B)
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_crc32_stream_bulk_update(
     mut crc: *mut uint32_t,
     mut fp: *mut php_stream,

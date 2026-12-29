@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
 use crate::phpdbg_out::_phpdbg_asprintf;
 use crate::phpdbg_out::phpdbg_out_internal;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -194,12 +195,6 @@ extern "C" {
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_addcslashes_str(
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

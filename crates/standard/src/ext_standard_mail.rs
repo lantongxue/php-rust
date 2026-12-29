@@ -1,3 +1,6 @@
+use crate::ext_standard_exec::php_escape_shell_cmd;
+use crate::ext_standard_string::php_trim;
+use crate::ext_standard_string::php_basename;
 use php_c2rust_main::main_php_syslog::php_syslog;
 use crate::ext_standard_pageinfo::php_getuid;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -185,18 +188,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_basename(
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        suffix: *const ::core::ffi::c_char,
-        sufflen: size_t,
-    ) -> *mut zend_string;
-    fn php_trim(
-        str: *mut zend_string,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-        mode: ::core::ffi::c_int,
-    ) -> *mut zend_string;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn php_format_date(
@@ -205,7 +196,6 @@ extern "C" {
         ts: time_t,
         localtime: bool,
     ) -> *mut zend_string;
-    fn php_escape_shell_cmd(unescaped_cmd: *const zend_string) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -784,7 +774,6 @@ unsafe fn php_mail_build_headers_elems(
         _count = _count.wrapping_sub(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_string {
     let mut idx: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1725,7 +1714,6 @@ unsafe extern "C" fn php_mail_detect_multiple_crlf(
     };
     crate::mail_core::detect_multiple_crlf(bytes) as ::core::ffi::c_int
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mail(
     mut to: *const ::core::ffi::c_char,
     mut subject: *const ::core::ffi::c_char,

@@ -30,6 +30,16 @@ pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
 pub type evp_md_st = php_zend_layout::EvpMdSt;
 pub type bio_st = php_zend_layout::BioSt;
 extern "C" {
+    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
+    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
+    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
+    fn PHP_MD5Update(
+        ctx: *mut PHP_MD5_CTX,
+        data: *const ::core::ffi::c_void,
+        size: size_t,
+    );
+    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
+    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
@@ -222,9 +232,6 @@ extern "C" {
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     static mut phar_globals: zend_phar_globals;
-    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
-    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
-    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     fn PHP_SHA256InitArgs(_: *mut PHP_SHA256_CTX, _: *mut HashTable);
     fn PHP_SHA256Update(
         _: *mut PHP_SHA256_CTX,
@@ -239,13 +246,6 @@ extern "C" {
         _: size_t,
     );
     fn PHP_SHA512Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA512_CTX);
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn PEM_read_bio_PrivateKey(
         out: *mut BIO,
         x: *mut *mut EVP_PKEY,

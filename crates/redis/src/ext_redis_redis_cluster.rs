@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use crate::ext_redis_cluster_library::cluster_free_reply;
 use crate::ext_redis_cluster_library::cluster_dist_create;
 use crate::ext_redis_cluster_library::cluster_dist_free;
@@ -1331,7 +1332,6 @@ extern "C" {
         message: *const ::core::ffi::c_char,
         code: zend_long,
     ) -> *mut zend_object;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
     static mut sapi_module: sapi_module_struct;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,

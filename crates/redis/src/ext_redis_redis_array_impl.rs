@@ -15,6 +15,13 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn PHP_MD5Update(
+        ctx: *mut PHP_MD5_CTX,
+        data: *const ::core::ffi::c_void,
+        size: size_t,
+    );
+    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
+    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn redis_sock_set_auth(
         redis_sock: *mut RedisSock,
         user: *mut zend_string,
@@ -170,13 +177,6 @@ extern "C" {
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
     static mut sapi_module: sapi_module_struct;
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

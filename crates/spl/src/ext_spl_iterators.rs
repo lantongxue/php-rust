@@ -11,6 +11,8 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_BadMethodCallException;
+use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
 use crate::ext_spl_array::spl_ce_ArrayIterator;
 use crate::ext_spl_array::spl_array_iterator_append;
 use crate::ext_spl_array::spl_array_iterator_key;
@@ -27,6 +29,39 @@ pub struct pcre2_real_match_data_8 { _private: [u8; 0] }
 pub struct _pcre_cache_entry { _private: [u8; 0] }
 
 extern "C" {
+    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
+    fn php_pcre_split_impl(
+        pce: *mut pcre_cache_entry,
+        subject_str: *mut zend_string,
+        return_value: *mut zval,
+        limit_val: zend_long,
+        flags: zend_long,
+    );
+    fn php_pcre_replace_impl(
+        pce: *mut pcre_cache_entry,
+        subject_str: *mut zend_string,
+        subject: *const ::core::ffi::c_char,
+        subject_len: size_t,
+        replace_str: *mut zend_string,
+        limit: size_t,
+        replace_count: *mut size_t,
+    ) -> *mut zend_string;
+    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
+    fn php_pcre_pce_incref(_: *mut pcre_cache_entry);
+    fn php_pcre_pce_decref(_: *mut pcre_cache_entry);
+    fn php_pcre_match_impl(
+        pce: *mut pcre_cache_entry,
+        subject_str: *mut zend_string,
+        return_value: *mut zval,
+        subpats: *mut zval,
+        global: bool,
+        flags: zend_long,
+        start_offset: zend_off_t,
+    );
+    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
+    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -296,41 +331,6 @@ extern "C" {
         _: *mut pcre2_match_data_8,
         _: *mut pcre2_match_context_8,
     ) -> ::core::ffi::c_int;
-    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
-    fn php_pcre_match_impl(
-        pce: *mut pcre_cache_entry,
-        subject_str: *mut zend_string,
-        return_value: *mut zval,
-        subpats: *mut zval,
-        global: bool,
-        flags: zend_long,
-        start_offset: zend_off_t,
-    );
-    fn php_pcre_replace_impl(
-        pce: *mut pcre_cache_entry,
-        subject_str: *mut zend_string,
-        subject: *const ::core::ffi::c_char,
-        subject_len: size_t,
-        replace_str: *mut zend_string,
-        limit: size_t,
-        replace_count: *mut size_t,
-    ) -> *mut zend_string;
-    fn php_pcre_split_impl(
-        pce: *mut pcre_cache_entry,
-        subject_str: *mut zend_string,
-        return_value: *mut zval,
-        limit_val: zend_long,
-        flags: zend_long,
-    );
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_pce_incref(_: *mut pcre_cache_entry);
-    fn php_pcre_pce_decref(_: *mut pcre_cache_entry);
-    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
-    fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    static mut spl_ce_BadMethodCallException: *mut zend_class_entry;
-    static mut spl_ce_InvalidArgumentException: *mut zend_class_entry;
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }
@@ -975,10 +975,8 @@ use php_zend_helpers::zend_call_method_with_0_params;
 
 use php_zend_helpers::zend_call_method_with_1_params;
 
-#[no_mangle]
 pub static mut spl_ce_RecursiveIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_RecursiveIteratorIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut spl_ce_FilterIterator: *mut zend_class_entry =
@@ -1011,7 +1009,6 @@ pub static mut spl_ce_EmptyIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut spl_ce_AppendIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_RegexIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut spl_ce_RecursiveRegexIterator: *mut zend_class_entry =
@@ -6607,7 +6604,6 @@ pub unsafe extern "C" fn zim_AppendIterator_getArrayIterator(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn spl_iterator_apply(
     mut obj: *mut zval,
     mut apply_func: spl_iterator_apply_func_t,

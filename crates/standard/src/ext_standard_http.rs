@@ -1,3 +1,4 @@
+use crate::ext_standard_url::php_url_encode;
 use crate::ext_standard_url::php_raw_url_encode;
 use crate::ext_standard_url::php_url_encode_to_smart_str;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -51,6 +52,7 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 extern "C" {
+    static mut basic_globals: php_basic_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -202,12 +204,10 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_url_encode(s: *const ::core::ffi::c_char, len: size_t) -> *mut zend_string;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
     fn sapi_read_post_data();
     static mut zend_ce_request_parse_body_exception: *mut zend_class_entry;
-    static mut basic_globals: php_basic_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
