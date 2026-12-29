@@ -1,7 +1,6 @@
 use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
 use crate::ext_date_lib_timelib::timelib_time_tz_abbr_update;
 extern "C" {
-    fn printf(__format: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn timelib_get_time_zone_info(

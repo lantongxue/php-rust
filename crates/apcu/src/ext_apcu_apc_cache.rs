@@ -75,11 +75,6 @@ extern "C" {
     ) -> ::core::ffi::c_ulong;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -113,38 +108,12 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
-    fn add_assoc_double_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        d: ::core::ffi::c_double,
-    );
-    fn add_assoc_stringl_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
-    fn add_assoc_zval_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        value: *mut zval,
-    );
     fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
     fn zend_call_function(
         fci: *mut zend_fcall_info,
         fci_cache: *mut zend_fcall_info_cache,
     ) -> zend_result;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrndup(
         s: *const ::core::ffi::c_char,
         length: size_t,
@@ -182,8 +151,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut zend_signal_globals: zend_signal_globals_t;
     fn zend_signal_handler_unblock();
@@ -197,7 +164,6 @@ extern "C" {
         key: *mut zend_string,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn php_error_docref(
@@ -206,7 +172,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

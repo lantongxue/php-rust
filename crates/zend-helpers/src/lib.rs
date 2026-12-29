@@ -5102,12 +5102,8 @@ pub const TIMELIB_ERR_NUMBER_OUT_OF_RANGE: ::core::ffi::c_int = 0x226
 pub const TIMELIB_ERR_UNEXPECTED_DATA: ::core::ffi::c_int = 0x207 as ::core::ffi::c_int;
 pub const TIMELIB_UNSET: ::core::ffi::c_int = -(9999999 as ::core::ffi::c_int);
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
-extern "C" {
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-}
-extern "C" {
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-}
+
+
 pub type bc_num = *mut bc_struct;
 extern "C" {
     fn bc_parse_chunk_chars(str: *const ::core::ffi::c_char) -> BC_VECTOR;
@@ -5147,12 +5143,7 @@ pub type timelib_long = int64_t;
 pub type timelib_lookup_table = _timelib_lookup_table;
 pub type timelib_relunit = _timelib_relunit;
 pub type timelib_sll = ::core::ffi::c_longlong;
-extern "C" {
-    fn timelib_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-}
+
 pub type timelib_ull = ::core::ffi::c_ulonglong;
 pub type xdebug_vector = _xdebug_vector;
 extern "C" {
@@ -5407,18 +5398,11 @@ pub type pdo_param_event = ::core::ffi::c_uint;
 // support decls copied from TU definitions (round 114)
 pub type RedisCtxMode = ::core::ffi::c_uint;
 pub const TIMELIB_MAX_ERRORS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-extern "C" {
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-}
+
 
 
 // support decls copied from TU definitions (round 114)
-extern "C" {
-    fn _erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 
 pub unsafe fn php_event_event_fetch_object(
     mut obj: *mut zend_object,

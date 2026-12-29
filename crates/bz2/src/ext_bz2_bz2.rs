@@ -55,18 +55,6 @@ extern "C" {
         ...
     ) -> zend_result;
     fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
-    fn add_assoc_string_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-    );
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(
         error_code: ::core::ffi::c_int,
@@ -86,27 +74,7 @@ extern "C" {
         ...
     );
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn zend_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_malloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _safe_erealloc(
         ptr: *mut ::core::ffi::c_void,
@@ -152,13 +120,6 @@ extern "C" {
     fn _emalloc_1280() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _safe_ferealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
@@ -170,7 +131,6 @@ extern "C" {
     fn unlink(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;
     fn zend_list_delete(res: *mut zend_resource) -> zend_result;
     fn zend_fetch_resource2(

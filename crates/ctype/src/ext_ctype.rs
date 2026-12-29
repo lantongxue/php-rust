@@ -18,7 +18,6 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

@@ -363,7 +363,6 @@ extern "C" {
         index: zend_long,
         return_value: *mut zval,
     );
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -374,11 +373,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn strcmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -492,16 +486,6 @@ extern "C" {
         ...
     );
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_malloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_1536() -> *mut ::core::ffi::c_void;
@@ -536,13 +520,6 @@ extern "C" {
     fn _emalloc_48() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
@@ -559,19 +536,7 @@ extern "C" {
         key: *mut zend_string,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_add_new(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_update(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_copy(
         target: *mut HashTable,
         source: *const HashTable,
@@ -584,31 +549,7 @@ extern "C" {
         overwrite: bool,
     );
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn _zend_handle_numeric_str_ex(
-        key: *const ::core::ffi::c_char,
-        length: size_t,
-        idx: *mut zend_ulong,
-    ) -> bool;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
-    fn _is_numeric_string_ex(
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-        lval: *mut zend_long,
-        dval: *mut ::core::ffi::c_double,
-        allow_errors: bool,
-        oflow_info: *mut ::core::ffi::c_int,
-        trailing_data: *mut bool,
-    ) -> uint8_t;
-    fn zend_incompatible_double_to_long_error(d: ::core::ffi::c_double);
-    fn zend_oob_double_to_long_error(d: ::core::ffi::c_double);
-    fn zend_dval_to_lval_slow(d: ::core::ffi::c_double) -> zend_long;
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zend_is_true(op: *const zval) -> bool;
     fn zend_str_tolower_dup_ex(
         source: *const ::core::ffi::c_char,
@@ -630,7 +571,6 @@ extern "C" {
         property: *mut zval,
         strict: bool,
     ) -> bool;
-    fn zend_objects_store_del(object: *mut zend_object);
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_objects_clone_members(
         new_object: *mut zend_object,
@@ -660,14 +600,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         value: *mut zval,
     );
-    fn zend_add_attribute(
-        attributes: *mut *mut HashTable,
-        name: *mut zend_string,
-        argc: uint32_t,
-        flags: uint32_t,
-        offset: uint32_t,
-        lineno: uint32_t,
-    ) -> *mut zend_attribute;
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;

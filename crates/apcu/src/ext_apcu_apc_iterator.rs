@@ -48,7 +48,6 @@ extern "C" {
     fn apc_cache_entry_release(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
     fn apc_cache_entry_incref(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
     fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -88,16 +87,6 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn zend_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
@@ -133,15 +122,9 @@ extern "C" {
     fn _emalloc_80() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut zend_signal_globals: zend_signal_globals_t;
     fn zend_signal_handler_unblock();
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
     static mut executor_globals: zend_executor_globals;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
@@ -155,10 +138,8 @@ extern "C" {
         key: *mut zend_string,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zend_register_long_constant(
         name: *const ::core::ffi::c_char,
         name_len: size_t,

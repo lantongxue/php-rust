@@ -16,8 +16,6 @@ extern "C" {
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn bc_write_bcd_representation(value: uint32_t, str: *mut ::core::ffi::c_char);
-    fn bc_parse_chunk_chars(str: *const ::core::ffi::c_char) -> BC_VECTOR;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;

@@ -56,8 +56,6 @@ extern "C" {
     fn _emalloc_320() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static zend_empty_array: HashTable;
     fn _zend_hash_init(
@@ -72,14 +70,12 @@ extern "C" {
         h: zend_ulong,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
