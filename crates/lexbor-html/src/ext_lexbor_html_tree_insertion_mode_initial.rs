@@ -13,6 +13,26 @@ pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV2;
 extern "C" {
+    fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
+    fn lxb_html_tree_parse_error(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+        id: lxb_html_tree_error_id_t,
+    );
+    fn lxb_html_tree_insertion_mode_before_html(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insert_comment(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+        pos: *mut lxb_dom_node_t,
+    ) -> *mut lxb_dom_comment_t;
+    fn lxb_html_tree_create_document_type_from_token(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> *mut lxb_dom_document_type_t;
+    fn lxb_html_token_data_skip_ws_begin(token: *mut lxb_html_token_t) -> lxb_status_t;
     fn strncmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -32,26 +52,6 @@ extern "C" {
         document: *mut lxb_dom_document_t,
         doctype: *mut lxb_dom_document_type_t,
     );
-    fn lxb_html_token_data_skip_ws_begin(token: *mut lxb_html_token_t) -> lxb_status_t;
-    fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
-    fn lxb_html_tree_parse_error(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-        id: lxb_html_tree_error_id_t,
-    );
-    fn lxb_html_tree_insert_comment(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-        pos: *mut lxb_dom_node_t,
-    ) -> *mut lxb_dom_comment_t;
-    fn lxb_html_tree_create_document_type_from_token(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> *mut lxb_dom_document_type_t;
-    fn lxb_html_tree_insertion_mode_before_html(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

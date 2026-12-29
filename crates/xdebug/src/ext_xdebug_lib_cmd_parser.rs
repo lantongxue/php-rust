@@ -1,4 +1,7 @@
+use crate::ext_xdebug_lib_str::xdebug_str_create;
+use crate::ext_xdebug_lib_stripcslashes::xdebug_stripcslashes;
 extern "C" {
+    fn xdebug_str_free(s: *mut xdebug_str);
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -18,9 +21,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn xdebug_str_create(c: *const ::core::ffi::c_char, len: size_t) -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_stripcslashes(str: *mut ::core::ffi::c_char, len: *mut ::core::ffi::c_int);
 }
 pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
@@ -36,7 +36,6 @@ pub const STATE_VALUE_FOLLOWS_FIRST_CHAR: ::core::ffi::c_int = 4;
 pub const STATE_VALUE_FOLLOWS: ::core::ffi::c_int = 5;
 pub const STATE_SKIP_CHAR: ::core::ffi::c_int = 6;
 pub const STATE_ESCAPED_CHAR_FOLLOWS: ::core::ffi::c_int = 7;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_cmd_arg_dtor(mut arg: *mut xdebug_dbgp_arg) {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
@@ -48,7 +47,6 @@ pub unsafe extern "C" fn xdebug_cmd_arg_dtor(mut arg: *mut xdebug_dbgp_arg) {
     }
     free(arg as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_cmd_parse(
     mut line: *const ::core::ffi::c_char,
     mut cmd: *mut *mut ::core::ffi::c_char,

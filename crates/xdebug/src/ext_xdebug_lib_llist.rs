@@ -13,7 +13,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const LIST_HEAD: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LIST_TAIL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_alloc(
     mut dtor: xdebug_llist_dtor,
 ) -> *mut xdebug_llist {
@@ -22,7 +21,6 @@ pub unsafe extern "C" fn xdebug_llist_alloc(
     xdebug_llist_init(l, dtor);
     return l;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_init(
     mut l: *mut xdebug_llist,
     mut dtor: xdebug_llist_dtor,
@@ -32,7 +30,6 @@ pub unsafe extern "C" fn xdebug_llist_init(
     (*l).head = ::core::ptr::null_mut::<xdebug_llist_element>();
     (*l).tail = ::core::ptr::null_mut::<xdebug_llist_element>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_insert_next(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
@@ -97,7 +94,6 @@ pub unsafe extern "C" fn xdebug_llist_insert_prev(
     (*l).size = (*l).size.wrapping_add(1);
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_remove(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
@@ -171,7 +167,6 @@ pub unsafe extern "C" fn xdebug_llist_jump(
 pub unsafe extern "C" fn xdebug_llist_count(mut l: *mut xdebug_llist) -> size_t {
     return (*l).size;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_empty(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,
@@ -180,7 +175,6 @@ pub unsafe extern "C" fn xdebug_llist_empty(
         xdebug_llist_remove(l, (*l).tail, user);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_destroy(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,

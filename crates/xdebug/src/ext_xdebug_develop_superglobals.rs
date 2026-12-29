@@ -1,3 +1,8 @@
+use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_add_str;
+use crate::ext_xdebug_lib_var_export_html::xdebug_get_zval_value_html;
+use crate::ext_xdebug_lib_var_export_line::xdebug_get_zval_value_line;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -7,6 +12,9 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
+    static mut xdebug_globals: zend_xdebug_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -59,32 +67,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
     static mut core_globals: _php_core_globals;
-    fn xdebug_llist_insert_next(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_add_str(xs: *mut xdebug_str, str: *const xdebug_str);
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_str_free(s: *mut xdebug_str);
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_get_zval_value_html(
-        name: *mut ::core::ffi::c_char,
-        val: *mut zval,
-        debug_zval: ::core::ffi::c_int,
-        options: *mut xdebug_var_export_options,
-    ) -> *mut xdebug_str;
-    fn xdebug_get_zval_value_line(
-        val: *mut zval,
-        debug_zval: ::core::ffi::c_int,
-        options: *mut xdebug_var_export_options,
-    ) -> *mut xdebug_str;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -425,7 +407,6 @@ use php_zend_helpers::zend_string_release;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_superglobals_dump_dtor(
     mut user: *mut ::core::ffi::c_void,
     mut ptr: *mut ::core::ffi::c_void,
@@ -705,7 +686,6 @@ unsafe fn dump_hash(
         zend_string_release(s as *mut zend_string);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_printable_superglobals(
     mut html: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
@@ -782,7 +762,6 @@ pub unsafe extern "C" fn xdebug_get_printable_superglobals(
     );
     return str.d;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_superglobals_dump_tok(
     mut l: *mut xdebug_llist,
     mut str: *mut ::core::ffi::c_char,
@@ -817,7 +796,6 @@ pub unsafe extern "C" fn xdebug_superglobals_dump_tok(
         tok = strtok(::core::ptr::null_mut::<::core::ffi::c_char>(), sep);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_dump_superglobals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

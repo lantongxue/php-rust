@@ -13,39 +13,39 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    fn lexbor_str_whitespace_from_begin(target: *mut lexbor_str_t) -> size_t;
-    fn lxb_html_token_make_text(
-        token: *mut lxb_html_token_t,
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-    ) -> lxb_status_t;
-    fn lxb_html_token_make_text_drop_null(
-        token: *mut lxb_html_token_t,
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-    ) -> lxb_status_t;
-    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
     fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
     fn lxb_html_tree_parse_error(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
         id: lxb_html_tree_error_id_t,
     );
+    fn lxb_html_tree_insertion_mode_in_body_text_append(
+        tree: *mut lxb_html_tree_t,
+        str: *mut lexbor_str_t,
+    ) -> lxb_status_t;
     fn lxb_html_tree_insert_character_for_data(
         tree: *mut lxb_html_tree_t,
         str: *mut lexbor_str_t,
         ret_node: *mut *mut lxb_dom_node_t,
     ) -> lxb_status_t;
-    fn lxb_html_tree_insertion_mode_in_body_text_append(
-        tree: *mut lxb_html_tree_t,
+    fn lxb_html_token_make_text_drop_null(
+        token: *mut lxb_html_token_t,
         str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
     ) -> lxb_status_t;
+    fn lxb_html_token_make_text(
+        token: *mut lxb_html_token_t,
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+    ) -> lxb_status_t;
+    fn lexbor_str_destroy(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        destroy_obj: bool,
+    ) -> *mut lexbor_str_t;
+    fn lexbor_str_whitespace_from_begin(target: *mut lexbor_str_t) -> size_t;
+    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -449,8 +449,8 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lexbor_array_obj_get;
 
 use php_lexbor_helpers::lexbor_array_obj_length;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_text(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,

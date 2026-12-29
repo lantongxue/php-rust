@@ -4,6 +4,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    static mut xdebug_globals: zend_xdebug_globals;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn strcmp(
         __s1: *const ::core::ffi::c_char,
@@ -37,7 +38,6 @@ extern "C" {
     ) -> size_t;
     fn gmtime(__timer: *const time_t) -> *mut tm;
     fn clock_gettime(__clock_id: clockid_t, __tp: *mut timespec) -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -368,7 +368,6 @@ pub unsafe extern "C" fn detect_linux_working_tsc_clock() -> bool {
     fclose(current_clocksource);
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_nanotime_init(mut base: *mut xdebug_base_globals_t) {
     let mut context: xdebug_nanotime_context = _xdebug_nanotime_context {
         start_abs: 0 as uint64_t,
@@ -386,7 +385,6 @@ pub unsafe extern "C" fn xdebug_nanotime_init(mut base: *mut xdebug_base_globals
     (*base).working_tsc_clock = detect_linux_working_tsc_clock() as ::core::ffi::c_uint;
     (*base).nanotime_context = context;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_nanotime() -> uint64_t {
     let mut nanotime: uint64_t = 0;
     let mut context: *mut xdebug_nanotime_context = ::core::ptr::null_mut::<
@@ -417,7 +415,6 @@ pub unsafe extern "C" fn xdebug_get_nanotime() -> uint64_t {
     (*context).last_abs = nanotime;
     return nanotime;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_nanotime_to_chars(
     mut nanotime: uint64_t,
     mut precision: ::core::ffi::c_uchar,

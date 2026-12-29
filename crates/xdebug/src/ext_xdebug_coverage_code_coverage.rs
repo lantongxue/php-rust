@@ -1,3 +1,28 @@
+use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
+use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_add_path_for_level;
+use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_get_path_for_level;
+use crate::ext_xdebug_coverage_branch_info::xdebug_path_new;
+use crate::ext_xdebug_coverage_branch_info::xdebug_path_free;
+use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_ctor;
+use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_dtor;
+use crate::ext_xdebug_coverage_branch_info::xdebug_create_key_for_path;
+use crate::ext_xdebug_coverage_branch_info::xdebug_branch_info_mark_reached;
+use crate::ext_xdebug_coverage_branch_info::xdebug_branch_info_mark_end_of_function_reached;
+use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use crate::ext_xdebug_lib_hash::xdebug_hash_extended_delete;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_lib::xdebug_disable_opcache_optimizer;
+use crate::ext_xdebug_lib_lib::xdebug_isset_opcode_handler;
+use crate::ext_xdebug_lib_lib::xdebug_set_opcode_handler;
+use crate::ext_xdebug_lib_lib::xdebug_register_with_opcode_multi_handler;
+use crate::ext_xdebug_lib_lib::xdebug_call_original_opcode_handler_if_set;
+use crate::ext_xdebug_lib_lib::xdebug_get_trait_scope;
+use crate::ext_xdebug_lib_lib::xdebug_wrap_location_around_function_name;
+use crate::ext_xdebug_lib_lib::xdebug_wrap_closure_location_around_function_name;
+use crate::ext_xdebug_lib_set::xdebug_set_free;
+use crate::ext_xdebug_lib_set::xdebug_set_add;
+use crate::ext_xdebug_lib_set::xdebug_set_in_ex;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -7,6 +32,54 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
+    fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
+    fn xdebug_hash_extended_find(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *mut *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_hash_apply(
+        h: *mut xdebug_hash,
+        user: *mut ::core::ffi::c_void,
+        cb: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
+    );
+    fn xdebug_hash_add_or_update(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *const ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
+    fn xdebug_filter_run_internal(
+        fse: *mut function_stack_entry,
+        group: ::core::ffi::c_int,
+        filtered_flag: *mut ::core::ffi::c_uchar,
+        type_0: ::core::ffi::c_int,
+        filters: *mut xdebug_llist,
+    );
+    fn xdebug_branch_post_process(
+        opa: *mut zend_op_array,
+        branch_info: *mut xdebug_branch_info,
+    );
+    fn xdebug_branch_info_update(
+        branch_info: *mut xdebug_branch_info,
+        pos: ::core::ffi::c_uint,
+        lineno: ::core::ffi::c_uint,
+        outidx: ::core::ffi::c_uint,
+        jump_pos: ::core::ffi::c_uint,
+    );
+    fn xdebug_branch_info_free(branch_info: *mut xdebug_branch_info);
+    fn xdebug_branch_info_create(size: ::core::ffi::c_uint) -> *mut xdebug_branch_info;
+    fn xdebug_branch_info_add_branches_and_paths(
+        filename: *mut zend_string,
+        function_name: *mut ::core::ffi::c_char,
+        branch_info: *mut xdebug_branch_info,
+    );
+    fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn realloc(
         __ptr: *mut ::core::ffi::c_void,
@@ -123,128 +196,10 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn xdebug_hash_alloc(
-        slots: ::core::ffi::c_int,
-        dtor: xdebug_hash_dtor_t,
-    ) -> *mut xdebug_hash;
-    fn xdebug_hash_add_or_update(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_delete(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_apply(
-        h: *mut xdebug_hash,
-        user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
-    );
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
-    fn xdebug_set_add(set: *mut xdebug_set, position: ::core::ffi::c_uint);
-    fn xdebug_set_in_ex(
-        set: *mut xdebug_set,
-        position: ::core::ffi::c_uint,
-        noisy: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_set_free(set: *mut xdebug_set);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_branch_info_create(size: ::core::ffi::c_uint) -> *mut xdebug_branch_info;
-    fn xdebug_branch_info_update(
-        branch_info: *mut xdebug_branch_info,
-        pos: ::core::ffi::c_uint,
-        lineno: ::core::ffi::c_uint,
-        outidx: ::core::ffi::c_uint,
-        jump_pos: ::core::ffi::c_uint,
-    );
-    fn xdebug_branch_post_process(
-        opa: *mut zend_op_array,
-        branch_info: *mut xdebug_branch_info,
-    );
-    fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
-    fn xdebug_branch_info_add_branches_and_paths(
-        filename: *mut zend_string,
-        function_name: *mut ::core::ffi::c_char,
-        branch_info: *mut xdebug_branch_info,
-    );
-    fn xdebug_branch_info_free(branch_info: *mut xdebug_branch_info);
-    fn xdebug_path_new(old_path: *mut xdebug_path) -> *mut xdebug_path;
-    fn xdebug_path_free(path: *mut xdebug_path);
-    fn xdebug_path_info_ctor() -> *mut xdebug_path_info;
-    fn xdebug_path_info_dtor(path_info: *mut xdebug_path_info);
-    fn xdebug_path_info_add_path_for_level(
-        path_info: *mut xdebug_path_info,
-        path: *mut xdebug_path,
-        level: ::core::ffi::c_uint,
-    );
-    fn xdebug_path_info_get_path_for_level(
-        path_info: *mut xdebug_path_info,
-        level: ::core::ffi::c_uint,
-    ) -> *mut xdebug_path;
-    fn xdebug_create_key_for_path(path: *mut xdebug_path, str: *mut xdebug_str);
-    fn xdebug_branch_info_mark_reached(
-        filename: *mut zend_string,
-        function_name: *mut ::core::ffi::c_char,
-        op_array: *mut zend_op_array,
-        opcode_nr: ::core::ffi::c_long,
-    );
-    fn xdebug_branch_info_mark_end_of_function_reached(
-        filename: *mut zend_string,
-        function_name: *mut ::core::ffi::c_char,
-        key: *mut ::core::ffi::c_char,
-        key_len: ::core::ffi::c_int,
-    );
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn xdebug_disable_opcache_optimizer();
-    fn xdebug_isset_opcode_handler(opcode: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xdebug_set_opcode_handler(
-        opcode: ::core::ffi::c_int,
-        handler: user_opcode_handler_t,
-    );
-    fn xdebug_register_with_opcode_multi_handler(
-        opcode: ::core::ffi::c_int,
-        handler: user_opcode_handler_t,
-    );
-    fn xdebug_call_original_opcode_handler_if_set(
-        opcode: ::core::ffi::c_int,
-        execute_data: *mut zend_execute_data,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_get_trait_scope(function: *const ::core::ffi::c_char) -> *mut zend_string;
-    fn xdebug_wrap_location_around_function_name(
-        prefix: *const ::core::ffi::c_char,
-        opa: *mut zend_op_array,
-        fname: *mut zend_string,
-    ) -> *mut zend_string;
-    fn xdebug_wrap_closure_location_around_function_name(
-        opa: *mut zend_op_array,
-        fname: *mut zend_string,
-    ) -> *mut zend_string;
-    static mut xdebug_globals: zend_xdebug_globals;
     fn zend_get_resource_handle(
         module_name: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
     fn zend_observer_fiber_switch_register(handler: zend_observer_fiber_switch_handler);
-    fn xdebug_func_dtor_by_ref(elem: *mut xdebug_func);
-    fn xdebug_filter_run_internal(
-        fse: *mut function_stack_entry,
-        group: ::core::ffi::c_int,
-        filtered_flag: *mut ::core::ffi::c_uchar,
-        type_0: ::core::ffi::c_int,
-        filters: *mut xdebug_llist,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -858,7 +813,6 @@ unsafe extern "C" fn xdebug_coverage_line_dtor(mut data: *mut ::core::ffi::c_voi
     let mut line: *mut xdebug_coverage_line = data as *mut xdebug_coverage_line;
     free(line as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_file_ctor(
     mut filename: *mut zend_string,
 ) -> *mut xdebug_coverage_file {
@@ -1777,7 +1731,6 @@ unsafe fn xdebug_prefill_code_coverage(mut op_array: *mut zend_op_array) {
     xdebug_globals.globals.coverage.prefill_class_count = (*compiler_globals.class_table)
         .nNumUsed as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_code_coverage_start_of_function(
     mut op_array: *mut zend_op_array,
     mut function_name: *mut ::core::ffi::c_char,
@@ -1828,7 +1781,6 @@ pub unsafe extern "C" fn xdebug_code_coverage_start_of_function(
         .offset((*xdebug_globals.globals.base.stack).count as isize) = -(1
         as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_code_coverage_end_of_function(
     mut op_array: *mut zend_op_array,
     mut filename: *mut zend_string,
@@ -1860,7 +1812,6 @@ pub unsafe extern "C" fn xdebug_code_coverage_end_of_function(
     }
     xdebug_path_free(path);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_start_code_coverage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1895,7 +1846,6 @@ pub unsafe extern "C" fn zif_xdebug_start_code_coverage(
     xdebug_globals.globals.coverage.code_coverage_active = true;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_stop_code_coverage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2383,7 +2333,6 @@ unsafe extern "C" fn add_file(
     }
     _efree(lines as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_code_coverage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2412,7 +2361,6 @@ pub unsafe extern "C" fn zif_xdebug_get_code_coverage(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_function_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2421,7 +2369,6 @@ pub unsafe extern "C" fn zif_xdebug_get_function_count(
     (*__z).value.lval = xdebug_globals.globals.base.function_count as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_code_coverage_started(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2452,7 +2399,6 @@ pub unsafe extern "C" fn xdebug_init_coverage_globals(
     (*xg).dead_code_last_start_id = 1 as ::core::ffi::c_long;
     (*xg).code_coverage_filter_offset = zend_xdebug_filter_offset as ::core::ffi::c_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_count_line_if_active(
     mut op_array: *mut zend_op_array,
     mut file: *mut zend_string,
@@ -2485,7 +2431,6 @@ pub unsafe extern "C" fn xdebug_coverage_count_line_if_branch_check_active(
         xdebug_coverage_count_line_if_active(op_array, file, lineno);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_record_if_active(
     mut execute_data: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
@@ -2499,7 +2444,6 @@ pub unsafe extern "C" fn xdebug_coverage_record_if_active(
         xdebug_print_opcode_info(execute_data, (*execute_data).opline);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_compile_file(mut op_array: *mut zend_op_array) {
     if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.coverage.code_coverage_active as ::core::ffi::c_int)
         && xdebug_globals.globals.coverage.code_coverage_unused as ::core::ffi::c_int
@@ -2571,7 +2515,6 @@ pub unsafe extern "C" fn xdebug_coverage_execute_ex_end(
     free(tmp_function_name as *mut ::core::ffi::c_void);
     zend_string_release(tmp_filename as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_init_oparray(mut op_array: *mut zend_op_array) {
     let mut tmp_fse: function_stack_entry = _function_stack_entry {
         function: _xdebug_func {
@@ -2745,7 +2688,6 @@ unsafe extern "C" fn xdebug_fiber_switch_coverage_observer(
     xdebug_globals.globals.coverage.paths_stack = current_path_info;
     zend_string_release(to_key as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3307,7 +3249,6 @@ pub unsafe extern "C" fn xdebug_coverage_minit(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3337,7 +3278,6 @@ pub unsafe extern "C" fn xdebug_coverage_register_constants(
         module_number,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_rinit() {
     xdebug_disable_opcache_optimizer();
     xdebug_globals.globals.coverage.code_coverage_active = false;
@@ -3389,7 +3329,6 @@ pub unsafe extern "C" fn xdebug_coverage_rinit() {
         ::core::ffi::c_int,
     >();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_post_deactivate() {
     xdebug_globals.globals.coverage.code_coverage_active = false;
     xdebug_hash_destroy(xdebug_globals.globals.coverage.code_coverage_info);

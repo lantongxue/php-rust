@@ -1,9 +1,29 @@
+use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
+use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_begin;
+use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_end;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_add_str;
+use crate::ext_xdebug_lib_str::xdebug_str_add_zstr;
+use crate::ext_xdebug_lib_str::xdebug_str_addc;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_format_file_link;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_format_filename;
+use crate::ext_xdebug_lib_var::xdebug_objdebug_pp;
+use crate::ext_xdebug_lib_var::xdebug_get_property_type;
+use crate::ext_xdebug_lib_var::xdebug_get_property_info;
+use crate::ext_xdebug_lib_var::xdebug_var_export_options_from_ini;
+use crate::ext_xdebug_lib_var::xdebug_add_variable_attributes;
+use crate::ext_xdebug_lib_var::xdebug_xmlize;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn xdebug_str_new() -> *mut xdebug_str;
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
+    static mut xdebug_globals: zend_xdebug_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strcmp(
         __s1: *const ::core::ffi::c_char,
@@ -23,59 +43,6 @@ extern "C" {
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_add_str(xs: *mut xdebug_str, str: *const xdebug_str);
-    fn xdebug_str_add_zstr(xs: *mut xdebug_str, str: *const zend_string);
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_str_addc(xs: *mut xdebug_str, letter: ::core::ffi::c_char);
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_zend_hash_is_recursive(ht: *mut HashTable) -> zend_bool;
-    fn xdebug_zend_hash_apply_protection_begin(ht: *mut HashTable) -> zend_bool;
-    fn xdebug_zend_hash_apply_protection_end(ht: *mut HashTable) -> zend_bool;
-    fn xdebug_format_file_link(
-        filename: *mut *mut ::core::ffi::c_char,
-        error_filename: *const ::core::ffi::c_char,
-        error_lineno: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_format_filename(
-        formatted_name: *mut *mut ::core::ffi::c_char,
-        default_format: *const ::core::ffi::c_char,
-        filename: *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_var_export_options_from_ini() -> *mut xdebug_var_export_options;
-    fn xdebug_get_property_type(object: *mut zval, val: *mut zval) -> *mut xdebug_str;
-    fn xdebug_get_property_info(
-        mangled_property: *mut ::core::ffi::c_char,
-        mangled_len: ::core::ffi::c_int,
-        modifier: *mut *const ::core::ffi::c_char,
-        class_name: *mut *mut ::core::ffi::c_char,
-    ) -> *mut xdebug_str;
-    fn xdebug_objdebug_pp(
-        zval_pp: *mut *mut zval,
-        flags: ::core::ffi::c_int,
-    ) -> *mut HashTable;
-    fn xdebug_add_variable_attributes(
-        str: *mut xdebug_str,
-        struc: *mut zval,
-        fancy: zend_bool,
-    );
-    fn xdebug_xmlize(
-        s_string: *mut ::core::ffi::c_char,
-        len: size_t,
-        newlen: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    static mut xdebug_globals: zend_xdebug_globals;
     fn zend_get_closure_method_def(obj: *mut zend_object) -> *const zend_function;
     static mut zend_ce_closure: *mut zend_class_entry;
 }
@@ -1118,7 +1085,6 @@ pub unsafe extern "C" fn xdebug_var_export_html(
         xdebug_str_addc(str, '\n' as i32 as ::core::ffi::c_char);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_zval_value_html(
     mut name: *mut ::core::ffi::c_char,
     mut val: *mut zval,

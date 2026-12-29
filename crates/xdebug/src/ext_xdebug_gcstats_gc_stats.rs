@@ -1,3 +1,13 @@
+use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
+use crate::ext_xdebug_base_base::xdebug_build_fname;
+use crate::ext_xdebug_lib_lib::xdebug_lib_start_with_request;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_output_dir;
+use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use crate::ext_xdebug_lib_log::xdebug_log_diagnose_permissions;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_timing::xdebug_get_nanotime;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_fopen;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_format_output_filename;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -7,6 +17,9 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
+    fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -70,38 +83,6 @@ extern "C" {
     fn gc_enabled() -> bool;
     fn zend_gc_get_status(status: *mut zend_gc_status);
     static mut executor_globals: zend_executor_globals;
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn xdebug_lib_start_with_request(for_mode: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xdebug_lib_get_output_dir() -> *mut ::core::ffi::c_char;
-    fn xdebug_fopen(
-        fname: *mut ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        extension: *const ::core::ffi::c_char,
-        new_fname: *mut *mut ::core::ffi::c_char,
-    ) -> *mut FILE;
-    fn xdebug_format_output_filename(
-        filename: *mut *mut ::core::ffi::c_char,
-        format: *mut ::core::ffi::c_char,
-        script_name: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_get_nanotime() -> uint64_t;
-    fn xdebug_func_dtor_by_ref(elem: *mut xdebug_func);
-    fn xdebug_build_fname(tmp: *mut xdebug_func, edata: *mut zend_execute_data);
-    fn xdebug_log_ex(
-        channel: ::core::ffi::c_int,
-        log_level: ::core::ffi::c_int,
-        error_code: *const ::core::ffi::c_char,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn xdebug_log_diagnose_permissions(
-        channel: ::core::ffi::c_int,
-        directory: *const ::core::ffi::c_char,
-        filename: *const ::core::ffi::c_char,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -702,7 +683,6 @@ unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
     }
     fflush(xdebug_globals.globals.gc_stats.file);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_gcstats_filename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -726,7 +706,6 @@ pub unsafe extern "C" fn zif_xdebug_get_gcstats_filename(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_start_gcstats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -783,7 +762,6 @@ pub unsafe extern "C" fn zif_xdebug_start_gcstats(
     xdebug_globals.globals.gc_stats.active = false;
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_stop_gcstats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -808,7 +786,6 @@ pub unsafe extern "C" fn zif_xdebug_stop_gcstats(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_gc_run_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -832,7 +809,6 @@ pub unsafe extern "C" fn zif_xdebug_get_gc_run_count(
     (*__z).value.lval = status.runs as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_gc_total_collected_roots(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -856,7 +832,6 @@ pub unsafe extern "C" fn zif_xdebug_get_gc_total_collected_roots(
     (*__z).value.lval = status.collected as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_gcstats_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
@@ -883,7 +858,6 @@ pub unsafe extern "C" fn xdebug_gcstats_init_if_requested(
         xdebug_globals.globals.gc_stats.active = true;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_init_gc_stats_globals(
     mut xg: *mut xdebug_gc_stats_globals_t,
 ) {
@@ -891,22 +865,18 @@ pub unsafe extern "C" fn xdebug_init_gc_stats_globals(
     (*xg).filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*xg).active = false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_gcstats_minit() {
     xdebug_old_gc_collect_cycles = gc_collect_cycles;
     gc_collect_cycles = Some(
         xdebug_gc_collect_cycles,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_gcstats_mshutdown() {
     gc_collect_cycles = xdebug_old_gc_collect_cycles;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_gcstats_rinit() {
     xdebug_init_gc_stats_globals(&raw mut xdebug_globals.globals.gc_stats);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_gcstats_rshutdown() {
     if xdebug_globals.globals.gc_stats.active {
         xdebug_gc_stats_stop();

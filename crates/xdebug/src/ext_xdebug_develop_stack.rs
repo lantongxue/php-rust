@@ -1,3 +1,29 @@
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_error_cb;
+use crate::ext_xdebug_develop_superglobals::xdebug_get_printable_superglobals;
+use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
+use crate::ext_xdebug_lib_arg::xdebug_explode;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_active_symbol_table;
+use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_add_str;
+use crate::ext_xdebug_lib_str::xdebug_str_add_zstr;
+use crate::ext_xdebug_lib_str::xdebug_str_addc;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_str::xdebug_str_create_from_char;
+use crate::ext_xdebug_lib_str::xdebug_str_destroy;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_strrstr;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_format_file_link;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_format_filename;
+use crate::ext_xdebug_lib_var::xdebug_error_type_simple;
+use crate::ext_xdebug_lib_var::xdebug_error_type;
+use crate::ext_xdebug_lib_var::xdebug_get_php_symbol;
+use crate::ext_xdebug_lib_var::xdebug_xmlize;
+use crate::ext_xdebug_lib_var_export_html::xdebug_get_zval_value_html;
+use crate::ext_xdebug_lib_var_export_line::xdebug_get_zval_value_line;
+use crate::ext_xdebug_xdebug::xdebug_is_output_tty;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -7,6 +33,28 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
+    fn xdebug_show_fname(
+        t: xdebug_func,
+        flags: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
+    fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
+    fn xdebug_lib_register_compiled_variables(fse: *mut function_stack_entry);
+    fn xdebug_is_stack_frame_filtered(
+        filter_type: ::core::ffi::c_int,
+        fse: *mut function_stack_entry,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_hash_apply_with_argument(
+        h: *mut xdebug_hash,
+        user: *mut ::core::ffi::c_void,
+        cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
+        argument: *mut ::core::ffi::c_void,
+    );
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
+    fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn exit(__status: ::core::ffi::c_int) -> !;
@@ -185,66 +233,6 @@ extern "C" {
         syslog_type_int: ::core::ffi::c_int,
     );
     static mut core_globals: _php_core_globals;
-    fn xdebug_llist_insert_next(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_apply_with_argument(
-        h: *mut xdebug_hash,
-        user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
-        argument: *mut ::core::ffi::c_void,
-    );
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_add_str(xs: *mut xdebug_str, str: *const xdebug_str);
-    fn xdebug_str_add_zstr(xs: *mut xdebug_str, str: *const zend_string);
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_str_addc(xs: *mut xdebug_str, letter: ::core::ffi::c_char);
-    fn xdebug_str_create_from_char(c: *mut ::core::ffi::c_char) -> *mut xdebug_str;
-    fn xdebug_str_destroy(s: *mut xdebug_str);
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
-    fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
-    fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
-    fn xdebug_lib_get_active_symbol_table() -> *mut HashTable;
-    fn xdebug_lib_register_compiled_variables(fse: *mut function_stack_entry);
-    fn xdebug_strrstr(
-        haystack: *const ::core::ffi::c_char,
-        needle: *const ::core::ffi::c_char,
-    ) -> *const ::core::ffi::c_char;
-    fn xdebug_format_file_link(
-        filename: *mut *mut ::core::ffi::c_char,
-        error_filename: *const ::core::ffi::c_char,
-        error_lineno: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_format_filename(
-        formatted_name: *mut *mut ::core::ffi::c_char,
-        default_format: *const ::core::ffi::c_char,
-        filename: *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_debugger_error_cb(
-        error_filename: *mut zend_string,
-        error_lineno: ::core::ffi::c_int,
-        type_0: ::core::ffi::c_int,
-        error_type_str: *mut ::core::ffi::c_char,
-        buffer: *mut ::core::ffi::c_char,
-    );
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_is_output_tty() -> ::core::ffi::c_int;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_header_op(
         op: sapi_header_op_enum,
@@ -267,44 +255,6 @@ extern "C" {
     ) -> *mut zend_object;
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
-    fn xdebug_get_printable_superglobals(
-        html: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_is_stack_frame_filtered(
-        filter_type: ::core::ffi::c_int,
-        fse: *mut function_stack_entry,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_arg_ctor() -> *mut xdebug_arg;
-    fn xdebug_arg_dtor(arg: *mut xdebug_arg);
-    fn xdebug_explode(
-        delim: *const ::core::ffi::c_char,
-        str: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        limit: ::core::ffi::c_int,
-    );
-    fn xdebug_get_php_symbol(retval: *mut zval, name: *mut xdebug_str);
-    fn xdebug_xmlize(
-        s_string: *mut ::core::ffi::c_char,
-        len: size_t,
-        newlen: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_error_type_simple(type_0: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn xdebug_error_type(type_0: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn xdebug_show_fname(
-        t: xdebug_func,
-        flags: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_get_zval_value_html(
-        name: *mut ::core::ffi::c_char,
-        val: *mut zval,
-        debug_zval: ::core::ffi::c_int,
-        options: *mut xdebug_var_export_options,
-    ) -> *mut xdebug_str;
-    fn xdebug_get_zval_value_line(
-        val: *mut zval,
-        debug_zval: ::core::ffi::c_int,
-        options: *mut xdebug_var_export_options,
-    ) -> *mut xdebug_str;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2661,7 +2611,6 @@ pub unsafe extern "C" fn xdebug_append_error_footer(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_printable_stack(
     mut html: ::core::ffi::c_int,
     mut error_type: ::core::ffi::c_int,
@@ -2732,7 +2681,6 @@ unsafe fn php_output_error(mut error: *const ::core::ffi::c_char) {
     }
     php_printf(b"%s\0" as *const u8 as *const ::core::ffi::c_char, error);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_strip_php_stack_trace(
     mut buffer: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -2869,7 +2817,6 @@ unsafe fn clear_last_error() {
         core_globals.last_error_file = ::core::ptr::null_mut::<zend_string>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_develop_error_cb(
     mut orig_type: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
@@ -3115,7 +3062,6 @@ pub unsafe extern "C" fn xdebug_develop_error_cb(
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_develop_throw_exception_hook(
     mut exception: *mut zend_object,
     mut file: *mut zval,
@@ -3324,7 +3270,6 @@ pub unsafe extern "C" fn xdebug_develop_throw_exception_hook(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_stack_depth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3352,7 +3297,6 @@ pub unsafe extern "C" fn zif_xdebug_get_stack_depth(
         .wrapping_sub(1 as size_t) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_function_stack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

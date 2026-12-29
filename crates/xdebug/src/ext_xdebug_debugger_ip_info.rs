@@ -601,7 +601,6 @@ unsafe fn get_gateway_and_iface(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
     let mut addr: in_addr_t = 0 as in_addr_t;
     let mut iface: [::core::ffi::c_char; 16] = [0; 16];
@@ -625,7 +624,6 @@ pub unsafe extern "C" fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_private_nameserver() -> *mut ::core::ffi::c_char {
     let mut res: res_state = malloc(::core::mem::size_of::<__res_state>() as size_t)
         as res_state;

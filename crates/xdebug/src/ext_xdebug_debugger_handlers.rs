@@ -31,7 +31,6 @@ use php_zend_helpers::zend_string_release;
 
 pub const XDEBUG_BRK_UNRESOLVED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_HIT_DISABLED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_brk_info_ctor() -> *mut xdebug_brk_info {
     let mut tmp: *mut xdebug_brk_info = malloc(
         ::core::mem::size_of::<xdebug_brk_info>() as size_t,
@@ -54,7 +53,6 @@ pub unsafe extern "C" fn xdebug_brk_info_ctor() -> *mut xdebug_brk_info {
     (*tmp).hit_condition = XDEBUG_HIT_DISABLED;
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_brk_info_dtor(mut brk_info: *mut xdebug_brk_info) {
     if !(*brk_info).classname.is_null() {
         free((*brk_info).classname as *mut ::core::ffi::c_void);
@@ -73,18 +71,15 @@ pub unsafe extern "C" fn xdebug_brk_info_dtor(mut brk_info: *mut xdebug_brk_info
     }
     free(brk_info as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_hash_brk_dtor(mut brk_info: *mut xdebug_brk_info) {
     xdebug_brk_info_dtor(brk_info);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_brk_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut brk_info: *mut xdebug_brk_info,
 ) {
     xdebug_brk_info_dtor(brk_info);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_hash_eval_info_dtor(mut ei: *mut xdebug_eval_info) {
     (*ei).refcount -= 1;
     if (*ei).refcount == 0 as ::core::ffi::c_int {

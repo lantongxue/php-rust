@@ -1,4 +1,21 @@
+use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_str::xdebug_str_copy;
 extern "C" {
+    fn xdebug_strndup(
+        s: *const ::core::ffi::c_char,
+        length: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn xdebug_str_new() -> *mut xdebug_str;
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
+    fn xdebug_hash_extended_find(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *mut *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
     fn __assert_fail(
         __assertion: *const ::core::ffi::c_char,
         __file: *const ::core::ffi::c_char,
@@ -13,26 +30,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn xdebug_hash_alloc(
-        slots: ::core::ffi::c_int,
-        dtor: xdebug_hash_dtor_t,
-    ) -> *mut xdebug_hash;
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_copy(orig: *mut xdebug_str) -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
@@ -149,7 +146,6 @@ unsafe fn find_local_line_number_from_ranges(
         local_line,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn remote_to_local(
     mut maps: *mut xdebug_path_maps,
     mut remote_path: *const ::core::ffi::c_char,
@@ -336,7 +332,6 @@ unsafe fn find_remote_line_number_from_ranges(
         remote_line,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn local_to_remote(
     mut maps: *mut xdebug_path_maps,
     mut local_path: *const ::core::ffi::c_char,
@@ -439,7 +434,6 @@ pub unsafe extern "C" fn local_to_remote(
     }
     return (*result).type_0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
     let mut tmp: *mut xdebug_path_maps = calloc(
         1 as size_t,
@@ -461,7 +455,6 @@ pub unsafe extern "C" fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
     );
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_maps_dtor(mut maps: *mut xdebug_path_maps) {
     xdebug_hash_destroy((*maps).remote_to_local_map);
     xdebug_hash_destroy((*maps).local_to_remote_map);
@@ -551,7 +544,6 @@ pub unsafe extern "C" fn xdebug_path_mapping_ctor(
     }
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_mapping_dtor(
     mut mapping: *mut ::core::ffi::c_void,
 ) {

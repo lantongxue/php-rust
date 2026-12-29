@@ -1,7 +1,16 @@
+use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
+use crate::ext_xdebug_lib_arg::xdebug_explode;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
+    fn xdebug_strndup(
+        s: *const ::core::ffi::c_char,
+        length: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,
@@ -28,25 +37,6 @@ extern "C" {
         __needle: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn getpid() -> __pid_t;
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_arg_ctor() -> *mut xdebug_arg;
-    fn xdebug_arg_dtor(arg: *mut xdebug_arg);
-    fn xdebug_explode(
-        delim: *const ::core::ffi::c_char,
-        str: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        limit: ::core::ffi::c_int,
-    );
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __off_t = ::core::ffi::c_long;
@@ -171,7 +161,6 @@ pub unsafe extern "C" fn xdebug_scan_mountinfo_for_private_tmp(
     xdebug_arg_dtor(lines);
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_read_systemd_private_tmp_directory(
     mut private_tmp: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {

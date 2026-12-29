@@ -1,3 +1,16 @@
+use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_arg_dtor;
+use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_parse;
+use crate::ext_xdebug_lib_compat::xdebug_get_pid;
+use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_addc;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_str::xdebug_str_destroy;
+use crate::ext_xdebug_lib_timing::xdebug_get_nanotime;
+use crate::ext_xdebug_lib_xml::xdebug_xml_return_node;
+use crate::ext_xdebug_lib_xml::xdebug_xml_add_attribute_exl;
+use crate::ext_xdebug_lib_xml::xdebug_xml_add_text;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -13,6 +26,14 @@ pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn xdebug_xml_node_init_ex(
+        tag: *const ::core::ffi::c_char,
+        free_tag: ::core::ffi::c_int,
+    ) -> *mut xdebug_xml_node;
+    fn xdebug_xml_add_child(xml: *mut xdebug_xml_node, child: *mut xdebug_xml_node);
+    fn xdebug_str_new() -> *mut xdebug_str;
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
     static mut stdout: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,
@@ -81,54 +102,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addc(xs: *mut xdebug_str, letter: ::core::ffi::c_char);
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_destroy(s: *mut xdebug_str);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_get_pid() -> zend_ulong;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn xdebug_get_nanotime() -> uint64_t;
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_cmd_arg_dtor(arg: *mut xdebug_dbgp_arg);
-    fn xdebug_cmd_parse(
-        line: *const ::core::ffi::c_char,
-        cmd: *mut *mut ::core::ffi::c_char,
-        ret_args: *mut *mut xdebug_dbgp_arg,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_log_ex(
-        channel: ::core::ffi::c_int,
-        log_level: ::core::ffi::c_int,
-        error_code: *const ::core::ffi::c_char,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn xdebug_xml_node_init_ex(
-        tag: *const ::core::ffi::c_char,
-        free_tag: ::core::ffi::c_int,
-    ) -> *mut xdebug_xml_node;
-    fn xdebug_xml_add_attribute_exl(
-        xml: *mut xdebug_xml_node,
-        attribute: *const ::core::ffi::c_char,
-        attribute_len: size_t,
-        value: *const ::core::ffi::c_char,
-        value_len: size_t,
-        free_name: ::core::ffi::c_int,
-        free_value: ::core::ffi::c_int,
-    );
-    fn xdebug_xml_add_child(xml: *mut xdebug_xml_node, child: *mut xdebug_xml_node);
-    fn xdebug_xml_add_text(xml: *mut xdebug_xml_node, text: *mut ::core::ffi::c_char);
-    fn xdebug_xml_return_node(node: *mut xdebug_xml_node, output: *mut xdebug_str);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1070,7 +1043,6 @@ pub unsafe extern "C" fn xdebug_control_socket_dispatch() {
     }
     xdebug_control_socket_handle();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_control_socket_setup() {
     let mut servaddr: *mut sockaddr_un = ::core::ptr::null_mut::<sockaddr_un>();
     let mut addr_len: socklen_t = 0 as socklen_t;
@@ -1185,7 +1157,6 @@ pub unsafe extern "C" fn xdebug_control_socket_setup() {
     );
     free(servaddr as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_control_socket_teardown() {
     if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.control_socket_path.is_null()) {
         close(xdebug_globals.globals.base.control_socket_fd);

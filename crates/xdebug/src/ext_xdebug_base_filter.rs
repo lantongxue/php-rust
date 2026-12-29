@@ -1,9 +1,14 @@
+use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use crate::ext_xdebug_lib_llist::xdebug_llist_empty;
+use crate::ext_xdebug_lib_log::xdebug_log_ex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
@@ -27,21 +32,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn xdebug_llist_insert_next(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_empty(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_log_ex(
-        channel: ::core::ffi::c_int,
-        log_level: ::core::ffi::c_int,
-        error_code: *const ::core::ffi::c_char,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -353,7 +343,6 @@ pub unsafe extern "C" fn xdebug_is_top_stack_frame_filtered(
     ) as *mut function_stack_entry;
     return xdebug_is_stack_frame_filtered(filter_type, fse);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_filter_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -654,7 +643,6 @@ pub unsafe extern "C" fn xdebug_filter_run(mut fse: *mut function_stack_entry) {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_set_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

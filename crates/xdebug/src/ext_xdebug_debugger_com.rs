@@ -1,3 +1,21 @@
+use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
+use crate::ext_xdebug_debugger_ip_info::xdebug_get_private_nameserver;
+use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
+use crate::ext_xdebug_lib_arg::xdebug_explode;
+use crate::ext_xdebug_lib_compat::xdebug_get_pid;
+use crate::ext_xdebug_lib_compat::xdebug_setcookie;
+use crate::ext_xdebug_lib_crc32::xdebug_crc32;
+use crate::ext_xdebug_lib_lib::xdebug_lib_start_with_request;
+use crate::ext_xdebug_lib_lib::xdebug_lib_never_start_with_request;
+use crate::ext_xdebug_lib_lib::xdebug_lib_start_upon_error;
+use crate::ext_xdebug_lib_lib::xdebug_lib_find_in_globals;
+use crate::ext_xdebug_lib_lib::xdebug_lib_has_shared_secret;
+use crate::ext_xdebug_lib_lib::xdebug_lib_start_with_trigger;
+use crate::ext_xdebug_lib_lib::xdebug_lib_start_if_mode_is_trigger;
+use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_trim::xdebug_trim;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -16,6 +34,12 @@ pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
+    fn xdebug_str_new() -> *mut xdebug_str;
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
+    static mut xdebug_handler_dbgp: xdebug_remote_handler;
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn memcpy(
@@ -134,42 +158,6 @@ extern "C" {
         __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_get_pid() -> zend_ulong;
-    fn xdebug_setcookie(
-        name: *const ::core::ffi::c_char,
-        name_len: ::core::ffi::c_int,
-        value: *mut ::core::ffi::c_char,
-        value_len: ::core::ffi::c_int,
-        expires: time_t,
-        path: *const ::core::ffi::c_char,
-        path_len: ::core::ffi::c_int,
-        domain: *const ::core::ffi::c_char,
-        domain_len: ::core::ffi::c_int,
-        secure: ::core::ffi::c_int,
-        url_encode: ::core::ffi::c_int,
-        httponly: ::core::ffi::c_int,
-    );
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn xdebug_lib_start_with_request(for_mode: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xdebug_lib_start_with_trigger(
-        for_mode: ::core::ffi::c_int,
-        found_trigger_value: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_lib_start_if_mode_is_trigger(
-        for_mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_lib_never_start_with_request() -> ::core::ffi::c_int;
-    fn xdebug_lib_has_shared_secret() -> ::core::ffi::c_int;
-    fn xdebug_lib_find_in_globals(
-        element: *const ::core::ffi::c_char,
-        found_in_global: *mut *const ::core::ffi::c_char,
-    ) -> *const ::core::ffi::c_char;
-    fn xdebug_lib_start_upon_error() -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
     static mut sapi_globals: sapi_globals_struct;
     fn fcntl(
         __fd: ::core::ffi::c_int,
@@ -189,29 +177,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn freeaddrinfo(__ai: *mut addrinfo);
     static mut zend_extensions: zend_llist;
-    static mut xdebug_handler_dbgp: xdebug_remote_handler;
-    fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char;
-    fn xdebug_get_private_nameserver() -> *mut ::core::ffi::c_char;
-    fn xdebug_crc32(
-        string: *const ::core::ffi::c_char,
-        str_len: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
-    fn xdebug_arg_ctor() -> *mut xdebug_arg;
-    fn xdebug_arg_dtor(arg: *mut xdebug_arg);
-    fn xdebug_explode(
-        delim: *const ::core::ffi::c_char,
-        str: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        limit: ::core::ffi::c_int,
-    );
-    fn xdebug_trim(str: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn xdebug_log_ex(
-        channel: ::core::ffi::c_int,
-        log_level: ::core::ffi::c_int,
-        error_code: *const ::core::ffi::c_char,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1197,7 +1162,6 @@ unsafe fn xdebug_create_socket(
     }
     return sockfd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_close_socket(mut socketfd: ::core::ffi::c_int) {
     close(socketfd);
 }
@@ -1643,18 +1607,15 @@ unsafe fn xdebug_init_debugger() {
     }
     xdebug_str_free(connection_attempts);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_abort_debugger() {
     if xdebug_globals.globals.debugger.remote_connection_enabled {
         xdebug_mark_debug_connection_not_active();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_restart_debugger() {
     xdebug_abort_debugger();
     xdebug_init_debugger();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_mark_debug_connection_active() {
     xdebug_globals.globals.debugger.remote_connection_enabled = 1 as ::core::ffi::c_int
         != 0;
@@ -1665,7 +1626,6 @@ pub unsafe extern "C" fn xdebug_mark_debug_connection_pending() {
         != 0;
     xdebug_globals.globals.debugger.remote_connection_pid = 0 as zend_ulong;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_mark_debug_connection_not_active() {
     if xdebug_globals.globals.debugger.remote_connection_enabled {
         xdebug_close_socket(xdebug_globals.globals.debugger.context.socket);
@@ -1715,7 +1675,6 @@ pub unsafe extern "C" fn xdebug_should_ignore() -> bool {
     );
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_connect_to_client() {
     if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
@@ -1733,7 +1692,6 @@ pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_connect_to_client() {
         xdebug_init_debugger();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_error() {
     if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
@@ -1751,7 +1709,6 @@ pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_error() {
         xdebug_init_debugger();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_xdebug_break() {
     if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
@@ -1949,7 +1906,6 @@ unsafe fn xdebug_handle_stop_session() {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_debug_init_if_requested_at_startup() {
     let mut found_trigger_value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,

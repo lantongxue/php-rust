@@ -91,7 +91,6 @@ unsafe fn xdebug_str_internal_addl(
         free(str as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_add(
     mut xs: *mut xdebug_str,
     mut str: *const ::core::ffi::c_char,
@@ -99,7 +98,6 @@ pub unsafe extern "C" fn xdebug_str_add(
 ) {
     xdebug_str_internal_addl(xs, str, strlen(str) as ::core::ffi::c_int, f);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_addl(
     mut xs: *mut xdebug_str,
     mut str: *const ::core::ffi::c_char,
@@ -108,7 +106,6 @@ pub unsafe extern "C" fn xdebug_str_addl(
 ) {
     xdebug_str_internal_addl(xs, str, le, f);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_add_str(
     mut xs: *mut xdebug_str,
     mut str: *const xdebug_str,
@@ -120,7 +117,6 @@ pub unsafe extern "C" fn xdebug_str_add_str(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_add_zstr(
     mut xs: *mut xdebug_str,
     mut str: *const zend_string,
@@ -132,7 +128,6 @@ pub unsafe extern "C" fn xdebug_str_add_zstr(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_addc(
     mut xs: *mut xdebug_str,
     mut letter: ::core::ffi::c_char,
@@ -143,7 +138,6 @@ pub unsafe extern "C" fn xdebug_str_addc(
         as ::core::ffi::c_char;
     (*xs).l = (*xs).l.wrapping_add(1 as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_add_uint64(
     mut xs: *mut xdebug_str,
     mut num: uint64_t,
@@ -180,7 +174,6 @@ pub unsafe extern "C" fn xdebug_str_add_uint64(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_add_va_fmt(
     mut xs: *mut xdebug_str,
     mut fmt: *const ::core::ffi::c_char,
@@ -237,7 +230,6 @@ pub unsafe extern "C" fn xdebug_str_add_fmt(
     args_0 = crate::valist::VaListImpl::from_va_list(args.clone());
     xdebug_str_add_va_fmt(xs, fmt, args_0.as_va_list());
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_sprintf(
     mut fmt: *const ::core::ffi::c_char,
     mut args: ...
@@ -254,7 +246,6 @@ pub unsafe extern "C" fn xdebug_sprintf(
     xdebug_str_add_va_fmt(&raw mut tmp_str, fmt, args_0.as_va_list());
     return tmp_str.d;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_chop(mut xs: *mut xdebug_str, mut c: size_t) {
     if !(c > (*xs).l) {
         (*xs).l = (*xs).l.wrapping_sub(c);
@@ -272,7 +263,6 @@ pub unsafe extern "C" fn xdebug_str_new() -> *mut xdebug_str {
     (*tmp).is_static = false_0 != 0;
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_create(
     mut c: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -290,13 +280,11 @@ pub unsafe extern "C" fn xdebug_str_create(
     *(*tmp).d.offset((*tmp).l as isize) = '\0' as i32 as ::core::ffi::c_char;
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_create_from_char(
     mut c: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_str {
     return xdebug_str_create(c, strlen(c));
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xdebug_str {
     let mut tmp: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     tmp = xdebug_str_new();
@@ -312,7 +300,6 @@ pub unsafe extern "C" fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xde
     *(*tmp).d.offset((*orig).l as isize) = '\0' as i32 as ::core::ffi::c_char;
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_copy(mut orig: *mut xdebug_str) -> *mut xdebug_str {
     (*orig).rc = (*orig).rc.wrapping_add(1);
     return orig;
@@ -322,7 +309,6 @@ unsafe fn xdebug_str_free_storage(mut s: *mut xdebug_str) {
         free((*s).d as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_destroy(mut s: *mut xdebug_str) {
     '_c2rust_label: {
         if (*s).is_static {} else {
@@ -359,7 +345,6 @@ pub unsafe extern "C" fn xdebug_str_free(mut s: *mut xdebug_str) {
     xdebug_str_free_storage(s);
     free(s as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_is_equal(
     mut s1: *mut xdebug_str,
     mut s2: *mut xdebug_str,

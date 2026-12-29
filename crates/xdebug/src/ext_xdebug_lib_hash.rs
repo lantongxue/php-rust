@@ -1,3 +1,7 @@
+use crate::ext_xdebug_lib_llist::xdebug_llist_alloc;
+use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use crate::ext_xdebug_lib_llist::xdebug_llist_remove;
+use crate::ext_xdebug_lib_llist::xdebug_llist_destroy;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -18,18 +22,6 @@ extern "C" {
         __size: size_t,
         __compar: __compar_fn_t,
     );
-    fn xdebug_llist_alloc(dtor: xdebug_llist_dtor) -> *mut xdebug_llist;
-    fn xdebug_llist_insert_next(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_remove(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        user: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_destroy(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
 }
 pub type size_t = usize;
 pub type __compar_fn_t = php_zend_layout::ComparFnT;
@@ -114,7 +106,6 @@ unsafe extern "C" fn hash_element_dtor(
     free(e as *mut ::core::ffi::c_void);
     e = ::core::ptr::null_mut::<xdebug_hash_element>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_hash_alloc(
     mut slots: ::core::ffi::c_int,
     mut dtor: xdebug_hash_dtor_t,
@@ -148,7 +139,6 @@ pub unsafe extern "C" fn xdebug_hash_alloc(
     }
     return h;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_hash_alloc_with_sort(
     mut slots: ::core::ffi::c_int,
     mut dtor: xdebug_hash_dtor_t,
@@ -269,7 +259,6 @@ pub unsafe extern "C" fn xdebug_hash_add_or_update(
         return 0 as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_hash_extended_delete(
     mut h: *mut xdebug_hash,
     mut str_key: *const ::core::ffi::c_char,
@@ -472,7 +461,6 @@ pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_hash_destroy(mut h: *mut xdebug_hash) {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;

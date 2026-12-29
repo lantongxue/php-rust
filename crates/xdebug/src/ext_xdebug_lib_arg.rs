@@ -1,4 +1,6 @@
+use crate::ext_xdebug_lib_str::xdebug_str_add;
 extern "C" {
+    fn xdebug_str_new() -> *mut xdebug_str;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -16,17 +18,10 @@ extern "C" {
         __size: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_new() -> *mut xdebug_str;
 }
 pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_arg_ctor() -> *mut xdebug_arg {
     let mut tmp: *mut xdebug_arg = malloc(::core::mem::size_of::<xdebug_arg>() as size_t)
         as *mut xdebug_arg;
@@ -34,7 +29,6 @@ pub unsafe extern "C" fn xdebug_arg_ctor() -> *mut xdebug_arg {
     (*tmp).c = 0 as ::core::ffi::c_int;
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_arg_dtor(mut arg: *mut xdebug_arg) {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
@@ -47,7 +41,6 @@ pub unsafe extern "C" fn xdebug_arg_dtor(mut arg: *mut xdebug_arg) {
     }
     free(arg as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_join(
     mut delim: *const ::core::ffi::c_char,
     mut args: *mut xdebug_arg,
@@ -71,7 +64,6 @@ pub unsafe extern "C" fn xdebug_join(
     xdebug_str_add(ret, *(*args).args.offset(end as isize), 0 as ::core::ffi::c_int);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_explode(
     mut delim: *const ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,

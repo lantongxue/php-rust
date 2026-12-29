@@ -1,3 +1,14 @@
+use crate::ext_xdebug_develop_stack::xdebug_get_printable_stack;
+use crate::ext_xdebug_lib_lib::xdebug_llist_string_dtor;
+use crate::ext_xdebug_lib_llist::xdebug_llist_alloc;
+use crate::ext_xdebug_lib_llist::xdebug_llist_destroy;
+use crate::ext_xdebug_lib_str::xdebug_str_create;
+use crate::ext_xdebug_lib_timing::xdebug_get_nanotime;
+use crate::ext_xdebug_lib_var::xdebug_get_php_symbol;
+use crate::ext_xdebug_lib_var_export_html::xdebug_get_zval_value_html;
+use crate::ext_xdebug_lib_var_export_line::xdebug_get_zval_value_line;
+use crate::ext_xdebug_lib_var_export_text::xdebug_get_zval_value_text_ansi;
+use crate::ext_xdebug_xdebug::xdebug_is_output_tty;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -7,6 +18,12 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
+    fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
+    fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn printf(__format: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
@@ -40,47 +57,6 @@ extern "C" {
     fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static mut core_globals: _php_core_globals;
-    fn xdebug_llist_alloc(dtor: xdebug_llist_dtor) -> *mut xdebug_llist;
-    fn xdebug_llist_destroy(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
-    fn xdebug_str_create(c: *const ::core::ffi::c_char, len: size_t) -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
-    fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
-    fn xdebug_llist_string_dtor(
-        dummy: *mut ::core::ffi::c_void,
-        elem: *mut ::core::ffi::c_void,
-    );
-    fn xdebug_get_nanotime() -> uint64_t;
-    fn xdebug_is_output_tty() -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_get_printable_stack(
-        html: ::core::ffi::c_int,
-        error_type: ::core::ffi::c_int,
-        buffer: *const ::core::ffi::c_char,
-        error_filename: *const ::core::ffi::c_char,
-        error_lineno: ::core::ffi::c_int,
-        include_decription: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_get_php_symbol(retval: *mut zval, name: *mut xdebug_str);
-    fn xdebug_get_zval_value_html(
-        name: *mut ::core::ffi::c_char,
-        val: *mut zval,
-        debug_zval: ::core::ffi::c_int,
-        options: *mut xdebug_var_export_options,
-    ) -> *mut xdebug_str;
-    fn xdebug_get_zval_value_line(
-        val: *mut zval,
-        debug_zval: ::core::ffi::c_int,
-        options: *mut xdebug_var_export_options,
-    ) -> *mut xdebug_str;
-    fn xdebug_get_zval_value_text_ansi(
-        val: *mut zval,
-        mode: ::core::ffi::c_int,
-        debug_zval: ::core::ffi::c_int,
-        options: *mut xdebug_var_export_options,
-    ) -> *mut xdebug_str;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -425,7 +401,6 @@ pub const ZEND_CALL_HAS_SYMBOL_TABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_
     << 20 as ::core::ffi::c_int;
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_var_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -485,7 +460,6 @@ pub unsafe extern "C" fn zif_xdebug_var_dump(
     }
     _efree(args as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_debug_zval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -596,7 +570,6 @@ pub unsafe extern "C" fn zif_xdebug_debug_zval(
     }
     _efree(args as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_debug_zval_stdout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -686,7 +659,6 @@ pub unsafe extern "C" fn zif_xdebug_debug_zval_stdout(
     }
     _efree(args as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_start_error_collection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -717,7 +689,6 @@ pub unsafe extern "C" fn zif_xdebug_start_error_collection(
     }
     xdebug_globals.globals.library.do_collect_errors = true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_stop_error_collection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -748,7 +719,6 @@ pub unsafe extern "C" fn zif_xdebug_stop_error_collection(
     }
     xdebug_globals.globals.library.do_collect_errors = false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_memory_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -757,7 +727,6 @@ pub unsafe extern "C" fn zif_xdebug_memory_usage(
     (*__z).value.lval = zend_memory_usage(false) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_peak_memory_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -767,7 +736,6 @@ pub unsafe extern "C" fn zif_xdebug_peak_memory_usage(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_time_index(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -796,7 +764,6 @@ pub unsafe extern "C" fn zif_xdebug_time_index(
         / 1000000000 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_print_function_stack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -860,7 +827,6 @@ pub unsafe extern "C" fn zif_xdebug_print_function_stack(
     php_printf(b"%s\0" as *const u8 as *const ::core::ffi::c_char, tmp);
     free(tmp as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_call_class(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -910,7 +876,6 @@ pub unsafe extern "C" fn zif_xdebug_call_class(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_call_function(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -960,7 +925,6 @@ pub unsafe extern "C" fn zif_xdebug_call_function(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_call_line(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1000,7 +964,6 @@ pub unsafe extern "C" fn zif_xdebug_call_line(
     (*__z).value.lval = (*fse).lineno as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_call_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1046,7 +1009,6 @@ pub unsafe extern "C" fn zif_xdebug_call_file(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_collected_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

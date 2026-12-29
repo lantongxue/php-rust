@@ -1,3 +1,62 @@
+use crate::ext_xdebug_debugger_com::xdebug_abort_debugger;
+use crate::ext_xdebug_debugger_com::xdebug_mark_debug_connection_active;
+use crate::ext_xdebug_debugger_com::xdebug_mark_debug_connection_not_active;
+use crate::ext_xdebug_debugger_debugger::xdebug_do_eval;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_check_evaled_code_zstr;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_check_evaled_code_xdebug_str;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_map_remote_to_local;
+use crate::ext_xdebug_debugger_handlers::xdebug_brk_info_ctor;
+use crate::ext_xdebug_debugger_handlers::xdebug_brk_info_dtor;
+use crate::ext_xdebug_debugger_handlers::xdebug_hash_brk_dtor;
+use crate::ext_xdebug_debugger_handlers::xdebug_llist_brk_dtor;
+use crate::ext_xdebug_debugger_handlers::xdebug_hash_eval_info_dtor;
+use crate::ext_xdebug_develop_stack::xdebug_strip_php_stack_trace;
+use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
+use crate::ext_xdebug_lib_arg::xdebug_join;
+use crate::ext_xdebug_lib_arg::xdebug_explode;
+use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_arg_dtor;
+use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_parse;
+use crate::ext_xdebug_lib_compat::xdebug_base64_decode;
+use crate::ext_xdebug_lib_compat::xdebug_get_pid;
+use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use crate::ext_xdebug_lib_hash::xdebug_hash_alloc_with_sort;
+use crate::ext_xdebug_lib_hash::xdebug_hash_extended_delete;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_active_data;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_active_symbol_table;
+use crate::ext_xdebug_lib_lib::xdebug_lib_path_mapping_enabled;
+use crate::ext_xdebug_lib_llist::xdebug_llist_alloc;
+use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use crate::ext_xdebug_lib_llist::xdebug_llist_remove;
+use crate::ext_xdebug_lib_llist::xdebug_llist_destroy;
+use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use crate::ext_xdebug_lib_maps::xdebug_path_maps_local_to_remote;
+use crate::ext_xdebug_lib_maps::xdebug_path_maps_remote_to_local;
+use crate::ext_xdebug_lib_set::xdebug_set_in_ex;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_addc;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_str::xdebug_str_create;
+use crate::ext_xdebug_lib_str::xdebug_str_create_from_char;
+use crate::ext_xdebug_lib_str::xdebug_str_destroy;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_is_printable;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_path_from_url;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_zstr_path_to_url;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_xdebug_str_path_to_url;
+use crate::ext_xdebug_lib_var::xdebug_error_type;
+use crate::ext_xdebug_lib_var::xdebug_get_php_symbol;
+use crate::ext_xdebug_lib_var::xdebug_var_export_options_from_ini;
+use crate::ext_xdebug_lib_var_export_xml::xdebug_var_xml_attach_uninitialized_var;
+use crate::ext_xdebug_lib_var_export_xml::xdebug_var_xml_attach_static_vars;
+use crate::ext_xdebug_lib_var_export_xml::xdebug_var_export_xml_node;
+use crate::ext_xdebug_lib_var_export_xml::xdebug_get_zval_value_xml_node_ex;
+use crate::ext_xdebug_lib_xml::xdebug_xml_return_node;
+use crate::ext_xdebug_lib_xml::xdebug_xml_add_attribute_exl;
+use crate::ext_xdebug_lib_xml::xdebug_xml_get_attribute_value;
+use crate::ext_xdebug_lib_xml::xdebug_xml_add_text;
+use crate::ext_xdebug_profiler_profiler::xdebug_get_profiler_filename;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -7,6 +66,59 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn xdebug_xml_node_init_ex(
+        tag: *const ::core::ffi::c_char,
+        free_tag: ::core::ffi::c_int,
+    ) -> *mut xdebug_xml_node;
+    fn xdebug_xml_node_dtor(xml: *mut xdebug_xml_node);
+    fn xdebug_xml_add_text_ex(
+        xml: *mut xdebug_xml_node,
+        text: *mut ::core::ffi::c_char,
+        length: ::core::ffi::c_int,
+        free_text: ::core::ffi::c_int,
+        encode: ::core::ffi::c_int,
+    );
+    fn xdebug_xml_add_child(xml: *mut xdebug_xml_node, child: *mut xdebug_xml_node);
+    fn xdebug_strndup(
+        s: *const ::core::ffi::c_char,
+        length: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn xdebug_str_new() -> *mut xdebug_str;
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
+    fn xdebug_show_fname(
+        t: xdebug_func,
+        flags: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
+    fn xdebug_lib_set_active_stack_entry(fse: *mut function_stack_entry);
+    fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
+    fn xdebug_lib_register_compiled_variables(fse: *mut function_stack_entry);
+    fn xdebug_lib_has_active_symbol_table() -> ::core::ffi::c_int;
+    fn xdebug_hash_extended_find(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *mut *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_hash_apply_with_argument(
+        h: *mut xdebug_hash,
+        user: *mut ::core::ffi::c_void,
+        cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
+        argument: *mut ::core::ffi::c_void,
+    );
+    fn xdebug_hash_add_or_update(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *const ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    static mut xdebug_globals: zend_xdebug_globals;
+    fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
+    fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
+    fn xdebug_debugger_set_has_line_breakpoints(fse: *mut function_stack_entry);
     fn __errno_location() -> *mut ::core::ffi::c_int;
     fn read(
         __fd: ::core::ffi::c_int,
@@ -165,235 +277,6 @@ extern "C" {
         bufsize: size_t,
     ) -> *mut ::core::ffi::c_char;
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
-    fn xdebug_llist_alloc(dtor: xdebug_llist_dtor) -> *mut xdebug_llist;
-    fn xdebug_llist_insert_next(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_remove(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        user: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_destroy(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
-    fn xdebug_hash_alloc(
-        slots: ::core::ffi::c_int,
-        dtor: xdebug_hash_dtor_t,
-    ) -> *mut xdebug_hash;
-    fn xdebug_hash_alloc_with_sort(
-        slots: ::core::ffi::c_int,
-        dtor: xdebug_hash_dtor_t,
-        sort_func: xdebug_hash_apply_sorter_t,
-    ) -> *mut xdebug_hash;
-    fn xdebug_hash_add_or_update(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_delete(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_apply_with_argument(
-        h: *mut xdebug_hash,
-        user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
-        argument: *mut ::core::ffi::c_void,
-    );
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    fn xdebug_set_in_ex(
-        set: *mut xdebug_set,
-        position: ::core::ffi::c_uint,
-        noisy: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_str_addc(xs: *mut xdebug_str, letter: ::core::ffi::c_char);
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_create_from_char(c: *mut ::core::ffi::c_char) -> *mut xdebug_str;
-    fn xdebug_str_create(c: *const ::core::ffi::c_char, len: size_t) -> *mut xdebug_str;
-    fn xdebug_str_destroy(s: *mut xdebug_str);
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_base64_decode(
-        data: *mut ::core::ffi::c_uchar,
-        data_len: size_t,
-        new_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_uchar;
-    fn xdebug_get_pid() -> zend_ulong;
-    fn xdebug_path_maps_local_to_remote(
-        local_path: *const ::core::ffi::c_char,
-        local_line: size_t,
-        remote_path: *mut *mut xdebug_str,
-        remote_line: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_path_maps_remote_to_local(
-        remote_path: *const ::core::ffi::c_char,
-        remote_line: size_t,
-        local_path: *mut *mut xdebug_str,
-        local_line: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
-    fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
-    fn xdebug_lib_set_active_stack_entry(fse: *mut function_stack_entry);
-    fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
-    fn xdebug_lib_has_active_symbol_table() -> ::core::ffi::c_int;
-    fn xdebug_lib_get_active_data() -> *mut zend_execute_data;
-    fn xdebug_lib_get_active_symbol_table() -> *mut HashTable;
-    fn xdebug_lib_register_compiled_variables(fse: *mut function_stack_entry);
-    fn xdebug_lib_path_mapping_enabled() -> bool;
-    fn xdebug_is_printable(str: *const ::core::ffi::c_char, len: size_t) -> bool;
-    fn xdebug_zstr_path_to_url(string: *mut zend_string) -> *mut ::core::ffi::c_char;
-    fn xdebug_xdebug_str_path_to_url(
-        string: *mut xdebug_str,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_path_from_url(fileurl: *mut zend_string) -> *mut ::core::ffi::c_char;
-    fn xdebug_brk_info_ctor() -> *mut xdebug_brk_info;
-    fn xdebug_brk_info_dtor(brk: *mut xdebug_brk_info);
-    fn xdebug_llist_brk_dtor(dummy: *mut ::core::ffi::c_void, brk: *mut xdebug_brk_info);
-    fn xdebug_hash_brk_dtor(brk: *mut xdebug_brk_info);
-    fn xdebug_hash_eval_info_dtor(ei: *mut xdebug_eval_info);
-    fn xdebug_abort_debugger();
-    fn xdebug_mark_debug_connection_active();
-    fn xdebug_mark_debug_connection_not_active();
-    fn xdebug_do_eval(
-        eval_string: *mut ::core::ffi::c_char,
-        ret_zval: *mut zval,
-        return_message: *mut *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_debugger_check_evaled_code_zstr(
-        filename_in: *mut zend_string,
-        filename_out: *mut *mut zend_string,
-    ) -> bool;
-    fn xdebug_debugger_check_evaled_code_xdebug_str(
-        filename_in: *mut xdebug_str,
-        filename_out: *mut *mut zend_string,
-    ) -> bool;
-    fn xdebug_debugger_set_has_line_breakpoints(fse: *mut function_stack_entry);
-    fn xdebug_debugger_map_remote_to_local(
-        remote_filename: *mut zend_string,
-        remote_lineno: ::core::ffi::c_int,
-        local_path: *mut *mut xdebug_str,
-        local_line: *mut size_t,
-        must_free: *mut bool,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char;
-    fn xdebug_cmd_arg_dtor(arg: *mut xdebug_dbgp_arg);
-    fn xdebug_cmd_parse(
-        line: *const ::core::ffi::c_char,
-        cmd: *mut *mut ::core::ffi::c_char,
-        ret_args: *mut *mut xdebug_dbgp_arg,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_xml_node_init_ex(
-        tag: *const ::core::ffi::c_char,
-        free_tag: ::core::ffi::c_int,
-    ) -> *mut xdebug_xml_node;
-    fn xdebug_xml_add_attribute_exl(
-        xml: *mut xdebug_xml_node,
-        attribute: *const ::core::ffi::c_char,
-        attribute_len: size_t,
-        value: *const ::core::ffi::c_char,
-        value_len: size_t,
-        free_name: ::core::ffi::c_int,
-        free_value: ::core::ffi::c_int,
-    );
-    fn xdebug_xml_add_child(xml: *mut xdebug_xml_node, child: *mut xdebug_xml_node);
-    fn xdebug_xml_add_text_ex(
-        xml: *mut xdebug_xml_node,
-        text: *mut ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-        free_text: ::core::ffi::c_int,
-        encode: ::core::ffi::c_int,
-    );
-    fn xdebug_xml_add_text(xml: *mut xdebug_xml_node, text: *mut ::core::ffi::c_char);
-    fn xdebug_xml_get_attribute_value(
-        xml: *mut xdebug_xml_node,
-        attribute: *const ::core::ffi::c_char,
-    ) -> *mut xdebug_str;
-    fn xdebug_xml_return_node(node: *mut xdebug_xml_node, output: *mut xdebug_str);
-    fn xdebug_xml_node_dtor(xml: *mut xdebug_xml_node);
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_strip_php_stack_trace(
-        buffer: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_arg_ctor() -> *mut xdebug_arg;
-    fn xdebug_arg_dtor(arg: *mut xdebug_arg);
-    fn xdebug_join(
-        delim: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        begin: ::core::ffi::c_int,
-        end: ::core::ffi::c_int,
-    ) -> *mut xdebug_str;
-    fn xdebug_explode(
-        delim: *const ::core::ffi::c_char,
-        str: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        limit: ::core::ffi::c_int,
-    );
-    fn xdebug_log_ex(
-        channel: ::core::ffi::c_int,
-        log_level: ::core::ffi::c_int,
-        error_code: *const ::core::ffi::c_char,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn xdebug_get_php_symbol(retval: *mut zval, name: *mut xdebug_str);
-    fn xdebug_var_export_options_from_ini() -> *mut xdebug_var_export_options;
-    fn xdebug_error_type(type_0: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn xdebug_show_fname(
-        t: xdebug_func,
-        flags: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_var_xml_attach_static_vars(
-        node: *mut xdebug_xml_node,
-        options: *mut xdebug_var_export_options,
-        ce: *mut zend_class_entry,
-    );
-    fn xdebug_var_xml_attach_uninitialized_var(
-        options: *mut xdebug_var_export_options,
-        node: *mut xdebug_xml_node,
-        name: *mut xdebug_str,
-    );
-    fn xdebug_get_zval_value_xml_node_ex(
-        name: *mut xdebug_str,
-        val: *mut zval,
-        var_type: ::core::ffi::c_int,
-        options: *mut xdebug_var_export_options,
-    ) -> *mut xdebug_xml_node;
-    fn xdebug_var_export_xml_node(
-        struc: *mut *mut zval,
-        name: *mut xdebug_str,
-        node: *mut xdebug_xml_node,
-        options: *mut xdebug_var_export_options,
-        level: ::core::ffi::c_int,
-    );
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type __uint8_t = u8;

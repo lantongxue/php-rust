@@ -13,22 +13,12 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
-    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-    fn lxb_html_token_data_split_ws_begin(
-        token: *mut lxb_html_token_t,
-        ws_token: *mut lxb_html_token_t,
-    ) -> lxb_status_t;
     fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
     fn lxb_html_tree_parse_error(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
         id: lxb_html_tree_error_id_t,
     );
-    fn lxb_html_tree_insert_character(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-        ret_node: *mut *mut lxb_dom_node_t,
-    ) -> lxb_status_t;
     fn lxb_html_tree_insertion_mode_in_head(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
@@ -37,6 +27,16 @@ extern "C" {
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,
     ) -> bool;
+    fn lxb_html_tree_insert_character(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+        ret_node: *mut *mut lxb_dom_node_t,
+    ) -> lxb_status_t;
+    fn lxb_html_token_data_split_ws_begin(
+        token: *mut lxb_html_token_t,
+        ws_token: *mut lxb_html_token_t,
+    ) -> lxb_status_t;
+    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,9 +1,15 @@
+use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use crate::ext_xdebug_lib_str::xdebug_str_add_va_fmt;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_str::xdebug_str_destroy;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_fopen;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    static mut xdebug_globals: zend_xdebug_globals;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strcmp(
@@ -25,19 +31,6 @@ extern "C" {
         __s: *mut FILE,
     ) -> ::core::ffi::c_ulong;
     fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn xdebug_str_add_va_fmt(
-        xs: *mut xdebug_str,
-        fmt: *const ::core::ffi::c_char,
-        argv: ::core::ffi::VaList,
-    );
-    fn xdebug_str_destroy(s: *mut xdebug_str);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_fopen(
-        fname: *mut ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        extension: *const ::core::ffi::c_char,
-        new_fname: *mut *mut ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn gzdopen(fd: ::core::ffi::c_int, mode: *const ::core::ffi::c_char) -> gzFile;
     fn gzwrite(
         file: gzFile,
@@ -47,14 +40,6 @@ extern "C" {
     fn gzfwrite(buf: voidpc, size: z_size_t, nitems: z_size_t, file: gzFile) -> z_size_t;
     fn gzflush(file: gzFile, flush: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn gzclose(file: gzFile) -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_log_ex(
-        channel: ::core::ffi::c_int,
-        log_level: ::core::ffi::c_int,
-        error_code: *const ::core::ffi::c_char,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -324,14 +309,12 @@ pub const Z_FULL_FLUSH: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const XDEBUG_FILE_TYPE_NULL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_FILE_TYPE_NORMAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const XDEBUG_FILE_TYPE_GZ: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_file_init(mut xf: *mut xdebug_file) {
     (*xf).type_0 = XDEBUG_FILE_TYPE_NULL;
     (*xf).fp.normal = ::core::ptr::null_mut::<FILE>();
     (*xf).fp.gz = ::core::ptr::null_mut::<gzFile_s>();
     (*xf).name = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_file_ctor() -> *mut xdebug_file {
     let mut tmp: *mut xdebug_file = malloc(
         ::core::mem::size_of::<xdebug_file>() as size_t,
@@ -339,19 +322,16 @@ pub unsafe extern "C" fn xdebug_file_ctor() -> *mut xdebug_file {
     xdebug_file_init(tmp);
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_file_deinit(mut xf: *mut xdebug_file) {
     (*xf).type_0 = XDEBUG_FILE_TYPE_NULL;
     (*xf).fp.normal = ::core::ptr::null_mut::<FILE>();
     (*xf).fp.gz = ::core::ptr::null_mut::<gzFile_s>();
     free((*xf).name as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_file_dtor(mut xf: *mut xdebug_file) {
     xdebug_file_deinit(xf);
     free(xf as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_file_open(
     mut file: *mut xdebug_file,
     mut filename: *const ::core::ffi::c_char,
@@ -414,7 +394,6 @@ pub unsafe extern "C" fn xdebug_file_open(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_file_printf(
     mut file: *mut xdebug_file,
     mut fmt: *const ::core::ffi::c_char,
@@ -457,7 +436,6 @@ pub unsafe extern "C" fn xdebug_file_printf(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_file_flush(
     mut file: *mut xdebug_file,
 ) -> ::core::ffi::c_int {
@@ -477,7 +455,6 @@ pub unsafe extern "C" fn xdebug_file_flush(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_file_close(
     mut file: *mut xdebug_file,
 ) -> ::core::ffi::c_int {
@@ -502,7 +479,6 @@ pub unsafe extern "C" fn xdebug_file_close(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_file_write(
     mut ptr: *const ::core::ffi::c_void,
     mut size: size_t,

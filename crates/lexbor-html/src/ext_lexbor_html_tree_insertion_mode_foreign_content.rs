@@ -13,6 +13,55 @@ pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV2;
 extern "C" {
+    fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
+    fn lxb_html_tree_parse_error(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+        id: lxb_html_tree_error_id_t,
+    );
+    fn lxb_html_tree_open_elements_pop_until_node(
+        tree: *mut lxb_html_tree_t,
+        node: *mut lxb_dom_node_t,
+        exclude: bool,
+    );
+    fn lxb_html_tree_insert_foreign_element(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+        ns: lxb_ns_id_t,
+        only_add_stack: bool,
+    ) -> *mut lxb_html_element_t;
+    fn lxb_html_tree_insert_comment(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+        pos: *mut lxb_dom_node_t,
+    ) -> *mut lxb_dom_comment_t;
+    fn lxb_html_tree_insert_character_for_data(
+        tree: *mut lxb_html_tree_t,
+        str: *mut lexbor_str_t,
+        ret_node: *mut *mut lxb_dom_node_t,
+    ) -> lxb_status_t;
+    fn lxb_html_tree_html_integration_point(node: *mut lxb_dom_node_t) -> bool;
+    fn lxb_html_tree_adjust_attributes_svg(
+        tree: *mut lxb_html_tree_t,
+        attr: *mut lxb_dom_attr_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lxb_html_tree_adjust_attributes_mathml(
+        tree: *mut lxb_html_tree_t,
+        attr: *mut lxb_dom_attr_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lxb_html_token_make_text_replace_null(
+        token: *mut lxb_html_token_t,
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+    ) -> lxb_status_t;
+    fn lxb_html_token_make_text(
+        token: *mut lxb_html_token_t,
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+    ) -> lxb_status_t;
+    fn lxb_html_tag_fixname_svg(tag_id: lxb_tag_id_t) -> *const lxb_html_tag_fixname_t;
     fn memcmp(
         __s1: *const ::core::ffi::c_void,
         __s2: *const ::core::ffi::c_void,
@@ -24,55 +73,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         destroy_obj: bool,
     ) -> *mut lexbor_str_t;
-    fn lxb_html_token_make_text(
-        token: *mut lxb_html_token_t,
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-    ) -> lxb_status_t;
-    fn lxb_html_token_make_text_replace_null(
-        token: *mut lxb_html_token_t,
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-    ) -> lxb_status_t;
-    fn lxb_html_tag_fixname_svg(tag_id: lxb_tag_id_t) -> *const lxb_html_tag_fixname_t;
-    fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
-    fn lxb_html_tree_parse_error(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-        id: lxb_html_tree_error_id_t,
-    );
-    fn lxb_html_tree_insert_foreign_element(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-        ns: lxb_ns_id_t,
-        only_add_stack: bool,
-    ) -> *mut lxb_html_element_t;
-    fn lxb_html_tree_insert_character_for_data(
-        tree: *mut lxb_html_tree_t,
-        str: *mut lexbor_str_t,
-        ret_node: *mut *mut lxb_dom_node_t,
-    ) -> lxb_status_t;
-    fn lxb_html_tree_insert_comment(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-        pos: *mut lxb_dom_node_t,
-    ) -> *mut lxb_dom_comment_t;
-    fn lxb_html_tree_html_integration_point(node: *mut lxb_dom_node_t) -> bool;
-    fn lxb_html_tree_adjust_attributes_mathml(
-        tree: *mut lxb_html_tree_t,
-        attr: *mut lxb_dom_attr_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_html_tree_adjust_attributes_svg(
-        tree: *mut lxb_html_tree_t,
-        attr: *mut lxb_dom_attr_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_html_tree_open_elements_pop_until_node(
-        tree: *mut lxb_html_tree_t,
-        node: *mut lxb_dom_node_t,
-        exclude: bool,
-    );
     static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
     static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256];
     fn lxb_dom_element_qualified_name_set(

@@ -18,35 +18,35 @@ extern "C" {
         token: *mut lxb_html_token_t,
         id: lxb_html_tree_error_id_t,
     );
-    fn lxb_html_tree_generate_implied_end_tags(
-        tree: *mut lxb_html_tree_t,
-        ex_tag: lxb_tag_id_t,
-        ex_ns: lxb_ns_id_t,
-    );
-    fn lxb_html_tree_element_in_scope(
-        tree: *mut lxb_html_tree_t,
-        tag_id: lxb_tag_id_t,
-        ns: lxb_ns_id_t,
-        ct: lxb_html_tag_category_t,
-    ) -> *mut lxb_dom_node_t;
-    fn lxb_html_tree_element_in_scope_td_th(
-        tree: *mut lxb_html_tree_t,
-    ) -> *mut lxb_dom_node_t;
-    fn lxb_html_tree_insertion_mode_in_body(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
-    fn lxb_html_tree_insertion_mode_in_row(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
+    fn lxb_html_tree_open_elements_pop_until_td_th(tree: *mut lxb_html_tree_t);
     fn lxb_html_tree_open_elements_pop_until_tag_id(
         tree: *mut lxb_html_tree_t,
         tag_id: lxb_tag_id_t,
         ns: lxb_ns_id_t,
         exclude: bool,
     );
-    fn lxb_html_tree_open_elements_pop_until_td_th(tree: *mut lxb_html_tree_t);
+    fn lxb_html_tree_insertion_mode_in_row(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_insertion_mode_in_body(
+        tree: *mut lxb_html_tree_t,
+        token: *mut lxb_html_token_t,
+    ) -> bool;
+    fn lxb_html_tree_generate_implied_end_tags(
+        tree: *mut lxb_html_tree_t,
+        ex_tag: lxb_tag_id_t,
+        ex_ns: lxb_ns_id_t,
+    );
+    fn lxb_html_tree_element_in_scope_td_th(
+        tree: *mut lxb_html_tree_t,
+    ) -> *mut lxb_dom_node_t;
+    fn lxb_html_tree_element_in_scope(
+        tree: *mut lxb_html_tree_t,
+        tag_id: lxb_tag_id_t,
+        ns: lxb_ns_id_t,
+        ct: lxb_html_tag_category_t,
+    ) -> *mut lxb_dom_node_t;
     fn lxb_html_tree_active_formatting_up_to_last_marker(tree: *mut lxb_html_tree_t);
 }
 pub type size_t = usize;

@@ -1,7 +1,56 @@
+use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_maps_private::xdebug_path_mapping_dtor;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_str::xdebug_str_create_from_char;
+use crate::ext_xdebug_lib_str::xdebug_str_copy;
+use crate::ext_xdebug_lib_str::xdebug_str_is_equal;
+use crate::ext_xdebug_lib_trim::xdebug_trim;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
+    fn xdebug_strndup(
+        s: *const ::core::ffi::c_char,
+        length: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn xdebug_str_new() -> *mut xdebug_str;
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_path_mapping_ctor(type_0: ::core::ffi::c_int) -> *mut xdebug_path_mapping;
+    fn xdebug_path_mapping_copy(
+        mapping: *mut xdebug_path_mapping,
+    ) -> *mut xdebug_path_mapping;
+    fn xdebug_path_map_range_set(
+        from: *mut xdebug_path_map_range,
+        remote_begin: ::core::ffi::c_int,
+        remote_end: ::core::ffi::c_int,
+        local_flags: ::core::ffi::c_int,
+        local_path: *mut xdebug_str,
+        local_begin: ::core::ffi::c_int,
+        local_end: ::core::ffi::c_int,
+    );
+    fn xdebug_hash_extended_find(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *mut *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_hash_apply_with_argument(
+        h: *mut xdebug_hash,
+        user: *mut ::core::ffi::c_void,
+        cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
+        argument: *mut ::core::ffi::c_void,
+    );
+    fn xdebug_hash_add_or_update(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *const ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,
@@ -46,67 +95,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn xdebug_hash_alloc(
-        slots: ::core::ffi::c_int,
-        dtor: xdebug_hash_dtor_t,
-    ) -> *mut xdebug_hash;
-    fn xdebug_hash_add_or_update(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_apply_with_argument(
-        h: *mut xdebug_hash,
-        user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
-        argument: *mut ::core::ffi::c_void,
-    );
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_create_from_char(c: *mut ::core::ffi::c_char) -> *mut xdebug_str;
-    fn xdebug_str_copy(orig: *mut xdebug_str) -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_str_is_equal(s1: *mut xdebug_str, s2: *mut xdebug_str) -> bool;
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_path_map_range_set(
-        from: *mut xdebug_path_map_range,
-        remote_begin: ::core::ffi::c_int,
-        remote_end: ::core::ffi::c_int,
-        local_flags: ::core::ffi::c_int,
-        local_path: *mut xdebug_str,
-        local_begin: ::core::ffi::c_int,
-        local_end: ::core::ffi::c_int,
-    );
-    fn xdebug_path_mapping_ctor(type_0: ::core::ffi::c_int) -> *mut xdebug_path_mapping;
-    fn xdebug_path_mapping_dtor(mapping: *mut ::core::ffi::c_void);
-    fn xdebug_path_mapping_copy(
-        mapping: *mut xdebug_path_mapping,
-    ) -> *mut xdebug_path_mapping;
-    fn xdebug_trim(str: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __off_t = ::core::ffi::c_long;
@@ -1301,7 +1289,6 @@ unsafe extern "C" fn copy_rule_reverse(
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_maps_parse_file(
     mut maps: *mut xdebug_path_maps,
     mut cwd: *const ::core::ffi::c_char,

@@ -1,9 +1,25 @@
+use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
+use crate::ext_xdebug_lib_arg::xdebug_join;
+use crate::ext_xdebug_lib_arg::xdebug_explode;
+use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use crate::ext_xdebug_lib_maps_parser::xdebug_path_maps_parse_file;
+use crate::ext_xdebug_lib_maps_private::remote_to_local;
+use crate::ext_xdebug_lib_maps_private::local_to_remote;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_hash_apply(
+        h: *mut xdebug_hash,
+        user: *mut ::core::ffi::c_void,
+        cb: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
+    );
+    static mut xdebug_globals: zend_xdebug_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strcmp(
         __s1: *const ::core::ffi::c_char,
@@ -12,28 +28,6 @@ extern "C" {
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn virtual_getcwd_ex(length: *mut size_t) -> *mut ::core::ffi::c_char;
-    fn xdebug_hash_apply(
-        h: *mut xdebug_hash,
-        user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
-    );
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn remote_to_local(
-        maps: *mut xdebug_path_maps,
-        remote_path: *const ::core::ffi::c_char,
-        remote_line: size_t,
-        local_path: *mut *mut xdebug_str,
-        local_line: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn local_to_remote(
-        maps: *mut xdebug_path_maps,
-        local_path: *const ::core::ffi::c_char,
-        local_line: size_t,
-        remote_path: *mut *mut xdebug_str,
-        remote_line: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
@@ -41,35 +35,6 @@ extern "C" {
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
-    fn xdebug_path_maps_parse_file(
-        maps: *mut xdebug_path_maps,
-        cwd: *const ::core::ffi::c_char,
-        filename: *const ::core::ffi::c_char,
-        error_code: *mut ::core::ffi::c_int,
-        error_line: *mut ::core::ffi::c_int,
-        error_message: *mut *mut ::core::ffi::c_char,
-    ) -> bool;
-    fn xdebug_arg_ctor() -> *mut xdebug_arg;
-    fn xdebug_arg_dtor(arg: *mut xdebug_arg);
-    fn xdebug_join(
-        delim: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        begin: ::core::ffi::c_int,
-        end: ::core::ffi::c_int,
-    ) -> *mut xdebug_str;
-    fn xdebug_explode(
-        delim: *const ::core::ffi::c_char,
-        str: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        limit: ::core::ffi::c_int,
-    );
-    fn xdebug_log_ex(
-        channel: ::core::ffi::c_int,
-        log_level: ::core::ffi::c_int,
-        error_code: *const ::core::ffi::c_char,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -575,7 +540,6 @@ unsafe fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_maps_scan(
     mut script_source: *const ::core::ffi::c_char,
 ) {
@@ -661,7 +625,6 @@ pub unsafe extern "C" fn xdebug_path_maps_scan(
     );
     dump_mapping_rules(xdebug_globals.globals.library.path_mapping_information);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_maps_local_to_remote(
     mut local_path: *const ::core::ffi::c_char,
     mut local_line: size_t,
@@ -676,7 +639,6 @@ pub unsafe extern "C" fn xdebug_path_maps_local_to_remote(
         remote_line,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_maps_remote_to_local(
     mut remote_path: *const ::core::ffi::c_char,
     mut remote_line: size_t,

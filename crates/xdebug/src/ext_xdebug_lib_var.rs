@@ -1,3 +1,18 @@
+use crate::ext_xdebug_lib_lib::xdebug_lib_has_active_data;
+use crate::ext_xdebug_lib_lib::xdebug_lib_has_active_function;
+use crate::ext_xdebug_lib_lib::xdebug_lib_has_active_object;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_active_data;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_active_func_oparray;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_active_stack_entry;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_active_symbol_table;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_active_object;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_add_zstr;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_str::xdebug_str_create;
+use crate::ext_xdebug_lib_stripcslashes::xdebug_stripcslashes;
+use crate::ext_xdebug_tracing_tracing::xdebug_tracing_save_trace_context;
+use crate::ext_xdebug_tracing_tracing::xdebug_tracing_restore_trace_context;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -8,6 +23,13 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn xdebug_strndup(
+        s: *const ::core::ffi::c_char,
+        length: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn xdebug_str_new() -> *mut xdebug_str;
+    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
+    static mut xdebug_globals: zend_xdebug_globals;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -135,38 +157,6 @@ extern "C" {
     ) -> *mut zval;
     static mut core_globals: _php_core_globals;
     fn zend_clear_exception();
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_add_zstr(xs: *mut xdebug_str, str: *const zend_string);
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_create(c: *const ::core::ffi::c_char, len: size_t) -> *mut xdebug_str;
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_stripcslashes(
-        string: *mut ::core::ffi::c_char,
-        new_len: *mut ::core::ffi::c_int,
-    );
-    fn xdebug_lib_has_active_data() -> ::core::ffi::c_int;
-    fn xdebug_lib_has_active_function() -> ::core::ffi::c_int;
-    fn xdebug_lib_has_active_object() -> ::core::ffi::c_int;
-    fn xdebug_lib_get_active_data() -> *mut zend_execute_data;
-    fn xdebug_lib_get_active_func_oparray() -> *mut zend_op_array;
-    fn xdebug_lib_get_active_object() -> *mut zval;
-    fn xdebug_lib_get_active_stack_entry() -> *mut function_stack_entry;
-    fn xdebug_lib_get_active_symbol_table() -> *mut HashTable;
-    fn xdebug_tracing_save_trace_context(
-        old_trace_context: *mut *mut ::core::ffi::c_void,
-    );
-    fn xdebug_tracing_restore_trace_context(old_trace_context: *mut ::core::ffi::c_void);
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -776,7 +766,6 @@ unsafe fn object_with_missing_closure_variables(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_objdebug_pp(
     mut zval_pp: *mut *mut zval,
     mut flags: ::core::ffi::c_int,
@@ -812,19 +801,16 @@ pub unsafe extern "C" fn xdebug_objdebug_pp(
         return zend_get_properties_for(&raw mut dzval, ZEND_PROP_PURPOSE_VAR_EXPORT)
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_error_type_simple(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     return strdup(crate::xdebug_core::error_type_simple(type_0).as_ptr() as *const ::core::ffi::c_char);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_error_type(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     return strdup(crate::xdebug_core::error_type(type_0).as_ptr() as *const ::core::ffi::c_char);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_zval_with_opline(
     mut zdata: *mut zend_execute_data,
     mut opline: *const zend_op,
@@ -833,7 +819,6 @@ pub unsafe extern "C" fn xdebug_get_zval_with_opline(
 ) -> *mut zval {
     return zend_get_zval_ptr(opline, node_type, node, zdata);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_zval(
     mut zdata: *mut zend_execute_data,
     mut node_type: ::core::ffi::c_int,
@@ -1711,7 +1696,6 @@ unsafe fn is_objectish(mut value: *mut zval) -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_php_symbol(
     mut retval: *mut zval,
     mut name: *mut xdebug_str,
@@ -2146,7 +2130,6 @@ unsafe fn xdebug_get_typed_property_info_for_slot(
     }
     return ::core::ptr::null_mut::<zend_property_info>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_property_type(
     mut object: *mut zval,
     mut val: *mut zval,
@@ -2180,7 +2163,6 @@ pub unsafe extern "C" fn xdebug_get_property_type(
     }
     return type_str;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_property_info(
     mut mangled_property: *mut ::core::ffi::c_char,
     mut mangled_len: ::core::ffi::c_int,
@@ -2230,7 +2212,6 @@ pub unsafe extern "C" fn xdebug_get_property_info(
     return property_name;
 }
 pub const XDEBUG_MAX_INT: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_var_export_options_from_ini() -> *mut xdebug_var_export_options {
     let mut options: *mut xdebug_var_export_options = ::core::ptr::null_mut::<
         xdebug_var_export_options,
@@ -2290,7 +2271,6 @@ pub static mut xdebug_var_nolimit_options: xdebug_var_export_options = xdebug_va
 pub extern "C" fn xdebug_var_get_nolimit_options() -> *mut xdebug_var_export_options {
     return &raw mut xdebug_var_nolimit_options;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_add_variable_attributes(
     mut str: *mut xdebug_str,
     mut struc: *mut zval,
@@ -2700,7 +2680,6 @@ static xml_encode_map: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char;
     b"&gt;\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ]);
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_xmlize(
     mut s_string: *mut ::core::ffi::c_char,
     mut len: size_t,

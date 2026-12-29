@@ -1,3 +1,15 @@
+use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_record_if_active;
+use crate::ext_xdebug_develop_monitor::xdebug_monitored_function_dtor;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_var_dump;
+use crate::ext_xdebug_develop_superglobals::xdebug_superglobals_dump_dtor;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_lib::xdebug_set_opcode_handler;
+use crate::ext_xdebug_lib_lib::xdebug_call_original_opcode_handler_if_set;
+use crate::ext_xdebug_lib_lib::xdebug_llist_string_dtor;
+use crate::ext_xdebug_lib_llist::xdebug_llist_alloc;
+use crate::ext_xdebug_lib_llist::xdebug_llist_init;
+use crate::ext_xdebug_lib_llist::xdebug_llist_empty;
+use crate::ext_xdebug_lib_llist::xdebug_llist_destroy;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -5,6 +17,8 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,
@@ -19,41 +33,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn xdebug_llist_alloc(dtor: xdebug_llist_dtor) -> *mut xdebug_llist;
-    fn xdebug_llist_init(l: *mut xdebug_llist, dtor: xdebug_llist_dtor);
-    fn xdebug_llist_empty(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
-    fn xdebug_llist_destroy(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn xdebug_set_opcode_handler(
-        opcode: ::core::ffi::c_int,
-        handler: user_opcode_handler_t,
-    );
-    fn xdebug_call_original_opcode_handler_if_set(
-        opcode: ::core::ffi::c_int,
-        execute_data: *mut zend_execute_data,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_string_dtor(
-        dummy: *mut ::core::ffi::c_void,
-        elem: *mut ::core::ffi::c_void,
-    );
-    fn xdebug_coverage_record_if_active(
-        execute_data: *mut zend_execute_data,
-        op_array: *mut zend_op_array,
-    );
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_monitored_function_dtor(
-        dummy: *mut ::core::ffi::c_void,
-        elem: *mut ::core::ffi::c_void,
-    );
-    fn zif_xdebug_var_dump(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn xdebug_superglobals_dump_dtor(
-        _: *mut ::core::ffi::c_void,
-        _: *mut ::core::ffi::c_void,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -369,7 +348,6 @@ unsafe extern "C" fn xdebug_develop_overloaded_functions_setup() {
            ,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_init_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
 ) {
@@ -432,7 +410,6 @@ pub unsafe extern "C" fn xdebug_init_develop_globals(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_deinit_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
 ) {
@@ -445,7 +422,6 @@ pub unsafe extern "C" fn xdebug_deinit_develop_globals(
     xdebug_llist_empty(&raw mut (*xg).request, NULL_0);
     xdebug_llist_empty(&raw mut (*xg).session, NULL_0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_develop_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -475,7 +451,6 @@ pub unsafe extern "C" fn xdebug_develop_minit(
     xdebug_develop_overloaded_functions_setup();
 }
 pub extern "C" fn xdebug_develop_mshutdown() {}
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_develop_rinit() {
     let mut i: ::core::ffi::c_int = 0;
     xdebug_globals.globals.develop.collected_errors = xdebug_llist_alloc(
@@ -511,7 +486,6 @@ pub unsafe extern "C" fn xdebug_develop_rinit() {
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_develop_rshutdown() {
     let mut i: ::core::ffi::c_int = 0;
     xdebug_globals.globals.develop.last_exception_trace.next_slot = 0
@@ -537,7 +511,6 @@ pub unsafe extern "C" fn xdebug_develop_rshutdown() {
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_develop_post_deactivate() {
     xdebug_llist_destroy(xdebug_globals.globals.develop.collected_errors, NULL_0);
     xdebug_globals.globals.develop.collected_errors = ::core::ptr::null_mut::<

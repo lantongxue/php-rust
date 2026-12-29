@@ -19,7 +19,6 @@ pub const _ISdigit: C2RustUnnamed = 2048;
 pub const _ISalpha: C2RustUnnamed = 1024;
 pub const _ISlower: C2RustUnnamed = 512;
 pub const _ISupper: C2RustUnnamed = 256;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_stripcslashes(
     mut str: *mut ::core::ffi::c_char,
     mut len: *mut ::core::ffi::c_int,

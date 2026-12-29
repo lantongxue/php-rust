@@ -1,9 +1,35 @@
+use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_lib::xdebug_disable_opcache_optimizer;
+use crate::ext_xdebug_lib_llist::xdebug_llist_alloc;
+use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use crate::ext_xdebug_lib_llist::xdebug_llist_destroy;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn xdebug_show_fname(
+        t: xdebug_func,
+        flags: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn xdebug_hash_extended_find(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *mut *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_hash_add_or_update(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *const ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
@@ -31,39 +57,6 @@ extern "C" {
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn xdebug_llist_alloc(dtor: xdebug_llist_dtor) -> *mut xdebug_llist;
-    fn xdebug_llist_insert_next(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_destroy(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
-    fn xdebug_hash_alloc(
-        slots: ::core::ffi::c_int,
-        dtor: xdebug_hash_dtor_t,
-    ) -> *mut xdebug_hash;
-    fn xdebug_hash_add_or_update(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn xdebug_disable_opcache_optimizer();
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_show_fname(
-        t: xdebug_func,
-        flags: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -419,7 +412,6 @@ unsafe fn xdebug_monitored_function_init(
     (*tmp).lineno = lineno;
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_monitored_function_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
@@ -469,7 +461,6 @@ pub unsafe extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_ent
     }
     free(func_name as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_start_function_monitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -529,7 +520,6 @@ pub unsafe extern "C" fn zif_xdebug_start_function_monitor(
     xdebug_disable_opcache_optimizer();
     xdebug_globals.globals.develop.do_monitor_functions = true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_stop_function_monitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -559,7 +549,6 @@ pub unsafe extern "C" fn zif_xdebug_stop_function_monitor(
     }
     xdebug_globals.globals.develop.do_monitor_functions = false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_monitored_functions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

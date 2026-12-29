@@ -1,3 +1,33 @@
+use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_setup;
+use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_teardown;
+use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_compile_file;
+use crate::ext_xdebug_debugger_com::xdebug_debug_init_if_requested_at_startup;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_set_program_name;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_throw_exception_hook;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_error_cb;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_compile_file;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_restart_if_pid_changed;
+use crate::ext_xdebug_develop_stack::xdebug_develop_error_cb;
+use crate::ext_xdebug_develop_stack::xdebug_develop_throw_exception_hook;
+use crate::ext_xdebug_gcstats_gc_stats::xdebug_gcstats_init_if_requested;
+use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use crate::ext_xdebug_lib_hash::xdebug_hash_extended_delete;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_lib::xdebug_call_original_opcode_handler_if_set;
+use crate::ext_xdebug_lib_lib::xdebug_llist_string_dtor;
+use crate::ext_xdebug_lib_lib::xdebug_wrap_closure_location_around_function_name;
+use crate::ext_xdebug_lib_llist::xdebug_llist_alloc;
+use crate::ext_xdebug_lib_llist::xdebug_llist_destroy;
+use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_system_utils::xdebug_read_systemd_private_tmp_directory;
+use crate::ext_xdebug_lib_timing::xdebug_get_nanotime;
+use crate::ext_xdebug_lib_var::xdebug_error_type;
+use crate::ext_xdebug_lib_var::xdebug_get_zval;
+use crate::ext_xdebug_profiler_profiler::xdebug_profiler_pcntl_exec_handler;
+use crate::ext_xdebug_profiler_profiler::xdebug_profiler_exit_function_handler;
+use crate::ext_xdebug_profiler_profiler::xdebug_profiler_init_if_requested;
+use crate::ext_xdebug_tracing_tracing::xdebug_tracing_init_if_requested;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -7,6 +37,68 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
+    fn xdebug_tracing_execute_internal_end(
+        fse: *mut function_stack_entry,
+        return_value: *mut zval,
+    );
+    fn xdebug_tracing_execute_internal(
+        fse: *mut function_stack_entry,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_tracing_execute_ex_end(
+        fse: *mut function_stack_entry,
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn xdebug_tracing_execute_ex(fse: *mut function_stack_entry);
+    fn xdebug_profiler_execute_internal_end(fse: *mut function_stack_entry);
+    fn xdebug_profiler_execute_internal(fse: *mut function_stack_entry);
+    fn xdebug_profiler_execute_ex_end(fse: *mut function_stack_entry);
+    fn xdebug_profiler_execute_ex(
+        fse: *mut function_stack_entry,
+        op_array: *mut zend_op_array,
+    );
+    fn xdebug_monitor_handler(fse: *mut function_stack_entry);
+    fn xdebug_hash_extended_find(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *mut *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_hash_add_or_update(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *const ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    static mut xdebug_globals: zend_xdebug_globals;
+    static mut xdebug_global_mode: ::core::ffi::c_int;
+    fn xdebug_filter_run(fse: *mut function_stack_entry);
+    fn xdebug_debugger_register_eval(fse: *mut function_stack_entry);
+    fn xdebug_debugger_handle_breakpoints(
+        fse: *mut function_stack_entry,
+        breakpoint_type: ::core::ffi::c_int,
+        return_value: *mut zval,
+    );
+    fn xdebug_coverage_execute_ex_end(
+        fse: *mut function_stack_entry,
+        op_array: *mut zend_op_array,
+        tmp_filename: *mut zend_string,
+        tmp_function_name: *mut ::core::ffi::c_char,
+    );
+    fn xdebug_coverage_execute_ex(
+        fse: *mut function_stack_entry,
+        op_array: *mut zend_op_array,
+        tmp_filename: *mut *mut zend_string,
+        tmp_function_name: *mut *mut ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_coverage_count_line_if_branch_check_active(
+        op_array: *mut zend_op_array,
+        file: *mut zend_string,
+        lineno: ::core::ffi::c_int,
+    );
+    fn xdebug_control_socket_dispatch();
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn realloc(
         __ptr: *mut ::core::ffi::c_void,
@@ -134,154 +226,8 @@ extern "C" {
         len: size_t,
         offset: uint32_t,
     ) -> *mut zend_attribute;
-    fn xdebug_llist_alloc(dtor: xdebug_llist_dtor) -> *mut xdebug_llist;
-    fn xdebug_llist_destroy(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
-    fn xdebug_hash_alloc(
-        slots: ::core::ffi::c_int,
-        dtor: xdebug_hash_dtor_t,
-    ) -> *mut xdebug_hash;
-    fn xdebug_hash_add_or_update(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_delete(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn xdebug_call_original_opcode_handler_if_set(
-        opcode: ::core::ffi::c_int,
-        execute_data: *mut zend_execute_data,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_string_dtor(
-        dummy: *mut ::core::ffi::c_void,
-        elem: *mut ::core::ffi::c_void,
-    );
-    fn xdebug_wrap_closure_location_around_function_name(
-        opa: *mut zend_op_array,
-        fname: *mut zend_string,
-    ) -> *mut zend_string;
-    fn xdebug_coverage_count_line_if_branch_check_active(
-        op_array: *mut zend_op_array,
-        file: *mut zend_string,
-        lineno: ::core::ffi::c_int,
-    );
-    fn xdebug_coverage_compile_file(op_array: *mut zend_op_array);
-    fn xdebug_coverage_execute_ex(
-        fse: *mut function_stack_entry,
-        op_array: *mut zend_op_array,
-        tmp_filename: *mut *mut zend_string,
-        tmp_function_name: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_coverage_execute_ex_end(
-        fse: *mut function_stack_entry,
-        op_array: *mut zend_op_array,
-        tmp_filename: *mut zend_string,
-        tmp_function_name: *mut ::core::ffi::c_char,
-    );
-    fn xdebug_debug_init_if_requested_at_startup();
-    fn xdebug_debugger_set_program_name(filename: *mut zend_string);
-    fn xdebug_debugger_register_eval(fse: *mut function_stack_entry);
-    fn xdebug_debugger_restart_if_pid_changed();
-    fn xdebug_debugger_throw_exception_hook(
-        exception: *mut zend_object,
-        file: *mut zval,
-        line: *mut zval,
-        code: *mut zval,
-        code_str: *mut ::core::ffi::c_char,
-        message: *mut zval,
-    );
-    fn xdebug_debugger_error_cb(
-        error_filename: *mut zend_string,
-        error_lineno: ::core::ffi::c_int,
-        type_0: ::core::ffi::c_int,
-        error_type_str: *mut ::core::ffi::c_char,
-        buffer: *mut ::core::ffi::c_char,
-    );
-    fn xdebug_debugger_handle_breakpoints(
-        fse: *mut function_stack_entry,
-        breakpoint_type: ::core::ffi::c_int,
-        return_value: *mut zval,
-    );
-    fn xdebug_debugger_compile_file(op_array: *mut zend_op_array);
-    fn xdebug_develop_throw_exception_hook(
-        exception: *mut zend_object,
-        file: *mut zval,
-        line: *mut zval,
-        code: *mut zval,
-        code_str: *mut ::core::ffi::c_char,
-        message: *mut zval,
-    );
-    fn xdebug_monitor_handler(fse: *mut function_stack_entry);
-    fn xdebug_gcstats_init_if_requested(op_array: *mut zend_op_array);
-    fn xdebug_profiler_pcntl_exec_handler();
-    fn xdebug_profiler_exit_function_handler();
-    fn xdebug_profiler_init_if_requested(op_array: *mut zend_op_array);
-    fn xdebug_profiler_execute_ex(
-        fse: *mut function_stack_entry,
-        op_array: *mut zend_op_array,
-    );
-    fn xdebug_profiler_execute_ex_end(fse: *mut function_stack_entry);
-    fn xdebug_profiler_execute_internal(fse: *mut function_stack_entry);
-    fn xdebug_profiler_execute_internal_end(fse: *mut function_stack_entry);
-    fn xdebug_tracing_init_if_requested(op_array: *mut zend_op_array);
-    fn xdebug_tracing_execute_ex(fse: *mut function_stack_entry);
-    fn xdebug_tracing_execute_ex_end(
-        fse: *mut function_stack_entry,
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn xdebug_tracing_execute_internal(
-        fse: *mut function_stack_entry,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_tracing_execute_internal_end(
-        fse: *mut function_stack_entry,
-        return_value: *mut zval,
-    );
-    fn xdebug_get_nanotime() -> uint64_t;
     fn zend_observer_fcall_register(_: zend_observer_fcall_init);
     fn zend_observer_fiber_switch_register(handler: zend_observer_fiber_switch_handler);
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_filter_run(fse: *mut function_stack_entry);
-    fn xdebug_control_socket_setup();
-    fn xdebug_control_socket_teardown();
-    fn xdebug_control_socket_dispatch();
-    fn xdebug_develop_error_cb(
-        orig_type: ::core::ffi::c_int,
-        error_filename: *mut zend_string,
-        error_lineno: uint32_t,
-        message: *mut zend_string,
-    );
-    fn xdebug_log_ex(
-        channel: ::core::ffi::c_int,
-        log_level: ::core::ffi::c_int,
-        error_code: *const ::core::ffi::c_char,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn xdebug_error_type(type_0: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn xdebug_get_zval(
-        zdata: *mut zend_execute_data,
-        node_type: ::core::ffi::c_int,
-        node: *const znode_op,
-    ) -> *mut zval;
-    fn xdebug_read_systemd_private_tmp_directory(
-        private_tmp: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -895,7 +841,6 @@ pub unsafe extern "C" fn xdebug_compile_file(
     xdebug_debugger_compile_file(op_array);
     return op_array;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_func_dtor_by_ref(mut elem: *mut xdebug_func) {
     if php_zend_type_core::ptr_is_present((*elem).function.is_null()) {
         zend_string_release((*elem).function as *mut zend_string);
@@ -943,7 +888,6 @@ unsafe extern "C" fn function_stack_entry_dtor(mut elem: *mut ::core::ffi::c_voi
         (*e).profile.call_list = ::core::ptr::null_mut::<xdebug_llist>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_include_or_eval_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
@@ -1012,7 +956,6 @@ unsafe fn find_line_number_for_current_execute_point(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_build_fname(
     mut tmp: *mut xdebug_func,
     mut edata: *mut zend_execute_data,
@@ -2464,7 +2407,6 @@ unsafe extern "C" fn xdebug_fiber_switch_observer(
     }
     zend_string_release(to_key as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_base_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2517,7 +2459,6 @@ pub unsafe extern "C" fn xdebug_base_mshutdown() {
         free(xdebug_globals.globals.base.private_tmp as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_base_post_startup() {
     old_compile_file = zend_compile_file;
     zend_compile_file = Some(
@@ -2533,7 +2474,6 @@ extern "C" {
 // Hand-restored: c2rust dropped this function with
 // "name not declared: 'zend_ce_closure'" (base.c:1326); faithful
 // translation of base.c xdebug_base_rinit (see cleanup.py header).
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_base_rinit() {
     if (xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
         || xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0)
@@ -2639,7 +2579,6 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_base_post_deactivate() {
     xdebug_hash_destroy(xdebug_globals.globals.base.fiber_stacks);
     xdebug_globals.globals.base.fiber_stacks = ::core::ptr::null_mut::<xdebug_hash>();
@@ -2672,7 +2611,6 @@ pub unsafe extern "C" fn xdebug_base_post_deactivate() {
     >();
     xdebug_control_socket_teardown();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_base_rshutdown() {
     xdebug_globals.globals.base.in_execution = false;
 }

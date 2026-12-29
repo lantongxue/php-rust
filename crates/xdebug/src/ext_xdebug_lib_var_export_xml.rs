@@ -1,7 +1,47 @@
+use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
+use crate::ext_xdebug_lib_compat::xdebug_addslashes;
+use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
+use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_begin;
+use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_end;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_add_str;
+use crate::ext_xdebug_lib_str::xdebug_str_add_zstr;
+use crate::ext_xdebug_lib_str::xdebug_str_addc;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_str::xdebug_str_chop;
+use crate::ext_xdebug_lib_str::xdebug_str_create;
+use crate::ext_xdebug_lib_str::xdebug_str_create_from_char;
+use crate::ext_xdebug_lib_str::xdebug_str_clone;
+use crate::ext_xdebug_lib_str::xdebug_str_copy;
+use crate::ext_xdebug_lib_str::xdebug_str_destroy;
+use crate::ext_xdebug_lib_var::xdebug_objdebug_pp;
+use crate::ext_xdebug_lib_var::xdebug_get_property_info;
+use crate::ext_xdebug_lib_xml::xdebug_xml_add_attribute_exl;
+use crate::ext_xdebug_lib_xml::xdebug_xml_get_attribute_value;
+use crate::ext_xdebug_lib_xml::xdebug_xml_add_text;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
+    fn xdebug_xml_node_init_ex(
+        tag: *const ::core::ffi::c_char,
+        free_tag: ::core::ffi::c_int,
+    ) -> *mut xdebug_xml_node;
+    fn xdebug_xml_add_text_ex(
+        xml: *mut xdebug_xml_node,
+        text: *mut ::core::ffi::c_char,
+        length: ::core::ffi::c_int,
+        free_text: ::core::ffi::c_int,
+        encode: ::core::ffi::c_int,
+    );
+    fn xdebug_xml_add_child(xml: *mut xdebug_xml_node, child: *mut xdebug_xml_node);
+    fn xdebug_strndup(
+        s: *const ::core::ffi::c_char,
+        length: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn xdebug_str_new() -> *mut xdebug_str;
+    fn xdebug_str_free(s: *mut xdebug_str);
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -136,78 +176,6 @@ extern "C" {
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_add_str(xs: *mut xdebug_str, str: *const xdebug_str);
-    fn xdebug_str_add_zstr(xs: *mut xdebug_str, str: *const zend_string);
-    fn xdebug_str_addc(xs: *mut xdebug_str, letter: ::core::ffi::c_char);
-    fn xdebug_str_chop(xs: *mut xdebug_str, c: size_t);
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_create_from_char(c: *mut ::core::ffi::c_char) -> *mut xdebug_str;
-    fn xdebug_str_create(c: *const ::core::ffi::c_char, len: size_t) -> *mut xdebug_str;
-    fn xdebug_str_copy(orig: *mut xdebug_str) -> *mut xdebug_str;
-    fn xdebug_str_clone(orig: *mut xdebug_str) -> *mut xdebug_str;
-    fn xdebug_str_destroy(s: *mut xdebug_str);
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_base64_encode(
-        data: *mut ::core::ffi::c_uchar,
-        data_len: size_t,
-        new_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_uchar;
-    fn xdebug_addslashes(str: *mut zend_string) -> *mut zend_string;
-    fn xdebug_zend_hash_is_recursive(ht: *mut HashTable) -> zend_bool;
-    fn xdebug_zend_hash_apply_protection_begin(ht: *mut HashTable) -> zend_bool;
-    fn xdebug_zend_hash_apply_protection_end(ht: *mut HashTable) -> zend_bool;
-    fn xdebug_xml_node_init_ex(
-        tag: *const ::core::ffi::c_char,
-        free_tag: ::core::ffi::c_int,
-    ) -> *mut xdebug_xml_node;
-    fn xdebug_xml_add_attribute_exl(
-        xml: *mut xdebug_xml_node,
-        attribute: *const ::core::ffi::c_char,
-        attribute_len: size_t,
-        value: *const ::core::ffi::c_char,
-        value_len: size_t,
-        free_name: ::core::ffi::c_int,
-        free_value: ::core::ffi::c_int,
-    );
-    fn xdebug_xml_add_child(xml: *mut xdebug_xml_node, child: *mut xdebug_xml_node);
-    fn xdebug_xml_add_text_ex(
-        xml: *mut xdebug_xml_node,
-        text: *mut ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-        free_text: ::core::ffi::c_int,
-        encode: ::core::ffi::c_int,
-    );
-    fn xdebug_xml_add_text(xml: *mut xdebug_xml_node, text: *mut ::core::ffi::c_char);
-    fn xdebug_xml_get_attribute_value(
-        xml: *mut xdebug_xml_node,
-        attribute: *const ::core::ffi::c_char,
-    ) -> *mut xdebug_str;
-    fn xdebug_get_property_info(
-        mangled_property: *mut ::core::ffi::c_char,
-        mangled_len: ::core::ffi::c_int,
-        modifier: *mut *const ::core::ffi::c_char,
-        class_name: *mut *mut ::core::ffi::c_char,
-    ) -> *mut xdebug_str;
-    fn xdebug_objdebug_pp(
-        zval_pp: *mut *mut zval,
-        flags: ::core::ffi::c_int,
-    ) -> *mut HashTable;
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_ce_closure: *mut zend_class_entry;
 }
 pub type size_t = usize;
@@ -638,7 +606,6 @@ unsafe fn add_xml_attribute_or_element(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_var_xml_attach_uninitialized_var(
     mut options: *mut xdebug_var_export_options,
     mut node: *mut xdebug_xml_node,
@@ -1444,7 +1411,6 @@ unsafe fn xdebug_var_xml_attach_property_with_contents(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_var_xml_attach_static_vars(
     mut node: *mut xdebug_xml_node,
     mut options: *mut xdebug_var_export_options,
@@ -1591,7 +1557,6 @@ pub unsafe extern "C" fn xdebug_var_xml_attach_static_vars(
     );
     xdebug_xml_add_child(node, static_container);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_var_export_xml_node(
     mut struc: *mut *mut zval,
     mut name: *mut xdebug_str,
@@ -2052,7 +2017,6 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_zval_value_xml_node_ex(
     mut name: *mut xdebug_str,
     mut val: *mut zval,

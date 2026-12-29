@@ -1,9 +1,13 @@
+use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use crate::ext_xdebug_lib_llist::xdebug_llist_remove;
+use crate::ext_xdebug_lib_llist::xdebug_llist_empty;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    static mut xdebug_globals: zend_xdebug_globals;
     fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn strchr(
         __s: *const ::core::ffi::c_char,
@@ -21,19 +25,7 @@ extern "C" {
     ) -> zend_result;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn xdebug_llist_insert_next(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_remove(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        user: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_llist_empty(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
     static mut sapi_module: sapi_module_struct;
-    static mut xdebug_globals: zend_xdebug_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -408,7 +400,6 @@ unsafe extern "C" fn xdebug_header_handler(
     }
     return SAPI_HEADER_ADD_0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_zend_startup_overload_sapi_headers() {
     if xdebug_orig_header_handler.is_some() {
         return;
@@ -420,12 +411,10 @@ pub unsafe extern "C" fn xdebug_lib_zend_startup_overload_sapi_headers() {
     )
        ;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_zend_shutdown_restore_sapi_headers() {
     sapi_module.header_handler = xdebug_orig_header_handler;
     xdebug_orig_header_handler = None;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

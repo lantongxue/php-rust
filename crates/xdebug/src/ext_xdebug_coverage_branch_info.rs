@@ -1,9 +1,39 @@
+use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_file_ctor;
+use crate::ext_xdebug_coverage_code_coverage::xdebug_code_coverage_start_of_function;
+use crate::ext_xdebug_coverage_code_coverage::xdebug_code_coverage_end_of_function;
+use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_set::xdebug_set_free;
+use crate::ext_xdebug_lib_set::xdebug_set_add;
+use crate::ext_xdebug_lib_set::xdebug_set_remove;
+use crate::ext_xdebug_lib_set::xdebug_set_in_ex;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
+    fn xdebug_hash_extended_find(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *mut *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_hash_add_or_update(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *const ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    static mut xdebug_globals: zend_xdebug_globals;
+    fn xdebug_coverage_function_ctor(
+        function_name: *mut ::core::ffi::c_char,
+    ) -> *mut xdebug_coverage_function;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn realloc(
@@ -20,56 +50,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn xdebug_hash_alloc(
-        slots: ::core::ffi::c_int,
-        dtor: xdebug_hash_dtor_t,
-    ) -> *mut xdebug_hash;
-    fn xdebug_hash_add_or_update(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
-    fn xdebug_set_add(set: *mut xdebug_set, position: ::core::ffi::c_uint);
-    fn xdebug_set_remove(set: *mut xdebug_set, position: ::core::ffi::c_uint);
-    fn xdebug_set_in_ex(
-        set: *mut xdebug_set,
-        position: ::core::ffi::c_uint,
-        noisy: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_set_free(set: *mut xdebug_set);
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_coverage_file_ctor(
-        filename: *mut zend_string,
-    ) -> *mut xdebug_coverage_file;
-    fn xdebug_coverage_function_ctor(
-        function_name: *mut ::core::ffi::c_char,
-    ) -> *mut xdebug_coverage_function;
-    fn xdebug_code_coverage_start_of_function(
-        op_array: *mut zend_op_array,
-        function_name: *mut ::core::ffi::c_char,
-    );
-    fn xdebug_code_coverage_end_of_function(
-        op_array: *mut zend_op_array,
-        file_name: *mut zend_string,
-        function_name: *mut ::core::ffi::c_char,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -637,7 +617,6 @@ unsafe fn xdebug_path_info_make_sure_level_exists(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_info_add_path_for_level(
     mut path_info: *mut xdebug_path_info,
     mut path: *mut xdebug_path,
@@ -647,7 +626,6 @@ pub unsafe extern "C" fn xdebug_path_info_add_path_for_level(
     let ref mut fresh1 = *(*path_info).paths.offset(level as isize);
     *fresh1 = path;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_info_get_path_for_level(
     mut path_info: *mut xdebug_path_info,
     mut level: ::core::ffi::c_uint,
@@ -655,7 +633,6 @@ pub unsafe extern "C" fn xdebug_path_info_get_path_for_level(
     xdebug_path_info_make_sure_level_exists(path_info, level);
     return *(*path_info).paths.offset(level as isize);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_new(
     mut old_path: *mut xdebug_path,
 ) -> *mut xdebug_path {
@@ -672,7 +649,6 @@ pub unsafe extern "C" fn xdebug_path_new(
     }
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_free(mut path: *mut xdebug_path) {
     if !(*path).elements.is_null() {
         free((*path).elements as *mut ::core::ffi::c_void);
@@ -738,7 +714,6 @@ unsafe fn xdebug_branch_find_path(
     }
     xdebug_path_info_add_path(&raw mut (*branch_info).path_info, new_path);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_info_ctor() -> *mut xdebug_path_info {
     let mut tmp: *mut xdebug_path_info = ::core::ptr::null_mut::<xdebug_path_info>();
     tmp = malloc(::core::mem::size_of::<xdebug_path_info>() as size_t)
@@ -749,7 +724,6 @@ pub unsafe extern "C" fn xdebug_path_info_ctor() -> *mut xdebug_path_info {
     (*tmp).path_hash = ::core::ptr::null_mut::<xdebug_hash>();
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_info_dtor(mut path_info: *mut xdebug_path_info) {
     let mut i: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;
@@ -765,7 +739,6 @@ pub unsafe extern "C" fn xdebug_path_info_dtor(mut path_info: *mut xdebug_path_i
     }
     free(path_info as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_create_key_for_path(
     mut path: *mut xdebug_path,
     mut str: *mut xdebug_str,
@@ -834,7 +807,6 @@ pub unsafe extern "C" fn xdebug_branch_find_paths(
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_branch_info_mark_reached(
     mut filename: *mut zend_string,
     mut function_name: *mut ::core::ffi::c_char,
@@ -1017,7 +989,6 @@ pub unsafe extern "C" fn xdebug_branch_info_mark_reached(
             as ::core::ffi::c_int;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_branch_info_mark_end_of_function_reached(
     mut filename: *mut zend_string,
     mut function_name: *mut ::core::ffi::c_char,

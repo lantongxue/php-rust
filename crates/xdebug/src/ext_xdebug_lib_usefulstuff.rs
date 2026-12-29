@@ -1,9 +1,25 @@
+use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
+use crate::ext_xdebug_lib_arg::xdebug_join;
+use crate::ext_xdebug_lib_arg::xdebug_explode;
+use crate::ext_xdebug_lib_compat::xdebug_get_pid;
+use crate::ext_xdebug_lib_crc32::xdebug_crc32;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_str_add_str;
+use crate::ext_xdebug_lib_str::xdebug_str_addc;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_str::xdebug_str_create_from_char;
+use crate::ext_xdebug_lib_str::xdebug_str_copy;
+use crate::ext_xdebug_lib_timing::xdebug_get_nanotime;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn xdebug_str_free(s: *mut xdebug_str);
+    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
+    static mut xdebug_globals: zend_xdebug_globals;
     fn __errno_location() -> *mut ::core::ffi::c_int;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -60,45 +76,12 @@ extern "C" {
         len: size_t,
     ) -> *mut zval;
     static mut core_globals: _php_core_globals;
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_add_str(xs: *mut xdebug_str, str: *const xdebug_str);
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_str_addc(xs: *mut xdebug_str, letter: ::core::ffi::c_char);
-    fn xdebug_str_create_from_char(c: *mut ::core::ffi::c_char) -> *mut xdebug_str;
-    fn xdebug_str_copy(orig: *mut xdebug_str) -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
     fn virtual_file_ex(
         state: *mut cwd_state,
         path: *const ::core::ffi::c_char,
         verify_path: verify_path_func,
         use_realpath: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn xdebug_get_pid() -> zend_ulong;
-    fn xdebug_crc32(
-        string: *const ::core::ffi::c_char,
-        str_len: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
-    fn xdebug_get_nanotime() -> uint64_t;
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_arg_ctor() -> *mut xdebug_arg;
-    fn xdebug_arg_dtor(arg: *mut xdebug_arg);
-    fn xdebug_join(
-        delim: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        begin: ::core::ffi::c_int,
-        end: ::core::ffi::c_int,
-    ) -> *mut xdebug_str;
-    fn xdebug_explode(
-        delim: *const ::core::ffi::c_char,
-        str: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        limit: ::core::ffi::c_int,
-    );
     fn php_combined_lcg() -> ::core::ffi::c_double;
 }
 pub type size_t = usize;
@@ -406,7 +389,6 @@ use php_zend_helpers::tolower;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const NANOS_IN_MICROSEC: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_is_printable(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -426,7 +408,6 @@ pub unsafe extern "C" fn xdebug_is_printable(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_strrstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
@@ -622,7 +603,6 @@ pub unsafe extern "C" fn xdebug_raw_url_encode(
     }
     return str as *mut ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_from_url(
     mut fileurl: *mut zend_string,
 ) -> *mut ::core::ffi::c_char {
@@ -756,7 +736,6 @@ unsafe fn xdebug_path_to_url(
     free(encoded_fileurl as *mut ::core::ffi::c_void);
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_zstr_path_to_url(
     mut string: *mut zend_string,
 ) -> *mut ::core::ffi::c_char {
@@ -765,7 +744,6 @@ pub unsafe extern "C" fn xdebug_zstr_path_to_url(
         (*string).len,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_xdebug_str_path_to_url(
     mut string: *mut xdebug_str,
 ) -> *mut ::core::ffi::c_char {
@@ -833,7 +811,6 @@ unsafe fn xdebug_open_file_with_random_ext(
     }
     return fh;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_fopen(
     mut fname: *mut ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -966,7 +943,6 @@ pub unsafe extern "C" fn xdebug_fopen(
     free(tmp_fname as *mut ::core::ffi::c_void);
     return fh;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_format_output_filename(
     mut filename: *mut *mut ::core::ffi::c_char,
     mut format: *mut ::core::ffi::c_char,
@@ -1240,7 +1216,6 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
     *filename = fname.d;
     return fname.l as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_format_file_link(
     mut filename: *mut *mut ::core::ffi::c_char,
     mut error_filename: *const ::core::ffi::c_char,
@@ -1292,7 +1267,6 @@ pub unsafe extern "C" fn xdebug_format_file_link(
     *filename = fname.d;
     return fname.l as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_format_filename(
     mut formatted_name: *mut *mut ::core::ffi::c_char,
     mut default_fmt: *const ::core::ffi::c_char,

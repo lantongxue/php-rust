@@ -1,4 +1,11 @@
+use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_addc;
+use crate::ext_xdebug_lib_str::xdebug_str_create;
+use crate::ext_xdebug_lib_var::xdebug_xmlize;
 extern "C" {
+    fn xdebug_str_free(s: *mut xdebug_str);
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strcmp(
@@ -11,30 +18,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addc(xs: *mut xdebug_str, letter: ::core::ffi::c_char);
-    fn xdebug_str_create(c: *const ::core::ffi::c_char, len: size_t) -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_base64_encode(
-        data: *mut ::core::ffi::c_uchar,
-        data_len: size_t,
-        new_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_uchar;
-    fn xdebug_xmlize(
-        s_string: *mut ::core::ffi::c_char,
-        len: size_t,
-        newlen: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
@@ -111,7 +94,6 @@ unsafe fn xdebug_xml_return_text_node(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_xml_return_node(
     mut node: *mut xdebug_xml_node,
     mut output: *mut xdebug_str,
@@ -178,7 +160,6 @@ pub unsafe extern "C" fn xdebug_xml_node_init_ex(
     (*xml).free_tag = free_tag;
     return xml;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_xml_add_attribute_exl(
     mut xml: *mut xdebug_xml_node,
     mut attribute: *const ::core::ffi::c_char,
@@ -208,7 +189,6 @@ pub unsafe extern "C" fn xdebug_xml_add_attribute_exl(
     }
     *ptr = attr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_xml_get_attribute_value(
     mut xml: *mut xdebug_xml_node,
     mut attribute: *const ::core::ffi::c_char,
@@ -242,7 +222,6 @@ unsafe fn xdebug_xml_text_node_dtor(mut node: *mut xdebug_xml_text_node) {
     }
     free(node as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_xml_add_text(
     mut xml: *mut xdebug_xml_node,
     mut text: *mut ::core::ffi::c_char,
