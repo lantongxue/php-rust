@@ -6121,9 +6121,7 @@ unsafe extern "C" fn exif_iif_add_value(
                                 ) as ::core::ffi::c_int;
                             }
                             TAG_FMT_SINGLE => {
-                                (*info_value).f = php_ifd_get_float(
-                                    vptr as *mut ::core::ffi::c_char,
-                                );
+                                (*info_value).f = php_ifd_get_float(vptr as *mut ::core::ffi::c_char);
                             }
                             TAG_FMT_DOUBLE => {
                                 (*info_value).d = php_ifd_get_double(

@@ -60531,7 +60531,7 @@ extern "C" {
 // GC_ADDREF(p) (zend_types.h:742, zend_gc_addref
 // :1382-1385): ++refcount at offset 0 (ZEND_RC_MOD_CHECK
 // is a no-op without ZEND_RC_DEBUG).
-unsafe fn gc_addref_ptr(p: *mut c_void) {
+unsafe fn gc_addref_ptr(mut p: *mut c_void) {
     *(p as *mut u32) += 1;
 }
 
@@ -60548,8 +60548,8 @@ fn zval_set_double(z: &mut zval, d: f64) {
     (*z).value.dval = d;
     (*z).u1.type_info = IS_DOUBLE as u32;
 }
-unsafe fn zval_set_obj(z: *mut zval, o: *mut c_void) {
-    (*z).value.ptr = o;
+fn zval_set_obj(z: &mut zval, o: &mut c_void) {
+    (*z).value.ptr = (o as *mut c_void);
     (*z).u1.type_info = IS_OBJECT_EX;
 }
 
@@ -60724,7 +60724,7 @@ pub unsafe extern "C" fn zend_jit_trace_exit(
             .value
             .ptr;
             gc_addref_ptr(obj); // GC_ADDREF(obj)
-            zval_set_obj(ex_var_num_ptr(execute_data, i), obj);
+            zval_set_obj(&mut *(ex_var_num_ptr(execute_data, i)), &mut *(obj));
         } else if stack_flags(stack, i) == ZREG_ZVAL_ADDREF {
             z_try_addref_p(ex_var_num_ptr(execute_data, i));
         } else if stack_flags(stack, i) == ZREG_ZVAL_COPY {

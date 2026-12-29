@@ -169,8 +169,8 @@ unsafe fn intl_is_normalized(
     unorm2_isNormalized(norm, uinput, uinput_len, err) != 0
 }
 
-unsafe fn retval_str(return_value: *mut zval, s: *mut zend_string) {
-    (*return_value).value.str_0 = s;
+fn retval_str(return_value: &mut zval, s: &mut zend_string) {
+    (*return_value).value.str_0 = (s as *mut zend_string);
     (*return_value).u1 = IS_STRING_EX;
 }
 fn retval_bool(return_value: &mut zval, b: bool) {
@@ -319,7 +319,7 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
         retval_bool(&mut *(return_value), false);
         return;
     }
-    retval_str(return_value, u8str);
+    retval_str(&mut *(return_value), &mut *(u8str));
 }
 
 /// PHP_FUNCTION(normalizer_is_normalized)
@@ -517,5 +517,5 @@ pub unsafe extern "C" fn zif_normalizer_get_raw_decomposition(
         decomposition_length,
         &raw mut status,
     );
-    retval_str(return_value, s);
+    retval_str(&mut *(return_value), &mut *(s));
 }

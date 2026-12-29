@@ -1675,7 +1675,7 @@ pub(crate) unsafe fn vmh_ht_is_packed(ht: *const HashTable) -> bool {
 }
 // Z_INDIRECT_P(zv) / Z_REFVAL_P(zv)
 // (zend_reference.val@8, module-measured).
-unsafe fn vmh_z_indirect_p(zv: *const zval) -> *mut zval {
+unsafe fn vmh_z_indirect_p(mut zv: *const zval) -> *mut zval {
     (*zv).value.zv
 }
 unsafe fn vmh_z_refval_p(zv: *const zval) -> *mut zval {

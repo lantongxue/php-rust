@@ -278,7 +278,7 @@ unsafe fn helpa_eg_exception() -> bool {
 }
 
 /// EX(opline) read.
-unsafe fn helpa_ex_opline(execute_data: *mut zend_execute_data) -> *const zend_op {
+unsafe fn helpa_ex_opline(mut execute_data: *mut zend_execute_data) -> *const zend_op {
     helpa_ex_read_ptr(execute_data, EX_OPLINE_OFFSET) as *const zend_op
 }
 
@@ -338,7 +338,7 @@ unsafe fn helpa_gc_addref(p: *mut c_void) -> u32 {
     *refcount
 }
 use crate::ext_opcache_jit_zend_jit_vm_helpers::gc_delref as helpa_gc_delref;
-unsafe fn helpa_gc_refcount(p: *const c_void) -> u32 {
+unsafe fn helpa_gc_refcount(mut p: *const c_void) -> u32 {
     *(p as *const u32)
 }
 
@@ -1444,7 +1444,7 @@ unsafe fn helpb_z_refval_p(zv: *mut zval) -> *mut zval {
 }
 
 /// Z_STR_P(zv) (zend_types.h:1040).
-unsafe fn helpb_z_str_p(zv: *mut zval) -> *mut zend_string {
+unsafe fn helpb_z_str_p(mut zv: *mut zval) -> *mut zend_string {
     (*zv).value.ptr as *mut zend_string
 }
 
@@ -1488,7 +1488,7 @@ unsafe fn helpb_gc_try_addref(p: *mut c_void) {
 
 /// GC_REFCOUNT(p) = zend_gc_refcount
 /// (zend_types.h:1373-1375).
-unsafe fn helpb_gc_refcount(p: *const c_void) -> u32 {
+unsafe fn helpb_gc_refcount(mut p: *const c_void) -> u32 {
     *(p as *const u32)
 }
 
@@ -1661,8 +1661,8 @@ unsafe fn helpb_undef_or_null_result(
 }
 
 unsafe fn helpb_undef_result_if_exception(
-    execute_data: *mut zend_execute_data,
-    opline: *const zend_op,
+    mut execute_data: *mut zend_execute_data,
+    mut opline: *const zend_op,
 ) {
     if (*opline).result_type & (IS_VAR | IS_TMP_VAR) != 0 {
         helpb_zval_set_type_info(
@@ -2586,7 +2586,7 @@ unsafe fn helpc_eg_uninitialized_zval() -> *mut zval {
 }
 
 /// GC_REFCOUNT(p): refcount@0 of the GC header.
-unsafe fn helpc_gc_refcount(p: *const c_void) -> u32 {
+unsafe fn helpc_gc_refcount(mut p: *const c_void) -> u32 {
     *(p as *const u32)
 }
 
@@ -3906,7 +3906,7 @@ unsafe fn help603a_gc_delref(p: *mut c_void) -> u32 {
     *refcount = (*refcount).wrapping_sub(1);
     *refcount
 }
-unsafe fn help603a_gc_refcount(p: *const c_void) -> u32 {
+unsafe fn help603a_gc_refcount(mut p: *const c_void) -> u32 {
     *(p as *const u32)
 }
 
@@ -5658,7 +5658,7 @@ unsafe fn help603b_rt_constant(opline: *const zend_op) -> *mut zval {
 /// Z_REF_P(zv) / Z_REFVAL_P(zv) (zend_types.h:
 /// 1076-1077): the value word, and &ref->val
 /// (zend_reference.val@8).
-unsafe fn help603b_z_ref_p(zv: *const zval) -> *mut zend_reference {
+unsafe fn help603b_z_ref_p(mut zv: *const zval) -> *mut zend_reference {
     (*zv).value.ptr as *mut zend_reference
 }
 unsafe fn help603b_z_refval_p(zv: *const zval) -> *mut zval {
@@ -5677,7 +5677,7 @@ unsafe fn help603b_ref_sources(ref_: *mut zend_reference) -> *mut usize {
 }
 
 /// Z_STR_P(zv) (zend_types.h:1040).
-unsafe fn help603b_z_str_p(zv: *const zval) -> *mut zend_string {
+unsafe fn help603b_z_str_p(mut zv: *const zval) -> *mut zend_string {
     (*zv).value.ptr as *mut zend_string
 }
 
@@ -5715,7 +5715,7 @@ unsafe fn help603b_zval_long(z: *mut zval, l: zend_long) {
 
 use self::helpa_gc_addref as help603b_gc_addref;
 use self::helpa_gc_delref as help603b_gc_delref;
-unsafe fn help603b_gc_refcount(p: *const c_void) -> u32 {
+unsafe fn help603b_gc_refcount(mut p: *const c_void) -> u32 {
     *(p as *const u32)
 }
 

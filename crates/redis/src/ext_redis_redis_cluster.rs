@@ -2076,12 +2076,12 @@ unsafe extern "C" fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool 
     return (*(*c).flags).mode as ::core::ffi::c_int != MULTI;
 }
 #[inline(always)]
-unsafe fn cluster_multi_init(
-    mut mc: *mut clusterMultiCmd,
-    mut kw: *const ::core::ffi::c_char,
+fn cluster_multi_init(
+    mc: &mut clusterMultiCmd,
+    kw: &::core::ffi::c_char,
     mut kw_len: ::core::ffi::c_int,
 ) {
-    (*mc).kw = kw;
+    (*mc).kw = (kw as *const ::core::ffi::c_char);
     (*mc).kw_len = kw_len;
 }
 #[inline(always)]
@@ -3817,7 +3817,7 @@ unsafe fn cluster_mkey_cmd(
     (*c).readonly = (kw_len == 4 as ::core::ffi::c_int
         && php_zend_type_core::value_is_nonzero(cluster_is_atomic(c) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_short;
-    cluster_multi_init(&raw mut mc, kw, kw_len);
+    cluster_multi_init(&mut mc, &*(kw), kw_len);
     zend_hash_internal_pointer_reset_ex(ht_arr, &raw mut ptr);
     key = get_key_ht(c, ht_arr, &raw mut ptr, &raw mut slot);
     if php_zend_type_core::ptr_is_absent(key.is_null()) {
@@ -4066,7 +4066,7 @@ unsafe fn cluster_mset_cmd(
         return -(1 as ::core::ffi::c_int);
     }
     (*c).readonly = 0 as ::core::ffi::c_short;
-    cluster_multi_init(&raw mut mc, kw, kw_len);
+    cluster_multi_init(&mut mc, &*(kw), kw_len);
     zend_hash_internal_pointer_reset_ex(ht_arr, &raw mut ptr);
     if get_key_val_ht(c, ht_arr, &raw mut ptr, &raw mut kv) == -(1 as ::core::ffi::c_int)
     {

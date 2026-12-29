@@ -7492,9 +7492,9 @@ unsafe fn zend_do_traits_property_binding(
     }
 }
 pub const MAX_ABSTRACT_INFO_CNT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe fn zend_verify_abstract_class_function(
-    mut fn_0: *const zend_function,
-    mut ai: *mut zend_abstract_info,
+fn zend_verify_abstract_class_function(
+    fn_0: &zend_function,
+    ai: &mut zend_abstract_info,
 ) {
     if (*ai).cnt < MAX_ABSTRACT_INFO_CNT {
         (*ai).afn[(*ai).cnt as usize] = fn_0;
@@ -7538,7 +7538,7 @@ pub unsafe extern "C" fn zend_verify_abstract_class(mut ce: *mut zend_class_entr
                 if !is_explicit_abstract
                     || crate::zend_type_core::flags_any_set((*func).common.fn_flags, ZEND_ACC_PRIVATE as uint32_t)
                 {
-                    zend_verify_abstract_class_function(func, &raw mut ai);
+                    zend_verify_abstract_class_function(&*(func), &mut ai);
                 }
             }
         }
@@ -7567,7 +7567,7 @@ pub unsafe extern "C" fn zend_verify_abstract_class(mut ce: *mut zend_class_entr
                         if crate::zend_type_core::ptr_is_present(fn_0.is_null())
                             && crate::zend_type_core::flags_any_set((*fn_0).common.fn_flags, ZEND_ACC_ABSTRACT as uint32_t)
                         {
-                            zend_verify_abstract_class_function(fn_0, &raw mut ai);
+                            zend_verify_abstract_class_function(&*(fn_0), &mut ai);
                         }
                         i = i.wrapping_add(1);
                     }
