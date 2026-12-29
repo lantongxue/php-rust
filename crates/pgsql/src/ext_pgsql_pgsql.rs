@@ -6121,6 +6121,14 @@ pub unsafe extern "C" fn zif_pg_last_notice(
         return;
     }
     notices = (*link).notices;
+    if !crate::pgsql_core::notice_option_valid(option) {
+        zend_argument_value_error(
+            2 as uint32_t,
+            b"must be one of PGSQL_NOTICE_LAST, PGSQL_NOTICE_ALL, or PGSQL_NOTICE_CLEAR\0"
+                as *const u8 as *const ::core::ffi::c_char,
+        );
+        return;
+    }
     match option {
         1 => {
             if php_zend_type_core::ptr_is_present(notices.is_null()) {
@@ -7776,7 +7784,7 @@ unsafe fn php_pgsql_fetch_hash(
         );
         return;
     }
-    if php_zend_type_core::flags_are_clear(result_type, PGSQL_BOTH as zend_long) {
+    if !crate::pgsql_core::fetch_type_valid(result_type) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be one of PGSQL_ASSOC, PGSQL_NUM, or PGSQL_BOTH\0" as *const u8
@@ -8087,7 +8095,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all(
         }
         return;
     }
-    if php_zend_type_core::flags_are_clear(result_type, PGSQL_BOTH as zend_long) {
+    if !crate::pgsql_core::fetch_type_valid(result_type) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be one of PGSQL_ASSOC, PGSQL_NUM, or PGSQL_BOTH\0" as *const u8
@@ -9383,9 +9391,7 @@ pub unsafe extern "C" fn zif_pg_trace(
     (*stream).set___exposed(1 as uint16_t as uint16_t);
     PQtrace(pgsql, fp);
     if php_zend_type_core::value_is_positive(trace_mode) {
-        if trace_mode & (PQTRACE_SUPPRESS_TIMESTAMPS | PQTRACE_REGRESS_MODE) as zend_long
-            == 0
-        {
+        if !crate::pgsql_core::trace_mode_valid(trace_mode) {
             zend_argument_value_error(
                 4 as uint32_t,
                 b"must be PGSQL_TRACE_SUPPRESS_TIMESTAMPS and/or PGSQL_TRACE_REGRESS_MODE\0"
@@ -10016,44 +10022,23 @@ pub unsafe extern "C" fn zif_pg_lo_open(
         return;
     }
     pgsql = (*link).conn;
-    if zend_string_equals_cstr(
-        mode,
-        b"r\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    ) {
-        pgsql_mode |= INV_READ;
-    } else if zend_string_equals_cstr(
-        mode,
-        b"w\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    ) {
-        pgsql_mode |= INV_WRITE;
-        create = true_0 != 0;
-    } else if zend_string_equals_cstr(
-        mode,
-        b"r+\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    ) {
-        pgsql_mode |= INV_READ;
-        pgsql_mode |= INV_WRITE;
-    } else if zend_string_equals_cstr(
-        mode,
-        b"w+\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    ) {
-        pgsql_mode |= INV_READ;
-        pgsql_mode |= INV_WRITE;
-        create = true_0 != 0;
-    } else {
-        zend_value_error(
-            b"Mode must be one of 'r', 'r+', 'w', or 'w+'\0" as *const u8
-                as *const ::core::ffi::c_char,
-        );
-        return;
+    match crate::pgsql_core::lo_mode(::core::slice::from_raw_parts(
+        &raw const (*mode).val as *const u8,
+        (*mode).len,
+    )) {
+        Some((bits, create_flag)) => {
+            pgsql_mode |= bits;
+            if create_flag {
+                create = true_0 != 0;
+            }
+        }
+        None => {
+            zend_value_error(
+                b"Mode must be one of 'r', 'r+', 'w', or 'w+'\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            return;
+        }
     }
     pgsql_lofd = lo_open(pgsql, oid, pgsql_mode);
     if pgsql_lofd == -(1 as ::core::ffi::c_int) {
@@ -16812,7 +16797,7 @@ pub unsafe extern "C" fn zif_pg_get_notify(
         return;
     }
     pgsql = (*link).conn;
-    if php_zend_type_core::flags_are_clear(result_type, PGSQL_BOTH as zend_long) {
+    if !crate::pgsql_core::fetch_type_valid(result_type) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be one of PGSQL_ASSOC, PGSQL_NUM, or PGSQL_BOTH\0" as *const u8
@@ -22594,7 +22579,7 @@ pub unsafe extern "C" fn zif_pg_select(
         );
         return;
     }
-    if php_zend_type_core::flags_are_clear(result_type, PGSQL_BOTH as zend_long) {
+    if !crate::pgsql_core::fetch_type_valid(result_type) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be one of PGSQL_ASSOC, PGSQL_NUM, or PGSQL_BOTH\0" as *const u8
