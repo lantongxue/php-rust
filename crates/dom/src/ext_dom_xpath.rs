@@ -71,17 +71,11 @@ extern "C" {
     ) -> php_dom_in_scope_ns;
     static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn memchr(
         __s: *const ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -100,14 +94,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn zend_fcall_info_init(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        callable_name: *mut *mut zend_string,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(
         error_code: ::core::ffi::c_int,
@@ -121,92 +107,11 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn zend_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_malloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _emalloc_24() -> *mut ::core::ffi::c_void;
-    fn _emalloc_56() -> *mut ::core::ffi::c_void;
-    fn _emalloc_64() -> *mut ::core::ffi::c_void;
-    fn _emalloc_80() -> *mut ::core::ffi::c_void;
-    fn _emalloc_96() -> *mut ::core::ffi::c_void;
-    fn _emalloc_112() -> *mut ::core::ffi::c_void;
-    fn _emalloc_128() -> *mut ::core::ffi::c_void;
-    fn _emalloc_160() -> *mut ::core::ffi::c_void;
-    fn _emalloc_192() -> *mut ::core::ffi::c_void;
-    fn _emalloc_224() -> *mut ::core::ffi::c_void;
-    fn _emalloc_256() -> *mut ::core::ffi::c_void;
-    fn _emalloc_320() -> *mut ::core::ffi::c_void;
-    fn _emalloc_384() -> *mut ::core::ffi::c_void;
-    fn _emalloc_448() -> *mut ::core::ffi::c_void;
-    fn _emalloc_512() -> *mut ::core::ffi::c_void;
-    fn _emalloc_640() -> *mut ::core::ffi::c_void;
-    fn _emalloc_768() -> *mut ::core::ffi::c_void;
-    fn _emalloc_896() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1024() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1280() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1536() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1792() -> *mut ::core::ffi::c_void;
-    fn _emalloc_2048() -> *mut ::core::ffi::c_void;
-    fn _emalloc_2560() -> *mut ::core::ffi::c_void;
-    fn _emalloc_3072() -> *mut ::core::ffi::c_void;
-    fn _emalloc_40() -> *mut ::core::ffi::c_void;
-    fn _emalloc_48() -> *mut ::core::ffi::c_void;
-    fn _emalloc_8() -> *mut ::core::ffi::c_void;
-    fn _emalloc_16() -> *mut ::core::ffi::c_void;
-    fn _emalloc_32() -> *mut ::core::ffi::c_void;
-    fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
     fn zend_hash_real_finit_packed(ht: *mut HashTable, fallible: bool) -> zend_result;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_is_true(op: *const zval) -> bool;
     static mut executor_globals: zend_executor_globals;
@@ -239,8 +144,6 @@ extern "C" {
         ns_uri: *const xmlChar,
         f: xmlXPathFunction,
     ) -> ::core::ffi::c_int;
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     static mut dom_node_class_entry: *mut zend_class_entry;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }

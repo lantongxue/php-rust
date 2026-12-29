@@ -133,11 +133,6 @@ extern "C" {
     fn fpm_request_end();
     fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut fpm_globals: fpm_globals_s;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn memcpy(
@@ -295,13 +290,6 @@ extern "C" {
         __buf: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> ssize_t;
-    fn zend_sort(
-        base: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        siz: size_t,
-        cmp: compare_func_t,
-        swp: swap_func_t,
-    );
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,
@@ -310,27 +298,10 @@ extern "C" {
     );
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_str_update(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn zend_hash_copy(
         target: *mut HashTable,
         source: *const HashTable,
         pCopyConstructor: copy_ctor_func_t,
-    );
-    fn zend_hash_sort_ex(
-        ht: *mut HashTable,
-        sort_func: sort_func_t,
-        compare_func: bucket_compare_func_t,
-        renumber: bool,
     );
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;

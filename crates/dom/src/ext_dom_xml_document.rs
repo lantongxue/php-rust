@@ -30,12 +30,6 @@ extern "C" {
         require_well_formed: bool,
         private_data: *mut php_dom_private_data,
     ) -> ::core::ffi::c_int;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strncmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -46,11 +40,6 @@ extern "C" {
         __needle: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,
@@ -61,60 +50,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _emalloc_80() -> *mut ::core::ffi::c_void;
-    fn _emalloc_3072() -> *mut ::core::ffi::c_void;
-    fn _emalloc_640() -> *mut ::core::ffi::c_void;
-    fn _emalloc_768() -> *mut ::core::ffi::c_void;
-    fn _emalloc_896() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1024() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1280() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1536() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1792() -> *mut ::core::ffi::c_void;
-    fn _emalloc_2048() -> *mut ::core::ffi::c_void;
-    fn _emalloc_2560() -> *mut ::core::ffi::c_void;
-    fn _emalloc_8() -> *mut ::core::ffi::c_void;
-    fn _emalloc_16() -> *mut ::core::ffi::c_void;
-    fn _emalloc_24() -> *mut ::core::ffi::c_void;
-    fn _emalloc_32() -> *mut ::core::ffi::c_void;
-    fn _emalloc_40() -> *mut ::core::ffi::c_void;
-    fn _emalloc_384() -> *mut ::core::ffi::c_void;
-    fn _emalloc_48() -> *mut ::core::ffi::c_void;
-    fn _emalloc_56() -> *mut ::core::ffi::c_void;
-    fn _emalloc_64() -> *mut ::core::ffi::c_void;
-    fn _emalloc_448() -> *mut ::core::ffi::c_void;
-    fn _emalloc_96() -> *mut ::core::ffi::c_void;
-    fn _emalloc_112() -> *mut ::core::ffi::c_void;
-    fn _emalloc_128() -> *mut ::core::ffi::c_void;
-    fn _emalloc_160() -> *mut ::core::ffi::c_void;
-    fn _emalloc_192() -> *mut ::core::ffi::c_void;
-    fn _emalloc_224() -> *mut ::core::ffi::c_void;
-    fn _emalloc_256() -> *mut ::core::ffi::c_void;
-    fn _emalloc_320() -> *mut ::core::ffi::c_void;
-    fn _emalloc_512() -> *mut ::core::ffi::c_void;
-    fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
@@ -138,8 +73,6 @@ extern "C" {
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,

@@ -89,7 +89,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -168,17 +167,9 @@ extern "C" {
     fn _emalloc_160() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn zend_memnstr_ex(
-        haystack: *const ::core::ffi::c_char,
-        needle: *const ::core::ffi::c_char,
-        needle_len: size_t,
-        end: *const ::core::ffi::c_char,
-    ) -> *const ::core::ffi::c_char;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn __ctype_tolower_loc() -> *mut *const __int32_t;
     fn __ctype_toupper_loc() -> *mut *const __int32_t;

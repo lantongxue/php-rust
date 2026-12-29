@@ -83,8 +83,6 @@ extern "C" {
     fn ubrk_next(bi: *mut UBreakIterator) -> i32;
     #[link_name = "ubrk_previous_74"]
     fn ubrk_previous(bi: *mut UBreakIterator) -> i32;
-    #[link_name = "ubrk_first_74"]
-    fn ubrk_first(bi: *mut UBreakIterator) -> i32;
     #[link_name = "ubrk_last_74"]
     fn ubrk_last(bi: *mut UBreakIterator) -> i32;
     #[link_name = "ubrk_following_74"]

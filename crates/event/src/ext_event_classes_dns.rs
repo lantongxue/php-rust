@@ -30,20 +30,12 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
-    fn zend_objects_store_del(object: *mut zend_object);
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn event_base_free(_: *mut event_base);
     fn evdns_base_new(
         event_base: *mut event_base,
         initialize_nameservers: ::core::ffi::c_int,

@@ -24,17 +24,6 @@ extern "C" {
         orig_context: *const ::core::ffi::c_void,
         dest_context: *mut ::core::ffi::c_void,
     ) -> zend_result;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

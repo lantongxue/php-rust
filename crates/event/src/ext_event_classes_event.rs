@@ -7,7 +7,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type event = php_zend_layout::Event;
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,
@@ -37,13 +36,10 @@ extern "C" {
         error: *mut *mut ::core::ffi::c_char,
     ) -> zend_result;
     fn zend_wrong_parameters_none_error();
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn convert_to_long(op: *mut zval);
-    fn zend_objects_store_del(object: *mut zend_object);
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -51,7 +47,6 @@ extern "C" {
         ...
     );
     fn event_get_supported_methods() -> *mut *const ::core::ffi::c_char;
-    fn event_base_free(_: *mut event_base);
     fn event_new(
         _: *mut event_base,
         _: ::core::ffi::c_int,

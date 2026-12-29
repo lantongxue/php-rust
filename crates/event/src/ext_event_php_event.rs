@@ -314,8 +314,6 @@ extern "C" {
     fn _efree_768(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn _zend_hash_init(
         ht: *mut HashTable,
@@ -334,12 +332,9 @@ extern "C" {
         key: *mut zend_string,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn convert_to_boolean(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
-    fn zend_objects_store_del(object: *mut zend_object);
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     fn zend_object_std_dtor(object: *mut zend_object);

@@ -10,12 +10,6 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_gc(
@@ -29,7 +23,6 @@ extern "C" {
         ...
     );
     fn zend_type_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
     fn zend_is_callable_ex(
         callable: *mut zval,
         object: *mut zend_object,
@@ -42,15 +35,6 @@ extern "C" {
         fci: *mut zend_fcall_info,
         fci_cache: *mut zend_fcall_info_cache,
     ) -> zend_result;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
     fn zend_argument_type_error(
         arg_num: uint32_t,
         format: *const ::core::ffi::c_char,
@@ -132,8 +116,6 @@ extern "C" {
     fn _efree_80(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static zend_empty_array: HashTable;
     fn _zend_hash_init(
         ht: *mut HashTable,
@@ -148,16 +130,10 @@ extern "C" {
         key: *mut zend_string,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_add_new(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_next_index_insert_new(
         ht: *mut HashTable,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,
@@ -166,17 +142,9 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
-    fn zend_get_gc_buffer_grow(gc_buffer: *mut zend_get_gc_buffer);
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_objects_store_del(object: *mut zend_object);
     fn xmlValidateNCName(
         value: *const xmlChar,
         space: ::core::ffi::c_int,

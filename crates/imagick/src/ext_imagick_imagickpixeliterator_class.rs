@@ -25,7 +25,6 @@ extern "C" {
     ) -> zend_result;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn zend_wrong_parameters_none_error();
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn PixelSetIteratorRow(_: *mut PixelIterator, _: ssize_t) -> MagickBooleanType;

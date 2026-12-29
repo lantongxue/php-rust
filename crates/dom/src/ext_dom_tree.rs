@@ -40,10 +40,6 @@ extern "C" {
         ...
     );
     fn gc_possible_root(ref_0: *mut zend_refcounted);
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
     fn xmlNewDocTextLen(
         doc: xmlDocPtr,
         content: *const xmlChar,

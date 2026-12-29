@@ -1,9 +1,6 @@
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

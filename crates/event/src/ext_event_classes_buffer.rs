@@ -55,9 +55,6 @@ extern "C" {
     fn _emalloc_64() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn _convert_to_string(op: *mut zval);
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
