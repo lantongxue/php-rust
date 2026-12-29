@@ -12,6 +12,23 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV2;
 extern "C" {
+    fn lxb_dom_element_attr_is_exist(
+        element: *mut lxb_dom_element_t,
+        qualified_name: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_dom_attr_t;
+    static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256];
+    fn lexbor_str_destroy(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        destroy_obj: bool,
+    ) -> *mut lexbor_str_t;
+    fn lexbor_str_data_cmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
+    fn lexbor_array_push(
+        array: *mut lexbor_array_t,
+        value: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
     fn lxb_html_tree_stop_parsing(tree: *mut lxb_html_tree_t) -> lxb_status_t;
     fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
     fn lxb_html_tree_parse_error(
@@ -193,23 +210,6 @@ extern "C" {
     fn lxb_html_option_maybe_clone_to_selectedcontent(
         option: *mut lxb_html_option_element_t,
     ) -> lxb_dom_exception_code_t;
-    fn lexbor_array_push(
-        array: *mut lexbor_array_t,
-        value: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    fn lexbor_str_data_cmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
-    fn lxb_dom_element_attr_is_exist(
-        element: *mut lxb_dom_element_t,
-        qualified_name: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_dom_attr_t;
-    static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

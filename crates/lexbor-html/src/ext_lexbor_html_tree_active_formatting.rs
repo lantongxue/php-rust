@@ -12,6 +12,15 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
+    fn lxb_dom_element_compare(
+        first: *mut lxb_dom_element_t,
+        second: *mut lxb_dom_element_t,
+    ) -> bool;
+    fn lexbor_array_push(
+        array: *mut lexbor_array_t,
+        value: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lexbor_array_delete(array: *mut lexbor_array_t, begin: size_t, length: size_t);
     fn lxb_html_tree_open_elements_find_by_node_reverse(
         tree: *mut lxb_html_tree_t,
         node: *mut lxb_dom_node_t,
@@ -28,15 +37,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_push(
-        array: *mut lexbor_array_t,
-        value: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_array_delete(array: *mut lexbor_array_t, begin: size_t, length: size_t);
-    fn lxb_dom_element_compare(
-        first: *mut lxb_dom_element_t,
-        second: *mut lxb_dom_element_t,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

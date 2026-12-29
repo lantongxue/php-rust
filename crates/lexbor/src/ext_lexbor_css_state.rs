@@ -7,6 +7,10 @@
     unused_mut
 )]
 extern "C" {
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_token_consume(tkz: *mut lxb_css_syntax_tokenizer_t);
     fn lxb_css_syntax_parser_token(
         parser: *mut lxb_css_parser_t,
@@ -55,10 +59,6 @@ extern "C" {
         length: size_t,
         out_entry: *mut *const lxb_css_entry_at_rule_data_t,
     ) -> *mut lxb_css_rule_at_t;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

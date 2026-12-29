@@ -6,33 +6,17 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_init;
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_clean;
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_create;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_clean;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_copy_cb;
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_create() -> *mut lexbor_dobject_t;
-    fn lexbor_dobject_init(
-        dobject: *mut lexbor_dobject_t,
-        chunk_size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_dobject_clean(dobject: *mut lexbor_dobject_t);
-    fn lexbor_dobject_destroy(
-        dobject: *mut lexbor_dobject_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_dobject_t;
-    fn lexbor_mraw_create() -> *mut lexbor_mraw_t;
     fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_mraw_clean(mraw: *mut lexbor_mraw_t);
-    fn lexbor_mraw_destroy(
-        mraw: *mut lexbor_mraw_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_mraw_t;
     fn lexbor_str_init(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
@@ -44,16 +28,14 @@ extern "C" {
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_serialize_length_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_serialize_copy_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn memcpy(
+        __dest: *mut ::core::ffi::c_void,
+        __src: *const ::core::ffi::c_void,
+        __n: size_t,
+    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -10,6 +10,8 @@ use crate::ext_lexbor_css_css::lxb_css_memory_create;
 use crate::ext_lexbor_css_css::lxb_css_memory_init;
 use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
 extern "C" {
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
     fn lxb_css_syntax_parser_components_push(
         parser: *mut lxb_css_parser_t,
@@ -69,8 +71,6 @@ extern "C" {
     );
     fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
     fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

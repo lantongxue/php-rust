@@ -6,10 +6,17 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_lowercase;
 use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_serialize_str;
 use crate::ext_lexbor_css_unit::lxb_css_unit_absolute_relative_by_name;
 use crate::ext_lexbor_css_unit::lxb_css_unit_angle_by_name;
 extern "C" {
+    static lexbor_str_res_map_hex: [lxb_char_t; 256];
+    fn lexbor_str_init(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut lxb_char_t;
     fn lxb_css_value_by_name(
         name: *const lxb_char_t,
         length: size_t,
@@ -33,13 +40,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    static lexbor_str_res_map_hex: [lxb_char_t; 256];
-    static lexbor_str_res_map_lowercase: [lxb_char_t; 256];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

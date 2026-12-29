@@ -16,6 +16,13 @@ use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_init;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_clean;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_destroy;
 extern "C" {
+    fn lexbor_realloc(
+        dst: *mut ::core::ffi::c_void,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_token_error(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
@@ -37,13 +44,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -6,7 +6,18 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
+use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_data_to_long;
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_copy_cb;
 extern "C" {
+    fn lexbor_str_data_ncasecmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_token_error(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
@@ -37,32 +48,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_conv_float_to_data(
-        num: ::core::ffi::c_double,
-        buf: *mut lxb_char_t,
-        len: size_t,
-    ) -> size_t;
-    fn lexbor_conv_data_to_long(
-        data: *mut *const lxb_char_t,
-        length: size_t,
-    ) -> ::core::ffi::c_long;
-    fn lexbor_serialize_length_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_serialize_copy_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

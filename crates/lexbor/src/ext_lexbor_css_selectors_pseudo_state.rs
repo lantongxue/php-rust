@@ -7,6 +7,15 @@
     unused_mut
 )]
 extern "C" {
+    fn lexbor_str_data_ncasecmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_token_error(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
@@ -61,15 +70,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

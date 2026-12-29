@@ -13,6 +13,21 @@ pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV2;
 extern "C" {
+    fn lxb_dom_node_insert_child_wo_events(
+        to: *mut lxb_dom_node_t,
+        node: *mut lxb_dom_node_t,
+    );
+    fn lxb_dom_node_insert_before_wo_events(
+        to: *mut lxb_dom_node_t,
+        node: *mut lxb_dom_node_t,
+    );
+    fn lexbor_array_push(
+        array: *mut lexbor_array_t,
+        value: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
     fn lxb_html_tree_reset_insertion_mode_appropriately(tree: *mut lxb_html_tree_t);
     fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
     fn lxb_html_tree_parse_error(
@@ -108,21 +123,6 @@ extern "C" {
     fn lxb_html_script_element_interface_destroy(
         script_element: *mut lxb_html_script_element_t,
     ) -> *mut lxb_html_script_element_t;
-    fn lexbor_array_push(
-        array: *mut lexbor_array_t,
-        value: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_node_insert_child_wo_events(
-        to: *mut lxb_dom_node_t,
-        node: *mut lxb_dom_node_t,
-    );
-    fn lxb_dom_node_insert_before_wo_events(
-        to: *mut lxb_dom_node_t,
-        node: *mut lxb_dom_node_t,
-    );
-    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

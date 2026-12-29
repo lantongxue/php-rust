@@ -6,60 +6,40 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_create;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_clean;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_print::lexbor_vprintf_size;
+use php_c2rust_lexbor_ext::ext_lexbor_print::lexbor_vsprintf;
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_copy_cb;
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    // Match the Rust VaList ABI used by the definitions in the ext crate.
-    fn lexbor_vprintf_size(
-        format: *const ::core::ffi::c_char,
-        va: ::core::ffi::VaList<'_>,
-    ) -> size_t;
-    fn lexbor_vsprintf(
-        dst: *mut lxb_char_t,
-        size: size_t,
-        format: *const ::core::ffi::c_char,
-        va: ::core::ffi::VaList<'_>,
-    ) -> size_t;
-    fn lexbor_serialize_length_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_serialize_copy_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_mraw_create() -> *mut lexbor_mraw_t;
     fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_mraw_clean(mraw: *mut lexbor_mraw_t);
-    fn lexbor_mraw_destroy(
-        mraw: *mut lexbor_mraw_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_mraw_t;
     fn lexbor_str_init(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut lxb_char_t;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
     fn lexbor_array_obj_init(
         array: *mut lexbor_array_obj_t,
         size: size_t,
         struct_size: size_t,
     ) -> lxb_status_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
     fn lexbor_array_obj_destroy(
         array: *mut lexbor_array_obj_t,
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
+    fn memcpy(
+        __dest: *mut ::core::ffi::c_void,
+        __src: *const ::core::ffi::c_void,
+        __n: size_t,
+    ) -> *mut ::core::ffi::c_void;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

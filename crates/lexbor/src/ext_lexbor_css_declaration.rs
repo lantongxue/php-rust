@@ -7,6 +7,15 @@
     unused_mut
 )]
 extern "C" {
+    fn lexbor_str_init(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_parse_declarations(
         parser: *mut lxb_css_parser_t,
         cb: *const lxb_css_syntax_cb_declarations_t,
@@ -28,15 +37,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

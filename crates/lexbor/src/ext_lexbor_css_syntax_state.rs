@@ -6,25 +6,21 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_strtod::lexbor_strtod_internal;
 use crate::ext_lexbor_css_syntax_syntax::lxb_css_syntax_codepoint_to_ascii;
 use crate::ext_lexbor_css_syntax_tokenizer_error::lxb_css_syntax_tokenizer_error_add;
 extern "C" {
+    static lexbor_str_res_map_hex: [lxb_char_t; 256];
+    fn lexbor_str_data_casecmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
+    fn lexbor_realloc(
+        dst: *mut ::core::ffi::c_void,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_strtod_internal(
-        start: *const lxb_char_t,
-        length: size_t,
-        exp: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_double;
-    fn lexbor_str_data_casecmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
-    static lexbor_str_res_map_hex: [lxb_char_t; 256];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

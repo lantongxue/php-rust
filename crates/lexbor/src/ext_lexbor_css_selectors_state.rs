@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_clean_all;
 use crate::ext_lexbor_css_log::lxb_css_log_format;
 use crate::ext_lexbor_css_log::lxb_css_log_not_supported;
 use crate::ext_lexbor_css_selectors_pseudo::lxb_css_selector_pseudo_class_by_name;
@@ -92,7 +93,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_clean_all(str: *mut lexbor_str_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

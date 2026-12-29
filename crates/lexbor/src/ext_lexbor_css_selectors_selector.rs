@@ -6,9 +6,22 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_copy_cb;
 use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
 use crate::ext_lexbor_css_syntax_anb::lxb_css_syntax_anb_serialize;
 extern "C" {
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_dobject_free(
+        dobject: *mut lexbor_dobject_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
     fn lxb_css_state_failed(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
@@ -107,27 +120,6 @@ extern "C" {
         ctx: *mut ::core::ffi::c_void,
         failed: bool,
     ) -> lxb_status_t;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_serialize_length_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_serialize_copy_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_free(
-        dobject: *mut lexbor_dobject_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

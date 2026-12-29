@@ -13,6 +13,8 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
+    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
     fn lxb_html_tree_stop_parsing(tree: *mut lxb_html_tree_t) -> lxb_status_t;
     fn lxb_html_tree_reset_insertion_mode_appropriately(tree: *mut lxb_html_tree_t);
     fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
@@ -58,8 +60,6 @@ extern "C" {
         token: *mut lxb_html_token_t,
     ) -> bool;
     fn lxb_html_tree_active_formatting_up_to_last_marker(tree: *mut lxb_html_tree_t);
-    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

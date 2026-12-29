@@ -6,6 +6,16 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_init;
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_clean;
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_create;
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_init;
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_create;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_clean;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
 use crate::ext_lexbor_html_token::lxb_html_token_create;
 use crate::ext_lexbor_html_token::lxb_html_token_attr_remove;
 use crate::ext_lexbor_html_token_attr::lxb_html_token_attr_destroy;
@@ -16,6 +26,21 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
+    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_init(
+        array: *mut lexbor_array_obj_t,
+        size: size_t,
+        struct_size: size_t,
+    ) -> lxb_status_t;
+    fn lexbor_array_obj_destroy(
+        array: *mut lexbor_array_obj_t,
+        self_destroy: bool,
+    ) -> *mut lexbor_array_obj_t;
+    fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
+    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
     fn lxb_html_tokenizer_state_script_data_before(
         tkz: *mut lxb_html_tokenizer_t,
         data: *const lxb_char_t,
@@ -56,48 +81,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_init(
-        array: *mut lexbor_array_obj_t,
-        size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
-    fn lexbor_array_obj_destroy(
-        array: *mut lexbor_array_obj_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_array_obj_t;
-    fn lexbor_dobject_create() -> *mut lexbor_dobject_t;
-    fn lexbor_dobject_init(
-        dobject: *mut lexbor_dobject_t,
-        chunk_size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_dobject_clean(dobject: *mut lexbor_dobject_t);
-    fn lexbor_dobject_destroy(
-        dobject: *mut lexbor_dobject_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_dobject_t;
-    fn lexbor_mraw_create() -> *mut lexbor_mraw_t;
-    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_mraw_clean(mraw: *mut lexbor_mraw_t);
-    fn lexbor_mraw_destroy(
-        mraw: *mut lexbor_mraw_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_mraw_t;
-    fn lexbor_hash_create() -> *mut lexbor_hash_t;
-    fn lexbor_hash_init(
-        hash: *mut lexbor_hash_t,
-        table_size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_hash_destroy(
-        hash: *mut lexbor_hash_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_hash_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

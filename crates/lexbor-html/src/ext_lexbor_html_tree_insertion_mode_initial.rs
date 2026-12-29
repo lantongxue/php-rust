@@ -13,6 +13,20 @@ pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV2;
 extern "C" {
+    fn lxb_dom_node_insert_child_wo_events(
+        to: *mut lxb_dom_node_t,
+        node: *mut lxb_dom_node_t,
+    );
+    fn lxb_dom_document_attach_doctype(
+        document: *mut lxb_dom_document_t,
+        doctype: *mut lxb_dom_document_type_t,
+    );
+    fn lexbor_str_data_ncasecmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_str_data_casecmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
     fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
     fn lxb_html_tree_parse_error(
         tree: *mut lxb_html_tree_t,
@@ -38,20 +52,6 @@ extern "C" {
         __s2: *const ::core::ffi::c_char,
         __n: size_t,
     ) -> ::core::ffi::c_int;
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_casecmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
-    fn lxb_dom_node_insert_child_wo_events(
-        to: *mut lxb_dom_node_t,
-        node: *mut lxb_dom_node_t,
-    );
-    fn lxb_dom_document_attach_doctype(
-        document: *mut lxb_dom_document_t,
-        doctype: *mut lxb_dom_document_type_t,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

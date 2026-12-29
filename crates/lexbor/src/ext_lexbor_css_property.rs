@@ -18,6 +18,35 @@ use crate::ext_lexbor_css_value::lxb_css_value_length_type_sr;
 use crate::ext_lexbor_css_value::lxb_css_value_percentage_type_sr;
 use crate::ext_lexbor_css_value::lxb_css_value_angle_sr;
 extern "C" {
+    fn lexbor_str_init(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_str_destroy(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        destroy_obj: bool,
+    ) -> *mut lexbor_str_t;
+    fn lexbor_str_append(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_shs_entry_get_lower_static(
+        root: *const lexbor_shs_entry_t,
+        key: *const lxb_char_t,
+        key_len: size_t,
+    ) -> *const lexbor_shs_entry_t;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_value_number_type_sr(
         num: *const lxb_css_value_number_type_t,
         cb: lexbor_serialize_cb_f,
@@ -573,35 +602,6 @@ extern "C" {
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    fn lexbor_str_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_shs_entry_get_lower_static(
-        root: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        key_len: size_t,
-    ) -> *const lexbor_shs_entry_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

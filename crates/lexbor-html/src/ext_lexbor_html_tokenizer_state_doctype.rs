@@ -10,6 +10,30 @@ use crate::ext_lexbor_html_token::lxb_html_token_attr_delete;
 use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_cr;
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 extern "C" {
+    fn lxb_dom_attr_local_name_append(
+        hash: *mut lexbor_hash_t,
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_dom_attr_data_t;
+    fn lxb_dom_attr_data_by_id(
+        hash: *mut lexbor_hash_t,
+        attr_id: lxb_dom_attr_id_t,
+    ) -> *const lxb_dom_attr_data_t;
+    static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
+    fn lexbor_str_data_ncasecmp_first(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        sec_size: size_t,
+    ) -> *const lxb_char_t;
+    fn lexbor_str_data_ncasecmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_realloc(
+        dst: *mut ::core::ffi::c_void,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_html_tokenizer_validate_close_tag(tkz: *mut lxb_html_tokenizer_t);
     fn lxb_html_tokenizer_state_data_before(
         tkz: *mut lxb_html_tokenizer_t,
@@ -36,34 +60,10 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_data_ncasecmp_first(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        sec_size: size_t,
-    ) -> *const lxb_char_t;
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lxb_dom_attr_data_by_id(
-        hash: *mut lexbor_hash_t,
-        attr_id: lxb_dom_attr_id_t,
-    ) -> *const lxb_dom_attr_data_t;
-    static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
-    fn lxb_dom_attr_local_name_append(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_dom_attr_data_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

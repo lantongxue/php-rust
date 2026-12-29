@@ -6,12 +6,111 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_create;
+use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_init;
+use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_clean;
+use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_insert;
 use crate::ext_lexbor_html_tree_error::lxb_html_tree_error_add;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
+    fn lxb_ns_prefix_append(
+        hash: *mut lexbor_hash_t,
+        prefix: *const lxb_char_t,
+        length: size_t,
+    ) -> *const lxb_ns_prefix_data_t;
+    fn lxb_dom_node_remove_wo_events(node: *mut lxb_dom_node_t);
+    fn lxb_dom_node_remove(node: *mut lxb_dom_node_t);
+    fn lxb_dom_node_insert_child_wo_events(
+        to: *mut lxb_dom_node_t,
+        node: *mut lxb_dom_node_t,
+    );
+    fn lxb_dom_node_insert_before_wo_events(
+        to: *mut lxb_dom_node_t,
+        node: *mut lxb_dom_node_t,
+    );
+    fn lxb_dom_element_attr_is_exist(
+        element: *mut lxb_dom_element_t,
+        qualified_name: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_dom_attr_t;
+    fn lxb_dom_element_attr_by_local_name_data(
+        element: *mut lxb_dom_element_t,
+        data: *const lxb_dom_attr_data_t,
+    ) -> *mut lxb_dom_attr_t;
+    fn lxb_dom_element_attr_append(
+        element: *mut lxb_dom_element_t,
+        attr: *mut lxb_dom_attr_t,
+    ) -> lxb_status_t;
+    fn lxb_dom_document_type_interface_destroy(
+        document_type: *mut lxb_dom_document_type_t,
+    ) -> *mut lxb_dom_document_type_t;
+    fn lxb_dom_attr_set_value_wo_copy(
+        attr: *mut lxb_dom_attr_t,
+        value: *mut lxb_char_t,
+        value_len: size_t,
+    ) -> lxb_status_t;
+    fn lxb_dom_attr_qualified_name_append(
+        hash: *mut lexbor_hash_t,
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_dom_attr_data_t;
+    fn lxb_dom_attr_local_name_append(
+        hash: *mut lexbor_hash_t,
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_dom_attr_data_t;
+    fn lxb_dom_attr_interface_create(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_attr_t;
+    fn lxb_dom_attr_data_by_id(
+        hash: *mut lexbor_hash_t,
+        attr_id: lxb_dom_attr_id_t,
+    ) -> *const lxb_dom_attr_data_t;
+    fn lxb_dom_attr_clone_name_value(
+        attr_from: *mut lxb_dom_attr_t,
+        attr_to: *mut lxb_dom_attr_t,
+    ) -> lxb_status_t;
+    fn lexbor_str_init(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_str_destroy(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        destroy_obj: bool,
+    ) -> *mut lexbor_str_t;
+    fn lexbor_str_data_cmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
+    fn lexbor_str_data_casecmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
+    fn lexbor_str_append(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_push(
+        array: *mut lexbor_array_t,
+        value: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_init(
+        array: *mut lexbor_array_obj_t,
+        size: size_t,
+        struct_size: size_t,
+    ) -> lxb_status_t;
+    fn lexbor_array_obj_destroy(
+        array: *mut lexbor_array_obj_t,
+        self_destroy: bool,
+    ) -> *mut lexbor_array_obj_t;
+    fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
+    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
+    fn lexbor_array_delete(array: *mut lexbor_array_t, begin: size_t, length: size_t);
     fn lxb_html_tree_open_elements_remove_by_node(
         tree: *mut lxb_html_tree_t,
         node: *mut lxb_dom_node_t,
@@ -152,112 +251,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_create() -> *mut lexbor_array_t;
-    fn lexbor_array_init(array: *mut lexbor_array_t, size: size_t) -> lxb_status_t;
-    fn lexbor_array_clean(array: *mut lexbor_array_t);
-    fn lexbor_array_destroy(
-        array: *mut lexbor_array_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_array_t;
-    fn lexbor_array_push(
-        array: *mut lexbor_array_t,
-        value: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_insert(
-        array: *mut lexbor_array_t,
-        idx: size_t,
-        value: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_array_delete(array: *mut lexbor_array_t, begin: size_t, length: size_t);
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    fn lexbor_str_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_data_casecmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
-    fn lexbor_str_data_cmp(first: *const lxb_char_t, sec: *const lxb_char_t) -> bool;
-    fn lxb_dom_node_insert_child_wo_events(
-        to: *mut lxb_dom_node_t,
-        node: *mut lxb_dom_node_t,
-    );
-    fn lxb_dom_node_insert_before_wo_events(
-        to: *mut lxb_dom_node_t,
-        node: *mut lxb_dom_node_t,
-    );
-    fn lxb_dom_node_remove_wo_events(node: *mut lxb_dom_node_t);
-    fn lxb_dom_node_remove(node: *mut lxb_dom_node_t);
-    fn lxb_ns_prefix_append(
-        hash: *mut lexbor_hash_t,
-        prefix: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_ns_prefix_data_t;
-    fn lxb_dom_attr_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_set_value_wo_copy(
-        attr: *mut lxb_dom_attr_t,
-        value: *mut lxb_char_t,
-        value_len: size_t,
-    ) -> lxb_status_t;
-    fn lxb_dom_attr_clone_name_value(
-        attr_from: *mut lxb_dom_attr_t,
-        attr_to: *mut lxb_dom_attr_t,
-    ) -> lxb_status_t;
-    fn lxb_dom_attr_data_by_id(
-        hash: *mut lexbor_hash_t,
-        attr_id: lxb_dom_attr_id_t,
-    ) -> *const lxb_dom_attr_data_t;
-    fn lxb_dom_document_type_interface_destroy(
-        document_type: *mut lxb_dom_document_type_t,
-    ) -> *mut lxb_dom_document_type_t;
-    fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_init(
-        array: *mut lexbor_array_obj_t,
-        size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
-    fn lexbor_array_obj_destroy(
-        array: *mut lexbor_array_obj_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_array_obj_t;
-    fn lxb_dom_element_attr_append(
-        element: *mut lxb_dom_element_t,
-        attr: *mut lxb_dom_attr_t,
-    ) -> lxb_status_t;
-    fn lxb_dom_element_attr_by_local_name_data(
-        element: *mut lxb_dom_element_t,
-        data: *const lxb_dom_attr_data_t,
-    ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_element_attr_is_exist(
-        element: *mut lxb_dom_element_t,
-        qualified_name: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_local_name_append(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_dom_attr_data_t;
-    fn lxb_dom_attr_qualified_name_append(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_dom_attr_data_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

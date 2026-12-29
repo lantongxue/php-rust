@@ -14,6 +14,15 @@ use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_namespace_destroy;
 use crate::ext_lexbor_css_property::lxb_css_property_destroy;
 use crate::ext_lexbor_css_property::lxb_css_property_serialize_name;
 extern "C" {
+    fn lexbor_str_destroy(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        destroy_obj: bool,
+    ) -> *mut lexbor_str_t;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_selector_serialize_list_chain(
         list: *mut lxb_css_selector_list_t,
         cb: lexbor_serialize_cb_f,
@@ -21,15 +30,6 @@ extern "C" {
     ) -> lxb_status_t;
     fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
     fn lxb_css_property_by_id(id: uintptr_t) -> *const lxb_css_entry_data_t;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

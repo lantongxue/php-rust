@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_stay_only_whitespace;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
@@ -48,7 +49,6 @@ extern "C" {
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
     ) -> lxb_status_t;
-    fn lexbor_str_stay_only_whitespace(target: *mut lexbor_str_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

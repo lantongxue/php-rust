@@ -12,6 +12,14 @@ use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
 use crate::ext_lexbor_css_css::lxb_css_memory_ref_inc;
 use crate::ext_lexbor_css_css::lxb_css_memory_ref_dec_destroy;
 extern "C" {
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_parse_list_rules(
         parser: *mut lxb_css_parser_t,
         cb: *const lxb_css_syntax_cb_list_rules_t,
@@ -28,14 +36,6 @@ extern "C" {
     fn lxb_css_rule_destroy(
         node: *mut lxb_css_rule_t,
         self_destroy: bool,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;

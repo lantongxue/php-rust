@@ -13,6 +13,21 @@ pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 pub type lxb_dom_comment = php_lexbor_layout::LxbDomCommentV2;
 extern "C" {
+    fn lxb_dom_element_qualified_name_set(
+        element: *mut lxb_dom_element_t,
+        prefix: *const lxb_char_t,
+        prefix_len: size_t,
+        lname: *const lxb_char_t,
+        lname_len: size_t,
+    ) -> lxb_status_t;
+    static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256];
+    static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
+    fn lexbor_str_destroy(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        destroy_obj: bool,
+    ) -> *mut lexbor_str_t;
+    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
     fn lxb_html_tree_process_abort(tree: *mut lxb_html_tree_t) -> bool;
     fn lxb_html_tree_parse_error(
         tree: *mut lxb_html_tree_t,
@@ -67,21 +82,6 @@ extern "C" {
         __s2: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> ::core::ffi::c_int;
-    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
-    static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256];
-    fn lxb_dom_element_qualified_name_set(
-        element: *mut lxb_dom_element_t,
-        prefix: *const lxb_char_t,
-        prefix_len: size_t,
-        lname: *const lxb_char_t,
-        lname_len: size_t,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
