@@ -419,6 +419,12 @@ pub fn sha512_crypt(key: &[u8], salt: &[u8]) -> Option<Vec<u8>> {
     Some(out)
 }
 
+
+/// bcrypt cost parameter range 4..=31.
+pub fn bcrypt_cost_valid(cost: i64) -> bool {
+    (4..=31).contains(&cost)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1029,6 +1035,12 @@ impl Blowfish {
                 self.s[s][i + 1] = r;
             }
         }
+
+        assert!(bcrypt_cost_valid(4));
+        assert!(bcrypt_cost_valid(31));
+        assert!(!bcrypt_cost_valid(3));
+        assert!(!bcrypt_cost_valid(32));
+
     }
 }
 

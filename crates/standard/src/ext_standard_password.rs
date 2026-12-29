@@ -902,7 +902,7 @@ unsafe extern "C" fn php_password_bcrypt_hash(
     {
         cost = zval_get_long(zcost);
     }
-    if cost < 4 as zend_long || cost > 31 as zend_long {
+    if !crate::crypt_core::bcrypt_cost_valid(cost) {
         zend_value_error(
             b"Invalid bcrypt cost parameter specified: %ld\0" as *const u8
                 as *const ::core::ffi::c_char,

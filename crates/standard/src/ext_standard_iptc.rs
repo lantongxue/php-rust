@@ -797,7 +797,7 @@ pub unsafe extern "C" fn zif_iptcembed(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if spool < 2 as zend_long {
+    if crate::image_core::iptc_return_string(spool) {
         if fstat(fileno(fp), &raw mut sb) != 0 as ::core::ffi::c_int {
             fclose(fp);
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -1034,7 +1034,7 @@ pub unsafe extern "C" fn zif_iptcembed(
             12338194113596141071 => {}
             _ => {
                 fclose(fp);
-                if spool < 2 as zend_long {
+                if crate::image_core::iptc_return_string(spool) {
                     *poi = '\0' as i32 as ::core::ffi::c_uchar;
                     spoolbuf = zend_string_truncate(
                         spoolbuf as *mut zend_string,

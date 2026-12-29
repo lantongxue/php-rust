@@ -225,6 +225,13 @@ pub fn image_type_extension(image_type: i64) -> Option<&'static [u8]> {
     })
 }
 
+
+/// iptcembed spool mode: below 2 returns the JPEG string,
+/// 2 and above spools to file (upstream threshold).
+pub fn iptc_return_string(spool: i64) -> bool {
+    spool < 2
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -324,5 +331,11 @@ mod tests {
         assert_eq!(image_type_extension(20), Some(&b".heif\0"[..]));
         assert_eq!(image_type_extension(0), None);
         assert_eq!(image_type_extension(21), None);
+
+        assert!(iptc_return_string(0));
+        assert!(iptc_return_string(1));
+        assert!(!iptc_return_string(2));
+        assert!(!iptc_return_string(3));
+
     }
 }
