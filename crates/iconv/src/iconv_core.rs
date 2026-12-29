@@ -28,6 +28,13 @@ pub fn check_ignore(charset: &[u8]) -> bool {
         || (charset.len() >= 19 && &charset[charset.len() - 18..] == b"//IGNORE//TRANSLIT")
 }
 
+/// Encoding-name length limit ICONV_CSNMAXLEN (64): names
+/// of 64 bytes or more are rejected upstream, so the
+/// longest accepted name is 63 bytes.
+pub fn charset_name_len_valid(len: usize) -> bool {
+    len < 64
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -46,5 +53,9 @@ mod tests {
         assert!(!check_ignore(b"//IGNORE"));
         assert!(!check_ignore(b"UTF-8//TRANSLIT"));
         assert!(!check_ignore(b"UTF-8"));
+        assert!(charset_name_len_valid(0));
+        assert!(charset_name_len_valid(63));
+        assert!(!charset_name_len_valid(64));
+        assert!(!charset_name_len_valid(65));
     }
 }

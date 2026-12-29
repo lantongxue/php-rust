@@ -919,7 +919,7 @@ unsafe extern "C" fn OnUpdateInputEncoding(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if (*new_value).len >= ICONV_CSNMAXLEN as size_t {
+    if !crate::iconv_core::charset_name_len_valid((*new_value).len) {
         return FAILURE as ::core::ffi::c_int;
     }
     if stage & (PHP_INI_STAGE_ACTIVATE | PHP_INI_STAGE_RUNTIME) != 0 {
@@ -941,7 +941,7 @@ unsafe extern "C" fn OnUpdateOutputEncoding(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if (*new_value).len >= ICONV_CSNMAXLEN as size_t {
+    if !crate::iconv_core::charset_name_len_valid((*new_value).len) {
         return FAILURE as ::core::ffi::c_int;
     }
     if stage & (PHP_INI_STAGE_ACTIVATE | PHP_INI_STAGE_RUNTIME) != 0 {
@@ -963,7 +963,7 @@ unsafe extern "C" fn OnUpdateInternalEncoding(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if (*new_value).len >= ICONV_CSNMAXLEN as size_t {
+    if !crate::iconv_core::charset_name_len_valid((*new_value).len) {
         return FAILURE as ::core::ffi::c_int;
     }
     if stage & (PHP_INI_STAGE_ACTIVATE | PHP_INI_STAGE_RUNTIME) != 0 {
@@ -3600,7 +3600,7 @@ pub unsafe extern "C" fn zif_iconv_strlen(
     }
     if php_zend_type_core::ptr_is_absent(charset.is_null()) {
         charset = get_internal_encoding();
-    } else if charset_len >= ICONV_CSNMAXLEN as size_t {
+    } else if !crate::iconv_core::charset_name_len_valid(charset_len) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3665,7 +3665,7 @@ pub unsafe extern "C" fn zif_iconv_substr(
     }
     if php_zend_type_core::ptr_is_absent(charset.is_null()) {
         charset = get_internal_encoding();
-    } else if charset_len >= ICONV_CSNMAXLEN as size_t {
+    } else if !crate::iconv_core::charset_name_len_valid(charset_len) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3739,7 +3739,7 @@ pub unsafe extern "C" fn zif_iconv_strpos(
     }
     if php_zend_type_core::ptr_is_absent(charset.is_null()) {
         charset = get_internal_encoding();
-    } else if charset_len >= ICONV_CSNMAXLEN as size_t {
+    } else if !crate::iconv_core::charset_name_len_valid(charset_len) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3838,7 +3838,7 @@ pub unsafe extern "C" fn zif_iconv_strrpos(
     }
     if php_zend_type_core::ptr_is_absent(charset.is_null()) {
         charset = get_internal_encoding();
-    } else if charset_len >= ICONV_CSNMAXLEN as size_t {
+    } else if !crate::iconv_core::charset_name_len_valid(charset_len) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3935,7 +3935,7 @@ pub unsafe extern "C" fn zif_iconv_mime_encode(
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
         if php_zend_type_core::ptr_is_present(pzval.is_null()) && zval_get_type(pzval) as ::core::ffi::c_int == IS_STRING {
-            if (*(*pzval).value.str_0).len >= ICONV_CSNMAXLEN as size_t {
+            if !crate::iconv_core::charset_name_len_valid((*(*pzval).value.str_0).len) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -3958,7 +3958,7 @@ pub unsafe extern "C" fn zif_iconv_mime_encode(
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
         if php_zend_type_core::ptr_is_present(pzval.is_null()) && zval_get_type(pzval) as ::core::ffi::c_int == IS_STRING {
-            if (*(*pzval).value.str_0).len >= ICONV_CSNMAXLEN as size_t {
+            if !crate::iconv_core::charset_name_len_valid((*(*pzval).value.str_0).len) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -4070,7 +4070,7 @@ pub unsafe extern "C" fn zif_iconv_mime_decode(
     }
     if php_zend_type_core::ptr_is_absent(charset.is_null()) {
         charset = get_internal_encoding();
-    } else if charset_len >= ICONV_CSNMAXLEN as size_t {
+    } else if !crate::iconv_core::charset_name_len_valid(charset_len) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4140,7 +4140,7 @@ pub unsafe extern "C" fn zif_iconv_mime_decode_headers(
     }
     if php_zend_type_core::ptr_is_absent(charset.is_null()) {
         charset = get_internal_encoding();
-    } else if charset_len >= ICONV_CSNMAXLEN as size_t {
+    } else if !crate::iconv_core::charset_name_len_valid(charset_len) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4332,8 +4332,8 @@ pub unsafe extern "C" fn zif_iconv(
     {
         return;
     }
-    if in_charset_len >= ICONV_CSNMAXLEN as size_t
-        || out_charset_len >= ICONV_CSNMAXLEN as size_t
+    if !crate::iconv_core::charset_name_len_valid(in_charset_len)
+        || !crate::iconv_core::charset_name_len_valid(out_charset_len)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4387,7 +4387,7 @@ pub unsafe extern "C" fn zif_iconv_set_encoding(
     {
         return;
     }
-    if (*charset).len >= ICONV_CSNMAXLEN as size_t {
+    if !crate::iconv_core::charset_name_len_valid((*charset).len) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5424,8 +5424,8 @@ unsafe extern "C" fn php_iconv_stream_filter_factory_create(
         as size_t;
     to_charset = to_charset.offset(1);
     to_charset_len = strlen(to_charset);
-    if from_charset_len >= ICONV_CSNMAXLEN as size_t
-        || to_charset_len >= ICONV_CSNMAXLEN as size_t
+    if !crate::iconv_core::charset_name_len_valid(from_charset_len)
+        || !crate::iconv_core::charset_name_len_valid(to_charset_len)
     {
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
