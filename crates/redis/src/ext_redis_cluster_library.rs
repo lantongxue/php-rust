@@ -1194,8 +1194,8 @@ unsafe fn cluster_clear_reply(mut c: *mut redisCluster) {
     (*c).reply_len = 0 as ::core::ffi::c_longlong;
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn cluster_slot(
-    mut c: *const redisCluster,
+pub(crate) extern "C" fn cluster_slot(
+    c: &redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut redisClusterNode {
     return (*c).master[slot as usize];
@@ -1205,14 +1205,14 @@ pub(crate) unsafe extern "C" fn cluster_slot_master_sock(
     mut c: *const redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut RedisSock {
-    return (*cluster_slot(c, slot)).sock;
+    return (*cluster_slot(&*(c), slot)).sock;
 }
 #[inline(always)]
 unsafe fn cluster_slot_slaves(
     mut c: *const redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut HashTable {
-    return (*cluster_slot(c, slot)).slaves;
+    return (*cluster_slot(&*(c), slot)).slaves;
 }
 #[inline(always)]
 pub(crate) unsafe extern "C" fn cluster_node_is_master(
@@ -4402,10 +4402,7 @@ unsafe fn cluster_update_slot(
         if php_zend_type_core::ptr_is_present(node.is_null()) {
             (*c).master[(*c).redir_slot as usize] = node;
         } else {
-            let mut prev_master: *const redisClusterNode = cluster_slot(
-                c,
-                (*c).redir_slot,
-            );
+            let mut prev_master: *const redisClusterNode = cluster_slot(&*(c), (*c).redir_slot);
             if php_zend_type_core::ptr_is_absent((*prev_master).slaves.is_null()) {
                 zend_throw_exception(
                     redis_cluster_exception_ce,
@@ -4572,7 +4569,7 @@ pub unsafe extern "C" fn cluster_send_slot(
 ) -> ::core::ffi::c_int {
     if (slot as ::core::ffi::c_int) < 0 as ::core::ffi::c_int
         || slot as ::core::ffi::c_int >= REDIS_CLUSTER_SLOTS
-        || cluster_slot(c, slot as ::core::ffi::c_ushort).is_null()
+        || cluster_slot(&*(c), slot as ::core::ffi::c_ushort).is_null()
     {
         zend_throw_exception_ex(
             redis_cluster_exception_ce,
@@ -4637,7 +4634,7 @@ pub unsafe extern "C" fn cluster_send_command(
     let mut timedout: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (slot as ::core::ffi::c_int) < 0 as ::core::ffi::c_int
         || slot as ::core::ffi::c_int >= REDIS_CLUSTER_SLOTS
-        || cluster_slot(c, slot as ::core::ffi::c_ushort).is_null()
+        || cluster_slot(&*(c), slot as ::core::ffi::c_ushort).is_null()
     {
         zend_throw_exception_ex(
             redis_cluster_exception_ce,
@@ -4701,7 +4698,7 @@ pub unsafe extern "C" fn cluster_send_command(
                 if FAILURE as ::core::ffi::c_int == cluster_update_slot(c) {
                     return -(1 as ::core::ffi::c_int) as ::core::ffi::c_short;
                 }
-                (*c).cmd_sock = if !cluster_slot(c, slot as ::core::ffi::c_ushort)
+                (*c).cmd_sock = if !cluster_slot(&*(c), slot as ::core::ffi::c_ushort)
                     .is_null()
                 {
                     cluster_slot_master_sock(c, slot as ::core::ffi::c_ushort)

@@ -443,8 +443,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_html_tree_node_is(
-    mut node: *const lxb_dom_node_t,
+pub(crate) extern "C" fn lxb_html_tree_node_is(
+    node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
     return (*node).local_name == tag_id
@@ -494,10 +494,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_text(
             >();
             lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNENOFFI);
             node_0 = lxb_html_tree_current_node(tree);
-            lxb_html_tree_node_is(
-                node_0,
-                LXB_TAG_SCRIPT as ::core::ffi::c_int as lxb_tag_id_t,
-            );
+            lxb_html_tree_node_is(&*(node_0), LXB_TAG_SCRIPT as ::core::ffi::c_int as lxb_tag_id_t);
             lxb_html_tree_open_elements_pop(tree);
             (*tree).mode = (*tree).original_mode;
             return false_0 != 0;

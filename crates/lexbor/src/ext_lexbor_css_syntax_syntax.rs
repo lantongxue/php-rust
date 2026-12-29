@@ -441,8 +441,8 @@ pub(crate) unsafe extern "C" fn lxb_css_rule_declaration_list_create(
     ) as *mut lxb_css_rule_declaration_list_t;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_parser_is_running(
-    mut parser: *mut lxb_css_parser_t,
+pub(crate) extern "C" fn lxb_css_parser_is_running(
+    parser: &mut lxb_css_parser_t,
 ) -> bool {
     return (*parser).stage as ::core::ffi::c_uint
         == LXB_CSS_PARSER_RUN as ::core::ffi::c_int as ::core::ffi::c_uint;
@@ -473,7 +473,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_list_rules(
     let mut rule: *mut lxb_css_syntax_rule_t = ::core::ptr::null_mut::<
         lxb_css_syntax_rule_t,
     >();
-    if lxb_css_parser_is_running(parser) {
+    if lxb_css_parser_is_running(&mut *(parser)) {
         (*parser).status = LXB_STATUS_ERROR_WRONG_STAGE as ::core::ffi::c_int
             as lxb_status_t;
         return ::core::ptr::null_mut::<lxb_css_rule_list_t>();
@@ -522,7 +522,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_declarations(
     let mut rule: *mut lxb_css_syntax_rule_t = ::core::ptr::null_mut::<
         lxb_css_syntax_rule_t,
     >();
-    if lxb_css_parser_is_running(parser) {
+    if lxb_css_parser_is_running(&mut *(parser)) {
         (*parser).status = LXB_STATUS_ERROR_WRONG_STAGE as ::core::ffi::c_int
             as lxb_status_t;
         return ::core::ptr::null_mut::<lxb_css_rule_declaration_list_t>();
