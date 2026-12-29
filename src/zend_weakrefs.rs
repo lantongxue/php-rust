@@ -1248,7 +1248,7 @@ unsafe fn zend_weakref_find(
     wr = ptr as *mut zend_weakref;
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = &raw mut (*wr).std;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return true;
@@ -1276,7 +1276,7 @@ unsafe fn zend_weakref_get(mut weakref: *mut zval, mut return_value: *mut zval) 
     if crate::zend_type_core::ptr_is_present((*wr).referent.is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __o: *mut zend_object = (*wr).referent;
-        zend_gc_addref(&raw mut (*__o).gc);
+        zend_gc_addref(&mut (*__o).gc);
         (*__z).value.obj = __o as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     }
@@ -1320,7 +1320,7 @@ unsafe extern "C" fn zend_weakref_get_debug_info(
     if crate::zend_type_core::ptr_is_present(referent.is_null()) {
         let mut __z: *mut zval = &raw mut value;
         let mut __o: *mut zend_object = referent;
-        zend_gc_addref(&raw mut (*__o).gc);
+        zend_gc_addref(&mut (*__o).gc);
         (*__z).value.obj = __o as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     } else {
@@ -1837,7 +1837,7 @@ unsafe extern "C" fn zend_weakmap_get_properties_for(
             let mut __z: *mut zval = &raw mut pair;
             (*__z).value.arr = __arr as *mut zend_array;
             (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-            zend_gc_addref(&raw mut (*obj).gc);
+            zend_gc_addref(&mut (*obj).gc);
             add_assoc_object(
                 &raw mut pair,
                 b"key\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2193,7 +2193,7 @@ unsafe extern "C" fn zend_weakmap_iterator_get_current_key(
         != HASH_KEY_IS_LONG as ::core::ffi::c_int as ::core::ffi::c_uint;
     let mut __z: *mut zval = key;
     let mut __o: *mut zend_object = zend_weakref_key_to_object(num_key);
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -2328,7 +2328,7 @@ unsafe extern "C" fn zend_weakmap_get_iterator(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     (*iter).ht_iter = zend_hash_iterator_add(&raw mut (*wm).ht, 0 as HashPosition);
     return &raw mut (*iter).it;

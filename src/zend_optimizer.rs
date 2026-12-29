@@ -1025,7 +1025,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_special_func_call(
             if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s_0).gc);
+                zend_gc_addref(&mut (*__s_0).gc);
                 (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
             }
         } else {
@@ -1054,7 +1054,7 @@ pub unsafe extern "C" fn zend_optimizer_get_collected_constant(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         return true;
     }

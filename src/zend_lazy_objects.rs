@@ -743,11 +743,11 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                     || !(*(*obj).ce).destructor.is_null()
                 {
                     (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 8).bits();
-                    zend_gc_addref(&raw mut (*obj).gc);
+                    zend_gc_addref(&mut (*obj).gc);
                     (*(*obj).handlers)
                         .dtor_obj
                         .expect("non-null function pointer")(obj);
-                    zend_gc_delref(&raw mut (*obj).gc);
+                    zend_gc_delref(&mut (*obj).gc);
                     if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                         return ::core::ptr::null_mut::<zend_object>();
                     }
@@ -762,7 +762,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                     & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                     == 0)
                 {
-                    zend_gc_delref(&raw mut (*(*obj).properties).gc);
+                    zend_gc_delref(&mut (*(*obj).properties).gc);
                 }
                 (*obj).properties = zend_array_dup((*obj).properties);
             }
@@ -902,7 +902,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     (*info).flags = flags;
     (*info).lazy_properties_count = lazy_properties_count;
@@ -928,7 +928,7 @@ pub unsafe extern "C" fn zend_lazy_object_mark_as_initialized(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             (*properties_table.offset(i as isize)).u2.extra =
                 (*default_properties_table.offset(i as isize)).u2.extra;
@@ -1013,7 +1013,7 @@ unsafe fn zend_lazy_object_compatible(
         && (*(*lazy_object).ce).clone == (*(*real_object).ce).clone;
 }
 unsafe fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_object {
-    zend_gc_addref(&raw mut (*obj).gc);
+    zend_gc_addref(&mut (*obj).gc);
     let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
     (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
         & !(IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY)) as uint32_t;
@@ -1116,7 +1116,7 @@ unsafe fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_ob
         }
         instance = retval.value.obj as *mut zend_object;
     }
-    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_delref(&mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1145,7 +1145,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
     if zend_object_is_lazy_proxy(&*(obj)) {
         return zend_lazy_object_init_proxy(obj);
     }
-    zend_gc_addref(&raw mut (*obj).gc);
+    zend_gc_addref(&mut (*obj).gc);
     let mut initializer: *mut zend_fcall_info_cache = zend_lazy_object_get_initializer_fcc(obj);
     (*obj).extra_flags =
         ((*obj).extra_flags as ::core::ffi::c_uint & !IS_OBJ_LAZY_UNINITIALIZED) as uint32_t;
@@ -1337,7 +1337,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             (*properties_table_snapshot.offset(i as isize)).u2.extra =
                 (*properties_table.offset(i as isize)).u2.extra;
@@ -1350,7 +1350,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
                 if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc_0).gc);
+                    zend_gc_addref(&mut (*_gc_0).gc);
                 }
                 (*properties_table.offset(i as isize)).u2.extra =
                     (*default_properties_table.offset(i as isize)).u2.extra;
@@ -1408,7 +1408,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
         zend_lazy_object_del_info(obj);
         instance = obj;
     }
-    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_delref(&mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

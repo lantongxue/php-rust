@@ -1936,7 +1936,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
         }
         65 => {
@@ -1961,7 +1961,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    zend_gc_addref(&raw mut (*_gc_0).gc);
+                    zend_gc_addref(&mut (*_gc_0).gc);
                 } else {
                     zval_copy_ctor_func(_z1_0 as *mut zval);
                 }
@@ -1975,7 +1975,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s).gc);
+                    zend_gc_addref(&mut (*__s).gc);
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             } else {
@@ -2001,7 +2001,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s_1).gc);
+                    zend_gc_addref(&mut (*__s_1).gc);
                     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             } else if (*ast).attr as ::core::ffi::c_int == ZEND_FETCH_CLASS_PARENT {
@@ -2019,7 +2019,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s_2).gc);
+                    zend_gc_addref(&mut (*__s_2).gc);
                     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             }
@@ -2612,7 +2612,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    zend_gc_addref(&raw mut (*_gc_2).gc);
+                    zend_gc_addref(&mut (*_gc_2).gc);
                 } else {
                     zval_copy_ctor_func(_z1_2 as *mut zval);
                 }
@@ -3250,7 +3250,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
                 if crate::zend_type_core::flags_any_set(_t_3, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc_3).gc);
+                    zend_gc_addref(&mut (*_gc_3).gc);
                 }
             }
             zval_ptr_dtor_nogc(&raw mut op1);
@@ -3335,7 +3335,7 @@ unsafe fn zend_ast_tree_copy(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         (*new).val.u2.lineno = zend_ast_get_lineno(ast);
         buf = (buf as *mut ::core::ffi::c_char)
@@ -3351,7 +3351,7 @@ unsafe fn zend_ast_tree_copy(
         if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
         (*new_0).val.u2.lineno = zend_ast_get_lineno(ast);

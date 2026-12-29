@@ -859,7 +859,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                zend_gc_addref(&raw mut (*_gc).gc);
+                                zend_gc_addref(&mut (*_gc).gc);
                             } else {
                                 zval_copy_ctor_func(_z1 as *mut zval);
                             }

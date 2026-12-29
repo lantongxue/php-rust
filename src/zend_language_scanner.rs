@@ -1861,7 +1861,7 @@ pub unsafe extern "C" fn zend_compile_string_to_ast(
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s).gc);
+        zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     original_in_compilation = compiler_globals.in_compilation;
@@ -2094,7 +2094,7 @@ pub unsafe extern "C" fn compile_string(
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s).gc);
+        zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     zend_save_lexical_state(&raw mut original_lex_state);
@@ -2266,7 +2266,7 @@ pub unsafe extern "C" fn highlight_string(
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s).gc);
+        zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     zend_save_lexical_state(&raw mut original_lex_state);

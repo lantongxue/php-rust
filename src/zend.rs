@@ -2834,7 +2834,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s).gc);
+                    zend_gc_addref(&mut (*__s).gc);
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                 }
                 let mut __z_0: *mut zval = (&raw mut params as *mut zval)
@@ -2851,7 +2851,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                     if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
-                        zend_gc_addref(&raw mut (*__s_0).gc);
+                        zend_gc_addref(&mut (*__s_0).gc);
                         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
                     }
                 } else {

@@ -460,7 +460,7 @@ pub unsafe extern "C" fn zval_ptr_dtor(mut zval_ptr: *mut zval) {
 pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
     if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
-        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t {
+        if zend_gc_delref(&mut (*ref_0).gc) == 0 as uint32_t {
             (*zval_ptr).u1.type_info = IS_NULL as uint32_t;
             rc_dtor_func(ref_0);
         } else {
@@ -472,7 +472,7 @@ pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
 pub unsafe extern "C" fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
     if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
-        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t {
+        if zend_gc_delref(&mut (*ref_0).gc) == 0 as uint32_t {
             if crate::zend_type_core::internal_dtor_is_string(zval_get_type(zval_ptr) as i32) {
                 let mut str: *mut zend_string = ref_0 as *mut zend_string;
                 free(str as *mut ::core::ffi::c_void);
@@ -506,7 +506,7 @@ pub unsafe extern "C" fn zval_add_ref(mut p: *mut zval) {
                 _t,
                 Z_TYPE_FLAGS_MASK as uint32_t,
             ) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
         }
         crate::zend_type_core::AddRefDecision::AddRef => {

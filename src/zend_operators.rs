@@ -2633,7 +2633,7 @@ pub unsafe extern "C" fn convert_to_object(mut op: *mut zval) {
                 } else if ht != (*op).value.arr {
                     zval_ptr_dtor(op as *mut zval);
                 } else {
-                    zend_gc_delref(&raw mut (*ht).gc);
+                    zend_gc_delref(&mut (*ht).gc);
                 }
                 obj = zend_objects_new(zend_standard_class_def as *mut zend_class_entry);
                 (*obj).properties = ht;
@@ -5274,7 +5274,7 @@ pub unsafe extern "C" fn concat_function(
                 {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s_0).gc);
+                    zend_gc_addref(&mut (*__s_0).gc);
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             }
@@ -5309,7 +5309,7 @@ pub unsafe extern "C" fn concat_function(
                 {
                     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s_2).gc);
+                    zend_gc_addref(&mut (*__s_2).gc);
                     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             }
@@ -6105,7 +6105,7 @@ unsafe extern "C" fn increment_string(mut str: *mut zval) -> bool {
             (*(*str).value.str_0).len,
             false,
         ) as *mut zend_string;
-        zend_gc_delref(&raw mut (*orig_str).gc);
+        zend_gc_delref(&mut (*orig_str).gc);
     } else {
         zend_string_forget_hash_val((*str).value.str_0 as *mut zend_string);
     }
@@ -7415,7 +7415,7 @@ pub unsafe extern "C" fn zend_compare_symbol_tables(
     );
     let mut _p: *mut zend_refcounted_h = &raw mut (*ht1).gc;
     if crate::zend_type_core::flags_are_clear((*_p).u.type_info, GC_IMMUTABLE as uint32_t) {
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if zend_gc_delref(&mut *(_p)) == 0 as uint32_t {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -7423,7 +7423,7 @@ pub unsafe extern "C" fn zend_compare_symbol_tables(
     }
     let mut _p_0: *mut zend_refcounted_h = &raw mut (*ht2).gc;
     if crate::zend_type_core::flags_are_clear((*_p_0).u.type_info, GC_IMMUTABLE as uint32_t) {
-        if zend_gc_delref(_p_0) == 0 as uint32_t {
+        if zend_gc_delref(&mut *(_p_0)) == 0 as uint32_t {
             rc_dtor_func(_p_0 as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p_0 as *mut zend_refcounted);

@@ -1114,7 +1114,7 @@ pub unsafe extern "C" fn zim_SensitiveParameterValue_getValue(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
 }
 #[no_mangle]
@@ -1551,7 +1551,7 @@ pub unsafe extern "C" fn zend_get_attribute_value(
     match crate::zend_type_core::attribute_value_copy_decision(_t, _gc_flags, _gc_type) {
         crate::zend_type_core::AttributeValueCopy::Plain => {}
         crate::zend_type_core::AttributeValueCopy::AddRef => {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         crate::zend_type_core::AttributeValueCopy::CopyCtor => {
             zval_copy_ctor_func(_z1 as *mut zval);

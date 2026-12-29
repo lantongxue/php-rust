@@ -1086,7 +1086,7 @@ pub unsafe extern "C" fn zim_Closure_call(
         closure = new_closure.value.obj as *mut zend_closure;
         fci_cache.function_handler = &raw mut (*closure).func;
         zend_call_function(&raw mut fci, &raw mut fci_cache);
-        zend_gc_delref(&raw mut (*closure).std.gc);
+        zend_gc_delref(&mut (*closure).std.gc);
     } else {
         let mut fake_closure: *mut zend_closure = ::core::ptr::null_mut::<zend_closure>();
         let mut my_function: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -1725,7 +1725,7 @@ pub unsafe extern "C" fn zim_Closure_getCurrent(
         as *mut zend_object;
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = obj;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -1993,7 +1993,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
             if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s_0).gc);
+                zend_gc_addref(&mut (*__s_0).gc);
                 (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
             }
         }
@@ -2009,7 +2009,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
         if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_1).gc);
+            zend_gc_addref(&mut (*__s_1).gc);
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_hash_update(
@@ -2023,7 +2023,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
         if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_2).gc);
+            zend_gc_addref(&mut (*__s_2).gc);
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_hash_update(
@@ -2105,7 +2105,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 zend_hash_add_new(
                     val.value.arr as *mut HashTable,
@@ -3377,7 +3377,7 @@ unsafe fn zend_create_closure_ex(
             // ZVAL_OBJ_COPY(&closure->this_ptr, Z_OBJ_P(this_ptr))
             let mut __z: *mut zval = &raw mut (*closure).this_ptr;
             let mut __o: *mut zend_object = (*this_ptr).value.obj;
-            zend_gc_addref(&raw mut (*__o).gc);
+            zend_gc_addref(&mut (*__o).gc);
             (*__z).value.obj = __o;
             (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
         }
@@ -3464,7 +3464,7 @@ unsafe fn zend_create_closure_from_callable(
             // RETVAL_OBJ_COPY(fcc.object)
             let mut __z: *mut zval = return_value;
             let mut __o: *mut zend_object = fcc.object;
-            zend_gc_addref(&raw mut (*__o).gc);
+            zend_gc_addref(&mut (*__o).gc);
             (*__z).value.obj = __o;
             (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
             // zend_free_trampoline(mptr), inlined from Zend/zend_object_handlers.h:345
@@ -3605,7 +3605,7 @@ pub unsafe extern "C" fn zim_Closure_fromCallable(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         return;
     }
@@ -3772,7 +3772,7 @@ pub unsafe extern "C" fn zend_closure_from_frame(
             // RETURN_OBJ_COPY(Z_OBJ(call->This))
             let mut __z: *mut zval = return_value;
             let mut __o: *mut zend_object = (*call).This.value.obj;
-            zend_gc_addref(&raw mut (*__o).gc);
+            zend_gc_addref(&mut (*__o).gc);
             (*__z).value.obj = __o;
             (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
             return;

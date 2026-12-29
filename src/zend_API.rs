@@ -3297,7 +3297,7 @@ unsafe fn update_property(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         if (zval_update_constant_ex(&raw mut tmp, (*prop_info).ce) as ::core::ffi::c_int
             != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -3358,7 +3358,7 @@ pub unsafe extern "C" fn zend_update_class_constant(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     let mut result: zend_result = zval_update_constant_ex(&raw mut tmp, scope);
     if result as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
@@ -3541,7 +3541,7 @@ pub unsafe extern "C" fn zend_update_class_constants(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 (*dst).u2.extra = (*src).u2.extra;
                 src = src.offset(1);
@@ -3662,7 +3662,7 @@ unsafe fn _object_properties_init(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 (*dst).u2.extra = (*src).u2.extra;
                 src = src.offset(1);
@@ -9780,7 +9780,7 @@ pub unsafe extern "C" fn zend_fcall_info_args_ex(
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
                 if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc_0).gc);
+                    zend_gc_addref(&mut (*_gc_0).gc);
                 }
             }
             params = params.offset(1);
@@ -9820,7 +9820,7 @@ pub unsafe extern "C" fn zend_fcall_info_argp(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             i = i.wrapping_add(1);
         }
@@ -9850,7 +9850,7 @@ pub unsafe extern "C" fn zend_fcall_info_argv(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             i = i.wrapping_add(1);
         }
@@ -9907,7 +9907,7 @@ pub unsafe extern "C" fn zend_get_callable_zval_from_fcc(
     if crate::zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         let mut __z: *mut zval = callable;
         let mut __o: *mut zend_object = (*fcc).closure;
-        zend_gc_addref(&raw mut (*__o).gc);
+        zend_gc_addref(&mut (*__o).gc);
         (*__z).value.obj = __o as *mut zend_object;
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     } else if !(*(*fcc).function_handler).common.scope.is_null() {
@@ -9924,7 +9924,7 @@ pub unsafe extern "C" fn zend_get_callable_zval_from_fcc(
         (*__z_0).value.arr = __arr as *mut zend_array;
         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
         if crate::zend_type_core::ptr_is_present((*fcc).object.is_null()) {
-            zend_gc_addref(&raw mut (*(*fcc).object).gc);
+            zend_gc_addref(&mut (*(*fcc).object).gc);
             add_next_index_object(callable, (*fcc).object);
         } else {
             add_next_index_str(
@@ -9945,7 +9945,7 @@ pub unsafe extern "C" fn zend_get_callable_zval_from_fcc(
         if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         }
     };
@@ -11921,7 +11921,7 @@ pub(crate) unsafe extern "C" fn zend_copy_to_variable(
     }) != 0
         && crate::zend_type_core::ptr_is_present(ref_0.is_null())
     {
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_delref(&mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -12041,7 +12041,7 @@ unsafe extern "C" fn zend_assign_to_variable(
                 garbage = (*variable_ptr).value.counted;
                 zend_copy_to_variable(variable_ptr, value, value_type);
                 let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                if zend_gc_delref(_p) == 0 as uint32_t {
+                if zend_gc_delref(&mut *(_p)) == 0 as uint32_t {
                     rc_dtor_func(_p as *mut zend_refcounted);
                 } else {
                     gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -12067,7 +12067,7 @@ unsafe fn zend_safe_assign_to_variable_noref(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         let mut _p: *mut zend_refcounted_h = &raw mut (*ref_0).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if zend_gc_delref(&mut *(_p)) == 0 as uint32_t {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);

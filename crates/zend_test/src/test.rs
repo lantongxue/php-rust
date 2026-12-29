@@ -1659,7 +1659,7 @@ unsafe extern "C" fn zif_zend_test_func(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s).gc);
+        zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     zend_string_release(
@@ -2588,14 +2588,14 @@ unsafe extern "C" fn zif_zend_string_or_object(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;
     } else {
         let mut __z_1: *mut zval = return_value;
         let mut __o: *mut zend_object = object;
-        zend_gc_addref(&raw mut (*__o).gc);
+        zend_gc_addref(&mut (*__o).gc);
         (*__z_1).value.obj = __o as *mut zend_object;
         (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
@@ -2684,14 +2684,14 @@ unsafe extern "C" fn zif_zend_string_or_object_or_null(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;
     } else if php_zend_type_core::ptr_is_present(object.is_null()) {
         let mut __z_1: *mut zval = return_value;
         let mut __o: *mut zend_object = object;
-        zend_gc_addref(&raw mut (*__o).gc);
+        zend_gc_addref(&mut (*__o).gc);
         (*__z_1).value.obj = __o as *mut zend_object;
         (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
@@ -2793,14 +2793,14 @@ unsafe extern "C" fn zif_zend_string_or_stdclass(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;
     } else {
         let mut __z_1: *mut zval = return_value;
         let mut __o: *mut zend_object = object;
-        zend_gc_addref(&raw mut (*__o).gc);
+        zend_gc_addref(&mut (*__o).gc);
         (*__z_1).value.obj = __o as *mut zend_object;
         (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
@@ -3283,14 +3283,14 @@ unsafe extern "C" fn zif_zend_string_or_stdclass_or_null(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;
     } else if php_zend_type_core::ptr_is_present(object.is_null()) {
         let mut __z_1: *mut zval = return_value;
         let mut __o: *mut zend_object = object;
-        zend_gc_addref(&raw mut (*__o).gc);
+        zend_gc_addref(&mut (*__o).gc);
         (*__z_1).value.obj = __o as *mut zend_object;
         (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
@@ -3392,7 +3392,7 @@ unsafe extern "C" fn zif_zend_number_or_string(
             if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
             }
             return;
@@ -3499,7 +3499,7 @@ unsafe extern "C" fn zif_zend_number_or_string_or_null(
             if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
             }
             return;
@@ -3976,7 +3976,7 @@ unsafe extern "C" fn zif_zend_iterable_legacy(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
 }
 static arginfo_zend_iterable_legacy: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
@@ -4718,7 +4718,7 @@ unsafe extern "C" fn zif_zend_get_unit_enum(
         zend_test_unit_enum,
         b"Foo\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -5641,7 +5641,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_5).u1.type_info = IS_STRING_EX as uint32_t;
         }
     } else {
@@ -5659,7 +5659,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_6).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_0).gc);
+            zend_gc_addref(&mut (*__s_0).gc);
             (*__z_6).u1.type_info = IS_STRING_EX as uint32_t;
         }
     } else {
@@ -5677,7 +5677,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_7).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_1).gc);
+            zend_gc_addref(&mut (*__s_1).gc);
             (*__z_7).u1.type_info = IS_STRING_EX as uint32_t;
         }
     } else {
@@ -5695,7 +5695,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_8).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_2).gc);
+            zend_gc_addref(&mut (*__s_2).gc);
             (*__z_8).u1.type_info = IS_STRING_EX as uint32_t;
         }
     } else {
@@ -5721,7 +5721,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_10).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_3).gc);
+            zend_gc_addref(&mut (*__s_3).gc);
             (*__z_10).u1.type_info = IS_STRING_EX as uint32_t;
         }
     } else {
@@ -5739,7 +5739,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_11).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_4).gc);
+            zend_gc_addref(&mut (*__s_4).gc);
             (*__z_11).u1.type_info = IS_STRING_EX as uint32_t;
         }
     } else {
@@ -5757,7 +5757,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_5).gc);
+            zend_gc_addref(&mut (*__s_5).gc);
             (*__z_12).u1.type_info = IS_STRING_EX as uint32_t;
         }
     } else {
@@ -6005,7 +6005,7 @@ unsafe extern "C" fn zif_zend_test_fill_packed_array(
                         let mut __z: *mut zval = __zv;
                         (*__z).value.arr = __arr as *mut zend_array;
                         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-                        zend_gc_try_delref(&raw mut (*_arr).gc);
+                        zend_gc_try_delref(&mut (*_arr).gc);
                     }
                 }
                 if !zend_parse_arg_array_ht(
@@ -7465,7 +7465,7 @@ unsafe extern "C" fn zim_ZendTestParameterAttribute___construct(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s).gc);
+        zend_gc_addref(&mut (*__s).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
@@ -8429,7 +8429,7 @@ unsafe extern "C" fn zend_test_internal_dnf_arguments(
     }
     let mut __z_0: *mut zval = return_value;
     let mut __o: *mut zend_object = obj;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -14503,7 +14503,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_0).gc);
+        zend_gc_addref(&mut (*__s_0).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh1 = (*(&raw mut (*attribute_NoDiscard_func_zend_test_nodiscard_0)
@@ -14545,7 +14545,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_1).gc);
+        zend_gc_addref(&mut (*__s_1).gc);
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh2 = (*(&raw mut (*attribute_Deprecated_func_zend_test_deprecated_nodiscard_0)

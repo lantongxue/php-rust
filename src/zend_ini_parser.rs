@@ -700,7 +700,7 @@ unsafe extern "C" fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut
                     as ::core::ffi::c_long
                     != 0
                 {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 } else {
                     zval_copy_ctor_func(_z1 as *mut zval);
                 }

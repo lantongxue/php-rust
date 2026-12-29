@@ -509,7 +509,7 @@ unsafe fn zend_try_inline_call(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 (*opline).opcode = ZEND_QM_ASSIGN as uint8_t;
                 (*opline).op1_type = IS_CONST as uint8_t;

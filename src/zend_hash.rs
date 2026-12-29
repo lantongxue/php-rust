@@ -413,7 +413,7 @@ pub extern "C" fn zend_gc_set_refcount(
     return (*p).refcount;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
+pub extern "C" fn zend_gc_addref(p: &mut zend_refcounted_h) -> uint32_t {
     (*p).refcount = (*p).refcount.wrapping_add(1);
     return (*p).refcount;
 }
@@ -424,7 +424,7 @@ pub unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
+pub extern "C" fn zend_gc_delref(p: &mut zend_refcounted_h) -> uint32_t {
     (*p).refcount = (*p).refcount.wrapping_sub(1);
     return (*p).refcount;
 }
@@ -434,7 +434,7 @@ pub unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
 }
 #[inline(always)]
 pub unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
-    return zend_gc_addref(&raw mut (*(*pz).value.counted).gc);
+    return zend_gc_addref(&mut (*(*pz).value.counted).gc);
 }
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
@@ -447,14 +447,14 @@ pub unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_u
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return zend_gc_addref(&raw mut (*s).gc);
+        return zend_gc_addref(&mut (*s).gc);
     }
     return 1 as uint32_t;
 }
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        return zend_gc_delref(&raw mut (*s).gc);
+        return zend_gc_delref(&mut (*s).gc);
     }
     return 1 as uint32_t;
 }
@@ -832,7 +832,7 @@ pub unsafe extern "C" fn zend_string_init(
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
+        if zend_gc_delref(&mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
                 != 0
@@ -847,7 +847,7 @@ pub unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 #[inline(always)]
 pub unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
+        if zend_gc_delref(&mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
             } else {
@@ -889,44 +889,44 @@ pub unsafe extern "C" fn zend_inline_hash_func(
             .wrapping_mul(33 as zend_ulong)
             .wrapping_mul(33 as zend_ulong)
             .wrapping_add(
-                ((*str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                ((*str.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     * 33 as ::core::ffi::c_int
                     * 33 as ::core::ffi::c_int) as ::core::ffi::c_long
                     * 33 as ::core::ffi::c_long) as zend_ulong,
             )
             .wrapping_add(
-                ((*str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                ((*str.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     * 33 as ::core::ffi::c_int) as ::core::ffi::c_long
                     * 33 as ::core::ffi::c_long) as zend_ulong,
             )
             .wrapping_add(
-                (*str.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
+                (*str.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
                     * 33 as ::core::ffi::c_long) as zend_ulong,
             )
-            .wrapping_add(*str.offset(3 as ::core::ffi::c_int as isize) as zend_ulong);
+            .wrapping_add(*str.wrapping_offset(3 as ::core::ffi::c_int as isize) as zend_ulong);
         hash = hash
             .wrapping_mul(33 as zend_ulong)
             .wrapping_mul(33 as zend_ulong)
             .wrapping_mul(33 as zend_ulong)
             .wrapping_mul(33 as zend_ulong)
             .wrapping_add(
-                ((*str.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                ((*str.wrapping_offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     * 33 as ::core::ffi::c_int
                     * 33 as ::core::ffi::c_int) as ::core::ffi::c_long
                     * 33 as ::core::ffi::c_long) as zend_ulong,
             )
             .wrapping_add(
-                ((*str.offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                ((*str.wrapping_offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     * 33 as ::core::ffi::c_int) as ::core::ffi::c_long
                     * 33 as ::core::ffi::c_long) as zend_ulong,
             )
             .wrapping_add(
-                (*str.offset(6 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
+                (*str.wrapping_offset(6 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
                     * 33 as ::core::ffi::c_long) as zend_ulong,
             )
-            .wrapping_add(*str.offset(7 as ::core::ffi::c_int as isize) as zend_ulong);
+            .wrapping_add(*str.wrapping_offset(7 as ::core::ffi::c_int as isize) as zend_ulong);
         len = len.wrapping_sub(8 as size_t);
-        str = str.offset(8 as ::core::ffi::c_int as isize);
+        str = str.wrapping_offset(8 as ::core::ffi::c_int as isize);
     }
     if len >= 4 as size_t {
         hash = hash
@@ -935,23 +935,23 @@ pub unsafe extern "C" fn zend_inline_hash_func(
             .wrapping_mul(33 as zend_ulong)
             .wrapping_mul(33 as zend_ulong)
             .wrapping_add(
-                ((*str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                ((*str.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     * 33 as ::core::ffi::c_int
                     * 33 as ::core::ffi::c_int) as ::core::ffi::c_long
                     * 33 as ::core::ffi::c_long) as zend_ulong,
             )
             .wrapping_add(
-                ((*str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                ((*str.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     * 33 as ::core::ffi::c_int) as ::core::ffi::c_long
                     * 33 as ::core::ffi::c_long) as zend_ulong,
             )
             .wrapping_add(
-                (*str.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
+                (*str.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
                     * 33 as ::core::ffi::c_long) as zend_ulong,
             )
-            .wrapping_add(*str.offset(3 as ::core::ffi::c_int as isize) as zend_ulong);
+            .wrapping_add(*str.wrapping_offset(3 as ::core::ffi::c_int as isize) as zend_ulong);
         len = len.wrapping_sub(4 as size_t);
-        str = str.offset(4 as ::core::ffi::c_int as isize);
+        str = str.wrapping_offset(4 as ::core::ffi::c_int as isize);
     }
     if len >= 2 as size_t {
         if len > 2 as size_t {
@@ -960,24 +960,24 @@ pub unsafe extern "C" fn zend_inline_hash_func(
                 .wrapping_mul(33 as zend_ulong)
                 .wrapping_mul(33 as zend_ulong)
                 .wrapping_add(
-                    ((*str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                    ((*str.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                         * 33 as ::core::ffi::c_int) as ::core::ffi::c_long
                         * 33 as ::core::ffi::c_long) as zend_ulong,
                 )
                 .wrapping_add(
-                    (*str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
+                    (*str.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
                         * 33 as ::core::ffi::c_long) as zend_ulong,
                 )
-                .wrapping_add(*str.offset(2 as ::core::ffi::c_int as isize) as zend_ulong);
+                .wrapping_add(*str.wrapping_offset(2 as ::core::ffi::c_int as isize) as zend_ulong);
         } else {
             hash = hash
                 .wrapping_mul(33 as zend_ulong)
                 .wrapping_mul(33 as zend_ulong)
                 .wrapping_add(
-                    (*str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
+                    (*str.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_long
                         * 33 as ::core::ffi::c_long) as zend_ulong,
                 )
-                .wrapping_add(*str.offset(1 as ::core::ffi::c_int as isize) as zend_ulong);
+                .wrapping_add(*str.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_ulong);
         }
     } else if crate::zend_type_core::value_is_nonzero(len) {
         hash = hash
@@ -1073,7 +1073,7 @@ pub unsafe extern "C" fn zend_hash_str_find_ptr(
 pub unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
     if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
-        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
+        if zend_gc_delref(&mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
         } else {
             gc_check_possible_root(ref_0);
@@ -11196,7 +11196,7 @@ pub unsafe extern "C" fn zend_hash_get_current_key_zval_ex(
             if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
             }
         } else {
@@ -11803,9 +11803,9 @@ pub unsafe extern "C" fn zend_array_sort_ex(
     if crate::zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
         zend_hash_packed_to_hash(ht);
     }
-    zend_gc_addref(&raw mut (*ht).gc);
+    zend_gc_addref(&mut (*ht).gc);
     zend_hash_sort_internal(ht, sort, compar, renumber);
-    if (zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_delref(&mut (*ht).gc) == 0 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -12165,7 +12165,7 @@ pub unsafe extern "C" fn zend_symtable_to_proptable(mut ht: *mut HashTable) -> *
             3113573731587908126 => {}
             _ => {
                 if crate::zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
-                    zend_gc_addref(&raw mut (*ht).gc);
+                    zend_gc_addref(&mut (*ht).gc);
                 }
                 return ht;
             }
@@ -12376,7 +12376,7 @@ pub unsafe extern "C" fn zend_proptable_to_symtable(
         & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
         == 0)
     {
-        zend_gc_addref(&raw mut (*ht).gc);
+        zend_gc_addref(&mut (*ht).gc);
     }
     return ht;
 }

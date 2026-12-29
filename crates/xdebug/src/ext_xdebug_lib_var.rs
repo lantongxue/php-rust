@@ -1074,7 +1074,7 @@ unsafe fn handle_spl_classes(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         if php_zend_type_core::ptr_is_present((*myht).is_null()) {
             zend_array_release(*myht);
@@ -1169,7 +1169,7 @@ unsafe fn fetch_zval_from_symbol_table(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
             } else {
                 element_length = name_length;
@@ -1225,7 +1225,7 @@ unsafe fn fetch_zval_from_symbol_table(
                             (*_z1_0).value.counted = _gc_0;
                             (*_z1_0).u1.type_info = _t_0;
                             if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                zend_gc_addref(&raw mut (*_gc_0).gc);
+                                zend_gc_addref(&mut (*_gc_0).gc);
                             }
                         }
                     }
@@ -1251,7 +1251,7 @@ unsafe fn fetch_zval_from_symbol_table(
                 (*_z1_1).value.counted = _gc_1;
                 (*_z1_1).u1.type_info = _t_1;
                 if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc_1).gc);
+                    zend_gc_addref(&mut (*_gc_1).gc);
                 }
                 current_block = 4465625859357894654;
             } else if xdebug_globals.globals.debugger.context.virtual_exception_value
@@ -1264,7 +1264,7 @@ unsafe fn fetch_zval_from_symbol_table(
             {
                 let mut __z: *mut zval = &raw mut tmp_retval;
                 let mut __o: *mut zend_object = executor_globals.exception;
-                zend_gc_addref(&raw mut (*__o).gc);
+                zend_gc_addref(&mut (*__o).gc);
                 (*__z).value.obj = __o as *mut zend_object;
                 (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
                 current_block = 4465625859357894654;
@@ -1312,7 +1312,7 @@ unsafe fn fetch_zval_from_symbol_table(
                                     (*_z1_2).value.counted = _gc_2;
                                     (*_z1_2).u1.type_info = _t_2;
                                     if php_zend_type_core::flags_any_set(_t_2, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                        zend_gc_addref(&raw mut (*_gc_2).gc);
+                                        zend_gc_addref(&mut (*_gc_2).gc);
                                     }
                                     current_block = 4465625859357894654;
                                     break;
@@ -1363,7 +1363,7 @@ unsafe fn fetch_zval_from_symbol_table(
                     (*_z1_5).value.counted = _gc_5;
                     (*_z1_5).u1.type_info = _t_5;
                     if php_zend_type_core::flags_any_set(_t_5, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc_5).gc);
+                        zend_gc_addref(&mut (*_gc_5).gc);
                     }
                     current_block = 4465625859357894654;
                 } else {
@@ -1417,7 +1417,7 @@ unsafe fn fetch_zval_from_symbol_table(
                             (*_z1_6).value.counted = _gc_6;
                             (*_z1_6).u1.type_info = _t_6;
                             if php_zend_type_core::flags_any_set(_t_6, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                zend_gc_addref(&raw mut (*_gc_6).gc);
+                                zend_gc_addref(&mut (*_gc_6).gc);
                             }
                             if php_zend_type_core::ptr_is_present(myht.is_null()) {
                                 zend_array_release(myht as *mut zend_array);
@@ -1442,7 +1442,7 @@ unsafe fn fetch_zval_from_symbol_table(
                             (*_z1_7).value.counted = _gc_7;
                             (*_z1_7).u1.type_info = _t_7;
                             if php_zend_type_core::flags_any_set(_t_7, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                zend_gc_addref(&raw mut (*_gc_7).gc);
+                                zend_gc_addref(&mut (*_gc_7).gc);
                             }
                             if php_zend_type_core::ptr_is_present(myht.is_null()) {
                                 zend_array_release(myht as *mut zend_array);
@@ -1485,7 +1485,7 @@ unsafe fn fetch_zval_from_symbol_table(
                                 (*_z1_8).value.counted = _gc_8;
                                 (*_z1_8).u1.type_info = _t_8;
                                 if php_zend_type_core::flags_any_set(_t_8, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                    zend_gc_addref(&raw mut (*_gc_8).gc);
+                                    zend_gc_addref(&mut (*_gc_8).gc);
                                 }
                                 current_block = 4465625859357894654;
                             } else {
@@ -1522,7 +1522,7 @@ unsafe fn fetch_zval_from_symbol_table(
                                         (*_z1_9).value.counted = _gc_9;
                                         (*_z1_9).u1.type_info = _t_9;
                                         if php_zend_type_core::flags_any_set(_t_9, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                            zend_gc_addref(&raw mut (*_gc_9).gc);
+                                            zend_gc_addref(&mut (*_gc_9).gc);
                                         }
                                         current_block = 4465625859357894654;
                                     } else {
@@ -1558,7 +1558,7 @@ unsafe fn fetch_zval_from_symbol_table(
                                                 (*_z1_10).value.counted = _gc_10;
                                                 (*_z1_10).u1.type_info = _t_10;
                                                 if php_zend_type_core::flags_any_set(_t_10, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                                    zend_gc_addref(&raw mut (*_gc_10).gc);
+                                                    zend_gc_addref(&mut (*_gc_10).gc);
                                                 }
                                                 current_block = 4465625859357894654;
                                             } else {
@@ -1594,7 +1594,7 @@ unsafe fn fetch_zval_from_symbol_table(
                                                         (*_z1_11).value.counted = _gc_11;
                                                         (*_z1_11).u1.type_info = _t_11;
                                                         if php_zend_type_core::flags_any_set(_t_11, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                                            zend_gc_addref(&raw mut (*_gc_11).gc);
+                                                            zend_gc_addref(&mut (*_gc_11).gc);
                                                         }
                                                         current_block = 4465625859357894654;
                                                     } else {
@@ -1652,7 +1652,7 @@ unsafe fn fetch_zval_from_symbol_table(
                     (*_z1_3).value.counted = _gc_3;
                     (*_z1_3).u1.type_info = _t_3;
                     if php_zend_type_core::flags_any_set(_t_3, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc_3).gc);
+                        zend_gc_addref(&mut (*_gc_3).gc);
                     }
                 } else {
                     tmp_retval.u1.type_info = IS_UNDEF as uint32_t;
@@ -1671,7 +1671,7 @@ unsafe fn fetch_zval_from_symbol_table(
                     (*_z1_4).value.counted = _gc_4;
                     (*_z1_4).u1.type_info = _t_4;
                     if php_zend_type_core::flags_any_set(_t_4, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc_4).gc);
+                        zend_gc_addref(&mut (*_gc_4).gc);
                     }
                 }
             }

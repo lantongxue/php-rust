@@ -4731,7 +4731,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 (*dst).u2.extra = (*src).u2.extra;
                 if crate::zend_type_core::TypeInfo::new((*dst).u1.type_info).type_tag() == IS_CONSTANT_AST as u8 {
@@ -5420,7 +5420,7 @@ unsafe fn check_trait_property_or_constant_value_compatibility(
                 as ::core::ffi::c_long
                 != 0
             {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             } else {
                 zval_copy_ctor_func(_z1 as *mut zval);
             }
@@ -5454,7 +5454,7 @@ unsafe fn check_trait_property_or_constant_value_compatibility(
                 as ::core::ffi::c_long
                 != 0
             {
-                zend_gc_addref(&raw mut (*_gc_0).gc);
+                zend_gc_addref(&mut (*_gc_0).gc);
             } else {
                 zval_copy_ctor_func(_z1_0 as *mut zval);
             }
@@ -7142,7 +7142,7 @@ unsafe fn zend_do_traits_constant_binding(
                         if crate::zend_type_core::ptr_is_present((*constant).attributes.is_null())
                             && crate::zend_type_core::flags_are_clear(zval_gc_flags((*(*constant).attributes).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         {
-                            zend_gc_addref(&raw mut (*(*constant).attributes).gc);
+                            zend_gc_addref(&mut (*(*constant).attributes).gc);
                         }
                         zend_hash_update_ptr(
                             &raw mut (*ce).constants_table,
@@ -7432,7 +7432,7 @@ unsafe fn zend_do_traits_property_binding(
                                 (*new_prop).attributes = (*property_info).attributes;
                                 if crate::zend_type_core::flags_are_clear(zval_gc_flags((*(*new_prop).attributes).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                                 {
-                                    zend_gc_addref(&raw mut (*(*new_prop).attributes).gc);
+                                    zend_gc_addref(&mut (*(*new_prop).attributes).gc);
                                 }
                             }
                             if crate::zend_type_core::ptr_is_present((*property_info).hooks.is_null()) {

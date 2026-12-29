@@ -398,7 +398,7 @@ pub unsafe extern "C" fn zend_iterator_init(mut iter: *mut zend_object_iterator)
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_iterator_dtor(mut iter: *mut zend_object_iterator) {
-    if zend_gc_delref(&raw mut (*iter).std.gc) > 0 as uint32_t {
+    if zend_gc_delref(&mut (*iter).std.gc) > 0 as uint32_t {
         return;
     }
     zend_objects_store_del(&raw mut (*iter).std);

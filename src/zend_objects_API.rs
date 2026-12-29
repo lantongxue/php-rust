@@ -530,11 +530,11 @@ pub unsafe extern "C" fn zend_objects_store_call_destructors(mut objects: *mut z
                         )
                         || !(*(*obj).ce).destructor.is_null()
                     {
-                        zend_gc_addref(&raw mut (*obj).gc);
+                        zend_gc_addref(&mut (*obj).gc);
                         (*(*obj).handlers)
                             .dtor_obj
                             .expect("non-null function pointer")(obj);
-                        zend_gc_delref(&raw mut (*obj).gc);
+                        zend_gc_delref(&mut (*obj).gc);
                     }
                 }
             }
@@ -590,7 +590,7 @@ pub unsafe extern "C" fn zend_objects_store_free_object_storage(
                         )
                         || crate::zend_type_core::flags_any_set(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_WEAKLY_REFERENCED as uint32_t)
                     {
-                        zend_gc_addref(&raw mut (*obj).gc);
+                        zend_gc_addref(&mut (*obj).gc);
                         (*(*obj).handlers)
                             .free_obj
                             .expect("non-null function pointer")(obj);
@@ -608,7 +608,7 @@ pub unsafe extern "C" fn zend_objects_store_free_object_storage(
             if crate::zend_type_core::flags_are_clear(obj as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t) {
                 if crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t) {
                     (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 9).bits();
-                    zend_gc_addref(&raw mut (*obj).gc);
+                    zend_gc_addref(&mut (*obj).gc);
                     (*(*obj).handlers)
                         .free_obj
                         .expect("non-null function pointer")(obj);
@@ -686,7 +686,7 @@ pub unsafe extern "C" fn zend_objects_store_del(mut object: *mut zend_object) {
             (*(*object).handlers)
                 .dtor_obj
                 .expect("non-null function pointer")(object);
-            zend_gc_delref(&raw mut (*object).gc);
+            zend_gc_delref(&mut (*object).gc);
         }
     }
     if zend_gc_refcount(&*(&(*object).gc)) == 0 as uint32_t {

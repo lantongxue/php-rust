@@ -4800,7 +4800,7 @@ unsafe fn zend_try_ct_eval_const(
                 as ::core::ffi::c_long
                 != 0
             {
-                zend_gc_addref(&raw mut (*_gc_0).gc);
+                zend_gc_addref(&mut (*_gc_0).gc);
             } else {
                 zval_copy_ctor_func(_z1_0);
             }
@@ -4964,7 +4964,7 @@ unsafe fn zend_try_compile_const_expr_resolve_class_name(
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s).gc);
+                    zend_gc_addref(&mut (*__s).gc);
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                 }
                 return crate::zend_type_core::c_bool_is_true(1);
@@ -4987,7 +4987,7 @@ unsafe fn zend_try_compile_const_expr_resolve_class_name(
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s_0).gc);
+                    zend_gc_addref(&mut (*__s_0).gc);
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
                 }
                 return crate::zend_type_core::c_bool_is_true(1);
@@ -5100,7 +5100,7 @@ unsafe fn zend_try_ct_eval_class_const(
                 as ::core::ffi::c_long
                 != 0
             {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             } else {
                 zval_copy_ctor_func(_z1);
             }
@@ -5124,7 +5124,7 @@ unsafe fn zend_try_ct_eval_class_const(
                 as ::core::ffi::c_long
                 != 0
             {
-                zend_gc_addref(&raw mut (*_gc_0).gc);
+                zend_gc_addref(&mut (*_gc_0).gc);
             } else {
                 zval_copy_ctor_func(_z1_0);
             }
@@ -8854,7 +8854,7 @@ unsafe fn zend_compile_assert(
             if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             }
             opline = zend_emit_op(
@@ -9581,7 +9581,7 @@ unsafe fn zend_compile_ns_call(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             jmp_fl_opnum = get_next_op_number();
             zend_emit_op(
@@ -15413,7 +15413,7 @@ unsafe fn zend_compile_params(
             if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             }
             value_node.op_type = IS_CV as uint8_t;
@@ -18115,7 +18115,7 @@ unsafe fn zend_compile_enum_case(mut ast: *mut zend_ast) {
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s).gc);
+        zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let mut class_name_ast: *mut zend_ast = zend_ast_create_zval(&raw mut class_name_zval);
@@ -18130,7 +18130,7 @@ unsafe fn zend_compile_enum_case(mut ast: *mut zend_ast) {
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_0).gc);
+        zend_gc_addref(&mut (*__s_0).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let mut case_name_ast: *mut zend_ast = zend_ast_create_zval(&raw mut case_name_zval);
@@ -18927,7 +18927,7 @@ unsafe fn zend_try_ct_eval_magic_const(
             if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
             }
         }
@@ -18980,7 +18980,7 @@ unsafe fn zend_try_ct_eval_magic_const(
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s_1).gc);
+                    zend_gc_addref(&mut (*__s_1).gc);
                     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             } else {
@@ -19034,7 +19034,7 @@ unsafe fn zend_try_ct_eval_magic_const(
                     if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         (*__z_7).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
-                        zend_gc_addref(&raw mut (*__s_6).gc);
+                        zend_gc_addref(&mut (*__s_6).gc);
                         (*__z_7).u1.type_info = IS_STRING_EX as uint32_t;
                     }
                 }
@@ -19056,7 +19056,7 @@ unsafe fn zend_try_ct_eval_magic_const(
                     if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         (*__z_9).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
-                        zend_gc_addref(&raw mut (*__s_8).gc);
+                        zend_gc_addref(&mut (*__s_8).gc);
                         (*__z_9).u1.type_info = IS_STRING_EX as uint32_t;
                     }
                 }
@@ -19075,7 +19075,7 @@ unsafe fn zend_try_ct_eval_magic_const(
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_10).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_11).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s_10).gc);
+                    zend_gc_addref(&mut (*__s_10).gc);
                     (*__z_11).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             } else {
@@ -19094,7 +19094,7 @@ unsafe fn zend_try_ct_eval_magic_const(
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_13).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s_12).gc);
+                    zend_gc_addref(&mut (*__s_12).gc);
                     (*__z_13).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             } else {
@@ -22398,7 +22398,7 @@ pub unsafe extern "C" fn zend_const_expr_to_zval(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
 }
 #[no_mangle]
@@ -22587,7 +22587,7 @@ unsafe fn zend_compile_expr_inner(mut result: *mut znode, mut ast: *mut zend_ast
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             (*result).op_type = IS_CONST as uint8_t;
             return;
@@ -22922,7 +22922,7 @@ pub unsafe extern "C" fn zend_try_ct_eval_cast(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             convert_to_array(result);
             return true_0 != 0;
@@ -23265,7 +23265,7 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
                         (*_z1).value.counted = _gc;
                         (*_z1).u1.type_info = _t;
                         if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc).gc);
+                            zend_gc_addref(&mut (*_gc).gc);
                         }
                     } else {
                         return;
@@ -23283,7 +23283,7 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
                         (*_z1_0).value.counted = _gc_0;
                         (*_z1_0).u1.type_info = _t_0;
                         if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc_0).gc);
+                            zend_gc_addref(&mut (*_gc_0).gc);
                         }
                     } else {
                         return;

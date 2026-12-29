@@ -484,7 +484,7 @@ pub unsafe extern "C" fn zend_object_dtor_dynamic_properties(mut object: *mut ze
             & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
             == 0)
         {
-            if (zend_gc_delref(&raw mut (*(*object).properties).gc) == 0 as uint32_t)
+            if (zend_gc_delref(&mut (*(*object).properties).gc) == 0 as uint32_t)
                 && (zval_gc_type((*(*object).properties).gc.u.type_info) as ::core::ffi::c_int
                     != 1 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long
@@ -675,7 +675,7 @@ pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_objec
                 return;
             }
         }
-        zend_gc_addref(&raw mut (*object).gc);
+        zend_gc_addref(&mut (*object).gc);
         old_exception = ::core::ptr::null_mut::<zend_object>();
         if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             if executor_globals.exception == object {
@@ -1126,7 +1126,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                 == 0)
             {
-                zend_gc_addref(&raw mut (*(*old_object).properties).gc);
+                zend_gc_addref(&mut (*(*old_object).properties).gc);
             }
             (*new_object).properties = (*old_object).properties;
             return;

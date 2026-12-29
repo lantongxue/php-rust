@@ -1301,7 +1301,7 @@ unsafe fn zend_deprecated_dynamic_property(
     mut obj: *mut zend_object,
     mut member: *const zend_string,
 ) -> bool {
-    zend_gc_addref(&raw mut (*obj).gc);
+    zend_gc_addref(&mut (*obj).gc);
     zend_error(
         E_DEPRECATED,
         b"Creation of dynamic property %s::$%s is deprecated\0" as *const u8
@@ -1309,7 +1309,7 @@ unsafe fn zend_deprecated_dynamic_property(
         &raw mut (*(*(*obj).ce).name).val as *mut ::core::ffi::c_char,
         &raw const (*member).val as *const ::core::ffi::c_char,
     );
-    if (zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_delref(&mut (*obj).gc) == 0 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1830,7 +1830,7 @@ pub unsafe extern "C" fn zend_get_property_guard(
             if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             }
             return &raw mut (*zv).u2.guard;
@@ -1937,7 +1937,7 @@ pub unsafe extern "C" fn zend_get_property_guard(
         if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_0).gc);
+            zend_gc_addref(&mut (*__s_0).gc);
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         }
         (*zv).u2.guard &= !ZEND_GUARD_PROPERTY_MASK as uint32_t;
@@ -2103,7 +2103,7 @@ unsafe fn zend_call_get_hook(
         }
         return false_0 != 0;
     }
-    zend_gc_addref(&raw mut (*zobj).gc);
+    zend_gc_addref(&mut (*zobj).gc);
     zend_call_known_instance_method_with_0_params(get, zobj, rv);
     zend_object_release(zobj);
     return true_0 != 0;
@@ -2262,7 +2262,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc_0).gc);
+                        zend_gc_addref(&mut (*_gc_0).gc);
                     }
                     retval = rv;
                 }
@@ -2384,7 +2384,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                     (*_z1).value.counted = _gc;
                     (*_z1).u1.type_info = _t;
                     if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc).gc);
+                        zend_gc_addref(&mut (*_gc).gc);
                     }
                     retval = rv;
                 } else if zval_get_type(retval) as ::core::ffi::c_int == IS_UNDEF
@@ -2451,7 +2451,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                 };
                 guard = zend_get_property_guard(zobj, name);
                 if crate::zend_type_core::flags_are_clear(*guard, IN_ISSET as uint32_t) {
-                    zend_gc_addref(&raw mut (*zobj).gc);
+                    zend_gc_addref(&mut (*zobj).gc);
                     *guard |= IN_ISSET as uint32_t;
                     zend_std_call_issetter(zobj, name, &raw mut tmp_result);
                     *guard &= !IN_ISSET as uint32_t;
@@ -2497,7 +2497,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                 _ => {
                     match current_block {
                         13975875303307902086 => {
-                            zend_gc_addref(&raw mut (*zobj).gc);
+                            zend_gc_addref(&mut (*zobj).gc);
                         }
                         _ => {}
                     }
@@ -2636,7 +2636,7 @@ unsafe fn forward_write_to_lazy_object(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     let mut instance: *mut zend_object = zend_lazy_object_init(zobj);
     if crate::zend_type_core::ptr_is_absent(instance.is_null()) {
@@ -2713,7 +2713,7 @@ pub unsafe extern "C" fn zend_std_write_property(
                     & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                     == 0)
                 {
-                    zend_gc_delref(&raw mut (*(*zobj).properties).gc);
+                    zend_gc_delref(&mut (*(*zobj).properties).gc);
                 }
                 (*zobj).properties = zend_array_dup((*zobj).properties);
             }
@@ -2813,7 +2813,7 @@ pub unsafe extern "C" fn zend_std_write_property(
                 );
                 variable_ptr = &raw mut executor_globals.error_zval;
             } else {
-                zend_gc_addref(&raw mut (*zobj).gc);
+                zend_gc_addref(&mut (*zobj).gc);
                 zend_call_known_instance_method_with_1_params(
                     set,
                     zobj,
@@ -2933,7 +2933,7 @@ pub unsafe extern "C" fn zend_std_write_property(
                     guard = zend_get_property_guard(zobj, name);
                 }
                 if crate::zend_type_core::flags_are_clear(*guard, IN_SET as uint32_t) {
-                    zend_gc_addref(&raw mut (*zobj).gc);
+                    zend_gc_addref(&mut (*zobj).gc);
                     *guard |= IN_SET as uint32_t;
                     zend_std_call_setter(zobj, name, value);
                     *guard &= !IN_SET as uint32_t;
@@ -3049,10 +3049,10 @@ pub unsafe extern "C" fn zend_std_write_property(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            zend_gc_addref(&raw mut (*zobj).gc);
+            zend_gc_addref(&mut (*zobj).gc);
             let mut type_matched: bool =
                 zend_verify_property_type(prop_info, &raw mut tmp, property_uses_strict_types());
-            if (zend_gc_delref(&raw mut (*zobj).gc) == 0 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_delref(&mut (*zobj).gc) == 0 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -3084,7 +3084,7 @@ pub unsafe extern "C" fn zend_std_write_property(
                 &raw mut garbage,
             );
             if crate::zend_type_core::ptr_is_present(garbage.is_null()) {
-                if zend_gc_delref(&raw mut (*garbage).gc) == 0 as uint32_t {
+                if zend_gc_delref(&mut (*garbage).gc) == 0 as uint32_t {
                     let mut execute_data: *mut zend_execute_data =
                         executor_globals.current_execute_data as *mut zend_execute_data;
                     if crate::zend_type_core::ptr_is_present(execute_data.is_null())
@@ -3179,7 +3179,7 @@ pub unsafe extern "C" fn zend_std_read_dimension(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
         }
-        zend_gc_addref(&raw mut (*object).gc);
+        zend_gc_addref(&mut (*object).gc);
         if type_0 == BP_VAR_IS {
             zend_call_known_instance_method_with_1_params(
                 (*funcs).zf_offsetexists as *mut zend_function,
@@ -3266,7 +3266,7 @@ pub unsafe extern "C" fn zend_std_write_dimension(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
         }
-        zend_gc_addref(&raw mut (*object).gc);
+        zend_gc_addref(&mut (*object).gc);
         zend_call_known_instance_method_with_2_params(
             (*funcs).zf_offsetset as *mut zend_function,
             object,
@@ -3320,7 +3320,7 @@ pub unsafe extern "C" fn zend_std_has_dimension(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        zend_gc_addref(&raw mut (*object).gc);
+        zend_gc_addref(&mut (*object).gc);
         zend_call_known_instance_method_with_1_params(
             (*funcs).zf_offsetexists as *mut zend_function,
             object,
@@ -3383,7 +3383,7 @@ pub unsafe extern "C" fn zend_std_get_property_ptr_ptr(
                     & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                     == 0)
                 {
-                    zend_gc_delref(&raw mut (*(*zobj).properties).gc);
+                    zend_gc_delref(&mut (*(*zobj).properties).gc);
                 }
                 (*zobj).properties = zend_array_dup((*zobj).properties);
             }
@@ -3700,7 +3700,7 @@ pub unsafe extern "C" fn zend_std_unset_property(
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                 == 0)
             {
-                zend_gc_delref(&raw mut (*(*zobj).properties).gc);
+                zend_gc_delref(&mut (*(*zobj).properties).gc);
             }
             (*zobj).properties = zend_array_dup((*zobj).properties);
         }
@@ -3742,7 +3742,7 @@ pub unsafe extern "C" fn zend_std_unset_property(
             guard = zend_get_property_guard(zobj, name);
         }
         if crate::zend_type_core::flags_are_clear(*guard, IN_UNSET as uint32_t) {
-            zend_gc_addref(&raw mut (*zobj).gc);
+            zend_gc_addref(&mut (*zobj).gc);
             *guard |= IN_UNSET as uint32_t;
             zend_std_call_unsetter(zobj, name);
             *guard &= !IN_UNSET as uint32_t;
@@ -3811,7 +3811,7 @@ pub unsafe extern "C" fn zend_std_unset_dimension(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        zend_gc_addref(&raw mut (*object).gc);
+        zend_gc_addref(&mut (*object).gc);
         zend_call_known_instance_method_with_1_params(
             (*funcs).zf_offsetunset as *mut zend_function,
             object,
@@ -4015,7 +4015,7 @@ unsafe extern "C" fn zif_zend_parent_hook_get_trampoline(
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
             if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc_0).gc);
+                zend_gc_addref(&mut (*_gc_0).gc);
             }
         }
     }
@@ -4099,7 +4099,7 @@ unsafe extern "C" fn zif_zend_parent_hook_set_trampoline(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     }
     zend_string_release((*(*execute_data).func).common.function_name as *mut zend_string);
@@ -5244,7 +5244,7 @@ pub unsafe extern "C" fn zend_class_init_statics(mut class_type: *mut zend_class
                         as ::core::ffi::c_long
                         != 0
                     {
-                        zend_gc_addref(&raw mut (*_gc).gc);
+                        zend_gc_addref(&mut (*_gc).gc);
                     } else {
                         zval_copy_ctor_func(_z1 as *mut zval);
                     }
@@ -5543,8 +5543,8 @@ pub unsafe extern "C" fn zend_std_compare_objects(
             return ZEND_UNCOMPARABLE;
         }
         (*(*o1).value.counted).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*o1).value.counted).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
-        zend_gc_addref(&raw mut (*zobj1).gc);
-        zend_gc_addref(&raw mut (*zobj2).gc);
+        zend_gc_addref(&mut (*zobj1).gc);
+        zend_gc_addref(&mut (*zobj2).gc);
         let mut ret_0: ::core::ffi::c_int = 0;
         i = 0 as ::core::ffi::c_int;
         loop {
@@ -5595,8 +5595,8 @@ pub unsafe extern "C" fn zend_std_compare_objects(
         zend_object_release(zobj2);
         return ret_0;
     } else {
-        zend_gc_addref(&raw mut (*zobj1).gc);
-        zend_gc_addref(&raw mut (*zobj2).gc);
+        zend_gc_addref(&mut (*zobj1).gc);
+        zend_gc_addref(&mut (*zobj2).gc);
         let mut ret_1: ::core::ffi::c_int = zend_compare_symbol_tables(
             zend_std_get_properties_ex(zobj1),
             zend_std_get_properties_ex(zobj2),
@@ -5807,7 +5807,7 @@ pub unsafe extern "C" fn zend_std_has_property(
                             u1: C2RustUnnamed_0 { type_info: 0 },
                             u2: C2RustUnnamed { next: 0 },
                         };
-                        zend_gc_addref(&raw mut (*zobj).gc);
+                        zend_gc_addref(&mut (*zobj).gc);
                         *guard |= IN_ISSET as uint32_t;
                         zend_std_call_issetter(zobj, name, &raw mut rv_0);
                         result = zend_is_true(&raw mut rv_0);
@@ -5918,7 +5918,7 @@ pub unsafe extern "C" fn zend_std_cast_object_tostring(
                     u1: C2RustUnnamed_0 { type_info: 0 },
                     u2: C2RustUnnamed { next: 0 },
                 };
-                zend_gc_addref(&raw mut (*readobj).gc);
+                zend_gc_addref(&mut (*readobj).gc);
                 zend_call_known_instance_method_with_0_params(
                     (*ce).__tostring as *mut zend_function,
                     readobj,

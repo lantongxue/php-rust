@@ -1432,7 +1432,7 @@ pub unsafe extern "C" fn zend_enum_new(
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s).gc);
+        zend_gc_addref(&mut (*__s).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     (*zname).u2.extra = 0 as uint32_t;
@@ -1447,7 +1447,7 @@ pub unsafe extern "C" fn zend_enum_new(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         (*prop).u2.extra = 0 as uint32_t;
     }
@@ -2304,7 +2304,7 @@ unsafe fn zend_enum_from_base(
         }
         let mut __z_2: *mut zval = return_value;
         let mut __o: *mut zend_object = case_obj;
-        zend_gc_addref(&raw mut (*__o).gc);
+        zend_gc_addref(&mut (*__o).gc);
         (*__z_2).value.obj = __o as *mut zend_object;
         (*__z_2).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;

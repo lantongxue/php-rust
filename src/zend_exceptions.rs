@@ -1173,7 +1173,7 @@ pub unsafe extern "C" fn zend_exception_set_previous(
                     as *mut zend_string,
                 &raw mut pv,
             );
-            zend_gc_delref(&raw mut (*add_previous).gc);
+            zend_gc_delref(&mut (*add_previous).gc);
             return;
         }
         ex = previous;
@@ -1424,7 +1424,7 @@ unsafe extern "C" fn zend_default_exception_new(
         if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_0).gc);
+            zend_gc_addref(&mut (*__s_0).gc);
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_update_property_num_checked(
@@ -1481,7 +1481,7 @@ pub unsafe extern "C" fn zend_update_exception_properties(
         if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_update_property_num_checked(
@@ -1675,7 +1675,7 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
         if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_update_property_num_checked(
@@ -1851,7 +1851,7 @@ pub unsafe extern "C" fn zim_Exception_getCode(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::exception_copy_addref(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
 }
 #[no_mangle]
@@ -1890,7 +1890,7 @@ pub unsafe extern "C" fn zim_Exception_getTrace(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::exception_copy_addref(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
 }
 #[no_mangle]
@@ -1929,7 +1929,7 @@ pub unsafe extern "C" fn zim_ErrorException_getSeverity(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::exception_copy_addref(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
 }
 unsafe fn _build_trace_args(mut arg: *mut zval, mut str: *mut smart_str) {
@@ -3062,7 +3062,7 @@ pub unsafe extern "C" fn zend_exception_uncaught_error(
     };
     let mut __z: *mut zval = &raw mut exception_zv;
     let mut __o: *mut zend_object = executor_globals.exception;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     zend_clear_exception();

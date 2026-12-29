@@ -518,7 +518,7 @@ pub unsafe extern "C" fn zend_list_insert(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_list_delete(mut res: *mut zend_resource) -> zend_result {
-    if zend_gc_delref(&raw mut (*res).gc) <= 0 as uint32_t {
+    if zend_gc_delref(&mut (*res).gc) <= 0 as uint32_t {
         return zend_hash_index_del(
             &raw mut executor_globals.regular_list,
             (*res).handle as zend_ulong,

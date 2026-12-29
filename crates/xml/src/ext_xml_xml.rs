@@ -1795,7 +1795,7 @@ unsafe fn xml_add_to_info(
         let mut __z: *mut zval = __zv;
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-        zend_gc_try_delref(&raw mut (*_arr).gc);
+        zend_gc_try_delref(&mut (*_arr).gc);
     }
     let mut arr: *mut zend_array = (*(*parser).info.value.ref_0).val.value.arr
         as *mut zend_array;
@@ -1868,7 +1868,7 @@ unsafe fn xml_get_separated_data(mut parser: *mut xml_parser) -> *mut zval {
             let mut __z: *mut zval = __zv;
             (*__z).value.arr = __arr as *mut zend_array;
             (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-            zend_gc_try_delref(&raw mut (*_arr).gc);
+            zend_gc_try_delref(&mut (*_arr).gc);
         }
         return &raw mut (*(*parser).data.value.ref_0).val;
     }
@@ -1892,7 +1892,7 @@ unsafe fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
                 let mut __z: *mut zval = __zv;
                 (*__z).value.arr = __arr as *mut zend_array;
                 (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-                zend_gc_try_delref(&raw mut (*_arr).gc);
+                zend_gc_try_delref(&mut (*_arr).gc);
             }
             return zv;
         }
@@ -1939,7 +1939,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         let mut __z: *mut zval = (&raw mut args as *mut zval)
             .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
@@ -2214,7 +2214,7 @@ pub unsafe extern "C" fn xml_endElementHandler(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         let mut __z: *mut zval = (&raw mut args as *mut zval)
             .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
@@ -2348,7 +2348,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         xml_xmlchar_zval(
             s,
@@ -2504,7 +2504,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
                             let mut __z: *mut zval = __zv;
                             (*__z).value.arr = __arr as *mut zend_array;
                             (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-                            zend_gc_try_delref(&raw mut (*_arr).gc);
+                            zend_gc_try_delref(&mut (*_arr).gc);
                         }
                         myval_0 = zend_hash_find(
                             (*curtag).value.arr,
@@ -2621,7 +2621,7 @@ pub unsafe extern "C" fn xml_processingInstructionHandler(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     xml_xmlchar_zval(
         target,
@@ -2680,7 +2680,7 @@ pub unsafe extern "C" fn xml_defaultHandler(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     xml_xmlchar_zval(
         s,
@@ -2732,7 +2732,7 @@ pub unsafe extern "C" fn xml_unparsedEntityDeclHandler(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     xml_xmlchar_zval(
         entityName,
@@ -2826,7 +2826,7 @@ pub unsafe extern "C" fn xml_notationDeclHandler(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     xml_xmlchar_zval(
         notationName,
@@ -2916,7 +2916,7 @@ pub unsafe extern "C" fn xml_externalEntityRefHandler(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     xml_xmlchar_zval(
         openEntityNames,
@@ -3005,7 +3005,7 @@ pub unsafe extern "C" fn xml_startNamespaceDeclHandler(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     xml_xmlchar_zval(
         prefix,
@@ -3063,7 +3063,7 @@ pub unsafe extern "C" fn xml_endNamespaceDeclHandler(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     xml_xmlchar_zval(
         prefix,
@@ -3566,7 +3566,7 @@ pub unsafe extern "C" fn zif_xml_set_object(
         zend_object_release((*parser).object);
     }
     (*parser).object = new_this;
-    zend_gc_addref(&raw mut (*(*parser).object).gc);
+    zend_gc_addref(&mut (*(*parser).object).gc);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
@@ -4333,7 +4333,7 @@ pub unsafe extern "C" fn zif_xml_parse_into_struct(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     if php_zend_type_core::ptr_is_present(info.is_null()) {
         zval_ptr_dtor(&raw mut (*parser).info);
@@ -4344,7 +4344,7 @@ pub unsafe extern "C" fn zif_xml_parse_into_struct(
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
         if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_0).gc);
+            zend_gc_addref(&mut (*_gc_0).gc);
         }
     }
     xml_parser_free_ltags(parser);

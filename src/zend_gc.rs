@@ -992,9 +992,9 @@ unsafe extern "C" fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted)
     let mut idx: uint32_t = 0;
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     if crate::zend_type_core::value_is_nonzero(gc_globals.gc_enabled as ::core::ffi::c_int) && !gc_globals.gc_active {
-        zend_gc_addref(&raw mut (*ref_0).gc);
+        zend_gc_addref(&mut (*ref_0).gc);
         gc_adjust_threshold(gc_collect_cycles.expect("non-null function pointer")());
-        if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_delref(&mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -1162,7 +1162,7 @@ unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stac
                                 == 0
                             {
                                 ref_0 = (*entry).value.counted;
-                                zend_gc_addref(&raw mut (*ref_0).gc);
+                                zend_gc_addref(&mut (*ref_0).gc);
                                 if !((*ref_0).gc.u.type_info
                                     & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                     == (0 as uint32_t) << GC_INFO_SHIFT)
@@ -1215,7 +1215,7 @@ unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stac
                                 == 0
                             {
                                 ref_0 = (*entry_0).value.counted;
-                                zend_gc_addref(&raw mut (*ref_0).gc);
+                                zend_gc_addref(&mut (*ref_0).gc);
                                 if !((*ref_0).gc.u.type_info
                                     & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                     == (0 as uint32_t) << GC_INFO_SHIFT)
@@ -1241,7 +1241,7 @@ unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stac
                     n = len as uint32_t;
                     zv = table;
                     if crate::zend_type_core::ptr_is_present(ht.is_null()) {
-                        zend_gc_addref(&raw mut (*ht).gc);
+                        zend_gc_addref(&mut (*ht).gc);
                         if !((*ht).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                             == (0 as uint32_t) << GC_INFO_SHIFT)
                         {
@@ -1252,7 +1252,7 @@ unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stac
                                 if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                                 {
                                     ref_0 = (*zv).value.counted;
-                                    zend_gc_addref(&raw mut (*ref_0).gc);
+                                    zend_gc_addref(&mut (*ref_0).gc);
                                     if !((*ref_0).gc.u.type_info
                                         & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                         == (0 as uint32_t) << GC_INFO_SHIFT)
@@ -1285,7 +1285,7 @@ unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stac
             if (*(ref_0 as *mut zend_reference)).val.u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
             {
                 ref_0 = (*(ref_0 as *mut zend_reference)).val.value.counted;
-                zend_gc_addref(&raw mut (*ref_0).gc);
+                zend_gc_addref(&mut (*ref_0).gc);
                 if !((*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                     == (0 as uint32_t) << GC_INFO_SHIFT)
                 {
@@ -1318,7 +1318,7 @@ unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stac
                         if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                         {
                             ref_0 = (*zv).value.counted;
-                            zend_gc_addref(&raw mut (*ref_0).gc);
+                            zend_gc_addref(&mut (*ref_0).gc);
                             if !((*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                 == (0 as uint32_t) << GC_INFO_SHIFT)
                             {
@@ -1339,7 +1339,7 @@ unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stac
                                     if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                                     {
                                         let mut ref_2: *mut zend_refcounted = (*zv).value.counted;
-                                        zend_gc_addref(&raw mut (*ref_2).gc);
+                                        zend_gc_addref(&mut (*ref_2).gc);
                                         if !((*ref_2).gc.u.type_info
                                             & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                             == (0 as uint32_t) << GC_INFO_SHIFT)
@@ -1382,7 +1382,7 @@ unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stac
                     if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                     {
                         ref_0 = (*zv).value.counted;
-                        zend_gc_addref(&raw mut (*ref_0).gc);
+                        zend_gc_addref(&mut (*ref_0).gc);
                         if !((*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                             == (0 as uint32_t) << GC_INFO_SHIFT)
                         {
@@ -1399,7 +1399,7 @@ unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stac
                                 if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                                 {
                                     let mut ref_1: *mut zend_refcounted = (*zv).value.counted;
-                                    zend_gc_addref(&raw mut (*ref_1).gc);
+                                    zend_gc_addref(&mut (*ref_1).gc);
                                     if !((*ref_1).gc.u.type_info
                                         & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                         == (0 as uint32_t) << GC_INFO_SHIFT)
@@ -1464,7 +1464,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
                                 & (Z_FROM_WEAKMAP << Z_TYPE_INFO_EXTRA_SHIFT) as uint32_t
                                 == 0
                             {
-                                zend_gc_delref(&raw mut (*ref_0).gc);
+                                zend_gc_delref(&mut (*ref_0).gc);
                             }
                             if !((*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                 == (0x200000 as uint32_t) << GC_INFO_SHIFT)
@@ -1500,7 +1500,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
                                 & (Z_FROM_WEAKMAP_KEY << Z_TYPE_INFO_EXTRA_SHIFT) as uint32_t
                                 == 0
                             {
-                                zend_gc_delref(&raw mut (*ref_0).gc);
+                                zend_gc_delref(&mut (*ref_0).gc);
                             }
                             if !((*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                 == (0x200000 as uint32_t) << GC_INFO_SHIFT)
@@ -1524,7 +1524,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
                     n = len as uint32_t;
                     zv = table;
                     if crate::zend_type_core::ptr_is_present(ht.is_null()) {
-                        zend_gc_delref(&raw mut (*ht).gc);
+                        zend_gc_delref(&mut (*ht).gc);
                         if !((*ht).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                             == (0x200000 as uint32_t) << GC_INFO_SHIFT)
                         {
@@ -1535,7 +1535,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
                                 if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                                 {
                                     ref_0 = (*zv).value.counted;
-                                    zend_gc_delref(&raw mut (*ref_0).gc);
+                                    zend_gc_delref(&mut (*ref_0).gc);
                                     if !((*ref_0).gc.u.type_info
                                         & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                         == (0x200000 as uint32_t) << GC_INFO_SHIFT)
@@ -1567,7 +1567,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
             if (*(ref_0 as *mut zend_reference)).val.u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
             {
                 ref_0 = (*(ref_0 as *mut zend_reference)).val.value.counted;
-                zend_gc_delref(&raw mut (*ref_0).gc);
+                zend_gc_delref(&mut (*ref_0).gc);
                 if !((*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                     == (0x200000 as uint32_t) << GC_INFO_SHIFT)
                 {
@@ -1600,7 +1600,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
                         if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                         {
                             ref_0 = (*zv).value.counted;
-                            zend_gc_delref(&raw mut (*ref_0).gc);
+                            zend_gc_delref(&mut (*ref_0).gc);
                             if !((*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                 == (0x200000 as uint32_t) << GC_INFO_SHIFT)
                             {
@@ -1620,7 +1620,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
                                     if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                                     {
                                         let mut ref_2: *mut zend_refcounted = (*zv).value.counted;
-                                        zend_gc_delref(&raw mut (*ref_2).gc);
+                                        zend_gc_delref(&mut (*ref_2).gc);
                                         if !((*ref_2).gc.u.type_info
                                             & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                             == (0x200000 as uint32_t) << GC_INFO_SHIFT)
@@ -1662,7 +1662,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
                     if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                     {
                         ref_0 = (*zv).value.counted;
-                        zend_gc_delref(&raw mut (*ref_0).gc);
+                        zend_gc_delref(&mut (*ref_0).gc);
                         if !((*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                             == (0x200000 as uint32_t) << GC_INFO_SHIFT)
                         {
@@ -1678,7 +1678,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
                                 if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                                 {
                                     let mut ref_1: *mut zend_refcounted = (*zv).value.counted;
-                                    zend_gc_delref(&raw mut (*ref_1).gc);
+                                    zend_gc_delref(&mut (*ref_1).gc);
                                     if !((*ref_1).gc.u.type_info
                                         & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                         == (0x200000 as uint32_t) << GC_INFO_SHIFT)
@@ -2166,7 +2166,7 @@ unsafe fn gc_collect_white(
                             (*_z_0).u1.type_info = (*_z_0).u1.type_info
                                 & !(Z_FROM_WEAKMAP << Z_TYPE_INFO_EXTRA_SHIFT) as uint32_t;
                             ref_0 = (*entry).value.counted;
-                            zend_gc_addref(&raw mut (*ref_0).gc);
+                            zend_gc_addref(&mut (*ref_0).gc);
                             if (*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                 == (0x100000 as uint32_t) << GC_INFO_SHIFT
                             {
@@ -2204,7 +2204,7 @@ unsafe fn gc_collect_white(
                             (*_z_2).u1.type_info = (*_z_2).u1.type_info
                                 & !(Z_FROM_WEAKMAP << Z_TYPE_INFO_EXTRA_SHIFT) as uint32_t;
                             ref_0 = (*entry_0).value.counted;
-                            zend_gc_addref(&raw mut (*ref_0).gc);
+                            zend_gc_addref(&mut (*ref_0).gc);
                             if (*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                 == (0x100000 as uint32_t) << GC_INFO_SHIFT
                             {
@@ -2228,7 +2228,7 @@ unsafe fn gc_collect_white(
                     n = len as uint32_t;
                     zv = table;
                     if crate::zend_type_core::ptr_is_present(ht.is_null()) {
-                        zend_gc_addref(&raw mut (*ht).gc);
+                        zend_gc_addref(&mut (*ht).gc);
                         if (*ht).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                             == (0x100000 as uint32_t) << GC_INFO_SHIFT
                         {
@@ -2242,7 +2242,7 @@ unsafe fn gc_collect_white(
                                 if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                                 {
                                     ref_0 = (*zv).value.counted;
-                                    zend_gc_addref(&raw mut (*ref_0).gc);
+                                    zend_gc_addref(&mut (*ref_0).gc);
                                     if (*ref_0).gc.u.type_info
                                         & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                         == (0x100000 as uint32_t) << GC_INFO_SHIFT
@@ -2278,7 +2278,7 @@ unsafe fn gc_collect_white(
             if (*(ref_0 as *mut zend_reference)).val.u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int
             {
                 ref_0 = (*(ref_0 as *mut zend_reference)).val.value.counted;
-                zend_gc_addref(&raw mut (*ref_0).gc);
+                zend_gc_addref(&mut (*ref_0).gc);
                 if (*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                     == (0x100000 as uint32_t) << GC_INFO_SHIFT
                 {
@@ -2311,7 +2311,7 @@ unsafe fn gc_collect_white(
                         if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                         {
                             ref_0 = (*zv).value.counted;
-                            zend_gc_addref(&raw mut (*ref_0).gc);
+                            zend_gc_addref(&mut (*ref_0).gc);
                             if (*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                 == (0x100000 as uint32_t) << GC_INFO_SHIFT
                             {
@@ -2332,7 +2332,7 @@ unsafe fn gc_collect_white(
                                     if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                                     {
                                         let mut ref_2: *mut zend_refcounted = (*zv).value.counted;
-                                        zend_gc_addref(&raw mut (*ref_2).gc);
+                                        zend_gc_addref(&mut (*ref_2).gc);
                                         if (*ref_2).gc.u.type_info
                                             & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                             == (0x100000 as uint32_t) << GC_INFO_SHIFT
@@ -2375,7 +2375,7 @@ unsafe fn gc_collect_white(
                     if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                     {
                         ref_0 = (*zv).value.counted;
-                        zend_gc_addref(&raw mut (*ref_0).gc);
+                        zend_gc_addref(&mut (*ref_0).gc);
                         if (*ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                             == (0x100000 as uint32_t) << GC_INFO_SHIFT
                         {
@@ -2392,7 +2392,7 @@ unsafe fn gc_collect_white(
                                 if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable()
                                 {
                                     let mut ref_1: *mut zend_refcounted = (*zv).value.counted;
-                                    zend_gc_addref(&raw mut (*ref_1).gc);
+                                    zend_gc_addref(&mut (*ref_1).gc);
                                     if (*ref_1).gc.u.type_info
                                         & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                                         == (0x100000 as uint32_t) << GC_INFO_SHIFT
@@ -2708,11 +2708,11 @@ unsafe fn gc_call_destructors(
                 }
                 let mut obj: *mut zend_object = p as *mut zend_object;
                 (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 8).bits();
-                zend_gc_addref(&raw mut (*obj).gc);
+                zend_gc_addref(&mut (*obj).gc);
                 (*(*obj).handlers)
                     .dtor_obj
                     .expect("non-null function pointer")(obj);
-                zend_gc_delref(&raw mut (*obj).gc);
+                zend_gc_delref(&mut (*obj).gc);
                 if (crate::zend_type_core::ptr_is_present(fiber.is_null()) && gc_globals.dtor_fiber != fiber) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
@@ -2946,13 +2946,13 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                             if crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj_0).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t)
                             {
                                 (*obj_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj_0).gc.u.type_info).with_bits_set(1 << 9).bits();
-                                zend_gc_addref(&raw mut (*obj_0).gc);
+                                zend_gc_addref(&mut (*obj_0).gc);
                                 (*(*obj_0).handlers)
                                     .free_obj
                                     .expect("non-null function pointer")(
                                     obj_0
                                 );
-                                zend_gc_delref(&raw mut (*obj_0).gc);
+                                zend_gc_delref(&mut (*obj_0).gc);
                             }
                             let ref mut fresh2 = *executor_globals
                                 .objects_store
@@ -3187,7 +3187,7 @@ unsafe extern "C" fn zif_gc_destructor_fiber(
             if gc_globals.dtor_fiber == fiber {
                 gc_globals.dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
             }
-            zend_gc_delref(&raw mut (*fiber).std.gc);
+            zend_gc_delref(&mut (*fiber).std.gc);
             gc_check_possible_root(&raw mut (*fiber).std.gc as *mut zend_refcounted);
             return;
         }

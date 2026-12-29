@@ -950,7 +950,7 @@ unsafe fn zend_fiber_addref_callable(mut fiber: *mut zend_fiber) {
         zval_addref_p(_pz as *mut zval);
     }
     if crate::zend_type_core::ptr_is_present((*fiber).fci.object.is_null()) {
-        zend_gc_addref(&raw mut (*(*fiber).fci.object).gc);
+        zend_gc_addref(&mut (*(*fiber).fci.object).gc);
     }
 }
 unsafe fn zend_fiber_get_gc_callable(
@@ -1040,7 +1040,7 @@ unsafe extern "C" fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) 
                 (*transfer).flags = ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int as uint8_t;
                 let mut __z: *mut zval = &raw mut (*transfer).value;
                 let mut __o: *mut zend_object = executor_globals.exception;
-                zend_gc_addref(&raw mut (*__o).gc);
+                zend_gc_addref(&mut (*__o).gc);
                 (*__z).value.obj = __o as *mut zend_object;
                 (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
             }
@@ -1108,7 +1108,7 @@ unsafe fn zend_fiber_switch_to(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     } else {
         transfer.value.u1.type_info = IS_NULL as uint32_t;
@@ -2092,7 +2092,7 @@ pub unsafe extern "C" fn zim_Fiber_getCurrent(
     }
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = &raw mut (*fiber).std;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }

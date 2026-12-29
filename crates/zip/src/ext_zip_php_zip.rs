@@ -15367,7 +15367,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_10).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_10).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_10).gc);
+        zend_gc_addref(&mut (*__s_10).gc);
         (*__z_10).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh11 = (*(&raw mut (*attribute_Deprecated_func_zip_entry_name_0).args
@@ -15416,7 +15416,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_12).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_12).gc);
+        zend_gc_addref(&mut (*__s_12).gc);
         (*__z_12).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh13 = (*(&raw mut (*attribute_Deprecated_func_zip_entry_compressedsize_0)
@@ -15465,7 +15465,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_14).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_14).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_14).gc);
+        zend_gc_addref(&mut (*__s_14).gc);
         (*__z_14).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh15 = (*(&raw mut (*attribute_Deprecated_func_zip_entry_filesize_0)
@@ -15514,7 +15514,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_16).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_16).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_16).gc);
+        zend_gc_addref(&mut (*__s_16).gc);
         (*__z_16).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh17 = (*(&raw mut (*attribute_Deprecated_func_zip_entry_compressionmethod_0)
