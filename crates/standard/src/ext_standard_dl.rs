@@ -748,7 +748,6 @@ pub unsafe extern "C" fn php_dl(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_dl(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

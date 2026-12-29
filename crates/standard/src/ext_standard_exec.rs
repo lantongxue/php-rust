@@ -746,7 +746,6 @@ pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi:
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
 static mut cmd_max_len: size_t = 0;
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_exec(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1164,21 +1163,18 @@ unsafe fn php_exec_ex(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_exec_ex(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_system(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_exec_ex(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_passthru(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1291,7 +1287,6 @@ pub unsafe extern "C" fn php_escape_shell_arg(
     (*cmd).len = y;
     return cmd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_escapeshellcmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1376,7 +1371,6 @@ pub unsafe extern "C" fn zif_escapeshellcmd(
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_escapeshellarg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1454,7 +1448,6 @@ pub unsafe extern "C" fn zif_escapeshellarg(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_shell_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1561,7 +1554,6 @@ pub unsafe extern "C" fn zif_shell_exec(
             }) as uint32_t;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_proc_nice(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

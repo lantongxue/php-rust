@@ -1,3 +1,5 @@
+use crate::ext_standard_credits::php_print_credits;
+use crate::ext_standard_css::php_info_print_css;
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs)
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
@@ -197,8 +199,6 @@ extern "C" {
     static mut php_ini_opened_path: *mut ::core::ffi::c_char;
     static mut php_ini_scanned_path: *mut ::core::ffi::c_char;
     static mut php_ini_scanned_files: *mut ::core::ffi::c_char;
-    fn php_print_credits(flag: ::core::ffi::c_int);
-    fn php_info_print_css();
     static mut sapi_module: sapi_module_struct;
     fn php_build_provider() -> *const ::core::ffi::c_char;
     fn time(__timer: *mut time_t) -> time_t;
@@ -941,7 +941,6 @@ pub unsafe extern "C" fn php_get_uname(mut mode: ::core::ffi::c_char) -> *mut ze
     return zend_string_init(php_uname, strlen(php_uname), false)
         as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_print_info_htmlhead() {
     php_info_print(
         b"<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"DTD/xhtml1-transitional.dtd\">\n\0"
@@ -1830,7 +1829,6 @@ pub unsafe extern "C" fn php_info_print_table_row_ex(
     row_elements = VaListImpl::from_va_list(args.clone());
     php_info_print_table_row_internal(num_cols, value_class, row_elements.as_va_list());
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_phpinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1905,7 +1903,6 @@ pub unsafe extern "C" fn zif_phpinfo(
     php_output_end();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_phpversion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2001,7 +1998,6 @@ pub unsafe extern "C" fn zif_phpversion(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_phpcredits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2074,7 +2070,6 @@ pub unsafe extern "C" fn zif_phpcredits(
     php_print_credits(flag as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_php_sapi_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2099,7 +2094,6 @@ pub unsafe extern "C" fn zif_php_sapi_name(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_php_uname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2198,7 +2192,6 @@ pub unsafe extern "C" fn zif_php_uname(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_php_ini_scanned_files(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2223,7 +2216,6 @@ pub unsafe extern "C" fn zif_php_ini_scanned_files(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_php_ini_loaded_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

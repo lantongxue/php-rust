@@ -287,7 +287,6 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_string;
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_strptime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

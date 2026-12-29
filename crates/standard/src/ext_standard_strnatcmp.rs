@@ -12,7 +12,6 @@ extern "C" {
 
 /// # Safety
 /// Each nonempty input must be readable for its stated length.
-#[no_mangle]
 pub unsafe extern "C" fn strnatcmp_ex(
     a: *const c_char,
     a_len: usize,

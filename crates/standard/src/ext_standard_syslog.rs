@@ -320,14 +320,12 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_string;
 
-#[no_mangle]
 pub extern "C" fn zm_startup_syslog(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_syslog(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -341,7 +339,6 @@ pub unsafe extern "C" fn zm_deactivate_syslog(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openlog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -498,7 +495,6 @@ pub unsafe extern "C" fn zif_openlog(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_closelog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -517,7 +513,6 @@ pub unsafe extern "C" fn zif_closelog(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_syslog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

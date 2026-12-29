@@ -319,7 +319,6 @@ use php_zend_helpers::toupper;
 #[path = "soundex_core.rs"]
 mod soundex_core;
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_soundex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

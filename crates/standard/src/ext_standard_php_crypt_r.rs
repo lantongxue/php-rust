@@ -1,3 +1,4 @@
+use crate::ext_standard_crypt_freesec::_crypt_extended_init;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -30,7 +31,6 @@ extern "C" {
         __src: *const ::core::ffi::c_char,
         __n: size_t,
     ) -> size_t;
-    fn _crypt_extended_init();
     fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
     fn PHP_MD5Update(
         ctx: *mut PHP_MD5_CTX,
@@ -199,11 +199,8 @@ pub type zend_object_clone_obj_t = php_zend_layout::NominalObjectCloneObj;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
-#[no_mangle]
 pub extern "C" fn php_init_crypt_r() {}
-#[no_mangle]
 pub extern "C" fn php_shutdown_crypt_r() {}
-#[no_mangle]
 pub unsafe extern "C" fn _crypt_extended_init_r() {
     static mut initialized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut current_block_2: u64;
@@ -244,7 +241,6 @@ unsafe fn to64(
         v >>= 6 as ::core::ffi::c_int;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_md5_crypt_r(
     mut pw: *const ::core::ffi::c_char,
     mut salt: *const ::core::ffi::c_char,

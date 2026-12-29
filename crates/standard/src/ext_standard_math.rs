@@ -532,7 +532,6 @@ extern "C" fn php_round_helper(
 ) -> ::core::ffi::c_double {
     crate::math_core::round_helper(integral, value, exponent, places, mode)
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_math_round(
     value: ::core::ffi::c_double,
     places: ::core::ffi::c_int,
@@ -562,7 +561,6 @@ pub unsafe extern "C" fn _php_math_round(
         }
     })
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_abs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -655,7 +653,6 @@ pub unsafe extern "C" fn zif_abs(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ceil(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -736,7 +733,6 @@ pub unsafe extern "C" fn zif_ceil(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_floor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -841,7 +837,6 @@ pub unsafe extern "C" fn php_math_round_mode_from_enum(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_round(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1036,7 +1031,6 @@ pub unsafe extern "C" fn zif_round(
         _php_math_round(zval_get_double(value), places, mode as ::core::ffi::c_int);
     (*__z_3).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1109,7 +1103,6 @@ pub unsafe extern "C" fn zif_sin(
     (*__z_0).value.dval = sin(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_cos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1182,7 +1175,6 @@ pub unsafe extern "C" fn zif_cos(
     (*__z_0).value.dval = cos(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1255,7 +1247,6 @@ pub unsafe extern "C" fn zif_tan(
     (*__z_0).value.dval = tan(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_asin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1328,7 +1319,6 @@ pub unsafe extern "C" fn zif_asin(
     (*__z_0).value.dval = asin(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_acos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1401,7 +1391,6 @@ pub unsafe extern "C" fn zif_acos(
     (*__z_0).value.dval = acos(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_atan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1474,7 +1463,6 @@ pub unsafe extern "C" fn zif_atan(
     (*__z_0).value.dval = atan(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_atan2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1584,7 +1572,6 @@ pub unsafe extern "C" fn zif_atan2(
     (*__z_1).value.dval = atan2(num1, num2);
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sinh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1657,7 +1644,6 @@ pub unsafe extern "C" fn zif_sinh(
     (*__z_0).value.dval = sinh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_cosh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1730,7 +1716,6 @@ pub unsafe extern "C" fn zif_cosh(
     (*__z_0).value.dval = cosh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tanh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1803,7 +1788,6 @@ pub unsafe extern "C" fn zif_tanh(
     (*__z_0).value.dval = tanh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_asinh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1876,7 +1860,6 @@ pub unsafe extern "C" fn zif_asinh(
     (*__z_0).value.dval = asinh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_acosh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1949,7 +1932,6 @@ pub unsafe extern "C" fn zif_acosh(
     (*__z_0).value.dval = acosh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_atanh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2022,7 +2004,6 @@ pub unsafe extern "C" fn zif_atanh(
     (*__z_0).value.dval = atanh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2038,7 +2019,6 @@ pub unsafe extern "C" fn zif_pi(
     (*__z).value.dval = 3.14159265358979323846f64;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_finite(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2113,7 +2093,6 @@ pub unsafe extern "C" fn zif_is_finite(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_infinite(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2197,7 +2176,6 @@ pub unsafe extern "C" fn zif_is_infinite(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_nan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2272,7 +2250,6 @@ pub unsafe extern "C" fn zif_is_nan(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2356,7 +2333,6 @@ pub unsafe extern "C" fn zif_pow(
         zexp as *mut zval,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_exp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2429,7 +2405,6 @@ pub unsafe extern "C" fn zif_exp(
     (*__z_0).value.dval = exp(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_expm1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2502,7 +2477,6 @@ pub unsafe extern "C" fn zif_expm1(
     (*__z_0).value.dval = expm1(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_log1p(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2575,7 +2549,6 @@ pub unsafe extern "C" fn zif_log1p(
     (*__z_0).value.dval = log1p(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_log(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2717,7 +2690,6 @@ pub unsafe extern "C" fn zif_log(
     (*__z_5).value.dval = log(num) / log(base);
     (*__z_5).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_log10(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2790,7 +2762,6 @@ pub unsafe extern "C" fn zif_log10(
     (*__z_0).value.dval = log10(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sqrt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2863,7 +2834,6 @@ pub unsafe extern "C" fn zif_sqrt(
     (*__z_0).value.dval = sqrt(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_hypot(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2973,7 +2943,6 @@ pub unsafe extern "C" fn zif_hypot(
     (*__z_1).value.dval = hypot(num1, num2);
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_deg2rad(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3046,7 +3015,6 @@ pub unsafe extern "C" fn zif_deg2rad(
     (*__z_0).value.dval = deg / 180.0f64 * 3.14159265358979323846f64;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_rad2deg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3238,7 +3206,6 @@ pub unsafe extern "C" fn _php_math_zvaltobase(
     }
     _php_math_longtobase((*arg).value.lval, base)
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_bindec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3303,7 +3270,6 @@ pub unsafe extern "C" fn zif_bindec(
     }
     _php_math_basetozval(arg, 2 as ::core::ffi::c_int, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_hexdec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3368,7 +3334,6 @@ pub unsafe extern "C" fn zif_hexdec(
     }
     _php_math_basetozval(arg, 16 as ::core::ffi::c_int, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_octdec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3433,7 +3398,6 @@ pub unsafe extern "C" fn zif_octdec(
     }
     _php_math_basetozval(arg, 8 as ::core::ffi::c_int, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_decbin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3512,7 +3476,6 @@ pub unsafe extern "C" fn zif_decbin(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_decoct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3591,7 +3554,6 @@ pub unsafe extern "C" fn zif_decoct(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dechex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3670,7 +3632,6 @@ pub unsafe extern "C" fn zif_dechex(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     let mut arg: zend_long = 0;
     if !zend_parse_arg_long_ex(
@@ -3694,7 +3655,6 @@ pub unsafe extern "C" fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *m
             }) as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_base_convert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4121,7 +4081,6 @@ pub unsafe extern "C" fn _php_math_number_format_long(
     zend_string_release_ex(tmpbuf as *mut zend_string, false);
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_number_format(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4411,7 +4370,6 @@ pub unsafe extern "C" fn zif_number_format(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_fmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4521,7 +4479,6 @@ pub unsafe extern "C" fn zif_fmod(
     (*__z_1).value.dval = fmod(num1, num2);
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_fdiv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4631,7 +4588,6 @@ pub unsafe extern "C" fn zif_fdiv(
     (*__z_1).value.dval = dividend / divisor;
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_fpow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4741,7 +4697,6 @@ pub unsafe extern "C" fn zif_fpow(
     (*__z_1).value.dval = pow(base, exponent);
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_intdiv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

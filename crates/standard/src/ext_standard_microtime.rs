@@ -600,21 +600,18 @@ unsafe fn _php_gettimeofday(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_microtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     _php_gettimeofday(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gettimeofday(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     _php_gettimeofday(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_getrusage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

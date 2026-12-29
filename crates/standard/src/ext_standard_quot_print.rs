@@ -413,7 +413,6 @@ pub unsafe extern "C" fn php_quot_print_encode(
     zend_string_truncate(ret, written, false)
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_quoted_printable_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -497,7 +496,6 @@ pub unsafe extern "C" fn zif_quoted_printable_decode(
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_quoted_printable_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -1,3 +1,4 @@
+use crate::ext_standard_libavifinfo_avifinfo::AvifInfoIdentifyStream;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -39,6 +40,12 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn AvifInfoGetFeaturesStream(
+        stream: *mut ::core::ffi::c_void,
+        read: read_stream_t,
+        skip: skip_stream_t,
+        features: *mut AvifInfoFeatures,
+    ) -> AvifInfoStatus;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -242,17 +249,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     fn _php_stream_memory_open(mode: ::core::ffi::c_int, buf: *mut zend_string) -> *mut php_stream;
-    fn AvifInfoIdentifyStream(
-        stream: *mut ::core::ffi::c_void,
-        read: read_stream_t,
-        skip: skip_stream_t,
-    ) -> AvifInfoStatus;
-    fn AvifInfoGetFeaturesStream(
-        stream: *mut ::core::ffi::c_void,
-        read: read_stream_t,
-        skip: skip_stream_t,
-        features: *mut AvifInfoFeatures,
-    ) -> AvifInfoStatus;
     static mut basic_functions_module: zend_module_entry;
     fn _safe_ferealloc(ptr: *mut ::core::ffi::c_void, nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_erealloc(ptr: *mut ::core::ffi::c_void, nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
@@ -2335,7 +2331,6 @@ pub unsafe extern "C" fn php_image_type_to_mime_type(
     }
     return b"application/octet-stream\0" as *const u8 as *const ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_image_type_to_mime_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2412,7 +2407,6 @@ pub unsafe extern "C" fn zif_image_type_to_mime_type(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_image_type_to_extension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3166,21 +3160,18 @@ unsafe fn php_getimagesize_from_any(
     );
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_getimagesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_getimagesize_from_any(execute_data, return_value, FROM_PATH);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_getimagesizefromstring(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_getimagesize_from_any(execute_data, return_value, FROM_DATA);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3193,7 +3184,6 @@ pub unsafe extern "C" fn zm_startup_image(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

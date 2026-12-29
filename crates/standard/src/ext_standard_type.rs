@@ -695,7 +695,6 @@ use php_zend_helpers::zval_get_double;
 
 use php_zend_helpers::zval_get_string;
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_gettype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -839,7 +838,6 @@ pub unsafe extern "C" fn zif_gettype(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_get_debug_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1130,7 +1128,6 @@ pub unsafe extern "C" fn zif_get_debug_type(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_settype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1679,7 +1676,6 @@ pub unsafe extern "C" fn zif_settype(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_intval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1873,7 +1869,6 @@ pub unsafe extern "C" fn zif_intval(
     (*__z_3).value.lval = value as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_floatval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1990,7 +1985,6 @@ pub unsafe extern "C" fn zif_floatval(
     (*__z_0).value.dval = zval_get_double(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_boolval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2109,7 +2103,6 @@ pub unsafe extern "C" fn zif_boolval(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2390,21 +2383,18 @@ unsafe fn php_is_type(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_is_type(execute_data, return_value, IS_NULL);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_resource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_is_type(execute_data, return_value, IS_RESOURCE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_bool(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2526,35 +2516,30 @@ pub unsafe extern "C" fn zif_is_bool(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_int(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_is_type(execute_data, return_value, IS_LONG);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_float(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_is_type(execute_data, return_value, IS_DOUBLE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_is_type(execute_data, return_value, IS_STRING);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_is_type(execute_data, return_value, IS_ARRAY);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_is_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2693,7 +2678,6 @@ pub unsafe extern "C" fn zif_array_is_list(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2753,7 +2737,6 @@ unsafe fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut zval) {
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_numeric(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2868,7 +2851,6 @@ pub unsafe extern "C" fn zif_is_numeric(
     }
     _zend_is_numeric(return_value, arg);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_is_numeric_1(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -2877,7 +2859,6 @@ pub unsafe extern "C" fn zflf_is_numeric_1(
     arg = arg1;
     _zend_is_numeric(return_value, arg);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_scalar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3022,7 +3003,6 @@ pub unsafe extern "C" fn zif_is_scalar(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_callable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3315,7 +3295,6 @@ pub unsafe extern "C" fn zif_is_callable(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_iterable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3434,7 +3413,6 @@ pub unsafe extern "C" fn zif_is_iterable(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_is_countable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

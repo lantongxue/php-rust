@@ -257,7 +257,6 @@ use php_zend_helpers::zend_parse_arg_bool;
 
 use php_zend_helpers::zend_hrtime;
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_hrtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -1228,7 +1228,6 @@ unsafe extern "C" fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
     zend_string_release_ex((*proc_0).command as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
     _efree(proc_0 as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_proc_open(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1241,7 +1240,6 @@ pub unsafe extern "C" fn zm_startup_proc_open(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_proc_terminate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1360,7 +1358,6 @@ pub unsafe extern "C" fn zif_proc_terminate(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_proc_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1459,7 +1456,6 @@ pub unsafe extern "C" fn zif_proc_close(
     (*__z_1).value.lval = file_globals.pclose_ret as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_proc_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2155,7 +2151,6 @@ unsafe fn efree_argv(mut argv: *mut *mut ::core::ffi::c_char) {
         _efree(argv as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_proc_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

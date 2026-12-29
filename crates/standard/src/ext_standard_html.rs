@@ -2600,14 +2600,12 @@ unsafe fn php_html_entities(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_htmlspecialchars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_html_entities(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_htmlspecialchars_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2725,7 +2723,6 @@ pub unsafe extern "C" fn zif_htmlspecialchars_decode(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_html_entity_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2885,7 +2882,6 @@ pub unsafe extern "C" fn zif_html_entity_decode(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_htmlentities(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3048,7 +3044,6 @@ unsafe fn write_s3row_data(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_get_html_translation_table(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

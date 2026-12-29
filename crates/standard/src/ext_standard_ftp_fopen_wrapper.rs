@@ -1,3 +1,4 @@
+use crate::ext_standard_http_fopen_wrapper::php_stream_url_wrap_http;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -213,14 +214,6 @@ extern "C" {
         silent: bool,
     ) -> *mut php_uri;
     fn php_uri_struct_free(uri: *mut php_uri);
-    fn php_stream_url_wrap_http(
-        wrapper: *mut php_stream_wrapper,
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn _php_stream_sock_open_host(
         host: *const ::core::ffi::c_char,
         port: ::core::ffi::c_ushort,

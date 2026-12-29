@@ -366,7 +366,6 @@ use php_zend_helpers::zend_string_fextend;
 
 use php_zend_helpers::zend_string_extend;
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_metaphone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

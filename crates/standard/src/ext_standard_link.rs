@@ -426,7 +426,6 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 pub const STREAM_LOCATE_WRAPPERS_ONLY: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zif_readlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -527,7 +526,6 @@ pub unsafe extern "C" fn zif_readlink(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_linkinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -651,7 +649,6 @@ pub unsafe extern "C" fn zif_linkinfo(
     (*__z_1).value.lval = sb.st_dev as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_symlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -840,7 +837,6 @@ pub unsafe extern "C" fn zif_symlink(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_link(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

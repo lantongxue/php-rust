@@ -1,3 +1,4 @@
+use crate::ext_standard_url::php_raw_url_encode;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -198,7 +199,6 @@ extern "C" {
     ) -> *mut zend_string;
     fn php_url_free(theurl: *mut php_url);
     fn php_url_parse_ex(str: *const ::core::ffi::c_char, length: size_t) -> *mut php_url;
-    fn php_raw_url_encode(s: *const ::core::ffi::c_char, len: size_t) -> *mut zend_string;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }
@@ -3526,7 +3526,6 @@ unsafe fn php_url_scanner_ex_deactivate(mut is_session: bool) {
     smart_str_free(&raw mut (*ctx).arg);
     smart_str_free(&raw mut (*ctx).attr_val);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_scanner_early_rinit() {
     php_url_scanner_ex_activate(true);
     php_url_scanner_ex_activate(false);
@@ -4021,7 +4020,6 @@ pub unsafe extern "C" fn php_url_scanner_reset_var(
 ) -> zend_result {
     return php_url_scanner_reset_var_impl(name, encode, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -4033,7 +4031,6 @@ pub unsafe extern "C" fn zm_startup_url_scanner_ex(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -4041,7 +4038,6 @@ pub unsafe extern "C" fn zm_shutdown_url_scanner_ex(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -4054,7 +4050,6 @@ pub unsafe extern "C" fn zm_activate_url_scanner_ex(
     basic_globals.url_adapt_output_ex.attr_type = 0 as ::core::ffi::c_int;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

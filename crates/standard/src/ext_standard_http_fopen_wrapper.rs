@@ -1,3 +1,4 @@
+use crate::ext_standard_url::php_url_decode_ex;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -326,11 +327,6 @@ extern "C" {
         flags: zend_long,
     ) -> *mut zend_string;
     static mut file_globals: php_file_globals;
-    fn php_url_decode_ex(
-        dest: *mut ::core::ffi::c_char,
-        src: *const ::core::ffi::c_char,
-        src_len: size_t,
-    ) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -3114,7 +3110,6 @@ unsafe fn php_stream_url_wrap_http_ex(
     return stream;
 }
 pub const _UA_HEADER: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"User-Agent: %s\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_url_wrap_http(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,

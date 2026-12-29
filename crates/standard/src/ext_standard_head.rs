@@ -1,3 +1,4 @@
+use crate::ext_standard_url::php_raw_url_encode;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -138,7 +139,6 @@ extern "C" {
     fn php_output_get_start_filename() -> *const ::core::ffi::c_char;
     fn php_output_get_start_lineno() -> ::core::ffi::c_int;
     fn difftime(__time1: time_t, __time0: time_t) -> ::core::ffi::c_double;
-    fn php_raw_url_encode(s: *const ::core::ffi::c_char, len: size_t) -> *mut zend_string;
     fn php_time() -> time_t;
     fn php_format_date(
         format: *const ::core::ffi::c_char,
@@ -563,7 +563,6 @@ pub const COOKIE_SAMESITE: [::core::ffi::c_char; 12] =
     { const __S: &[u8; 12] = b"; SameSite=\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const COOKIE_PARTITIONED: [::core::ffi::c_char; 14] =
     { const __S: &[u8; 14] = b"; Partitioned\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub unsafe extern "C" fn zif_header(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -725,7 +724,6 @@ pub unsafe extern "C" fn zif_header(
         &raw mut ctr as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_header_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1519,21 +1517,18 @@ unsafe fn php_setcookie_common(
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_setcookie(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_setcookie_common(execute_data, return_value, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_setrawcookie(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_setcookie_common(execute_data, return_value, php_zend_type_core::value_is_nonzero(true_0));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_headers_sent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1738,7 +1733,6 @@ unsafe extern "C" fn php_head_apply_header_list_to_hash(
         add_next_index_string(arg as *mut zval, (*sapi_header).header);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_headers_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1771,7 +1765,6 @@ pub unsafe extern "C" fn zif_headers_list(
         return_value as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_http_response_code(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

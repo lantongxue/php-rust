@@ -7,6 +7,13 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn php_crypt(
+        password: *const ::core::ffi::c_char,
+        pass_len: ::core::ffi::c_int,
+        salt: *const ::core::ffi::c_char,
+        salt_len: ::core::ffi::c_int,
+        quiet: bool,
+    ) -> *mut zend_string;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -198,13 +205,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_crypt(
-        password: *const ::core::ffi::c_char,
-        pass_len: ::core::ffi::c_int,
-        salt: *const ::core::ffi::c_char,
-        salt_len: ::core::ffi::c_int,
-        quiet: bool,
-    ) -> *mut zend_string;
     fn php_base64_encode_ex(
         _: *const ::core::ffi::c_uchar,
         _: size_t,
@@ -1325,7 +1325,6 @@ pub static php_password_algo_argon2id: php_zend_helpers::SyncStatic<php_password
         valid: None,
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_password(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1367,7 +1366,6 @@ pub unsafe extern "C" fn zm_startup_password(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_password(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1457,7 +1455,6 @@ pub unsafe extern "C" fn php_password_algo_identify_ex(
         algo
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_password_get_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1607,7 +1604,6 @@ pub unsafe extern "C" fn zif_password_get_info(
         &raw mut options,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_password_needs_rehash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1788,7 +1784,6 @@ pub unsafe extern "C" fn zif_password_needs_rehash(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_password_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1908,7 +1903,6 @@ pub unsafe extern "C" fn zif_password_verify(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_password_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2084,7 +2078,6 @@ pub unsafe extern "C" fn zif_password_hash(
     (*__z_2).value.str_0 = __s as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_password_algos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

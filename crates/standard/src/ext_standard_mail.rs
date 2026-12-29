@@ -1,3 +1,4 @@
+use crate::ext_standard_pageinfo::php_getuid;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -204,7 +205,6 @@ extern "C" {
         ts: time_t,
         localtime: bool,
     ) -> *mut zend_string;
-    fn php_getuid() -> zend_long;
     fn php_escape_shell_cmd(unescaped_cmd: *const zend_string) -> *mut zend_string;
 }
 pub type size_t = usize;
@@ -1267,7 +1267,6 @@ pub unsafe extern "C" fn php_mail_build_headers(mut headers: *mut HashTable) -> 
     smart_str_0(&raw mut s);
     return s.s;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mail(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2238,7 +2237,6 @@ pub unsafe extern "C" fn php_mail(
         return false;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_mail(mut zend_module: *mut zend_module_entry) {
     let mut sendmail_path: *mut ::core::ffi::c_char = zend_ini_string_ex(
         b"sendmail_path\0" as *const u8 as *const ::core::ffi::c_char,

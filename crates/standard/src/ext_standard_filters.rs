@@ -1,3 +1,4 @@
+use crate::ext_standard_string::php_strtr;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -135,13 +136,6 @@ extern "C" {
     fn php_stream_filter_unregister_factory(
         filterpattern: *const ::core::ffi::c_char,
     ) -> zend_result;
-    fn php_strtr(
-        str: *mut ::core::ffi::c_char,
-        len: size_t,
-        str_from: *const ::core::ffi::c_char,
-        str_to: *const ::core::ffi::c_char,
-        trlen: size_t,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -3787,7 +3781,6 @@ static standard_filters: php_zend_helpers::SyncStatic<[C2RustUnnamed_16; 7]> = p
         },
     ]
 });
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_standard_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3807,7 +3800,6 @@ pub unsafe extern "C" fn zm_startup_standard_filters(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_standard_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

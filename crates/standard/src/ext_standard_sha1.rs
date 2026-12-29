@@ -426,7 +426,6 @@ pub unsafe extern "C" fn make_sha1_digest(
 ) {
     make_digest_ex(sha1str, digest, 20 as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sha1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -566,7 +565,6 @@ pub unsafe extern "C" fn zif_sha1(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sha1_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

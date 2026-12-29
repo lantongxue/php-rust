@@ -1,3 +1,5 @@
+use crate::ext_standard_url::php_raw_url_encode;
+use crate::ext_standard_url::php_url_encode_to_smart_str;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -201,13 +203,6 @@ extern "C" {
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn php_url_encode(s: *const ::core::ffi::c_char, len: size_t) -> *mut zend_string;
-    fn php_raw_url_encode(s: *const ::core::ffi::c_char, len: size_t) -> *mut zend_string;
-    fn php_url_encode_to_smart_str(
-        buf: *mut smart_str,
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        raw: bool,
-    );
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
     fn sapi_read_post_data();
@@ -1081,7 +1076,6 @@ pub unsafe extern "C" fn php_url_encode_hash_ex(
         _count = _count.wrapping_sub(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_http_build_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1561,7 +1555,6 @@ unsafe fn cache_request_parse_body_options(mut options: *mut HashTable) -> zend_
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_request_parse_body(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1788,7 +1781,6 @@ pub unsafe extern "C" fn zif_request_parse_body(
         ::core::mem::size_of::<[C2RustUnnamed_15; 5]>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_http_get_last_response_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1822,7 +1814,6 @@ pub unsafe extern "C" fn zif_http_get_last_response_headers(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_http_clear_last_response_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

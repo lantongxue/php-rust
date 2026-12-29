@@ -1633,7 +1633,6 @@ pub unsafe extern "C" fn AvifInfoGetFeatures(
         features,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn AvifInfoIdentifyStream(
     mut stream: *mut ::core::ffi::c_void,
     mut read: read_stream_t,

@@ -318,7 +318,6 @@ static mut prev_tv: timeval = timeval {
     tv_sec: 0 as __time_t,
     tv_usec: 0 as __suseconds_t,
 };
-#[no_mangle]
 pub unsafe extern "C" fn zif_uniqid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

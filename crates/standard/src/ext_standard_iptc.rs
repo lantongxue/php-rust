@@ -582,7 +582,6 @@ unsafe fn php_iptc_next_marker(
     }
     return c as ::core::ffi::c_uint as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iptcembed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1062,7 +1061,6 @@ pub unsafe extern "C" fn zif_iptcembed(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iptcparse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -235,7 +235,6 @@ pub unsafe extern "C" fn php_statpage() {
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_getuid() -> zend_long {
     php_statpage();
     return basic_globals.page_uid;
@@ -244,7 +243,6 @@ pub unsafe extern "C" fn php_getgid() -> zend_long {
     php_statpage();
     return basic_globals.page_gid;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_getmyuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -268,7 +266,6 @@ pub unsafe extern "C" fn zif_getmyuid(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_getmygid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -292,7 +289,6 @@ pub unsafe extern "C" fn zif_getmygid(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_getmypid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -316,7 +312,6 @@ pub unsafe extern "C" fn zif_getmypid(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_getmyinode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -343,7 +338,6 @@ pub unsafe extern "C" fn php_getlastmod() -> time_t {
     php_statpage();
     return basic_globals.page_mtime;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_getlastmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

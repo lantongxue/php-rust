@@ -1,3 +1,4 @@
+use crate::ext_standard_strnatcmp::strnatcmp_ex;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, _mm_add_epi8, _mm_and_si128, _mm_cmpeq_epi8, _mm_cmpestrm, _mm_cmpgt_epi8,
@@ -368,13 +369,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn php_random_default_algo() -> *const php_random_algo;
     fn php_random_default_status() -> *mut ::core::ffi::c_void;
-    fn strnatcmp_ex(
-        a: *const ::core::ffi::c_char,
-        a_len: size_t,
-        b: *const ::core::ffi::c_char,
-        b_len: size_t,
-        is_case_insensitive: bool,
-    ) -> ::core::ffi::c_int;
     fn setlocale(
         __category: ::core::ffi::c_int,
         __locale: *const ::core::ffi::c_char,
@@ -1579,7 +1573,6 @@ pub unsafe extern "C" fn localeconv_r(mut out: *mut lconv) -> *mut lconv {
     *out = *localeconv();
     return out as *mut lconv;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_bin2hex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1657,7 +1650,6 @@ pub unsafe extern "C" fn zif_bin2hex(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_hex2bin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1992,21 +1984,18 @@ unsafe fn php_spn_common_handler(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strspn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_spn_common_handler(execute_data, return_value, php_zend_type_core::value_is_nonzero(true_0));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strcspn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_spn_common_handler(execute_data, return_value, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_nl_langinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2110,7 +2099,6 @@ pub unsafe extern "C" fn zif_nl_langinfo(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strcoll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2404,14 +2392,12 @@ unsafe fn php_do_trim(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_trim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_do_trim(execute_data, return_value, 3 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_trim_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
@@ -2464,7 +2450,6 @@ pub unsafe extern "C" fn zflf_trim_1(mut return_value: *mut zval, mut arg1: *mut
         zval_ptr_dtor(arg1 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_trim_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -2563,21 +2548,18 @@ pub unsafe extern "C" fn zflf_trim_2(
         zval_ptr_dtor(arg2 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_rtrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_do_trim(execute_data, return_value, 2 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ltrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_do_trim(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_wordwrap(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2957,7 +2939,6 @@ pub unsafe extern "C" fn php_explode_negative_limit(
     }
 }
 pub const EXPLODE_ALLOC_STEP: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zif_explode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3515,7 +3496,6 @@ pub unsafe extern "C" fn php_implode(
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_implode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3643,7 +3623,6 @@ pub unsafe extern "C" fn zif_implode(
     }
     php_implode(arg1_str, pieces as *mut HashTable, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_implode_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     let mut pieces: *mut zval = ::core::ptr::null_mut::<zval>();
     if !zend_parse_arg_array(arg1, &raw mut pieces, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(false_0)) {
@@ -3657,7 +3636,6 @@ pub unsafe extern "C" fn zflf_implode_1(mut return_value: *mut zval, mut arg1: *
         php_implode(str, (*pieces).value.arr as *mut HashTable, return_value);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_implode_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -3712,7 +3690,6 @@ pub unsafe extern "C" fn zflf_implode_2(
         zval_ptr_dtor(arg1 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strtok(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3870,7 +3847,6 @@ pub unsafe extern "C" fn zif_strtok(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strtoupper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3943,7 +3919,6 @@ pub unsafe extern "C" fn zif_strtoupper(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strtolower(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4016,7 +3991,6 @@ pub unsafe extern "C" fn zif_strtolower(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_increment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4110,7 +4084,6 @@ pub unsafe extern "C" fn zif_str_increment(
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_decrement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4267,7 +4240,6 @@ pub unsafe extern "C" fn php_basename(
         ) as *mut zend_string,
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_basename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4433,7 +4405,6 @@ unsafe fn _zend_dirname(
     (*__z).value.str_0 = ret as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dirname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4536,7 +4507,6 @@ pub unsafe extern "C" fn zif_dirname(
     }
     _zend_dirname(return_value, str, levels);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_dirname_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
@@ -4576,7 +4546,6 @@ pub unsafe extern "C" fn zflf_dirname_1(mut return_value: *mut zval, mut arg1: *
         zval_ptr_dtor(arg1 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_dirname_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -4632,7 +4601,6 @@ pub unsafe extern "C" fn zflf_dirname_2(
         zval_ptr_dtor(arg1 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pathinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4947,7 +4915,6 @@ pub unsafe extern "C" fn php_strcspn(
         php_zend_type_core::value_is_nonzero(false_0),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stristr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5161,7 +5128,6 @@ unsafe fn _zend_strstr(
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strstr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5302,7 +5268,6 @@ pub unsafe extern "C" fn zif_strstr(
     }
     _zend_strstr(return_value, haystack, needle, part);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_strstr_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -5393,7 +5358,6 @@ pub unsafe extern "C" fn zflf_strstr_2(
         zval_ptr_dtor(arg2 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_strstr_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -5497,7 +5461,6 @@ pub unsafe extern "C" fn zflf_strstr_3(
         zval_ptr_dtor(arg2 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_contains(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5609,7 +5572,6 @@ pub unsafe extern "C" fn zif_str_contains(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_str_contains_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -5712,7 +5674,6 @@ pub unsafe extern "C" fn zflf_str_contains_2(
         zval_ptr_dtor(arg2 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_starts_with(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5818,7 +5779,6 @@ pub unsafe extern "C" fn zif_str_starts_with(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_str_starts_with_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -5914,7 +5874,6 @@ pub unsafe extern "C" fn zflf_str_starts_with_2(
         zval_ptr_dtor(arg2 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_ends_with(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6064,7 +6023,6 @@ unsafe fn _zend_strpos(
         as ::core::ffi::c_long as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6205,7 +6163,6 @@ pub unsafe extern "C" fn zif_strpos(
     }
     _zend_strpos(return_value, haystack, needle, offset);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_strpos_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -6296,7 +6253,6 @@ pub unsafe extern "C" fn zflf_strpos_2(
         zval_ptr_dtor(arg2 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_strpos_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -6400,7 +6356,6 @@ pub unsafe extern "C" fn zflf_strpos_3(
         zval_ptr_dtor(arg2 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stripos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6566,7 +6521,6 @@ pub unsafe extern "C" fn zif_stripos(
         as ::core::ffi::c_long as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strrpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6755,7 +6709,6 @@ pub unsafe extern "C" fn zif_strrpos(
         as ::core::ffi::c_long as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strripos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7019,7 +6972,6 @@ pub unsafe extern "C" fn zif_strripos(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strrchr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7211,7 +7163,6 @@ unsafe fn write_chunk_split(
     );
     crate::chunk_split_core::write(source, width, separator, output);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_chunk_split(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7484,7 +7435,6 @@ unsafe fn _zend_substr(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_substr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7627,7 +7577,6 @@ pub unsafe extern "C" fn zif_substr(
     }
     _zend_substr(return_value, str, f, len_is_null, l);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_substr_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -7683,7 +7632,6 @@ pub unsafe extern "C" fn zflf_substr_2(
         zval_ptr_dtor(arg1 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_substr_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -7751,7 +7699,6 @@ pub unsafe extern "C" fn zflf_substr_3(
         zval_ptr_dtor(arg1 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_substr_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8284,7 +8231,6 @@ pub unsafe extern "C" fn zif_substr_replace(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_quotemeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8390,7 +8336,6 @@ pub unsafe extern "C" fn zif_quotemeta(
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ord(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8476,7 +8421,6 @@ pub unsafe extern "C" fn zif_ord(
         as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_chr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8579,7 +8523,6 @@ unsafe fn php_ucfirst(mut str: *mut zend_string) -> *mut zend_string {
         return s;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ucfirst(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8680,7 +8623,6 @@ unsafe fn php_lcfirst(mut str: *mut zend_string) -> *mut zend_string {
         return s;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_lcfirst(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8760,7 +8702,6 @@ pub unsafe extern "C" fn zif_lcfirst(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ucwords(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8907,7 +8848,6 @@ unsafe fn php_byte_translation(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn php_strtr(
     str: *mut ::core::ffi::c_char,
     len: size_t,
@@ -9913,7 +9853,6 @@ unsafe fn php_strtr_array(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strtr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10188,7 +10127,6 @@ pub unsafe extern "C" fn zif_strtr(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_strtr_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -10242,7 +10180,6 @@ pub unsafe extern "C" fn zflf_strtr_2(
         zval_ptr_dtor(arg1 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_strtr_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -10396,7 +10333,6 @@ pub unsafe extern "C" fn zflf_strtr_3(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_strrev(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10474,7 +10410,6 @@ pub unsafe extern "C" fn zif_strrev(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_similar_text(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10681,7 +10616,6 @@ pub unsafe extern "C" fn zif_similar_text(
     (*__z_5).value.lval = sim as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_addcslashes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10814,7 +10748,6 @@ pub unsafe extern "C" fn zif_addcslashes(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_addslashes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10894,7 +10827,6 @@ pub unsafe extern "C" fn zif_addslashes(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stripcslashes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10967,7 +10899,6 @@ pub unsafe extern "C" fn zif_stripcslashes(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     php_stripcslashes((*return_value).value.str_0 as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stripslashes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11113,7 +11044,6 @@ fn zend_cpu_supports_sse42() -> ::core::ffi::c_int {
     let cpuid = ::core::arch::x86_64::__cpuid_count(1, 0);
     ((cpuid.ecx >> 20) & 1) as ::core::ffi::c_int
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_string_intrin(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -11871,14 +11801,12 @@ unsafe fn php_str_replace_common(
         case_sensitivity,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_str_replace_common(execute_data, return_value, true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_str_replace_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -12035,14 +11963,12 @@ pub unsafe extern "C" fn zflf_str_replace_3(
         zval_ptr_dtor(arg3 as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_ireplace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_str_replace_common(execute_data, return_value, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_hebrev(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12186,7 +12112,6 @@ pub unsafe extern "C" fn zif_hebrev(
     (*__z_2).value.str_0 = __s as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_nl2br(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12336,7 +12261,6 @@ pub unsafe extern "C" fn zif_nl2br(
     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strip_tags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12574,7 +12498,6 @@ unsafe fn try_setlocale_zval(
     zend_tmp_string_release(tmp_loc_str);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_setlocale(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12971,7 +12894,6 @@ pub unsafe extern "C" fn zif_setlocale(
         _efree(strings as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_parse_str(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13106,7 +13028,6 @@ pub unsafe extern "C" fn php_strip_tags_ex(
     };
     crate::string_codec_core::strip_tags(buf, allow_slice, allow_tag_spaces)
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_getcsv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13336,7 +13257,6 @@ pub unsafe extern "C" fn zif_str_getcsv(
     (*__z_3).value.arr = __arr_3 as *mut zend_array;
     (*__z_3).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_repeat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13476,7 +13396,6 @@ pub unsafe extern "C" fn zif_str_repeat(
 }
 
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_count_chars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13715,21 +13634,18 @@ unsafe fn php_strnatcmp(
     ) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strnatcmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_strnatcmp(execute_data, return_value, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strnatcasecmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_strnatcmp(execute_data, return_value, true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_localeconv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13929,7 +13845,6 @@ pub unsafe extern "C" fn zif_localeconv(
         &raw mut mon_grouping,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_substr_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14171,7 +14086,6 @@ pub unsafe extern "C" fn zif_substr_count(
 }
 
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_pad(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14409,7 +14323,6 @@ pub unsafe extern "C" fn zif_str_pad(
     (*__z_4).value.str_0 = __s_0 as *mut zend_string;
     (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sscanf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14575,7 +14488,6 @@ unsafe fn php_str_rot13(str: *mut zend_string) -> *mut zend_string {
         '\0' as i32 as ::core::ffi::c_char;
     ret
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_rot13(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14686,7 +14598,6 @@ pub unsafe extern "C" fn php_binary_string_shuffle(
     }
     return php_zend_type_core::value_is_nonzero(true_0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_shuffle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14767,7 +14678,6 @@ pub unsafe extern "C" fn zif_str_shuffle(
 }
 
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_word_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14982,7 +14892,6 @@ pub unsafe extern "C" fn zif_str_word_count(
         (*return_value).u1.type_info = IS_LONG as uint32_t;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_str_split(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15141,7 +15050,6 @@ pub unsafe extern "C" fn zif_str_split(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_strpbrk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15268,7 +15176,6 @@ pub unsafe extern "C" fn zif_strpbrk(
 }
 
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_substr_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15600,7 +15507,6 @@ unsafe extern "C" fn php_utf8_decode(
     }
     str
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_utf8_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15680,7 +15586,6 @@ pub unsafe extern "C" fn zif_utf8_encode(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_utf8_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

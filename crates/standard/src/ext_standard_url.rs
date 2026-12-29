@@ -880,7 +880,6 @@ pub unsafe extern "C" fn php_url_parse_ex2(
     (*ret).fragment = init_part2(str, parts.fragment);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_parse_url(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1283,7 +1282,6 @@ pub unsafe extern "C" fn php_url_encode(
 ) -> *mut zend_string {
     return php_url_encode_helper(s, len, php_zend_type_core::value_is_nonzero(false_0));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_urlencode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1354,7 +1352,6 @@ pub unsafe extern "C" fn zif_urlencode(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_urldecode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1429,7 +1426,6 @@ pub unsafe extern "C" fn zif_urldecode(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_decode_ex(
     mut dest: *mut ::core::ffi::c_char,
     mut src: *const ::core::ffi::c_char,
@@ -1452,14 +1448,12 @@ pub unsafe extern "C" fn php_url_decode(
 ) -> size_t {
     return php_url_decode_ex(str, str, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_raw_url_encode(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_string {
     return php_url_encode_helper(s, len, php_zend_type_core::value_is_nonzero(true_0));
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_encode_to_smart_str(
     mut buf: *mut smart_str,
     mut s: *const ::core::ffi::c_char,
@@ -1472,7 +1466,6 @@ pub unsafe extern "C" fn php_url_encode_to_smart_str(
     let mut length: size_t = php_url_encode_impl(dest as *mut ::core::ffi::c_uchar, s, len, raw);
     (*(*buf).s).len = start_length.wrapping_add(length);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_rawurlencode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1543,7 +1536,6 @@ pub unsafe extern "C" fn zif_rawurlencode(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_rawurldecode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1641,7 +1633,6 @@ pub unsafe extern "C" fn php_raw_url_decode(
 ) -> size_t {
     return php_raw_url_decode_ex(str, str, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_get_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

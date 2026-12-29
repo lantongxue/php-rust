@@ -1094,7 +1094,6 @@ static php_stdio_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = ph
         stream_metadata: None,
     }
 });
-#[no_mangle]
 pub static php_stream_php_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
         wops: &raw const php_stdio_wops as *const _,

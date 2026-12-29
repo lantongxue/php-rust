@@ -840,7 +840,6 @@ unsafe extern "C" fn php_bucket_dtor(mut res: *mut zend_resource) {
         bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -865,7 +864,6 @@ pub unsafe extern "C" fn zm_startup_user_filters(
     register_user_filters_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1357,7 +1355,6 @@ unsafe extern "C" fn filter_item_dtor(mut zv: *mut zval) {
     );
     _efree(fdat as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stream_bucket_make_writeable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1693,21 +1690,18 @@ unsafe fn php_stream_bucket_attach(
         php_stream_bucket_prepend(brigade, bucket);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stream_bucket_prepend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_stream_bucket_attach(0 as ::core::ffi::c_int, execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stream_bucket_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_stream_bucket_attach(1 as ::core::ffi::c_int, execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stream_bucket_new(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1941,7 +1935,6 @@ pub unsafe extern "C" fn zif_stream_bucket_new(
         (*bucket).buflen as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stream_get_filters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2007,7 +2000,6 @@ pub unsafe extern "C" fn zif_stream_get_filters(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stream_filter_register(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

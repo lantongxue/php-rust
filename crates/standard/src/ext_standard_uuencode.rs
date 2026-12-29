@@ -404,7 +404,6 @@ pub unsafe extern "C" fn php_uudecode(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_convert_uuencode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -478,7 +477,6 @@ pub unsafe extern "C" fn zif_convert_uuencode(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_convert_uudecode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

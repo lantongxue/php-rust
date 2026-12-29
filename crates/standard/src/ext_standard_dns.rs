@@ -661,7 +661,6 @@ pub const DNS_T_NAPTR: ::core::ffi::c_int = 35 as ::core::ffi::c_int;
 pub const DNS_T_A6: ::core::ffi::c_int = 38 as ::core::ffi::c_int;
 pub const DNS_T_CAA: ::core::ffi::c_int = 257 as ::core::ffi::c_int;
 pub const DNS_T_ANY: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zif_gethostname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -696,7 +695,6 @@ pub unsafe extern "C" fn zif_gethostname(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gethostbyaddr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -865,7 +863,6 @@ unsafe fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut zend_strin
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gethostbyname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -975,7 +972,6 @@ pub unsafe extern "C" fn zif_gethostbyname(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gethostbynamel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1159,7 +1155,6 @@ unsafe fn _php_dns_free_res(mut res: *mut __res_state) {
         ns += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dns_check_record(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3415,7 +3410,6 @@ unsafe fn php_parserr(
     (*subarray).u1.type_info = IS_UNDEF as uint32_t;
     return ::core::ptr::null_mut::<uint8_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dns_get_record(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4108,7 +4102,6 @@ pub unsafe extern "C" fn zif_dns_get_record(
         type_0 += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dns_get_mx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
