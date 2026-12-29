@@ -2655,7 +2655,7 @@ pub unsafe extern "C" fn zim_Dom_Element_getElementsByClassName(
         (*(*intern).document).quirks_mode() as ::core::ffi::c_int
             == PHP_LIBXML_QUIRKS as ::core::ffi::c_int,
     );
-    if zend_hash_num_elements(token_set) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(token_set)) == 0 as uint32_t {
         php_dom_create_obj_map(
             intern,
             namednode,

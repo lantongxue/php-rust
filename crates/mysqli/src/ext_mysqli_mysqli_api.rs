@@ -2499,7 +2499,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_execute(
             );
             return;
         }
-        hash_num_elements = zend_hash_num_elements(input_params) as ::core::ffi::c_uint;
+        hash_num_elements = zend_hash_num_elements(&*(input_params)) as ::core::ffi::c_uint;
         param_count = (*(*(*stmt).stmt).m)
             .get_param_count
             .expect("non-null function pointer")((*stmt).stmt);
@@ -2785,7 +2785,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
             );
             return;
         }
-        hash_num_elements = zend_hash_num_elements(input_params) as ::core::ffi::c_uint;
+        hash_num_elements = zend_hash_num_elements(&*(input_params)) as ::core::ffi::c_uint;
         param_count = (*(*(*stmt).stmt).m)
             .get_param_count
             .expect("non-null function pointer")((*stmt).stmt);

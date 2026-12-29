@@ -4585,7 +4585,7 @@ unsafe fn build_mime_structure_from_hash(
     let mut mime: *mut curl_mime = ::core::ptr::null_mut::<curl_mime>();
     let mut part: *mut curl_mimepart = ::core::ptr::null_mut::<curl_mimepart>();
     let mut form_error: CURLcode = CURLE_OK;
-    if zend_hash_num_elements(postfields) > 0 as uint32_t {
+    if zend_hash_num_elements(&*(postfields)) > 0 as uint32_t {
         mime = curl_mime_init((*ch).cp);
         if php_zend_type_core::ptr_is_absent(mime.is_null()) {
             return FAILURE;
@@ -5753,9 +5753,7 @@ unsafe fn _php_curl_setopt(
                 }
                 10029 => {
                     if php_zend_type_core::ptr_is_absent(what.is_null()) {
-                        if !(zval_get_type(
-                            &raw mut (*(*ch).handlers.write_header).stream,
-                        ) as ::core::ffi::c_int == IS_UNDEF)
+                        if !(zval_get_type(&raw mut (*(*ch).handlers.write_header).stream) as ::core::ffi::c_int == IS_UNDEF)
                         {
                             zval_ptr_dtor(
                                 &raw mut (*(*ch).handlers.write_header).stream,
@@ -6001,7 +5999,7 @@ unsafe fn _php_curl_setopt(
         }
         10015 => {
             if zval_get_type(zvalue) as ::core::ffi::c_int == IS_ARRAY {
-                if zend_hash_num_elements((*zvalue).value.arr) == 0 as uint32_t {
+                if zend_hash_num_elements(&*((*zvalue).value.arr)) == 0 as uint32_t {
                     curl_easy_setopt(
                         (*ch).cp,
                         CURLOPT_POSTFIELDS,

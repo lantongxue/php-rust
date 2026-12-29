@@ -907,7 +907,7 @@ pub unsafe extern "C" fn zif_locale_compose(
         return;
     }
     let hash_arr = (*arr).value.arr;
-    if php_zend_type_core::ptr_is_absent(hash_arr.is_null()) || zend_hash_num_elements(hash_arr) == 0 {
+    if php_zend_type_core::ptr_is_absent(hash_arr.is_null()) || zend_hash_num_elements(&*(hash_arr)) == 0 {
         retval_bool(&mut *(return_value), false);
         return;
     }
@@ -1517,7 +1517,7 @@ pub unsafe extern "C" fn zif_locale_lookup(
         retval_null(&mut *(return_value));
         return;
     }
-    if php_zend_type_core::ptr_is_absent(hash_arr.is_null()) || zend_hash_num_elements(hash_arr) == 0 {
+    if php_zend_type_core::ptr_is_absent(hash_arr.is_null()) || zend_hash_num_elements(&*(hash_arr)) == 0 {
         if php_zend_type_core::ptr_is_present(fallback_loc_str.is_null()) {
             retval_str(return_value, zend_string_copy(fallback_loc_str));
             return;

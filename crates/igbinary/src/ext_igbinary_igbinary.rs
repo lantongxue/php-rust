@@ -2260,7 +2260,7 @@ unsafe fn igbinary_parse_unserialize_options(
                 if zval_get_type(classes) as ::core::ffi::c_int
                     == 7 as ::core::ffi::c_int
                 {
-                    zend_hash_num_elements((*classes).value.arr)
+                    zend_hash_num_elements(&*((*classes).value.arr))
                 } else {
                     0 as uint32_t
                 },
@@ -3367,13 +3367,13 @@ unsafe fn igbinary_serialize_array(
     }
     if object {
         h = zend_get_properties_for(z as *mut zval, ZEND_PROP_PURPOSE_SERIALIZE);
-        n = if !h.is_null() { zend_hash_num_elements(h) } else { 0 as uint32_t };
+        n = if !h.is_null() { zend_hash_num_elements(&*(h)) } else { 0 as uint32_t };
         if incomplete_class as ::core::ffi::c_int != 0 && n > 0 as uint32_t {
             n = n.wrapping_sub(1);
         }
     } else {
         h = (*z).value.arr as *mut HashTable;
-        n = zend_hash_num_elements(h);
+        n = zend_hash_num_elements(&*(h));
         if serialize_props {
             let mut ref_ser: ::core::ffi::c_int = igbinary_serialize_array_ref(
                 igsd,
@@ -4163,10 +4163,8 @@ unsafe fn igbinary_serialize_object_declared_properties(
             .properties_info_table
             .offset(i as isize) as *mut zend_property_info;
         if !prop_info.is_null()
-            && zval_get_type(
-                (obj as *mut ::core::ffi::c_char).offset((*prop_info).offset as isize)
-                    as *mut zval,
-            ) as ::core::ffi::c_int != IS_UNDEF
+            && zval_get_type((obj as *mut ::core::ffi::c_char).offset((*prop_info).offset as isize)
+                    as *mut zval) as ::core::ffi::c_int != IS_UNDEF
         {
             count = count.wrapping_add(1);
         }
@@ -4294,13 +4292,13 @@ unsafe fn igbinary_serialize_object_sleep(
         return igbinary_serialize_object_as_null(igsd, z);
     }
     let mut __arr: *mut zend_array = if 0 != 0 {
-        if zend_hash_num_elements(sleep_retval) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*(sleep_retval)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements(sleep_retval)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*(sleep_retval))) as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements(sleep_retval)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*(sleep_retval))) as *mut zend_array
     };
     let mut __z: *mut zval = &raw mut props;
     (*__z).value.arr = __arr as *mut zend_array;
@@ -4411,7 +4409,7 @@ unsafe fn igbinary_serialize_object(
             == Some(
                 zend_std_get_properties
                    ,
-            ) && !zend_object_is_lazy((*z).value.obj)
+            ) && !zend_object_is_lazy(&*((*z).value.obj))
     {
         return igbinary_serialize_object_declared_properties(
             igsd,
@@ -5885,7 +5883,7 @@ unsafe extern "C" fn igbinary_unserialize_array(
                     } else {
                         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                     }) as *mut zend_reference;
-                    zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                    zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                     let mut _z1: *mut zval = &raw mut (*_ref).val;
                     let mut _z2: *const zval = z;
@@ -6106,7 +6104,7 @@ unsafe extern "C" fn igbinary_unserialize_array(
             } else {
                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
             }) as *mut zend_reference;
-            zend_gc_set_refcount(&raw mut (*_ref_0).gc, 1 as uint32_t);
+            zend_gc_set_refcount(&mut (*_ref_0).gc, 1 as uint32_t);
             (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
             let mut _z1_0: *mut zval = &raw mut (*_ref_0).val;
             let mut _z2_0: *const zval = z;
@@ -6664,7 +6662,7 @@ unsafe extern "C" fn igbinary_unserialize_object_properties(
                             .wrapping_add(1 as uint32_t);
                         zend_hash_extend(
                             h,
-                            zend_hash_num_elements(h).wrapping_add(remaining_elements),
+                            zend_hash_num_elements(&*(h)).wrapping_add(remaining_elements),
                             (*h).u.flags & HASH_FLAG_PACKED as uint32_t != 0,
                         );
                         did_extend = 1 as ::core::ffi::c_int != 0;
@@ -7088,7 +7086,7 @@ unsafe fn igbinary_unserialize_allowed_class(
 ) -> bool {
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut allowed: bool = false;
-    if zend_hash_num_elements((*igsd).allowed_classes) == 0 as uint32_t {
+    if zend_hash_num_elements(&*((*igsd).allowed_classes)) == 0 as uint32_t {
         return false_0 != 0;
     }
     lcname = zend_string_tolower(class_name);
@@ -7518,7 +7516,7 @@ unsafe extern "C" fn igbinary_unserialize_object(
                             } else {
                                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                             }) as *mut zend_reference;
-                            zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                            zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                             (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                             let mut _z1: *mut zval = &raw mut (*_ref).val;
                             let mut _z2: *const zval = __zv;
@@ -7717,7 +7715,7 @@ unsafe extern "C" fn igbinary_unserialize_object(
                         } else {
                             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                         }) as *mut zend_reference;
-                        zend_gc_set_refcount(&raw mut (*_ref_0).gc, 1 as uint32_t);
+                        zend_gc_set_refcount(&mut (*_ref_0).gc, 1 as uint32_t);
                         (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
                         let mut _z1_0: *mut zval = &raw mut (*_ref_0).val;
                         let mut _z2_0: *const zval = __zv_0;
@@ -7909,7 +7907,7 @@ unsafe extern "C" fn igbinary_unserialize_object(
                         } else {
                             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                         }) as *mut zend_reference;
-                        zend_gc_set_refcount(&raw mut (*_ref_1).gc, 1 as uint32_t);
+                        zend_gc_set_refcount(&mut (*_ref_1).gc, 1 as uint32_t);
                         (*_ref_1).gc.u.type_info = GC_REFERENCE as uint32_t;
                         let mut _z1_1: *mut zval = &raw mut (*_ref_1).val;
                         let mut _z2_1: *const zval = __zv_1;
@@ -8086,7 +8084,7 @@ unsafe extern "C" fn igbinary_unserialize_object(
                     } else {
                         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                     }) as *mut zend_reference;
-                    zend_gc_set_refcount(&raw mut (*_ref_2).gc, 1 as uint32_t);
+                    zend_gc_set_refcount(&mut (*_ref_2).gc, 1 as uint32_t);
                     (*_ref_2).gc.u.type_info = GC_REFERENCE as uint32_t;
                     let mut _z1_2: *mut zval = &raw mut (*_ref_2).val;
                     let mut _z2_2: *const zval = __zv_2;
@@ -8406,7 +8404,7 @@ unsafe extern "C" fn igbinary_unserialize_ref(
                     } else {
                         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                     }) as *mut zend_reference;
-                    zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                    zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                     let mut _z1: *mut zval = &raw mut (*_ref).val;
                     let mut _z2: *const zval = __zv;
@@ -8564,7 +8562,7 @@ unsafe extern "C" fn igbinary_unserialize_ref(
                     } else {
                         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                     }) as *mut zend_reference;
-                    zend_gc_set_refcount(&raw mut (*_ref_0).gc, 1 as uint32_t);
+                    zend_gc_set_refcount(&mut (*_ref_0).gc, 1 as uint32_t);
                     (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
                     let mut _z1_0: *mut zval = &raw mut (*_ref_0).val;
                     let mut _z2_0: *const zval = __zv_0;
@@ -8723,7 +8721,7 @@ unsafe extern "C" fn igbinary_unserialize_ref(
                     } else {
                         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                     }) as *mut zend_reference;
-                    zend_gc_set_refcount(&raw mut (*_ref_1).gc, 1 as uint32_t);
+                    zend_gc_set_refcount(&mut (*_ref_1).gc, 1 as uint32_t);
                     (*_ref_1).gc.u.type_info = GC_REFERENCE as uint32_t;
                     let mut _z1_1: *mut zval = &raw mut (*_ref_1).val;
                     let mut _z2_1: *const zval = __zv_1;
@@ -8979,7 +8977,7 @@ unsafe extern "C" fn igbinary_unserialize_zval(
                     } else {
                         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                     }) as *mut zend_reference;
-                    zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                    zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                     let mut _z1: *mut zval = &raw mut (*_ref).val;
                     let mut _z2: *const zval = z;

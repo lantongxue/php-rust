@@ -690,7 +690,7 @@ unsafe fn apc_persist_copy_cstr(
         ctxt,
         (24 as size_t).wrapping_add(buf_len).wrapping_add(1 as size_t),
     ) as *mut zend_string;
-    zend_gc_set_refcount(&raw mut (*str).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*str).gc, 1 as uint32_t);
     (*str).gc.u.type_info = (6 as ::core::ffi::c_int | GC_PERSISTENT << GC_FLAGS_SHIFT)
         as uint32_t;
     (*str).h = hash;
@@ -741,7 +741,7 @@ unsafe fn apc_persist_copy_ref(
         orig_ref as *const ::core::ffi::c_void,
         ref_0 as *mut ::core::ffi::c_void,
     );
-    zend_gc_set_refcount(&raw mut (*ref_0).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*ref_0).gc, 1 as uint32_t);
     (*ref_0).gc.u.type_info = (10 as ::core::ffi::c_int
         | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
             << 0 as ::core::ffi::c_int | GC_PERSISTENT << GC_FLAGS_SHIFT) as uint32_t;
@@ -774,7 +774,7 @@ unsafe fn apc_persist_copy_ht(
         orig_ht as *const ::core::ffi::c_void,
         ht as *mut ::core::ffi::c_void,
     );
-    zend_gc_set_refcount(&raw mut (*ht).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*ht).gc, 1 as uint32_t);
     (*ht).gc.u.type_info = (7 as ::core::ffi::c_int | GC_PERSISTENT << GC_FLAGS_SHIFT)
         as uint32_t;
     (*ht).pDestructor = Some(zval_ptr_dtor);
@@ -971,7 +971,7 @@ unsafe fn apc_persist_create_entry(
             .wrapping_sub(1 as size_t)
             & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
     ) as *mut apc_cache_entry_t;
-    zend_gc_set_refcount(&raw mut (*entry).key.gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*entry).key.gc, 1 as uint32_t);
     (*entry).key.gc.u.type_info = (6 as ::core::ffi::c_int
         | GC_PERSISTENT << GC_FLAGS_SHIFT) as uint32_t;
     (*entry).key.len = (*key).len;
@@ -1309,7 +1309,7 @@ unsafe fn apc_unpersist_ref(
         orig_ref as *const ::core::ffi::c_void,
         ref_0 as *mut ::core::ffi::c_void,
     );
-    zend_gc_set_refcount(&raw mut (*ref_0).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*ref_0).gc, 1 as uint32_t);
     (*ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
     (*ref_0).sources.ptr = ::core::ptr::null_mut::<_zend_property_info>();
     let mut _z1: *mut zval = &raw mut (*ref_0).val;

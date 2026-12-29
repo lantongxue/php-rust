@@ -2304,13 +2304,13 @@ pub unsafe extern "C" fn mysqli_object_get_debug_info(
     let mut props: *mut HashTable = (*obj).prop_handler;
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     retval = if false {
-        if zend_hash_num_elements(props).wrapping_add(1 as uint32_t) <= HT_MIN_SIZE as uint32_t {
+        if zend_hash_num_elements(&*(props)).wrapping_add(1 as uint32_t) <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
         } else {
-            _zend_new_array(zend_hash_num_elements(props).wrapping_add(1 as uint32_t))
+            _zend_new_array(zend_hash_num_elements(&*(props)).wrapping_add(1 as uint32_t))
         }
     } else {
-        _zend_new_array(zend_hash_num_elements(props).wrapping_add(1 as uint32_t))
+        _zend_new_array(zend_hash_num_elements(&*(props)).wrapping_add(1 as uint32_t))
     };
     let mut __ht: *const HashTable = props;
     let mut _p: *mut Bucket = (*__ht)
@@ -3345,7 +3345,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
                 ::core::ptr::null_mut::<zval>(),
                 ctor_params,
             );
-        } else if php_zend_type_core::ptr_is_present(ctor_params.is_null()) && zend_hash_num_elements(ctor_params) > 0 as uint32_t {
+        } else if php_zend_type_core::ptr_is_present(ctor_params.is_null()) && zend_hash_num_elements(&*(ctor_params)) > 0 as uint32_t {
             zend_argument_value_error(
                 (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 {

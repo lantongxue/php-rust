@@ -1939,10 +1939,8 @@ pub unsafe extern "C" fn rfc1867_post_handler(
             false,
         );
     }
-    if zval_get_type(
-        (&raw mut core_globals.http_globals as *mut zval).offset(5 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int
+    if zval_get_type((&raw mut core_globals.http_globals as *mut zval).offset(5 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int
         != IS_ARRAY
     {
         let mut __arr: *mut zend_array = if false {

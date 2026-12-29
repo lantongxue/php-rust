@@ -407,7 +407,7 @@ unsafe extern "C" fn mb_convert_buf_init(
 #[inline]
 unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
     let mut ret: *mut zend_string = (*buf).str_0;
-    zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = GC_STRING as uint32_t;
     (*ret).h = 0 as zend_ulong;
     (*ret).len = (*buf)

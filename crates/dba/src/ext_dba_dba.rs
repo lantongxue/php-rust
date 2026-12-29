@@ -1115,7 +1115,7 @@ unsafe fn php_dba_make_key(mut key: *const HashTable) -> *mut zend_string {
     let mut group_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut name_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut pos: HashPosition = 0;
-    if zend_hash_num_elements(key) != 2 as uint32_t {
+    if zend_hash_num_elements(&*(key)) != 2 as uint32_t {
         zend_argument_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             1 as uint32_t,
@@ -2269,7 +2269,7 @@ unsafe fn php_dba_find(mut path: *const zend_string) -> *mut dba_info {
         {
             let mut le: *mut zend_resource = (*_z_0).value.ptr as *mut zend_resource;
             if (*le).type_0 == le_pdb
-                && zend_gc_refcount(&raw mut (*le).gc) > 1 as uint32_t
+                && zend_gc_refcount(&(*le).gc) > 1 as uint32_t
             {
                 let mut info_0: *mut dba_info = (*le).ptr as *mut dba_info;
                 if php_zend_type_core::ptr_is_present(info_0.is_null())
@@ -3054,7 +3054,7 @@ pub unsafe extern "C" fn zif_dba_close(
         ) as *mut zend_resource;
     }
     dba_close_connection(connection);
-    if php_zend_type_core::ptr_is_present(le.is_null()) && zend_gc_refcount(&raw mut (*le).gc) == 1 as uint32_t
+    if php_zend_type_core::ptr_is_present(le.is_null()) && zend_gc_refcount(&(*le).gc) == 1 as uint32_t
         && !dba_info_shares_stream(info)
     {
         zend_hash_apply_with_argument(

@@ -2269,7 +2269,7 @@ unsafe extern "C" fn event_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_event_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_event_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2284,7 +2284,7 @@ unsafe extern "C" fn event_base_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_base_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_base_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2301,7 +2301,7 @@ unsafe extern "C" fn event_config_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_config_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_config_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2318,7 +2318,7 @@ unsafe extern "C" fn event_bevent_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_bevent_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_bevent_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2335,7 +2335,7 @@ unsafe extern "C" fn event_buffer_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_buffer_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_buffer_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2352,7 +2352,7 @@ unsafe extern "C" fn event_ssl_context_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_ssl_context_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_ssl_context_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2369,7 +2369,7 @@ unsafe extern "C" fn event_dns_base_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_dns_base_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_dns_base_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2386,7 +2386,7 @@ unsafe extern "C" fn event_listener_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_listener_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_listener_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2403,7 +2403,7 @@ unsafe extern "C" fn event_http_conn_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_http_conn_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_http_conn_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2418,7 +2418,7 @@ unsafe extern "C" fn event_http_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_http_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_http_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2435,7 +2435,7 @@ unsafe extern "C" fn event_http_req_object_create(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_event_http_req_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_event_http_req_t;
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
@@ -2731,7 +2731,7 @@ unsafe fn object_get_debug_info(
     }) as *mut HashTable;
     _zend_hash_init(
         retval,
-        zend_hash_num_elements(props).wrapping_add(1 as uint32_t),
+        zend_hash_num_elements(&*(props)).wrapping_add(1 as uint32_t),
         Some(zval_ptr_dtor),
         0 as ::core::ffi::c_int != 0,
     );

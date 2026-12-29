@@ -1025,7 +1025,7 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
         && set_encoding(::core::ptr::null_mut(), &raw mut dest_cnv, dest)
     {
         let mut error: UErrorCode = U_ZERO_ERROR;
-        if php_zend_type_core::ptr_is_present(options.is_null()) && zend_hash_num_elements((*options).value.arr) != 0 {
+        if php_zend_type_core::ptr_is_present(options.is_null()) && zend_hash_num_elements(&*((*options).value.arr)) != 0 {
             let ht = (*options).value.arr;
             if php_zend_type_core::value_is_nonpositive(error) {
                 let tmp = zend_hash_str_find_deref(

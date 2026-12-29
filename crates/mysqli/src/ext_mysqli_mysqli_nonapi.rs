@@ -2930,7 +2930,7 @@ unsafe fn mysqlnd_zval_array_to_mysqlnd_array(
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut current: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     *out_array = _ecalloc(
-        zend_hash_num_elements((*in_array).value.arr).wrapping_add(1 as uint32_t) as size_t,
+        zend_hash_num_elements(&*((*in_array).value.arr)).wrapping_add(1 as uint32_t) as size_t,
         ::core::mem::size_of::<*mut MYSQLND>() as size_t,
     ) as *mut *mut MYSQLND;
     let mut __ht: *const HashTable = (*in_array).value.arr;
@@ -3008,13 +3008,13 @@ unsafe fn mysqlnd_zval_array_from_mysqlnd_array(
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dest_elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __arr: *mut zend_array = if false {
-        if zend_hash_num_elements((*out_array).value.arr) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*((*out_array).value.arr)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements((*out_array).value.arr)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*((*out_array).value.arr))) as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*out_array).value.arr)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*((*out_array).value.arr))) as *mut zend_array
     };
     let mut __z: *mut zval = &raw mut dest_array;
     (*__z).value.arr = __arr as *mut zend_array;

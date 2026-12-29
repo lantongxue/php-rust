@@ -2958,7 +2958,7 @@ unsafe fn php_imagick_object_new_ex(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_imagick_object>() as size_t)
-            .wrapping_add(zend_object_properties_size(class_type)),
+            .wrapping_add(zend_object_properties_size(&mut *(class_type))),
     ) as *mut php_imagick_object;
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         *ptr = intern;
@@ -3001,7 +3001,7 @@ unsafe fn php_imagickdraw_object_new_ex(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_imagickdraw_object>() as size_t)
-            .wrapping_add(zend_object_properties_size(class_type)),
+            .wrapping_add(zend_object_properties_size(&mut *(class_type))),
     ) as *mut php_imagickdraw_object;
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
@@ -3041,7 +3041,7 @@ unsafe extern "C" fn php_imagickpixeliterator_object_new(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_imagickpixeliterator_object>() as size_t)
-            .wrapping_add(zend_object_properties_size(class_type)),
+            .wrapping_add(zend_object_properties_size(&mut *(class_type))),
     ) as *mut php_imagickpixeliterator_object;
     (*intern).pixel_iterator = ::core::ptr::null_mut::<PixelIterator>();
     (*intern).initialized = false;
@@ -3059,7 +3059,7 @@ unsafe fn php_imagickpixel_object_new_ex(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_imagickpixel_object>() as size_t)
-            .wrapping_add(zend_object_properties_size(class_type)),
+            .wrapping_add(zend_object_properties_size(&mut *(class_type))),
     ) as *mut php_imagickpixel_object;
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         *ptr = intern;
@@ -3088,7 +3088,7 @@ unsafe fn php_imagickkernel_object_new_ex(
     intern = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_imagickkernel_object>() as size_t)
-            .wrapping_add(zend_object_properties_size(class_type)),
+            .wrapping_add(zend_object_properties_size(&mut *(class_type))),
     ) as *mut php_imagickkernel_object;
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         *ptr = intern;

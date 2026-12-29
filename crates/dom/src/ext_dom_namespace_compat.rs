@@ -1211,7 +1211,7 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns(
         }
         cur = (*cur).parent;
     }
-    in_scope_ns.count = zend_hash_num_elements(&raw mut tmp_prefix_to_ns_table)
+    in_scope_ns.count = zend_hash_num_elements(&tmp_prefix_to_ns_table)
         as size_t;
     in_scope_ns.list = _safe_emalloc(
         in_scope_ns.count,

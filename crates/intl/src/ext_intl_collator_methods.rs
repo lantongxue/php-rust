@@ -1258,7 +1258,7 @@ pub unsafe extern "C" fn zif_collator_sort_with_sort_keys(
         return;
     }
     let hash = (*array).value.arr;
-    if php_zend_type_core::ptr_is_absent(hash.is_null()) || zend_hash_num_elements(hash) == 0 {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) || zend_hash_num_elements(&*(hash)) == 0 {
         retval_bool(&mut *(return_value), true);
         return;
     }

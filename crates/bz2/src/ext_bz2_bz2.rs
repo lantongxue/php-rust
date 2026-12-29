@@ -658,7 +658,7 @@ unsafe fn zend_string_safe_frealloc(
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t {
+        if zend_gc_refcount(&(*s).gc) == 1 as uint32_t {
             ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,

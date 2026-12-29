@@ -439,7 +439,7 @@ unsafe fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut expected_idx: zend_ulong = 0 as zend_ulong;
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(array as *const HashTable)) == 0 as uint32_t {
         return 1 as ::core::ffi::c_int != 0;
     }
     if (*array).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
@@ -606,7 +606,7 @@ unsafe fn msgpack_var_add(
         return 0 as ::core::ffi::c_int;
     }
     let mut __z_0: *mut zval = &raw mut zv;
-    (*__z_0).value.lval = zend_hash_num_elements(var_hash).wrapping_add(1 as uint32_t)
+    (*__z_0).value.lval = zend_hash_num_elements(&*(var_hash)).wrapping_add(1 as uint32_t)
         as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     zend_hash_str_add(var_hash, p, len as size_t, &raw mut zv);
@@ -826,7 +826,7 @@ unsafe extern "C" fn msgpack_serialize_class(
     } else {
         ::core::ptr::null_mut::<HashTable>()
     };
-    count = zend_hash_num_elements(ht);
+    count = zend_hash_num_elements(&*(ht));
     if incomplete_class {
         count = count.wrapping_sub(1);
     }

@@ -3724,7 +3724,7 @@ unsafe fn clone_wrapper_hash() {
     }) as *mut HashTable;
     _zend_hash_init(
         file_globals.stream_wrappers,
-        zend_hash_num_elements(&raw mut url_stream_wrappers_hash),
+        zend_hash_num_elements(&url_stream_wrappers_hash),
         None,
         false,
     );
@@ -4439,7 +4439,7 @@ pub unsafe extern "C" fn php_stream_context_set_option(
     };
     let mut __zv: *mut zval = &raw mut (*context).options;
     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4484,7 +4484,7 @@ pub unsafe extern "C" fn php_stream_context_set_option(
     }
     let mut __zv_0: *mut zval = wrapperhash;
     let mut _arr_0: *mut zend_array = (*__zv_0).value.arr as *mut zend_array;
-    if (zend_gc_refcount(&raw mut (*_arr_0).gc) > 1 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_refcount(&(*_arr_0).gc) > 1 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4518,7 +4518,7 @@ pub unsafe extern "C" fn php_stream_context_unset_option(
     }
     let mut __zv: *mut zval = &raw mut (*context).options;
     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4530,7 +4530,7 @@ pub unsafe extern "C" fn php_stream_context_unset_option(
     }
     let mut __zv_0: *mut zval = wrapperhash;
     let mut _arr_0: *mut zend_array = (*__zv_0).value.arr as *mut zend_array;
-    if (zend_gc_refcount(&raw mut (*_arr_0).gc) > 1 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_refcount(&(*_arr_0).gc) > 1 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

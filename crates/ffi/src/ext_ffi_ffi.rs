@@ -1670,7 +1670,7 @@ unsafe extern "C" fn zend_ffi_object_init(
     mut object: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) {
-    zend_gc_set_refcount(&raw mut (*object).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*object).gc, 1 as uint32_t);
     (*object).gc.u.type_info = (GC_OBJECT | IS_OBJ_DESTRUCTOR_CALLED << GC_FLAGS_SHIFT)
         as uint32_t;
     (*object).extra_flags = 0 as uint32_t;
@@ -1770,12 +1770,12 @@ unsafe extern "C" fn zend_ffi_func_ptr_are_compatible(
     let mut dst_arg: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     let mut src_arg: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     dst_argc = if php_zend_type_core::ptr_is_present((*dst_type).c2rust_unnamed.func.args.is_null()) {
-        zend_hash_num_elements((*dst_type).c2rust_unnamed.func.args)
+        zend_hash_num_elements(&*((*dst_type).c2rust_unnamed.func.args))
     } else {
         0 as uint32_t
     };
     src_argc = if php_zend_type_core::ptr_is_present((*src_type).c2rust_unnamed.func.args.is_null()) {
-        zend_hash_num_elements((*src_type).c2rust_unnamed.func.args)
+        zend_hash_num_elements(&*((*src_type).c2rust_unnamed.func.args))
     } else {
         0 as uint32_t
     };
@@ -1981,9 +1981,7 @@ unsafe extern "C" fn zend_ffi_face_struct_add_fields(
                         as *mut zend_ffi_type;
                     let mut num_fields: uint32_t = if php_zend_type_core::flags_are_clear((*field_type).attr, ZEND_FFI_ATTR_UNION as uint32_t)
                     {
-                        zend_hash_num_elements(
-                            &raw mut (*field_type).c2rust_unnamed.record.fields,
-                        )
+                        zend_hash_num_elements(&(*field_type).c2rust_unnamed.record.fields)
                     } else {
                         1 as uint32_t
                     };
@@ -2022,7 +2020,7 @@ unsafe extern "C" fn zend_ffi_make_fake_struct_type(
 ) -> *mut ffi_type {
     let mut num_fields: uint32_t = if php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_UNION as uint32_t)
     {
-        zend_hash_num_elements(&raw const (*type_0).c2rust_unnamed.record.fields)
+        zend_hash_num_elements(&(*type_0).c2rust_unnamed.record.fields)
     } else {
         1 as uint32_t
     };
@@ -3375,7 +3373,7 @@ unsafe extern "C" fn zend_ffi_create_callback(
         return NULL_0;
     }
     arg_count = if php_zend_type_core::ptr_is_present((*type_0).c2rust_unnamed.func.args.is_null()) {
-        zend_hash_num_elements((*type_0).c2rust_unnamed.func.args)
+        zend_hash_num_elements(&*((*type_0).c2rust_unnamed.func.args))
     } else {
         0 as uint32_t
     };
@@ -5034,7 +5032,7 @@ unsafe extern "C" fn zend_ffi_add(
     {
         if php_zend_type_core::flags_any_set((*base_cdata).type_0 as uintptr_t, ZEND_FFI_TYPE_OWNED as uintptr_t) {
             if php_zend_type_core::flags_are_clear((*base_type).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
-                if zend_gc_refcount(&raw mut (*base_cdata).std.gc) == 1 as uint32_t {
+                if zend_gc_refcount(&(*base_cdata).std.gc) == 1 as uint32_t {
                     (*base_cdata).type_0 = base_type;
                     base_type = (base_type as uintptr_t
                         | ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
@@ -5135,7 +5133,7 @@ unsafe extern "C" fn zend_ffi_add(
             ptr_type = (ptr_type as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
             if php_zend_type_core::flags_are_clear((*ptr_type).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
-                if zend_gc_refcount(&raw mut (*base_cdata).std.gc) == 1 as uint32_t {
+                if zend_gc_refcount(&(*base_cdata).std.gc) == 1 as uint32_t {
                     (*base_type).c2rust_unnamed.array.type_0 = ptr_type;
                     ptr_type = (ptr_type as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
                         as *mut zend_ffi_type;
@@ -5696,23 +5694,17 @@ unsafe extern "C" fn zend_ffi_cdata_get_debug_info(
         }
         18 => {
             ht = if false {
-                if zend_hash_num_elements(
-                    &raw mut (*type_0).c2rust_unnamed.record.fields,
-                ) <= HT_MIN_SIZE as uint32_t
+                if zend_hash_num_elements(&(*type_0).c2rust_unnamed.record.fields) <= HT_MIN_SIZE as uint32_t
                 {
                     _zend_new_array_0()
                 } else {
                     _zend_new_array(
-                        zend_hash_num_elements(
-                            &raw mut (*type_0).c2rust_unnamed.record.fields,
-                        ),
+                        zend_hash_num_elements(&(*type_0).c2rust_unnamed.record.fields),
                     )
                 }
             } else {
                 _zend_new_array(
-                    zend_hash_num_elements(
-                        &raw mut (*type_0).c2rust_unnamed.record.fields,
-                    ),
+                    zend_hash_num_elements(&(*type_0).c2rust_unnamed.record.fields),
                 )
             };
             let mut __ht: *const HashTable = &raw mut (*type_0)
@@ -5887,7 +5879,7 @@ unsafe extern "C" fn zend_ffi_cdata_get_closure(
         as *mut zend_string;
     (*func).common.num_args = 0 as uint32_t;
     (*func).common.required_num_args = if php_zend_type_core::ptr_is_present((*type_0).c2rust_unnamed.func.args.is_null()) {
-        zend_hash_num_elements((*type_0).c2rust_unnamed.func.args)
+        zend_hash_num_elements(&*((*type_0).c2rust_unnamed.func.args))
     } else {
         0 as uint32_t
     };
@@ -7077,7 +7069,7 @@ unsafe extern "C" fn zif_ffi_trampoline(
     let mut arg_values_use_heap: bool = false;
     let mut ret_use_heap: bool = false;
     arg_count = if php_zend_type_core::ptr_is_present((*type_0).c2rust_unnamed.func.args.is_null()) {
-        zend_hash_num_elements((*type_0).c2rust_unnamed.func.args)
+        zend_hash_num_elements(&*((*type_0).c2rust_unnamed.func.args))
     } else {
         0 as uint32_t
     };
@@ -9466,7 +9458,7 @@ unsafe extern "C" fn zend_ffi_get_func(
         as *mut zend_string;
     (*func).common.num_args = 0 as uint32_t;
     (*func).common.required_num_args = if php_zend_type_core::ptr_is_present((*type_0).c2rust_unnamed.func.args.is_null()) {
-        zend_hash_num_elements((*type_0).c2rust_unnamed.func.args)
+        zend_hash_num_elements(&*((*type_0).c2rust_unnamed.func.args))
     } else {
         0 as uint32_t
     };
@@ -9822,10 +9814,8 @@ unsafe extern "C" fn zend_ffi_same_types(
             );
         }
         18 => {
-            if zend_hash_num_elements(&raw const (*old).c2rust_unnamed.record.fields)
-                != zend_hash_num_elements(
-                    &raw const (*type_0).c2rust_unnamed.record.fields,
-                )
+            if zend_hash_num_elements(&(*old).c2rust_unnamed.record.fields)
+                != zend_hash_num_elements(&(*type_0).c2rust_unnamed.record.fields)
             {
                 return false
             } else {
@@ -9908,12 +9898,12 @@ unsafe extern "C" fn zend_ffi_same_types(
             if (*old).c2rust_unnamed.func.abi as ::core::ffi::c_uint
                 != (*type_0).c2rust_unnamed.func.abi as ::core::ffi::c_uint
                 || (if php_zend_type_core::ptr_is_present((*old).c2rust_unnamed.func.args.is_null()) {
-                    zend_hash_num_elements((*old).c2rust_unnamed.func.args)
+                    zend_hash_num_elements(&*((*old).c2rust_unnamed.func.args))
                 } else {
                     0 as uint32_t
                 })
                     != (if php_zend_type_core::ptr_is_present((*type_0).c2rust_unnamed.func.args.is_null()) {
-                        zend_hash_num_elements((*type_0).c2rust_unnamed.func.args)
+                        zend_hash_num_elements(&*((*type_0).c2rust_unnamed.func.args))
                     } else {
                         0 as uint32_t
                     })
@@ -11758,7 +11748,7 @@ pub unsafe extern "C" fn zim_FFI_new(
             type_0 = (type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
             if php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
-                if zend_gc_refcount(&raw mut (*ctype).std.gc) == 1 as uint32_t {
+                if zend_gc_refcount(&(*ctype).std.gc) == 1 as uint32_t {
                     (*ctype).type_0 = type_0;
                 } else {
                     type_0 = zend_ffi_remember_type(type_0);
@@ -12238,7 +12228,7 @@ pub unsafe extern "C" fn zim_FFI_cast(
             type_0 = (type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
             if php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
-                if zend_gc_refcount(&raw mut (*ctype).std.gc) == 1 as uint32_t {
+                if zend_gc_refcount(&(*ctype).std.gc) == 1 as uint32_t {
                     (*ctype).type_0 = type_0;
                 } else {
                     type_0 = zend_ffi_remember_type(type_0);
@@ -12469,7 +12459,7 @@ pub unsafe extern "C" fn zim_FFI_cast(
     if (*old_cdata).flags as ::core::ffi::c_uint
         & ZEND_FFI_FLAG_OWNED as ::core::ffi::c_int as ::core::ffi::c_uint != 0
     {
-        if zend_gc_refcount(&raw mut (*old_cdata).std.gc) == 1 as uint32_t
+        if zend_gc_refcount(&(*old_cdata).std.gc) == 1 as uint32_t
             && zval_refcount_p(arg) == 1 as uint32_t
         {
             (*old_cdata).flags = ::core::mem::transmute::<
@@ -12724,7 +12714,7 @@ pub unsafe extern "C" fn zim_FFI_typeof(
             type_0 = (type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
                 as *mut zend_ffi_type;
             if php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
-                if zend_gc_refcount(&raw mut (*cdata).std.gc) == 1 as uint32_t
+                if zend_gc_refcount(&(*cdata).std.gc) == 1 as uint32_t
                     && zval_refcount_p(arg) == 1 as uint32_t
                 {
                     (*cdata).type_0 = type_0;
@@ -12918,7 +12908,7 @@ pub unsafe extern "C" fn zim_FFI_arrayType(
     }
     if php_zend_type_core::flags_any_set((*ctype).type_0 as uintptr_t, ZEND_FFI_TYPE_OWNED as uintptr_t) {
         if php_zend_type_core::flags_are_clear((*type_0).attr, ZEND_FFI_ATTR_STORED as uint32_t) {
-            if zend_gc_refcount(&raw mut (*ctype).std.gc) == 1 as uint32_t {
+            if zend_gc_refcount(&(*ctype).std.gc) == 1 as uint32_t {
                 (*ctype).type_0 = type_0;
                 type_0 = (type_0 as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
                     as *mut zend_ffi_type;
@@ -13212,7 +13202,7 @@ pub unsafe extern "C" fn zim_FFI_addr(
     cdata = (*zv).value.obj as *mut zend_ffi_cdata;
     type_0 = ((*cdata).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
-    if zend_gc_refcount(&raw mut (*cdata).std.gc) == 1 as uint32_t
+    if zend_gc_refcount(&(*cdata).std.gc) == 1 as uint32_t
         && zval_refcount_p(arg) == 1 as uint32_t
         && (*type_0).kind as ::core::ffi::c_uint
             == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -13307,7 +13297,7 @@ pub unsafe extern "C" fn zim_FFI_addr(
         as *mut zend_ffi_type;
     (*new_cdata).ptr_holder = (*cdata).ptr;
     (*new_cdata).ptr = &raw mut (*new_cdata).ptr_holder as *mut ::core::ffi::c_void;
-    if zend_gc_refcount(&raw mut (*cdata).std.gc) == 1 as uint32_t
+    if zend_gc_refcount(&(*cdata).std.gc) == 1 as uint32_t
         && zval_refcount_p(arg) == 1 as uint32_t
     {
         if php_zend_type_core::flags_any_set((*cdata).type_0 as uintptr_t, ZEND_FFI_TYPE_OWNED as uintptr_t) {
@@ -14904,18 +14894,18 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldNames(
         return;
     }
     ht = if false {
-        if zend_hash_num_elements(&raw const (*type_0).c2rust_unnamed.record.fields)
+        if zend_hash_num_elements(&(*type_0).c2rust_unnamed.record.fields)
             <= HT_MIN_SIZE as uint32_t
         {
             _zend_new_array_0()
         } else {
             _zend_new_array(
-                zend_hash_num_elements(&raw const (*type_0).c2rust_unnamed.record.fields),
+                zend_hash_num_elements(&(*type_0).c2rust_unnamed.record.fields),
             )
         }
     } else {
         _zend_new_array(
-            zend_hash_num_elements(&raw const (*type_0).c2rust_unnamed.record.fields),
+            zend_hash_num_elements(&(*type_0).c2rust_unnamed.record.fields),
         )
     };
     let mut __arr: *mut zend_array = ht as *mut zend_array;
@@ -15271,7 +15261,7 @@ pub unsafe extern "C" fn zim_FFI_CType_getFuncParameterCount(
     }
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (if php_zend_type_core::ptr_is_present((*type_0).c2rust_unnamed.func.args.is_null()) {
-        zend_hash_num_elements((*type_0).c2rust_unnamed.func.args)
+        zend_hash_num_elements(&*((*type_0).c2rust_unnamed.func.args))
     } else {
         0 as uint32_t
     }) as zend_long;
@@ -17737,7 +17727,7 @@ pub unsafe extern "C" fn zend_ffi_make_struct_type(mut dcl: *mut zend_ffi_dcl) {
 unsafe extern "C" fn zend_ffi_validate_prev_field_type(
     mut struct_type: *mut zend_ffi_type,
 ) -> zend_result {
-    if zend_hash_num_elements(&raw mut (*struct_type).c2rust_unnamed.record.fields)
+    if zend_hash_num_elements(&(*struct_type).c2rust_unnamed.record.fields)
         > 0 as uint32_t
     {
         let mut field: *const zend_ffi_field = ::core::ptr::null::<zend_ffi_field>();
@@ -18539,7 +18529,7 @@ pub unsafe extern "C" fn zend_ffi_add_bit_field(
         let mut prev_field: *const zend_ffi_field = ::core::ptr::null::<
             zend_ffi_field,
         >();
-        if zend_hash_num_elements(&raw mut (*struct_type).c2rust_unnamed.record.fields)
+        if zend_hash_num_elements(&(*struct_type).c2rust_unnamed.record.fields)
             > 0 as uint32_t
         {
             let mut __ht: *mut HashTable = &raw mut (*struct_type)
@@ -18984,7 +18974,7 @@ pub unsafe extern "C" fn zend_ffi_make_func_type(
                 if (*arg_type).kind as ::core::ffi::c_uint
                     == ZEND_FFI_TYPE_VOID as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
-                    if zend_hash_num_elements(args) != 1 as uint32_t {
+                    if zend_hash_num_elements(&*(args)) != 1 as uint32_t {
                         zend_ffi_cleanup_dcl(nested_dcl);
                         zend_ffi_cleanup_dcl(dcl);
                         zend_hash_destroy(args);

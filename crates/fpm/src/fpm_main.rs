@@ -2019,30 +2019,22 @@ unsafe extern "C" fn cgi_php_load_environment_variables(mut array_ptr: *mut zval
 }
 unsafe extern "C" fn cgi_php_import_environment_variables(mut array_ptr: *mut zval) {
     let mut request: *mut fcgi_request = ::core::ptr::null_mut::<fcgi_request>();
-    if zval_get_type(
-        (&raw mut core_globals.http_globals as *mut zval)
-            .offset(4 as ::core::ffi::c_int as isize) as *mut zval,
-    ) as ::core::ffi::c_int == IS_ARRAY
+    if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+            .offset(4 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
         && (*array_ptr).value.arr
             != core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr
-        && zend_hash_num_elements(
-            core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr,
-        ) > 0 as uint32_t
+        && zend_hash_num_elements(&*(core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr)) > 0 as uint32_t
     {
         zend_array_destroy((*array_ptr).value.arr as *mut HashTable);
         (*array_ptr).value.arr = zend_array_dup(
             core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr,
         ) as *mut zend_array;
         return;
-    } else if zval_get_type(
-        (&raw mut core_globals.http_globals as *mut zval)
-            .offset(3 as ::core::ffi::c_int as isize) as *mut zval,
-    ) as ::core::ffi::c_int == IS_ARRAY
+    } else if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+            .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
         && (*array_ptr).value.arr
             != core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr
-        && zend_hash_num_elements(
-            core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr,
-        ) > 0 as uint32_t
+        && zend_hash_num_elements(&*(core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr)) > 0 as uint32_t
     {
         zend_array_destroy((*array_ptr).value.arr as *mut HashTable);
         (*array_ptr).value.arr = zend_array_dup(

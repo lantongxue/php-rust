@@ -1363,7 +1363,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_double_array(
     >();
     let mut i: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
     let mut pzvalue: *mut zval = ::core::ptr::null_mut::<zval>();
-    *num_elements = zend_hash_num_elements((*param_array).value.arr) as zend_long;
+    *num_elements = zend_hash_num_elements(&*((*param_array).value.arr)) as zend_long;
     if *num_elements == 0 as zend_long {
         return ::core::ptr::null_mut::<::core::ffi::c_double>();
     }
@@ -1407,7 +1407,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_long_array(
     let mut long_array: *mut zend_long = ::core::ptr::null_mut::<zend_long>();
     let mut i: zend_long = 0 as zend_long;
     let mut pzvalue: *mut zval = ::core::ptr::null_mut::<zval>();
-    *num_elements = zend_hash_num_elements((*param_array).value.arr) as zend_long;
+    *num_elements = zend_hash_num_elements(&*((*param_array).value.arr)) as zend_long;
     if *num_elements == 0 as zend_long {
         return ::core::ptr::null_mut::<zend_long>();
     }
@@ -1453,7 +1453,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_char_array(
     >();
     let mut i: zend_long = 0 as zend_long;
     let mut pzvalue: *mut zval = ::core::ptr::null_mut::<zval>();
-    *num_elements = zend_hash_num_elements((*param_array).value.arr) as zend_long;
+    *num_elements = zend_hash_num_elements(&*((*param_array).value.arr)) as zend_long;
     if *num_elements == 0 as zend_long {
         return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
@@ -1652,7 +1652,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
     let mut sub_array: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut pzvalue: *mut zval = ::core::ptr::null_mut::<zval>();
     i = 0 as ::core::ffi::c_long;
-    elements = zend_hash_num_elements((*coordinate_array).value.arr)
+    elements = zend_hash_num_elements(&*((*coordinate_array).value.arr))
         as ::core::ffi::c_long;
     if elements < 1 as ::core::ffi::c_long {
         coordinates = NULL_0 as *mut PointInfo;
@@ -1827,7 +1827,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
                 *num_elements = 0 as ::core::ffi::c_int;
                 return ::core::ptr::null_mut::<PointInfo>();
             }
-            sub_elements = zend_hash_num_elements((*pzvalue).value.arr)
+            sub_elements = zend_hash_num_elements(&*((*pzvalue).value.arr))
                 as ::core::ffi::c_long;
             if sub_elements != 2 as ::core::ffi::c_long {
                 _efree(coordinates as *mut ::core::ffi::c_void);

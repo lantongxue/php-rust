@@ -1203,7 +1203,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                     } else {
                         let mut __zv: *mut zval = gpc_element_p;
                         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                        if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                         {
                             let mut __arr_2: *mut zend_array =
                                 zend_array_dup(_arr) as *mut zend_array;
@@ -1239,10 +1239,8 @@ pub unsafe extern "C" fn php_register_variable_ex(
             return;
         }
         let mut idx: zend_ulong = 0;
-        if zval_get_type(
-            (&raw mut core_globals.http_globals as *mut zval)
-                .offset(2 as ::core::ffi::c_int as isize) as *mut zval,
-        ) as ::core::ffi::c_int
+        if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+                .offset(2 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int
             != IS_UNDEF
             && symtable1
                 == core_globals.http_globals[2 as ::core::ffi::c_int as usize]
@@ -10230,7 +10228,7 @@ unsafe fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mut HashTable
             } else {
                 let mut __zv: *mut zval = dest_entry;
                 let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -10393,10 +10391,8 @@ unsafe extern "C" fn php_auto_globals_create_cookie(mut name: *mut zend_string) 
     return false_0 != 0;
 }
 unsafe extern "C" fn php_auto_globals_create_files(mut name: *mut zend_string) -> bool {
-    if zval_get_type(
-        (&raw mut core_globals.http_globals as *mut zval).offset(5 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int
+    if zval_get_type((&raw mut core_globals.http_globals as *mut zval).offset(5 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int
         == IS_UNDEF
     {
         let mut __arr: *mut zend_array = if false {

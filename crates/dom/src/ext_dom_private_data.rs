@@ -602,7 +602,7 @@ pub unsafe extern "C" fn php_dom_remove_templated_content_in_subtree(
     if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
         return;
     }
-    if zend_hash_num_elements((*private_data).template_fragments) > 0 as uint32_t {
+    if zend_hash_num_elements(&*((*private_data).template_fragments)) > 0 as uint32_t {
         let mut current: xmlNodePtr = (*base).children as xmlNodePtr;
         while php_zend_type_core::ptr_is_present(current.is_null()) {
             if (*current).type_0 as ::core::ffi::c_uint
@@ -781,7 +781,7 @@ pub unsafe extern "C" fn php_dom_get_template_count(
     mut private_data: *const php_dom_private_data,
 ) -> uint32_t {
     if php_zend_type_core::ptr_is_present((*private_data).template_fragments.is_null()) {
-        return zend_hash_num_elements((*private_data).template_fragments)
+        return zend_hash_num_elements(&*((*private_data).template_fragments))
     } else {
         return 0 as uint32_t
     };

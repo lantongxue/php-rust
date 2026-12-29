@@ -1195,7 +1195,7 @@ pub unsafe extern "C" fn zif_datefmt_format(
     let z = zval_deref(zarg);
     let timestamp = if (*z).u1 & 0xff == IS_ARRAY {
         let hash = (*z).value.arr;
-        if php_zend_type_core::ptr_is_absent(hash.is_null()) || zend_hash_num_elements(hash) == 0 {
+        if php_zend_type_core::ptr_is_absent(hash.is_null()) || zend_hash_num_elements(&*(hash)) == 0 {
             retval_bool(&mut *(return_value), false);
             return;
         }
@@ -1281,7 +1281,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
         let f = zval_deref(format);
         if (*f).u1 & 0xff == IS_ARRAY {
             let ht = (*f).value.arr;
-            if zend_hash_num_elements(ht) != 2 {
+            if zend_hash_num_elements(&*(ht)) != 2 {
                 intl_error_set(
                     ::core::ptr::null_mut(),
                     U_ILLEGAL_ARGUMENT_ERROR,

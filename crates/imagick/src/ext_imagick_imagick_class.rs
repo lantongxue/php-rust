@@ -7001,7 +7001,7 @@ pub unsafe extern "C" fn zim_Imagick_importImagePixels(
         _ => {}
     }
     array = (*pixels).value.arr as *mut HashTable;
-    if zend_hash_num_elements(array) as size_t
+    if zend_hash_num_elements(&*(array)) as size_t
         != ((width * height) as size_t).wrapping_mul(map_len)
     {
         zend_throw_exception_ex(
@@ -7010,7 +7010,7 @@ pub unsafe extern "C" fn zim_Imagick_importImagePixels(
             b"The map contains incorrect number of elements. Expected %ld, array has %u\0"
                 as *const u8 as *const ::core::ffi::c_char,
             ((width * height) as size_t).wrapping_mul(map_len),
-            zend_hash_num_elements(array),
+            zend_hash_num_elements(&*(array)),
         );
         return;
     } else if !php_imagick_validate_map(map) {

@@ -5963,7 +5963,7 @@ unsafe extern "C" fn date_object_get_properties_interval(
     if !(*intervalobj).initialized {
         return props;
     }
-    if (zend_gc_refcount(&raw mut (*props).gc) > 1 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_refcount(&(*props).gc) > 1 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

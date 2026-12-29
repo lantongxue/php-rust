@@ -1683,7 +1683,7 @@ unsafe extern "C" fn gmp_unserialize(
                 0 as zend_long,
             );
         } else {
-            if zend_hash_num_elements((*zv).value.arr) != 0 as uint32_t {
+            if zend_hash_num_elements(&*((*zv).value.arr)) != 0 as uint32_t {
                 zend_hash_copy(
                     zend_std_get_properties(zobj),
                     (*zv).value.arr,
@@ -7600,7 +7600,7 @@ pub unsafe extern "C" fn zim_GMP___serialize(
         &raw mut zv,
     );
     let mut props: *mut HashTable = (*(*execute_data).This.value.obj).properties;
-    if php_zend_type_core::ptr_is_present(props.is_null()) && zend_hash_num_elements(props) != 0 as uint32_t {
+    if php_zend_type_core::ptr_is_present(props.is_null()) && zend_hash_num_elements(&*(props)) != 0 as uint32_t {
         let mut __arr_0: *mut zend_array = zend_proptable_to_symtable(
             zend_std_get_properties((*execute_data).This.value.obj as *mut zend_object),
             true,

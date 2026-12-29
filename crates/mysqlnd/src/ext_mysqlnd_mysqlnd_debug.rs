@@ -955,7 +955,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
             &raw mut some_time_0 as *const ::core::ffi::c_void,
         );
     }
-    if zend_hash_num_elements(&raw mut (*self_0).not_filtered_functions) != 0
+    if zend_hash_num_elements(&(*self_0).not_filtered_functions) != 0
         && 0 as ::core::ffi::c_int
             == zend_hash_str_exists(
                 &raw mut (*self_0).not_filtered_functions,
@@ -1014,7 +1014,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_leave_pub(
     if !(*(*func_name).offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == '\0' as i32)
     {
-        if zend_hash_num_elements(&raw mut (*self_0).not_filtered_functions) == 0
+        if zend_hash_num_elements(&(*self_0).not_filtered_functions) == 0
             || 1 as ::core::ffi::c_int
                 == zend_hash_str_exists(
                     &raw mut (*self_0).not_filtered_functions,
@@ -1177,7 +1177,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_close_pub(
                 0 as ::core::ffi::c_uint,
                 b"info : \0" as *const u8 as *const ::core::ffi::c_char,
                 b"number of functions: %d\0" as *const u8 as *const ::core::ffi::c_char,
-                zend_hash_num_elements(&raw mut (*self_0).function_profiles),
+                zend_hash_num_elements(&(*self_0).function_profiles),
             );
             let mut __ht: *const HashTable = &raw mut (*self_0).function_profiles;
             let mut _p: *mut Bucket = (*__ht)
@@ -1272,7 +1272,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_set_mode_pub(
         _efree((*self_0).file_name as *mut ::core::ffi::c_void);
         (*self_0).file_name = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if zend_hash_num_elements(&raw mut (*self_0).not_filtered_functions) != 0 {
+    if zend_hash_num_elements(&(*self_0).not_filtered_functions) != 0 {
         zend_hash_destroy(&raw mut (*self_0).not_filtered_functions);
         _zend_hash_init(
             &raw mut (*self_0).not_filtered_functions,

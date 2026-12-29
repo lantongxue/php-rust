@@ -2009,7 +2009,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_get_updated_connect_flags_pub(
         mysql_flags |= CLIENT_SSL as ::core::ffi::c_uint;
     }
     if !(*(*conn).options).connect_attr.is_null()
-        && zend_hash_num_elements((*(*conn).options).connect_attr) != 0
+        && zend_hash_num_elements(&*((*(*conn).options).connect_attr)) != 0
     {
         mysql_flags =
             (mysql_flags as ::core::ffi::c_ulong | CLIENT_CONNECT_ATTRS) as ::core::ffi::c_uint;
@@ -3676,7 +3676,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_set_client_option_pub(
             if !(*(*conn).options).connect_attr.is_null() {
                 DBG_INF_FMT(
                     b"Before reset %d attribute(s)\0" as *const u8 as *const ::core::ffi::c_char,
-                    zend_hash_num_elements((*(*conn).options).connect_attr),
+                    zend_hash_num_elements(&*((*(*conn).options).connect_attr)),
                 );
                 zend_hash_clean((*(*conn).options).connect_attr);
             }
@@ -3685,12 +3685,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_set_client_option_pub(
             if !(*(*conn).options).connect_attr.is_null() && php_zend_type_core::ptr_is_present(value.is_null()) {
                 DBG_INF_FMT(
                     b"Before delete %d attribute(s)\0" as *const u8 as *const ::core::ffi::c_char,
-                    zend_hash_num_elements((*(*conn).options).connect_attr),
+                    zend_hash_num_elements(&*((*(*conn).options).connect_attr)),
                 );
                 zend_hash_str_del((*(*conn).options).connect_attr, value, strlen(value));
                 DBG_INF_FMT(
                     b"%d left\0" as *const u8 as *const ::core::ffi::c_char,
-                    zend_hash_num_elements((*(*conn).options).connect_attr),
+                    zend_hash_num_elements(&*((*(*conn).options).connect_attr)),
                 );
             }
         }

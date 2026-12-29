@@ -1747,7 +1747,7 @@ unsafe fn php_zval_filter_recursive(
                 if zval_get_type(element) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = element;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                     {
                         let mut __arr: *mut zend_array = zend_array_dup(_arr)
                             as *mut zend_array;

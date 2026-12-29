@@ -675,20 +675,16 @@ unsafe fn bevent_rw_cb(
     fci.param_count = 2 as uint32_t;
     call_function(&raw mut fci, &raw mut (*pcb).fci_cache, bev);
     zval_ptr_dtor(&raw mut zcallable);
-    if !(zval_get_type(
-        (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type((&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF)
     {
         zval_ptr_dtor(
             (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
                 as *mut zval,
         );
     }
-    if !(zval_get_type(
-        (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type((&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF)
     {
         zval_ptr_dtor(
             (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
@@ -804,30 +800,24 @@ unsafe extern "C" fn bevent_event_cb(
     fci.param_count = 3 as uint32_t;
     call_function(&raw mut fci, &raw mut (*bev).cb_event.fci_cache, bev);
     zval_ptr_dtor(&raw mut zcallable);
-    if !(zval_get_type(
-        (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type((&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF)
     {
         zval_ptr_dtor(
             (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
                 as *mut zval,
         );
     }
-    if !(zval_get_type(
-        (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type((&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF)
     {
         zval_ptr_dtor(
             (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
                 as *mut zval,
         );
     }
-    if !(zval_get_type(
-        (&raw mut argv as *mut zval).offset(2 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type((&raw mut argv as *mut zval).offset(2 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF)
     {
         zval_ptr_dtor(
             (&raw mut argv as *mut zval).offset(2 as ::core::ffi::c_int as isize)

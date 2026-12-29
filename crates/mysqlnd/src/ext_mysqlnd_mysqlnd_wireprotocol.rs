@@ -2884,7 +2884,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
             p = p.offset(1);
             *fresh23 = '\0' as i32 as zend_uchar;
         }
-        if php_zend_type_core::ptr_is_present((*packet).connect_attr.is_null()) && zend_hash_num_elements((*packet).connect_attr) != 0
+        if php_zend_type_core::ptr_is_present((*packet).connect_attr.is_null()) && zend_hash_num_elements(&*((*packet).connect_attr)) != 0
         {
             let mut ca_payload_len: size_t = 0 as size_t;
             let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();

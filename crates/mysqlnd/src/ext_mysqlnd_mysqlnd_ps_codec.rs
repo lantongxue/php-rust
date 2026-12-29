@@ -2677,9 +2677,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             match current_block {
                                 15925075030174552612 => {
                                     let mut tmp_data: *mut zval = if php_zend_type_core::ptr_is_present((*copies_param).is_null())
-                                        && !(zval_get_type(
-                                            (*copies_param).offset(i as isize) as *mut zval
-                                        )
+                                        && !(zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                             as ::core::ffi::c_int
                                             == IS_UNDEF)
                                     {
@@ -2707,9 +2705,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                                     *data_size = (*data_size).wrapping_add(8 as size_t);
                                     if zval_get_type(the_var) as ::core::ffi::c_int != IS_STRING {
                                         if php_zend_type_core::ptr_is_absent((*copies_param).is_null())
-                                            || zval_get_type(
-                                                (*copies_param).offset(i as isize) as *mut zval
-                                            )
+                                            || zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                                 as ::core::ffi::c_int
                                                 == IS_UNDEF
                                         {
@@ -2826,9 +2822,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             match current_block {
                                 15925075030174552612 => {
                                     let mut tmp_data: *mut zval = if php_zend_type_core::ptr_is_present((*copies_param).is_null())
-                                        && !(zval_get_type(
-                                            (*copies_param).offset(i as isize) as *mut zval
-                                        )
+                                        && !(zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                             as ::core::ffi::c_int
                                             == IS_UNDEF)
                                     {
@@ -2856,9 +2850,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                                     *data_size = (*data_size).wrapping_add(8 as size_t);
                                     if zval_get_type(the_var) as ::core::ffi::c_int != IS_STRING {
                                         if php_zend_type_core::ptr_is_absent((*copies_param).is_null())
-                                            || zval_get_type(
-                                                (*copies_param).offset(i as isize) as *mut zval
-                                            )
+                                            || zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                                 as ::core::ffi::c_int
                                                 == IS_UNDEF
                                         {
@@ -2975,9 +2967,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             match current_block {
                                 15925075030174552612 => {
                                     let mut tmp_data: *mut zval = if php_zend_type_core::ptr_is_present((*copies_param).is_null())
-                                        && !(zval_get_type(
-                                            (*copies_param).offset(i as isize) as *mut zval
-                                        )
+                                        && !(zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                             as ::core::ffi::c_int
                                             == IS_UNDEF)
                                     {
@@ -3005,9 +2995,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                                     *data_size = (*data_size).wrapping_add(8 as size_t);
                                     if zval_get_type(the_var) as ::core::ffi::c_int != IS_STRING {
                                         if php_zend_type_core::ptr_is_absent((*copies_param).is_null())
-                                            || zval_get_type(
-                                                (*copies_param).offset(i as isize) as *mut zval
-                                            )
+                                            || zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                                 as ::core::ffi::c_int
                                                 == IS_UNDEF
                                         {
@@ -3124,9 +3112,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             match current_block {
                                 15925075030174552612 => {
                                     let mut tmp_data: *mut zval = if php_zend_type_core::ptr_is_present((*copies_param).is_null())
-                                        && !(zval_get_type(
-                                            (*copies_param).offset(i as isize) as *mut zval
-                                        )
+                                        && !(zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                             as ::core::ffi::c_int
                                             == IS_UNDEF)
                                     {
@@ -3154,9 +3140,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                                     *data_size = (*data_size).wrapping_add(8 as size_t);
                                     if zval_get_type(the_var) as ::core::ffi::c_int != IS_STRING {
                                         if php_zend_type_core::ptr_is_absent((*copies_param).is_null())
-                                            || zval_get_type(
-                                                (*copies_param).offset(i as isize) as *mut zval
-                                            )
+                                            || zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                                 as ::core::ffi::c_int
                                                 == IS_UNDEF
                                         {
@@ -3273,9 +3257,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                             match current_block {
                                 15925075030174552612 => {
                                     let mut tmp_data: *mut zval = if php_zend_type_core::ptr_is_present((*copies_param).is_null())
-                                        && !(zval_get_type(
-                                            (*copies_param).offset(i as isize) as *mut zval
-                                        )
+                                        && !(zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                             as ::core::ffi::c_int
                                             == IS_UNDEF)
                                     {
@@ -3303,9 +3285,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
                                     *data_size = (*data_size).wrapping_add(8 as size_t);
                                     if zval_get_type(the_var) as ::core::ffi::c_int != IS_STRING {
                                         if php_zend_type_core::ptr_is_absent((*copies_param).is_null())
-                                            || zval_get_type(
-                                                (*copies_param).offset(i as isize) as *mut zval
-                                            )
+                                            || zval_get_type((*copies_param).offset(i as isize) as *mut zval)
                                                 as ::core::ffi::c_int
                                                 == IS_UNDEF
                                         {

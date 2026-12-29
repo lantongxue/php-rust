@@ -390,7 +390,7 @@ pub unsafe extern "C" fn dom_parent_node_children_read(
             ::core::ptr::null_mut::<zend_string>(),
             &raw const php_dom_obj_map_child_elements,
         );
-        if zend_gc_refcount(&raw mut (*obj).std.gc) == 2 as uint32_t {
+        if zend_gc_refcount(&(*obj).std.gc) == 2 as uint32_t {
             gc_possible_root((*cached_children).value.counted);
         }
     }

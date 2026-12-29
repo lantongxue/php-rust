@@ -663,7 +663,7 @@ pub unsafe extern "C" fn msgpack_convert_array(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if zend_hash_num_elements(ht) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(ht)) == 0 as uint32_t {
         if msgpack_globals.error_display {
             zend_error(
                 E_WARNING,
@@ -888,7 +888,7 @@ pub unsafe extern "C" fn msgpack_convert_array(
         } else {
             ::core::ptr::null_mut::<_zend_array>()
         }) as *mut HashTable;
-        if zend_hash_num_elements(htval) == 0 as uint32_t {
+        if zend_hash_num_elements(&*(htval)) == 0 as uint32_t {
             if msgpack_globals.error_display {
                 zend_error(
                     E_WARNING,
@@ -1139,7 +1139,7 @@ pub unsafe extern "C" fn msgpack_convert_object(
             } else {
                 ::core::ptr::null_mut::<_zend_array>()
             }) as *mut HashTable;
-            num = zend_hash_num_elements(ht) as ::core::ffi::c_int;
+            num = zend_hash_num_elements(&*(ht)) as ::core::ffi::c_int;
             if !(num <= 0 as ::core::ffi::c_int) {
                 if (*ht).nNumOfElements as zend_long != (*ht).nNextFreeElement
                     || (*ht).nNumOfElements != (*ret).nNumOfElements

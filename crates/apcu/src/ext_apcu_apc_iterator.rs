@@ -821,143 +821,143 @@ pub unsafe extern "C" fn apc_iterator_create(
 ) -> *mut zend_object {
     let mut iterator: *mut apc_iterator_t = (if false {
         if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 8 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 8 as usize
         {
             _emalloc_8()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 16 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 16 as usize
         {
             _emalloc_16()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 24 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 24 as usize
         {
             _emalloc_24()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 32 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 32 as usize
         {
             _emalloc_32()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 40 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 40 as usize
         {
             _emalloc_40()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 48 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 48 as usize
         {
             _emalloc_48()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 56 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 56 as usize
         {
             _emalloc_56()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 64 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 64 as usize
         {
             _emalloc_64()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 80 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 80 as usize
         {
             _emalloc_80()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 96 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 96 as usize
         {
             _emalloc_96()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 112 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 112 as usize
         {
             _emalloc_112()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 128 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 128 as usize
         {
             _emalloc_128()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 160 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 160 as usize
         {
             _emalloc_160()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 192 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 192 as usize
         {
             _emalloc_192()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 224 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 224 as usize
         {
             _emalloc_224()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 256 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 256 as usize
         {
             _emalloc_256()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 320 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 320 as usize
         {
             _emalloc_320()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 384 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 384 as usize
         {
             _emalloc_384()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 448 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 448 as usize
         {
             _emalloc_448()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 512 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 512 as usize
         {
             _emalloc_512()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 640 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 640 as usize
         {
             _emalloc_640()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 768 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 768 as usize
         {
             _emalloc_768()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 896 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 896 as usize
         {
             _emalloc_896()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 1024 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 1024 as usize
         {
             _emalloc_1024()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 1280 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 1280 as usize
         {
             _emalloc_1280()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 1536 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 1536 as usize
         {
             _emalloc_1536()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 1792 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 1792 as usize
         {
             _emalloc_1792()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 2048 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 2048 as usize
         {
             _emalloc_2048()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 2560 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 2560 as usize
         {
             _emalloc_2560()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize) <= 3072 as usize
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 3072 as usize
         {
             _emalloc_3072()
         } else if (::core::mem::size_of::<apc_iterator_t>() as usize)
-            .wrapping_add(zend_object_properties_size(ce) as usize)
+            .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
             <= ZEND_MM_MAX_LARGE_SIZE
         {
             _emalloc_large(
                 (::core::mem::size_of::<apc_iterator_t>() as size_t)
-                    .wrapping_add(zend_object_properties_size(ce)),
+                    .wrapping_add(zend_object_properties_size(&mut *(ce))),
             )
         } else {
             _emalloc_huge(
                 (::core::mem::size_of::<apc_iterator_t>() as size_t)
-                    .wrapping_add(zend_object_properties_size(ce)),
+                    .wrapping_add(zend_object_properties_size(&mut *(ce))),
             )
         }
     } else {
         _emalloc(
             (::core::mem::size_of::<apc_iterator_t>() as size_t)
-                .wrapping_add(zend_object_properties_size(ce)),
+                .wrapping_add(zend_object_properties_size(&mut *(ce))),
         )
     }) as *mut apc_iterator_t;
     zend_object_std_init(&raw mut (*iterator).obj, ce);
@@ -1356,9 +1356,7 @@ pub unsafe extern "C" fn zim_APCUIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
     } else {
@@ -1550,9 +1548,7 @@ pub unsafe extern "C" fn zim_APCUIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
     } else {
@@ -1592,9 +1588,7 @@ pub unsafe extern "C" fn zim_APCUIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
     } else {
@@ -1648,9 +1642,7 @@ pub unsafe extern "C" fn zim_APCUIterator_current(
     let mut item: *mut apc_iterator_item_t = ::core::ptr::null_mut::<
         apc_iterator_item_t,
     >();
-    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
     } else {
@@ -1712,9 +1704,7 @@ pub unsafe extern "C" fn zim_APCUIterator_key(
     let mut item: *mut apc_iterator_item_t = ::core::ptr::null_mut::<
         apc_iterator_item_t,
     >();
-    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
     } else {
@@ -1781,9 +1771,7 @@ pub unsafe extern "C" fn zim_APCUIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
     } else {
@@ -1822,9 +1810,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalHits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
     } else {
@@ -1864,9 +1850,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
     } else {
@@ -1906,9 +1890,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(
-        &raw mut (*execute_data).This,
-    ) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+    let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
     } else {

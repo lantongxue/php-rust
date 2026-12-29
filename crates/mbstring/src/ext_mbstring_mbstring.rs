@@ -1761,7 +1761,7 @@ unsafe fn mb_convert_buf_appendn(
 #[inline]
 unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
     let mut ret: *mut zend_string = (*buf).str_0;
-    zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = GC_STRING as uint32_t;
     (*ret).h = 0 as zend_ulong;
     (*ret).len = (*buf)
@@ -2276,7 +2276,7 @@ unsafe fn php_mb_parse_encoding_array(
     mut return_size: *mut size_t,
     mut arg_num: uint32_t,
 ) -> zend_result {
-    let mut size: size_t = (zend_hash_num_elements(target_hash) as size_t)
+    let mut size: size_t = (zend_hash_num_elements(&*(target_hash)) as size_t)
         .wrapping_add(mbstring_globals.default_detect_order_list_size);
     let mut list: *mut *const mbfl_encoding =
         _ecalloc(size, ::core::mem::size_of::<*mut mbfl_encoding>() as size_t)
@@ -8219,13 +8219,13 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
         (*input).gc.u.type_info = php_zend_type_core::TypeInfo::new((*input).gc.u.type_info).with_bits_set(1 << 5).bits();
     }
     output = if false {
-        if zend_hash_num_elements(input) <= HT_MIN_SIZE as uint32_t {
+        if zend_hash_num_elements(&*(input)) <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
         } else {
-            _zend_new_array(zend_hash_num_elements(input))
+            _zend_new_array(zend_hash_num_elements(&*(input)))
         }
     } else {
-        _zend_new_array(zend_hash_num_elements(input))
+        _zend_new_array(zend_hash_num_elements(&*(input)))
     };
     let mut __ht: *const HashTable = input;
     let mut __h: zend_ulong = 0;
@@ -11308,7 +11308,7 @@ unsafe fn mb_recursive_convert_variable(
         if zval_get_type(var) as ::core::ffi::c_int == IS_ARRAY {
             let mut __zv: *mut zval = var;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -11669,7 +11669,7 @@ unsafe fn make_conversion_map(
     mut conversion_map_size: *mut size_t,
 ) -> *mut uint32_t {
     let mut hash_entry: *mut zval = ::core::ptr::null_mut::<zval>();
-    *conversion_map_size = zend_hash_num_elements(target_hash) as size_t;
+    *conversion_map_size = zend_hash_num_elements(&*(target_hash)) as size_t;
     let mut n_elems: size_t = *conversion_map_size;
     if n_elems.wrapping_rem(4 as size_t) != 0 as size_t {
         zend_argument_value_error(

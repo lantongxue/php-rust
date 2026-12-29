@@ -576,7 +576,7 @@ unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
                 break;
             }
             IS_ARRAY => {
-                if zend_hash_num_elements((*op).value.arr) != 0 {
+                if zend_hash_num_elements(&*((*op).value.arr)) != 0 {
                     result = 1 as ::core::ffi::c_int != 0;
                 }
                 break;
@@ -2177,7 +2177,7 @@ pub unsafe extern "C" fn php_msgpack_base_new(
     let mut intern: *mut php_msgpack_base_t = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_msgpack_base_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_msgpack_base_t;
     zend_object_std_init(&raw mut (*intern).object, ce);
     object_properties_init(&raw mut (*intern).object, ce);
@@ -2198,7 +2198,7 @@ pub unsafe extern "C" fn php_msgpack_unpacker_new(
     let mut intern: *mut php_msgpack_unpacker_t = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_msgpack_unpacker_t>() as size_t)
-            .wrapping_add(zend_object_properties_size(ce)),
+            .wrapping_add(zend_object_properties_size(&mut *(ce))),
     ) as *mut php_msgpack_unpacker_t;
     zend_object_std_init(&raw mut (*intern).object, ce);
     object_properties_init(&raw mut (*intern).object, ce);

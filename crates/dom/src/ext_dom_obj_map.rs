@@ -494,7 +494,7 @@ unsafe extern "C" fn dom_map_get_xmlht_length(
 unsafe extern "C" fn dom_map_get_nodeset_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
-    return zend_hash_num_elements((*map).c2rust_unnamed.array) as zend_long;
+    return zend_hash_num_elements(&*((*map).c2rust_unnamed.array)) as zend_long;
 }
 unsafe extern "C" fn dom_map_get_prop_length(
     mut map: *mut dom_nnodemap_object,

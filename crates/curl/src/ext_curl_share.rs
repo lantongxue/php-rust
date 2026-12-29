@@ -1007,7 +1007,7 @@ pub unsafe extern "C" fn zif_curl_share_init_persistent(
         }
         return;
     }
-    if zend_hash_num_elements(share_opts) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(share_opts)) == 0 as uint32_t {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
     } else {
         let mut __ht: *const HashTable = share_opts;

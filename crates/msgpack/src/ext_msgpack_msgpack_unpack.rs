@@ -1577,9 +1577,7 @@ pub unsafe extern "C" fn msgpack_unserialize_array_item(
     ) as *mut zval;
     if (zval_get_type(obj) as ::core::ffi::c_int) < IS_ARRAY {
         if !::core::ptr::null_mut::<::core::ffi::c_void>().is_null()
-            && (zval_get_type(
-                ::core::ptr::null_mut::<::core::ffi::c_void>() as *mut zval,
-            ) as ::core::ffi::c_int) < IS_ARRAY
+            && (zval_get_type(::core::ptr::null_mut::<::core::ffi::c_void>() as *mut zval) as ::core::ffi::c_int) < IS_ARRAY
         {
             msgpack_stack_pop(
                 &raw mut (*unpack).var_hash,
@@ -1803,7 +1801,7 @@ pub unsafe extern "C" fn msgpack_unserialize_map_item(
                             } else {
                                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                             }) as *mut zend_reference;
-                            zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                            zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                             (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                             let mut _z1: *mut zval = &raw mut (*_ref).val;
                             let mut _z2: *const zval = __zv;
@@ -2382,7 +2380,7 @@ pub unsafe extern "C" fn msgpack_unserialize_map_item(
                             } else {
                                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                             }) as *mut zend_reference;
-                            zend_gc_set_refcount(&raw mut (*_ref_0).gc, 1 as uint32_t);
+                            zend_gc_set_refcount(&mut (*_ref_0).gc, 1 as uint32_t);
                             (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
                             let mut _z1_2: *mut zval = &raw mut (*_ref_0).val;
                             let mut _z2_2: *const zval = __zv_0;

@@ -555,20 +555,16 @@ unsafe extern "C" fn _http_callback(
         );
     }
     zval_ptr_dtor(&raw mut zcallable);
-    if !(zval_get_type(
-        (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type((&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF)
     {
         zval_ptr_dtor(
             (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
                 as *mut zval,
         );
     }
-    if !(zval_get_type(
-        (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type((&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF)
     {
         zval_ptr_dtor(
             (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
@@ -691,20 +687,16 @@ unsafe extern "C" fn _http_default_callback(
         );
     }
     zval_ptr_dtor(&raw mut zcallable);
-    if !(zval_get_type(
-        (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type((&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF)
     {
         zval_ptr_dtor(
             (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
                 as *mut zval,
         );
     }
-    if !(zval_get_type(
-        (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type((&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int == IS_UNDEF)
     {
         zval_ptr_dtor(
             (&raw mut argv as *mut zval).offset(1 as ::core::ffi::c_int as isize)

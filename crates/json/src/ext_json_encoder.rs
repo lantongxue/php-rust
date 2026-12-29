@@ -577,7 +577,7 @@ unsafe fn php_json_encode_array(
                 zend_std_get_properties,
             )
         && (*(*(*val).value.obj).ce).num_hooked_props == 0 as uint32_t
-        && !zend_object_is_lazy((*val).value.obj)
+        && !zend_object_is_lazy(&*((*val).value.obj))
     {
         let mut obj: *mut zend_object = (*val).value.obj as *mut zend_object;
         let mut ce: *const zend_class_entry = (*obj).ce;
@@ -730,7 +730,7 @@ unsafe fn php_json_encode_array(
     }
     (*encoder).depth += 1;
     let mut i_0: uint32_t = if php_zend_type_core::ptr_is_present(myht.is_null()) {
-        zend_hash_num_elements(myht)
+        zend_hash_num_elements(&*(myht))
     } else {
         0 as uint32_t
     };

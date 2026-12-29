@@ -785,7 +785,7 @@ unsafe fn dom_xml_ns_prefix_map_add(
     if php_zend_type_core::ptr_is_absent(ns.is_null()) {
         ns = b"\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar;
     }
-    if zend_gc_refcount(&raw mut (*(*map).ht).gc) > 1 as uint32_t {
+    if zend_gc_refcount(&(*(*map).ht).gc) > 1 as uint32_t {
         zend_gc_delref(&raw mut (*(*map).ht).gc);
         (*map).ht = zend_array_dup((*map).ht);
         let mut list: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -897,7 +897,7 @@ unsafe fn dom_xml_ns_prefix_map_add(
             ns_length,
             list_0 as *mut ::core::ffi::c_void,
         );
-    } else if zend_gc_refcount(&raw mut (*list_0).gc) > 1 as uint32_t {
+    } else if zend_gc_refcount(&(*list_0).gc) > 1 as uint32_t {
         zend_gc_delref(&raw mut (*list_0).gc);
         list_0 = zend_array_dup(list_0);
         let mut __ht_0: *const HashTable = list_0;

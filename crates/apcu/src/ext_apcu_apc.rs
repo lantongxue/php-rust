@@ -314,7 +314,7 @@ pub unsafe extern "C" fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTab
     }) as *mut HashTable;
     _zend_hash_init(
         new_hash,
-        zend_hash_num_elements(hash),
+        zend_hash_num_elements(&*(hash)),
         Some(zval_ptr_dtor),
         false,
     );

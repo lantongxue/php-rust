@@ -5104,7 +5104,7 @@ unsafe fn dom_canonicalization(
                     let mut tmpns_0: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut nscount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                     inclusive_ns_prefixes = _safe_emalloc(
-                        zend_hash_num_elements((*ns_prefixes).value.arr)
+                        zend_hash_num_elements(&*((*ns_prefixes).value.arr))
                             .wrapping_add(1 as uint32_t) as size_t,
                         ::core::mem::size_of::<*mut xmlChar>() as size_t,
                         0 as size_t,

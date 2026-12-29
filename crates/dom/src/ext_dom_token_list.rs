@@ -691,7 +691,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
 ) -> bool {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut still_needed: uint32_t = zend_hash_num_elements(token_set);
+    let mut still_needed: uint32_t = zend_hash_num_elements(&*(token_set));
     value = value.offset(strspn(value, ascii_whitespace) as isize);
     while *value as ::core::ffi::c_int != '\0' as i32 && php_zend_type_core::value_is_positive(still_needed) {
         let mut start: *const ::core::ffi::c_char = value;
@@ -1081,7 +1081,7 @@ unsafe fn dom_token_list_update(mut intern: *mut dom_token_list_object) {
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
     php_libxml_invalidate_cache_tag(&raw mut (*intern).cache_tag);
     php_libxml_invalidate_node_list_cache((*intern).dom.document);
-    if php_zend_type_core::ptr_is_absent(attr.is_null()) && zend_hash_num_elements(token_set) == 0 as uint32_t {
+    if php_zend_type_core::ptr_is_absent(attr.is_null()) && zend_hash_num_elements(&*(token_set)) == 0 as uint32_t {
         return;
     }
     let mut value: *mut ::core::ffi::c_char = dom_ordered_set_serializer(token_set);
@@ -1194,7 +1194,7 @@ unsafe fn dom_token_list_item_exists(
     dom_token_list_ensure_set_up_to_date(token_list);
     let mut token_set: *mut HashTable = &raw mut (*token_list).token_set;
     return php_zend_type_core::value_is_nonnegative(index)
-        && index < zend_hash_num_elements(token_set) as zend_long;
+        && index < zend_hash_num_elements(&*(token_set)) as zend_long;
 }
 unsafe fn dom_token_list_item_read(
     mut token_list: *mut dom_token_list_object,
@@ -1203,7 +1203,7 @@ unsafe fn dom_token_list_item_read(
 ) {
     dom_token_list_ensure_set_up_to_date(token_list);
     let mut token_set: *mut HashTable = &raw mut (*token_list).token_set;
-    if php_zend_type_core::value_is_nonnegative(index) && index < zend_hash_num_elements(token_set) as zend_long
+    if php_zend_type_core::value_is_nonnegative(index) && index < zend_hash_num_elements(&*(token_set)) as zend_long
     {
         let mut position: HashPosition = 0;
         zend_hash_internal_pointer_reset_ex(token_set, &raw mut position);
@@ -1341,7 +1341,7 @@ pub unsafe extern "C" fn dom_token_list_length_read(
     );
     dom_token_list_ensure_set_up_to_date(token_list);
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = zend_hash_num_elements(&raw mut (*token_list).token_set)
+    (*__z).value.lval = zend_hash_num_elements(&(*token_list).token_set)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
@@ -2161,7 +2161,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_count(
     );
     dom_token_list_ensure_set_up_to_date(intern);
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_hash_num_elements(&raw mut (*intern).token_set)
+    (*__z).value.lval = zend_hash_num_elements(&(*intern).token_set)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }

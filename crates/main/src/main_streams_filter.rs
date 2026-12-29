@@ -499,7 +499,7 @@ pub unsafe extern "C" fn php_stream_filter_register_factory_volatile(
         }) as *mut HashTable;
         _zend_hash_init(
             file_globals.stream_filters,
-            zend_hash_num_elements(&raw mut stream_filters_hash).wrapping_add(1 as uint32_t),
+            zend_hash_num_elements(&stream_filters_hash).wrapping_add(1 as uint32_t),
             None,
             false,
         );

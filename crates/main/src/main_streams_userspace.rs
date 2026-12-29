@@ -921,7 +921,7 @@ unsafe extern "C" fn user_wrapper_opener(
         } else {
             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
         }) as *mut zend_reference;
-        zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
         let mut _z1: *mut zval = &raw mut (*_ref).val;
         let mut _z2: *const zval = &raw mut executor_globals.uninitialized_zval;
@@ -976,18 +976,14 @@ unsafe extern "C" fn user_wrapper_opener(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     mode,
                 );
-                if zval_get_type(
-                    (&raw mut args as *mut zval).offset(3 as ::core::ffi::c_int as isize)
-                        as *mut zval,
-                ) as ::core::ffi::c_int
+                if zval_get_type((&raw mut args as *mut zval).offset(3 as ::core::ffi::c_int as isize)
+                        as *mut zval) as ::core::ffi::c_int
                     == IS_REFERENCE
-                    && zval_get_type(
-                        &raw mut (*(*(&raw mut args as *mut zval)
+                    && zval_get_type(&raw mut (*(*(&raw mut args as *mut zval)
                             .offset(3 as ::core::ffi::c_int as isize))
                         .value
                         .ref_0)
-                            .val,
-                    ) as ::core::ffi::c_int
+                            .val) as ::core::ffi::c_int
                         == IS_STRING
                     && php_zend_type_core::ptr_is_present(opened_path.is_null())
                 {

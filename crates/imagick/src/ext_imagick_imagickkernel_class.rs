@@ -647,7 +647,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
     {
         return;
     }
-    num_rows = zend_hash_num_elements((*kernel_array).value.arr) as ::core::ffi::c_ulong;
+    num_rows = zend_hash_num_elements(&*((*kernel_array).value.arr)) as ::core::ffi::c_ulong;
     if num_rows == 0 as ::core::ffi::c_ulong {
         php_imagick_throw_exception(IMAGICKKERNEL_CLASS, MATRIX_ERROR_EMPTY.as_ptr());
         return;
@@ -676,7 +676,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
             column = 0 as ::core::ffi::c_uint;
             if zval_get_type(pzval_outer) as ::core::ffi::c_int == IS_ARRAY {
                 inner_array = (*pzval_outer).value.arr as *mut HashTable;
-                num_columns = zend_hash_num_elements(inner_array)
+                num_columns = zend_hash_num_elements(&*(inner_array))
                     as ::core::ffi::c_ulong;
                 if num_columns == 0 as ::core::ffi::c_ulong {
                     php_imagick_throw_exception(

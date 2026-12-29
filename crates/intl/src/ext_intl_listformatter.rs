@@ -177,7 +177,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
         );
         return;
     }
-    let count = zend_hash_num_elements(ht);
+    let count = zend_hash_num_elements(&*(ht));
     if php_zend_type_core::value_is_zero(count) {
         retval_empty_string(return_value);
         return;

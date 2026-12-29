@@ -2765,7 +2765,7 @@ unsafe fn helpc_zend_dval_to_lval_silent(d: f64) -> zend_long {
     d as zend_long
 }
 
-/// zend_string_forget_hash_val (zend_string.h:
+/// zend_string_forget_hash_val(zend_string.h:
 /// 136-140), static inline.
 unsafe fn helpc_zend_string_forget_hash_val(s: *mut zend_string) {
     helpc_zstr_set_h(s, 0);
@@ -3990,7 +3990,7 @@ unsafe fn help603a_separate_array(zv: *mut zval) {
     }
 }
 
-/// zend_string_forget_hash_val (zend_string.h:136-140),
+/// zend_string_forget_hash_val(zend_string.h:136-140),
 /// static inline: h = 0, clear IS_STR_VALID_UTF8.
 unsafe fn help603a_zend_string_forget_hash_val(s: *mut zend_string) {
     *((s as *mut u8).add(8) as *mut zend_ulong) = 0;

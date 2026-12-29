@@ -1656,7 +1656,7 @@ unsafe extern "C" fn ldap_result_entry_free_obj(mut obj: *mut zend_object) {
 unsafe fn php_ldap_is_numerically_indexed_array(
     mut arr: *const zend_array,
 ) -> bool {
-    if zend_hash_num_elements(arr as *const HashTable) == 0 as uint32_t
+    if zend_hash_num_elements(&*(arr as *const HashTable)) == 0 as uint32_t
         || php_zend_type_core::flags_any_set((*arr).u.flags, HASH_FLAG_PACKED as uint32_t)
     {
         return true_0 != 0;
@@ -2403,9 +2403,7 @@ unsafe fn php_ldap_control_from_array(
                     current_block = 10091327613172628239;
                 } else {
                     let mut attr: *mut zval = ::core::ptr::null_mut::<zval>();
-                    let mut num_attribs: uint32_t = zend_hash_num_elements(
-                        (*tmp_2).value.arr,
-                    );
+                    let mut num_attribs: uint32_t = zend_hash_num_elements(&*((*tmp_2).value.arr));
                     ldap_attrs = _safe_emalloc(
                         num_attribs.wrapping_add(1 as uint32_t) as size_t,
                         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
@@ -2508,7 +2506,7 @@ unsafe fn php_ldap_control_from_array(
         ) {
             let mut sortkey: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut tmp_3: *mut zval = ::core::ptr::null_mut::<zval>();
-            let mut num_keys: uint32_t = zend_hash_num_elements((*val).value.arr);
+            let mut num_keys: uint32_t = zend_hash_num_elements(&*((*val).value.arr));
             sort_keys = _safe_emalloc(
                 num_keys.wrapping_add(1 as uint32_t) as size_t,
                 ::core::mem::size_of::<*mut LDAPSortKey>() as size_t,
@@ -3072,7 +3070,7 @@ unsafe fn php_ldap_controls_from_array(
     let mut ctrls: *mut *mut LDAPControl = ::core::ptr::null_mut::<*mut LDAPControl>();
     let mut ctrlarray: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut has_error: bool = false_0 != 0;
-    let mut num_controls: uint32_t = zend_hash_num_elements(controls);
+    let mut num_controls: uint32_t = zend_hash_num_elements(&*(controls));
     ctrls = _safe_emalloc(
         (1 as uint32_t).wrapping_add(num_controls) as size_t,
         ::core::mem::size_of::<*mut LDAPControl>() as size_t,
@@ -4201,7 +4199,7 @@ unsafe fn php_ldap_do_search(
                                                     let mut __zv_2: *mut zval = _zv_2;
                                                     let mut _arr_2: *mut zend_array = (*__zv_2).value.arr
                                                         as *mut zend_array;
-                                                    if (zend_gc_refcount(&raw mut (*_arr_2).gc) > 1 as uint32_t)
+                                                    if (zend_gc_refcount(&(*_arr_2).gc) > 1 as uint32_t)
                                                     {
                                                         let mut __arr_2: *mut zend_array = zend_array_dup(_arr_2)
                                                             as *mut zend_array;
@@ -4381,7 +4379,7 @@ unsafe fn php_ldap_do_search(
                                                                                                                 let mut __zv_7: *mut zval = _zv_7;
                                                                                                                 let mut _arr_7: *mut zend_array = (*__zv_7).value.arr
                                                                                                                     as *mut zend_array;
-                                                                                                                if (zend_gc_refcount(&raw mut (*_arr_7).gc) > 1 as uint32_t)
+                                                                                                                if (zend_gc_refcount(&(*_arr_7).gc) > 1 as uint32_t)
                                                                                                                 {
                                                                                                                     let mut __arr_7: *mut zend_array = zend_array_dup(_arr_7)
                                                                                                                         as *mut zend_array;
@@ -4481,7 +4479,7 @@ unsafe fn php_ldap_do_search(
     }
     if php_zend_type_core::ptr_is_present(attrs.is_null()) {
         let mut attributes: *const HashTable = (*attrs).value.arr;
-        let mut num_attribs: uint32_t = zend_hash_num_elements(attributes);
+        let mut num_attribs: uint32_t = zend_hash_num_elements(&*(attributes));
         if php_zend_type_core::value_is_zero(num_attribs) {
             current_block = 7379268940081231745;
         } else {
@@ -4583,7 +4581,7 @@ unsafe fn php_ldap_do_search(
                 let mut ldap_filter: *const zend_string = ::core::ptr::null::<
                     zend_string,
                 >();
-                let mut num_links: uint32_t = zend_hash_num_elements((*link).value.arr);
+                let mut num_links: uint32_t = zend_hash_num_elements(&*((*link).value.arr));
                 if php_zend_type_core::value_is_zero(num_links) {
                     zend_argument_must_not_be_empty_error(1 as uint32_t);
                     has_errors = true_0 != 0;
@@ -4605,7 +4603,7 @@ unsafe fn php_ldap_do_search(
                             has_errors = true_0 != 0;
                             current_block = 15673384613601124361;
                         } else {
-                            num_base_dns = zend_hash_num_elements(base_dn_ht);
+                            num_base_dns = zend_hash_num_elements(&*(base_dn_ht));
                             if num_base_dns != num_links {
                                 zend_argument_value_error(
                                     2 as uint32_t,
@@ -4644,7 +4642,7 @@ unsafe fn php_ldap_do_search(
                                     has_errors = true_0 != 0;
                                     current_block = 15673384613601124361;
                                 } else {
-                                    num_filters = zend_hash_num_elements(filter_ht);
+                                    num_filters = zend_hash_num_elements(&*(filter_ht));
                                     if num_filters != num_links {
                                         zend_argument_value_error(
                                             3 as uint32_t,
@@ -6028,7 +6026,7 @@ unsafe fn php_ldap_do_modify(
         );
         return;
     }
-    let mut num_attribs: uint32_t = zend_hash_num_elements(attributes_ht);
+    let mut num_attribs: uint32_t = zend_hash_num_elements(&*(attributes_ht));
     if php_zend_type_core::value_is_zero(num_attribs) {
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
@@ -6405,7 +6403,7 @@ unsafe fn php_ldap_do_modify(
                 } else {
                     let mut __zv: *mut zval = attribute_values;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                     {
                         let mut __arr: *mut zend_array = zend_array_dup(_arr)
                             as *mut zend_array;
@@ -6414,9 +6412,7 @@ unsafe fn php_ldap_do_modify(
                         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
                         zend_gc_try_delref(&raw mut (*_arr).gc);
                     }
-                    let mut num_values: uint32_t = zend_hash_num_elements(
-                        (*attribute_values).value.arr,
-                    );
+                    let mut num_values: uint32_t = zend_hash_num_elements(&*((*attribute_values).value.arr));
                     if php_zend_type_core::value_is_zero(num_values) {
                         if (oper == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
@@ -7063,7 +7059,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
         );
         return;
     }
-    if zend_hash_num_elements(modifications) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(modifications)) == 0 as uint32_t {
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
     }
@@ -7108,7 +7104,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
             }
             let mut __zv: *mut zval = modification_zv;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+            if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
             {
                 let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                 let mut __z: *mut zval = __zv;
@@ -7117,7 +7113,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             let mut modification: *const HashTable = (*modification_zv).value.arr;
-            let mut modification_size: uint32_t = zend_hash_num_elements(modification);
+            let mut modification_size: uint32_t = zend_hash_num_elements(&*(modification));
             if !crate::ldap_core::modify_batch_entry_size_valid(modification_size) {
                 zend_argument_value_error(
                     3 as uint32_t,
@@ -7246,7 +7242,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 }
                 let mut __zv_0: *mut zval = modification_values_zv;
                 let mut _arr_0: *mut zend_array = (*__zv_0).value.arr as *mut zend_array;
-                if (zend_gc_refcount(&raw mut (*_arr_0).gc) > 1 as uint32_t)
+                if (zend_gc_refcount(&(*_arr_0).gc) > 1 as uint32_t)
                 {
                     let mut __arr_0: *mut zend_array = zend_array_dup(_arr_0)
                         as *mut zend_array;
@@ -7258,9 +7254,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 let mut modification_values: *const HashTable = (*modification_values_zv)
                     .value
                     .arr;
-                let mut num_modvals: uint32_t = zend_hash_num_elements(
-                    modification_values,
-                );
+                let mut num_modvals: uint32_t = zend_hash_num_elements(&*(modification_values));
                 if php_zend_type_core::value_is_zero(num_modvals) {
                     zend_argument_value_error(
                         3 as uint32_t,
@@ -7296,7 +7290,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
             return;
         }
     }
-    let mut num_mods: uint32_t = zend_hash_num_elements(modifications);
+    let mut num_mods: uint32_t = zend_hash_num_elements(&*(modifications));
     let mut ldap_mods: *mut *mut LDAPMod = _safe_emalloc(
         num_mods.wrapping_add(1 as uint32_t) as size_t,
         ::core::mem::size_of::<*mut LDAPMod>() as size_t,
@@ -7373,9 +7367,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                     .modv_bvals;
                 *fresh31 = ::core::ptr::null_mut::<*mut berval>();
             } else {
-                let mut num_modification_values: uint32_t = zend_hash_num_elements(
-                    (*modification_values_0).value.arr,
-                );
+                let mut num_modification_values: uint32_t = zend_hash_num_elements(&*((*modification_values_0).value.arr));
                 let ref mut fresh32 = (**ldap_mods.offset(modification_index as isize))
                     .mod_vals
                     .modv_bvals;

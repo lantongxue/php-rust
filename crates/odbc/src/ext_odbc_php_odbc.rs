@@ -2817,7 +2817,7 @@ pub unsafe extern "C" fn zif_odbc_execute(
         return;
     }
     if php_zend_type_core::value_is_positive((*result).numparams as ::core::ffi::c_int) {
-        let mut ne: uint32_t = zend_hash_num_elements(pv_param_ht);
+        let mut ne: uint32_t = zend_hash_num_elements(&*(pv_param_ht));
         if ne < (*result).numparams as uint32_t {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),

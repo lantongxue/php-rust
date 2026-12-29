@@ -1048,7 +1048,7 @@ pub unsafe extern "C" fn zim_EventSslContext___construct(
     }) as *mut HashTable;
     _zend_hash_init(
         (*ectx).ht,
-        zend_hash_num_elements(ht_options),
+        zend_hash_num_elements(&*(ht_options)),
         Some(zval_ptr_dtor),
         0 as ::core::ffi::c_int != 0,
     );

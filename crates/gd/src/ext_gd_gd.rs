@@ -2640,7 +2640,7 @@ pub unsafe extern "C" fn zif_imagesetstyle(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    num_styles = zend_hash_num_elements((*styles).value.arr);
+    num_styles = zend_hash_num_elements(&*((*styles).value.arr));
     if php_zend_type_core::value_is_zero(num_styles) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
@@ -13652,7 +13652,7 @@ unsafe fn php_imagepolygon(
     }
     if COL_IS_NULL {
         COL = NPOINTS;
-        NPOINTS = zend_hash_num_elements((*POINTS).value.arr) as zend_long;
+        NPOINTS = zend_hash_num_elements(&*((*POINTS).value.arr)) as zend_long;
         if NPOINTS % 2 as zend_long != 0 as zend_long {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -13673,7 +13673,7 @@ unsafe fn php_imagepolygon(
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
     npoints = NPOINTS as ::core::ffi::c_int;
     col = COL as ::core::ffi::c_int;
-    nelem = zend_hash_num_elements((*POINTS).value.arr) as ::core::ffi::c_int;
+    nelem = zend_hash_num_elements(&*((*POINTS).value.arr)) as ::core::ffi::c_int;
     if npoints < 3 as ::core::ffi::c_int {
         if COL_IS_NULL {
             zend_argument_value_error(
@@ -18051,7 +18051,7 @@ unsafe extern "C" fn php_image_filter_scatter(
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
     if php_zend_type_core::ptr_is_present(hash_colors.is_null()) {
         let mut i: uint32_t = 0 as uint32_t;
-        let mut num_colors: uint32_t = zend_hash_num_elements((*hash_colors).value.arr);
+        let mut num_colors: uint32_t = zend_hash_num_elements(&*((*hash_colors).value.arr));
         let mut color: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut colors: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<
             ::core::ffi::c_int,
@@ -18424,7 +18424,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
         return;
     }
     im_src = php_gd_libgdimageptr_from_zval_p(SIM) as gdImagePtr;
-    if zend_hash_num_elements((*hash_matrix).value.arr) != 3 as uint32_t {
+    if zend_hash_num_elements(&*((*hash_matrix).value.arr)) != 3 as uint32_t {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be a 3x3 array\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18436,13 +18436,13 @@ pub unsafe extern "C" fn zif_imageconvolution(
         var = zend_hash_index_find_deref((*hash_matrix).value.arr, i as zend_ulong)
             as *mut zval;
         if php_zend_type_core::ptr_is_present(var.is_null()) && zval_get_type(var) as ::core::ffi::c_int == IS_ARRAY {
-            if zend_hash_num_elements((*var).value.arr) != 3 as uint32_t {
+            if zend_hash_num_elements(&*((*var).value.arr)) != 3 as uint32_t {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must be a 3x3 array, matrix[%d] only has %d elements\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     i as ::core::ffi::c_int,
-                    zend_hash_num_elements((*var).value.arr),
+                    zend_hash_num_elements(&*((*var).value.arr)),
                 );
                 return;
             }
@@ -19677,7 +19677,7 @@ pub unsafe extern "C" fn zif_imageaffine(
         return;
     }
     src = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    let mut nelems: uint32_t = zend_hash_num_elements((*z_affine).value.arr);
+    let mut nelems: uint32_t = zend_hash_num_elements(&*((*z_affine).value.arr));
     if nelems != 6 as uint32_t {
         zend_argument_value_error(
             2 as uint32_t,
@@ -20127,14 +20127,14 @@ pub unsafe extern "C" fn zif_imageaffinematrixconcat(
         }
         return;
     }
-    if zend_hash_num_elements((*z_m1).value.arr) != 6 as uint32_t {
+    if zend_hash_num_elements(&*((*z_m1).value.arr)) != 6 as uint32_t {
         zend_argument_value_error(
             1 as uint32_t,
             b"must have 6 elements\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if zend_hash_num_elements((*z_m2).value.arr) != 6 as uint32_t {
+    if zend_hash_num_elements(&*((*z_m2).value.arr)) != 6 as uint32_t {
         zend_argument_value_error(
             2 as uint32_t,
             b"must have 6 elements\0" as *const u8 as *const ::core::ffi::c_char,
