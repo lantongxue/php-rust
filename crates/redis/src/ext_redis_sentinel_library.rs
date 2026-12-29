@@ -7,6 +7,30 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn redis_sock_set_err(
+        redis_sock: *mut RedisSock,
+        msg: *const ::core::ffi::c_char,
+        msg_len: ::core::ffi::c_int,
+    );
+    fn redis_sock_gets(
+        redis_sock: *mut RedisSock,
+        buf: *mut ::core::ffi::c_char,
+        buf_size: ::core::ffi::c_int,
+        line_len: *mut size_t,
+    ) -> ::core::ffi::c_int;
+    fn redis_sock_disconnect(
+        redis_sock: *mut RedisSock,
+        force: ::core::ffi::c_int,
+        is_reset_mode: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn redis_mbulk_reply_zipped_raw(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        z_tab: *mut zval,
+        ctx: RedisCmdCtx,
+    ) -> ::core::ffi::c_int;
+    fn redis_free_socket(redis_sock: *mut RedisSock);
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -29,30 +53,6 @@ extern "C" {
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_object_std_dtor(object: *mut zend_object);
-    fn redis_sock_gets(
-        redis_sock: *mut RedisSock,
-        buf: *mut ::core::ffi::c_char,
-        buf_size: ::core::ffi::c_int,
-        line_len: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_sock_disconnect(
-        redis_sock: *mut RedisSock,
-        force: ::core::ffi::c_int,
-        is_reset_mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn redis_mbulk_reply_zipped_raw(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_free_socket(redis_sock: *mut RedisSock);
-    fn redis_sock_set_err(
-        redis_sock: *mut RedisSock,
-        msg: *const ::core::ffi::c_char,
-        msg_len: ::core::ffi::c_int,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -429,7 +429,6 @@ unsafe extern "C" fn free_redis_sentinel_object(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*obj).std);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sentinel_init_object_handlers() {
     memcpy(
         &raw mut redis_sentinel_object_handlers as *mut ::core::ffi::c_void,
@@ -442,7 +441,6 @@ pub unsafe extern "C" fn redis_sentinel_init_object_handlers() {
         free_redis_sentinel_object,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn create_sentinel_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {

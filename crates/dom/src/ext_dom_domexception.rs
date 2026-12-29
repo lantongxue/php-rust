@@ -1,3 +1,4 @@
+use crate::ext_dom_php_dom::dom_domexception_class_entry;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -5,7 +6,6 @@ extern "C" {
         level: ::core::ffi::c_int,
         msg: *const ::core::ffi::c_char,
     );
-    static mut dom_domexception_class_entry: *mut zend_class_entry;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
@@ -187,7 +187,6 @@ pub const HIERARCHY_REQUEST_ERR: dom_exception_code = 3;
 pub const DOMSTRING_SIZE_ERR: dom_exception_code = 2;
 pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_throw_error_with_message(
     mut error_code: dom_exception_code,
     mut error_message: *const ::core::ffi::c_char,
@@ -203,7 +202,6 @@ pub unsafe extern "C" fn php_dom_throw_error_with_message(
         php_libxml_issue_error(E_WARNING, error_message);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_throw_error(
     mut error_code: dom_exception_code,
     mut strict_error: bool,

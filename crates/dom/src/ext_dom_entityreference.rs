@@ -1,17 +1,21 @@
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_node::dom_node_child_nodes_read;
+use crate::ext_dom_node::dom_node_text_content_read;
+use crate::ext_dom_php_dom::dom_object_get_node;
+use crate::ext_dom_php_dom::php_dom_create_nullable_object;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
+    fn dom_modern_node_child_nodes_read(
+        obj: *mut dom_object,
+        retval: *mut zval,
+    ) -> zend_result;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,
         ...
     ) -> zend_result;
-    fn php_dom_create_nullable_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
     fn xmlValidateName(
         value: *const xmlChar,
         space: ::core::ffi::c_int,
@@ -24,17 +28,6 @@ extern "C" {
         private_data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_uint;
     fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
-    fn dom_node_child_nodes_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_modern_node_child_nodes_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_text_content_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -291,7 +284,6 @@ pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
 use php_dom_helpers::php_dom_obj_from_obj;
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMEntityReference___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -336,7 +328,6 @@ pub unsafe extern "C" fn zim_DOMEntityReference___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_reference_fetch_and_sync_declaration(
     mut reference: xmlNodePtr,
 ) -> xmlEntityPtr {
@@ -350,7 +341,6 @@ pub unsafe extern "C" fn dom_entity_reference_fetch_and_sync_declaration(
     };
     return entity;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_reference_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -366,7 +356,6 @@ pub unsafe extern "C" fn dom_entity_reference_child_read(
     php_dom_create_nullable_object(entity as xmlNodePtr, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_reference_text_content_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -379,7 +368,6 @@ pub unsafe extern "C" fn dom_entity_reference_text_content_read(
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_node_text_content_read(obj, retval);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_reference_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -392,7 +380,6 @@ pub unsafe extern "C" fn dom_entity_reference_child_nodes_read(
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_node_child_nodes_read(obj, retval);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_modern_entity_reference_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

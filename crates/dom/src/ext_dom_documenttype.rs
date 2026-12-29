@@ -1,3 +1,8 @@
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_php_dom::dom_namednodemap_class_entry;
+use crate::ext_dom_php_dom::dom_modern_dtd_namednodemap_class_entry;
+use crate::ext_dom_php_dom::dom_modern_documenttype_class_entry;
+use crate::ext_dom_php_dom::dom_object_get_node;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlBuf = php_xml_layout::Xmlbuf;
@@ -5,6 +10,16 @@ pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
+    static php_dom_obj_map_notations: php_dom_obj_map_handler;
+    static php_dom_obj_map_entities: php_dom_obj_map_handler;
+    fn php_dom_create_obj_map(
+        basenode: *mut dom_object,
+        intern: *mut dom_object,
+        ht: xmlHashTablePtr,
+        local: *mut zend_string,
+        ns: *mut zend_string,
+        handler: *const php_dom_obj_map_handler,
+    );
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -86,21 +101,6 @@ extern "C" {
     );
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    static mut dom_namednodemap_class_entry: *mut zend_class_entry;
-    static mut dom_modern_dtd_namednodemap_class_entry: *mut zend_class_entry;
-    static mut dom_modern_documenttype_class_entry: *mut zend_class_entry;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
-    fn php_dom_create_obj_map(
-        basenode: *mut dom_object,
-        intern: *mut dom_object,
-        ht: xmlHashTablePtr,
-        local: *mut zend_string,
-        ns: *mut zend_string,
-        handler: *const php_dom_obj_map_handler,
-    );
-    static php_dom_obj_map_entities: php_dom_obj_map_handler;
-    static php_dom_obj_map_notations: php_dom_obj_map_handler;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -439,7 +439,6 @@ use php_zend_helpers::smart_str_appendl;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-#[no_mangle]
 pub unsafe extern "C" fn dom_documenttype_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -464,7 +463,6 @@ pub unsafe extern "C" fn dom_documenttype_name_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_documenttype_entities_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -553,7 +551,6 @@ pub unsafe extern "C" fn dom_documenttype_public_id_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_documenttype_system_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -582,7 +579,6 @@ pub unsafe extern "C" fn dom_documenttype_system_id_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_documenttype_internal_subset_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

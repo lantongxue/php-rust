@@ -1,8 +1,11 @@
+use crate::ext_dom_node::dom_node_get_node_name_attribute_or_element;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
+    static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
+    static php_dom_obj_map_attributes: php_dom_obj_map_handler;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -55,10 +58,6 @@ extern "C" {
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn dom_node_get_node_name_attribute_or_element(
-        nodep: *const xmlNode,
-        uppercase: bool,
-    ) -> *mut zend_string;
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlHashSize(table: xmlHashTablePtr) -> ::core::ffi::c_int;
@@ -73,8 +72,6 @@ extern "C" {
         return_value: *mut zval,
         domobj: *mut dom_object,
     ) -> bool;
-    static php_dom_obj_map_attributes: php_dom_obj_map_handler;
-    static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -406,7 +403,6 @@ unsafe fn php_dom_iterator_get_nnmap(
     );
     return (*nnmap).ptr as *mut dom_nnodemap_object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn create_notation(
     mut name: *const xmlChar,
     mut ExternalID: *const xmlChar,
@@ -427,7 +423,6 @@ pub unsafe extern "C" fn create_notation(
     (*ret).SystemID = xmlStrdup(SystemID);
     return ret as xmlNodePtr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_libxml_hash_iter(
     mut ht: *mut xmlHashTable,
     mut index: ::core::ffi::c_int,
@@ -607,7 +602,6 @@ static php_dom_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_iterator
         get_gc: None,
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,

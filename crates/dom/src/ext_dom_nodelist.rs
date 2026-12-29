@@ -1,8 +1,15 @@
+use crate::ext_dom_entityreference::dom_entity_reference_fetch_and_sync_declaration;
+use crate::ext_dom_obj_map::php_dom_get_nodelist_length;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
+    fn php_dom_obj_map_get_item_into_zval(
+        objmap: *mut dom_nnodemap_object,
+        index: zend_long,
+        return_value: *mut zval,
+    );
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,
@@ -41,15 +48,6 @@ extern "C" {
     fn zend_incompatible_double_to_long_error(d: ::core::ffi::c_double);
     fn zend_oob_double_to_long_error(d: ::core::ffi::c_double);
     fn zend_dval_to_lval_slow(d: ::core::ffi::c_double) -> zend_long;
-    fn dom_entity_reference_fetch_and_sync_declaration(
-        reference: xmlNodePtr,
-    ) -> xmlEntityPtr;
-    fn php_dom_obj_map_get_item_into_zval(
-        objmap: *mut dom_nnodemap_object,
-        index: zend_long,
-        return_value: *mut zval,
-    );
-    fn php_dom_get_nodelist_length(obj: *mut dom_object) -> zend_long;
     fn zend_create_internal_iterator_zval(
         return_value: *mut zval,
         obj: *mut zval,
@@ -404,7 +402,6 @@ use php_zend_helpers::zend_dval_to_lval_safe;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-#[no_mangle]
 pub unsafe extern "C" fn dom_nodelist_iter_start_first_child(
     mut nodep: xmlNodePtr,
 ) -> xmlNodePtr {
@@ -415,7 +412,6 @@ pub unsafe extern "C" fn dom_nodelist_iter_start_first_child(
     }
     return (*nodep).children as xmlNodePtr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_nodelist_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -425,7 +421,6 @@ pub unsafe extern "C" fn dom_nodelist_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNodeList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -443,7 +438,6 @@ pub unsafe extern "C" fn zim_DOMNodeList_count(
     (*__z).value.lval = php_dom_get_nodelist_length(intern);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNodeList_item(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -525,7 +519,6 @@ pub unsafe extern "C" fn zim_DOMNodeList_item(
     let mut objmap: *mut dom_nnodemap_object = (*intern).ptr as *mut dom_nnodemap_object;
     php_dom_obj_map_get_item_into_zval(objmap, index, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNodeList_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -574,7 +567,6 @@ pub unsafe extern "C" fn dom_modern_nodelist_get_index(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_modern_nodelist_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
@@ -605,7 +597,6 @@ pub unsafe extern "C" fn dom_modern_nodelist_read_dimension(
     );
     return rv;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_modern_nodelist_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,

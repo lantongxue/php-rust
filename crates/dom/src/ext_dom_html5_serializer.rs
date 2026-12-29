@@ -1,8 +1,14 @@
+use crate::ext_dom_private_data::php_dom_retrieve_templated_content;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn memcmp(
         __s1: *const ::core::ffi::c_void,
         __s2: *const ::core::ffi::c_void,
@@ -18,15 +24,6 @@ extern "C" {
     ) -> ::core::ffi::c_ulong;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
-    fn php_dom_retrieve_templated_content(
-        private_data: *mut php_dom_private_data,
-        template_node: *const xmlNode,
-    ) -> xmlNodePtr;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
@@ -1283,7 +1280,6 @@ pub unsafe extern "C" fn dom_html5_serialize(
     }
     return dom_html5_serialize_node(ctx, children as *const xmlNode, node);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html5_serialize_outer(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,

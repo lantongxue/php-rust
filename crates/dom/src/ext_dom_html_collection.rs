@@ -1,9 +1,21 @@
+use crate::ext_dom_attr::dom_compare_value;
+use crate::ext_dom_obj_map::php_dom_get_nodelist_length;
+use crate::ext_dom_php_dom::dom_object_get_node;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
+    fn php_dom_obj_map_get_item_into_zval(
+        objmap: *mut dom_nnodemap_object,
+        index: zend_long,
+        return_value: *mut zval,
+    );
+    fn dom_modern_nodelist_get_index(
+        offset: *const zval,
+    ) -> dom_nodelist_dimension_index;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_gc(
         object: *mut zend_object,
@@ -41,7 +53,6 @@ extern "C" {
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     fn zend_get_gc_buffer_grow(gc_buffer: *mut zend_get_gc_buffer);
-    fn dom_compare_value(attr: *const xmlAttr, value: *const xmlChar) -> bool;
     fn xmlHasNsProp(
         node: *const xmlNode,
         name: *const xmlChar,
@@ -52,17 +63,6 @@ extern "C" {
         return_value: *mut zval,
         domobj: *mut dom_object,
     ) -> bool;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_obj_map_get_item_into_zval(
-        objmap: *mut dom_nnodemap_object,
-        index: zend_long,
-        return_value: *mut zval,
-    );
-    fn php_dom_get_nodelist_length(obj: *mut dom_object) -> zend_long;
-    fn dom_modern_nodelist_get_index(
-        offset: *const zval,
-    ) -> dom_nodelist_dimension_index;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
@@ -492,7 +492,6 @@ unsafe fn dom_html_collection_named_item_into_zval(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_HTMLCollection_namedItem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -572,7 +571,6 @@ pub unsafe extern "C" fn zim_Dom_HTMLCollection_namedItem(
         (*execute_data).This.value.obj as *mut zend_object,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_collection_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
@@ -607,7 +605,6 @@ pub unsafe extern "C" fn dom_html_collection_read_dimension(
     }
     return rv;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_collection_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
@@ -635,7 +632,6 @@ pub unsafe extern "C" fn dom_html_collection_has_dimension(
             as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_collection_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,

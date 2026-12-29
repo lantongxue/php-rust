@@ -1,6 +1,47 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use crate::ext_dom_attr::dom_attr_value_will_change;
+use crate::ext_dom_domexception::php_dom_throw_error_with_message;
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_fast_ex;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_and_document_is_html;
+use crate::ext_dom_namespace_compat::php_dom_reconcile_attribute_namespace_after_insertion;
+use crate::ext_dom_namespace_compat::dom_relink_ns_decls;
+use crate::ext_dom_namespace_compat::dom_unlink_ns_decls;
+use crate::ext_dom_php_dom::dom_html_document_class_entry;
+use crate::ext_dom_php_dom::dom_xml_document_class_entry;
+use crate::ext_dom_php_dom::dom_nodelist_class_entry;
+use crate::ext_dom_php_dom::dom_modern_nodelist_class_entry;
+use crate::ext_dom_php_dom::dom_namednodemap_class_entry;
+use crate::ext_dom_php_dom::dom_modern_namednodemap_class_entry;
+use crate::ext_dom_php_dom::dom_namespace_node_class_entry;
+use crate::ext_dom_php_dom::dom_node_is_read_only;
+use crate::ext_dom_php_dom::dom_node_children_valid;
+use crate::ext_dom_php_dom::dom_get_strict_error;
+use crate::ext_dom_php_dom::dom_object_get_node;
+use crate::ext_dom_php_dom::php_dom_object_get_data;
+use crate::ext_dom_php_dom::php_dom_update_document_after_clone;
+use crate::ext_dom_php_dom::php_dom_create_nullable_object;
+use crate::ext_dom_php_dom::php_dom_instantiate_object_helper;
+use crate::ext_dom_php_dom::dom_hierarchy;
+use crate::ext_dom_php_dom::dom_has_feature;
+use crate::ext_dom_php_dom::php_dom_normalize_legacy;
+use crate::ext_dom_php_dom::php_dom_normalize_modern;
+use crate::ext_dom_php_dom::dom_reconcile_ns;
+use crate::ext_dom_php_dom::dom_reconcile_ns_list;
+use crate::ext_dom_php_dom::dom_remove_all_children;
+use crate::ext_dom_php_dom::php_dom_get_content_into_zval;
+use crate::ext_dom_php_dom::dom_clone_node;
+use crate::ext_dom_php_dom::php_dom_has_sibling_following_node;
+use crate::ext_dom_php_dom::php_dom_has_sibling_preceding_node;
+use crate::ext_dom_private_data::php_dom_libxml_private_data_header;
+use crate::ext_dom_private_data::php_dom_ns_mapper_from_private;
+use crate::ext_dom_private_data::php_dom_private_data_destroy;
+use crate::ext_dom_tree::php_dom_fragment_insertion_hierarchy_check_replace;
+use crate::ext_dom_tree::php_dom_pre_insert_is_parent_invalid;
+use crate::ext_dom_tree::php_dom_pre_insert;
+use crate::ext_dom_tree::php_dom_node_append;
 use php_zend_helpers::zend_call_stack_position;
 
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -15,6 +56,17 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    fn php_dom_create_obj_map(
+        basenode: *mut dom_object,
+        intern: *mut dom_object,
+        ht: xmlHashTablePtr,
+        local: *mut zend_string,
+        ns: *mut zend_string,
+        handler: *const php_dom_obj_map_handler,
+    );
+    fn php_dom_private_data_create() -> *mut php_dom_private_data;
+    static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
+    static php_dom_obj_map_attributes: php_dom_obj_map_handler;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -156,72 +208,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn dom_get_strict_error(document: *mut php_libxml_ref_obj) -> bool;
-    fn dom_reconcile_ns(doc: xmlDocPtr, nodep: xmlNodePtr);
-    fn dom_reconcile_ns_list(doc: xmlDocPtr, nodep: xmlNodePtr, last: xmlNodePtr);
-    fn php_dom_normalize_legacy(nodep: xmlNodePtr);
-    fn php_dom_normalize_modern(nodep: xmlNodePtr);
-    fn dom_hierarchy(parent: xmlNodePtr, child: xmlNodePtr) -> ::core::ffi::c_int;
-    fn dom_has_feature(feature: *mut zend_string, version: *mut zend_string) -> bool;
-    fn dom_node_is_read_only(node: *const xmlNode) -> bool;
-    fn dom_node_children_valid(node: *const xmlNode) -> bool;
-    fn php_dom_get_content_into_zval(
-        nodep: *const xmlNode,
-        target: *mut zval,
-        default_is_null: bool,
-    );
-    fn php_dom_has_sibling_following_node(
-        node: xmlNodePtr,
-        type_0: xmlElementType,
-    ) -> bool;
-    fn php_dom_has_sibling_preceding_node(
-        node: xmlNodePtr,
-        type_0: xmlElementType,
-    ) -> bool;
-    fn php_dom_update_document_after_clone(
-        original: *mut dom_object,
-        original_node: xmlNodePtr,
-        clone: *mut dom_object,
-        cloned_node: xmlNodePtr,
-    );
-    fn php_dom_instantiate_object_helper(
-        return_value: *mut zval,
-        ce: *mut zend_class_entry,
-        obj: xmlNodePtr,
-        parent: *mut dom_object,
-    ) -> *mut dom_object;
-    fn dom_attr_value_will_change(obj: *mut dom_object, attrp: xmlAttrPtr);
-    fn php_dom_create_nullable_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
-    fn dom_clone_node(
-        ns_mapper: *mut php_dom_libxml_ns_mapper,
-        node: xmlNodePtr,
-        doc: xmlDocPtr,
-        recursive: bool,
-    ) -> xmlNodePtr;
-    fn dom_relink_ns_decls(links: *mut HashTable, root: xmlNodePtr);
-    fn dom_unlink_ns_decls(links: *mut HashTable);
-    fn dom_remove_all_children(nodep: xmlNodePtr);
-    fn php_dom_fragment_insertion_hierarchy_check_replace(
-        parent: xmlNodePtr,
-        node: xmlNodePtr,
-        child: xmlNodePtr,
-    ) -> bool;
-    fn php_dom_node_append(
-        document: *mut php_libxml_ref_obj,
-        node: xmlNodePtr,
-        parent: xmlNodePtr,
-    );
-    fn php_dom_pre_insert(
-        document: *mut php_libxml_ref_obj,
-        node: xmlNodePtr,
-        parent: xmlNodePtr,
-        insertion_point: xmlNodePtr,
-    ) -> bool;
-    fn php_dom_pre_insert_is_parent_invalid(parent: xmlNodePtr) -> bool;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
     fn xmlOutputBufferCreateFilename(
@@ -308,21 +294,11 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn php_libxml_node_free_resource(node: xmlNodePtr);
     static mut dom_node_class_entry: *mut zend_class_entry;
-    fn php_dom_object_get_data(obj: xmlNodePtr) -> *mut dom_object;
     fn php_dom_create_object(
         obj: xmlNodePtr,
         return_value: *mut zval,
         domobj: *mut dom_object,
     ) -> bool;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_libxml_private_data_header(
-        private_data: *mut php_dom_private_data,
-    ) -> *mut php_libxml_private_data_header;
-    fn php_dom_ns_mapper_from_private(
-        private_data: *mut php_dom_private_data,
-    ) -> *mut php_dom_libxml_ns_mapper;
-    fn php_dom_private_data_create() -> *mut php_dom_private_data;
-    fn php_dom_private_data_destroy(data: *mut php_dom_private_data);
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
@@ -330,36 +306,7 @@ extern "C" {
         ...
     ) -> *mut zend_object;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
-    static mut dom_html_document_class_entry: *mut zend_class_entry;
-    static mut dom_xml_document_class_entry: *mut zend_class_entry;
-    static mut dom_nodelist_class_entry: *mut zend_class_entry;
-    static mut dom_modern_nodelist_class_entry: *mut zend_class_entry;
-    static mut dom_namednodemap_class_entry: *mut zend_class_entry;
-    static mut dom_modern_namednodemap_class_entry: *mut zend_class_entry;
-    static mut dom_namespace_node_class_entry: *mut zend_class_entry;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
-    fn php_dom_throw_error_with_message(
-        error_code: dom_exception_code,
-        error_message: *const ::core::ffi::c_char,
-        strict_error: bool,
-    );
-    fn php_dom_create_obj_map(
-        basenode: *mut dom_object,
-        intern: *mut dom_object,
-        ht: xmlHashTablePtr,
-        local: *mut zend_string,
-        ns: *mut zend_string,
-        handler: *const php_dom_obj_map_handler,
-    );
-    static php_dom_obj_map_attributes: php_dom_obj_map_handler;
-    static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
     static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_reconcile_attribute_namespace_after_insertion(attrp: xmlAttrPtr);
-    fn php_dom_ns_is_fast_ex(
-        ns: xmlNsPtr,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
-    fn php_dom_ns_is_html_and_document_is_html(nodep: *const xmlNode) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1014,7 +961,6 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_concatenated_name_helper(
     mut name_len: size_t,
     mut name: *const ::core::ffi::c_char,
@@ -1043,7 +989,6 @@ pub unsafe extern "C" fn dom_node_concatenated_name_helper(
     );
     return str;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_get_node_name_attribute_or_element(
     mut nodep: *const xmlNode,
     mut uppercase: bool,
@@ -1085,7 +1030,6 @@ pub unsafe extern "C" fn php_dom_is_node_connected(mut node: *const xmlNode) -> 
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_node_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1250,7 +1194,6 @@ pub unsafe extern "C" fn dom_node_node_name_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_node_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1308,7 +1251,6 @@ pub unsafe extern "C" fn dom_node_node_value_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_node_value_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -1373,7 +1315,6 @@ pub unsafe extern "C" fn dom_node_node_value_write(
     php_libxml_invalidate_node_list_cache((*obj).document);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_node_type_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1418,21 +1359,18 @@ unsafe fn dom_node_parent_get(
     php_dom_create_object(nodeparent, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_parent_node_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
     return dom_node_parent_get(obj, retval, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_parent_element_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
     return dom_node_parent_get(obj, retval, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1497,7 +1435,6 @@ pub unsafe extern "C" fn dom_node_first_child_read(
     php_dom_create_nullable_object(first, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_last_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1514,7 +1451,6 @@ pub unsafe extern "C" fn dom_node_last_child_read(
     php_dom_create_nullable_object(last, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_previous_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1528,7 +1464,6 @@ pub unsafe extern "C" fn dom_node_previous_sibling_read(
     php_dom_create_nullable_object(prevsib, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_next_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1542,7 +1477,6 @@ pub unsafe extern "C" fn dom_node_next_sibling_read(
     php_dom_create_nullable_object(nextsib, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_previous_element_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1562,7 +1496,6 @@ pub unsafe extern "C" fn dom_node_previous_element_sibling_read(
     php_dom_create_nullable_object(prevsib, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_next_element_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1582,7 +1515,6 @@ pub unsafe extern "C" fn dom_node_next_element_sibling_read(
     php_dom_create_nullable_object(nextsib, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_attributes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1612,7 +1544,6 @@ pub unsafe extern "C" fn dom_node_attributes_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_is_connected_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1631,7 +1562,6 @@ pub unsafe extern "C" fn dom_node_is_connected_read(
     }) as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_owner_document_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1656,7 +1586,6 @@ pub unsafe extern "C" fn dom_node_owner_document_read(
     php_dom_create_object(docp as xmlNodePtr, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_namespace_uri_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1692,7 +1621,6 @@ pub unsafe extern "C" fn dom_node_namespace_uri_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_prefix_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1732,7 +1660,6 @@ pub unsafe extern "C" fn dom_node_prefix_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_modern_node_prefix_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1759,7 +1686,6 @@ pub unsafe extern "C" fn dom_modern_node_prefix_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_prefix_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -1874,7 +1800,6 @@ pub unsafe extern "C" fn dom_node_prefix_write(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_local_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1906,7 +1831,6 @@ pub unsafe extern "C" fn dom_node_local_name_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_base_uri_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1936,7 +1860,6 @@ pub unsafe extern "C" fn dom_node_base_uri_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_modern_node_base_uri_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -2005,7 +1928,6 @@ unsafe fn dom_skip_text_content(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_text_content_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -2022,7 +1944,6 @@ pub unsafe extern "C" fn dom_node_text_content_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_text_content_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -2075,7 +1996,6 @@ unsafe fn dom_set_document_ref_obj_single(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_set_document_ref_pointers_attr(
     mut attr: xmlAttrPtr,
     mut document: *mut php_libxml_ref_obj,
@@ -2536,14 +2456,12 @@ unsafe fn dom_node_insert_before(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_insertBefore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_node_insert_before(execute_data, return_value, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_insertBefore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2806,14 +2724,12 @@ unsafe fn dom_node_replace_child(
     php_libxml_invalidate_node_list_cache((*intern).document);
     php_dom_create_object(oldchild, return_value, intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_replaceChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_node_replace_child(execute_data, return_value, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_replaceChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2946,14 +2862,12 @@ unsafe fn dom_node_remove_child(
     php_libxml_invalidate_node_list_cache((*intern).document);
     php_dom_create_object(child, return_value, intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_removeChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_node_remove_child(execute_data, return_value, dom_node_class_entry);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_removeChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3097,7 +3011,6 @@ unsafe fn dom_node_append_child_legacy(
     php_libxml_invalidate_node_list_cache((*intern).document);
     php_dom_create_object(new_child, return_value, intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_appendChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3207,7 +3120,6 @@ pub unsafe extern "C" fn zim_DOMNode_appendChild(
     child = (*((*childobj).ptr as *mut php_libxml_node_ptr)).node;
     dom_node_append_child_legacy(return_value, intern, childobj, nodep, child);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_appendChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3323,7 +3235,6 @@ pub unsafe extern "C" fn zim_Dom_Node_appendChild(
     php_dom_node_append((*intern).document, child, nodep);
     php_dom_create_object(child, return_value, intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_hasChildNodes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3354,7 +3265,6 @@ pub unsafe extern "C" fn zim_DOMNode_hasChildNodes(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_cloneNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3459,7 +3369,6 @@ pub unsafe extern "C" fn zim_DOMNode_cloneNode(
         php_dom_create_object(node as xmlNodePtr, return_value, intern);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_normalize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3490,7 +3399,6 @@ pub unsafe extern "C" fn zim_DOMNode_normalize(
         php_dom_normalize_legacy(nodep as xmlNodePtr);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_isSupported(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3514,7 +3422,6 @@ pub unsafe extern "C" fn zim_DOMNode_isSupported(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_hasAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3585,7 +3492,6 @@ unsafe fn dom_node_is_same_node(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_isSameNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3671,7 +3577,6 @@ pub unsafe extern "C" fn zim_DOMNode_isSameNode(
     }
     dom_node_is_same_node(execute_data, return_value, node);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_isSameNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4174,14 +4079,12 @@ unsafe fn dom_node_is_equal_node_common(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_isEqualNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_node_is_equal_node_common(execute_data, return_value, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_isEqualNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4323,21 +4226,18 @@ unsafe fn dom_node_lookup_prefix(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_lookupPrefix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_node_lookup_prefix(execute_data, return_value, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_lookupPrefix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_node_lookup_prefix(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_locate_a_namespace(
     mut node: *const xmlNode,
     mut prefix: *const zend_string,
@@ -4462,7 +4362,6 @@ pub unsafe extern "C" fn dom_locate_a_namespace(
         return dom_locate_a_namespace((*node).parent, prefix);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_isDefaultNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4579,7 +4478,6 @@ pub unsafe extern "C" fn zim_DOMNode_isDefaultNamespace(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_isDefaultNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4688,7 +4586,6 @@ pub unsafe extern "C" fn zim_Dom_Node_isDefaultNamespace(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5246,14 +5143,12 @@ unsafe fn dom_canonicalization(
         zend_hash_destroy(&raw mut links);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_C14N(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_canonicalization(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_C14NFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5309,21 +5204,18 @@ unsafe fn dom_node_get_node_path(
         xmlFree.expect("non-null function pointer")(value as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_getNodePath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_node_get_node_path(execute_data, return_value, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_getNodePath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_node_get_node_path(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_getLineNo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5367,7 +5259,6 @@ unsafe fn dom_node_contains(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_contains(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5492,7 +5383,6 @@ pub unsafe extern "C" fn zim_DOMNode_contains(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_contains(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5613,7 +5503,6 @@ pub unsafe extern "C" fn zim_Dom_Node_contains(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_getRootNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5975,14 +5864,12 @@ unsafe fn dom_node_compare_document_position(
         as zend_long | ordering;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode_compareDocumentPosition(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_node_compare_document_position(execute_data, return_value, dom_node_class_entry);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node_compareDocumentPosition(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5993,7 +5880,6 @@ pub unsafe extern "C" fn zim_Dom_Node_compareDocumentPosition(
         dom_modern_node_class_entry,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_Node___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6006,7 +5892,6 @@ pub unsafe extern "C" fn zim_Dom_Node___construct(
             as *mut ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6026,7 +5911,6 @@ pub unsafe extern "C" fn zim_DOMNode___sleep(
             as *mut ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNode___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

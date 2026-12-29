@@ -1,8 +1,27 @@
+use crate::ext_dom_domexception::php_dom_throw_error_with_message;
+use crate::ext_dom_php_dom::dom_modern_nodelist_class_entry;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
+    static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
+    fn lxb_selectors_match_node(
+        selectors: *mut lxb_selectors_t,
+        node: *const xmlNode,
+        list: *const lxb_css_selector_list_t,
+        cb: lxb_selectors_cb_f,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lxb_selectors_init(selectors: *mut lxb_selectors_t) -> lxb_status_t;
+    fn lxb_selectors_find(
+        selectors: *mut lxb_selectors_t,
+        root: *const xmlNode,
+        list: *const lxb_css_selector_list_t,
+        cb: lxb_selectors_cb_f,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lxb_selectors_destroy(selectors: *mut lxb_selectors_t);
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -33,13 +52,6 @@ extern "C" {
         return_value: *mut zval,
         domobj: *mut dom_object,
     ) -> bool;
-    static mut dom_modern_nodelist_class_entry: *mut zend_class_entry;
-    fn php_dom_throw_error_with_message(
-        error_code: dom_exception_code,
-        error_message: *const ::core::ffi::c_char,
-        strict_error: bool,
-    );
-    static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
     fn lxb_css_parser_init(
         parser: *mut lxb_css_parser_t,
         tkz: *mut lxb_css_syntax_tokenizer_t,
@@ -54,22 +66,6 @@ extern "C" {
         length: size_t,
     ) -> *mut lxb_css_selector_list_t;
     fn lxb_css_selector_list_destroy_memory(list: *mut lxb_css_selector_list_t);
-    fn lxb_selectors_init(selectors: *mut lxb_selectors_t) -> lxb_status_t;
-    fn lxb_selectors_destroy(selectors: *mut lxb_selectors_t);
-    fn lxb_selectors_find(
-        selectors: *mut lxb_selectors_t,
-        root: *const xmlNode,
-        list: *const lxb_css_selector_list_t,
-        cb: lxb_selectors_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_selectors_match_node(
-        selectors: *mut lxb_selectors_t,
-        node: *const xmlNode,
-        list: *const lxb_css_selector_list_t,
-        cb: lxb_selectors_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1076,7 +1072,6 @@ unsafe fn dom_query_closest(
     dom_selector_cleanup(&raw mut parser, &raw mut selectors, list);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_parent_node_query_selector(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
@@ -1102,7 +1097,6 @@ pub unsafe extern "C" fn dom_parent_node_query_selector(
         php_dom_create_object(result, return_value, intern);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_parent_node_query_selector_all(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
@@ -1148,7 +1142,6 @@ pub unsafe extern "C" fn dom_parent_node_query_selector_all(
         (*mapptr).handler = &raw const php_dom_obj_map_nodeset;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_element_matches(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
@@ -1176,7 +1169,6 @@ pub unsafe extern "C" fn dom_element_matches(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_element_closest(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,

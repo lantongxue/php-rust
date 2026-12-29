@@ -1,9 +1,57 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_library::redis_conf_double;
+use crate::ext_redis_library::redis_conf_zend_bool;
+use crate::ext_redis_library::redis_conf_long;
+use crate::ext_redis_library::redis_conf_string;
+use crate::ext_redis_library::redis_conf_zval;
+use crate::ext_redis_library::redis_conf_auth;
+use crate::ext_redis_redis_array_impl::ra_index_multi;
+use crate::ext_redis_redis_array_impl::ra_index_del;
+use crate::ext_redis_redis_array_impl::ra_index_keys;
+use crate::ext_redis_redis_array_impl::ra_index_key;
+use crate::ext_redis_redis_array_impl::ra_index_exec;
+use crate::ext_redis_redis_array_impl::ra_index_discard;
+use crate::ext_redis_redis_array_impl::ra_index_unwatch;
+use crate::ext_redis_redis_array_impl::ra_move_key;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn ra_rehash(
+        ra: *mut RedisArray,
+        z_cb: *mut zend_fcall_info,
+        z_cb_cache: *mut zend_fcall_info_cache,
+    );
+    fn ra_make_array(
+        hosts: *mut HashTable,
+        z_fun: *mut zval,
+        z_dist: *mut zval,
+        hosts_prev: *mut HashTable,
+        b_index: zend_bool,
+        b_pconnect: zend_bool,
+        retry_interval: ::core::ffi::c_long,
+        b_lazy_connect: zend_bool,
+        connect_timeout: ::core::ffi::c_double,
+        read_timeout: ::core::ffi::c_double,
+        consistent: zend_bool,
+        algorithm: *mut zend_string,
+        auth: *mut zend_string,
+        pass: *mut zend_string,
+    ) -> *mut RedisArray;
+    fn ra_load_array(name: *const ::core::ffi::c_char) -> *mut RedisArray;
+    fn ra_is_write_cmd(
+        ra: *mut RedisArray,
+        cmd: *const ::core::ffi::c_char,
+        cmd_len: ::core::ffi::c_int,
+    ) -> zend_bool;
+    fn ra_find_node_by_name(ra: *mut RedisArray, host: *mut zend_string) -> *mut zval;
+    fn ra_find_node(
+        ra: *mut RedisArray,
+        key: *const ::core::ffi::c_char,
+        key_len: ::core::ffi::c_int,
+        out_pos: *mut ::core::ffi::c_int,
+    ) -> *mut zval;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -215,100 +263,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn redis_conf_double(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        dval: *mut ::core::ffi::c_double,
-    );
-    fn redis_conf_zend_bool(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        bval: *mut zend_bool,
-    );
-    fn redis_conf_long(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        lval: *mut zend_long,
-    );
-    fn redis_conf_string(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: size_t,
-        sval: *mut *mut zend_string,
-    );
-    fn redis_conf_zval(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: size_t,
-        zret: *mut zval,
-        copy: ::core::ffi::c_int,
-        dtor: ::core::ffi::c_int,
-    );
-    fn redis_conf_auth(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: size_t,
-        user: *mut *mut zend_string,
-        pass: *mut *mut zend_string,
-    );
-    fn ra_load_array(name: *const ::core::ffi::c_char) -> *mut RedisArray;
-    fn ra_make_array(
-        hosts: *mut HashTable,
-        z_fun: *mut zval,
-        z_dist: *mut zval,
-        hosts_prev: *mut HashTable,
-        b_index: zend_bool,
-        b_pconnect: zend_bool,
-        retry_interval: ::core::ffi::c_long,
-        b_lazy_connect: zend_bool,
-        connect_timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        consistent: zend_bool,
-        algorithm: *mut zend_string,
-        auth: *mut zend_string,
-        pass: *mut zend_string,
-    ) -> *mut RedisArray;
-    fn ra_find_node_by_name(ra: *mut RedisArray, host: *mut zend_string) -> *mut zval;
-    fn ra_find_node(
-        ra: *mut RedisArray,
-        key: *const ::core::ffi::c_char,
-        key_len: ::core::ffi::c_int,
-        out_pos: *mut ::core::ffi::c_int,
-    ) -> *mut zval;
-    fn ra_move_key(
-        key: *const ::core::ffi::c_char,
-        key_len: ::core::ffi::c_int,
-        z_from: *mut zval,
-        z_to: *mut zval,
-    );
-    fn ra_index_multi(z_redis: *mut zval, multi_value: ::core::ffi::c_long);
-    fn ra_index_key(
-        key: *const ::core::ffi::c_char,
-        key_len: ::core::ffi::c_int,
-        z_redis: *mut zval,
-    );
-    fn ra_index_keys(z_pairs: *mut zval, z_redis: *mut zval);
-    fn ra_index_del(z_keys: *mut zval, z_redis: *mut zval);
-    fn ra_index_exec(
-        z_redis: *mut zval,
-        return_value: *mut zval,
-        keep_all: ::core::ffi::c_int,
-    );
-    fn ra_index_discard(z_redis: *mut zval, return_value: *mut zval);
-    fn ra_index_unwatch(z_redis: *mut zval, return_value: *mut zval);
-    fn ra_is_write_cmd(
-        ra: *mut RedisArray,
-        cmd: *const ::core::ffi::c_char,
-        cmd_len: ::core::ffi::c_int,
-    ) -> zend_bool;
-    fn ra_rehash(
-        ra: *mut RedisArray,
-        z_cb: *mut zend_fcall_info,
-        z_cb_cache: *mut zend_fcall_info_cache,
-    );
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -867,7 +821,6 @@ pub unsafe extern "C" fn create_redis_array_object(
     (*obj).std.handlers = &raw mut redis_array_object_handlers;
     return &raw mut (*obj).std;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_redis_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

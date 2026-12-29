@@ -108,7 +108,6 @@ static redis_backoff_algorithms: php_zend_helpers::SyncStatic<[redis_backoff_alg
         ),
     ]
 });
-#[no_mangle]
 pub unsafe extern "C" fn redis_initialize_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_interval: ::core::ffi::c_ulong,
@@ -118,11 +117,9 @@ pub unsafe extern "C" fn redis_initialize_backoff(
     (*self_0).cap = retry_interval as zend_ulong;
     (*self_0).previous_backoff = 0 as zend_ulong;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_backoff_reset(mut self_0: *mut RedisBackoff) {
     (*self_0).previous_backoff = 0 as zend_ulong;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_backoff_compute(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,

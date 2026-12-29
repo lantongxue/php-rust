@@ -1,6 +1,16 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_backoff::redis_initialize_backoff;
+use crate::ext_redis_backoff::redis_backoff_reset;
+use crate::ext_redis_backoff::redis_backoff_compute;
+use crate::ext_redis_liblzf_lzf_c::lzf_compress;
+use crate::ext_redis_liblzf_lzf_d::lzf_decompress;
+use crate::ext_redis_redis::le_redis_pconnect;
+use crate::ext_redis_redis::redis_globals;
+use crate::ext_redis_redis_cmd::resp_str_cat_str;
+use crate::ext_redis_redis_cmd::resp_str_cat_cmd;
+use crate::ext_redis_redis_cmd::resp_str_cat_zstr;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -12,6 +22,15 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    static mut redis_exception_ce: *mut zend_class_entry;
+    fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
+    fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
+    fn redis_cmd_create(
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kwlen: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
     fn strtod(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -430,35 +449,11 @@ extern "C" {
     fn php_var_unserialize_destroy(d: php_unserialize_data_t);
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn redis_initialize_backoff(
-        self_0: *mut RedisBackoff,
-        retry_interval: ::core::ffi::c_ulong,
-    );
-    fn redis_backoff_reset(self_0: *mut RedisBackoff);
-    fn redis_backoff_compute(
-        self_0: *mut RedisBackoff,
-        retry_index: ::core::ffi::c_uint,
-    ) -> zend_ulong;
-    static mut redis_exception_ce: *mut zend_class_entry;
-    static mut le_redis_pconnect: ::core::ffi::c_int;
-    static mut redis_globals: zend_redis_globals;
     fn poll(
         __fds: *mut pollfd,
         __nfds: nfds_t,
         __timeout: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn lzf_compress(
-        in_data: *const ::core::ffi::c_void,
-        in_len: ::core::ffi::c_uint,
-        out_data: *mut ::core::ffi::c_void,
-        out_len: ::core::ffi::c_uint,
-    ) -> ::core::ffi::c_uint;
-    fn lzf_decompress(
-        in_data: *const ::core::ffi::c_void,
-        in_len: ::core::ffi::c_uint,
-        out_data: *mut ::core::ffi::c_void,
-        out_len: ::core::ffi::c_uint,
-    ) -> ::core::ffi::c_uint;
     fn LZ4_compress_default(
         src: *const ::core::ffi::c_char,
         dst: *mut ::core::ffi::c_char,
@@ -510,27 +505,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    fn redis_cmd_create(
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kwlen: size_t,
-    ) -> *mut RedisCmd;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
-    fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
-    fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
-    fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
-    fn resp_str_cat_str(
-        s: *mut smart_str,
-        str: *const ::core::ffi::c_char,
-        len: zend_ulong,
-    );
-    fn resp_str_cat_cmd(
-        s: *mut smart_str,
-        argc: zend_ulong,
-        kw: *const ::core::ffi::c_char,
-        len: size_t,
-    );
-    fn resp_str_cat_zstr(s: *mut smart_str, str: *mut zend_string);
     fn php_json_encode(
         buf: *mut smart_str,
         val: *mut zval,
@@ -1281,7 +1256,6 @@ pub const SCORE_DECODE_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const REDIS_CALLBACKS_INIT_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const REDIS_CALLBACKS_MAX_DOUBLE: ::core::ffi::c_int = 32768 as ::core::ffi::c_int;
 pub const REDIS_CALLBACKS_ADD_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut redis_empty_ctx: RedisCmdCtx = RedisCmdCtx {
     c2rust_unnamed: C2RustUnnamed_15 {
         ptr: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
@@ -3231,7 +3205,6 @@ unsafe fn redis_count_char(
     }
     return n;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_parse_info_response(
     mut response: *mut ::core::ffi::c_char,
     mut z_ret: *mut zval,
@@ -3499,7 +3472,6 @@ pub unsafe extern "C" fn redis_client_list_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_parse_client_list_response(
     mut response: *mut ::core::ffi::c_char,
     mut z_ret: *mut zval,
@@ -7420,7 +7392,6 @@ pub unsafe extern "C" fn redis_vlinks_reply(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_deserialize_vgetattr_reply(
     mut zret: *mut zval,
     mut str: *const ::core::ffi::c_char,
@@ -12526,7 +12497,6 @@ unsafe fn redisTrySetAuthArg(
     *dst = zval_get_string(zsrc as *mut zval);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_extract_auth_info(
     mut ztest: *mut zval,
     mut user: *mut *mut zend_string,
@@ -12608,7 +12578,6 @@ pub unsafe extern "C" fn redis_extract_auth_info(
     *user = ::core::ptr::null_mut::<zend_string>();
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_with_metadata(
     mut zdst: *mut zval,
     mut zsrc: *mut zval,
@@ -12653,7 +12622,6 @@ pub unsafe extern "C" fn redis_with_metadata(
     );
     add_next_index_zval(zdst, &raw mut z_sub);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_hash_str_find_type(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
@@ -12666,7 +12634,6 @@ pub unsafe extern "C" fn redis_hash_str_find_type(
     }
     return zv;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_conf_double(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
@@ -12679,7 +12646,6 @@ pub unsafe extern "C" fn redis_conf_double(
     }
     *dval = zval_get_double(zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_conf_bool(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
@@ -12723,7 +12689,6 @@ pub unsafe extern "C" fn redis_conf_bool(
             ) == 0) as ::core::ffi::c_int;
     zend_string_release(zstr as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_conf_zend_bool(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
@@ -12736,7 +12701,6 @@ pub unsafe extern "C" fn redis_conf_zend_bool(
     }
     *bval = zend_is_true(zv) as zend_bool;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_conf_long(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
@@ -12749,7 +12713,6 @@ pub unsafe extern "C" fn redis_conf_long(
     }
     *lval = zval_get_long(zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_conf_int(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
@@ -12762,7 +12725,6 @@ pub unsafe extern "C" fn redis_conf_int(
     }
     *ival = zval_get_long(zv) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_conf_string(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
@@ -12775,7 +12737,6 @@ pub unsafe extern "C" fn redis_conf_string(
     }
     *sval = zval_get_string(zv as *mut zval);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_conf_zval(
     mut ht: *mut HashTable,
     mut key: *const ::core::ffi::c_char,
@@ -12825,7 +12786,6 @@ pub unsafe extern "C" fn redis_conf_zval(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_conf_auth(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
@@ -12839,7 +12799,6 @@ pub unsafe extern "C" fn redis_conf_auth(
     }
     redis_extract_auth_info(zv, user, pass);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redisSetScanCursor(mut zv: *mut zval, mut cursor: uint64_t) {
     let mut tmp: [::core::ffi::c_char; 21] = [0; 21];
     let mut len: size_t = 0;
@@ -12867,7 +12826,6 @@ pub unsafe extern "C" fn redisSetScanCursor(mut zv: *mut zval, mut cursor: uint6
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn redisGetScanCursor(
     mut zv: *mut zval,
     mut was_zero: *mut zend_bool,

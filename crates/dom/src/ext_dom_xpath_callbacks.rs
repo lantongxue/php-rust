@@ -1,3 +1,5 @@
+use crate::ext_dom_php_dom::dom_object_get_node;
+use crate::ext_dom_php_dom::php_dom_create_fake_namespace_decl;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -174,12 +176,6 @@ extern "C" {
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_objects_store_del(object: *mut zend_object);
-    fn php_dom_create_fake_namespace_decl(
-        nodep: xmlNodePtr,
-        original: xmlNsPtr,
-        return_value: *mut zval,
-        parent_intern: *mut dom_object,
-    ) -> xmlNodePtr;
     fn xmlValidateNCName(
         value: *const xmlChar,
         space: ::core::ffi::c_int,
@@ -201,7 +197,6 @@ extern "C" {
         return_value: *mut zval,
         domobj: *mut dom_object,
     ) -> bool;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;

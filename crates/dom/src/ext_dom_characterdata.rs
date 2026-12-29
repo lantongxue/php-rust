@@ -1,3 +1,7 @@
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_php_dom::dom_get_strict_error;
+use crate::ext_dom_php_dom::dom_object_get_node;
+use crate::ext_dom_php_dom::php_dom_get_content_into_zval;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -54,12 +58,6 @@ extern "C" {
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
-    fn dom_get_strict_error(document: *mut php_libxml_ref_obj) -> bool;
-    fn php_dom_get_content_into_zval(
-        nodep: *const xmlNode,
-        target: *mut zval,
-        default_is_null: bool,
-    );
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlUTF8Strndup(utf: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;
     fn xmlUTF8Strsub(
@@ -81,8 +79,6 @@ extern "C" {
     );
     fn xmlNodeAddContent(cur: xmlNodePtr, content: *const xmlChar);
     static mut xmlFree: xmlFreeFunc;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -379,7 +375,6 @@ unsafe fn dom_convert_number_unsigned(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_characterdata_data_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -392,7 +387,6 @@ pub unsafe extern "C" fn dom_characterdata_data_read(
     php_dom_get_content_into_zval(nodep as *const xmlNode, retval, false_0 != 0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_characterdata_data_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -410,7 +404,6 @@ pub unsafe extern "C" fn dom_characterdata_data_write(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_characterdata_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -429,7 +422,6 @@ pub unsafe extern "C" fn dom_characterdata_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMCharacterData_substringData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -545,7 +537,6 @@ unsafe fn dom_character_data_append_data(
         arg_len as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMCharacterData_appendData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -553,7 +544,6 @@ pub unsafe extern "C" fn zim_DOMCharacterData_appendData(
     dom_character_data_append_data(execute_data, return_value);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_CharacterData_appendData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -631,14 +621,12 @@ unsafe fn dom_character_data_insert_data(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMCharacterData_insertData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_character_data_insert_data(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_CharacterData_insertData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -721,14 +709,12 @@ unsafe fn dom_character_data_delete_data(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMCharacterData_deleteData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_character_data_delete_data(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_CharacterData_deleteData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -823,14 +809,12 @@ unsafe fn dom_character_data_replace_data(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMCharacterData_replaceData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_character_data_replace_data(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_CharacterData_replaceData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

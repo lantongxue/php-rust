@@ -1,6 +1,27 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_cluster_library::cluster_free_reply;
+use crate::ext_redis_cluster_library::cluster_dist_create;
+use crate::ext_redis_cluster_library::cluster_dist_free;
+use crate::ext_redis_cluster_library::cluster_hash_key;
+use crate::ext_redis_cluster_library::cluster_hash_key_zstr;
+use crate::ext_redis_cluster_library::free_seed_array;
+use crate::ext_redis_cluster_library::cluster_validate_args;
+use crate::ext_redis_cluster_library::cluster_hash_seeds;
+use crate::ext_redis_cluster_library::cluster_cache_load;
+use crate::ext_redis_cluster_library::cluster_cache_store;
+use crate::ext_redis_library::redis_empty_ctx;
+use crate::ext_redis_library::redis_extract_auth_info;
+use crate::ext_redis_library::redis_hash_str_find_type;
+use crate::ext_redis_library::redis_conf_double;
+use crate::ext_redis_library::redis_conf_bool;
+use crate::ext_redis_library::redis_conf_auth;
+use crate::ext_redis_library::redisSetScanCursor;
+use crate::ext_redis_library::redisGetScanCursor;
+use crate::ext_redis_redis::redis_bless_scan_init;
+use crate::ext_redis_redis_commands::redis_bless_op;
+use crate::ext_redis_redis_commands::redis_bless_parse;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -10,6 +31,1100 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn redis_unserialize_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *const RedisSock,
+        ex: *mut zend_class_entry,
+    );
+    fn cluster_send_command(
+        c: *mut redisCluster,
+        slot: ::core::ffi::c_short,
+        cmd: *const ::core::ffi::c_char,
+        cmd_len: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_short;
+    fn cluster_find_slot(
+        c: *const redisCluster,
+        host: *const ::core::ffi::c_char,
+        port: ::core::ffi::c_ushort,
+    ) -> ::core::ffi::c_short;
+    fn cluster_disconnect(c: *mut redisCluster, force: ::core::ffi::c_int);
+    fn redis_zrangebylex_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_zrange_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_zrandmember_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_zinterunionstore_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_zinterunion_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_zincrby_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_zdiffstore_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_zdiff_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_zadd_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xtrim_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xreadgroup_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xread_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xrange_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_xpending_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xinfo_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xgroup_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xdelex_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xclaim_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xautoclaim_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xadd_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xackdel_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_xack_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_vsim_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_vsetattr_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_vrange_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_vlinks_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_vgetattr_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_vemb_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_varkey_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_vadd_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_sunioncard_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_subscribe_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_sort_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_smove_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_setbit_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_set_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_sdiffcard_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_restore_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_randmember_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_pop_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_pfmerge_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_pfcount_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_pfadd_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_object_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_msetex_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_mpop_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_lrem_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_lpos_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_lmovem_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_lmove_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_linsert_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_lcs_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_kv_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_varval_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_val_arr_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_str_str_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_str_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_str_arr_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_long_val_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_long_str_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_long_long_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_long_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_key_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_dbl_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_key_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_intercard_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_increx_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_incr_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_httl_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_hstrlen_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hsetnx_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hsetex_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hset_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hrandfield_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hmset_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hmget_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hincrbyfloat_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hincrby_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_himport_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hgetex_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hgetdel_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_hexpire_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_hdel_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_getex_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_geosearchstore_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_geosearch_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_georadiusbymember_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_georadius_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_geodist_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_geoadd_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_gen_zlex_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_gcra_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_fcall_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_expiremember_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_expire_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_eval_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_delex_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_decr_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_copy_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_command_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_cluster_bless_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_brpoplpush_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_blocking_pop_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_blmovem_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_bitrangeintarray_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_bitpos_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_bitop_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn redis_bitcount_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+    ) -> *mut RedisCmd;
+    fn cluster_zrange_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_zrandmember_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_zdiff_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_zadd_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_xread_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_xrange_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_xinfo_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_xclaim_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_vlinks_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_vinfo_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_vgetattr_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_vemb_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_variant_resp_strings(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_type_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_sub_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_set_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_randmember_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_pop_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_object_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_msetnx_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_mset_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_mpop_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_mbulk_zipstr_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_mbulk_zipdbl_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_mbulk_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_mbulk_raw_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_mbulk_mget_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_mbulk_dbl_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_mbulk_assoc_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_lpos_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_long_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_increx_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_hrandfield_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_himport_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_geosearch_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_del_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_dbl_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_client_list_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_bulk_withmeta_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_bulk_raw_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_bool_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_acl_log_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_acl_getuser_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_1_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn redis_unsubscribe_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_unpack_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *const RedisSock,
+    );
+    fn redis_uncompress_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *const RedisSock,
+        ex: *mut zend_class_entry,
+    );
+    fn redis_sock_set_context_zval(
+        redis_sock: *mut RedisSock,
+        zv: *const zval,
+    ) -> ::core::ffi::c_int;
+    fn redis_setoption_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        c: *mut redisCluster,
+    );
+    fn redis_serialize_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *const RedisSock,
+    );
+    fn redis_prefix_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *const RedisSock,
+    );
+    fn redis_pack_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *const RedisSock,
+    );
+    fn redis_pack(
+        redis_sock: *const RedisSock,
+        z: *mut zval,
+        val: *mut *mut ::core::ffi::c_char,
+        val_len: *mut size_t,
+    ) -> ::core::ffi::c_int;
+    fn redis_key_prefix_zstr(
+        redis_sock: *const RedisSock,
+        key: *mut zend_string,
+    ) -> *mut zend_string;
+    fn redis_key_prefix(
+        redis_sock: *const RedisSock,
+        key: *mut *mut ::core::ffi::c_char,
+        key_len: *mut size_t,
+    ) -> ::core::ffi::c_int;
+    fn redis_getoption_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *const RedisSock,
+        c: *const redisCluster,
+    );
+    fn redis_free_socket(redis_sock: *mut RedisSock);
+    fn redis_fmt_scan_cmd(
+        redis_sock: *mut RedisSock,
+        type_0: REDIS_SCAN_TYPE,
+        key: *const ::core::ffi::c_char,
+        key_len: ::core::ffi::c_int,
+        it: uint64_t,
+        pat: *const ::core::ffi::c_char,
+        pat_len: ::core::ffi::c_int,
+        count: ::core::ffi::c_long,
+    ) -> *mut RedisCmd;
+    fn redis_digest_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *const RedisSock,
+        exception_ce: *mut zend_class_entry,
+    );
+    fn redis_compress_handler(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *const RedisSock,
+    );
+    fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
+    fn redis_cmd_reset(
+        cmd: *mut RedisCmd,
+        kw: *const ::core::ffi::c_char,
+        kwlen: size_t,
+    );
+    fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
+    fn redis_cmd_create(
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kwlen: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_cmd_cat_zval_zstr(cmd: *mut RedisCmd, zv: *mut zval);
+    fn redis_cmd_cat_zstr(cmd: *mut RedisCmd, str: *mut zend_string);
+    fn redis_cmd_cat_str(
+        cmd: *mut RedisCmd,
+        str: *const ::core::ffi::c_char,
+        len: size_t,
+    );
+    fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
+    fn redis_cmd_cat_key_zstr(cmd: *mut RedisCmd, key: *mut zend_string) -> zend_bool;
+    fn redis_build_script_cmd(
+        argc: ::core::ffi::c_int,
+        z_args: *mut zval,
+    ) -> *mut RedisCmd;
+    fn redis_build_raw_cmd(
+        z_args: *const zval,
+        argc: ::core::ffi::c_int,
+    ) -> *mut RedisCmd;
+    fn cluster_variant_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_variant_raw_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_unsub_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_send_slot(
+        c: *mut redisCluster,
+        slot: ::core::ffi::c_short,
+        cmd: *const ::core::ffi::c_char,
+        cmd_len: ::core::ffi::c_int,
+        rtype: REDIS_REPLY_TYPE,
+    ) -> ::core::ffi::c_int;
+    fn cluster_send_exec(
+        c: *mut redisCluster,
+        slot: ::core::ffi::c_short,
+    ) -> ::core::ffi::c_int;
+    fn cluster_scan_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        type_0: REDIS_SCAN_TYPE,
+        cursor: *mut uint64_t,
+    ) -> ::core::ffi::c_int;
+    fn cluster_reconnect(c: *mut redisCluster) -> ::core::ffi::c_int;
+    fn cluster_read_resp(
+        c: *const redisCluster,
+        status_strings: ::core::ffi::c_int,
+    ) -> *mut clusterReply;
+    fn cluster_multi_mbulk_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_multi_free(mc: *mut clusterMultiCmd);
+    fn cluster_multi_fini(mc: *mut clusterMultiCmd);
+    fn cluster_multi_add(
+        mc: *mut clusterMultiCmd,
+        data: *const ::core::ffi::c_char,
+        data_len: ::core::ffi::c_int,
+    );
+    fn cluster_map_keyspace(c: *mut redisCluster) -> ::core::ffi::c_int;
+    fn cluster_init_seeds(
+        c: *mut redisCluster,
+        seeds: *const *mut zend_string,
+        nseeds: uint32_t,
+    );
+    fn cluster_init_cache(c: *mut redisCluster, rcc: *const redisCachedCluster);
+    fn cluster_info_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_free_node(node: *mut redisClusterNode);
+    fn cluster_free(c: *mut redisCluster, free_ctx: ::core::ffi::c_int);
+    fn cluster_dist_add_key(
+        c: *const redisCluster,
+        ht: *mut HashTable,
+        key: *mut zend_string,
+    ) -> ::core::ffi::c_int;
+    fn cluster_bulk_resp(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        c: *mut redisCluster,
+        ctx: RedisCmdCtx,
+    );
+    fn cluster_abort_exec(c: *mut redisCluster) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -210,1173 +1325,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static redis_empty_ctx: RedisCmdCtx;
-    fn redis_cmd_create(
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kwlen: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_cmd_reset(
-        cmd: *mut RedisCmd,
-        kw: *const ::core::ffi::c_char,
-        kwlen: size_t,
-    );
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
-    fn redis_cmd_cat_zstr(cmd: *mut RedisCmd, str: *mut zend_string);
-    fn redis_cmd_cat_str(
-        cmd: *mut RedisCmd,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    );
-    fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
-    fn redis_cmd_cat_key_zstr(cmd: *mut RedisCmd, key: *mut zend_string) -> zend_bool;
-    fn redis_cmd_cat_zval_zstr(cmd: *mut RedisCmd, zv: *mut zval);
-    fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
-    fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
-    fn cluster_read_resp(
-        c: *const redisCluster,
-        status_strings: ::core::ffi::c_int,
-    ) -> *mut clusterReply;
-    fn cluster_free_reply(reply: *mut clusterReply, free_data: ::core::ffi::c_int);
-    fn cluster_dist_create() -> *mut HashTable;
-    fn cluster_dist_free(ht: *mut HashTable);
-    fn cluster_dist_add_key(
-        c: *const redisCluster,
-        ht: *mut HashTable,
-        key: *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn cluster_multi_free(mc: *mut clusterMultiCmd);
-    fn cluster_multi_add(
-        mc: *mut clusterMultiCmd,
-        data: *const ::core::ffi::c_char,
-        data_len: ::core::ffi::c_int,
-    );
-    fn cluster_multi_fini(mc: *mut clusterMultiCmd);
-    fn cluster_hash_key(
-        key: *const ::core::ffi::c_char,
-        len: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ushort;
-    fn cluster_hash_key_zstr(key: *const zend_string) -> ::core::ffi::c_ushort;
-    fn cluster_validate_args(
-        timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        seeds: *mut HashTable,
-        nseeds: *mut uint32_t,
-        errstr: *mut *const ::core::ffi::c_char,
-    ) -> *mut *mut zend_string;
-    fn free_seed_array(seeds: *mut *mut zend_string, nseeds: uint32_t);
-    fn cluster_hash_seeds(
-        seeds: *mut *mut zend_string,
-        nseeds: uint32_t,
-    ) -> *mut zend_string;
-    fn cluster_send_command(
-        c: *mut redisCluster,
-        slot: ::core::ffi::c_short,
-        cmd: *const ::core::ffi::c_char,
-        cmd_len: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_short;
-    fn cluster_disconnect(c: *mut redisCluster, force: ::core::ffi::c_int);
-    fn cluster_reconnect(c: *mut redisCluster) -> ::core::ffi::c_int;
-    fn cluster_send_exec(
-        c: *mut redisCluster,
-        slot: ::core::ffi::c_short,
-    ) -> ::core::ffi::c_int;
-    fn cluster_abort_exec(c: *mut redisCluster) -> ::core::ffi::c_int;
-    fn cluster_find_slot(
-        c: *const redisCluster,
-        host: *const ::core::ffi::c_char,
-        port: ::core::ffi::c_ushort,
-    ) -> ::core::ffi::c_short;
-    fn cluster_send_slot(
-        c: *mut redisCluster,
-        slot: ::core::ffi::c_short,
-        cmd: *const ::core::ffi::c_char,
-        cmd_len: ::core::ffi::c_int,
-        rtype: REDIS_REPLY_TYPE,
-    ) -> ::core::ffi::c_int;
-    fn cluster_free(c: *mut redisCluster, free_ctx: ::core::ffi::c_int);
-    fn cluster_init_seeds(
-        c: *mut redisCluster,
-        seeds: *const *mut zend_string,
-        nseeds: uint32_t,
-    );
-    fn cluster_map_keyspace(c: *mut redisCluster) -> ::core::ffi::c_int;
-    fn cluster_free_node(node: *mut redisClusterNode);
-    fn cluster_init_cache(c: *mut redisCluster, rcc: *const redisCachedCluster);
-    fn cluster_cache_store(hash: *mut zend_string, nodes: *mut HashTable);
-    fn cluster_cache_load(hash: *mut zend_string) -> *mut redisCachedCluster;
-    fn cluster_bool_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_pop_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_object_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_himport_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_lpos_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_hrandfield_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_zdiff_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_zadd_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_increx_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_zrandmember_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_randmember_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_set_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_geosearch_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_bulk_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_bulk_withmeta_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_bulk_raw_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_dbl_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_1_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_long_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_type_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_sub_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_unsub_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_vemb_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_vinfo_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_vlinks_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_vgetattr_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_zrange_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_variant_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_variant_raw_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_variant_resp_strings(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_mbulk_raw_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_mbulk_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_mbulk_zipstr_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_mbulk_zipdbl_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_mbulk_dbl_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_mbulk_assoc_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_multi_mbulk_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_del_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_mbulk_mget_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_mset_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_msetnx_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_scan_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        type_0: REDIS_SCAN_TYPE,
-        cursor: *mut uint64_t,
-    ) -> ::core::ffi::c_int;
-    fn cluster_info_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_client_list_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_xread_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_xrange_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_xclaim_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_xinfo_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_mpop_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_acl_getuser_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn cluster_acl_log_resp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        c: *mut redisCluster,
-        ctx: RedisCmdCtx,
-    );
-    fn redis_extract_auth_info(
-        ztest: *mut zval,
-        user: *mut *mut zend_string,
-        pass: *mut *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn redisSetScanCursor(zv: *mut zval, cursor: uint64_t);
-    fn redisGetScanCursor(zv: *mut zval, was_zero: *mut zend_bool) -> uint64_t;
-    fn redis_free_socket(redis_sock: *mut RedisSock);
-    fn redis_sock_set_context_zval(
-        redis_sock: *mut RedisSock,
-        zv: *const zval,
-    ) -> ::core::ffi::c_int;
-    fn redis_key_prefix(
-        redis_sock: *const RedisSock,
-        key: *mut *mut ::core::ffi::c_char,
-        key_len: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_key_prefix_zstr(
-        redis_sock: *const RedisSock,
-        key: *mut zend_string,
-    ) -> *mut zend_string;
-    fn redis_pack(
-        redis_sock: *const RedisSock,
-        z: *mut zval,
-        val: *mut *mut ::core::ffi::c_char,
-        val_len: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_hash_str_find_type(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        type_0: ::core::ffi::c_int,
-    ) -> *mut zval;
-    fn redis_conf_double(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        dval: *mut ::core::ffi::c_double,
-    );
-    fn redis_conf_bool(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        bval: *mut ::core::ffi::c_int,
-    );
-    fn redis_conf_auth(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: size_t,
-        user: *mut *mut zend_string,
-        pass: *mut *mut zend_string,
-    );
-    fn redis_build_raw_cmd(
-        z_args: *const zval,
-        argc: ::core::ffi::c_int,
-    ) -> *mut RedisCmd;
-    fn redis_build_script_cmd(
-        argc: ::core::ffi::c_int,
-        z_args: *mut zval,
-    ) -> *mut RedisCmd;
-    fn redis_bless_op(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    ) -> *mut zend_string;
-    fn redis_bless_parse(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        cluster: zend_bool,
-        args: *mut redisBlessArgs,
-    ) -> ::core::ffi::c_int;
-    fn redis_bless_scan_init(
-        dst: *mut zval,
-        client: *mut zval,
-        cluster: zend_bool,
-        args: *const redisBlessArgs,
-        node: *mut zval,
-    );
-    fn redis_key_long_val_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_long_str_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_kv_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_str_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_key_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_long_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_long_long_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_str_str_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_dbl_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_varval_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_val_arr_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_key_str_arr_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_pop_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_blocking_pop_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_zrange_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_zrandmember_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_zdiff_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_zinterunion_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_zdiffstore_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_zinterunionstore_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_intercard_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_lcs_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_mpop_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_restore_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_subscribe_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_unsubscribe_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_zrangebylex_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_gen_zlex_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_eval_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_fcall_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_xrange_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_vrange_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_georadius_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_georadiusbymember_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_geosearch_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_geosearchstore_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_set_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_getex_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_brpoplpush_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_incr_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_increx_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_decr_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_delex_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hincrby_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hincrbyfloat_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hmget_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hgetex_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hsetex_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hgetdel_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_himport_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hmset_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hstrlen_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_bitop_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_bitcount_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_bitpos_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_bitrangeintarray_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_cluster_bless_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_pfcount_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_pfadd_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_pfmerge_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_setbit_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_linsert_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_lrem_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_lpos_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_smove_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_sunioncard_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_sdiffcard_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hrandfield_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hset_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hsetnx_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_zincrby_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_hdel_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_zadd_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_object_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_command_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_copy_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_fmt_scan_cmd(
-        redis_sock: *mut RedisSock,
-        type_0: REDIS_SCAN_TYPE,
-        key: *const ::core::ffi::c_char,
-        key_len: ::core::ffi::c_int,
-        it: uint64_t,
-        pat: *const ::core::ffi::c_char,
-        pat_len: ::core::ffi::c_int,
-        count: ::core::ffi::c_long,
-    ) -> *mut RedisCmd;
-    fn redis_geoadd_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_geodist_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_vadd_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_vsim_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_vemb_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_vgetattr_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_vsetattr_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_gcra_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_vlinks_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xadd_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xdelex_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xackdel_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xautoclaim_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xclaim_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xpending_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xack_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xgroup_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xinfo_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xread_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xreadgroup_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_xtrim_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_expiremember_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_randmember_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_hexpire_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_httl_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_lmove_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_lmovem_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_blmovem_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_expire_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_varkey_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_msetex_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-    ) -> *mut RedisCmd;
-    fn redis_sort_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_getoption_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-        c: *const redisCluster,
-    );
-    fn redis_setoption_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        c: *mut redisCluster,
-    );
-    fn redis_prefix_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
-    fn redis_serialize_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
-    fn redis_unserialize_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-        ex: *mut zend_class_entry,
-    );
-    fn redis_compress_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
-    fn redis_uncompress_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-        ex: *mut zend_class_entry,
-    );
-    fn redis_pack_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
-    fn redis_unpack_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
-    fn redis_digest_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-        exception_ce: *mut zend_class_entry,
-    );
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
@@ -2455,7 +2404,6 @@ unsafe fn redis_cluster_init_object_handlers() {
     );
     RedisCluster_handlers.clone_obj = None;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_redis_cluster(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

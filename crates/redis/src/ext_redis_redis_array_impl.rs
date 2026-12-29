@@ -1,12 +1,37 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_library::redis_hash_str_find_type;
+use crate::ext_redis_library::redis_conf_double;
+use crate::ext_redis_library::redis_conf_zend_bool;
+use crate::ext_redis_library::redis_conf_long;
+use crate::ext_redis_library::redis_conf_string;
+use crate::ext_redis_library::redis_conf_zval;
+use crate::ext_redis_library::redis_conf_auth;
+use crate::ext_redis_redis::redis_ce;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn redis_sock_set_auth(
+        redis_sock: *mut RedisSock,
+        user: *mut zend_string,
+        pass: *mut zend_string,
+    );
+    fn redis_sock_server_open(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
+    fn redis_sock_create(
+        type_0: RedisSockType,
+        host: *const ::core::ffi::c_char,
+        host_len: ::core::ffi::c_int,
+        port: ::core::ffi::c_int,
+        timeout: ::core::ffi::c_double,
+        read_timeout: ::core::ffi::c_double,
+        persistent: ::core::ffi::c_int,
+        persistent_id: *const ::core::ffi::c_char,
+        retry_interval: ::core::ffi::c_long,
+    ) -> *mut RedisSock;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -144,69 +169,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
-    static mut redis_ce: *mut zend_class_entry;
-    fn redis_sock_create(
-        type_0: RedisSockType,
-        host: *const ::core::ffi::c_char,
-        host_len: ::core::ffi::c_int,
-        port: ::core::ffi::c_int,
-        timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        persistent: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        retry_interval: ::core::ffi::c_long,
-    ) -> *mut RedisSock;
-    fn redis_sock_server_open(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
-    fn redis_sock_set_auth(
-        redis_sock: *mut RedisSock,
-        user: *mut zend_string,
-        pass: *mut zend_string,
-    );
-    fn redis_hash_str_find_type(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        type_0: ::core::ffi::c_int,
-    ) -> *mut zval;
-    fn redis_conf_double(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        dval: *mut ::core::ffi::c_double,
-    );
-    fn redis_conf_zend_bool(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        bval: *mut zend_bool,
-    );
-    fn redis_conf_long(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        lval: *mut zend_long,
-    );
-    fn redis_conf_string(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: size_t,
-        sval: *mut *mut zend_string,
-    );
-    fn redis_conf_zval(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: size_t,
-        zret: *mut zval,
-        copy: ::core::ffi::c_int,
-        dtor: ::core::ffi::c_int,
-    );
-    fn redis_conf_auth(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: size_t,
-        user: *mut *mut zend_string,
-        pass: *mut *mut zend_string,
-    );
     static mut sapi_module: sapi_module_struct;
     fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
     fn PHP_MD5Update(
@@ -2357,7 +2319,6 @@ pub unsafe extern "C" fn ra_find_node_by_name(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn ra_index_multi(
     mut z_redis: *mut zval,
     mut multi_value: ::core::ffi::c_long,
@@ -2468,7 +2429,6 @@ unsafe fn ra_index_change_keys(
     zval_ptr_dtor_nogc(&raw mut z_ret);
     _efree(z_args as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ra_index_del(mut z_keys: *mut zval, mut z_redis: *mut zval) {
     ra_index_change_keys(
         b"SREM\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2476,7 +2436,6 @@ pub unsafe extern "C" fn ra_index_del(mut z_keys: *mut zval, mut z_redis: *mut z
         z_redis,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut zval) {
     let mut z_keys: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2572,7 +2531,6 @@ pub unsafe extern "C" fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut
     );
     zval_ptr_dtor_nogc(&raw mut z_keys);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ra_index_key(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
@@ -2639,7 +2597,6 @@ pub unsafe extern "C" fn ra_index_key(
     );
     zval_ptr_dtor_nogc(&raw mut z_ret);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ra_index_exec(
     mut z_redis: *mut zval,
     mut return_value: *mut zval,
@@ -2764,7 +2721,6 @@ pub unsafe extern "C" fn ra_index_exec(
     }
     zval_ptr_dtor_nogc(&raw mut z_ret);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ra_index_discard(
     mut z_redis: *mut zval,
     mut return_value: *mut zval,
@@ -2798,7 +2754,6 @@ pub unsafe extern "C" fn ra_index_discard(
     zval_ptr_dtor_nogc(&raw mut z_fun_discard);
     zval_ptr_dtor_nogc(&raw mut z_ret);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ra_index_unwatch(
     mut z_redis: *mut zval,
     mut return_value: *mut zval,
@@ -3920,7 +3875,6 @@ unsafe fn ra_move_list(
         ttl,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn ra_move_key(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,

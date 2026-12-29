@@ -1,3 +1,7 @@
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_php_dom::dom_node_is_read_only;
+use crate::ext_dom_php_dom::dom_get_strict_error;
+use crate::ext_dom_php_dom::dom_object_get_node;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlBuf = php_xml_layout::Xmlbuf;
@@ -15,8 +19,6 @@ extern "C" {
         ...
     ) -> zend_result;
     fn zend_wrong_parameters_none_error();
-    fn dom_get_strict_error(document: *mut php_libxml_ref_obj) -> bool;
-    fn dom_node_is_read_only(node: *const xmlNode) -> bool;
     fn xmlNewDocFragment(doc: xmlDocPtr) -> xmlNodePtr;
     fn xmlAddChildList(parent: xmlNodePtr, cur: xmlNodePtr) -> xmlNodePtr;
     fn xmlSubstituteEntitiesDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
@@ -39,8 +41,6 @@ extern "C" {
         private_data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_uint;
     fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -379,7 +379,6 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 use php_dom_helpers::php_dom_obj_from_obj;
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMDocumentFragment___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -414,7 +413,6 @@ pub unsafe extern "C" fn zim_DOMDocumentFragment___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMDocumentFragment_appendXML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -410,8 +410,8 @@ use php_zend_helpers::zend_hash_index_find_ptr;
 use php_dom_helpers::php_dom_get_private_data;
 
 use php_dom_helpers::php_dom_next_in_tree_order;
-
 #[no_mangle]
+
 pub static php_dom_ns_is_html_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token
 });
@@ -621,7 +621,6 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_html_ns(
         *php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
 ) -> xmlNsPtr {
@@ -721,7 +720,6 @@ unsafe fn dom_create_owned_ns(
     (*ns).href = &raw mut (*uri).val as *mut ::core::ffi::c_char as *mut xmlChar;
     return ns;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut prefix: *mut zend_string,
@@ -869,7 +867,6 @@ pub unsafe extern "C" fn php_dom_get_ns_mapper(
        )(object))
         .ns_mapper;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_ns_compat_mark_attribute(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
@@ -890,7 +887,6 @@ pub unsafe extern "C" fn php_dom_ns_compat_mark_attribute(
     }
     return xmlSetNsProp(node, xmlns_ns, name, (*ns).href);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_ns_compat_mark_attribute_list(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
@@ -923,7 +919,6 @@ pub unsafe extern "C" fn php_dom_ns_compat_mark_attribute_list(
     }
     (*node).nsDef = ::core::ptr::null_mut::<xmlNs>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_ns_is_fast_ex(
     mut ns: xmlNsPtr,
     mut magic_token: *const php_dom_ns_magic_token,
@@ -955,7 +950,6 @@ pub unsafe extern "C" fn php_dom_ns_is_fast(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_ns_is_html_and_document_is_html(
     mut nodep: *const xmlNode,
 ) -> bool {
@@ -967,7 +961,6 @@ pub unsafe extern "C" fn php_dom_ns_is_html_and_document_is_html(
             *php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token,
         ) as ::core::ffi::c_int != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_reconcile_attribute_namespace_after_insertion(
     mut attrp: xmlAttrPtr,
 ) {
@@ -1047,7 +1040,6 @@ unsafe fn php_dom_libxml_reconcile_modern_single_element_node(
         attr = (*attr).next as xmlAttrPtr;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_libxml_reconcile_modern(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
@@ -1249,7 +1241,6 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns(
     zend_hash_destroy(&raw mut tmp_prefix_to_ns_table);
     return in_scope_ns;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_get_in_scope_ns_legacy(
     mut node: *const xmlNode,
 ) -> php_dom_in_scope_ns {
@@ -1268,7 +1259,6 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns_legacy(
     }
     return in_scope_ns;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_in_scope_ns_destroy(
     mut in_scope_ns: *mut php_dom_in_scope_ns,
 ) {
@@ -1416,7 +1406,6 @@ unsafe fn dom_relink_ns_decls_element(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_relink_ns_decls(
     mut links: *mut HashTable,
     mut root: xmlNodePtr,
@@ -1432,7 +1421,6 @@ pub unsafe extern "C" fn dom_relink_ns_decls(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_unlink_ns_decls(mut links: *mut HashTable) {
     let mut __ht: *const HashTable = links;
     let mut _p: *mut Bucket = (*__ht)

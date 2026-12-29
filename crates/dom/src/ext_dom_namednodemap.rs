@@ -3,6 +3,12 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
+    fn php_dom_obj_map_get_ns_named_item_into_zval(
+        objmap: *mut dom_nnodemap_object,
+        named: *const zend_string,
+        ns: *const ::core::ffi::c_char,
+        return_value: *mut zval,
+    );
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,
@@ -33,12 +39,6 @@ extern "C" {
         arg_num: uint32_t,
     ) -> bool;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn php_dom_obj_map_get_ns_named_item_into_zval(
-        objmap: *mut dom_nnodemap_object,
-        named: *const zend_string,
-        ns: *const ::core::ffi::c_char,
-        return_value: *mut zval,
-    );
     fn zend_create_internal_iterator_zval(
         return_value: *mut zval,
         obj: *mut zval,
@@ -361,7 +361,6 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_get_namednodemap_length(
     mut obj: *mut dom_object,
 ) -> zend_long {
@@ -370,7 +369,6 @@ pub unsafe extern "C" fn php_dom_get_namednodemap_length(
         .length
         .expect("non-null function pointer")(objmap as *mut dom_nnodemap_object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_namednodemap_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -380,7 +378,6 @@ pub unsafe extern "C" fn dom_namednodemap_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -405,7 +402,6 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItem(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNamedNodeMap_item(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -501,7 +497,6 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_item(
             "non-null function pointer",
         )(objmap as *mut dom_nnodemap_object, index, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItemNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -536,7 +531,6 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItemNS(
         php_dom_obj_map_get_ns_named_item_into_zval(objmap, named, uri, return_value);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNamedNodeMap_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -554,7 +548,6 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_count(
     (*__z).value.lval = php_dom_get_namednodemap_length(intern);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMNamedNodeMap_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

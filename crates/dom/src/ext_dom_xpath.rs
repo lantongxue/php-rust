@@ -1,3 +1,12 @@
+use crate::ext_dom_domexception::php_dom_throw_error_with_message;
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_namespace_compat::php_dom_get_in_scope_ns_legacy;
+use crate::ext_dom_namespace_compat::php_dom_in_scope_ns_destroy;
+use crate::ext_dom_php_dom::dom_document_class_entry;
+use crate::ext_dom_php_dom::dom_nodelist_class_entry;
+use crate::ext_dom_php_dom::dom_modern_nodelist_class_entry;
+use crate::ext_dom_php_dom::dom_abstract_base_document_class_entry;
+use crate::ext_dom_php_dom::php_dom_create_fake_namespace_decl;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -11,6 +20,13 @@ pub struct php_dom_libxml_ns_mapper {
     _private: [u8; 0],
 }
 extern "C" {
+    fn php_dom_get_in_scope_ns(
+        ns_mapper: *mut php_dom_libxml_ns_mapper,
+        node: *const xmlNode,
+        ignore_elements: bool,
+    ) -> php_dom_in_scope_ns;
+    static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
+    fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -158,12 +174,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_dom_create_fake_namespace_decl(
-        nodep: xmlNodePtr,
-        original: xmlNsPtr,
-        return_value: *mut zval,
-        parent_intern: *mut dom_object,
-    ) -> xmlNodePtr;
     fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
     fn __xmlGenericError() -> *mut xmlGenericErrorFunc;
     fn __xmlGenericErrorContext() -> *mut *mut ::core::ffi::c_void;
@@ -247,25 +257,6 @@ extern "C" {
         proxy_factory: php_dom_xpath_callbacks_proxy_factory,
     ) -> zend_result;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
-    static mut dom_document_class_entry: *mut zend_class_entry;
-    static mut dom_nodelist_class_entry: *mut zend_class_entry;
-    static mut dom_modern_nodelist_class_entry: *mut zend_class_entry;
-    static mut dom_abstract_base_document_class_entry: *mut zend_class_entry;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
-    fn php_dom_throw_error_with_message(
-        error_code: dom_exception_code,
-        error_message: *const ::core::ffi::c_char,
-        strict_error: bool,
-    );
-    static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
-    fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
-    fn php_dom_get_in_scope_ns(
-        ns_mapper: *mut php_dom_libxml_ns_mapper,
-        node: *const xmlNode,
-        ignore_elements: bool,
-    ) -> php_dom_in_scope_ns;
-    fn php_dom_get_in_scope_ns_legacy(node: *const xmlNode) -> php_dom_in_scope_ns;
-    fn php_dom_in_scope_ns_destroy(in_scope_ns: *mut php_dom_in_scope_ns);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -932,7 +923,6 @@ unsafe fn dom_xpath_intern_for_doc(
     }
     return &raw mut (*xpath_obj).dom;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_xpath_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut dom_xpath_object = php_xpath_obj_from_obj(object);
     zend_object_std_dtor(&raw mut (*intern).dom.std);
@@ -944,7 +934,6 @@ pub unsafe extern "C" fn dom_xpath_objects_free_storage(mut object: *mut zend_ob
     }
     php_dom_xpath_callbacks_dtor(&raw mut (*intern).xpath_callbacks);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_xpath_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
@@ -1145,14 +1134,12 @@ unsafe fn dom_xpath_construct(
         docp,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMXPath___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_xpath_construct(execute_data, return_value, dom_document_class_entry);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_XPath___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1163,7 +1150,6 @@ pub unsafe extern "C" fn zim_Dom_XPath___construct(
         dom_abstract_base_document_class_entry,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_xpath_document_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1187,7 +1173,6 @@ fn php_xpath_obj_from_dom_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut dom_xpath_object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_xpath_register_node_ns_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1201,7 +1186,6 @@ pub unsafe extern "C" fn dom_xpath_register_node_ns_read(
     }) as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_xpath_register_node_ns_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -1209,7 +1193,6 @@ pub unsafe extern "C" fn dom_xpath_register_node_ns_write(
     (*php_xpath_obj_from_dom_obj(obj)).register_node_ns = zend_is_true(newval);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMXPath_registerNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1568,35 +1551,30 @@ unsafe fn php_xpath_eval(
     }
     xmlXPathFreeObject(xpathobjp);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMXPath_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_QUERY, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_XPath_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_QUERY, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMXPath_evaluate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_EVALUATE, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_XPath_evaluate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_EVALUATE, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1701,7 +1679,6 @@ unsafe extern "C" fn dom_xpath_register_func_in_ctx(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctionNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1906,7 +1883,6 @@ pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctionNS(
         zend_release_fcall_info_cache(&raw mut fcc);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMXPath_quote(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

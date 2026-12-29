@@ -1,3 +1,5 @@
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_php_dom::dom_object_get_node;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -104,8 +106,6 @@ extern "C" {
         return_value: *mut zval,
         domobj: *mut dom_object,
     ) -> bool;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -421,7 +421,6 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMText___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -458,7 +457,6 @@ pub unsafe extern "C" fn zim_DOMText___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_text_whole_text_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -505,7 +503,6 @@ pub unsafe extern "C" fn dom_text_whole_text_read(
     }) as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMText_splitText(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -577,7 +574,6 @@ pub unsafe extern "C" fn zim_DOMText_splitText(
     }
     php_dom_create_object(nnode, return_value, intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMText_isWhitespaceInElementContent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

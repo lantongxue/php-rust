@@ -1,3 +1,6 @@
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_php_dom::dom_globals;
+use crate::ext_dom_php_dom::dom_object_get_node;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -49,9 +52,6 @@ extern "C" {
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    static mut dom_globals: zend_dom_globals;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -366,7 +366,6 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_public_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -395,7 +394,6 @@ pub unsafe extern "C" fn dom_entity_public_id_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_system_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -424,7 +422,6 @@ pub unsafe extern "C" fn dom_entity_system_id_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_notation_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -458,7 +455,6 @@ pub unsafe extern "C" fn dom_entity_notation_name_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_actual_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -478,7 +474,6 @@ pub unsafe extern "C" fn dom_entity_actual_encoding_read(
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -498,7 +493,6 @@ pub unsafe extern "C" fn dom_entity_encoding_read(
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_entity_version_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

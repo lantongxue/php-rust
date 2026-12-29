@@ -1,12 +1,100 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_sentinel_library::redis_sentinel_init_object_handlers;
+use crate::ext_redis_sentinel_library::create_sentinel_object;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn redis_process_kw_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+        cmd_cb: Option<redis_kw_cmd_cb>,
+        resp_cb: FailableResultCallback,
+    );
+    fn sentinel_mbulk_reply_zipped_assoc(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        z_tab: *mut zval,
+        ctx: RedisCmdCtx,
+    ) -> ::core::ffi::c_int;
+    fn redis_string_response(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        z_tab: *mut zval,
+        ctx: RedisCmdCtx,
+    ) -> ::core::ffi::c_int;
+    fn redis_sentinel_str_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_sentinel_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_mbulk_reply_raw(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        z_tab: *mut zval,
+        ctx: RedisCmdCtx,
+    ) -> ::core::ffi::c_int;
+    fn redis_long_response(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        z_tab: *mut zval,
+        ctx: RedisCmdCtx,
+    ) -> ::core::ffi::c_int;
+    fn redis_empty_cmd(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kw_len: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_boolean_response(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        z_tab: *mut zval,
+        ctx: RedisCmdCtx,
+    ) -> ::core::ffi::c_int;
+    fn redis_sock_create(
+        type_0: RedisSockType,
+        host: *const ::core::ffi::c_char,
+        host_len: ::core::ffi::c_int,
+        port: ::core::ffi::c_int,
+        timeout: ::core::ffi::c_double,
+        read_timeout: ::core::ffi::c_double,
+        persistent: ::core::ffi::c_int,
+        persistent_id: *const ::core::ffi::c_char,
+        retry_interval: ::core::ffi::c_long,
+    ) -> *mut RedisSock;
+    fn redis_sock_configure(
+        redis_sock: *mut RedisSock,
+        opts: *mut HashTable,
+    ) -> ::core::ffi::c_int;
+    fn redis_mbulk_reply_zipped_raw(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+        redis_sock: *mut RedisSock,
+        z_tab: *mut zval,
+        ctx: RedisCmdCtx,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -36,94 +124,6 @@ extern "C" {
         len: size_t,
     ) -> *mut zval;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn redis_long_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_boolean_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_string_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_sock_create(
-        type_0: RedisSockType,
-        host: *const ::core::ffi::c_char,
-        host_len: ::core::ffi::c_int,
-        port: ::core::ffi::c_int,
-        timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        persistent: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        retry_interval: ::core::ffi::c_long,
-    ) -> *mut RedisSock;
-    fn redis_sock_configure(
-        redis_sock: *mut RedisSock,
-        opts: *mut HashTable,
-    ) -> ::core::ffi::c_int;
-    fn redis_mbulk_reply_raw(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_mbulk_reply_zipped_raw(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_process_kw_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-        cmd_cb: Option<redis_kw_cmd_cb>,
-        resp_cb: FailableResultCallback,
-    );
-    fn redis_empty_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_sentinel_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_sentinel_str_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_sentinel_init_object_handlers();
-    fn create_sentinel_object(ce: *mut zend_class_entry) -> *mut zend_object;
-    fn sentinel_mbulk_reply_zipped_assoc(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -533,7 +533,6 @@ use php_zend_helpers::phpredis_zval_object;
 pub static mut redis_sentinel_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_redis_sentinel(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

@@ -1,6 +1,7 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use crate::ext_dom_private_data::php_dom_retrieve_templated_content;
 use php_zend_helpers::zend_call_stack_position;
 
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -14,6 +15,8 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -161,15 +164,9 @@ extern "C" {
         space: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn __xmlSaveNoEmptyTags() -> *mut ::core::ffi::c_int;
-    fn php_dom_retrieve_templated_content(
-        private_data: *mut php_dom_private_data,
-        template_node: *const xmlNode,
-    ) -> xmlNodePtr;
     fn xmlSaveDoc(ctxt: xmlSaveCtxtPtr, doc: xmlDocPtr) -> ::core::ffi::c_long;
     fn xmlSaveTree(ctxt: xmlSaveCtxtPtr, node: xmlNodePtr) -> ::core::ffi::c_long;
     fn xmlSaveFlush(ctxt: xmlSaveCtxtPtr) -> ::core::ffi::c_int;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_ns_is_fast(
         nodep: *const xmlNode,

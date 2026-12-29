@@ -1,3 +1,6 @@
+use crate::ext_dom_attr::dom_compare_value;
+use crate::ext_dom_domexception::php_dom_throw_error_with_message;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_and_document_is_html;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -6,6 +9,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn strcmp(
         __s1: *const ::core::ffi::c_char,
@@ -57,18 +61,10 @@ extern "C" {
     fn xmlHasProp(node: *const xmlNode, name: *const xmlChar) -> xmlAttrPtr;
     fn php_libxml_attr_value(attr: *const xmlAttr, free: *mut bool) -> *mut xmlChar;
     static mut xmlFree: xmlFreeFunc;
-    fn php_dom_throw_error_with_message(
-        error_code: dom_exception_code,
-        error_message: *const ::core::ffi::c_char,
-        strict_error: bool,
-    );
-    fn dom_compare_value(attr: *const xmlAttr, value: *const xmlChar) -> bool;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    fn php_dom_ns_is_html_and_document_is_html(nodep: *const xmlNode) -> bool;
 }
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type size_t = usize;

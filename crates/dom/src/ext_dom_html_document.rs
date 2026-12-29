@@ -1,3 +1,20 @@
+use crate::ext_dom_document::php_dom_adopt_node;
+use crate::ext_dom_domexception::php_dom_throw_error_with_message;
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_element::dom_get_prop_checked_offset;
+use crate::ext_dom_html5_serializer::dom_html5_serialize_outer;
+use crate::ext_dom_infra::dom_strip_and_collapse_ascii_whitespace;
+use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_get_ns;
+use crate::ext_dom_php_dom::dom_html_document_class_entry;
+use crate::ext_dom_php_dom::dom_object_get_node;
+use crate::ext_dom_php_dom::php_dom_create_nullable_object;
+use crate::ext_dom_php_dom::php_dom_instantiate_object_helper;
+use crate::ext_dom_php_dom::php_dom_create_implementation;
+use crate::ext_dom_php_dom::dom_remove_all_children;
+use crate::ext_dom_php_dom::php_dom_create_html_doc;
+use crate::ext_dom_private_data::php_dom_libxml_private_data_header;
+use crate::ext_dom_private_data::php_dom_private_data_destroy;
+use crate::ext_dom_xml_document::dom_set_xml_class;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -21,6 +38,40 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElement;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
 extern "C" {
+    fn php_dom_private_data_create() -> *mut php_dom_private_data;
+    fn php_dom_libxml_ns_mapper_ensure_html_ns(
+        mapper: *mut php_dom_libxml_ns_mapper,
+    ) -> xmlNsPtr;
+    fn lexbor_libxml2_bridge_parse_set_error_callbacks(
+        ctx: *mut lexbor_libxml2_bridge_parse_context,
+        tokenizer_error_reporter: lexbor_libxml2_bridge_tokenizer_error_reporter,
+        tree_error_reporter: lexbor_libxml2_bridge_tree_error_reporter,
+    );
+    fn lexbor_libxml2_bridge_convert_document(
+        document: *mut lxb_html_document_t,
+        doc_out: *mut xmlDocPtr,
+        compact_text_nodes: bool,
+        create_default_ns: bool,
+        private_data: *mut php_dom_private_data,
+    ) -> lexbor_libxml2_bridge_status;
+    static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
+    fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
+    fn lexbor_libxml2_bridge_report_errors(
+        ctx: *const lexbor_libxml2_bridge_parse_context,
+        parser: *mut lxb_html_parser_t,
+        input_html: *const lxb_char_t,
+        chunk_offset: size_t,
+        error_index_offset_tokenizer: *mut size_t,
+        error_index_offset_tree: *mut size_t,
+    );
+    fn lexbor_libxml2_bridge_parse_context_init(
+        ctx: *mut lexbor_libxml2_bridge_parse_context,
+    );
+    fn lexbor_libxml2_bridge_copy_observations(
+        tree: *mut lxb_html_tree_t,
+        observations: *mut lexbor_libxml2_bridge_extracted_observations,
+    );
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -147,31 +198,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     static mut php_plain_files_wrapper: php_stream_wrapper;
-    fn php_dom_create_implementation(retval: *mut zval, modern: bool);
-    fn php_dom_adopt_node(
-        nodep: xmlNodePtr,
-        dom_object_new_document: *mut dom_object,
-        new_document: xmlDocPtr,
-    ) -> bool;
-    fn php_dom_instantiate_object_helper(
-        return_value: *mut zval,
-        ce: *mut zend_class_entry,
-        obj: xmlNodePtr,
-        parent: *mut dom_object,
-    ) -> *mut dom_object;
-    fn php_dom_create_html_doc() -> xmlDocPtr;
-    fn dom_set_xml_class(document: *mut php_libxml_ref_obj);
-    fn php_dom_create_nullable_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
-    fn dom_get_prop_checked_offset(
-        obj: *mut dom_object,
-        offset: uint32_t,
-        name: *const ::core::ffi::c_char,
-    ) -> *mut zval;
-    fn dom_remove_all_children(nodep: xmlNodePtr);
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
@@ -207,12 +233,6 @@ extern "C" {
     fn php_libxml_sniff_charset_from_stream(s: *const php_stream) -> *mut zend_string;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_libxml_private_data_header(
-        private_data: *mut php_dom_private_data,
-    ) -> *mut php_libxml_private_data_header;
-    fn php_dom_private_data_create() -> *mut php_dom_private_data;
-    fn php_dom_private_data_destroy(data: *mut php_dom_private_data);
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
@@ -220,27 +240,6 @@ extern "C" {
         ...
     ) -> *mut zend_object;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
-    static mut dom_html_document_class_entry: *mut zend_class_entry;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
-    fn php_dom_throw_error_with_message(
-        error_code: dom_exception_code,
-        error_message: *const ::core::ffi::c_char,
-        strict_error: bool,
-    );
-    fn dom_strip_and_collapse_ascii_whitespace(
-        input: *mut zend_string,
-    ) -> *mut zend_string;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_libxml_ns_mapper_ensure_html_ns(
-        mapper: *mut php_dom_libxml_ns_mapper,
-    ) -> xmlNsPtr;
-    fn php_dom_libxml_ns_mapper_get_ns(
-        mapper: *mut php_dom_libxml_ns_mapper,
-        prefix: *mut zend_string,
-        uri: *mut zend_string,
-    ) -> xmlNsPtr;
-    fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
@@ -255,37 +254,6 @@ extern "C" {
         data: *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_status_t;
-    fn dom_html5_serialize_outer(
-        ctx: *mut dom_html5_serialize_context,
-        node: *const xmlNode,
-    ) -> zend_result;
-    fn lexbor_libxml2_bridge_parse_context_init(
-        ctx: *mut lexbor_libxml2_bridge_parse_context,
-    );
-    fn lexbor_libxml2_bridge_parse_set_error_callbacks(
-        ctx: *mut lexbor_libxml2_bridge_parse_context,
-        tokenizer_error_reporter: lexbor_libxml2_bridge_tokenizer_error_reporter,
-        tree_error_reporter: lexbor_libxml2_bridge_tree_error_reporter,
-    );
-    fn lexbor_libxml2_bridge_convert_document(
-        document: *mut lxb_html_document_t,
-        doc_out: *mut xmlDocPtr,
-        compact_text_nodes: bool,
-        create_default_ns: bool,
-        private_data: *mut php_dom_private_data,
-    ) -> lexbor_libxml2_bridge_status;
-    fn lexbor_libxml2_bridge_report_errors(
-        ctx: *const lexbor_libxml2_bridge_parse_context,
-        parser: *mut lxb_html_parser_t,
-        input_html: *const lxb_char_t,
-        chunk_offset: size_t,
-        error_index_offset_tokenizer: *mut size_t,
-        error_index_offset_tree: *mut size_t,
-    );
-    fn lexbor_libxml2_bridge_copy_observations(
-        tree: *mut lxb_html_tree_t,
-        observations: *mut lexbor_libxml2_bridge_extracted_observations,
-    );
     fn lxb_encoding_encode_iso_2022_jp_eof(
         ctx: *mut lxb_encoding_encode_t,
     ) -> lxb_status_t;
@@ -1226,7 +1194,6 @@ unsafe fn lxb_html_encoding_meta_entry(
     return lexbor_array_obj_get(&raw mut (*em).result, idx)
         as *mut lxb_html_encoding_entry_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_modern_document_implementation_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -2340,7 +2307,6 @@ unsafe extern "C" fn check_options_validity(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_HTMLDocument_createEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2399,7 +2365,6 @@ unsafe fn dom_should_register_error_handlers(mut options: zend_long) -> bool {
         || (executor_globals.error_reporting
             | executor_globals.user_error_handler_error_reporting) & E_WARNING != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2678,7 +2643,6 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromString(
     lxb_html_document_destroy(document);
     php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3429,7 +3393,6 @@ unsafe fn dom_common_save(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtmlFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3506,7 +3469,6 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtmlFile(
     (*__z).value.lval = bytes;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3589,7 +3551,6 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtml(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_document_encoding_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -3681,7 +3642,6 @@ unsafe extern "C" fn dom_accept_head_name(mut name: *const xmlChar) -> bool {
         b"head\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
     ) != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_document_body_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -3692,7 +3652,6 @@ pub unsafe extern "C" fn dom_html_document_body_read(
         Some(dom_accept_body_name),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_document_head_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -3703,7 +3662,6 @@ pub unsafe extern "C" fn dom_html_document_head_read(
         Some(dom_accept_head_name),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_document_body_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -3832,7 +3790,6 @@ unsafe fn dom_get_svg_title_element(mut svg: xmlNodePtr) -> xmlNodePtr {
     }
     return cur;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_document_title_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -3894,7 +3851,6 @@ unsafe fn dom_string_replace_all(
     ) as *mut xmlNode;
     xmlAddChild(element, text as xmlNodePtr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_document_title_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,

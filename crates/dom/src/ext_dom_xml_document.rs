@@ -1,3 +1,12 @@
+use crate::ext_dom_document::dom_document_parser;
+use crate::ext_dom_domexception::php_dom_throw_error_with_message;
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_namespace_compat::php_dom_ns_compat_mark_attribute_list;
+use crate::ext_dom_php_dom::dom_xml_document_class_entry;
+use crate::ext_dom_php_dom::php_dom_object_get_data;
+use crate::ext_dom_php_dom::php_dom_instantiate_object_helper;
+use crate::ext_dom_private_data::php_dom_libxml_private_data_header;
+use crate::ext_dom_private_data::php_dom_ns_mapper_from_private;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -11,6 +20,15 @@ pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 extern "C" {
+    fn php_dom_private_data_create() -> *mut php_dom_private_data;
+    fn dom_xml_serialize(
+        ctx: xmlSaveCtxtPtr,
+        out: xmlOutputBufferPtr,
+        node: xmlNodePtr,
+        format: bool,
+        require_well_formed: bool,
+        private_data: *mut php_dom_private_data,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -99,20 +117,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn php_dom_instantiate_object_helper(
-        return_value: *mut zval,
-        ce: *mut zend_class_entry,
-        obj: xmlNodePtr,
-        parent: *mut dom_object,
-    ) -> *mut dom_object;
-    fn dom_document_parser(
-        id: *mut zval,
-        mode: dom_load_mode,
-        source: *const ::core::ffi::c_char,
-        source_len: size_t,
-        options: size_t,
-        encoding: xmlCharEncodingHandlerPtr,
-    ) -> xmlDocPtr;
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlOutputBufferCreateFilename(
@@ -136,31 +140,12 @@ extern "C" {
     static mut xmlFree: xmlFreeFunc;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_dom_object_get_data(obj: xmlNodePtr) -> *mut dom_object;
-    fn php_dom_libxml_private_data_header(
-        private_data: *mut php_dom_private_data,
-    ) -> *mut php_libxml_private_data_header;
-    fn php_dom_ns_mapper_from_private(
-        private_data: *mut php_dom_private_data,
-    ) -> *mut php_dom_libxml_ns_mapper;
-    fn php_dom_private_data_create() -> *mut php_dom_private_data;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    static mut dom_xml_document_class_entry: *mut zend_class_entry;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
-    fn php_dom_throw_error_with_message(
-        error_code: dom_exception_code,
-        error_message: *const ::core::ffi::c_char,
-        strict_error: bool,
-    );
-    fn php_dom_ns_compat_mark_attribute_list(
-        mapper: *mut php_dom_libxml_ns_mapper,
-        node: xmlNodePtr,
-    );
     fn xmlSaveToIO(
         iowrite: xmlOutputWriteCallback,
         ioclose: xmlOutputCloseCallback,
@@ -169,14 +154,6 @@ extern "C" {
         options: ::core::ffi::c_int,
     ) -> xmlSaveCtxtPtr;
     fn xmlSaveClose(ctxt: xmlSaveCtxtPtr) -> ::core::ffi::c_int;
-    fn dom_xml_serialize(
-        ctx: xmlSaveCtxtPtr,
-        out: xmlOutputBufferPtr,
-        node: xmlNodePtr,
-        format: bool,
-        require_well_formed: bool,
-        private_data: *mut php_dom_private_data,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -659,7 +636,6 @@ unsafe extern "C" fn check_options_validity(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_mark_namespaces_as_attributes_too(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut doc: xmlDocPtr,
@@ -680,7 +656,6 @@ pub unsafe extern "C" fn dom_mark_namespaces_as_attributes_too(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_XMLDocument_createEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -892,7 +867,6 @@ unsafe fn load_from_helper(
     dom_set_xml_class((*intern).document);
     dom_document_convert_to_modern((*intern).document, lxml_doc);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_document_convert_to_modern(
     mut document: *mut php_libxml_ref_obj,
     mut lxml_doc: xmlDocPtr,
@@ -907,14 +881,12 @@ pub unsafe extern "C" fn dom_document_convert_to_modern(
     ) as *mut php_libxml_private_data_header;
     dom_mark_namespaces_as_attributes_too(ns_mapper, lxml_doc);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_XMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     load_from_helper(execute_data, return_value, DOM_LOAD_STRING as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_XMLDocument_createFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1094,7 +1066,6 @@ static php_new_dom_default_document_handlers: php_zend_helpers::SyncStatic<php_l
         ),
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn dom_set_xml_class(mut document: *mut php_libxml_ref_obj) {
     (*document).set_class_type(PHP_LIBXML_CLASS_MODERN as php_libxml_class_type);
     (*document).handlers = &raw const php_new_dom_default_document_handlers as *const _;

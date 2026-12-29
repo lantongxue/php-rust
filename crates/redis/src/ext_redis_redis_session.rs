@@ -1,12 +1,115 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_cluster_library::cluster_free_reply;
+use crate::ext_redis_cluster_library::cluster_hash_key_zstr;
+use crate::ext_redis_cluster_library::free_seed_array;
+use crate::ext_redis_cluster_library::cluster_validate_args;
+use crate::ext_redis_cluster_library::cluster_hash_seeds;
+use crate::ext_redis_cluster_library::cluster_cache_load;
+use crate::ext_redis_cluster_library::cluster_cache_store;
+use crate::ext_redis_library::redis_hash_str_find_type;
+use crate::ext_redis_library::redis_conf_double;
+use crate::ext_redis_library::redis_conf_bool;
+use crate::ext_redis_library::redis_conf_long;
+use crate::ext_redis_library::redis_conf_int;
+use crate::ext_redis_library::redis_conf_string;
+use crate::ext_redis_library::redis_conf_auth;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn cluster_send_command(
+        c: *mut redisCluster,
+        slot: ::core::ffi::c_short,
+        cmd: *const ::core::ffi::c_char,
+        cmd_len: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_short;
+    fn redis_uncompress(
+        redis_sock: *const RedisSock,
+        dst: *mut *mut ::core::ffi::c_char,
+        dstlen: *mut size_t,
+        src: *const ::core::ffi::c_char,
+        len: size_t,
+    ) -> ::core::ffi::c_int;
+    fn redis_sock_write(
+        redis_sock: *mut RedisSock,
+        cmd: *const ::core::ffi::c_char,
+        sz: size_t,
+    ) -> ::core::ffi::c_int;
+    fn redis_sock_set_context_zval(
+        redis_sock: *mut RedisSock,
+        zv: *const zval,
+    ) -> ::core::ffi::c_int;
+    fn redis_sock_set_auth(
+        redis_sock: *mut RedisSock,
+        user: *mut zend_string,
+        pass: *mut zend_string,
+    );
+    fn redis_sock_server_open(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
+    fn redis_sock_read(
+        redis_sock: *mut RedisSock,
+        buf_len: *mut ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn redis_sock_disconnect(
+        redis_sock: *mut RedisSock,
+        force: ::core::ffi::c_int,
+        is_reset_mode: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn redis_sock_create(
+        type_0: RedisSockType,
+        host: *const ::core::ffi::c_char,
+        host_len: ::core::ffi::c_int,
+        port: ::core::ffi::c_int,
+        timeout: ::core::ffi::c_double,
+        read_timeout: ::core::ffi::c_double,
+        persistent: ::core::ffi::c_int,
+        persistent_id: *const ::core::ffi::c_char,
+        retry_interval: ::core::ffi::c_long,
+    ) -> *mut RedisSock;
+    fn redis_sock_clear_err(redis_sock: *mut RedisSock);
+    fn redis_free_socket(redis_sock: *mut RedisSock);
+    fn redis_compress(
+        redis_sock: *const RedisSock,
+        dst: *mut *mut ::core::ffi::c_char,
+        dstlen: *mut size_t,
+        buf: *mut ::core::ffi::c_char,
+        len: size_t,
+    ) -> ::core::ffi::c_int;
+    fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
+    fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
+    fn redis_cmd_create(
+        redis_sock: *mut RedisSock,
+        kw: *const ::core::ffi::c_char,
+        kwlen: size_t,
+    ) -> *mut RedisCmd;
+    fn redis_cmd_cat_zstr(cmd: *mut RedisCmd, str: *mut zend_string);
+    fn redis_cmd_cat_str(
+        cmd: *mut RedisCmd,
+        str: *const ::core::ffi::c_char,
+        len: size_t,
+    );
+    fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
+    fn cluster_read_resp(
+        c: *const redisCluster,
+        status_strings: ::core::ffi::c_int,
+    ) -> *mut clusterReply;
+    fn cluster_map_keyspace(c: *mut redisCluster) -> ::core::ffi::c_int;
+    fn cluster_init_seeds(
+        c: *mut redisCluster,
+        seeds: *const *mut zend_string,
+        nseeds: uint32_t,
+    );
+    fn cluster_init_cache(c: *mut redisCluster, rcc: *const redisCachedCluster);
+    fn cluster_free(c: *mut redisCluster, free_ctx: ::core::ffi::c_int);
+    fn cluster_create(
+        timeout: ::core::ffi::c_double,
+        read_timeout: ::core::ffi::c_double,
+        failover: ::core::ffi::c_int,
+        persistent: ::core::ffi::c_int,
+    ) -> *mut redisCluster;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -136,159 +239,11 @@ extern "C" {
         size: size_t,
         should_throw: bool,
     ) -> zend_result;
-    fn redis_cmd_create(
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kwlen: size_t,
-    ) -> *mut RedisCmd;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
-    fn redis_cmd_cat_zstr(cmd: *mut RedisCmd, str: *mut zend_string);
-    fn redis_cmd_cat_str(
-        cmd: *mut RedisCmd,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    );
-    fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
-    fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
-    fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
     fn php_session_create_id(
         mod_data: *mut *mut ::core::ffi::c_void,
     ) -> *mut zend_string;
     fn php_session_valid_key(key: *const ::core::ffi::c_char) -> zend_result;
-    fn redis_sock_read(
-        redis_sock: *mut RedisSock,
-        buf_len: *mut ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn redis_sock_create(
-        type_0: RedisSockType,
-        host: *const ::core::ffi::c_char,
-        host_len: ::core::ffi::c_int,
-        port: ::core::ffi::c_int,
-        timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        persistent: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        retry_interval: ::core::ffi::c_long,
-    ) -> *mut RedisSock;
-    fn redis_sock_server_open(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
-    fn redis_sock_set_auth(
-        redis_sock: *mut RedisSock,
-        user: *mut zend_string,
-        pass: *mut zend_string,
-    );
-    fn redis_sock_disconnect(
-        redis_sock: *mut RedisSock,
-        force: ::core::ffi::c_int,
-        is_reset_mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn redis_sock_write(
-        redis_sock: *mut RedisSock,
-        cmd: *const ::core::ffi::c_char,
-        sz: size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_free_socket(redis_sock: *mut RedisSock);
-    fn redis_sock_clear_err(redis_sock: *mut RedisSock);
-    fn redis_sock_set_context_zval(
-        redis_sock: *mut RedisSock,
-        zv: *const zval,
-    ) -> ::core::ffi::c_int;
-    fn redis_compress(
-        redis_sock: *const RedisSock,
-        dst: *mut *mut ::core::ffi::c_char,
-        dstlen: *mut size_t,
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_uncompress(
-        redis_sock: *const RedisSock,
-        dst: *mut *mut ::core::ffi::c_char,
-        dstlen: *mut size_t,
-        src: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_hash_str_find_type(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        type_0: ::core::ffi::c_int,
-    ) -> *mut zval;
-    fn redis_conf_double(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        dval: *mut ::core::ffi::c_double,
-    );
-    fn redis_conf_bool(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        bval: *mut ::core::ffi::c_int,
-    );
-    fn redis_conf_long(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        lval: *mut zend_long,
-    );
-    fn redis_conf_int(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: ::core::ffi::c_int,
-        ival: *mut ::core::ffi::c_int,
-    );
-    fn redis_conf_string(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: size_t,
-        sval: *mut *mut zend_string,
-    );
-    fn redis_conf_auth(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        keylen: size_t,
-        user: *mut *mut zend_string,
-        pass: *mut *mut zend_string,
-    );
-    fn cluster_read_resp(
-        c: *const redisCluster,
-        status_strings: ::core::ffi::c_int,
-    ) -> *mut clusterReply;
-    fn cluster_free_reply(reply: *mut clusterReply, free_data: ::core::ffi::c_int);
-    fn cluster_hash_key_zstr(key: *const zend_string) -> ::core::ffi::c_ushort;
-    fn cluster_validate_args(
-        timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        seeds: *mut HashTable,
-        nseeds: *mut uint32_t,
-        errstr: *mut *const ::core::ffi::c_char,
-    ) -> *mut *mut zend_string;
-    fn free_seed_array(seeds: *mut *mut zend_string, nseeds: uint32_t);
-    fn cluster_hash_seeds(
-        seeds: *mut *mut zend_string,
-        nseeds: uint32_t,
-    ) -> *mut zend_string;
-    fn cluster_send_command(
-        c: *mut redisCluster,
-        slot: ::core::ffi::c_short,
-        cmd: *const ::core::ffi::c_char,
-        cmd_len: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_short;
-    fn cluster_create(
-        timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        failover: ::core::ffi::c_int,
-        persistent: ::core::ffi::c_int,
-    ) -> *mut redisCluster;
-    fn cluster_free(c: *mut redisCluster, free_ctx: ::core::ffi::c_int);
-    fn cluster_init_seeds(
-        c: *mut redisCluster,
-        seeds: *const *mut zend_string,
-        nseeds: uint32_t,
-    );
-    fn cluster_map_keyspace(c: *mut redisCluster) -> ::core::ffi::c_int;
-    fn cluster_init_cache(c: *mut redisCluster, rcc: *const redisCachedCluster);
-    fn cluster_cache_store(hash: *mut zend_string, nodes: *mut HashTable);
-    fn cluster_cache_load(hash: *mut zend_string) -> *mut redisCachedCluster;
     static mut sapi_module: sapi_module_struct;
     fn php_url_free(theurl: *mut php_url);
     fn php_url_parse_ex(str: *const ::core::ffi::c_char, length: size_t) -> *mut php_url;
@@ -850,7 +805,6 @@ unsafe fn is_redis_ok(
         ) == 0;
 }
 pub const NEGATIVE_LOCK_RESPONSE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ps_mod_redis: ps_module = {
     ps_module_struct {
         s_name: b"redis\0" as *const u8 as *const ::core::ffi::c_char,
@@ -892,7 +846,6 @@ pub static mut ps_mod_redis: ps_module = {
         ),
     }
 };
-#[no_mangle]
 pub static mut ps_mod_redis_cluster: ps_module = {
     ps_module_struct {
         s_name: b"rediscluster\0" as *const u8 as *const ::core::ffi::c_char,

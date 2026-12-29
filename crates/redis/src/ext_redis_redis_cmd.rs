@@ -1,12 +1,28 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_cluster_library::cluster_hash_key;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn redis_pack(
+        redis_sock: *const RedisSock,
+        z: *mut zval,
+        val: *mut *mut ::core::ffi::c_char,
+        val_len: *mut size_t,
+    ) -> ::core::ffi::c_int;
+    fn redis_key_prefix_zstr(
+        redis_sock: *const RedisSock,
+        key: *mut zend_string,
+    ) -> *mut zend_string;
+    fn redis_key_prefix(
+        redis_sock: *const RedisSock,
+        key: *mut *mut ::core::ffi::c_char,
+        key_len: *mut size_t,
+    ) -> ::core::ffi::c_int;
     fn rand() -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -44,25 +60,6 @@ extern "C" {
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
-    fn redis_key_prefix(
-        redis_sock: *const RedisSock,
-        key: *mut *mut ::core::ffi::c_char,
-        key_len: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_key_prefix_zstr(
-        redis_sock: *const RedisSock,
-        key: *mut zend_string,
-    ) -> *mut zend_string;
-    fn redis_pack(
-        redis_sock: *const RedisSock,
-        z: *mut zval,
-        val: *mut *mut ::core::ffi::c_char,
-        val_len: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn cluster_hash_key(
-        key: *const ::core::ffi::c_char,
-        len: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ushort;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -1293,7 +1290,6 @@ pub unsafe extern "C" fn redis_cmd_randslot(mut cmd: *mut RedisCmd) {
         (*cmd).slot = (rand() % REDIS_CLUSTER_MOD) as ::core::ffi::c_short;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn resp_str_cat_str(
     mut s: *mut smart_str,
     mut str: *const ::core::ffi::c_char,
@@ -1317,7 +1313,6 @@ pub unsafe extern "C" fn resp_str_cat_str(
         false,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn resp_str_cat_cmd(
     mut s: *mut smart_str,
     mut argc: zend_ulong,
@@ -1335,7 +1330,6 @@ pub unsafe extern "C" fn resp_str_cat_cmd(
     );
     resp_str_cat_str(s, kw, len as zend_ulong);
 }
-#[no_mangle]
 pub unsafe extern "C" fn resp_str_cat_zstr(
     mut s: *mut smart_str,
     mut str: *mut zend_string,

@@ -1,3 +1,10 @@
+use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns;
+use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_get_ns;
+use crate::ext_dom_php_dom::php_dom_create_html_doc;
+use crate::ext_dom_private_data::php_dom_ns_mapper_from_private;
+use crate::ext_dom_private_data::php_dom_remove_templated_content_in_subtree;
+use crate::ext_dom_private_data::php_dom_add_templated_content;
+use crate::ext_dom_private_data::dom_add_element_ns_hook;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -10,6 +17,19 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElement;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
 extern "C" {
+    fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
+        mapper: *mut php_dom_libxml_ns_mapper,
+        prefix: *const ::core::ffi::c_char,
+        uri: *const ::core::ffi::c_char,
+    ) -> xmlNsPtr;
+    fn php_dom_libxml_ns_mapper_ensure_html_ns(
+        mapper: *mut php_dom_libxml_ns_mapper,
+    ) -> xmlNsPtr;
+    static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token;
+    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -65,7 +85,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn php_dom_create_html_doc() -> xmlDocPtr;
     fn xmlCreateIntSubset(
         doc: xmlDocPtr,
         name: *const xmlChar,
@@ -102,44 +121,7 @@ extern "C" {
     ) -> xmlIDPtr;
     static mut xmlMalloc: xmlMallocFunc;
     static xmlStringText: [xmlChar; 0];
-    fn php_dom_ns_mapper_from_private(
-        private_data: *mut php_dom_private_data,
-    ) -> *mut php_dom_libxml_ns_mapper;
-    fn php_dom_add_templated_content(
-        private_data: *mut php_dom_private_data,
-        template_node: *const xmlNode,
-        fragment: xmlNodePtr,
-    );
-    fn php_dom_remove_templated_content_in_subtree(
-        private_data: *mut php_dom_private_data,
-        base: xmlNodePtr,
-    );
-    fn dom_add_element_ns_hook(
-        private_data: *mut php_dom_private_data,
-        element: xmlNodePtr,
-    );
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_libxml_ns_mapper_ensure_html_ns(
-        mapper: *mut php_dom_libxml_ns_mapper,
-    ) -> xmlNsPtr;
-    fn php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns(
-        mapper: *mut php_dom_libxml_ns_mapper,
-    ) -> xmlNsPtr;
-    fn php_dom_libxml_ns_mapper_get_ns(
-        mapper: *mut php_dom_libxml_ns_mapper,
-        prefix: *mut zend_string,
-        uri: *mut zend_string,
-    ) -> xmlNsPtr;
-    fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
-        mapper: *mut php_dom_libxml_ns_mapper,
-        prefix: *const ::core::ffi::c_char,
-        uri: *const ::core::ffi::c_char,
-    ) -> xmlNsPtr;
     fn lxb_dom_attr_data_by_id(
         hash: *mut lexbor_hash_t,
         attr_id: lxb_dom_attr_id_t,

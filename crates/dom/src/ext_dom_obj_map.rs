@@ -1,3 +1,10 @@
+use crate::ext_dom_dom_iterators::create_notation;
+use crate::ext_dom_dom_iterators::php_dom_libxml_hash_iter;
+use crate::ext_dom_nodelist::dom_nodelist_iter_start_first_child;
+use crate::ext_dom_php_dom::dom_object_get_node;
+use crate::ext_dom_php_dom::dom_get_elements_by_tag_name_ns_raw;
+use crate::ext_dom_php_dom::php_dom_get_attribute_node;
+use crate::ext_dom_token_list::dom_ordered_set_all_contained;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -15,30 +22,6 @@ extern "C" {
         persistent: bool,
     ) -> *mut zend_string;
     fn zend_objects_store_del(object: *mut zend_object);
-    fn dom_get_elements_by_tag_name_ns_raw(
-        basep: xmlNodePtr,
-        nodep: xmlNodePtr,
-        ns: *const xmlChar,
-        local: *const xmlChar,
-        local_lower: *const zend_string,
-        cur: *mut zend_long,
-        index: zend_long,
-    ) -> *mut xmlNode;
-    fn create_notation(
-        name: *const xmlChar,
-        ExternalID: *const xmlChar,
-        SystemID: *const xmlChar,
-    ) -> xmlNodePtr;
-    fn php_dom_libxml_hash_iter(
-        ht: *mut xmlHashTable,
-        index: ::core::ffi::c_int,
-    ) -> *mut xmlNode;
-    fn php_dom_get_attribute_node(
-        elem: xmlNodePtr,
-        name: *const xmlChar,
-        name_len: size_t,
-    ) -> xmlAttrPtr;
-    fn dom_nodelist_iter_start_first_child(nodep: xmlNodePtr) -> xmlNodePtr;
     fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
     fn xmlHasProp(node: *const xmlNode, name: *const xmlChar) -> xmlAttrPtr;
     fn xmlHasNsProp(
@@ -63,12 +46,6 @@ extern "C" {
         obj: xmlNodePtr,
         return_value: *mut zval,
         domobj: *mut dom_object,
-    ) -> bool;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn dom_ordered_set_all_contained(
-        token_set: *mut HashTable,
-        value: *const ::core::ffi::c_char,
-        to_lowercase: bool,
     ) -> bool;
 }
 pub type size_t = usize;
@@ -959,7 +936,6 @@ unsafe extern "C" fn dom_map_get_null_item(
 ) {
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_get_nodelist_length(
     mut obj: *mut dom_object,
 ) -> zend_long {

@@ -1,6 +1,323 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use crate::ext_dom_attr::zim_DOMAttr___construct;
+use crate::ext_dom_attr::dom_attr_name_read;
+use crate::ext_dom_attr::dom_attr_specified_read;
+use crate::ext_dom_attr::dom_attr_value_read;
+use crate::ext_dom_attr::dom_attr_value_write;
+use crate::ext_dom_attr::dom_attr_owner_element_read;
+use crate::ext_dom_attr::dom_attr_schema_type_info_read;
+use crate::ext_dom_attr::zim_DOMAttr_isId;
+use crate::ext_dom_cdatasection::zim_DOMCdataSection___construct;
+use crate::ext_dom_characterdata::dom_characterdata_data_read;
+use crate::ext_dom_characterdata::dom_characterdata_data_write;
+use crate::ext_dom_characterdata::dom_characterdata_length_read;
+use crate::ext_dom_characterdata::zim_DOMCharacterData_substringData;
+use crate::ext_dom_characterdata::zim_DOMCharacterData_appendData;
+use crate::ext_dom_characterdata::zim_Dom_CharacterData_appendData;
+use crate::ext_dom_characterdata::zim_DOMCharacterData_insertData;
+use crate::ext_dom_characterdata::zim_Dom_CharacterData_insertData;
+use crate::ext_dom_characterdata::zim_DOMCharacterData_deleteData;
+use crate::ext_dom_characterdata::zim_Dom_CharacterData_deleteData;
+use crate::ext_dom_characterdata::zim_DOMCharacterData_replaceData;
+use crate::ext_dom_characterdata::zim_Dom_CharacterData_replaceData;
+use crate::ext_dom_comment::zim_DOMComment___construct;
+use crate::ext_dom_document::dom_document_doctype_read;
+use crate::ext_dom_document::dom_document_implementation_read;
+use crate::ext_dom_document::dom_document_document_element_read;
+use crate::ext_dom_document::dom_document_encoding_read;
+use crate::ext_dom_document::dom_document_actual_encoding_read;
+use crate::ext_dom_document::dom_document_encoding_write;
+use crate::ext_dom_document::dom_document_standalone_read;
+use crate::ext_dom_document::dom_document_standalone_write;
+use crate::ext_dom_document::dom_document_version_read;
+use crate::ext_dom_document::dom_document_version_write;
+use crate::ext_dom_document::dom_document_strict_error_checking_read;
+use crate::ext_dom_document::dom_document_strict_error_checking_write;
+use crate::ext_dom_document::dom_document_format_output_read;
+use crate::ext_dom_document::dom_document_format_output_write;
+use crate::ext_dom_document::dom_document_validate_on_parse_read;
+use crate::ext_dom_document::dom_document_validate_on_parse_write;
+use crate::ext_dom_document::dom_document_resolve_externals_read;
+use crate::ext_dom_document::dom_document_resolve_externals_write;
+use crate::ext_dom_document::dom_document_preserve_whitespace_read;
+use crate::ext_dom_document::dom_document_preserve_whitespace_write;
+use crate::ext_dom_document::dom_document_recover_read;
+use crate::ext_dom_document::dom_document_recover_write;
+use crate::ext_dom_document::dom_document_substitute_entities_read;
+use crate::ext_dom_document::dom_document_substitute_entities_write;
+use crate::ext_dom_document::dom_document_document_uri_read;
+use crate::ext_dom_document::dom_document_document_uri_write;
+use crate::ext_dom_document::dom_document_config_read;
+use crate::ext_dom_document::zim_DOMDocument_createElement;
+use crate::ext_dom_document::zim_Dom_Document_createElement;
+use crate::ext_dom_document::zim_DOMDocument_createDocumentFragment;
+use crate::ext_dom_document::zim_DOMDocument_createTextNode;
+use crate::ext_dom_document::zim_DOMDocument_createComment;
+use crate::ext_dom_document::zim_DOMDocument_createCDATASection;
+use crate::ext_dom_document::zim_DOMDocument_createProcessingInstruction;
+use crate::ext_dom_document::zim_Dom_Document_createProcessingInstruction;
+use crate::ext_dom_document::zim_DOMDocument_createAttribute;
+use crate::ext_dom_document::zim_DOMDocument_createEntityReference;
+use crate::ext_dom_document::zim_DOMDocument_importNode;
+use crate::ext_dom_document::zim_Dom_Document_importNode;
+use crate::ext_dom_document::zim_Dom_Document_importLegacyNode;
+use crate::ext_dom_document::zim_DOMDocument_createElementNS;
+use crate::ext_dom_document::zim_Dom_Document_createElementNS;
+use crate::ext_dom_document::zim_DOMDocument_createAttributeNS;
+use crate::ext_dom_document::zim_DOMDocument_getElementById;
+use crate::ext_dom_document::zim_DOMDocument_adoptNode;
+use crate::ext_dom_document::zim_Dom_Document_adoptNode;
+use crate::ext_dom_document::zim_DOMDocument_normalizeDocument;
+use crate::ext_dom_document::zim_DOMDocument___construct;
+use crate::ext_dom_document::zim_DOMDocument_load;
+use crate::ext_dom_document::zim_DOMDocument_loadXML;
+use crate::ext_dom_document::zim_DOMDocument_save;
+use crate::ext_dom_document::zim_DOMDocument_saveXML;
+use crate::ext_dom_document::zim_Dom_XMLDocument_saveXml;
+use crate::ext_dom_document::zim_DOMDocument_xinclude;
+use crate::ext_dom_document::zim_Dom_XMLDocument_xinclude;
+use crate::ext_dom_document::zim_DOMDocument_validate;
+use crate::ext_dom_document::zim_DOMDocument_schemaValidate;
+use crate::ext_dom_document::zim_DOMDocument_schemaValidateSource;
+use crate::ext_dom_document::zim_DOMDocument_relaxNGValidate;
+use crate::ext_dom_document::zim_DOMDocument_relaxNGValidateSource;
+use crate::ext_dom_document::zim_DOMDocument_loadHTMLFile;
+use crate::ext_dom_document::zim_DOMDocument_loadHTML;
+use crate::ext_dom_document::zim_DOMDocument_saveHTMLFile;
+use crate::ext_dom_document::zim_DOMDocument_saveHTML;
+use crate::ext_dom_document::zim_DOMDocument_registerNodeClass;
+use crate::ext_dom_document::zim_Dom_Document_registerNodeClass;
+use crate::ext_dom_document::zim_DOMDocument_replaceChildren;
+use crate::ext_dom_documentfragment::zim_DOMDocumentFragment___construct;
+use crate::ext_dom_documentfragment::zim_DOMDocumentFragment_appendXML;
+use crate::ext_dom_documenttype::dom_documenttype_name_read;
+use crate::ext_dom_documenttype::dom_documenttype_entities_read;
+use crate::ext_dom_documenttype::dom_documenttype_system_id_read;
+use crate::ext_dom_documenttype::dom_documenttype_internal_subset_read;
+use crate::ext_dom_dom_iterators::php_dom_get_iterator;
+use crate::ext_dom_domimplementation::zim_DOMImplementation_hasFeature;
+use crate::ext_dom_domimplementation::zim_DOMImplementation_createDocumentType;
+use crate::ext_dom_domimplementation::zim_Dom_Implementation_createDocumentType;
+use crate::ext_dom_domimplementation::zim_DOMImplementation_createDocument;
+use crate::ext_dom_domimplementation::zim_Dom_Implementation_createDocument;
+use crate::ext_dom_domimplementation::zim_Dom_Implementation_createHTMLDocument;
+use crate::ext_dom_element::zim_DOMElement___construct;
+use crate::ext_dom_element::dom_element_tag_name_read;
+use crate::ext_dom_element::dom_element_class_name_read;
+use crate::ext_dom_element::dom_element_class_name_write;
+use crate::ext_dom_element::dom_element_class_list_zval;
+use crate::ext_dom_element::dom_element_class_list_read;
+use crate::ext_dom_element::dom_element_id_read;
+use crate::ext_dom_element::dom_element_id_write;
+use crate::ext_dom_element::dom_element_schema_type_info_read;
+use crate::ext_dom_element::zim_DOMElement_getAttribute;
+use crate::ext_dom_element::zim_DOMElement_getAttributeNames;
+use crate::ext_dom_element::zim_DOMElement_setAttribute;
+use crate::ext_dom_element::zim_DOMElement_removeAttribute;
+use crate::ext_dom_element::zim_Dom_Element_removeAttribute;
+use crate::ext_dom_element::zim_DOMElement_getAttributeNode;
+use crate::ext_dom_element::zim_DOMElement_setAttributeNode;
+use crate::ext_dom_element::zim_DOMElement_removeAttributeNode;
+use crate::ext_dom_element::zim_Dom_Element_removeAttributeNode;
+use crate::ext_dom_element::zim_Dom_Element_getElementsByTagName;
+use crate::ext_dom_element::zim_Dom_Element_getElementsByClassName;
+use crate::ext_dom_element::zim_DOMElement_getAttributeNS;
+use crate::ext_dom_element::zim_DOMElement_setAttributeNS;
+use crate::ext_dom_element::zim_DOMElement_removeAttributeNS;
+use crate::ext_dom_element::zim_DOMElement_getAttributeNodeNS;
+use crate::ext_dom_element::zim_DOMElement_setAttributeNodeNS;
+use crate::ext_dom_element::zim_Dom_Element_setAttributeNodeNS;
+use crate::ext_dom_element::zim_Dom_Element_getElementsByTagNameNS;
+use crate::ext_dom_element::zim_DOMElement_hasAttribute;
+use crate::ext_dom_element::zim_DOMElement_hasAttributeNS;
+use crate::ext_dom_element::zim_DOMElement_setIdAttribute;
+use crate::ext_dom_element::zim_DOMElement_setIdAttributeNS;
+use crate::ext_dom_element::zim_Dom_Element_setIdAttributeNS;
+use crate::ext_dom_element::zim_DOMElement_setIdAttributeNode;
+use crate::ext_dom_element::zim_Dom_Element_setIdAttributeNode;
+use crate::ext_dom_element::zim_DOMElement_remove;
+use crate::ext_dom_element::zim_DOMElement_after;
+use crate::ext_dom_element::zim_DOMElement_before;
+use crate::ext_dom_element::zim_DOMElement_append;
+use crate::ext_dom_element::zim_DOMElement_prepend;
+use crate::ext_dom_element::zim_DOMElement_replaceWith;
+use crate::ext_dom_element::zim_DOMElement_replaceChildren;
+use crate::ext_dom_element::zim_DOMElement_insertAdjacentElement;
+use crate::ext_dom_element::zim_Dom_Element_insertAdjacentElement;
+use crate::ext_dom_element::zim_DOMElement_insertAdjacentText;
+use crate::ext_dom_element::zim_Dom_Element_insertAdjacentText;
+use crate::ext_dom_element::zim_Dom_Element_insertAdjacentHTML;
+use crate::ext_dom_element::zim_DOMElement_toggleAttribute;
+use crate::ext_dom_element::zim_Dom_Element_querySelector;
+use crate::ext_dom_element::zim_Dom_Element_querySelectorAll;
+use crate::ext_dom_element::zim_Dom_Element_matches;
+use crate::ext_dom_element::zim_Dom_Element_closest;
+use crate::ext_dom_element::dom_modern_element_substituted_node_value_read;
+use crate::ext_dom_element::dom_modern_element_substituted_node_value_write;
+use crate::ext_dom_element::zim_Dom_Element_getInScopeNamespaces;
+use crate::ext_dom_element::zim_Dom_Element_getDescendantNamespaces;
+use crate::ext_dom_element::zim_Dom_Element_rename;
+use crate::ext_dom_entity::dom_entity_public_id_read;
+use crate::ext_dom_entity::dom_entity_system_id_read;
+use crate::ext_dom_entity::dom_entity_notation_name_read;
+use crate::ext_dom_entity::dom_entity_actual_encoding_read;
+use crate::ext_dom_entity::dom_entity_encoding_read;
+use crate::ext_dom_entity::dom_entity_version_read;
+use crate::ext_dom_entityreference::zim_DOMEntityReference___construct;
+use crate::ext_dom_entityreference::dom_entity_reference_child_read;
+use crate::ext_dom_entityreference::dom_entity_reference_text_content_read;
+use crate::ext_dom_entityreference::dom_entity_reference_child_nodes_read;
+use crate::ext_dom_entityreference::dom_modern_entity_reference_child_nodes_read;
+use crate::ext_dom_html_collection::zim_Dom_HTMLCollection_namedItem;
+use crate::ext_dom_html_collection::dom_html_collection_read_dimension;
+use crate::ext_dom_html_collection::dom_html_collection_has_dimension;
+use crate::ext_dom_html_collection::dom_html_collection_get_gc;
+use crate::ext_dom_html_document::dom_modern_document_implementation_read;
+use crate::ext_dom_html_document::zim_Dom_HTMLDocument_createEmpty;
+use crate::ext_dom_html_document::zim_Dom_HTMLDocument_createFromString;
+use crate::ext_dom_html_document::zim_Dom_HTMLDocument_createFromFile;
+use crate::ext_dom_html_document::zim_Dom_HTMLDocument_saveHtmlFile;
+use crate::ext_dom_html_document::zim_Dom_HTMLDocument_saveHtml;
+use crate::ext_dom_html_document::dom_html_document_encoding_write;
+use crate::ext_dom_html_document::dom_html_document_body_read;
+use crate::ext_dom_html_document::dom_html_document_head_read;
+use crate::ext_dom_html_document::dom_html_document_body_write;
+use crate::ext_dom_html_document::dom_html_document_title_read;
+use crate::ext_dom_html_document::dom_html_document_title_write;
+use crate::ext_dom_inner_outer_html_mixin::dom_element_inner_html_read;
+use crate::ext_dom_inner_outer_html_mixin::dom_element_inner_html_write;
+use crate::ext_dom_inner_outer_html_mixin::dom_element_outer_html_read;
+use crate::ext_dom_inner_outer_html_mixin::dom_element_outer_html_write;
+use crate::ext_dom_namednodemap::php_dom_get_namednodemap_length;
+use crate::ext_dom_namednodemap::dom_namednodemap_length_read;
+use crate::ext_dom_namednodemap::zim_DOMNamedNodeMap_getNamedItem;
+use crate::ext_dom_namednodemap::zim_DOMNamedNodeMap_item;
+use crate::ext_dom_namednodemap::zim_DOMNamedNodeMap_getNamedItemNS;
+use crate::ext_dom_namednodemap::zim_DOMNamedNodeMap_count;
+use crate::ext_dom_namednodemap::zim_DOMNamedNodeMap_getIterator;
+use crate::ext_dom_namespace_compat::php_dom_ns_compat_mark_attribute;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_and_document_is_html;
+use crate::ext_dom_namespace_compat::php_dom_libxml_reconcile_modern;
+use crate::ext_dom_node::dom_node_node_name_read;
+use crate::ext_dom_node::dom_node_node_value_read;
+use crate::ext_dom_node::dom_node_node_value_write;
+use crate::ext_dom_node::dom_node_node_type_read;
+use crate::ext_dom_node::dom_node_parent_node_read;
+use crate::ext_dom_node::dom_node_parent_element_read;
+use crate::ext_dom_node::dom_node_child_nodes_read;
+use crate::ext_dom_node::dom_node_last_child_read;
+use crate::ext_dom_node::dom_node_previous_sibling_read;
+use crate::ext_dom_node::dom_node_next_sibling_read;
+use crate::ext_dom_node::dom_node_previous_element_sibling_read;
+use crate::ext_dom_node::dom_node_next_element_sibling_read;
+use crate::ext_dom_node::dom_node_attributes_read;
+use crate::ext_dom_node::dom_node_is_connected_read;
+use crate::ext_dom_node::dom_node_owner_document_read;
+use crate::ext_dom_node::dom_node_namespace_uri_read;
+use crate::ext_dom_node::dom_node_prefix_read;
+use crate::ext_dom_node::dom_modern_node_prefix_read;
+use crate::ext_dom_node::dom_node_prefix_write;
+use crate::ext_dom_node::dom_node_local_name_read;
+use crate::ext_dom_node::dom_node_base_uri_read;
+use crate::ext_dom_node::dom_modern_node_base_uri_read;
+use crate::ext_dom_node::dom_node_text_content_read;
+use crate::ext_dom_node::dom_node_text_content_write;
+use crate::ext_dom_node::zim_DOMNode_insertBefore;
+use crate::ext_dom_node::zim_Dom_Node_insertBefore;
+use crate::ext_dom_node::zim_DOMNode_replaceChild;
+use crate::ext_dom_node::zim_Dom_Node_replaceChild;
+use crate::ext_dom_node::zim_DOMNode_removeChild;
+use crate::ext_dom_node::zim_Dom_Node_removeChild;
+use crate::ext_dom_node::zim_DOMNode_appendChild;
+use crate::ext_dom_node::zim_Dom_Node_appendChild;
+use crate::ext_dom_node::zim_DOMNode_hasChildNodes;
+use crate::ext_dom_node::zim_DOMNode_cloneNode;
+use crate::ext_dom_node::zim_DOMNode_normalize;
+use crate::ext_dom_node::zim_DOMNode_isSupported;
+use crate::ext_dom_node::zim_DOMNode_hasAttributes;
+use crate::ext_dom_node::zim_DOMNode_isSameNode;
+use crate::ext_dom_node::zim_Dom_Node_isSameNode;
+use crate::ext_dom_node::zim_DOMNode_isEqualNode;
+use crate::ext_dom_node::zim_Dom_Node_isEqualNode;
+use crate::ext_dom_node::zim_DOMNode_lookupPrefix;
+use crate::ext_dom_node::zim_Dom_Node_lookupPrefix;
+use crate::ext_dom_node::zim_DOMNode_isDefaultNamespace;
+use crate::ext_dom_node::zim_Dom_Node_isDefaultNamespace;
+use crate::ext_dom_node::zim_DOMNode_lookupNamespaceURI;
+use crate::ext_dom_node::zim_DOMNode_C14N;
+use crate::ext_dom_node::zim_DOMNode_C14NFile;
+use crate::ext_dom_node::zim_DOMNode_getNodePath;
+use crate::ext_dom_node::zim_Dom_Node_getNodePath;
+use crate::ext_dom_node::zim_DOMNode_getLineNo;
+use crate::ext_dom_node::zim_DOMNode_contains;
+use crate::ext_dom_node::zim_Dom_Node_contains;
+use crate::ext_dom_node::zim_DOMNode_getRootNode;
+use crate::ext_dom_node::zim_DOMNode_compareDocumentPosition;
+use crate::ext_dom_node::zim_Dom_Node_compareDocumentPosition;
+use crate::ext_dom_node::zim_Dom_Node___construct;
+use crate::ext_dom_node::zim_DOMNode___sleep;
+use crate::ext_dom_node::zim_DOMNode___wakeup;
+use crate::ext_dom_nodelist::dom_nodelist_length_read;
+use crate::ext_dom_nodelist::zim_DOMNodeList_count;
+use crate::ext_dom_nodelist::zim_DOMNodeList_item;
+use crate::ext_dom_nodelist::zim_DOMNodeList_getIterator;
+use crate::ext_dom_nodelist::dom_modern_nodelist_read_dimension;
+use crate::ext_dom_nodelist::dom_modern_nodelist_has_dimension;
+use crate::ext_dom_notation::dom_notation_public_id_read;
+use crate::ext_dom_notation::dom_notation_system_id_read;
+use crate::ext_dom_obj_map::php_dom_get_nodelist_length;
+use crate::ext_dom_private_data::php_dom_libxml_private_data_header;
+use crate::ext_dom_private_data::php_dom_ns_mapper_from_private;
+use crate::ext_dom_private_data::php_dom_private_data_destroy;
+use crate::ext_dom_processinginstruction::zim_DOMProcessingInstruction___construct;
+use crate::ext_dom_processinginstruction::dom_processinginstruction_target_read;
+use crate::ext_dom_processinginstruction::dom_processinginstruction_data_read;
+use crate::ext_dom_processinginstruction::dom_processinginstruction_data_write;
+use crate::ext_dom_text::zim_DOMText___construct;
+use crate::ext_dom_text::dom_text_whole_text_read;
+use crate::ext_dom_text::zim_DOMText_splitText;
+use crate::ext_dom_text::zim_DOMText_isWhitespaceInElementContent;
+use crate::ext_dom_token_list::dom_token_list_free_obj;
+use crate::ext_dom_token_list::dom_token_list_read_dimension;
+use crate::ext_dom_token_list::dom_token_list_has_dimension;
+use crate::ext_dom_token_list::dom_token_list_length_read;
+use crate::ext_dom_token_list::dom_token_list_value_read;
+use crate::ext_dom_token_list::dom_token_list_value_write;
+use crate::ext_dom_token_list::zim_Dom_TokenList_item;
+use crate::ext_dom_token_list::zim_Dom_TokenList_contains;
+use crate::ext_dom_token_list::zim_Dom_TokenList_add;
+use crate::ext_dom_token_list::zim_Dom_TokenList_remove;
+use crate::ext_dom_token_list::zim_Dom_TokenList_toggle;
+use crate::ext_dom_token_list::zim_Dom_TokenList_replace;
+use crate::ext_dom_token_list::zim_Dom_TokenList_supports;
+use crate::ext_dom_token_list::zim_Dom_TokenList_count;
+use crate::ext_dom_token_list::zim_Dom_TokenList_getIterator;
+use crate::ext_dom_token_list::dom_token_list_get_iterator;
+use crate::ext_dom_tree::dom_parent_node_children_read;
+use crate::ext_dom_tree::dom_parent_node_first_element_child_read;
+use crate::ext_dom_tree::dom_parent_node_last_element_child_read;
+use crate::ext_dom_tree::dom_parent_node_child_element_count;
+use crate::ext_dom_xml_document::zim_Dom_XMLDocument_createEmpty;
+use crate::ext_dom_xml_document::dom_document_convert_to_modern;
+use crate::ext_dom_xml_document::zim_Dom_XMLDocument_createFromString;
+use crate::ext_dom_xml_document::zim_Dom_XMLDocument_createFromFile;
+use crate::ext_dom_xpath::dom_xpath_objects_free_storage;
+use crate::ext_dom_xpath::dom_xpath_get_gc;
+use crate::ext_dom_xpath::zim_DOMXPath___construct;
+use crate::ext_dom_xpath::zim_Dom_XPath___construct;
+use crate::ext_dom_xpath::dom_xpath_document_read;
+use crate::ext_dom_xpath::dom_xpath_register_node_ns_read;
+use crate::ext_dom_xpath::dom_xpath_register_node_ns_write;
+use crate::ext_dom_xpath::zim_DOMXPath_registerNamespace;
+use crate::ext_dom_xpath::zim_DOMXPath_query;
+use crate::ext_dom_xpath::zim_Dom_XPath_query;
+use crate::ext_dom_xpath::zim_DOMXPath_evaluate;
+use crate::ext_dom_xpath::zim_Dom_XPath_evaluate;
+use crate::ext_dom_xpath::zim_DOMXPath_registerPhpFunctions;
+use crate::ext_dom_xpath::zim_DOMXPath_registerPhpFunctionNS;
+use crate::ext_dom_xpath::zim_DOMXPath_quote;
 use php_zend_helpers::zend_call_stack_position;
 
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -12,6 +329,42 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    fn zim_DOMElement_getElementsByTagNameNS(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zim_DOMElement_getElementsByTagName(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn dom_parent_node_children(obj: *mut dom_object) -> *mut zval;
+    fn dom_documenttype_public_id_read(
+        obj: *mut dom_object,
+        retval: *mut zval,
+    ) -> zend_result;
+    fn dom_documenttype_notations_read(
+        obj: *mut dom_object,
+        retval: *mut zval,
+    ) -> zend_result;
+    fn php_dom_private_data_create() -> *mut php_dom_private_data;
+    fn dom_node_first_child_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
+    fn dom_modern_node_child_nodes_read(
+        obj: *mut dom_object,
+        retval: *mut zval,
+    ) -> zend_result;
+    static php_dom_obj_map_noop: php_dom_obj_map_handler;
+    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
+    fn php_dom_obj_map_get_ns_named_item_into_zval(
+        objmap: *mut dom_nnodemap_object,
+        named: *const zend_string,
+        ns: *const ::core::ffi::c_char,
+        return_value: *mut zval,
+    );
+    fn php_dom_obj_map_get_item_into_zval(
+        objmap: *mut dom_nnodemap_object,
+        index: zend_long,
+        return_value: *mut zval,
+    );
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -317,12 +670,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    fn dom_xpath_objects_free_storage(object: *mut zend_object);
-    fn dom_xpath_get_gc(
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
@@ -403,1196 +750,12 @@ extern "C" {
     fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
     fn php_libxml_set_old_ns(doc: xmlDocPtr, ns: xmlNsPtr);
     fn php_libxml_attr_value(attr: *const xmlAttr, free_0: *mut bool) -> *mut xmlChar;
-    fn php_dom_libxml_private_data_header(
-        private_data: *mut php_dom_private_data,
-    ) -> *mut php_libxml_private_data_header;
-    fn php_dom_ns_mapper_from_private(
-        private_data: *mut php_dom_private_data,
-    ) -> *mut php_dom_libxml_ns_mapper;
-    fn php_dom_private_data_create() -> *mut php_dom_private_data;
-    fn php_dom_private_data_destroy(data: *mut php_dom_private_data);
     static mut zend_ce_exception: *mut zend_class_entry;
     fn php_dom_xpath_callbacks_ctor(registry: *mut php_dom_xpath_callbacks);
-    fn php_dom_get_iterator(
-        ce: *mut zend_class_entry,
-        object: *mut zval,
-        by_ref: ::core::ffi::c_int,
-    ) -> *mut zend_object_iterator;
-    fn dom_document_convert_to_modern(
-        document: *mut php_libxml_ref_obj,
-        lxml_doc: xmlDocPtr,
-    );
-    fn dom_element_class_list_zval(obj: *mut dom_object) -> *mut zval;
-    fn dom_parent_node_children(obj: *mut dom_object) -> *mut zval;
-    fn php_dom_get_namednodemap_length(obj: *mut dom_object) -> zend_long;
-    fn php_dom_obj_map_get_ns_named_item_into_zval(
-        objmap: *mut dom_nnodemap_object,
-        named: *const zend_string,
-        ns: *const ::core::ffi::c_char,
-        return_value: *mut zval,
-    );
-    fn php_dom_obj_map_get_item_into_zval(
-        objmap: *mut dom_nnodemap_object,
-        index: zend_long,
-        return_value: *mut zval,
-    );
-    fn php_dom_get_nodelist_length(obj: *mut dom_object) -> zend_long;
-    static php_dom_obj_map_noop: php_dom_obj_map_handler;
-    fn dom_modern_nodelist_read_dimension(
-        object: *mut zend_object,
-        offset: *mut zval,
-        type_0: ::core::ffi::c_int,
-        rv: *mut zval,
-    ) -> *mut zval;
-    fn dom_modern_nodelist_has_dimension(
-        object: *mut zend_object,
-        member: *mut zval,
-        check_empty: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn dom_html_collection_read_dimension(
-        object: *mut zend_object,
-        offset: *mut zval,
-        type_0: ::core::ffi::c_int,
-        rv: *mut zval,
-    ) -> *mut zval;
-    fn dom_html_collection_has_dimension(
-        object: *mut zend_object,
-        member: *mut zval,
-        check_empty: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn dom_html_collection_get_gc(
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_libxml_reconcile_modern(
-        ns_mapper: *mut php_dom_libxml_ns_mapper,
-        node: xmlNodePtr,
-    );
-    fn php_dom_ns_compat_mark_attribute(
-        mapper: *mut php_dom_libxml_ns_mapper,
-        node: xmlNodePtr,
-        ns: xmlNsPtr,
-    ) -> xmlAttrPtr;
     fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    fn php_dom_ns_is_html_and_document_is_html(nodep: *const xmlNode) -> bool;
-    fn zim_DOMCdataSection___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMComment___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_appendChild(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_C14N(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_DOMNode_C14NFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_cloneNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_getLineNo(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_getNodePath(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_hasAttributes(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_hasChildNodes(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_insertBefore(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_isDefaultNamespace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_isSameNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_isEqualNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_isSupported(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_lookupNamespaceURI(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_lookupPrefix(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_normalize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_removeChild(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_replaceChild(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_contains(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_getRootNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode_compareDocumentPosition(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode___sleep(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNode___wakeup(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMImplementation_hasFeature(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMImplementation_createDocumentType(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMImplementation_createDocument(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocumentFragment___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocumentFragment_appendXML(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_append(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_prepend(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_replaceChildren(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNodeList_count(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNodeList_getIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNodeList_item(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMCharacterData_appendData(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMCharacterData_substringData(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMCharacterData_insertData(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMCharacterData_deleteData(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMCharacterData_replaceData(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_replaceWith(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_remove(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_before(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_after(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMAttr___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMAttr_isId(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_DOMElement___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_getAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_getAttributeNames(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_getAttributeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_getAttributeNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_getAttributeNodeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_getElementsByTagName(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_getElementsByTagNameNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_hasAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_hasAttributeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_removeAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_removeAttributeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_removeAttributeNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_setAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_setAttributeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_setAttributeNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_setAttributeNodeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_setIdAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_setIdAttributeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_setIdAttributeNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_toggleAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_replaceChildren(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_insertAdjacentElement(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_insertAdjacentText(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createAttributeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createCDATASection(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createComment(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createDocumentFragment(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createElement(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createElementNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createEntityReference(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createProcessingInstruction(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_createTextNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_getElementById(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_importNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_load(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_loadXML(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_normalizeDocument(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_registerNodeClass(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_save(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_loadHTML(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_loadHTMLFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_saveHTML(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_saveHTMLFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_saveXML(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_schemaValidate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_schemaValidateSource(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_relaxNGValidate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_relaxNGValidateSource(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_validate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_xinclude(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMDocument_adoptNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMText___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMText_isWhitespaceInElementContent(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMText_splitText(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNamedNodeMap_getNamedItem(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNamedNodeMap_getNamedItemNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNamedNodeMap_item(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNamedNodeMap_count(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMNamedNodeMap_getIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMEntityReference___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMProcessingInstruction___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMXPath___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMXPath_evaluate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMXPath_query(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_DOMXPath_registerNamespace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMXPath_registerPhpFunctions(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMXPath_registerPhpFunctionNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMXPath_quote(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Dom_Implementation_createDocumentType(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Implementation_createDocument(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Implementation_createHTMLDocument(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_isEqualNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_isSameNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_compareDocumentPosition(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_contains(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_lookupPrefix(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_isDefaultNamespace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_insertBefore(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_appendChild(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_replaceChild(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_removeChild(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Node_getNodePath(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_HTMLCollection_namedItem(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_removeAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_setAttributeNodeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_removeAttributeNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_getElementsByTagName(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_getElementsByTagNameNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_getElementsByClassName(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_insertAdjacentElement(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_insertAdjacentText(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_insertAdjacentHTML(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_setIdAttributeNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_setIdAttributeNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_querySelector(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_querySelectorAll(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_closest(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_matches(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_getInScopeNamespaces(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_getDescendantNamespaces(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Element_rename(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_CharacterData_appendData(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_CharacterData_insertData(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_CharacterData_deleteData(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_CharacterData_replaceData(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Document_createElement(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Document_createElementNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Document_createProcessingInstruction(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Document_importNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Document_adoptNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Document_registerNodeClass(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_Document_importLegacyNode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_HTMLDocument_createEmpty(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_HTMLDocument_createFromFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_HTMLDocument_createFromString(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_XMLDocument_saveXml(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_HTMLDocument_saveHtml(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_HTMLDocument_saveHtmlFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_XMLDocument_createEmpty(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_XMLDocument_createFromFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_XMLDocument_createFromString(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_XMLDocument_xinclude(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_TokenList_item(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_TokenList_contains(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_TokenList_add(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_TokenList_remove(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_TokenList_toggle(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_TokenList_replace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_TokenList_supports(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_TokenList_count(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_TokenList_getIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_XPath___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_XPath_evaluate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Dom_XPath_query(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn dom_attr_name_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_attr_specified_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_attr_value_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_attr_value_write(obj: *mut dom_object, newval: *mut zval) -> zend_result;
-    fn dom_attr_owner_element_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_attr_schema_type_info_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_characterdata_data_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_characterdata_data_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_characterdata_length_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_doctype_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_document_implementation_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_modern_document_implementation_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_document_element_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_encoding_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_actual_encoding_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_encoding_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_standalone_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_standalone_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_version_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_document_version_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_strict_error_checking_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_strict_error_checking_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_document_uri_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_document_uri_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_config_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_document_format_output_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_format_output_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_validate_on_parse_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_validate_on_parse_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_resolve_externals_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_resolve_externals_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_preserve_whitespace_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_preserve_whitespace_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_recover_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_document_recover_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_substitute_entities_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_document_substitute_entities_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_html_document_encoding_write(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_html_document_body_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_html_document_body_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_html_document_head_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_html_document_title_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_html_document_title_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_documenttype_name_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_documenttype_entities_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_documenttype_notations_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_documenttype_public_id_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_documenttype_system_id_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_documenttype_internal_subset_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_element_tag_name_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_element_class_name_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_element_class_name_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_element_id_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_element_id_write(obj: *mut dom_object, newval: *mut zval) -> zend_result;
-    fn dom_element_schema_type_info_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_element_inner_html_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_element_inner_html_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_element_outer_html_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_element_outer_html_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_element_class_list_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_modern_element_substituted_node_value_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_modern_element_substituted_node_value_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_entity_public_id_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_entity_system_id_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_entity_notation_name_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_entity_actual_encoding_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_entity_encoding_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_entity_version_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_entity_reference_child_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_entity_reference_text_content_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_entity_reference_child_nodes_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_modern_entity_reference_child_nodes_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_namednodemap_length_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_parent_node_children_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_parent_node_first_element_child_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_parent_node_last_element_child_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_parent_node_child_element_count(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_node_name_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_node_node_value_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_node_node_value_write(obj: *mut dom_object, newval: *mut zval) -> zend_result;
-    fn dom_node_node_type_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_node_parent_node_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_node_parent_element_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_child_nodes_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_modern_node_child_nodes_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_first_child_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_node_last_child_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_node_previous_sibling_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_next_sibling_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_previous_element_sibling_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_next_element_sibling_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_attributes_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_node_is_connected_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_owner_document_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_namespace_uri_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_prefix_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_modern_node_prefix_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_prefix_write(obj: *mut dom_object, newval: *mut zval) -> zend_result;
-    fn dom_node_local_name_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_node_base_uri_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_modern_node_base_uri_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_text_content_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_node_text_content_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_nodelist_length_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_notation_public_id_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_notation_system_id_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_processinginstruction_target_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_processinginstruction_data_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_processinginstruction_data_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_text_whole_text_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_token_list_length_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_token_list_value_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_token_list_value_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_xpath_document_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_xpath_register_node_ns_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_xpath_register_node_ns_write(
-        obj: *mut dom_object,
-        newval: *mut zval,
-    ) -> zend_result;
-    fn dom_token_list_free_obj(object: *mut zend_object);
-    fn dom_token_list_read_dimension(
-        object: *mut zend_object,
-        offset: *mut zval,
-        type_0: ::core::ffi::c_int,
-        rv: *mut zval,
-    ) -> *mut zval;
-    fn dom_token_list_has_dimension(
-        object: *mut zend_object,
-        offset: *mut zval,
-        check_empty: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn dom_token_list_get_iterator(
-        ce: *mut zend_class_entry,
-        object: *mut zval,
-        by_ref: ::core::ffi::c_int,
-    ) -> *mut zend_object_iterator;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
@@ -2208,7 +1371,6 @@ pub static mut dom_node_class_entry: *mut zend_class_entry = ::core::ptr::null::
 pub static mut dom_modern_node_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_domexception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2236,35 +1398,27 @@ pub static mut dom_documentfragment_class_entry: *mut zend_class_entry = ::core:
 pub static mut dom_modern_documentfragment_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_document_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_html_document_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_xml_document_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_nodelist_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_nodelist_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_namednodemap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_namednodemap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_dtd_namednodemap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2278,19 +1432,15 @@ pub static mut dom_characterdata_class_entry: *mut zend_class_entry = ::core::pt
 pub static mut dom_modern_characterdata_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_attr_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_attr_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_element_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_element_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2315,11 +1465,9 @@ pub static mut dom_cdatasection_class_entry: *mut zend_class_entry = ::core::ptr
 pub static mut dom_modern_cdatasection_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_documenttype_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_documenttype_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2347,11 +1495,9 @@ pub static mut dom_processinginstruction_class_entry: *mut zend_class_entry = ::
 pub static mut dom_modern_processinginstruction_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_abstract_base_document_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_token_list_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2361,15 +1507,12 @@ pub static mut dom_xpath_class_entry: *mut zend_class_entry = ::core::ptr::null:
 pub static mut dom_modern_xpath_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_namespace_node_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_adjacent_position_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_namespace_info_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -3453,14 +2596,12 @@ static mut dom_xpath_prop_handlers: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_is_read_only(mut node: *const xmlNode) -> bool {
     match (*node).type_0 as ::core::ffi::c_uint {
         5 | 6 | 10 | 12 | 14 | 15 | 16 | 17 | 18 => return true_0 != 0,
         _ => return php_zend_type_core::ptr_is_absent((*node).doc.is_null()),
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_node_children_valid(mut node: *const xmlNode) -> bool {
     match (*node).type_0 as ::core::ffi::c_uint {
         10 | 14 | 7 | 8 | 3 | 4 | 12 => return false_0 != 0,
@@ -3477,14 +2618,12 @@ static mut default_doc_props: libxml_doc_props = _libxml_doc_props {
     stricterror: true_0 != 0,
     recover: false_0 != 0,
 };
-#[no_mangle]
 pub static mut dom_globals: zend_dom_globals = _zend_dom_globals {
     suppress_warnings: false,
 };
 pub unsafe extern "C" fn zm_globals_ctor_dom(mut dom_globals_0: *mut zend_dom_globals) {
     (*dom_globals_0).suppress_warnings = false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_doc_props(
     mut document: *mut php_libxml_ref_obj,
 ) -> dom_doc_propsptr {
@@ -3610,7 +2749,6 @@ pub unsafe extern "C" fn dom_get_doc_props(
         return doc_props;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_doc_props_read_only(
     mut document: *const php_libxml_ref_obj,
 ) -> *const libxml_doc_props {
@@ -3721,7 +2859,6 @@ unsafe fn dom_copy_document_ref(
         (*dest_doc).handlers = (*source_doc).handlers;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_set_doc_classmap(
     mut document: *mut php_libxml_ref_obj,
     mut basece: *mut zend_class_entry,
@@ -3843,13 +2980,11 @@ pub unsafe extern "C" fn dom_get_doc_classmap(
     }
     return basece;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_strict_error(
     mut document: *mut php_libxml_ref_obj,
 ) -> bool {
     return (*dom_get_doc_props_read_only(document)).stricterror;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_object_get_node(mut obj: *mut dom_object) -> xmlNodePtr {
     if php_zend_type_core::ptr_is_present(obj.is_null()) && php_zend_type_core::ptr_is_present((*obj).ptr.is_null()) {
         return (*((*obj).ptr as *mut php_libxml_node_ptr)).node
@@ -3857,7 +2992,6 @@ pub unsafe extern "C" fn dom_object_get_node(mut obj: *mut dom_object) -> xmlNod
         return ::core::ptr::null_mut::<xmlNode>()
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_object_get_data(
     mut obj: xmlNodePtr,
 ) -> *mut dom_object {
@@ -4277,7 +3411,6 @@ pub unsafe extern "C" fn zif_Dom_import_simplexml(
 ) {
     dom_import_simplexml_common(execute_data, return_value, PHP_LIBXML_CLASS_MODERN);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_update_document_after_clone(
     mut original: *mut dom_object,
     mut original_node: xmlNodePtr,
@@ -8816,7 +7949,6 @@ pub unsafe extern "C" fn zm_shutdown_dom(
     zend_hash_destroy(&raw mut classes);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn node_list_unlink(mut node: xmlNodePtr) {
     let mut wrapper: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     while php_zend_type_core::ptr_is_present(node.is_null()) {
@@ -8997,7 +8129,6 @@ unsafe fn dom_get_element_ce(
         return dom_element_class_entry
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_create_nullable_object(
     mut obj: xmlNodePtr,
     mut return_value: *mut zval,
@@ -9087,7 +8218,6 @@ pub unsafe extern "C" fn php_dom_create_object(
     php_dom_instantiate_object_helper(return_value, ce, obj, domobj);
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_instantiate_object_helper(
     mut return_value: *mut zval,
     mut ce: *mut zend_class_entry,
@@ -9114,14 +8244,12 @@ pub unsafe extern "C" fn php_dom_instantiate_object_helper(
     );
     return intern;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_create_implementation(
     mut retval: *mut zval,
     mut modern: bool,
 ) {
     object_init_ex(retval, dom_get_domimplementation_ce(modern));
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_hierarchy(
     mut parent: xmlNodePtr,
     mut child: xmlNodePtr,
@@ -9144,7 +8272,6 @@ pub unsafe extern "C" fn dom_hierarchy(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_has_feature(
     mut feature: *mut zend_string,
     mut version: *mut zend_string,
@@ -9246,7 +8373,6 @@ unsafe fn dom_match_qualified_name_for_tag_name_equality(
     };
     return dom_match_qualified_name_according_to_spec(local_to_use, nodep);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_elements_by_tag_name_ns_raw(
     mut basep: xmlNodePtr,
     mut nodep: xmlNodePtr,
@@ -9352,7 +8478,6 @@ unsafe fn dom_normalize_check_stack_limit() -> bool {
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_normalize_legacy(mut nodep: xmlNodePtr) {
     if dom_normalize_check_stack_limit()
     {
@@ -9384,7 +8509,6 @@ pub unsafe extern "C" fn php_dom_normalize_legacy(mut nodep: xmlNodePtr) {
         child = (*child).next as xmlNodePtr;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_normalize_modern(mut this: xmlNodePtr) {
     if dom_normalize_check_stack_limit()
     {
@@ -9447,7 +8571,6 @@ unsafe fn dom_reconcile_ns_internal(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_reconcile_ns(mut doc: xmlDocPtr, mut nodep: xmlNodePtr) {
     if (*nodep).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -9482,7 +8605,6 @@ unsafe fn dom_reconcile_ns_list_internal(
         nodep = (*nodep).next as xmlNodePtr;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_reconcile_ns_list(
     mut doc: xmlDocPtr,
     mut nodep: xmlNodePtr,
@@ -9497,7 +8619,6 @@ pub unsafe extern "C" fn dom_reconcile_ns_list(
         nodep = (*nodep).next as xmlNodePtr;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_validate_and_extract(
     mut namespace: *const zend_string,
     mut qname: *const zend_string,
@@ -9585,7 +8706,6 @@ pub unsafe extern "C" fn dom_validate_and_extract(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_check_qname(
     mut qname: *mut ::core::ffi::c_char,
     mut localname: *mut *mut ::core::ffi::c_char,
@@ -9614,7 +8734,6 @@ pub unsafe extern "C" fn dom_check_qname(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_ns_resolve_prefix_conflict(
     mut tree: xmlNodePtr,
     mut uri: *const ::core::ffi::c_char,
@@ -9659,7 +8778,6 @@ pub unsafe extern "C" fn dom_get_ns_resolve_prefix_conflict(
         &raw mut prefix as *mut ::core::ffi::c_char as *const xmlChar,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_ns_unchecked(
     mut nodep: xmlNodePtr,
     mut uri: *mut ::core::ffi::c_char,
@@ -9675,7 +8793,6 @@ pub unsafe extern "C" fn dom_get_ns_unchecked(
     }
     return nsptr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_ns(
     mut nodep: xmlNodePtr,
     mut uri: *mut ::core::ffi::c_char,
@@ -9702,7 +8819,6 @@ pub unsafe extern "C" fn dom_get_ns(
     *errorcode = NAMESPACE_ERR as ::core::ffi::c_int;
     return ::core::ptr::null_mut::<xmlNs>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_nsdecl(
     mut node: *mut xmlNode,
     mut localName: *mut xmlChar,
@@ -9775,7 +8891,6 @@ unsafe fn php_dom_create_fake_namespace_decl_node_ptr(
     (*attrp).ns = curns as *mut xmlNs;
     return attrp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_create_fake_namespace_decl(
     mut nodep: xmlNodePtr,
     mut original: xmlNsPtr,
@@ -9870,7 +8985,6 @@ unsafe extern "C" fn dom_nodelist_has_dimension(
         && offset < php_dom_get_nodelist_length(php_dom_obj_from_obj(object)))
         as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_remove_all_children(mut nodep: xmlNodePtr) {
     if php_zend_type_core::ptr_is_present((*nodep).children.is_null()) {
         node_list_unlink((*nodep).children as xmlNodePtr);
@@ -9879,7 +8993,6 @@ pub unsafe extern "C" fn dom_remove_all_children(mut nodep: xmlNodePtr) {
         (*nodep).last = ::core::ptr::null_mut::<_xmlNode>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_set_attribute_value(
     mut element: xmlNodePtr,
     mut ns: xmlNsPtr,
@@ -9899,7 +9012,6 @@ pub unsafe extern "C" fn dom_set_attribute_value(
     }
     return xmlSetNsProp(element, ns, name, value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_get_content_into_zval(
     mut nodep: *const xmlNode,
     mut return_value: *mut zval,
@@ -10323,7 +9435,6 @@ unsafe fn dom_clone_helper(
     }
     return outer_clone;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_clone_node(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
@@ -10379,7 +9490,6 @@ pub unsafe extern "C" fn dom_clone_node(
         return xmlDocCopyNode(node, doc, extended_recursive);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_has_child_of_type(
     mut node: xmlNodePtr,
     mut type_0: xmlElementType,
@@ -10393,7 +9503,6 @@ pub unsafe extern "C" fn php_dom_has_child_of_type(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_has_sibling_following_node(
     mut node: xmlNodePtr,
     mut type_0: xmlElementType,
@@ -10407,7 +9516,6 @@ pub unsafe extern "C" fn php_dom_has_sibling_following_node(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_has_sibling_preceding_node(
     mut node: xmlNodePtr,
     mut type_0: xmlElementType,
@@ -10421,7 +9529,6 @@ pub unsafe extern "C" fn php_dom_has_sibling_preceding_node(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_get_attribute_node(
     mut elem: xmlNodePtr,
     mut name: *const xmlChar,
@@ -10491,7 +9598,6 @@ pub unsafe extern "C" fn php_dom_libxml_fix_file_path(
     }
     return path;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_create_html_doc() -> xmlDocPtr {
     let mut lxml_doc: xmlDocPtr = htmlNewDocNoDtD(
         ::core::ptr::null::<xmlChar>(),

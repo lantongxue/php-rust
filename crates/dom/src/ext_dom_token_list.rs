@@ -1,3 +1,6 @@
+use crate::ext_dom_domexception::php_dom_throw_error_with_message;
+use crate::ext_dom_infra::ascii_whitespace;
+use crate::ext_dom_php_dom::dom_set_attribute_value;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -184,12 +187,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn zend_use_resource_as_offset(dim: *const zval);
     fn zend_object_std_dtor(object: *mut zend_object);
-    fn dom_set_attribute_value(
-        element: xmlNodePtr,
-        ns: xmlNsPtr,
-        name: *const xmlChar,
-        value: *const xmlChar,
-    ) -> xmlAttrPtr;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlHasNsProp(
         node: *const xmlNode,
@@ -206,12 +203,6 @@ extern "C" {
     fn php_libxml_node_free_resource(node: xmlNodePtr);
     fn php_libxml_attr_value(attr: *const xmlAttr, free_0: *mut bool) -> *mut xmlChar;
     static mut zend_ce_type_error: *mut zend_class_entry;
-    fn php_dom_throw_error_with_message(
-        error_code: dom_exception_code,
-        error_message: *const ::core::ffi::c_char,
-        strict_error: bool,
-    );
-    static mut ascii_whitespace: *const ::core::ffi::c_char;
     fn zend_create_internal_iterator_zval(
         return_value: *mut zval,
         obj: *mut zval,
@@ -661,7 +652,6 @@ unsafe fn dom_add_token(mut ht: *mut HashTable, mut token: *mut zend_string) {
     }) as uint32_t;
     zend_hash_add(ht, token as *mut zend_string, &raw mut zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_ordered_set_parser(
     mut token_set: *mut HashTable,
     mut position: *const ::core::ffi::c_char,
@@ -683,7 +673,6 @@ pub unsafe extern "C" fn dom_ordered_set_parser(
         position = position.offset(strspn(position, ascii_whitespace) as isize);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_ordered_set_all_contained(
     mut token_set: *mut HashTable,
     mut value: *const ::core::ffi::c_char,
@@ -1149,7 +1138,6 @@ unsafe fn dom_token_list_ensure_set_up_to_date(
         xmlFree.expect("non-null function pointer")(value as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_token_list_ctor(
     mut intern: *mut dom_token_list_object,
     mut element_obj: *mut dom_object,
@@ -1167,7 +1155,6 @@ pub unsafe extern "C" fn dom_token_list_ctor(
     _zend_hash_init(token_set, 0 as uint32_t, None, false);
     dom_token_list_update_set(intern, token_set);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_token_list_free_obj(mut object: *mut zend_object) {
     let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *(object));
     zend_object_std_dtor(object);
@@ -1269,7 +1256,6 @@ unsafe fn dom_token_list_offset_convert_to_long(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_token_list_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
@@ -1297,7 +1283,6 @@ pub unsafe extern "C" fn dom_token_list_read_dimension(
         return rv;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_token_list_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
@@ -1329,7 +1314,6 @@ pub unsafe extern "C" fn dom_token_list_has_dimension(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_token_list_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1344,7 +1328,6 @@ pub unsafe extern "C" fn dom_token_list_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_token_list_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1374,7 +1357,6 @@ pub unsafe extern "C" fn dom_token_list_value_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_token_list_value_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -1398,7 +1380,6 @@ pub unsafe extern "C" fn dom_token_list_value_write(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_TokenList_item(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1479,7 +1460,6 @@ pub unsafe extern "C" fn zim_Dom_TokenList_item(
         index,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_TokenList_contains(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1621,7 +1601,6 @@ unsafe fn dom_validate_tokens_varargs(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_TokenList_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1698,7 +1677,6 @@ pub unsafe extern "C" fn zim_Dom_TokenList_add(
     }
     dom_token_list_update(intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_TokenList_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1775,7 +1753,6 @@ pub unsafe extern "C" fn zim_Dom_TokenList_remove(
     }
     dom_token_list_update(intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1914,7 +1891,6 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_TokenList_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2053,7 +2029,6 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
     dom_token_list_update(intern);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_TokenList_supports(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2133,7 +2108,6 @@ pub unsafe extern "C" fn zim_Dom_TokenList_supports(
             as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_TokenList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2151,7 +2125,6 @@ pub unsafe extern "C" fn zim_Dom_TokenList_count(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Dom_TokenList_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2270,7 +2243,6 @@ static dom_token_list_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterato
         get_gc: None,
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn dom_token_list_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,

@@ -1,3 +1,6 @@
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_php_dom::dom_object_get_node;
+use crate::ext_dom_php_dom::php_dom_get_content_into_zval;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -48,11 +51,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn php_dom_get_content_into_zval(
-        nodep: *const xmlNode,
-        target: *mut zval,
-        default_is_null: bool,
-    );
     fn xmlValidateName(
         value: *const xmlChar,
         space: ::core::ffi::c_int,
@@ -69,8 +67,6 @@ extern "C" {
         private_data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_uint;
     fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -339,7 +335,6 @@ use php_zend_helpers::zend_string_init;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMProcessingInstruction___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -388,7 +383,6 @@ pub unsafe extern "C" fn zim_DOMProcessingInstruction___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_processinginstruction_target_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -409,7 +403,6 @@ pub unsafe extern "C" fn dom_processinginstruction_target_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_processinginstruction_data_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -422,7 +415,6 @@ pub unsafe extern "C" fn dom_processinginstruction_data_read(
     php_dom_get_content_into_zval(nodep as *const xmlNode, retval, false_0 != 0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_processinginstruction_data_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,

@@ -1,3 +1,9 @@
+use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_node::dom_node_get_node_name_attribute_or_element;
+use crate::ext_dom_php_dom::dom_object_get_node;
+use crate::ext_dom_php_dom::php_dom_create_nullable_object;
+use crate::ext_dom_php_dom::dom_remove_all_children;
+use crate::ext_dom_php_dom::php_dom_get_content_into_zval;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -54,21 +60,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn php_dom_get_content_into_zval(
-        nodep: *const xmlNode,
-        target: *mut zval,
-        default_is_null: bool,
-    );
-    fn dom_node_get_node_name_attribute_or_element(
-        nodep: *const xmlNode,
-        uppercase: bool,
-    ) -> *mut zend_string;
-    fn php_dom_create_nullable_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
-    fn dom_remove_all_children(nodep: xmlNodePtr);
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlValidateName(
         value: *const xmlChar,
@@ -99,8 +90,6 @@ extern "C" {
     ) -> ::core::ffi::c_uint;
     fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
     fn php_libxml_attr_value(attr: *const xmlAttr, free: *mut bool) -> *mut xmlChar;
-    fn dom_object_get_node(obj: *mut dom_object) -> xmlNodePtr;
-    fn php_dom_throw_error(error_code: dom_exception_code, strict_error: bool);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -379,7 +368,6 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMAttr___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -433,7 +421,6 @@ pub unsafe extern "C" fn zim_DOMAttr___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_attr_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -466,7 +453,6 @@ pub unsafe extern "C" fn dom_attr_name_read(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_attr_specified_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -474,7 +460,6 @@ pub unsafe extern "C" fn dom_attr_specified_read(
     (*retval).u1.type_info = IS_TRUE as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_attr_value_will_change(
     mut obj: *mut dom_object,
     mut attrp: xmlAttrPtr,
@@ -487,7 +472,6 @@ pub unsafe extern "C" fn dom_attr_value_will_change(
     }
     dom_mark_ids_modified((*obj).document);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_attr_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -500,7 +484,6 @@ pub unsafe extern "C" fn dom_attr_value_read(
     php_dom_get_content_into_zval(attrp as *const xmlNode, retval, false_0 != 0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_attr_value_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
@@ -529,7 +512,6 @@ pub unsafe extern "C" fn dom_attr_value_write(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_attr_owner_element_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -543,7 +525,6 @@ pub unsafe extern "C" fn dom_attr_owner_element_read(
     php_dom_create_nullable_object(nodeparent, retval, obj);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_attr_schema_type_info_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -551,7 +532,6 @@ pub unsafe extern "C" fn dom_attr_schema_type_info_read(
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DOMAttr_isId(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -582,7 +562,6 @@ pub unsafe extern "C" fn zim_DOMAttr_isId(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_compare_value(
     mut attr: *const xmlAttr,
     mut value: *const xmlChar,

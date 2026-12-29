@@ -17,7 +17,6 @@ pub const LZF_MAX_REF: ::core::ffi::c_int = ((1 as ::core::ffi::c_int)
     << 8 as ::core::ffi::c_int) + ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int);
 pub const HSIZE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 16 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn lzf_compress(
     in_data: *const ::core::ffi::c_void,
     mut in_len: ::core::ffi::c_uint,

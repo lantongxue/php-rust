@@ -112,10 +112,8 @@ use php_zend_helpers::zend_string_ftruncate;
 
 use php_zend_helpers::zend_string_truncate;
 
-#[no_mangle]
 pub static mut ascii_whitespace: *const ::core::ffi::c_char = b"\t\n\x0C\r \0"
     as *const u8 as *const ::core::ffi::c_char;
-#[no_mangle]
 pub unsafe extern "C" fn dom_strip_and_collapse_ascii_whitespace(
     mut input: *mut zend_string,
 ) -> *mut zend_string {
