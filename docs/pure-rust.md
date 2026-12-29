@@ -5361,3 +5361,40 @@ standard offset 2880。php-test
   use 转换（src/main/standard 优先）、W2 handler 样板、
   opcache 签名擦除 119、sys 按库隔离；standard offset
   1720。php-test 不刷新。
+
+- 第 150 轮（2026-12-29，128 计划 W1 跨 crate use 转换 +
+  src 同 crate + opcache 签名擦除尾）：主线仍 R630
+  `dd6139db` 无新合并。转换器按定义 crate 分片：删 extern
+  声明、加跨 crate `use <lib>::<mod>::<name>` 并按依赖环
+  检查加 Cargo 依赖（环上按边权恢复少数方向）、剥
+  #[no_mangle]，编译器引导恢复锚点型不匹配（首验失败
+  如实保留；check 须 workspace 排除三 cdylib + 根包
+  release 双跑，validate 构建为最终后盾，sync 竞态曾使
+  check 假绿）。b1 main 定义候选 306 保留 254（52 crate
+  加 main 依赖，`585dbbc9` offset1760 21 过/双边同失败 1/
+  跳 18，构建 202s）；b2 standard/lexbor/lexbor-ext/
+  lexbor-html/dom/uri/libxml/spl/opcache/pcre/mysqlnd
+  候选 390 保留 189（standard↔uri、pcre→standard→main→
+  opcache 环恢复 5，lexbor 重名/锚点恢复多，`60d8d36d`
+  offset1800 18/22，构建 229s；VPS target 12G 超阈值持锁
+  cargo clean，盘 4.2G→17G）；b3 src 同 crate 候选 358
+  保留 321（`c0bb89ce` offset1840 双边同失败 3/跳 37，
+  构建 57s）；b4 全 crate 尾候选 318 保留 41 + opcache
+  擦除签名声明 `fn name();` 内部定义 19 处改真实签名
+  use（余 25 处定义在 src/外部，登记隔离；redis handler
+  A 档已于前轮剥完、zim 余 2/zif 余 185）（`262ecfe5`
+  offset1880 双边同失败 8/跳 32，构建 79s）。各批冒烟
+  逐字节一致，php -m 79 行差仅 oracle 缺 PECL，standard
+  Rust 独有失败各批 0。度量拆分：no_mangle 4,637→3,832
+  （-805 剥属性，不降 unsafe 本身不冒充），unsafe
+  27,385→27,383，extern "C" 21,337→21,335，*mut
+  287,658→285,687、static mut 4,094→3,967（extern 声明
+  删除带走的签名文本），transmute 1,166、export_name 83
+  持平，forbid 15+64、crate 96。尚未真正纯 Rust。剩余
+  no_mangle 3,832 大头为同 crate 锚点型（lexbor/redis/
+  intl 等）与 src 定义被各 crate 引用的跨界（须 src 核心
+  抽 crate 或锚点型名义化，普查无记忆勿盲目重 apply）。
+  下一轮按 128 计划：W5 src 核心单线评估抽取（zend 核心
+  crate 化解锁 src 定义跨界）、锚点型名义化、W4 sys 按库
+  隔离、W6 dl 217 登记；standard offset 1920。php-test
+  不刷新。
