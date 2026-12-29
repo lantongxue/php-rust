@@ -930,7 +930,6 @@ unsafe fn prepare_search_key(
     *name_length = (*name_length).wrapping_add(extra_length as ::core::ffi::c_uint);
     return element;
 }
-#[no_mangle]
 pub unsafe extern "C" fn replace_star_by_null(
     mut name: *const ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_int,
@@ -2276,7 +2275,6 @@ pub unsafe extern "C" fn xdebug_var_export_options_from_ini() -> *mut xdebug_var
     (*options).no_decoration = 0 as ::core::ffi::c_int;
     return options;
 }
-#[no_mangle]
 pub static mut xdebug_var_nolimit_options: xdebug_var_export_options = xdebug_var_export_options {
     max_children: XDEBUG_MAX_INT,
     max_data: XDEBUG_MAX_INT,
@@ -2289,7 +2287,6 @@ pub static mut xdebug_var_nolimit_options: xdebug_var_export_options = xdebug_va
         as *mut xdebug_var_runtime_page,
     no_decoration: 0 as ::core::ffi::c_int,
 };
-#[no_mangle]
 pub extern "C" fn xdebug_var_get_nolimit_options() -> *mut xdebug_var_export_options {
     return &raw mut xdebug_var_nolimit_options;
 }

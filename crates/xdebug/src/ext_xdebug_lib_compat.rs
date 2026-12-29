@@ -314,7 +314,6 @@ use php_zend_helpers::zend_string_truncate;
 
 use php_zend_helpers::zend_string_release;
 
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_str_to_str(
     mut haystack: *mut ::core::ffi::c_char,
     mut length: size_t,
@@ -1065,7 +1064,6 @@ pub unsafe extern "C" fn xdebug_setcookie(
         zend_string_release(domain_s as *mut zend_string);
     } else {};
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_compiled_variable_name(
     mut op_array: *mut zend_op_array,
     mut var: uint32_t,

@@ -1343,7 +1343,6 @@ unsafe fn xdebug_var_synopsis_html(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_zval_synopsis_html(
     mut name: *const ::core::ffi::c_char,
     mut val: *mut zval,

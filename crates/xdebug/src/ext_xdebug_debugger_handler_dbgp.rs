@@ -9887,7 +9887,6 @@ unsafe extern "C" fn xdebug_compare_brk_info(
         as *mut xdebug_brk_info;
     return ((*a).id > (*b).id) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_init(
     mut context: *mut xdebug_con,
     mut mode: ::core::ffi::c_int,
@@ -10269,7 +10268,6 @@ pub unsafe extern "C" fn xdebug_dbgp_init(
     xdebug_dbgp_cmdloop(context, XDEBUG_CMDLOOP_BAIL);
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_deinit(
     mut context: *mut xdebug_con,
 ) -> ::core::ffi::c_int {
@@ -10403,7 +10401,6 @@ pub unsafe extern "C" fn xdebug_dbgp_deinit(
     xdebug_mark_debug_connection_not_active();
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_error(
     mut context: *mut xdebug_con,
     mut type_0: ::core::ffi::c_int,
@@ -10573,7 +10570,6 @@ pub unsafe extern "C" fn xdebug_dbgp_error(
     xdebug_dbgp_cmdloop(context, XDEBUG_CMDLOOP_BAIL);
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_break_on_line(
     mut context: *mut xdebug_con,
     mut brk: *mut xdebug_brk_info,
@@ -10683,7 +10679,6 @@ pub unsafe extern "C" fn xdebug_dbgp_break_on_line(
     zend_string_release(resolved_filename as *mut zend_string);
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_breakpoint(
     mut context: *mut xdebug_con,
     mut stack: *mut xdebug_vector,
@@ -11263,7 +11258,6 @@ unsafe extern "C" fn breakpoint_resolve_helper(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_resolve_breakpoints(
     mut context: *mut xdebug_con,
     mut filename: *mut zend_string,
@@ -11310,7 +11304,6 @@ pub unsafe extern "C" fn xdebug_dbgp_resolve_breakpoints(
     );
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_stream_output(
     mut string: *const ::core::ffi::c_char,
     mut length: ::core::ffi::c_uint,
@@ -11332,7 +11325,6 @@ pub unsafe extern "C" fn xdebug_dbgp_stream_output(
     }
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_notification(
     mut context: *mut xdebug_con,
     mut filename: *mut xdebug_str,
@@ -11493,7 +11485,6 @@ pub unsafe extern "C" fn xdebug_dbgp_notification(
     xdebug_xml_node_dtor(response);
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_user_notify(
     mut context: *mut xdebug_con,
     mut filename: *mut zend_string,
@@ -11656,7 +11647,6 @@ unsafe fn create_eval_key_id(
 ) -> *mut ::core::ffi::c_char {
     return xdebug_sprintf(b"%04x\0" as *const u8 as *const ::core::ffi::c_char, id);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_dbgp_register_eval_id(
     mut context: *mut xdebug_con,
     mut fse: *mut function_stack_entry,

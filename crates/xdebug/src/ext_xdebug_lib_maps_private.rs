@@ -488,7 +488,6 @@ pub unsafe extern "C" fn xdebug_path_map_range_set(
     (*range).local_begin = local_begin;
     (*range).local_end = local_end;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_map_range_copy(
     mut from: *mut xdebug_path_map_range,
     mut to: *mut xdebug_path_map_range,
@@ -504,7 +503,6 @@ pub unsafe extern "C" fn xdebug_path_map_range_copy(
     (*to).local_begin = (*from).local_begin;
     (*to).local_end = (*from).local_end;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_path_map_range_dtor(
     mut range: *mut xdebug_path_map_range,
 ) {

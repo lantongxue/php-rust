@@ -525,7 +525,6 @@ unsafe extern "C" fn php_gziop_set_option(
     }
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
 }
-#[no_mangle]
 pub static mut php_stream_gzio_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(

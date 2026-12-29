@@ -622,7 +622,6 @@ pub unsafe extern "C" fn xdebug_profiler_exit_function_handler() {
     deinit_if_active();
     xdebug_profiler_free_function_details(fse);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_exit_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
@@ -737,7 +736,6 @@ unsafe fn profiler_write_header(
     );
     xdebug_file_flush(file);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_init(
     mut script_name: *mut ::core::ffi::c_char,
 ) {
@@ -834,7 +832,6 @@ pub unsafe extern "C" fn xdebug_profiler_init(
     free(filename as *mut ::core::ffi::c_void);
     free(fname as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_deinit() {
     let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
         xdebug_globals.globals.base.stack,
@@ -885,13 +882,11 @@ unsafe fn xdebug_profiler_function_push(mut fse: *mut function_stack_entry) {
         ) as ::core::ffi::c_long as ::core::ffi::c_long;
     (*fse).profile.mem_mark = 0 as ::core::ffi::c_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_function_continue(
     mut fse: *mut function_stack_entry,
 ) {
     (*fse).profile.nanotime_mark = xdebug_get_nanotime();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_function_pause(
     mut fse: *mut function_stack_entry,
 ) {
@@ -967,7 +962,6 @@ unsafe fn add_functionname_ref(
         xdebug_str_add(buffer, name, 0 as ::core::ffi::c_int);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_add_function_details_user(
     mut fse: *mut function_stack_entry,
     mut op_array: *mut zend_op_array,
@@ -1018,7 +1012,6 @@ pub unsafe extern "C" fn xdebug_profiler_add_function_details_user(
     ) as *mut zend_string;
     free(tmp_name as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_add_function_details_internal(
     mut fse: *mut function_stack_entry,
 ) {

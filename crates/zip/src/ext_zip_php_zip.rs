@@ -2139,7 +2139,6 @@ unsafe fn php_zipobj_closing(mut obj: *mut ze_zip_object) -> bool {
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_zip_glob(
     mut pattern: *mut ::core::ffi::c_char,
     mut pattern_len: ::core::ffi::c_int,
@@ -2265,7 +2264,6 @@ pub unsafe extern "C" fn php_zip_glob(
     php_globfree(&raw mut globbuf);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_zip_pcre(
     mut regexp: *mut zend_string,
     mut path: *mut ::core::ffi::c_char,
@@ -2962,7 +2960,6 @@ pub static mut zip_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3095,7 +3092,6 @@ pub unsafe extern "C" fn zif_zip_open(
     );
     (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3117,7 +3113,6 @@ pub unsafe extern "C" fn zif_zip_close(
     }
     zend_list_close((*zip).value.res);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3254,7 +3249,6 @@ pub unsafe extern "C" fn zif_zip_read(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_entry_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3299,7 +3293,6 @@ pub unsafe extern "C" fn zif_zip_entry_open(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_entry_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3325,7 +3318,6 @@ pub unsafe extern "C" fn zif_zip_entry_close(
     zend_list_close((*zip_entry).value.res);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_entry_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3562,35 +3554,30 @@ unsafe fn php_zip_entry_get_info(
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_entry_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_entry_get_info(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_entry_compressedsize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_entry_get_info(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_entry_filesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_entry_get_info(execute_data, return_value, 2 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_zip_entry_compressionmethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_entry_get_info(execute_data, return_value, 3 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3705,7 +3692,6 @@ pub unsafe extern "C" fn zim_ZipArchive_open(
     (*ze_obj).archive = php_zip_archive_create(intern);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setPassword(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3757,7 +3743,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setPassword(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3828,7 +3813,6 @@ pub unsafe extern "C" fn zim_ZipArchive_close(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3867,7 +3851,6 @@ pub unsafe extern "C" fn zim_ZipArchive_count(
     }) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_clearError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3895,7 +3878,6 @@ pub unsafe extern "C" fn zim_ZipArchive_clearError(
         (*ze_obj).err_sys = 0 as ::core::ffi::c_int;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getStatusString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3949,7 +3931,6 @@ pub unsafe extern "C" fn zim_ZipArchive_getStatusString(
         zip_error_fini(&raw mut err_0);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_addEmptyDir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4286,21 +4267,18 @@ unsafe fn php_zip_add_from_pattern(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_addGlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_add_from_pattern(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_addPattern(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_add_from_pattern(execute_data, return_value, 2 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_addFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4359,7 +4337,6 @@ pub unsafe extern "C" fn zim_ZipArchive_addFile(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_replaceFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4418,7 +4395,6 @@ pub unsafe extern "C" fn zim_ZipArchive_replaceFile(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_addFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4646,7 +4622,6 @@ pub unsafe extern "C" fn zim_ZipArchive_addFromString(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_statName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4754,7 +4729,6 @@ pub unsafe extern "C" fn zim_ZipArchive_statName(
         sb.encryption_method as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_statIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4858,7 +4832,6 @@ pub unsafe extern "C" fn zim_ZipArchive_statIndex(
         sb.encryption_method as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_locateName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4907,7 +4880,6 @@ pub unsafe extern "C" fn zim_ZipArchive_locateName(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getNameIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4959,7 +4931,6 @@ pub unsafe extern "C" fn zim_ZipArchive_getNameIndex(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setArchiveComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5015,7 +4986,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setArchiveComment(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getArchiveComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5064,7 +5034,6 @@ pub unsafe extern "C" fn zim_ZipArchive_getArchiveComment(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setArchiveFlag(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5111,7 +5080,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setArchiveFlag(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getArchiveFlag(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5148,7 +5116,6 @@ pub unsafe extern "C" fn zim_ZipArchive_getArchiveFlag(
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setCommentName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5219,7 +5186,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setCommentName(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setCommentIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5300,7 +5266,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setCommentIndex(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5365,7 +5330,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5438,7 +5402,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5552,7 +5515,6 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5674,7 +5636,6 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setEncryptionName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5755,7 +5716,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setEncryptionName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setEncryptionIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5822,7 +5782,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setEncryptionIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getCommentName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5885,7 +5844,6 @@ pub unsafe extern "C" fn zim_ZipArchive_getCommentName(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getCommentIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5955,7 +5913,6 @@ pub unsafe extern "C" fn zim_ZipArchive_getCommentIndex(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setCompressionName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6015,7 +5972,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setCompressionName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setCompressionIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6061,7 +6017,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setCompressionIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setMtimeName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6121,7 +6076,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setMtimeName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_setMtimeIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6167,7 +6121,6 @@ pub unsafe extern "C" fn zim_ZipArchive_setMtimeIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_deleteIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6210,7 +6163,6 @@ pub unsafe extern "C" fn zim_ZipArchive_deleteIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_deleteName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6278,7 +6230,6 @@ pub unsafe extern "C" fn zim_ZipArchive_deleteName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_renameIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6336,7 +6287,6 @@ pub unsafe extern "C" fn zim_ZipArchive_renameIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_renameName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6416,7 +6366,6 @@ pub unsafe extern "C" fn zim_ZipArchive_renameName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_unchangeIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6462,7 +6411,6 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeIndex(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_unchangeName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6532,7 +6480,6 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeName(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_unchangeAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6574,7 +6521,6 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeAll(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_unchangeArchive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6616,7 +6562,6 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeArchive(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_extractTo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7065,14 +7010,12 @@ unsafe fn php_zip_get_from(
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getFromName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_get_from(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getFromIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7193,21 +7136,18 @@ unsafe fn php_zip_get_stream(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getStreamName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_get_stream(execute_data, return_value, 1 as ::core::ffi::c_int, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getStreamIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_get_stream(execute_data, return_value, 0 as ::core::ffi::c_int, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_getStream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7242,7 +7182,6 @@ unsafe extern "C" fn php_zip_progress_callback(
         ::core::ptr::null_mut::<HashTable>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_registerProgressCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7351,7 +7290,6 @@ unsafe extern "C" fn php_zip_cancel_callback(
     zval_ptr_dtor(&raw mut cb_retval);
     return retval as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_registerCancelCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7423,7 +7361,6 @@ pub unsafe extern "C" fn zim_ZipArchive_registerCancelCallback(
     zend_fcc_dup(&raw mut (*archive).cancel_callback, &raw mut fcc);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_isCompressionMethodSupported(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7449,7 +7386,6 @@ pub unsafe extern "C" fn zim_ZipArchive_isCompressionMethodSupported(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ZipArchive_isEncryptionMethodSupported(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

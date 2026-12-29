@@ -1183,7 +1183,6 @@ pub unsafe extern "C" fn xsl_free_sheet(mut intern: *mut xsl_object) {
         (*intern).ptr = NULL;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xsl_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut xsl_object = php_xsl_fetch_object(object);
     zend_object_std_dtor(&raw mut (*intern).std);
@@ -1280,7 +1279,6 @@ pub unsafe extern "C" fn xsl_objects_free_storage(mut object: *mut zend_object) 
         zend_string_release((*intern).profiling as *mut zend_string);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xsl_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -1600,7 +1598,6 @@ pub unsafe extern "C" fn php_xsl_set_object(
     (*object).ptr = obj;
     xsl_object_set_data(obj, wrapper);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_xsl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1618,7 +1615,6 @@ pub unsafe extern "C" fn zm_shutdown_xsl(
     xsltSetGenericErrorFunc(NULL, None);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_xsl(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     let mut buffer: [::core::ffi::c_char; 128] = [0; 128];

@@ -336,7 +336,6 @@ unsafe fn xdebug_get_nanotime_rel(
     }
     return 0 as uint64_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn detect_linux_working_tsc_clock() -> bool {
     let mut current_clocksource: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut contents: [::core::ffi::c_char; 64] = [0; 64];

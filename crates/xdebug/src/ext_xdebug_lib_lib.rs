@@ -1650,7 +1650,6 @@ pub unsafe extern "C" fn xdebug_register_with_opcode_multi_handler(
     }
     (*ptr).next = tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_unset_opcode_handler(mut opcode: ::core::ffi::c_int) {
     if xdebug_set_in_ex(
         xdebug_globals.globals.library.opcode_handlers_set,

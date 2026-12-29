@@ -430,7 +430,6 @@ pub unsafe extern "C" fn xdebug_monitored_function_dtor(
     zend_string_release((*mfe).filename as *mut zend_string);
     free(mfe as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_function_monitor_record(
     mut func_name: *mut ::core::ffi::c_char,
     mut filename: *mut zend_string,

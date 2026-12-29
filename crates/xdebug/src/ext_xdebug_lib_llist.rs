@@ -65,7 +65,6 @@ pub unsafe extern "C" fn xdebug_llist_insert_next(
     (*l).size = (*l).size.wrapping_add(1);
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_insert_prev(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
@@ -129,7 +128,6 @@ pub unsafe extern "C" fn xdebug_llist_remove(
     (*l).size = (*l).size.wrapping_sub(1);
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_remove_next(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
@@ -137,7 +135,6 @@ pub unsafe extern "C" fn xdebug_llist_remove_next(
 ) -> ::core::ffi::c_int {
     return xdebug_llist_remove(l, (*e).next as *mut xdebug_llist_element, user);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_remove_prev(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
@@ -145,7 +142,6 @@ pub unsafe extern "C" fn xdebug_llist_remove_prev(
 ) -> ::core::ffi::c_int {
     return xdebug_llist_remove(l, (*e).prev as *mut xdebug_llist_element, user);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_jump(
     mut l: *mut xdebug_llist,
     mut where_0: ::core::ffi::c_int,
@@ -172,7 +168,6 @@ pub unsafe extern "C" fn xdebug_llist_jump(
     }
     return e;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_llist_count(mut l: *mut xdebug_llist) -> size_t {
     return (*l).size;
 }

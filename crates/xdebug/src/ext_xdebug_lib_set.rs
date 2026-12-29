@@ -80,7 +80,6 @@ pub unsafe extern "C" fn xdebug_set_in_ex(
     bit = position.wrapping_rem(8 as ::core::ffi::c_uint);
     return *byte as ::core::ffi::c_int & (1 as ::core::ffi::c_int) << bit;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_set_dump(mut set: *mut xdebug_set) {
     let mut i: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;

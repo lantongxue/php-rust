@@ -58,7 +58,6 @@ pub type FILE = _IO_FILE;
 pub type pid_t = __pid_t;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_scan_mountinfo_for_private_tmp(
     mut buffer: *const ::core::ffi::c_char,
     mut private_tmp: *mut *mut ::core::ffi::c_char,

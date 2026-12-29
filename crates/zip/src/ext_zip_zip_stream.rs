@@ -854,7 +854,6 @@ pub unsafe extern "C" fn php_stream_zip_open(
     }
     return stream;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_zip_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,

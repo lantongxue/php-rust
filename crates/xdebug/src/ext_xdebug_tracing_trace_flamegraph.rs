@@ -479,7 +479,6 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_init(
     );
     return tmp_flamegraph_context;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_flamegraph_init_cost(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
@@ -492,7 +491,6 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_init_cost(
         options,
     ) as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_flamegraph_init_mem(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,

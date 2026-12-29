@@ -2723,7 +2723,6 @@ pub unsafe extern "C" fn zif_xmlwriter_open_uri(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XMLWriter_toUri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3010,7 +3009,6 @@ pub unsafe extern "C" fn zif_xmlwriter_open_memory(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XMLWriter_toMemory(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3052,7 +3050,6 @@ unsafe extern "C" fn xml_writer_stream_close(
     zend_list_delete(resource);
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_XMLWriter_toStream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

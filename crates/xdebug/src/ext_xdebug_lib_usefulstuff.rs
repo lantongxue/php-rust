@@ -517,7 +517,6 @@ unsafe fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
         };
     return value;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_raw_url_decode(
     mut str: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
@@ -565,7 +564,6 @@ static hexchars: [::core::ffi::c_uchar; 17] = unsafe {
         [::core::ffi::c_uchar; 17],
     >(*b"0123456789ABCDEF\0")
 };
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_raw_url_encode(
     mut s: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,

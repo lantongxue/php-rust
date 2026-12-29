@@ -1622,7 +1622,6 @@ unsafe fn xdebug_var_synopsis_text_ansi(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_zval_synopsis_text_ansi(
     mut val: *mut zval,
     mut mode: ::core::ffi::c_int,

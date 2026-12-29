@@ -664,7 +664,6 @@ pub static mut xdebug_log_prefix: [*const ::core::ffi::c_char; 11] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"DEBUG: \0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut xdebug_log_prefix_emoji: [*const ::core::ffi::c_char; 11] = [
     b"\xE2\x98\xA0\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xF0\x9F\x9B\x91 \0" as *const u8 as *const ::core::ffi::c_char,

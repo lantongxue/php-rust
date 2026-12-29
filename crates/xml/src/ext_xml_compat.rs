@@ -988,7 +988,6 @@ static mut php_xml_compat_handlers: xmlSAXHandler = {
         serror: None,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_XML_ParserCreate(
     mut encoding: *const XML_Char,
 ) -> XML_Parser {
@@ -998,7 +997,6 @@ pub unsafe extern "C" fn php_XML_ParserCreate(
         ::core::ptr::null::<XML_Char>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_XML_ParserCreateNS(
     mut encoding: *const XML_Char,
     sep: XML_Char,
@@ -1158,7 +1156,6 @@ pub unsafe extern "C" fn php_XML_SetProcessingInstructionHandler(
 ) {
     (*parser).h_pi = pi;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_XML_SetCommentHandler(
     mut parser: XML_Parser,
     mut comment: XML_CommentHandler,
@@ -1463,13 +1460,11 @@ pub unsafe extern "C" fn php_XML_GetCurrentByteIndex(
                 as ::core::ffi::c_ulong,
         ) as ::core::ffi::c_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_XML_GetCurrentByteCount(
     mut parser: XML_Parser,
 ) -> ::core::ffi::c_int {
     return php_XML_GetCurrentByteIndex(parser) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub extern "C" fn php_XML_ExpatVersion() -> *const XML_Char {
     return b"1.0\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char;
 }

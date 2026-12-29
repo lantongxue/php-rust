@@ -1550,7 +1550,6 @@ pub unsafe extern "C" fn display_changed_setting(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn display_control_socket(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
@@ -1587,7 +1586,6 @@ static xdebug_start_with_request_types: php_zend_helpers::SyncStatic<[*const ::c
     b"no\0" as *const u8 as *const ::core::ffi::c_char,
     b"trigger\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-#[no_mangle]
 pub unsafe extern "C" fn display_start_with_request(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
@@ -1632,7 +1630,6 @@ static xdebug_start_upon_error_types: php_zend_helpers::SyncStatic<[*const ::cor
     b"yes\0" as *const u8 as *const ::core::ffi::c_char,
     b"no\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-#[no_mangle]
 pub unsafe extern "C" fn display_start_upon_error(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
@@ -2024,7 +2021,6 @@ pub unsafe extern "C" fn zm_startup_xdebug(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2262,7 +2258,6 @@ pub unsafe extern "C" fn zm_deactivate_xdebug(
     xdebug_base_rshutdown();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_xdebug(mut zend_module: *mut zend_module_entry) {
     xdebug_print_info();
     if zend_xdebug_initialised == 0 as ::core::ffi::c_int {
@@ -2285,7 +2280,6 @@ pub unsafe extern "C" fn zm_info_xdebug(mut zend_module: *mut zend_module_entry)
     }
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_statement_call(mut frame: *mut zend_execute_data) {
     let mut op_array: *mut zend_op_array = &raw mut (*(*frame).func).op_array;
     let mut lineno: ::core::ffi::c_int = 0;
@@ -2344,12 +2338,10 @@ unsafe extern "C" fn xdebug_post_startup() -> zend_result {
     xdebug_base_post_startup();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_zend_shutdown(mut extension: *mut zend_extension) {
     xdebug_debugger_zend_shutdown();
     xdebug_library_zend_shutdown();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_init_oparray(mut op_array: *mut zend_op_array) {
     if xdebug_global_mode == XDEBUG_MODE_OFF {
         return;

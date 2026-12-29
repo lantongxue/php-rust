@@ -493,7 +493,6 @@ unsafe fn parse_nl_msg(
     }
     return nlmsg_type;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_ip_for_interface(
     mut iface: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {

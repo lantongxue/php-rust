@@ -354,7 +354,6 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 pub const ZEND_USER_OPCODE_CONTINUE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_LAST_EXCEPTION_TRACE_SLOTS: ::core::ffi::c_int = 8
     as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut orig_var_dump_func: zif_handler = None;
 unsafe extern "C" fn xdebug_develop_overloaded_functions_setup() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -475,7 +474,6 @@ pub unsafe extern "C" fn xdebug_develop_minit(
     );
     xdebug_develop_overloaded_functions_setup();
 }
-#[no_mangle]
 pub extern "C" fn xdebug_develop_mshutdown() {}
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_develop_rinit() {

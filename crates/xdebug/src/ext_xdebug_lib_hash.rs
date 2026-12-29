@@ -53,7 +53,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const XDEBUG_HASH_KEY_IS_STRING: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_HASH_KEY_IS_NUM: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_hash_key_to_str(
     mut key: *mut xdebug_hash_key,
     mut new_len: *mut ::core::ffi::c_int,

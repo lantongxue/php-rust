@@ -315,7 +315,6 @@ pub type xdebug_trace_html_context = _xdebug_trace_html_context;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub const XFUNC_EVAL: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_html_init(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
@@ -338,7 +337,6 @@ pub unsafe extern "C" fn xdebug_trace_html_init(
     }
     return tmp_html_context as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_html_deinit(mut ctxt: *mut ::core::ffi::c_void) {
     let mut context: *mut xdebug_trace_html_context = ctxt
         as *mut xdebug_trace_html_context;
@@ -347,7 +345,6 @@ pub unsafe extern "C" fn xdebug_trace_html_deinit(mut ctxt: *mut ::core::ffi::c_
     (*context).trace_file = ::core::ptr::null_mut::<xdebug_file>();
     free(context as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_html_write_header(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
@@ -373,7 +370,6 @@ pub unsafe extern "C" fn xdebug_trace_html_write_header(
     );
     xdebug_file_flush((*context).trace_file);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_html_write_footer(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
@@ -385,7 +381,6 @@ pub unsafe extern "C" fn xdebug_trace_html_write_footer(
     );
     xdebug_file_flush((*context).trace_file);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_html_get_filename(
     mut ctxt: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_char {
@@ -393,7 +388,6 @@ pub unsafe extern "C" fn xdebug_trace_html_get_filename(
         as *mut xdebug_trace_html_context;
     return (*(*context).trace_file).name;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_html_function_entry(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
