@@ -732,7 +732,6 @@ pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
-#[no_mangle]
 pub unsafe extern "C" fn php_url_free(mut theurl: *mut php_url) {
     if php_zend_type_core::ptr_is_present((*theurl).scheme.is_null()) {
         zend_string_release_ex(
@@ -789,7 +788,6 @@ unsafe extern "C" fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char,
 pub unsafe extern "C" fn php_url_parse(mut str: *const ::core::ffi::c_char) -> *mut php_url {
     return php_url_parse_ex(str, strlen(str));
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_parse_ex(
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -797,7 +795,6 @@ pub unsafe extern "C" fn php_url_parse_ex(
     let mut has_port: bool = false;
     return php_url_parse_ex2(str, length, &raw mut has_port);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_parse_ex2(
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -1275,7 +1272,6 @@ unsafe fn php_url_encode_helper(
     return zend_string_truncate(result as *mut zend_string, length, php_zend_type_core::value_is_nonzero(false_0))
         as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_encode(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -1610,7 +1606,6 @@ pub unsafe extern "C" fn zif_rawurldecode(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_raw_url_decode_ex(
     mut dest: *mut ::core::ffi::c_char,
     mut src: *const ::core::ffi::c_char,

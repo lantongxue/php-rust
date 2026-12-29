@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_url::php_url_free;
+use php_c2rust_standard::ext_standard_url::php_url_parse_ex2;
+use php_c2rust_standard::ext_standard_url::php_raw_url_decode_ex;
 use crate::ext_uri_php_uri::php_uri_ce_invalid_uri_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
@@ -50,17 +53,6 @@ extern "C" {
         message: *const ::core::ffi::c_char,
         code: zend_long,
     ) -> *mut zend_object;
-    fn php_url_free(theurl: *mut php_url);
-    fn php_url_parse_ex2(
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-        has_port: *mut bool,
-    ) -> *mut php_url;
-    fn php_raw_url_decode_ex(
-        dest: *mut ::core::ffi::c_char,
-        src: *const ::core::ffi::c_char,
-        src_len: size_t,
-    ) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

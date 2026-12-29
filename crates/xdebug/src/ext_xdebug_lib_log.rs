@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_info::php_info_print_table_colspan_header;
 use php_c2rust_main::main_main::php_log_err_with_severity;
 use php_c2rust_main::main_php_ini::php_ini_opened_path;
 use php_c2rust_main::main_php_ini::php_ini_scanned_path;
@@ -140,10 +141,6 @@ extern "C" {
     );
     fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);
     static mut sapi_module: sapi_module_struct;
-    fn php_info_print_table_colspan_header(
-        num_cols: ::core::ffi::c_int,
-        header: *const ::core::ffi::c_char,
-    );
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();

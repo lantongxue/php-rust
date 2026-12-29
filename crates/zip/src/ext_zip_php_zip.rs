@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_string::php_basename;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_streams::php_register_url_stream_wrapper;
 use php_c2rust_main::main_streams::php_unregister_url_stream_wrapper;
@@ -30,6 +31,16 @@ pub struct zip_source {
     _private: [u8; 0],
 }
 extern "C" {
+    fn pcre_get_compiled_regex(
+        regex: *mut zend_string,
+        capture_count: *mut uint32_t,
+    ) -> *mut pcre2_code_8;
+    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    fn php_pcre_create_match_data(
+        _: uint32_t,
+        _: *mut pcre2_code_8,
+    ) -> *mut pcre2_match_data_8;
     fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,
@@ -363,12 +374,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_basename(
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        suffix: *const ::core::ffi::c_char,
-        sufflen: size_t,
-    ) -> *mut zend_string;
     // Round 498: php_pcre.h renames php_pcre2_match to the
     // system pcre2_match_8 (as in ext_pcre.rs); c2rust emitted
     // the unrenamed extern, which does not link.
@@ -382,16 +387,6 @@ extern "C" {
         _: *mut pcre2_match_data_8,
         _: *mut pcre2_match_context_8,
     ) -> ::core::ffi::c_int;
-    fn pcre_get_compiled_regex(
-        regex: *mut zend_string,
-        capture_count: *mut uint32_t,
-    ) -> *mut pcre2_code_8;
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_create_match_data(
-        _: uint32_t,
-        _: *mut pcre2_code_8,
-    ) -> *mut pcre2_match_data_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
     fn php_clear_stat_cache(
         clear_realpath_cache: bool,
         filename: *const ::core::ffi::c_char,

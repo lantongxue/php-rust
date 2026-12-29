@@ -1,6 +1,13 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
+use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_dtor;
+use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_get_gc_for_whole_object;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_error_handler_va;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_doc_ref_directly;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_doc_ref;
 use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_importStylesheet;
 use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_transformToDoc;
 use crate::ext_xsl_xsltprocessor::zim_XSLTProcessor_transformToUri;
@@ -212,31 +219,6 @@ extern "C" {
     static xsltLibxsltVersion: ::core::ffi::c_int;
     static xsltLibxmlVersion: ::core::ffi::c_int;
     fn exsltRegisterAll();
-    fn php_libxml_decrement_doc_ref_directly(
-        document: *mut php_libxml_ref_obj,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_decrement_doc_ref(
-        object: *mut php_libxml_node_object,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_ctx_error(
-        ctx: *mut ::core::ffi::c_void,
-        msg: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_libxml_error_handler_va(
-        error_type: php_libxml_error_level,
-        ctx: *mut ::core::ffi::c_void,
-        msg: *const ::core::ffi::c_char,
-        args: ::core::ffi::VaList,
-    );
-    fn php_dom_xpath_callbacks_ctor(registry: *mut php_dom_xpath_callbacks);
-    fn php_dom_xpath_callbacks_dtor(registry: *mut php_dom_xpath_callbacks);
-    fn php_dom_xpath_callbacks_get_gc_for_whole_object(
-        registry: *mut php_dom_xpath_callbacks,
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
     fn xsltRegisterExtModuleFunction(
         name: *const xmlChar,
         URI: *const xmlChar,

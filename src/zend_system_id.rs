@@ -29,6 +29,13 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
+    fn PHP_MD5Update(
+        ctx: *mut PHP_MD5_CTX,
+        data: *const ::core::ffi::c_void,
+        size: size_t,
+    );
+    fn PHP_MD5InitArgs(context_0: *mut PHP_MD5_CTX, args: *mut HashTable);
+    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn strstr(
         __haystack: *const ::core::ffi::c_char,
         __needle: *const ::core::ffi::c_char,
@@ -47,13 +54,6 @@ extern "C" {
     static mut zend_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_get_user_opcode_handler(opcode: uint8_t) -> user_opcode_handler_t;
-    fn PHP_MD5InitArgs(context_0: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

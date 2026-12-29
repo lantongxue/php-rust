@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_string::php_addcslashes;
 use crate::ext_xdebug_lib_file::xdebug_file_dtor;
 use crate::ext_xdebug_lib_file::xdebug_file_printf;
 use crate::ext_xdebug_lib_file::xdebug_file_flush;
@@ -28,11 +29,6 @@ extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_memory_usage(real_usage: bool) -> size_t;
-    fn php_addcslashes(
-        str: *mut zend_string,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

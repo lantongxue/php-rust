@@ -333,7 +333,6 @@ pub unsafe extern "C" fn php_canonicalize_version(
     *buf.offset(written as isize) = 0;
     buf
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_version_compare(
     orig_ver1: *const ::core::ffi::c_char,
     orig_ver2: *const ::core::ffi::c_char,

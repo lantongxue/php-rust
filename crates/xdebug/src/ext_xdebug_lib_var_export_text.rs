@@ -1,3 +1,5 @@
+use php_c2rust_standard::ext_standard_string::php_str_to_str;
+use php_c2rust_standard::ext_standard_string::php_addcslashes;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_begin;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_end;
@@ -71,19 +73,6 @@ extern "C" {
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
-    fn php_addcslashes(
-        str: *mut zend_string,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-    ) -> *mut zend_string;
-    fn php_str_to_str(
-        haystack: *const ::core::ffi::c_char,
-        length: size_t,
-        needle: *const ::core::ffi::c_char,
-        needle_len: size_t,
-        str: *const ::core::ffi::c_char,
-        str_len: size_t,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

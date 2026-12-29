@@ -1,3 +1,5 @@
+use php_c2rust_standard::ext_standard_head::php_setcookie;
+use php_c2rust_standard::ext_standard_string::php_str_to_str;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -87,26 +89,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn getpid() -> __pid_t;
     static mut zend_empty_string: *mut zend_string;
-    fn php_setcookie(
-        name: *mut zend_string,
-        value: *mut zend_string,
-        expires: time_t,
-        path: *mut zend_string,
-        domain: *mut zend_string,
-        secure: bool,
-        httponly: bool,
-        samesite: *mut zend_string,
-        partitioned: bool,
-        url_encode: bool,
-    ) -> zend_result;
-    fn php_str_to_str(
-        haystack: *const ::core::ffi::c_char,
-        length: size_t,
-        needle: *const ::core::ffi::c_char,
-        needle_len: size_t,
-        str: *const ::core::ffi::c_char,
-        str_len: size_t,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
 use php_c2rust_main::main_main::php_get_module_initialized;
 use php_c2rust_main::main_main::php_log_err_with_severity;
 use php_c2rust_main::main_printf::php_printf;
@@ -235,13 +236,6 @@ extern "C" {
         op: sapi_header_op_enum,
         arg: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn php_escape_html_entities(
-        old: *const ::core::ffi::c_uchar,
-        oldlen: size_t,
-        all: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        hint_charset: *const ::core::ffi::c_char,
-    ) -> *mut zend_string;
     static mut zend_ce_throwable: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
     fn zend_throw_error_exception(

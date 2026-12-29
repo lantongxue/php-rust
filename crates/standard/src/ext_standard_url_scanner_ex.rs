@@ -1,3 +1,5 @@
+use crate::ext_standard_url::php_url_free;
+use crate::ext_standard_url::php_url_parse_ex;
 use php_c2rust_main::main_output::php_output_start_internal;
 use crate::ext_standard_url::php_raw_url_encode;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -51,6 +53,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    static mut basic_globals: php_basic_globals;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -181,7 +184,6 @@ extern "C" {
     fn __ctype_tolower_loc() -> *mut *const __int32_t;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
-    static mut basic_globals: php_basic_globals;
     fn php_escape_html_entities_ex(
         old: *const ::core::ffi::c_uchar,
         oldlen: size_t,
@@ -191,8 +193,6 @@ extern "C" {
         double_encode: bool,
         quiet: bool,
     ) -> *mut zend_string;
-    fn php_url_free(theurl: *mut php_url);
-    fn php_url_parse_ex(str: *const ::core::ffi::c_char, length: size_t) -> *mut php_url;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }
@@ -3394,7 +3394,6 @@ unsafe fn xx_mainloop(
     }
     (*(*ctx).buf.s).len = rest;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_scanner_adapt_single_url(
     mut url: *const ::core::ffi::c_char,
     mut urllen: size_t,
@@ -3756,7 +3755,6 @@ unsafe fn php_url_scanner_add_var_impl(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_scanner_add_session_var(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -4001,7 +3999,6 @@ unsafe fn php_url_scanner_reset_var_impl(
     smart_str_free(&raw mut hname);
     return ret as zend_result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_scanner_reset_session_var(
     mut name: *mut zend_string,
     mut encode: ::core::ffi::c_int,

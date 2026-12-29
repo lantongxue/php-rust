@@ -1,6 +1,11 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_standard_incomplete_class::php_ce_incomplete_class;
+use crate::ext_standard_incomplete_class::php_lookup_class_name;
+use crate::ext_standard_string::php_str_to_str;
+use crate::ext_standard_string::php_addcslashes_str;
+use crate::ext_standard_string::php_addcslashes;
 use php_c2rust_main::main_printf::php_printf;
 use php_c2rust_main::main_printf::php_printf_unchecked;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -31,6 +36,16 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 extern "C" {
+    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
+    fn php_var_unserialize_init() -> php_unserialize_data_t;
+    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    fn php_var_unserialize(
+        rval: *mut zval,
+        p: *mut *const ::core::ffi::c_uchar,
+        max: *const ::core::ffi::c_uchar,
+        var_hash: *mut php_unserialize_data_t,
+    ) -> ::core::ffi::c_int;
+    static mut basic_globals: php_basic_globals;
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_var_unserialize_set_max_depth(d: php_unserialize_data_t, max_depth: zend_long);
     fn php_var_unserialize_set_cur_depth(d: php_unserialize_data_t, cur_depth: zend_long);
@@ -280,37 +295,6 @@ extern "C" {
         ...
     );
     static mut core_globals: _php_core_globals;
-    fn php_addcslashes_str(
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-    ) -> *mut zend_string;
-    fn php_addcslashes(
-        str: *mut zend_string,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-    ) -> *mut zend_string;
-    fn php_str_to_str(
-        haystack: *const ::core::ffi::c_char,
-        length: size_t,
-        needle: *const ::core::ffi::c_char,
-        needle_len: size_t,
-        str: *const ::core::ffi::c_char,
-        str_len: size_t,
-    ) -> *mut zend_string;
-    static mut basic_globals: php_basic_globals;
-    fn php_var_unserialize(
-        rval: *mut zval,
-        p: *mut *const ::core::ffi::c_uchar,
-        max: *const ::core::ffi::c_uchar,
-        var_hash: *mut php_unserialize_data_t,
-    ) -> ::core::ffi::c_int;
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
-    static mut php_ce_incomplete_class: *mut zend_class_entry;
-    fn php_lookup_class_name(object: *mut zend_object) -> *mut zend_string;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_append_double(
@@ -2058,7 +2042,6 @@ unsafe extern "C" fn php_object_element_export(
     smart_str_appendc(buf, '\n' as i32 as ::core::ffi::c_char);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_var_export_ex(
     mut struc: *mut zval,
     mut level: ::core::ffi::c_int,
@@ -4173,7 +4156,6 @@ pub unsafe extern "C" fn zif_serialize(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_unserialize_with_options(
     mut return_value: *mut zval,
     mut buf: *const ::core::ffi::c_char,

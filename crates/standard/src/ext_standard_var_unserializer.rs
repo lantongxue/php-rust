@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_standard_incomplete_class::php_ce_incomplete_class;
+use crate::ext_standard_incomplete_class::php_store_class_name;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -34,6 +36,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    static mut basic_globals: php_basic_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -262,9 +265,6 @@ extern "C" {
         ...
     );
     static mut core_globals: _php_core_globals;
-    static mut basic_globals: php_basic_globals;
-    static mut php_ce_incomplete_class: *mut zend_class_entry;
-    fn php_store_class_name(object: *mut zval, name: *mut zend_string);
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,

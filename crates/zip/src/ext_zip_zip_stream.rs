@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_string::php_basename;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_streams::php_stream_context_get_option;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -91,12 +92,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_basename(
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        suffix: *const ::core::ffi::c_char,
-        sufflen: size_t,
-    ) -> *mut zend_string;
     fn zip_close(_: *mut zip_t) -> ::core::ffi::c_int;
     fn zip_error_fini(_: *mut zip_error_t);
     fn zip_error_strerror(_: *mut zip_error_t) -> *const ::core::ffi::c_char;

@@ -1,6 +1,15 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
+use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_clean_node_list;
+use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_delayed_lib_registration;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_import_node;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_doc_ref_directly;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_doc_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use crate::ext_xsl_php_xsl::xsl_prop_max_template_depth;
 use crate::ext_xsl_php_xsl::xsl_prop_max_template_vars;
@@ -25,6 +34,49 @@ pub struct _xsltSecurityPrefs {
 }
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    fn php_dom_xpath_callbacks_update_single_method_handler(
+        registry: *mut php_dom_xpath_callbacks,
+        ctxt: xmlXPathContextPtr,
+        ns: *mut zend_string,
+        name: *mut zend_string,
+        fcc: *const zend_fcall_info_cache,
+        name_validation: php_dom_xpath_callback_name_validation,
+        register_func: php_dom_xpath_callbacks_register_func_ctx,
+    ) -> zend_result;
+    fn php_dom_xpath_callbacks_update_method_handler(
+        registry: *mut php_dom_xpath_callbacks,
+        ctxt: xmlXPathContextPtr,
+        ns: *mut zend_string,
+        name: *mut zend_string,
+        callable_ht: *const HashTable,
+        name_validation: php_dom_xpath_callback_name_validation,
+        register_func: php_dom_xpath_callbacks_register_func_ctx,
+    ) -> zend_result;
+    fn php_dom_xpath_callbacks_clean_argument_stack(
+        ctxt: xmlXPathParserContextPtr,
+        num_args: uint32_t,
+    );
+    fn php_dom_xpath_callbacks_call_php_ns(
+        xpath_callbacks: *mut php_dom_xpath_callbacks,
+        ctxt: xmlXPathParserContextPtr,
+        num_args: ::core::ffi::c_int,
+        evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
+        intern: *mut dom_object,
+        proxy_factory: php_dom_xpath_callbacks_proxy_factory,
+    ) -> zend_result;
+    fn php_dom_xpath_callbacks_call_custom_ns(
+        xpath_callbacks: *mut php_dom_xpath_callbacks,
+        ctxt: xmlXPathParserContextPtr,
+        num_args: ::core::ffi::c_int,
+        evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
+        intern: *mut dom_object,
+        proxy_factory: php_dom_xpath_callbacks_proxy_factory,
+    ) -> zend_result;
+    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
+    fn php_dom_ns_is_fast(
+        nodep: *const xmlNode,
+        magic_token: *const php_dom_ns_magic_token,
+    ) -> bool;
     fn xsl_free_sheet(intern: *mut xsl_object);
     fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -221,72 +273,6 @@ extern "C" {
         ctxt: xsltTransformContextPtr,
         value: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn php_libxml_increment_node_ptr(
-        object: *mut php_libxml_node_object,
-        node: xmlNodePtr,
-        private_data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_increment_doc_ref(
-        object: *mut php_libxml_node_object,
-        docp: xmlDocPtr,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_decrement_doc_ref_directly(
-        document: *mut php_libxml_ref_obj,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_decrement_doc_ref(
-        object: *mut php_libxml_node_object,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_import_node(object: *mut zval) -> xmlNodePtr;
-    fn php_libxml_attr_value(attr: *const xmlAttr, free_0: *mut bool) -> *mut xmlChar;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
-    fn php_dom_xpath_callbacks_clean_node_list(registry: *mut php_dom_xpath_callbacks);
-    fn php_dom_xpath_callbacks_clean_argument_stack(
-        ctxt: xmlXPathParserContextPtr,
-        num_args: uint32_t,
-    );
-    fn php_dom_xpath_callbacks_delayed_lib_registration(
-        registry: *const php_dom_xpath_callbacks,
-        ctxt: *mut ::core::ffi::c_void,
-        register_func: php_dom_xpath_callbacks_register_func_ctx,
-    );
-    fn php_dom_xpath_callbacks_update_method_handler(
-        registry: *mut php_dom_xpath_callbacks,
-        ctxt: xmlXPathContextPtr,
-        ns: *mut zend_string,
-        name: *mut zend_string,
-        callable_ht: *const HashTable,
-        name_validation: php_dom_xpath_callback_name_validation,
-        register_func: php_dom_xpath_callbacks_register_func_ctx,
-    ) -> zend_result;
-    fn php_dom_xpath_callbacks_update_single_method_handler(
-        registry: *mut php_dom_xpath_callbacks,
-        ctxt: xmlXPathContextPtr,
-        ns: *mut zend_string,
-        name: *mut zend_string,
-        fcc: *const zend_fcall_info_cache,
-        name_validation: php_dom_xpath_callback_name_validation,
-        register_func: php_dom_xpath_callbacks_register_func_ctx,
-    ) -> zend_result;
-    fn php_dom_xpath_callbacks_call_php_ns(
-        xpath_callbacks: *mut php_dom_xpath_callbacks,
-        ctxt: xmlXPathParserContextPtr,
-        num_args: ::core::ffi::c_int,
-        evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
-        intern: *mut dom_object,
-        proxy_factory: php_dom_xpath_callbacks_proxy_factory,
-    ) -> zend_result;
-    fn php_dom_xpath_callbacks_call_custom_ns(
-        xpath_callbacks: *mut php_dom_xpath_callbacks,
-        ctxt: xmlXPathParserContextPtr,
-        num_args: ::core::ffi::c_int,
-        evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
-        intern: *mut dom_object,
-        proxy_factory: php_dom_xpath_callbacks_proxy_factory,
-    ) -> zend_result;
     fn xsltXPathGetTransformContext(
         ctxt: xmlXPathParserContextPtr,
     ) -> xsltTransformContextPtr;
@@ -328,11 +314,6 @@ extern "C" {
         name: *const xmlChar,
         value: *const xmlChar,
     ) -> ::core::ffi::c_int;
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

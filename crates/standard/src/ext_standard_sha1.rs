@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_standard_md5::make_digest_ex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -103,11 +104,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn make_digest_ex(
-        md5str: *mut ::core::ffi::c_char,
-        digest: *const ::core::ffi::c_uchar,
-        len: size_t,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -747,8 +743,8 @@ pub unsafe extern "C" fn PHP_SHA1InitArgs(context: *mut PHP_SHA1_CTX, _args: *mu
     // The caller provides writable storage, which may not be initialized yet.
     { context.write(PHP_SHA1_CTX::new()) };
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn PHP_SHA1Update(
     context: *mut PHP_SHA1_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -760,8 +756,8 @@ pub unsafe extern "C" fn PHP_SHA1Update(
         { (*context).update(::core::slice::from_raw_parts(input, len)) }
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn PHP_SHA1Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_SHA1_CTX,

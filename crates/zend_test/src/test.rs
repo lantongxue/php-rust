@@ -6,6 +6,17 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_opcache::ext_opcache_zend_accelerator_api::opcache_preloading;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_parse;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_scheme;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_username;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_password;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_host;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_port;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_path;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_query;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_fragment;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_free;
 use php_c2rust_main::main_main::php_log_err_with_severity;
 use php_c2rust_main::main_printf::php_printf;
 use php_c2rust_main::main_rfc1867::destroy_uploaded_files_hash;
@@ -30,6 +41,15 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
+    fn php_uri_struct_free(uri: *mut php_uri);
+    fn php_uri_parse_to_struct(
+        uri_parser: *const php_uri_parser,
+        uri_str: *const ::core::ffi::c_char,
+        uri_str_len: size_t,
+        read_mode: php_uri_component_read_mode,
+        silent: bool,
+    ) -> *mut php_uri;
+    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn _php_stream_read(
         stream: *mut php_stream,
         buf: *mut ::core::ffi::c_char,
@@ -69,7 +89,6 @@ extern "C" {
         __handle: *mut ::core::ffi::c_void,
         __name: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_void;
-    fn opcache_preloading() -> bool;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_static_method(
         ce: *mut zend_class_entry,
@@ -620,62 +639,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn php_uri_parse(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        silent: bool,
-    ) -> *mut php_uri_internal;
-    fn php_uri_get_scheme(
-        internal_uri: *const php_uri_internal,
-        read_mode: php_uri_component_read_mode,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn php_uri_get_username(
-        internal_uri: *const php_uri_internal,
-        read_mode: php_uri_component_read_mode,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn php_uri_get_password(
-        internal_uri: *const php_uri_internal,
-        read_mode: php_uri_component_read_mode,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn php_uri_get_host(
-        internal_uri: *const php_uri_internal,
-        read_mode: php_uri_component_read_mode,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn php_uri_get_port(
-        internal_uri: *const php_uri_internal,
-        read_mode: php_uri_component_read_mode,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn php_uri_get_path(
-        internal_uri: *const php_uri_internal,
-        read_mode: php_uri_component_read_mode,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn php_uri_get_query(
-        internal_uri: *const php_uri_internal,
-        read_mode: php_uri_component_read_mode,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn php_uri_get_fragment(
-        internal_uri: *const php_uri_internal,
-        read_mode: php_uri_component_read_mode,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn php_uri_free(internal_uri: *mut php_uri_internal);
-    fn php_uri_parse_to_struct(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        read_mode: php_uri_component_read_mode,
-        silent: bool,
-    ) -> *mut php_uri;
-    fn php_uri_struct_free(uri: *mut php_uri);
     fn xmlSubstituteEntitiesDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn xmlKeepBlanksDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn xmlPedanticParserDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;

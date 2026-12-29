@@ -1010,7 +1010,6 @@ pub unsafe extern "C" fn php_uri_get_parser(
     return zend_hash_find_ptr(&raw mut uri_parsers, uri_parser_name as *mut zend_string)
         as *const php_uri_parser;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_parse(
     mut uri_parser: *const php_uri_parser,
     mut uri_str: *const ::core::ffi::c_char,
@@ -1100,7 +1099,6 @@ pub unsafe extern "C" fn php_uri_parse(
     (*internal_uri).uri = uri;
     return internal_uri;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_get_scheme(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
@@ -1112,7 +1110,6 @@ pub unsafe extern "C" fn php_uri_get_scheme(
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_get_username(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
@@ -1124,7 +1121,6 @@ pub unsafe extern "C" fn php_uri_get_username(
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_get_password(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
@@ -1136,7 +1132,6 @@ pub unsafe extern "C" fn php_uri_get_password(
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_get_host(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
@@ -1148,7 +1143,6 @@ pub unsafe extern "C" fn php_uri_get_host(
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_get_port(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
@@ -1160,7 +1154,6 @@ pub unsafe extern "C" fn php_uri_get_port(
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_get_path(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
@@ -1172,7 +1165,6 @@ pub unsafe extern "C" fn php_uri_get_path(
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_get_query(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
@@ -1184,7 +1176,6 @@ pub unsafe extern "C" fn php_uri_get_query(
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_get_fragment(
     mut internal_uri: *const php_uri_internal,
     mut read_mode: php_uri_component_read_mode,
@@ -1196,7 +1187,6 @@ pub unsafe extern "C" fn php_uri_get_fragment(
         .read
         .expect("non-null function pointer")((*internal_uri).uri, read_mode, zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_free(mut internal_uri: *mut php_uri_internal) {
     (*(*internal_uri).parser)
         .destroy

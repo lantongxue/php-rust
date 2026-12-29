@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_standard_string::php_addslashes;
 use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
 use php_c2rust_main::main_network::php_socket_strerror;
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
@@ -302,7 +303,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut file_globals: php_file_globals;
-    fn php_addslashes(str: *mut zend_string) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

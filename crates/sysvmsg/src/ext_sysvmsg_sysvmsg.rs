@@ -9,6 +9,21 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    fn php_var_serialize_init() -> php_serialize_data_t;
+    fn php_var_serialize_destroy(d: php_serialize_data_t);
+    fn php_var_serialize(
+        buf: *mut smart_str,
+        struc: *mut zval,
+        data: *mut php_serialize_data_t,
+    );
+    fn php_var_unserialize_init() -> php_unserialize_data_t;
+    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
+    fn php_var_unserialize(
+        rval: *mut zval,
+        p: *mut *const ::core::ffi::c_uchar,
+        max: *const ::core::ffi::c_uchar,
+        var_hash: *mut php_unserialize_data_t,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -207,21 +222,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_var_serialize(
-        buf: *mut smart_str,
-        struc: *mut zval,
-        data: *mut php_serialize_data_t,
-    );
-    fn php_var_unserialize(
-        rval: *mut zval,
-        p: *mut *const ::core::ffi::c_uchar,
-        max: *const ::core::ffi::c_uchar,
-        var_hash: *mut php_unserialize_data_t,
-    ) -> ::core::ffi::c_int;
-    fn php_var_serialize_init() -> php_serialize_data_t;
-    fn php_var_serialize_destroy(d: php_serialize_data_t);
-    fn php_var_unserialize_init() -> php_unserialize_data_t;
-    fn php_var_unserialize_destroy(d: php_unserialize_data_t);
     fn msgctl(
         __msqid: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

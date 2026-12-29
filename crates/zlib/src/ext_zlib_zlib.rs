@@ -1,4 +1,14 @@
 // The format strings below need a static, NUL-terminated status message.
+use php_c2rust_standard::ext_standard_file::zif_fclose;
+use php_c2rust_standard::ext_standard_file::zif_feof;
+use php_c2rust_standard::ext_standard_file::zif_fgets;
+use php_c2rust_standard::ext_standard_file::zif_fgetc;
+use php_c2rust_standard::ext_standard_file::zif_fwrite;
+use php_c2rust_standard::ext_standard_file::zif_rewind;
+use php_c2rust_standard::ext_standard_file::zif_ftell;
+use php_c2rust_standard::ext_standard_file::zif_fseek;
+use php_c2rust_standard::ext_standard_file::zif_fpassthru;
+use php_c2rust_standard::ext_standard_file::zif_fread;
 use php_c2rust_main::main_output::php_output_get_status;
 use php_c2rust_main::main_output::php_output_get_level;
 use php_c2rust_main::main_output::php_output_start_user;
@@ -276,16 +286,6 @@ extern "C" {
         replace: bool,
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
-    fn zif_fclose(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_feof(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fread(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fgetc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fgets(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fwrite(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rewind(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ftell(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fseek(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fpassthru(execute_data: *mut zend_execute_data, return_value: *mut zval);
     static mut file_globals: php_file_globals;
     fn zlibVersion() -> *const ::core::ffi::c_char;
     fn deflate(strm: z_streamp, flush: ::core::ffi::c_int) -> ::core::ffi::c_int;

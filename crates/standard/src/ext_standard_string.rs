@@ -1,3 +1,6 @@
+use crate::ext_standard_file::php_bc_fgetcsv_empty_line;
+use crate::ext_standard_html::php_next_utf8_char;
+use crate::ext_standard_scanf::php_sscanf_internal;
 use crate::ext_standard_strnatcmp::strnatcmp_ex;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
@@ -72,6 +75,19 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 pub type __m128i_u = __m128i;
 
 extern "C" {
+    fn php_fgetcsv(
+        stream: *mut php_stream,
+        delimiter: ::core::ffi::c_char,
+        enclosure: ::core::ffi::c_char,
+        escape_char: ::core::ffi::c_int,
+        buf_len: size_t,
+        buf: *mut ::core::ffi::c_char,
+    ) -> *mut HashTable;
+    fn php_csv_handle_escape_argument(
+        escape_str: *const zend_string,
+        arg_num: uint32_t,
+    ) -> ::core::ffi::c_int;
+    static mut basic_globals: php_basic_globals;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -376,36 +392,8 @@ extern "C" {
     fn localeconv() -> *mut lconv;
     static mut sapi_module: sapi_module_struct;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;
-    fn php_sscanf_internal(
-        string: *mut ::core::ffi::c_char,
-        format: *mut ::core::ffi::c_char,
-        argCount: ::core::ffi::c_int,
-        args: *mut zval,
-        varStart: ::core::ffi::c_int,
-        return_value: *mut zval,
-    ) -> ::core::ffi::c_int;
-    static mut basic_globals: php_basic_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_bc_fgetcsv_empty_line() -> *mut HashTable;
-    fn php_csv_handle_escape_argument(
-        escape_str: *const zend_string,
-        arg_num: uint32_t,
-    ) -> ::core::ffi::c_int;
-    fn php_fgetcsv(
-        stream: *mut php_stream,
-        delimiter: ::core::ffi::c_char,
-        enclosure: ::core::ffi::c_char,
-        escape_char: ::core::ffi::c_int,
-        buf_len: size_t,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut HashTable;
-    fn php_next_utf8_char(
-        str: *const ::core::ffi::c_uchar,
-        str_len: size_t,
-        cursor: *mut size_t,
-        status: *mut zend_result,
-    ) -> ::core::ffi::c_uint;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2259,7 +2247,6 @@ unsafe fn php_trim_int(
         zend_string_init(trimmed.as_ptr().cast(), trimmed.len(), false)
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_trim(
     mut str: *mut zend_string,
     mut what: *const ::core::ffi::c_char,
@@ -4202,7 +4189,6 @@ pub unsafe extern "C" fn zif_str_decrement(
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_basename(
     s: *const ::core::ffi::c_char,
     len: size_t,
@@ -4851,7 +4837,6 @@ pub unsafe extern "C" fn zif_pathinfo(
         zval_ptr_dtor(&raw mut tmp);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stristr(
     mut s: *const ::core::ffi::c_char,
     mut t: *const ::core::ffi::c_char,
@@ -9633,7 +9618,6 @@ unsafe fn php_str_to_str_i_ex(
     }
     return zend_string_copy(haystack as *mut zend_string) as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_str_to_str(
     haystack: *const ::core::ffi::c_char,
     length: size_t,
@@ -10985,7 +10969,6 @@ pub unsafe extern "C" fn php_stripcslashes(str: *mut zend_string) {
 }
 
 
-#[no_mangle]
 pub unsafe extern "C" fn php_addcslashes_str(
     str: *const ::core::ffi::c_char,
     len: size_t,
@@ -11015,7 +10998,6 @@ pub unsafe extern "C" fn php_addcslashes_str(
         new_str
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_addcslashes(
     mut str: *mut zend_string,
     mut what: *const ::core::ffi::c_char,
@@ -11030,7 +11012,6 @@ pub unsafe extern "C" fn php_addcslashes(
 }
 static mut php_addslashes_ptr: php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string> =
     None;
-#[no_mangle]
 pub unsafe extern "C" fn php_addslashes(mut str: *mut zend_string) -> *mut zend_string {
     return php_addslashes_ptr.expect("non-null function pointer")(str);
 }
@@ -13004,7 +12985,6 @@ pub unsafe extern "C" fn php_strip_tags(
 ) -> size_t {
     return php_strip_tags_ex(rbuf, len, allow, allow_len, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_strip_tags_ex(
     mut rbuf: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -14560,7 +14540,6 @@ pub unsafe extern "C" fn zif_str_rot13(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_binary_string_shuffle(
     mut engine: php_random_algo_with_state,
     mut str: *mut ::core::ffi::c_char,

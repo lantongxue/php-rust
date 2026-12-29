@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_var::php_var_export_ex;
 use php_c2rust_main::main_printf::php_printf;
 use crate::test::zend_test_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -148,11 +149,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_var_export_ex(
-        struc: *mut zval,
-        level: ::core::ffi::c_int,
-        buf: *mut smart_str,
-    ) -> zend_result;
     fn zend_generator_check_placeholder_frame(
         ptr: *mut zend_execute_data,
     ) -> *mut zend_execute_data;

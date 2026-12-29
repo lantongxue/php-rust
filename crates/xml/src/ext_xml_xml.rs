@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_html::php_next_utf8_char;
 use crate::ext_xml_compat::php_XML_ErrorString;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -326,12 +327,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_next_utf8_char(
-        str: *const ::core::ffi::c_uchar,
-        str_len: size_t,
-        cursor: *mut size_t,
-        status: *mut zend_result,
-    ) -> ::core::ffi::c_uint;
     fn xmlDictSetLimit(dict: xmlDictPtr, limit: size_t) -> size_t;
 }
 pub type size_t = usize;

@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init_append;
+use php_c2rust_lexbor::ext_lexbor_url::lxb_url_serialize_host_ipv4;
+use php_c2rust_lexbor::ext_lexbor_url::lxb_url_serialize_host_ipv6;
 use crate::ext_uri_php_uri::php_uri_ce_whatwg_invalid_url_exception;
 use crate::ext_uri_php_uri::php_uri_ce_whatwg_url_validation_error_type;
 use crate::ext_uri_php_uri::php_uri_ce_whatwg_url_validation_error;
@@ -27,6 +31,94 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn lxb_url_serialize_idna(
+        idna: *mut lxb_unicode_idna_t,
+        url: *const lxb_url_t,
+        cb: lexbor_serialize_cb_f,
+        ctx: *mut ::core::ffi::c_void,
+        exclude_fragment: bool,
+    ) -> lxb_status_t;
+    fn lxb_url_serialize_host_unicode(
+        idna: *mut lxb_unicode_idna_t,
+        host: *const lxb_url_host_t,
+        cb: lexbor_serialize_cb_f,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lxb_url_serialize(
+        url: *const lxb_url_t,
+        cb: lexbor_serialize_cb_f,
+        ctx: *mut ::core::ffi::c_void,
+        exclude_fragment: bool,
+    ) -> lxb_status_t;
+    fn lxb_url_parser_init(parser: *mut lxb_url_parser_t, mraw: *mut lexbor_mraw_t)
+        -> lxb_status_t;
+    fn lxb_url_parser_clean(parser: *mut lxb_url_parser_t);
+    fn lxb_url_parse(
+        parser: *mut lxb_url_parser_t,
+        base_url: *const lxb_url_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_url_t;
+    fn lxb_url_destroy(url: *mut lxb_url_t) -> *mut lxb_url_t;
+    fn lxb_url_clone(mraw: *mut lexbor_mraw_t, url: *const lxb_url_t) -> *mut lxb_url_t;
+    fn lxb_url_api_username_set(
+        url: *mut lxb_url_t,
+        username: *const lxb_char_t,
+        length: size_t,
+    ) -> lxb_status_t;
+    fn lxb_url_api_search_set(
+        url: *mut lxb_url_t,
+        parser: *mut lxb_url_parser_t,
+        search: *const lxb_char_t,
+        length: size_t,
+    ) -> lxb_status_t;
+    fn lxb_url_api_protocol_set(
+        url: *mut lxb_url_t,
+        parser: *mut lxb_url_parser_t,
+        protocol: *const lxb_char_t,
+        length: size_t,
+    ) -> lxb_status_t;
+    fn lxb_url_api_port_set(
+        url: *mut lxb_url_t,
+        parser: *mut lxb_url_parser_t,
+        port: *const lxb_char_t,
+        length: size_t,
+    ) -> lxb_status_t;
+    fn lxb_url_api_pathname_set(
+        url: *mut lxb_url_t,
+        parser: *mut lxb_url_parser_t,
+        pathname: *const lxb_char_t,
+        length: size_t,
+    ) -> lxb_status_t;
+    fn lxb_url_api_password_set(
+        url: *mut lxb_url_t,
+        password: *const lxb_char_t,
+        length: size_t,
+    ) -> lxb_status_t;
+    fn lxb_url_api_hostname_set(
+        url: *mut lxb_url_t,
+        parser: *mut lxb_url_parser_t,
+        hostname: *const lxb_char_t,
+        length: size_t,
+    ) -> lxb_status_t;
+    fn lxb_url_api_hash_set(
+        url: *mut lxb_url_t,
+        parser: *mut lxb_url_parser_t,
+        hash: *const lxb_char_t,
+        length: size_t,
+    ) -> lxb_status_t;
+    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
+    fn lxb_url_parser_destroy(
+        parser: *mut lxb_url_parser_t,
+        destroy_self: bool,
+    ) -> *mut lxb_url_parser_t;
+    fn lxb_unicode_idna_init(idna: *mut lxb_unicode_idna_t) -> lxb_status_t;
+    fn lxb_unicode_idna_destroy(
+        idna: *mut lxb_unicode_idna_t,
+        self_destroy: bool,
+    ) -> *mut lxb_unicode_idna_t;
+    fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
+    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -127,111 +219,6 @@ extern "C" {
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_mraw_destroy(mraw: *mut lexbor_mraw_t, destroy_self: bool) -> *mut lexbor_mraw_t;
-    fn lexbor_str_init_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lxb_unicode_idna_init(idna: *mut lxb_unicode_idna_t) -> lxb_status_t;
-    fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
-    fn lxb_unicode_idna_destroy(
-        idna: *mut lxb_unicode_idna_t,
-        self_destroy: bool,
-    ) -> *mut lxb_unicode_idna_t;
-    fn lxb_url_parser_init(parser: *mut lxb_url_parser_t, mraw: *mut lexbor_mraw_t)
-        -> lxb_status_t;
-    fn lxb_url_parser_clean(parser: *mut lxb_url_parser_t);
-    fn lxb_url_parser_destroy(
-        parser: *mut lxb_url_parser_t,
-        destroy_self: bool,
-    ) -> *mut lxb_url_parser_t;
-    fn lxb_url_parse(
-        parser: *mut lxb_url_parser_t,
-        base_url: *const lxb_url_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_url_t;
-    fn lxb_url_destroy(url: *mut lxb_url_t) -> *mut lxb_url_t;
-    fn lxb_url_api_protocol_set(
-        url: *mut lxb_url_t,
-        parser: *mut lxb_url_parser_t,
-        protocol: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_status_t;
-    fn lxb_url_api_username_set(
-        url: *mut lxb_url_t,
-        username: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_status_t;
-    fn lxb_url_api_password_set(
-        url: *mut lxb_url_t,
-        password: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_status_t;
-    fn lxb_url_api_hostname_set(
-        url: *mut lxb_url_t,
-        parser: *mut lxb_url_parser_t,
-        hostname: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_status_t;
-    fn lxb_url_api_port_set(
-        url: *mut lxb_url_t,
-        parser: *mut lxb_url_parser_t,
-        port: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_status_t;
-    fn lxb_url_api_pathname_set(
-        url: *mut lxb_url_t,
-        parser: *mut lxb_url_parser_t,
-        pathname: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_status_t;
-    fn lxb_url_api_search_set(
-        url: *mut lxb_url_t,
-        parser: *mut lxb_url_parser_t,
-        search: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_status_t;
-    fn lxb_url_api_hash_set(
-        url: *mut lxb_url_t,
-        parser: *mut lxb_url_parser_t,
-        hash: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_status_t;
-    fn lxb_url_serialize(
-        url: *const lxb_url_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-        exclude_fragment: bool,
-    ) -> lxb_status_t;
-    fn lxb_url_serialize_idna(
-        idna: *mut lxb_unicode_idna_t,
-        url: *const lxb_url_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-        exclude_fragment: bool,
-    ) -> lxb_status_t;
-    fn lxb_url_serialize_host_unicode(
-        idna: *mut lxb_unicode_idna_t,
-        host: *const lxb_url_host_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_url_serialize_host_ipv4(
-        ipv4: uint32_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_url_serialize_host_ipv6(
-        ipv6: *const uint16_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_url_clone(mraw: *mut lexbor_mraw_t, url: *const lxb_url_t) -> *mut lxb_url_t;
     fn zend_enum_get_case_cstr(
         ce: *mut zend_class_entry,
         name: *const ::core::ffi::c_char,
