@@ -1205,7 +1205,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
     ctx.set_reorder_dtor_effects(
         reorder_dtor_effects as ::core::ffi::c_uint as ::core::ffi::c_uint,
     );
-    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint((*optimizer_ctx).arena);
+    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint(&mut *((*optimizer_ctx).arena));
     ctx.instr_worklist_len = zend_bitset_len((*op_array).last);
     ctx.instr_worklist = zend_arena_calloc(
         &raw mut (*optimizer_ctx).arena,

@@ -6181,7 +6181,7 @@ unsafe extern "C" fn phar_flush_clean_deleted_apply(
 ) -> ::core::ffi::c_int {
     let mut entry: *mut phar_entry_info = (*zv).value.ptr as *mut phar_entry_info;
     if (*entry).is_deleted() as ::core::ffi::c_int != 0
-        && phar_entry_can_remove(entry) as ::core::ffi::c_int != 0
+        && phar_entry_can_remove(&mut *(entry)) as ::core::ffi::c_int != 0
     {
         return ZEND_HASH_APPLY_REMOVE
     } else {

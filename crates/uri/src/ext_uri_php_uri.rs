@@ -2661,7 +2661,7 @@ unsafe fn uri_equals(
     }
     let mut exclude_fragment: bool = true_0 != 0;
     if php_zend_type_core::ptr_is_present(comparison_mode.is_null()) {
-        let mut case_name: *mut zval = zend_enum_fetch_case_name(comparison_mode);
+        let mut case_name: *mut zval = zend_enum_fetch_case_name(&mut *(comparison_mode));
         exclude_fragment = zend_string_equals_cstr(
             (*case_name).value.str_0,
             b"ExcludeFragment\0" as *const u8 as *const ::core::ffi::c_char,

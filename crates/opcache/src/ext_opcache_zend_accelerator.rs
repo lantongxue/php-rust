@@ -7139,7 +7139,7 @@ unsafe extern "C" fn preload_link() {
                                         lcname as *mut zend_string,
                                     ) as *mut zval;
                                     let mut checkpoint: *mut ::core::ffi::c_void =
-                                        zend_arena_checkpoint(compiler_globals.arena);
+                                        zend_arena_checkpoint(&mut *(compiler_globals.arena));
                                     let mut orig_ce: *mut zend_class_entry = ce;
                                     let mut temporary_flags: uint32_t =
                                         (ZEND_ACC_FILE_CACHED | ZEND_ACC_CACHED) as uint32_t;

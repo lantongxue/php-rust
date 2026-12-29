@@ -2560,8 +2560,8 @@ pub unsafe extern "C" fn convert_to_array(mut op: *mut zval) {
                     && (*(*obj).handlers).get_properties_for.is_none()
                     && (*(*obj).handlers).get_properties
                         == Some(zend_std_get_properties)
-                    && (!zend_object_is_lazy_proxy(obj)
-                        || !zend_lazy_object_initialized(obj))
+                    && (!zend_object_is_lazy_proxy(&*(obj))
+                        || !zend_lazy_object_initialized(&*(obj)))
                 {
                     // ZEND_STD_BUILD_OBJECT_PROPERTIES_ARRAY_COMPATIBLE
                     let ht = zend_std_build_object_properties_array(obj);

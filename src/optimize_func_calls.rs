@@ -559,7 +559,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
     if (*op_array).last < 2 as uint32_t {
         return;
     }
-    checkpoint = zend_arena_checkpoint((*ctx).arena);
+    checkpoint = zend_arena_checkpoint(&mut *((*ctx).arena));
     call_stack = zend_arena_calloc(
         &raw mut (*ctx).arena,
         (*op_array).last.wrapping_div(2 as uint32_t) as size_t,

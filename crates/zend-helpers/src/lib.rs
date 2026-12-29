@@ -1552,7 +1552,7 @@ pub unsafe extern "C" fn zend_object_is_lazy(obj: *const zend_object) -> bool {
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_object_is_lazy_proxy(obj: *const zend_object) -> bool {
+pub extern "C" fn zend_object_is_lazy_proxy(obj: &zend_object) -> bool {
     php_zend_type_core::flags_any_set((*obj).extra_flags, IS_OBJ_LAZY_PROXY)
 }
 
@@ -2373,7 +2373,7 @@ pub unsafe extern "C" fn zend_arena_release(
     (*arena).ptr = checkpoint as *mut ::core::ffi::c_char;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_arena_checkpoint(arena: *mut zend_arena) -> *mut ::core::ffi::c_void {
+pub extern "C" fn zend_arena_checkpoint(arena: &mut zend_arena) -> *mut ::core::ffi::c_void {
     (*arena).ptr as *mut ::core::ffi::c_void
 }
 #[inline(always)]
@@ -2713,7 +2713,7 @@ pub unsafe extern "C" fn zend_hash_find_ex(
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_ast_get_zval(ast: *mut zend_ast) -> *mut zval {
+pub unsafe extern "C" fn zend_ast_get_zval(mut ast: *mut zend_ast) -> *mut zval {
     &raw mut (*(ast as *mut zend_ast_zval)).val
 }
 #[inline(always)]
@@ -2821,7 +2821,7 @@ pub unsafe extern "C" fn mb_convert_buf_ensure(
     SUCCESS
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_enum_fetch_case_name(zobj: *mut zend_object) -> *mut zval {
+pub extern "C" fn zend_enum_fetch_case_name(zobj: &mut zend_object) -> *mut zval {
     &raw mut (*zobj).properties_table as *mut zval
 }
 #[inline(always)]
@@ -3220,7 +3220,7 @@ pub unsafe extern "C" fn zend_get_property_info_for_slot(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
-    if zend_object_is_lazy_proxy(obj) {
+    if zend_object_is_lazy_proxy(&*(obj)) {
         return zend_lazy_object_get_property_info_for_slot(obj, slot as *mut zval)
             as *mut zend_property_info;
     }
@@ -3300,17 +3300,17 @@ pub unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
     }
 }
 
-pub unsafe extern "C" fn zend_ast_is_special(mut ast: *const zend_ast) -> bool {
+pub extern "C" fn zend_ast_is_special(ast: &zend_ast) -> bool {
     return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_SPECIAL_SHIFT & 1 as ::core::ffi::c_int
         != 0;
 }
 
-pub unsafe extern "C" fn zend_ast_is_list(mut ast: *const zend_ast) -> bool {
+pub extern "C" fn zend_ast_is_list(ast: &zend_ast) -> bool {
     return (*ast).kind as ::core::ffi::c_int >> ZEND_AST_IS_LIST_SHIFT & 1 as ::core::ffi::c_int
         != 0;
 }
 
-pub unsafe extern "C" fn zend_ast_get_num_children(mut ast: *const zend_ast) -> uint32_t {
+pub extern "C" fn zend_ast_get_num_children(ast: &zend_ast) -> uint32_t {
     return ((*ast).kind as ::core::ffi::c_int >> ZEND_AST_NUM_CHILDREN_SHIFT) as uint32_t;
 }
 
@@ -3408,7 +3408,7 @@ pub unsafe extern "C" fn zend_ast_get_constant_name(mut ast: *mut zend_ast) -> *
     return (*(ast as *mut zend_ast_zval)).val.value.str_0 as *mut zend_string;
 }
 
-pub unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
+pub extern "C" fn zend_lazy_object_initialized(obj: &zend_object) -> bool {
     return php_zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
 
@@ -4270,15 +4270,15 @@ pub unsafe extern "C" fn zend_vm_calc_used_stack(
     return (used_stack as usize).wrapping_mul(::core::mem::size_of::<zval>() as usize) as uint32_t;
 }
 
-pub unsafe extern "C" fn zend_vm_init_call_frame(
-    mut call: *mut zend_execute_data,
+pub extern "C" fn zend_vm_init_call_frame(
+    call: &mut zend_execute_data,
     mut call_info: uint32_t,
-    mut func: *mut zend_function,
+    func: &mut zend_function,
     mut num_args: uint32_t,
-    mut object_or_called_scope: *mut ::core::ffi::c_void,
+    object_or_called_scope: &mut ::core::ffi::c_void,
 ) {
-    (*call).func = func;
-    (*call).This.value.ptr = object_or_called_scope;
+    (*call).func = (func as *mut zend_function);
+    (*call).This.value.ptr = (object_or_called_scope as *mut ::core::ffi::c_void);
     (*call).This.u1.type_info = call_info;
     (*call).This.u2.num_args = num_args;
 }
@@ -6126,7 +6126,7 @@ pub unsafe extern "C" fn zend_inline_hash_func(
 }
 
 pub unsafe extern "C" fn zend_ast_is_decl(mut ast: *const zend_ast) -> bool {
-    return php_zend_type_core::value_is_nonzero(zend_ast_is_special(ast) as ::core::ffi::c_int)
+    return php_zend_type_core::value_is_nonzero(zend_ast_is_special(&*(ast)) as ::core::ffi::c_int)
         && (*ast).kind as ::core::ffi::c_int >= ZEND_AST_FUNC_DECL as ::core::ffi::c_int;
 }
 
@@ -6273,7 +6273,7 @@ pub unsafe extern "C" fn phar_get_pharfp(
     return (*phar_globals.cached_fp.offset((*phar).phar_pos as isize)).fp;
 }
 
-pub unsafe extern "C" fn phar_entry_can_remove(mut entry: *mut phar_entry_info) -> bool {
+pub extern "C" fn phar_entry_can_remove(entry: &mut phar_entry_info) -> bool {
     return (*entry).fp_refcount == 0 as ::core::ffi::c_int
         && (*entry).fileinfo_lock_count == 0 as ::core::ffi::c_uint;
 }
@@ -6430,7 +6430,7 @@ pub unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t)
         as zend_ulong;
 }
 
-pub unsafe extern "C" fn _zend_ssa_remove_def(mut var: *mut zend_ssa_var) {
+pub extern "C" fn _zend_ssa_remove_def(var: &mut zend_ssa_var) {
     (*var).definition = -(1 as ::core::ffi::c_int);
 }
 
@@ -6577,18 +6577,12 @@ pub unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
             as size_t)
     {
         call = zend_vm_stack_extend(used_stack as size_t) as *mut zend_execute_data;
-        zend_vm_init_call_frame(
-            call,
-            call_info | ZEND_CALL_ALLOCATED as uint32_t,
-            func,
-            num_args,
-            object_or_called_scope,
-        );
+        zend_vm_init_call_frame(&mut *(call), call_info | ZEND_CALL_ALLOCATED as uint32_t, &mut *(func), num_args, &mut *(object_or_called_scope));
         return call;
     } else {
         executor_globals.vm_stack_top =
             (call as *mut ::core::ffi::c_char).offset(used_stack as isize) as *mut zval;
-        zend_vm_init_call_frame(call, call_info, func, num_args, object_or_called_scope);
+        zend_vm_init_call_frame(&mut *(call), call_info, &mut *(func), num_args, &mut *(object_or_called_scope));
         return call;
     };
 }

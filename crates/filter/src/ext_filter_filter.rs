@@ -1197,8 +1197,8 @@ pub static mut ini_entries: [zend_ini_entry_def; 3] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 3];
-pub unsafe extern "C" fn php_filter_init_globals(
-    mut filter_globals_0: *mut zend_filter_globals,
+pub extern "C" fn php_filter_init_globals(
+    filter_globals_0: &mut zend_filter_globals,
 ) {
     (*filter_globals_0).post_array.u1.type_info = IS_UNDEF as uint32_t;
     (*filter_globals_0).get_array.u1.type_info = IS_UNDEF as uint32_t;
@@ -1220,7 +1220,7 @@ pub unsafe extern "C" fn zm_startup_filter(
         static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
-        php_filter_init_globals(&raw mut filter_globals);
+        php_filter_init_globals(&mut filter_globals);
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,

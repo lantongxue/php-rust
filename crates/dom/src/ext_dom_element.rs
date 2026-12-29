@@ -4578,9 +4578,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentElement(
         }
         return;
     }
-    let mut where_0: *const zend_string = (*zend_enum_fetch_case_name(
-        (*where_zv).value.obj as *mut zend_object,
-    ))
+    let mut where_0: *const zend_string = (*zend_enum_fetch_case_name(&mut *((*where_zv).value.obj as *mut zend_object)))
         .value
         .str_0;
     dom_element_insert_adjacent_element(
@@ -4770,9 +4768,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentText(
         }
         return;
     }
-    let mut where_0: *const zend_string = (*zend_enum_fetch_case_name(
-        (*where_zv).value.obj as *mut zend_object,
-    ))
+    let mut where_0: *const zend_string = (*zend_enum_fetch_case_name(&mut *((*where_zv).value.obj as *mut zend_object)))
         .value
         .str_0;
     dom_element_insert_adjacent_text(execute_data, return_value, where_0, data);
@@ -4912,9 +4908,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentHTML(
         return;
     }
     thisp = (*((*this_intern).ptr as *mut php_libxml_node_ptr)).node;
-    let mut where_0: *const zend_string = (*zend_enum_fetch_case_name(
-        (*where_zv).value.obj as *mut zend_object,
-    ))
+    let mut where_0: *const zend_string = (*zend_enum_fetch_case_name(&mut *((*where_zv).value.obj as *mut zend_object)))
         .value
         .str_0;
     let mut context: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();

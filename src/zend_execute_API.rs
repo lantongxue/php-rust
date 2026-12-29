@@ -979,18 +979,12 @@ pub(crate) unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
             as uint32_t,
     ) {
         call = zend_vm_stack_extend(used_stack as size_t) as *mut zend_execute_data;
-        zend_vm_init_call_frame(
-            call,
-            call_info | ZEND_CALL_ALLOCATED as uint32_t,
-            func,
-            num_args,
-            object_or_called_scope,
-        );
+        zend_vm_init_call_frame(&mut *(call), call_info | ZEND_CALL_ALLOCATED as uint32_t, &mut *(func), num_args, &mut *(object_or_called_scope));
         return call;
     } else {
         executor_globals.vm_stack_top =
             (call as *mut ::core::ffi::c_char).offset(used_stack as isize) as *mut zval;
-        zend_vm_init_call_frame(call, call_info, func, num_args, object_or_called_scope);
+        zend_vm_init_call_frame(&mut *(call), call_info, &mut *(func), num_args, &mut *(object_or_called_scope));
         return call;
     };
 }

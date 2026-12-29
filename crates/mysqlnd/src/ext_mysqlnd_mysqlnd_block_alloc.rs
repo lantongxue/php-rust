@@ -118,7 +118,7 @@ pub unsafe extern "C" fn mysqlnd_mempool_destroy(mut pool: *mut MYSQLND_MEMORY_P
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mempool_save_state(mut pool: *mut MYSQLND_MEMORY_POOL) {
     DBG_ENTER(b"mysqlnd_mempool_save_state\0" as *const u8 as *const ::core::ffi::c_char);
-    (*pool).checkpoint = zend_arena_checkpoint((*pool).arena);
+    (*pool).checkpoint = zend_arena_checkpoint(&mut *((*pool).arena));
 }
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mempool_restore_state(mut pool: *mut MYSQLND_MEMORY_POOL) {

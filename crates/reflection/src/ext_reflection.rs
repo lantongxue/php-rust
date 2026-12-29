@@ -16277,7 +16277,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValueWithoutLazyInitializa
         }
         return;
     }
-    while php_zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(object) as ::core::ffi::c_int)
+    while php_zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(object)) as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(object)) as ::core::ffi::c_int)
     {
         object = zend_lazy_object_get_instance(object);
@@ -16419,7 +16419,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_skipLazyInitialization(
         }
         return;
     }
-    while php_zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(object) as ::core::ffi::c_int)
+    while php_zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(object)) as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(object)) as ::core::ffi::c_int)
     {
         object = zend_lazy_object_get_instance(object);
@@ -16566,7 +16566,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isLazy(
         }
         return;
     }
-    while php_zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(object) as ::core::ffi::c_int)
+    while php_zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(object)) as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(object)) as ::core::ffi::c_int)
     {
         object = zend_lazy_object_get_instance(object);
@@ -17443,7 +17443,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasHook(
     ref_0 = (*intern).ptr as *mut property_reference;
     let mut kind: zend_property_hook_kind = ZEND_PROPERTY_HOOK_GET;
     if zend_string_equals_cstr(
-        (*zend_enum_fetch_case_name(type_0)).value.str_0,
+        (*zend_enum_fetch_case_name(&mut *(type_0))).value.str_0,
         b"Get\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {
@@ -17561,7 +17561,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHook(
     }
     let mut hook: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if zend_string_equals_cstr(
-        (*zend_enum_fetch_case_name(type_0)).value.str_0,
+        (*zend_enum_fetch_case_name(&mut *(type_0))).value.str_0,
         b"Get\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {

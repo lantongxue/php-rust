@@ -3475,15 +3475,13 @@ pub unsafe extern "C" fn zim_Redis___construct(
         }
         return;
     }
-    redis = (phpredis_zval_object(
-        (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+    redis = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
             &raw mut (*execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
-        }),
-    ) as *mut ::core::ffi::c_char)
+        })) as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_object;
     (*redis).sock = redis_sock_create(
         REDIS_SOCK_STANDALONE,
@@ -3912,15 +3910,13 @@ pub unsafe extern "C" fn redis_connect(
     if port == -(1 as ::core::ffi::c_int) as zend_long && php_zend_type_core::value_is_zero(af_unix) {
         port = 6379 as zend_long;
     }
-    redis = (phpredis_zval_object(
-        (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+    redis = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
             &raw mut (*execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
-        }),
-    ) as *mut ::core::ffi::c_char)
+        })) as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_object;
     if php_zend_type_core::ptr_is_present((*redis).sock.is_null()) {
         redis_sock_disconnect(

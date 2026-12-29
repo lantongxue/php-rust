@@ -1000,7 +1000,7 @@ unsafe extern "C" fn php_var_dump_object_prefix(
     // pure-Rust line: prefix decision in forbid var_core.
     return crate::var_core::var_dump_object_prefix(
         zend_object_is_lazy(obj),
-        &|| zend_object_is_lazy_proxy(obj),
+        &|| zend_object_is_lazy_proxy(&*(obj)),
     )
     .as_ptr() as *const ::core::ffi::c_char;
 }
@@ -1179,7 +1179,7 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                     (*(*struc).value.obj).ce as *mut zend_class_entry;
                 if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
                     let mut case_name_zval: *mut zval =
-                        zend_enum_fetch_case_name((*struc).value.obj as *mut zend_object);
+                        zend_enum_fetch_case_name(&mut *((*struc).value.obj as *mut zend_object));
                     php_printf(
                         crate::var_core::var_dump_enum_format().as_ptr() as *const ::core::ffi::c_char,
                         crate::var_core::var_dump_ref_prefix(php_zend_type_core::value_is_nonzero(is_ref)).as_ptr()
@@ -2359,7 +2359,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                     smart_str_append(buf, (*ce).name);
                     if header == crate::var_core::ExportObjectHeader::EnumCase {
                         let mut zobj_0: *mut zend_object = (*struc).value.obj as *mut zend_object;
-                        let mut case_name_zval: *mut zval = zend_enum_fetch_case_name(zobj_0);
+                        let mut case_name_zval: *mut zval = zend_enum_fetch_case_name(&mut *(zobj_0));
                         let lit = crate::var_core::export_object_header_literal(header);
                         smart_str_appendl(
                             buf,
@@ -3513,7 +3513,7 @@ unsafe extern "C" fn php_var_serialize_intern(
                     let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
                     let mut incomplete_class_0: bool = false;
                     let mut case_name_zval: *mut zval =
-                        zend_enum_fetch_case_name((*struc).value.obj as *mut zend_object);
+                        zend_enum_fetch_case_name(&mut *((*struc).value.obj as *mut zend_object));
                     if (*(*struc).value.obj).ce == php_ce_incomplete_class {
                         class_name = php_lookup_class_name((*struc).value.obj as *mut zend_object);
                         if php_zend_type_core::ptr_is_absent(class_name.is_null()) {

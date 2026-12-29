@@ -3505,9 +3505,7 @@ pub unsafe extern "C" fn zend_modifier_list_to_flags(
     let mut modifier_list: *mut zend_ast_list = zend_ast_get_list(modifiers);
     let mut i: uint32_t = 0 as uint32_t;
     while i < (*modifier_list).children {
-        let mut token: uint32_t = (*zend_ast_get_zval(
-            *(&raw mut (*modifier_list).child as *mut *mut zend_ast).offset(i as isize),
-        ))
+        let mut token: uint32_t = (*zend_ast_get_zval(*(&raw mut (*modifier_list).child as *mut *mut zend_ast).offset(i as isize)))
         .value
         .lval as uint32_t;
         let mut new_flag: uint32_t = zend_modifier_token_to_flag(target, token);
@@ -6544,9 +6542,7 @@ unsafe fn is_this_fetch(mut ast: *mut zend_ast) -> bool {
         .kind as ::core::ffi::c_int
             == ZEND_AST_ZVAL as ::core::ffi::c_int
     {
-        let mut name: *mut zval = zend_ast_get_zval(
-            *(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize),
-        ) as *mut zval;
+        let mut name: *mut zval = zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
         return zval_get_type(name) as ::core::ffi::c_int == IS_STRING
             && zend_string_equals(
                 (*name).value.str_0,
@@ -6563,10 +6559,8 @@ unsafe fn is_globals_fetch(mut ast: *const zend_ast) -> bool {
         .kind as ::core::ffi::c_int
             == ZEND_AST_ZVAL as ::core::ffi::c_int
     {
-        let mut name: *mut zval = zend_ast_get_zval(
-            *(&raw const (*ast).child as *const *mut zend_ast)
-                .offset(0 as ::core::ffi::c_int as isize),
-        ) as *mut zval;
+        let mut name: *mut zval = zend_ast_get_zval(*(&raw const (*ast).child as *const *mut zend_ast)
+                .offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
         return zval_get_type(name) as ::core::ffi::c_int == IS_STRING
             && zend_string_equals_cstr(
                 (*name).value.str_0,
@@ -7309,13 +7303,9 @@ unsafe fn zend_is_assign_to_self(
     {
         return crate::zend_type_core::c_bool_is_true(0);
     }
-    let mut name1: *mut zend_string = zval_get_string(zend_ast_get_zval(
-        *(&raw mut (*var_ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize),
-    ) as *mut zval);
-    let mut name2: *mut zend_string = zval_get_string(zend_ast_get_zval(
-        *(&raw mut (*expr_ast).child as *mut *mut zend_ast)
-            .offset(0 as ::core::ffi::c_int as isize),
-    ) as *mut zval);
+    let mut name1: *mut zend_string = zval_get_string(zend_ast_get_zval(*(&raw mut (*var_ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize)) as *mut zval);
+    let mut name2: *mut zend_string = zval_get_string(zend_ast_get_zval(*(&raw mut (*expr_ast).child as *mut *mut zend_ast)
+            .offset(0 as ::core::ffi::c_int as isize)) as *mut zval);
     let mut result: bool = zend_string_equals(name1, name2);
     zend_string_release_ex(name1 as *mut zend_string, crate::zend_type_core::c_bool_is_true(0));
     zend_string_release_ex(name2 as *mut zend_string, crate::zend_type_core::c_bool_is_true(0));
@@ -7822,10 +7812,8 @@ unsafe fn zend_compile_args(
         } else {
             if (*arg).kind as ::core::ffi::c_int == ZEND_AST_NAMED_ARG as ::core::ffi::c_int {
                 uses_named_args = crate::zend_type_core::c_bool_is_true(1);
-                arg_name = zval_make_interned_string(zend_ast_get_zval(
-                    *(&raw mut (*arg).child as *mut *mut zend_ast)
-                        .offset(0 as ::core::ffi::c_int as isize),
-                ) as *mut zval);
+                arg_name = zval_make_interned_string(zend_ast_get_zval(*(&raw mut (*arg).child as *mut *mut zend_ast)
+                        .offset(0 as ::core::ffi::c_int as isize)) as *mut zval);
                 arg = *(&raw mut (*arg).child as *mut *mut zend_ast)
                     .offset(1 as ::core::ffi::c_int as isize);
                 if crate::zend_type_core::ptr_is_present(fbc.is_null()) && !uses_arg_unpack {
@@ -8420,9 +8408,7 @@ unsafe fn zend_compile_func_defined(
     {
         return FAILURE;
     }
-    name = zval_get_string(zend_ast_get_zval(
-        *(&raw mut (*args).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize),
-    ) as *mut zval);
+    name = zval_get_string(zend_ast_get_zval(*(&raw mut (*args).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize)) as *mut zval);
     if !zend_memrchr(
         &raw mut (*name).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         '\\' as i32,
@@ -8486,10 +8472,8 @@ unsafe fn zend_compile_func_chr(
         .kind as ::core::ffi::c_int
             == ZEND_AST_ZVAL as ::core::ffi::c_int
         && {
-            zint = zend_ast_get_zval(
-                *(&raw const (*args).child as *const *mut zend_ast)
-                    .offset(0 as ::core::ffi::c_int as isize),
-            ) as *mut zval;
+            zint = zend_ast_get_zval(*(&raw const (*args).child as *const *mut zend_ast)
+                    .offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
             crate::zend_type_core::ptr_is_present(zint.is_null())
         }
         && zval_get_type(zint) as ::core::ffi::c_int == IS_LONG
@@ -8518,10 +8502,8 @@ unsafe fn zend_compile_func_ord(
         .kind as ::core::ffi::c_int
             == ZEND_AST_ZVAL as ::core::ffi::c_int
         && {
-            str = zend_ast_get_zval(
-                *(&raw const (*args).child as *const *mut zend_ast)
-                    .offset(0 as ::core::ffi::c_int as isize),
-            ) as *mut zval;
+            str = zend_ast_get_zval(*(&raw const (*args).child as *const *mut zend_ast)
+                    .offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
             crate::zend_type_core::ptr_is_present(str.is_null())
         }
         && zval_get_type(str) as ::core::ffi::c_int == IS_STRING
@@ -8694,12 +8676,10 @@ unsafe fn zend_compile_func_cufa(
             .offset(0 as ::core::ffi::c_int as isize))
         .kind as ::core::ffi::c_int
             == ZEND_AST_ZVAL as ::core::ffi::c_int
-        && zval_get_type(zend_ast_get_zval(
-            *(&raw mut (**(&raw mut (*args).child as *mut *mut zend_ast)
+        && zval_get_type(zend_ast_get_zval(*(&raw mut (**(&raw mut (*args).child as *mut *mut zend_ast)
                 .offset(1 as ::core::ffi::c_int as isize))
             .child as *mut *mut zend_ast)
-                .offset(0 as ::core::ffi::c_int as isize),
-        )) as ::core::ffi::c_int
+                .offset(0 as ::core::ffi::c_int as isize))) as ::core::ffi::c_int
             == IS_STRING
         && (**(&raw mut (**(&raw mut (*args).child as *mut *mut zend_ast)
             .offset(1 as ::core::ffi::c_int as isize))
@@ -8747,10 +8727,8 @@ unsafe fn zend_compile_func_cufa(
             .kind as ::core::ffi::c_int
                 == ZEND_AST_ZVAL as ::core::ffi::c_int
         {
-            let mut zv: *mut zval = zend_ast_get_zval(
-                *(&raw mut (*list).child as *mut *mut zend_ast)
-                    .offset(1 as ::core::ffi::c_int as isize),
-            ) as *mut zval;
+            let mut zv: *mut zval = zend_ast_get_zval(*(&raw mut (*list).child as *mut *mut zend_ast)
+                    .offset(1 as ::core::ffi::c_int as isize)) as *mut zval;
             if zval_get_type(zv) as ::core::ffi::c_int == IS_LONG
                 && crate::zend_type_core::value_is_nonnegative((*zv).value.lval)
                 && (*zv).value.lval <= 0x7fffffff as zend_long
@@ -8986,10 +8964,8 @@ unsafe fn zend_compile_func_in_array(
         .kind as ::core::ffi::c_int
             == ZEND_AST_ZVAL as ::core::ffi::c_int
         {
-            strict = zend_is_true(zend_ast_get_zval(
-                *(&raw mut (*args).child as *mut *mut zend_ast)
-                    .offset(2 as ::core::ffi::c_int as isize),
-            ));
+            strict = zend_is_true(zend_ast_get_zval(*(&raw mut (*args).child as *mut *mut zend_ast)
+                    .offset(2 as ::core::ffi::c_int as isize)));
         } else if (**(&raw mut (*args).child as *mut *mut zend_ast)
             .offset(2 as ::core::ffi::c_int as isize))
         .kind as ::core::ffi::c_int
@@ -9343,12 +9319,10 @@ unsafe fn zend_compile_func_array_slice(
             .offset(0 as ::core::ffi::c_int as isize))
         .kind as ::core::ffi::c_int
             == ZEND_AST_ZVAL as ::core::ffi::c_int
-        && zval_get_type(zend_ast_get_zval(
-            *(&raw mut (**(&raw mut (*args).child as *mut *mut zend_ast)
+        && zval_get_type(zend_ast_get_zval(*(&raw mut (**(&raw mut (*args).child as *mut *mut zend_ast)
                 .offset(0 as ::core::ffi::c_int as isize))
             .child as *mut *mut zend_ast)
-                .offset(0 as ::core::ffi::c_int as isize),
-        )) as ::core::ffi::c_int
+                .offset(0 as ::core::ffi::c_int as isize))) as ::core::ffi::c_int
             == IS_STRING
         && (**(&raw mut (**(&raw mut (*args).child as *mut *mut zend_ast)
             .offset(0 as ::core::ffi::c_int as isize))
@@ -9383,10 +9357,8 @@ unsafe fn zend_compile_func_array_slice(
             .child as *mut *mut zend_ast)
                 .offset(1 as ::core::ffi::c_int as isize),
         );
-        let mut zv: *mut zval = zend_ast_get_zval(
-            *(&raw mut (*args).child as *mut *mut zend_ast)
-                .offset(1 as ::core::ffi::c_int as isize),
-        ) as *mut zval;
+        let mut zv: *mut zval = zend_ast_get_zval(*(&raw mut (*args).child as *mut *mut zend_ast)
+                .offset(1 as ::core::ffi::c_int as isize)) as *mut zval;
         let mut first: znode = _znode {
             op_type: 0,
             flag: 0,
@@ -9699,9 +9671,7 @@ unsafe fn zend_compile_func_sprintf(
     {
         return FAILURE;
     }
-    let mut format_string: *mut zval = zend_ast_get_zval(
-        *(&raw mut (*args).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize),
-    ) as *mut zval;
+    let mut format_string: *mut zval = zend_ast_get_zval(*(&raw mut (*args).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
     if zval_get_type(format_string) as ::core::ffi::c_int != IS_STRING {
         return FAILURE;
     }
@@ -10230,10 +10200,8 @@ unsafe fn zend_compile_parent_property_hook_call(
             .offset(0 as ::core::ffi::c_int as isize))
         .kind as ::core::ffi::c_int
             != ZEND_AST_ZVAL as ::core::ffi::c_int
-        || zval_get_type(zend_ast_get_zval(
-            *(&raw mut (*class_ast).child as *mut *mut zend_ast)
-                .offset(0 as ::core::ffi::c_int as isize),
-        )) as ::core::ffi::c_int
+        || zval_get_type(zend_ast_get_zval(*(&raw mut (*class_ast).child as *mut *mut zend_ast)
+                .offset(0 as ::core::ffi::c_int as isize))) as ::core::ffi::c_int
             != IS_STRING
         || zend_get_class_fetch_type(zend_ast_get_str(
             *(&raw mut (*class_ast).child as *mut *mut zend_ast)
@@ -10293,10 +10261,8 @@ unsafe fn zend_compile_parent_property_hook_call(
                 as *const ::core::ffi::c_char,
         );
     }
-    let mut property_hook_name_zv: *mut zval = zend_ast_get_zval(
-        *(&raw mut (*class_ast).child as *mut *mut zend_ast)
-            .offset(1 as ::core::ffi::c_int as isize),
-    ) as *mut zval;
+    let mut property_hook_name_zv: *mut zval = zend_ast_get_zval(*(&raw mut (*class_ast).child as *mut *mut zend_ast)
+            .offset(1 as ::core::ffi::c_int as isize)) as *mut zval;
     let mut property_name: *mut zend_string = zval_get_string(property_hook_name_zv);
     let mut hook_name: *mut zend_string = zend_ast_get_str(method_ast) as *mut zend_string;
     let mut hook_kind: zend_property_hook_kind = zend_get_property_hook_kind_from_name(hook_name);
@@ -12141,10 +12107,8 @@ unsafe fn determine_switch_jumptable_type(mut cases: *mut zend_ast_list) -> uint
             if (**cond_ast).kind as ::core::ffi::c_int != ZEND_AST_ZVAL as ::core::ffi::c_int {
                 return IS_UNDEF as uint8_t;
             }
-            cond_zv = zend_ast_get_zval(
-                *(&raw mut (*case_ast).child as *mut *mut zend_ast)
-                    .offset(0 as ::core::ffi::c_int as isize),
-            ) as *mut zval;
+            cond_zv = zend_ast_get_zval(*(&raw mut (*case_ast).child as *mut *mut zend_ast)
+                    .offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
             if zval_get_type(cond_zv) as ::core::ffi::c_int != IS_LONG
                 && zval_get_type(cond_zv) as ::core::ffi::c_int != IS_STRING
             {
@@ -14837,10 +14801,8 @@ unsafe extern "C" fn zend_property_hook_find_property_usage(
                 == ZEND_AST_ZVAL as ::core::ffi::c_int
             && (*property_ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
         {
-            let mut object: *mut zval = zend_ast_get_zval(
-                *(&raw mut (*object_ast).child as *mut *mut zend_ast)
-                    .offset(0 as ::core::ffi::c_int as isize),
-            ) as *mut zval;
+            let mut object: *mut zval = zend_ast_get_zval(*(&raw mut (*object_ast).child as *mut *mut zend_ast)
+                    .offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
             let mut property: *mut zval = zend_ast_get_zval(property_ast) as *mut zval;
             if zval_get_type(object) as ::core::ffi::c_int == IS_STRING
                 && zval_get_type(property) as ::core::ffi::c_int == IS_STRING
@@ -14860,7 +14822,7 @@ unsafe extern "C" fn zend_property_hook_find_property_usage(
             }
         }
     }
-    if !zend_ast_is_special(ast) {
+    if !zend_ast_is_special(&*(ast)) {
         zend_ast_apply(
             ast,
             Some(
@@ -15599,7 +15561,7 @@ unsafe fn find_implicit_binds_recursively(
             (*info).varvars_used = crate::zend_type_core::c_bool_is_true(1);
             find_implicit_binds_recursively(info, name_ast);
         }
-    } else if zend_ast_is_list(ast) {
+    } else if zend_ast_is_list(&*(ast)) {
         let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
         let mut i: uint32_t = 0;
         i = 0 as uint32_t;
@@ -15633,9 +15595,9 @@ unsafe fn find_implicit_binds_recursively(
             info,
             (*closure_ast_0).child[2 as ::core::ffi::c_int as usize],
         );
-    } else if !zend_ast_is_special(ast) {
+    } else if !zend_ast_is_special(&*(ast)) {
         let mut i_1: uint32_t = 0;
-        let mut children: uint32_t = zend_ast_get_num_children(ast);
+        let mut children: uint32_t = zend_ast_get_num_children(&*(ast));
         i_1 = 0 as uint32_t;
         while i_1 < children {
             find_implicit_binds_recursively(
@@ -18164,9 +18126,7 @@ unsafe fn zend_compile_enum_case(mut ast: *mut zend_ast) {
             b"Case can only be used in enums\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    let mut enum_case_name: *mut zend_string = zval_make_interned_string(zend_ast_get_zval(
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize),
-    ) as *mut zval);
+    let mut enum_case_name: *mut zend_string = zval_make_interned_string(zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize)) as *mut zval);
     let mut enum_class_name: *mut zend_string = (*enum_class).name;
     let mut class_name_zval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -18702,10 +18662,8 @@ unsafe fn zend_compile_group_use(mut ast: *mut zend_ast) {
         let mut inline_use: *mut zend_ast = ::core::ptr::null_mut::<zend_ast>();
         let mut use_0: *mut zend_ast =
             *(&raw mut (*list).child as *mut *mut zend_ast).offset(i as isize);
-        let mut name_zval: *mut zval = zend_ast_get_zval(
-            *(&raw mut (*use_0).child as *mut *mut zend_ast)
-                .offset(0 as ::core::ffi::c_int as isize),
-        ) as *mut zval;
+        let mut name_zval: *mut zval = zend_ast_get_zval(*(&raw mut (*use_0).child as *mut *mut zend_ast)
+                .offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
         let mut name: *mut zend_string = (*name_zval).value.str_0 as *mut zend_string;
         let mut compound_ns: *mut zend_string = zend_concat_names(
             &raw mut (*ns).val as *mut ::core::ffi::c_char,
@@ -21553,10 +21511,8 @@ unsafe fn zend_compile_const(mut result: *mut znode, mut ast: *mut zend_ast) {
         {
             (*result).op_type = IS_CONST as uint8_t;
             let mut __z: *mut zval = &raw mut (*result).u.constant;
-            (*__z).value.lval = (*zend_ast_get_zval(
-                *(&raw mut (*last).child as *mut *mut zend_ast)
-                    .offset(0 as ::core::ffi::c_int as isize),
-            ))
+            (*__z).value.lval = (*zend_ast_get_zval(*(&raw mut (*last).child as *mut *mut zend_ast)
+                    .offset(0 as ::core::ffi::c_int as isize)))
             .value
             .lval;
             (*__z).u1.type_info = IS_LONG as uint32_t;
@@ -23034,14 +22990,10 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
             if !zend_try_ct_eval_binary_op(
                 &raw mut result,
                 (*ast).attr as uint32_t,
-                zend_ast_get_zval(
-                    *(&raw mut (*ast).child as *mut *mut zend_ast)
-                        .offset(0 as ::core::ffi::c_int as isize),
-                ) as *mut zval,
-                zend_ast_get_zval(
-                    *(&raw mut (*ast).child as *mut *mut zend_ast)
-                        .offset(1 as ::core::ffi::c_int as isize),
-                ) as *mut zval,
+                zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                        .offset(0 as ::core::ffi::c_int as isize)) as *mut zval,
+                zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                        .offset(1 as ::core::ffi::c_int as isize)) as *mut zval,
             ) {
                 return;
             }
@@ -23069,14 +23021,10 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
             zend_ct_eval_greater(
                 &raw mut result,
                 (*ast).kind,
-                zend_ast_get_zval(
-                    *(&raw mut (*ast).child as *mut *mut zend_ast)
-                        .offset(0 as ::core::ffi::c_int as isize),
-                ) as *mut zval,
-                zend_ast_get_zval(
-                    *(&raw mut (*ast).child as *mut *mut zend_ast)
-                        .offset(1 as ::core::ffi::c_int as isize),
-                ) as *mut zval,
+                zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                        .offset(0 as ::core::ffi::c_int as isize)) as *mut zval,
+                zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                        .offset(1 as ::core::ffi::c_int as isize)) as *mut zval,
             );
         }
         524 | 525 => {
@@ -23097,10 +23045,8 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
             {
                 return;
             }
-            child0_is_true = zend_is_true(zend_ast_get_zval(
-                *(&raw mut (*ast).child as *mut *mut zend_ast)
-                    .offset(0 as ::core::ffi::c_int as isize),
-            ));
+            child0_is_true = zend_is_true(zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                    .offset(0 as ::core::ffi::c_int as isize)));
             if child0_is_true as ::core::ffi::c_int
                 == ((*ast).kind as ::core::ffi::c_int == ZEND_AST_OR as ::core::ffi::c_int)
                     as ::core::ffi::c_int
@@ -23119,10 +23065,8 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
                 {
                     return;
                 }
-                child1_is_true = zend_is_true(zend_ast_get_zval(
-                    *(&raw mut (*ast).child as *mut *mut zend_ast)
-                        .offset(1 as ::core::ffi::c_int as isize),
-                ));
+                child1_is_true = zend_is_true(zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                        .offset(1 as ::core::ffi::c_int as isize)));
                 if (*ast).kind as ::core::ffi::c_int == ZEND_AST_OR as ::core::ffi::c_int {
                     result.u1.type_info = (if crate::zend_type_core::value_is_nonzero(child0_is_true as ::core::ffi::c_int)
                         || crate::zend_type_core::value_is_nonzero(child1_is_true as ::core::ffi::c_int)
@@ -23157,10 +23101,8 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
             if !zend_try_ct_eval_unary_op(
                 &raw mut result,
                 (*ast).attr as uint32_t,
-                zend_ast_get_zval(
-                    *(&raw mut (*ast).child as *mut *mut zend_ast)
-                        .offset(0 as ::core::ffi::c_int as isize),
-                ) as *mut zval,
+                zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                        .offset(0 as ::core::ffi::c_int as isize)) as *mut zval,
             ) {
                 return;
             }
@@ -23180,10 +23122,8 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
             if !zend_try_ct_eval_unary_pm(
                 &raw mut result,
                 (*ast).kind,
-                zend_ast_get_zval(
-                    *(&raw mut (*ast).child as *mut *mut zend_ast)
-                        .offset(0 as ::core::ffi::c_int as isize),
-                ) as *mut zval,
+                zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                        .offset(0 as ::core::ffi::c_int as isize)) as *mut zval,
             ) {
                 return;
             }
@@ -23215,10 +23155,8 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
                 );
                 return;
             }
-            if zval_get_type(zend_ast_get_zval(
-                *(&raw mut (*ast).child as *mut *mut zend_ast)
-                    .offset(0 as ::core::ffi::c_int as isize),
-            )) as ::core::ffi::c_int
+            if zval_get_type(zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                    .offset(0 as ::core::ffi::c_int as isize))) as ::core::ffi::c_int
                 == IS_NULL
             {
                 zend_eval_const_expr(
@@ -23332,14 +23270,10 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
             {
                 return;
             }
-            container = zend_ast_get_zval(
-                *(&raw mut (*ast).child as *mut *mut zend_ast)
-                    .offset(0 as ::core::ffi::c_int as isize),
-            ) as *mut zval;
-            dim = zend_ast_get_zval(
-                *(&raw mut (*ast).child as *mut *mut zend_ast)
-                    .offset(1 as ::core::ffi::c_int as isize),
-            ) as *mut zval;
+            container = zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                    .offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
+            dim = zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                    .offset(1 as ::core::ffi::c_int as isize)) as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int == IS_ARRAY {
                 let mut el: *mut zval = ::core::ptr::null_mut::<zval>();
                 if zval_get_type(dim) as ::core::ffi::c_int == IS_LONG {
@@ -23461,10 +23395,8 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
                 .offset(1 as ::core::ffi::c_int as isize))
             .kind as ::core::ffi::c_int
                 != ZEND_AST_ZVAL as ::core::ffi::c_int
-                || zval_get_type(zend_ast_get_zval(
-                    *(&raw mut (*ast).child as *mut *mut zend_ast)
-                        .offset(1 as ::core::ffi::c_int as isize),
-                )) as ::core::ffi::c_int
+                || zval_get_type(zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                        .offset(1 as ::core::ffi::c_int as isize))) as ::core::ffi::c_int
                     != 6 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
@@ -23571,10 +23503,8 @@ unsafe fn zend_eval_const_expr(mut ast_ptr: *mut *mut zend_ast) {
                 && zend_try_ct_eval_cast(
                     &raw mut result,
                     (*ast).attr as uint32_t,
-                    zend_ast_get_zval(
-                        *(&raw mut (*ast).child as *mut *mut zend_ast)
-                            .offset(0 as ::core::ffi::c_int as isize),
-                    ) as *mut zval,
+                    zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                            .offset(0 as ::core::ffi::c_int as isize)) as *mut zval,
                 ) as ::core::ffi::c_int
                     != 0)
             {

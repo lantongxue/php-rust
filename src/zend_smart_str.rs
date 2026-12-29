@@ -1136,7 +1136,7 @@ pub unsafe extern "C" fn smart_str_append_zval(
         smart_str_appends(dest, b"::\0" as *const u8 as *const ::core::ffi::c_char);
         smart_str_append(
             dest,
-            (*zend_enum_fetch_case_name((*value).value.obj as *mut zend_object))
+            (*zend_enum_fetch_case_name(&mut *((*value).value.obj as *mut zend_object)))
                 .value
                 .str_0,
         );

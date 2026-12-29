@@ -552,7 +552,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
         pDestructor: None,
     };
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint((*ctx).arena);
+    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint(&mut *((*ctx).arena));
     let mut const_slot: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
     let mut class_slot: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
     let mut func_slot: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();

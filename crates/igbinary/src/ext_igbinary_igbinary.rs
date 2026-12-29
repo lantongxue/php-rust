@@ -984,7 +984,7 @@ unsafe fn zend_get_property_info_for_slot(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
-    if zend_object_is_lazy_proxy(obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_object_is_lazy_proxy(&*(obj)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return zend_lazy_object_get_property_info_for_slot(obj, slot as *mut zval)
             as *mut zend_property_info;
     }
@@ -4146,7 +4146,7 @@ unsafe fn igbinary_serialize_object_enum_case(
     {
         return 1 as ::core::ffi::c_int;
     }
-    let mut case_name: *mut zval = zend_enum_fetch_case_name(obj);
+    let mut case_name: *mut zval = zend_enum_fetch_case_name(&mut *(obj));
     return igbinary_serialize_string(igsd, (*case_name).value.str_0 as *mut zend_string);
 }
 unsafe fn igbinary_serialize_object_declared_properties(

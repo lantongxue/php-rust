@@ -894,9 +894,7 @@ pub unsafe extern "C" fn xdebug_var_export_html(
             let mut ce: *mut zend_class_entry = (*(**struc).value.obj).ce
                 as *mut zend_class_entry;
             if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
-                let mut case_name_zval: *mut zval = zend_enum_fetch_case_name(
-                    (**struc).value.obj as *mut zend_object,
-                );
+                let mut case_name_zval: *mut zval = zend_enum_fetch_case_name(&mut *((**struc).value.obj as *mut zend_object));
                 xdebug_str_add_fmt(
                     str,
                     b"<b>enum</b>(<i>%s::%s</i>)\0" as *const u8
@@ -1288,9 +1286,7 @@ unsafe fn xdebug_var_synopsis_html(
             let mut ce: *mut zend_class_entry = (*(**struc).value.obj).ce
                 as *mut zend_class_entry;
             if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
-                let mut case_name_zval: *mut zval = zend_enum_fetch_case_name(
-                    (**struc).value.obj as *mut zend_object,
-                );
+                let mut case_name_zval: *mut zval = zend_enum_fetch_case_name(&mut *((**struc).value.obj as *mut zend_object));
                 xdebug_str_add_fmt(
                     str,
                     b"<font color='%s'>enum(%s::%s)</font>\0" as *const u8

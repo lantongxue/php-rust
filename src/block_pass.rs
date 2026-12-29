@@ -3898,7 +3898,7 @@ unsafe fn zend_t_usage(
     if crate::zend_type_core::value_is_zero((*op_array).T) {
         return;
     }
-    checkpoint = zend_arena_checkpoint((*ctx).arena);
+    checkpoint = zend_arena_checkpoint(&mut *((*ctx).arena));
     bitset_len = zend_bitset_len(((*op_array).last_var as uint32_t).wrapping_add((*op_array).T));
     defined_here = zend_arena_alloc(
         &raw mut (*ctx).arena,
@@ -4260,7 +4260,7 @@ pub unsafe extern "C" fn zend_optimize_cfg(
     let mut Tsource: *mut *mut zend_op = ::core::ptr::null_mut::<*mut zend_op>();
     let mut opt_count: uint32_t = 0;
     let mut jmp_hitlist: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
-    checkpoint = zend_arena_checkpoint((*ctx).arena);
+    checkpoint = zend_arena_checkpoint(&mut *((*ctx).arena));
     zend_build_cfg(&raw mut (*ctx).arena, op_array, 0 as uint32_t, &raw mut cfg);
     if (cfg.blocks_count as uint32_t)
         .wrapping_mul(((*op_array).last_var as uint32_t).wrapping_add((*op_array).T))

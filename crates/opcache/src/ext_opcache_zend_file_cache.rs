@@ -922,7 +922,7 @@ unsafe extern "C" fn zend_file_cache_serialize_ast(
             info,
             buf,
         );
-    } else if zend_ast_is_list(ast) {
+    } else if zend_ast_is_list(&*(ast)) {
         let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
         i = 0 as uint32_t;
         while i < (*list).children {
@@ -966,7 +966,7 @@ unsafe extern "C" fn zend_file_cache_serialize_ast(
     } else if zend_ast_is_decl(ast) {
         unreachable!();
     } else {
-        let mut children: uint32_t = zend_ast_get_num_children(ast);
+        let mut children: uint32_t = zend_ast_get_num_children(&*(ast));
         i = 0 as uint32_t;
         while i < children {
             if !(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(i as isize)).is_null()
@@ -3573,7 +3573,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_ast(
         || (*ast).kind as ::core::ffi::c_int == ZEND_AST_CONSTANT as ::core::ffi::c_int
     {
         zend_file_cache_unserialize_zval(&raw mut (*(ast as *mut zend_ast_zval)).val, script, buf);
-    } else if zend_ast_is_list(ast) {
+    } else if zend_ast_is_list(&*(ast)) {
         let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
         i = 0 as uint32_t;
         while i < (*list).children {
@@ -3629,7 +3629,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_ast(
     } else if zend_ast_is_decl(ast) {
         unreachable!();
     } else {
-        let mut children: uint32_t = zend_ast_get_num_children(ast);
+        let mut children: uint32_t = zend_ast_get_num_children(&*(ast));
         i = 0 as uint32_t;
         while i < children {
             if !(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(i as isize)).is_null()
@@ -6091,7 +6091,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
         _efree(filename as *mut ::core::ffi::c_void);
         return &raw mut file_cache_validate_success_script;
     }
-    checkpoint = zend_arena_checkpoint(compiler_globals.arena);
+    checkpoint = zend_arena_checkpoint(&mut *(compiler_globals.arena));
     mem = zend_arena_alloc(
         &raw mut compiler_globals.arena,
         info.mem_size

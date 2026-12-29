@@ -3118,8 +3118,8 @@ pub static mut ini_entries: [zend_ini_entry_def; 7] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 7];
-pub unsafe extern "C" fn php_imagick_init_globals(
-    mut imagick_globals_0: *mut zend_imagick_globals,
+pub extern "C" fn php_imagick_init_globals(
+    imagick_globals_0: &mut zend_imagick_globals,
 ) {
     (*imagick_globals_0).locale_fix = false;
     (*imagick_globals_0).progress_monitor = false;

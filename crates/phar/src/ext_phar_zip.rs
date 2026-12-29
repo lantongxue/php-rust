@@ -4062,7 +4062,7 @@ unsafe fn phar_zip_changed_apply_int(
         return ZEND_HASH_APPLY_KEEP;
     }
     if (*entry).is_deleted() != 0 {
-        if phar_entry_can_remove(entry) {
+        if phar_entry_can_remove(&mut *(entry)) {
             return ZEND_HASH_APPLY_REMOVE
         } else {
             return ZEND_HASH_APPLY_KEEP

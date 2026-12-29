@@ -1857,7 +1857,7 @@ pub unsafe extern "C" fn zend_enum_build_backed_enum_table(
             {
                 let mut c_value: *mut zval = &raw mut (*c).value;
                 let mut case_name: *mut zval =
-                    zend_enum_fetch_case_name((*c_value).value.obj as *mut zend_object);
+                    zend_enum_fetch_case_name(&mut *((*c_value).value.obj as *mut zend_object));
                 let mut case_value: *mut zval =
                     zend_enum_fetch_case_value((*c_value).value.obj as *mut zend_object);
                 if (*ce).enum_backing_type != zval_get_type(case_value) as uint32_t {
@@ -2899,9 +2899,7 @@ unsafe fn create_enum_case_ast(
         .kind = ZEND_AST_ZVAL as ::core::ffi::c_int as zend_ast_kind;
     (**(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize))
         .attr = 0 as zend_ast_attr;
-    let mut __z: *mut zval = zend_ast_get_zval(
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize),
-    ) as *mut zval;
+    let mut __z: *mut zval = zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize)) as *mut zval;
     let mut __s: *mut zend_string = class_name;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
@@ -2910,9 +2908,7 @@ unsafe fn create_enum_case_ast(
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    (*zend_ast_get_zval(
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize),
-    ))
+    (*zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize)))
     .u2
     .lineno = 0 as uint32_t;
     let ref mut fresh11 =
@@ -2923,9 +2919,7 @@ unsafe fn create_enum_case_ast(
         .kind = ZEND_AST_ZVAL as ::core::ffi::c_int as zend_ast_kind;
     (**(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize))
         .attr = 0 as zend_ast_attr;
-    let mut __z_0: *mut zval = zend_ast_get_zval(
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize),
-    ) as *mut zval;
+    let mut __z_0: *mut zval = zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize)) as *mut zval;
     let mut __s_0: *mut zend_string = case_name;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info =
@@ -2934,9 +2928,7 @@ unsafe fn create_enum_case_ast(
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    (*zend_ast_get_zval(
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize),
-    ))
+    (*zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize)))
     .u2
     .lineno = 0 as uint32_t;
     if crate::zend_type_core::ptr_is_present(value.is_null()) {
@@ -2950,17 +2942,13 @@ unsafe fn create_enum_case_ast(
         (**(&raw mut (*ast).child as *mut *mut zend_ast)
             .offset(2 as ::core::ffi::c_int as isize))
         .attr = 0 as zend_ast_attr;
-        let mut _z1: *mut zval = zend_ast_get_zval(
-            *(&raw mut (*ast).child as *mut *mut zend_ast).offset(2 as ::core::ffi::c_int as isize),
-        ) as *mut zval;
+        let mut _z1: *mut zval = zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(2 as ::core::ffi::c_int as isize)) as *mut zval;
         let mut _z2: *const zval = value;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        (*zend_ast_get_zval(
-            *(&raw mut (*ast).child as *mut *mut zend_ast).offset(2 as ::core::ffi::c_int as isize),
-        ))
+        (*zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(2 as ::core::ffi::c_int as isize)))
         .u2
         .lineno = 0 as uint32_t;
     } else {

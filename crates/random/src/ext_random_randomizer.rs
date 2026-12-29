@@ -898,7 +898,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
         return;
     }
     if php_zend_type_core::ptr_is_present(bounds.is_null()) {
-        let mut case_name: *mut zval = zend_enum_fetch_case_name(bounds);
+        let mut case_name: *mut zval = zend_enum_fetch_case_name(&mut *(bounds));
         let mut bounds_name: *mut zend_string = (*case_name).value.str_0 as *mut zend_string;
         bounds_type = (*(&raw mut (*bounds_name).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as size_t)

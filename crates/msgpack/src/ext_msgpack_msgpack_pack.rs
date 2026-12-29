@@ -1391,9 +1391,7 @@ unsafe extern "C" fn msgpack_serialize_object(
         return;
     }
     if !ce.is_null() && (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
-        let mut enum_case_name: *mut zval = zend_enum_fetch_case_name(
-            (*val_noref).value.obj as *mut zend_object,
-        );
+        let mut enum_case_name: *mut zval = zend_enum_fetch_case_name(&mut *((*val_noref).value.obj as *mut zend_object));
         msgpack_pack_map(buf, 2 as size_t);
         msgpack_pack_nil(buf);
         msgpack_pack_long(

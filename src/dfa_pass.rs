@@ -584,7 +584,7 @@ pub(crate) unsafe extern "C" fn zend_ssa_remove_result_def(
 ) {
     let mut var: *mut zend_ssa_var =
         (*ssa).vars.offset((*ssa_op).result_def as isize) as *mut zend_ssa_var;
-    _zend_ssa_remove_def(var);
+    _zend_ssa_remove_def(&mut *(var));
     (*ssa_op).result_def = -(1 as ::core::ffi::c_int);
 }
 #[inline(always)]
@@ -7798,7 +7798,7 @@ pub unsafe extern "C" fn zend_optimize_dfa(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
-    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint((*ctx).arena);
+    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint(&mut *((*ctx).arena));
     let mut ssa: zend_ssa = _zend_ssa {
         cfg: _zend_cfg {
             blocks_count: 0,

@@ -627,15 +627,13 @@ pub unsafe extern "C" fn zim_RedisSentinel___construct(
         }
         return;
     }
-    sentinel = (phpredis_zval_object(
-        (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+    sentinel = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
             &raw mut (*execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
-        }),
-    ) as *mut ::core::ffi::c_char)
+        })) as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_sentinel_object;
     (*sentinel).sock = redis_sock_create(
         REDIS_SOCK_SENTINEL,

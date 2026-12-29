@@ -995,8 +995,8 @@ pub unsafe extern "C" fn zend_get_properties_no_lazy_init(
     if (*(*zobj).handlers).get_properties
         == Some(zend_std_get_properties)
     {
-        if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(zobj) as ::core::ffi::c_int)
-            && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(zobj) as ::core::ffi::c_int))
+        if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(zobj)) as ::core::ffi::c_int)
+            && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(zobj)) as ::core::ffi::c_int))
         {
             let mut instance: *mut zend_object = zend_lazy_object_get_instance(zobj);
             return zend_get_properties_no_lazy_init(instance);
@@ -2065,8 +2065,8 @@ unsafe fn zend_should_call_hook(
     if parent_obj == obj as *mut zend_object {
         return false_0 != 0;
     }
-    if crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(parent_obj) as ::core::ffi::c_int)
-        && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(parent_obj) as ::core::ffi::c_int)
+    if crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(parent_obj)) as ::core::ffi::c_int)
+        && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(parent_obj)) as ::core::ffi::c_int)
         && zend_lazy_object_get_instance(parent_obj) == obj as *mut zend_object
     {
         return false_0 != 0;
@@ -2422,8 +2422,8 @@ pub unsafe extern "C" fn zend_std_read_property(
     match current_block {
         4804377075063615140 => {
             retval = &raw mut executor_globals.uninitialized_zval;
-            if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(zobj) as ::core::ffi::c_int)
-                && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(zobj) as ::core::ffi::c_int))
+            if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(zobj)) as ::core::ffi::c_int)
+                && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(zobj)) as ::core::ffi::c_int))
             {
                 let mut instance: *mut zend_object = zend_lazy_object_get_instance(zobj);
                 if crate::zend_type_core::flags_any_set((*(*instance).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
@@ -2919,8 +2919,8 @@ pub unsafe extern "C" fn zend_std_write_property(
     }
     match current_block {
         5916212523694105379 => {
-            if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(zobj) as ::core::ffi::c_int)
-                && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(zobj) as ::core::ffi::c_int))
+            if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(zobj)) as ::core::ffi::c_int)
+                && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(zobj)) as ::core::ffi::c_int))
             {
                 let mut instance: *mut zend_object = zend_lazy_object_get_instance(zobj);
                 if crate::zend_type_core::flags_any_set((*(*instance).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
@@ -3727,8 +3727,8 @@ pub unsafe extern "C" fn zend_std_unset_property(
     {
         return;
     }
-    if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(zobj) as ::core::ffi::c_int)
-        && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(zobj) as ::core::ffi::c_int))
+    if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(zobj)) as ::core::ffi::c_int)
+        && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(zobj)) as ::core::ffi::c_int))
     {
         let mut instance: *mut zend_object = zend_lazy_object_get_instance(zobj);
         if crate::zend_type_core::flags_any_set((*(*instance).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
@@ -5786,8 +5786,8 @@ pub unsafe extern "C" fn zend_std_has_property(
     }
     match current_block {
         7252614138838059896 => {
-            if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(zobj) as ::core::ffi::c_int)
-                && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(zobj) as ::core::ffi::c_int))
+            if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(zobj)) as ::core::ffi::c_int)
+                && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(zobj)) as ::core::ffi::c_int))
             {
                 let mut instance: *mut zend_object = zend_lazy_object_get_instance(zobj);
                 if crate::zend_type_core::flags_any_set((*(*instance).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {

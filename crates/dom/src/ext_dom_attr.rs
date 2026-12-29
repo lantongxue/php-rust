@@ -603,12 +603,10 @@ pub(crate) unsafe extern "C" fn dom_mark_document_cache_as_modified_since_parsin
     mut doc_ptr: *mut php_libxml_ref_obj,
 ) {
     if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
-        (*doc_ptr).cache_tag.modification_nr = if dom_minimum_modification_nr_since_parsing(
-                doc_ptr,
-            )
+        (*doc_ptr).cache_tag.modification_nr = if dom_minimum_modification_nr_since_parsing(&mut *(doc_ptr))
             .wrapping_add(1 as size_t) > (*doc_ptr).cache_tag.modification_nr
         {
-            dom_minimum_modification_nr_since_parsing(doc_ptr).wrapping_add(1 as size_t)
+            dom_minimum_modification_nr_since_parsing(&mut *(doc_ptr)).wrapping_add(1 as size_t)
         } else {
             (*doc_ptr).cache_tag.modification_nr
         };

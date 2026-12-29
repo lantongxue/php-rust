@@ -2562,7 +2562,7 @@ pub unsafe fn request_startup() {
         // stripped from the per-request MINIT), same round-33
         // rule — before ini registration, whose on_modify handlers
         // write default_filter/default_filter_flags.
-        filt::php_filter_init_globals(&raw mut filt::filter_globals);
+        filt::php_filter_init_globals(&mut filt::filter_globals);
         // Round 509: phar GINIT (zm_globals_ctor_phar), same
         // round-33 rule — before ini registration, whose
         // phar.cache_list on_modify writes phar_globals; also
@@ -2976,7 +2976,7 @@ pub unsafe fn request_startup() {
         // OnUpdateBool/OnUpdateLong handlers write into
         // initialised globals and -d imagick.* values survive
         // into the first MINIT's version check.
-        imagick::php_imagick_init_globals(&raw mut imagick::imagick_globals);
+        imagick::php_imagick_init_globals(&mut imagick::imagick_globals);
         let imagick_ini =
             &raw const imagick::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(

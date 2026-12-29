@@ -2553,10 +2553,8 @@ unsafe fn zend_get_function_declaration(
                                     .offset(1 as ::core::ffi::c_int as isize))
                                 .kind as ::core::ffi::c_int
                                     == ZEND_AST_ZVAL as ::core::ffi::c_int
-                                && zval_get_type(zend_ast_get_zval(
-                                    *(&raw mut (*ast).child as *mut *mut zend_ast)
-                                        .offset(1 as ::core::ffi::c_int as isize),
-                                )) as ::core::ffi::c_int
+                                && zval_get_type(zend_ast_get_zval(*(&raw mut (*ast).child as *mut *mut zend_ast)
+                                        .offset(1 as ::core::ffi::c_int as isize))) as ::core::ffi::c_int
                                     == IS_STRING
                             {
                                 smart_str_append(

@@ -800,7 +800,7 @@ use crate::dfa_pass::zend_ssa_remove_result_def as zend_ssa_remove_result_def;
 pub(crate) unsafe extern "C" fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
     let mut var: *mut zend_ssa_var =
         (*ssa).vars.offset((*ssa_op).op1_def as isize) as *mut zend_ssa_var;
-    _zend_ssa_remove_def(var);
+    _zend_ssa_remove_def(&mut *(var));
     (*ssa_op).op1_def = -(1 as ::core::ffi::c_int);
 }
 use crate::dfa_pass::zend_ssa_next_use as zend_ssa_next_use;
@@ -4733,7 +4733,7 @@ pub unsafe extern "C" fn sccp_optimize_op_array(
         },
     };
     let mut removed_ops: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint((*ctx).arena);
+    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint(&mut *((*ctx).arena));
     sccp_context_init(ctx, &raw mut sccp, ssa, op_array, call_map);
     sccp.scdf.handlers.visit_instr = Some(
         sccp_visit_instr

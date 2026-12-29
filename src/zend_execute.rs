@@ -1995,8 +1995,8 @@ unsafe extern "C" fn zend_cast_zval_to_array(
             == Some(
                 zend_std_get_properties,
             ),
-        zend_object_is_lazy_proxy((*expr).value.obj),
-        zend_lazy_object_initialized((*expr).value.obj),
+        zend_object_is_lazy_proxy(&*((*expr).value.obj)),
+        zend_lazy_object_initialized(&*((*expr).value.obj)),
     ) {
         let mut __arr_0: *mut zend_array =
             zend_std_build_object_properties_array((*expr).value.obj as *mut zend_object)

@@ -519,7 +519,7 @@ unsafe extern "C" fn zend_persist_ast_calc(mut ast: *mut zend_ast) {
                 .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
             ) as size_t as size_t;
         zend_persist_zval_calc(&raw mut (*(ast as *mut zend_ast_zval)).val);
-    } else if zend_ast_is_list(ast) {
+    } else if zend_ast_is_list(&*(ast)) {
         let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
         (*accel_globals.current_persistent_script).size =
             ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
@@ -598,7 +598,7 @@ unsafe extern "C" fn zend_persist_ast_calc(mut ast: *mut zend_ast) {
     } else if zend_ast_is_decl(ast) {
         unreachable!();
     } else {
-        let mut children: uint32_t = zend_ast_get_num_children(ast);
+        let mut children: uint32_t = zend_ast_get_num_children(&*(ast));
         (*accel_globals.current_persistent_script).size =
             ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 (zend_ast_size(children).wrapping_add(

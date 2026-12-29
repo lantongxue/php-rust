@@ -1784,7 +1784,7 @@ xdebug_xml_add_attribute_exl(node, b"recursive\0" as *const u8 as *const ::core:
             if (*ce).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS
                 && zend_object_is_lazy((**struc).value.obj)
             {
-                if zend_object_is_lazy_proxy((**struc).value.obj) {
+                if zend_object_is_lazy_proxy(&*((**struc).value.obj)) {
 { let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if php_zend_type_core::ptr_is_present(orig_value.is_null()) { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"lazy-proxy\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"lazy-proxy\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"lazy-proxy\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
                 } else if !zend_lazy_object_initialized(&*((**struc).value.obj)) {
 xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"type\0" as *const u8 as *const ::core::ffi::c_char), b"object\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"object\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);

@@ -1312,9 +1312,7 @@ unsafe fn dom_element_html_fragment_serialize(
                 handler,
             );
             if php_zend_type_core::ptr_is_present(out.is_null()) {
-                let mut private_data: *mut php_dom_private_data = php_dom_get_private_data(
-                    obj,
-                ) as *mut php_dom_private_data;
+                let mut private_data: *mut php_dom_private_data = php_dom_get_private_data(obj) as *mut php_dom_private_data;
                 let mut child: xmlNodePtr = (*node).children as xmlNodePtr;
                 status = 0 as ::core::ffi::c_int;
                 while php_zend_type_core::ptr_is_present(child.is_null()) && status == 0 as ::core::ffi::c_int {

@@ -36978,7 +36978,7 @@ pub unsafe fn zend_jit_trace_build_ssa(
 
     if jit_globals.opt_level == ZEND_JIT_LEVEL_INLINE {
         let mut cfg: zend_cfg = ::core::mem::zeroed();
-        let checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
+        let checkpoint = zend_arena_checkpoint(&mut *(*cg_arena_ptr()));
 
         if zend_jit_build_cfg(op_array, &raw mut cfg) == SUCCESS {
             (*ssa).cfg.flags = cfg.flags;
@@ -42383,7 +42383,7 @@ pub unsafe fn zend_jit_trace_allocate_registers(
         } else {
             ::core::ptr::null_mut()
         };
-    checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
+    checkpoint = zend_arena_checkpoint(&mut *(*cg_arena_ptr()));
     ra = zend_arena_calloc(
         cg_arena_ptr(),
         (*ssa).vars_count as isize as usize,
@@ -46277,8 +46277,8 @@ pub unsafe fn zend_jit_trace(
        func_infos */
     zend_jit_reset_dirty_func_infos();
 
-    // checkpoint = zend_arena_checkpoint(CG(arena));
-    checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
+    // checkpoint = zend_arena_checkpoint(&mut *(CG(arena)));
+    checkpoint = zend_arena_checkpoint(&mut *(*cg_arena_ptr()));
 
     // zend_try { -- the sigsetjmp skeleton is the
     // integrator's; the two goto targets open
@@ -57236,9 +57236,9 @@ pub unsafe fn zend_jit_trace_exit_to_vm(
         return None;
     }
 
-    // checkpoint = zend_arena_checkpoint(CG(arena));;
+    // checkpoint = zend_arena_checkpoint(&mut *(CG(arena)));;
     // (double semicolon upstream, verbatim.)
-    checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
+    checkpoint = zend_arena_checkpoint(&mut *(*cg_arena_ptr()));
 
     /* Deoptimization */
     stack_size = (*(*zend_jit_traces.add(trace_num as usize))
@@ -61882,8 +61882,8 @@ pub unsafe fn zend_jit_allocate_registers(
     let mut i: c_int;
     let ra: *mut zend_jit_reg_var;
 
-    // checkpoint = zend_arena_checkpoint(CG(arena))
-    checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
+    // checkpoint = zend_arena_checkpoint(&mut *(CG(arena)))
+    checkpoint = zend_arena_checkpoint(&mut *(*cg_arena_ptr()));
     // ra = zend_arena_calloc(&CG(arena),
     //   ssa->vars_count, sizeof(zend_jit_reg_var))
     ra = zend_arena_calloc(
@@ -62532,7 +62532,7 @@ pub const CE_CONSTRUCTOR_OFFSET: usize = 256;
 // C macros do); ZEND_ADDR_MEM_ZVAL(ZREG_RX,
 // var) = zend_addr_mem_zval(ZREG_RX as i32,
 // var as usize); CG(arena) checkpoint/release
-// = zend_arena_checkpoint(*cg_arena_ptr()) /
+// = zend_arena_checkpoint(&mut *(*cg_arena_ptr())) /
 // zend_arena_release(cg_arena_ptr(),
 // checkpoint); JIT_G(x) = jit_globals.x;
 // ZSTR_VAL(s) = zend_string_val(s);
@@ -62733,8 +62733,8 @@ pub unsafe fn zend_jit(op_array: *const zend_op_array, ssa: *mut zend_ssa, rt_op
             != 0
         {
             // checkpoint =
-            // zend_arena_checkpoint(CG(arena));
-            checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
+            // zend_arena_checkpoint(&mut *(CG(arena)));
+            checkpoint = zend_arena_checkpoint(&mut *(*cg_arena_ptr()));
             zend_jit_allocate_registers(&raw mut ctx, op_array, ssa); ra = ctx.ra;
         }
 
@@ -67475,8 +67475,8 @@ pub unsafe fn zend_real_jit_func(
 
     orig_trigger = jit_globals.trigger;
     jit_globals.trigger = trigger;
-    // checkpoint = zend_arena_checkpoint(CG(arena))
-    checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
+    // checkpoint = zend_arena_checkpoint(&mut *(CG(arena)))
+    checkpoint = zend_arena_checkpoint(&mut *(*cg_arena_ptr()));
 
     /* Build SSA */
     // memset(&ssa, 0, sizeof(zend_ssa))
@@ -68737,7 +68737,7 @@ pub unsafe fn zend_jit_script(script: *mut zend_script) -> c_int {
     /* The analysis reads the func_infos of preloaded callees */
     zend_jit_reset_dirty_func_infos();
 
-    checkpoint = zend_arena_checkpoint(*cg_arena_ptr());
+    checkpoint = zend_arena_checkpoint(&mut *(*cg_arena_ptr()));
 
     call_graph.op_arrays_count = 0;
     zend_build_call_graph(

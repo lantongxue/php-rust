@@ -711,9 +711,7 @@ pub unsafe extern "C" fn xdebug_var_export_line(
                     0 as ::core::ffi::c_int,
                 );
             } else if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
-                let mut case_name_zval: *mut zval = zend_enum_fetch_case_name(
-                    (**struc).value.obj as *mut zend_object,
-                );
+                let mut case_name_zval: *mut zval = zend_enum_fetch_case_name(&mut *((**struc).value.obj as *mut zend_object));
                 xdebug_str_add_fmt(
                     str,
                     b"enum %s::%s\0" as *const u8 as *const ::core::ffi::c_char,

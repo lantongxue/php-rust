@@ -424,7 +424,7 @@ use crate::sccp::zend_ssa_remove_op1_def as zend_ssa_remove_op1_def;
 unsafe fn zend_ssa_remove_op2_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
     let mut var: *mut zend_ssa_var =
         (*ssa).vars.offset((*ssa_op).op2_def as isize) as *mut zend_ssa_var;
-    _zend_ssa_remove_def(var);
+    _zend_ssa_remove_def(&mut *(var));
     (*ssa_op).op2_def = -(1 as ::core::ffi::c_int);
 }
 use crate::dfa_pass::zend_ssa_next_use as zend_ssa_next_use;

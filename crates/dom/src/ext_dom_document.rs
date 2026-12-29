@@ -5413,7 +5413,7 @@ unsafe fn dom_is_document_cache_modified_since_parsing(
 ) -> bool {
     return php_zend_type_core::ptr_is_absent(doc_ptr.is_null())
         || (*doc_ptr).cache_tag.modification_nr
-            > dom_minimum_modification_nr_since_parsing(doc_ptr);
+            > dom_minimum_modification_nr_since_parsing(&mut *(doc_ptr));
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

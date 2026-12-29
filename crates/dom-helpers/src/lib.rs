@@ -28,8 +28,8 @@ pub unsafe extern "C" fn php_dom_follow_spec_intern(mut intern: *const dom_objec
     return php_dom_follow_spec_doc_ref((*intern).document);
 }
 
-pub unsafe extern "C" fn dom_minimum_modification_nr_since_parsing(
-    mut doc_ptr: *mut php_libxml_ref_obj,
+pub extern "C" fn dom_minimum_modification_nr_since_parsing(
+    doc_ptr: &mut php_libxml_ref_obj,
 ) -> size_t {
     return (if (*doc_ptr).class_type() as ::core::ffi::c_int
         == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int

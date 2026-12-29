@@ -258,7 +258,7 @@ pub unsafe extern "C" fn zend_optimize_temporary_variables(
     let mut currT: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0;
     let mut max: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint((*ctx).arena);
+    let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint(&mut *((*ctx).arena));
     bitset_len = zend_bitset_len(T);
     taken_T = zend_arena_alloc(
         &raw mut (*ctx).arena,

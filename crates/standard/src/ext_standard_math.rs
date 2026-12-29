@@ -821,7 +821,7 @@ pub unsafe extern "C" fn zif_floor(
 pub unsafe extern "C" fn php_math_round_mode_from_enum(
     mut mode: *mut zend_object,
 ) -> ::core::ffi::c_int {
-    let mut case_name: *mut zval = zend_enum_fetch_case_name(mode);
+    let mut case_name: *mut zval = zend_enum_fetch_case_name(&mut *(mode));
     let mut mode_name: *mut zend_string = (*case_name).value.str_0 as *mut zend_string;
     match *(&raw mut (*mode_name).val as *mut ::core::ffi::c_char)
         .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int

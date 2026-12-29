@@ -1010,7 +1010,7 @@ unsafe extern "C" fn zend_persist_ast(mut ast: *mut zend_ast) -> *mut zend_ast {
         ) as *mut zend_ast_zval;
         zend_persist_zval(&raw mut (*copy).val);
         node = copy as *mut zend_ast;
-    } else if zend_ast_is_list(ast) {
+    } else if zend_ast_is_list(&*(ast)) {
         let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
         let mut copy_0: *mut zend_ast_list = zend_shared_memdup(
             ast as *mut ::core::ffi::c_void,
@@ -1060,7 +1060,7 @@ unsafe extern "C" fn zend_persist_ast(mut ast: *mut zend_ast) -> *mut zend_ast {
     } else if zend_ast_is_decl(ast) {
         unreachable!();
     } else {
-        let mut children: uint32_t = zend_ast_get_num_children(ast);
+        let mut children: uint32_t = zend_ast_get_num_children(&*(ast));
         node = zend_shared_memdup(ast as *mut ::core::ffi::c_void, zend_ast_size(children))
             as *mut zend_ast;
         i = 0 as uint32_t;
