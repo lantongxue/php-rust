@@ -2162,7 +2162,7 @@ unsafe fn ct_eval_func_call(
     }
     return ct_eval_func_call_ex(op_array, result, func, num_args, args);
 }
-unsafe extern "C" fn sccp_visit_instr(
+unsafe fn sccp_visit_instr(
     mut scdf: *mut scdf_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
@@ -3756,7 +3756,7 @@ unsafe fn value_from_type_and_range(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn sccp_mark_feasible_successors(
+unsafe fn sccp_mark_feasible_successors(
     mut scdf: *mut scdf_ctx,
     mut block_num: ::core::ffi::c_int,
     mut block: *mut zend_basic_block,
@@ -4149,7 +4149,7 @@ unsafe fn join_phi_values(mut a: *mut zval, mut b: *mut zval, mut escape: bool) 
         }
     }
 }
-unsafe extern "C" fn sccp_visit_phi(mut scdf: *mut scdf_ctx, mut phi: *mut zend_ssa_phi) {
+unsafe fn sccp_visit_phi(mut scdf: *mut scdf_ctx, mut phi: *mut zend_ssa_phi) {
     let mut ctx: *mut sccp_ctx = scdf as *mut sccp_ctx;
     let mut ssa: *mut zend_ssa = (*scdf).ssa;
     if !(zval_get_type((*ctx).values.offset((*phi).ssa_var as isize) as *mut zval)
@@ -4701,15 +4701,15 @@ pub unsafe fn sccp_optimize_op_array(
     let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint(&mut *((*ctx).arena));
     sccp_context_init(ctx, &raw mut sccp, ssa, op_array, call_map);
     sccp.scdf.handlers.visit_instr = Some(
-        sccp_visit_instr
+        php_zend_helpers::transmute_const(sccp_visit_instr as *const ())
            ,
     )
        ;
     sccp.scdf.handlers.visit_phi =
-        Some(sccp_visit_phi)
+        Some(php_zend_helpers::transmute_const(sccp_visit_phi as *const ()))
            ;
     sccp.scdf.handlers.mark_feasible_successors = Some(
-        sccp_mark_feasible_successors
+        php_zend_helpers::transmute_const(sccp_mark_feasible_successors as *const ())
            ,
     )
        ;

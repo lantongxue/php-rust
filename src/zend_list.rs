@@ -876,14 +876,14 @@ pub unsafe extern "C" fn zend_close_rsrc_list(mut ht: *mut HashTable) {
 pub unsafe extern "C" fn zend_destroy_rsrc_list(mut ht: *mut HashTable) {
     zend_hash_graceful_reverse_destroy(ht);
 }
-unsafe extern "C" fn clean_module_resource(
+unsafe fn clean_module_resource(
     mut zv: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     let mut resource_id: ::core::ffi::c_int = *(arg as *mut ::core::ffi::c_int);
     return ((*(*zv).value.res).type_0 == resource_id) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zend_clean_module_rsrc_dtors_cb(
+unsafe fn zend_clean_module_rsrc_dtors_cb(
     mut zv: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -894,7 +894,7 @@ unsafe extern "C" fn zend_clean_module_rsrc_dtors_cb(
         zend_hash_apply_with_argument(
             &raw mut executor_globals.persistent_list,
             Some(
-                clean_module_resource
+                php_zend_helpers::transmute_const(clean_module_resource as *const ())
                    ,
             ),
             &raw mut (*ld).resource_id as *mut ::core::ffi::c_void,
@@ -908,7 +908,7 @@ pub unsafe fn zend_clean_module_rsrc_dtors(mut module_number: ::core::ffi::c_int
     zend_hash_apply_with_argument(
         &raw mut list_destructors,
         Some(
-            zend_clean_module_rsrc_dtors_cb
+            php_zend_helpers::transmute_const(zend_clean_module_rsrc_dtors_cb as *const ())
                ,
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,

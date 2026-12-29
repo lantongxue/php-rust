@@ -404,7 +404,7 @@ pub static mut zend_observer_function_declared_observed: bool = false;
 #[no_mangle]
 pub static mut zend_observer_class_linked_observed: bool = false;
 #[no_mangle]
-pub unsafe extern "C" fn zend_observer_fcall_register(mut init: zend_observer_fcall_init) {
+pub unsafe fn zend_observer_fcall_register(mut init: zend_observer_fcall_init) {
     zend_llist_add_element(
         &raw mut zend_observers_fcall_list,
         &raw mut init as *const ::core::ffi::c_void,
@@ -1081,7 +1081,7 @@ pub unsafe extern "C" fn zend_observer_fiber_init_register(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_observer_fiber_switch_register(
+pub unsafe fn zend_observer_fiber_switch_register(
     mut handler: zend_observer_fiber_switch_handler,
 ) {
     zend_llist_add_element(

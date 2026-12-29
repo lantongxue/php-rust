@@ -857,7 +857,7 @@ pub unsafe fn zend_fiber_switch_blocked() -> bool {
     return crate::zend_type_core::value_is_nonzero(zend_fiber_switch_blocking);
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_fiber_init_context(
+pub unsafe fn zend_fiber_init_context(
     mut context: *mut zend_fiber_context,
     mut kind: *mut ::core::ffi::c_void,
     mut coroutine: zend_fiber_coroutine,
@@ -932,7 +932,7 @@ pub unsafe extern "C" fn zend_fiber_switch_context(mut transfer: *mut zend_fiber
         zend_fiber_destroy_context(to);
     }
 }
-unsafe extern "C" fn zend_fiber_cleanup(mut context: *mut zend_fiber_context) {
+unsafe fn zend_fiber_cleanup(mut context: *mut zend_fiber_context) {
     let mut fiber: *mut zend_fiber = zend_fiber_from_context(context);
     let mut current_stack: zend_vm_stack = executor_globals.vm_stack;
     executor_globals.vm_stack = (*fiber).vm_stack;
@@ -970,7 +970,7 @@ unsafe fn zend_fiber_release_callable(mut fiber: *mut zend_fiber) {
         zend_object_release(object);
     }
 }
-unsafe extern "C" fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
+unsafe fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
     let mut fiber: *mut zend_fiber = executor_globals.active_fiber;
     let mut error_reporting: zend_long = zend_ini_long(
         b"error_reporting\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1052,7 +1052,7 @@ unsafe extern "C" fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) 
     }
     executor_globals.bailout = __orig_bailout;
     (*fiber).context.cleanup =
-        Some(zend_fiber_cleanup);
+        Some(php_zend_helpers::transmute_const(zend_fiber_cleanup as *const ()));
     (*fiber).vm_stack = executor_globals.vm_stack;
     (*transfer).context = (*fiber).caller;
 }
@@ -1159,7 +1159,7 @@ pub unsafe extern "C" fn zend_fiber_start(
     if zend_fiber_init_context(
         &raw mut (*fiber).context,
         zend_ce_fiber as *mut ::core::ffi::c_void,
-        Some(zend_fiber_execute),
+        Some(php_zend_helpers::transmute_const(zend_fiber_execute as *const ())),
         executor_globals.fiber_stack_size,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -1627,7 +1627,7 @@ pub unsafe fn zim_Fiber_start(
     if zend_fiber_init_context(
         &raw mut (*fiber).context,
         zend_ce_fiber as *mut ::core::ffi::c_void,
-        Some(zend_fiber_execute),
+        Some(php_zend_helpers::transmute_const(zend_fiber_execute as *const ())),
         executor_globals.fiber_stack_size,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int

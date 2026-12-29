@@ -599,7 +599,7 @@ pub unsafe extern "C" fn zend_class_can_be_lazy(mut ce: *const zend_class_entry)
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn zlo_hash_remove_dyn_props_func(mut pDest: *mut zval) -> ::core::ffi::c_int {
+unsafe fn zlo_hash_remove_dyn_props_func(mut pDest: *mut zval) -> ::core::ffi::c_int {
     if zval_get_type(pDest) as ::core::ffi::c_int == IS_INDIRECT {
         return ZEND_HASH_APPLY_STOP;
     }
@@ -765,7 +765,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
             zend_hash_reverse_apply(
                 (*obj).properties,
                 Some(
-                    zlo_hash_remove_dyn_props_func
+                    php_zend_helpers::transmute_const(zlo_hash_remove_dyn_props_func as *const ())
                        ,
                 ),
             );

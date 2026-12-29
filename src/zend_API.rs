@@ -5466,7 +5466,7 @@ pub unsafe extern "C" fn zend_startup_modules() {
     zend_hash_sort_ex(
         &raw mut module_registry,
         Some(
-            zend_sort_modules
+            php_zend_helpers::transmute_const(zend_sort_modules as *const ())
                ,
         ),
         None,
@@ -5474,7 +5474,7 @@ pub unsafe extern "C" fn zend_startup_modules() {
     );
     zend_hash_apply(
         &raw mut module_registry,
-        Some(zend_startup_module_zval),
+        Some(php_zend_helpers::transmute_const(zend_startup_module_zval as *const ())),
     );
 }
 pub unsafe fn zend_destroy_modules() {
@@ -6834,7 +6834,7 @@ unsafe fn clean_module_classes(mut module_number: ::core::ffi::c_int) {
         _idx = _idx.wrapping_sub(1);
     }
 }
-unsafe extern "C" fn clean_module_function(
+unsafe fn clean_module_function(
     mut el: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -6852,7 +6852,7 @@ unsafe fn clean_module_functions(mut module: *mut zend_module_entry) {
     zend_hash_apply_with_argument(
         compiler_globals.function_table,
         Some(
-            clean_module_function
+            php_zend_helpers::transmute_const(clean_module_function as *const ())
                ,
         ),
         module as *mut ::core::ffi::c_void,

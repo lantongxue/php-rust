@@ -233,7 +233,7 @@ static mut main_cwd_state: cwd_state = _cwd_state {
     cwd: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     cwd_length: 0,
 };
-unsafe extern "C" fn php_is_dir_ok(mut state: *const cwd_state) -> ::core::ffi::c_int {
+unsafe fn php_is_dir_ok(mut state: *const cwd_state) -> ::core::ffi::c_int {
     let mut buf: zend_stat_t = stat {
         st_dev: 0 as __dev_t,
         st_ino: 0,
@@ -267,7 +267,7 @@ unsafe extern "C" fn php_is_dir_ok(mut state: *const cwd_state) -> ::core::ffi::
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_is_file_ok(mut state: *const cwd_state) -> ::core::ffi::c_int {
+unsafe fn php_is_file_ok(mut state: *const cwd_state) -> ::core::ffi::c_int {
     let mut buf: zend_stat_t = stat {
         st_dev: 0 as __dev_t,
         st_ino: 0,
@@ -1252,7 +1252,7 @@ unsafe fn tsrm_realpath_r(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn virtual_file_ex(
+pub unsafe fn virtual_file_ex(
     mut state: *mut cwd_state,
     mut path: *const ::core::ffi::c_char,
     mut verify_path: verify_path_func,
@@ -1487,7 +1487,7 @@ pub unsafe fn virtual_chdir(mut path: *const ::core::ffi::c_char) -> zend_result
     return (if virtual_file_ex(
         &raw mut cwd_globals.cwd,
         path,
-        Some(php_is_dir_ok),
+        Some(php_zend_helpers::transmute_const(php_is_dir_ok as *const ())),
         CWD_REALPATH,
     ) != 0
     {
@@ -1499,7 +1499,7 @@ pub unsafe fn virtual_chdir(mut path: *const ::core::ffi::c_char) -> zend_result
 #[no_mangle]
 pub unsafe fn virtual_chdir_file(
     mut path: *const ::core::ffi::c_char,
-    mut p_chdir: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+    mut p_chdir: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
 ) -> ::core::ffi::c_int {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut length: size_t = strlen(path);
@@ -1972,7 +1972,7 @@ pub unsafe fn virtual_filepath(
     return virtual_filepath_ex(
         path,
         filepath,
-        Some(php_is_file_ok),
+        Some(php_zend_helpers::transmute_const(php_is_file_ok as *const ())),
     );
 }
 pub unsafe fn virtual_fopen(

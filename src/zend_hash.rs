@@ -405,7 +405,7 @@ pub extern "C" fn zend_gc_set_refcount(
     return (*p).refcount;
 }
 #[inline(always)]
-pub extern "C" fn zend_gc_addref(p: &mut zend_refcounted_h) -> uint32_t {
+pub fn zend_gc_addref(p: &mut zend_refcounted_h) -> uint32_t {
     (*p).refcount = (*p).refcount.wrapping_add(1);
     return (*p).refcount;
 }
@@ -1048,7 +1048,7 @@ pub unsafe extern "C" fn zend_hash_find_ptr(
     };
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_str_find_ptr(
+pub unsafe fn zend_hash_str_find_ptr(
     mut ht: *const HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -8198,7 +8198,7 @@ pub unsafe fn zend_array_destroy(mut ht: *mut HashTable) {
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_hash_clean(mut ht: *mut HashTable) {
+pub unsafe fn zend_hash_clean(mut ht: *mut HashTable) {
     if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
         if crate::zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             let mut zv: *mut zval = (*ht).c2rust_unnamed.arPacked as *mut zval;
@@ -8584,7 +8584,7 @@ pub unsafe extern "C" fn zend_hash_apply(mut ht: *mut HashTable, mut apply_func:
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_hash_apply_with_argument(
+pub unsafe fn zend_hash_apply_with_argument(
     mut ht: *mut HashTable,
     mut apply_func: apply_func_arg_t,
     mut argument: *mut ::core::ffi::c_void,
@@ -11759,7 +11759,7 @@ pub unsafe fn zend_hash_sort_internal(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_hash_sort_ex(
+pub unsafe fn zend_hash_sort_ex(
     mut ht: *mut HashTable,
     mut sort: sort_func_t,
     mut compar: bucket_compare_func_t,
@@ -11768,7 +11768,7 @@ pub unsafe extern "C" fn zend_hash_sort_ex(
     zend_hash_sort_internal(ht, sort, compar, renumber);
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_array_sort_ex(
+pub unsafe fn zend_array_sort_ex(
     mut ht: *mut HashTable,
     mut sort: sort_func_t,
     mut compar: bucket_compare_func_t,

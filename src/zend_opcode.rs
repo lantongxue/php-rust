@@ -970,7 +970,7 @@ pub unsafe fn zend_free_internal_arg_info(mut function: *mut zend_internal_funct
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_function_dtor(mut zv: *mut zval) {
+pub unsafe fn zend_function_dtor(mut zv: *mut zval) {
     let mut function: *mut zend_function = (*zv).value.ptr as *mut zend_function;
     if (*function).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
         destroy_op_array(&raw mut (*function).op_array);
@@ -1233,7 +1233,7 @@ pub unsafe fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
+pub unsafe fn destroy_zend_class(mut zv: *mut zval) {
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;
     let mut fn_0: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -2896,82 +2896,82 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
     match opcode {
         ZEND_ADD => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                add_function
+                php_zend_helpers::transmute_const(add_function as *const ())
                    ,
             ));
         }
         ZEND_SUB => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                sub_function
+                php_zend_helpers::transmute_const(sub_function as *const ())
                    ,
             ));
         }
         ZEND_MUL => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                mul_function
+                php_zend_helpers::transmute_const(mul_function as *const ())
                    ,
             ));
         }
         ZEND_POW => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                pow_function
+                php_zend_helpers::transmute_const(pow_function as *const ())
                    ,
             ));
         }
         ZEND_DIV => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                div_function
+                php_zend_helpers::transmute_const(div_function as *const ())
                    ,
             ));
         }
         ZEND_MOD => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                mod_function
+                php_zend_helpers::transmute_const(mod_function as *const ())
                    ,
             ));
         }
         ZEND_SL => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                shift_left_function
+                php_zend_helpers::transmute_const(shift_left_function as *const ())
                    ,
             ));
         }
         ZEND_SR => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                shift_right_function
+                php_zend_helpers::transmute_const(shift_right_function as *const ())
                    ,
             ));
         }
         ZEND_FAST_CONCAT | ZEND_CONCAT => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                concat_function
+                php_zend_helpers::transmute_const(concat_function as *const ())
                    ,
             ));
         }
@@ -3013,7 +3013,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
         }
         ZEND_IS_SMALLER => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
                 php_zend_helpers::transmute_const(is_smaller_function as *const ())
@@ -3022,7 +3022,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
         }
         ZEND_IS_SMALLER_OR_EQUAL => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
                 php_zend_helpers::transmute_const(is_smaller_or_equal_function as *const ())
@@ -3031,37 +3031,37 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
         }
         ZEND_SPACESHIP => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                compare_function
+                php_zend_helpers::transmute_const(compare_function as *const ())
                    ,
             ));
         }
         ZEND_BW_OR => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                bitwise_or_function
+                php_zend_helpers::transmute_const(bitwise_or_function as *const ())
                    ,
             ));
         }
         ZEND_BW_AND => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                bitwise_and_function
+                php_zend_helpers::transmute_const(bitwise_and_function as *const ())
                    ,
             ));
         }
         ZEND_BW_XOR => {
             return ::core::mem::transmute::<
-                php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, zend_result>,
+                php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                bitwise_xor_function
+                php_zend_helpers::transmute_const(bitwise_xor_function as *const ())
                    ,
             ));
         }

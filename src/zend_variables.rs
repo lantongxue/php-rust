@@ -337,17 +337,17 @@ static zend_rc_dtor_func: php_zend_helpers::SyncStatic<[zend_rc_dtor_func_t; 12]
             zend_rc_dtor_func_t,
         >(Some(zend_empty_destroy)),
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
             zend_rc_dtor_func_t,
-        >(Some(_efree)),
+        >(Some(php_zend_helpers::transmute_const(_efree as *const ()))),
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut HashTable, ()>,
+            php_zend_layout::OptRustFn1<*mut HashTable, ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_array_destroy)),
+        >(Some(php_zend_helpers::transmute_const(zend_array_destroy as *const ()))),
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_object, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_object, ()>,
             zend_rc_dtor_func_t,
-        >(Some(zend_objects_store_del)),
+        >(Some(php_zend_helpers::transmute_const(zend_objects_store_del as *const ()))),
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_resource, ()>,
             zend_rc_dtor_func_t,

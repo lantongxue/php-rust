@@ -24,7 +24,7 @@ pub unsafe extern "C" fn zend_insert_sort(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_sort(
+pub unsafe fn zend_sort(
     base: *mut ::core::ffi::c_void,
     nmemb: size_t,
     siz: size_t,

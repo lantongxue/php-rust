@@ -326,14 +326,14 @@ use php_zend_helpers::zend_bitset_in;
 
 use php_zend_helpers::zend_bitset_incl;
 
-unsafe extern "C" fn zend_op_array_calc(
+unsafe fn zend_op_array_calc(
     mut op_array: *mut zend_op_array,
     mut context: *mut ::core::ffi::c_void,
 ) {
     let mut call_graph: *mut zend_call_graph = context as *mut zend_call_graph;
     (*call_graph).op_arrays_count += 1;
 }
-unsafe extern "C" fn zend_op_array_collect(
+unsafe fn zend_op_array_collect(
     mut op_array: *mut zend_op_array,
     mut context: *mut ::core::ffi::c_void,
 ) {
@@ -920,7 +920,7 @@ pub unsafe extern "C" fn zend_build_call_graph(
     zend_foreach_op_array(
         script,
         Some(
-            zend_op_array_calc
+            php_zend_helpers::transmute_const(zend_op_array_calc as *const ())
                ,
         ),
         call_graph as *mut ::core::ffi::c_void,
@@ -939,7 +939,7 @@ pub unsafe extern "C" fn zend_build_call_graph(
     zend_foreach_op_array(
         script,
         Some(
-            zend_op_array_collect
+            php_zend_helpers::transmute_const(zend_op_array_collect as *const ())
                ,
         ),
         call_graph as *mut ::core::ffi::c_void,

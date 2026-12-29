@@ -705,7 +705,7 @@ unsafe fn zend_llist_swap(
     *q = t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_llist_sort(
+pub unsafe fn zend_llist_sort(
     mut l: *mut zend_llist,
     mut comp_func: llist_compare_func_t,
 ) {

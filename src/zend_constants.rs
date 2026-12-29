@@ -655,7 +655,7 @@ pub unsafe fn free_zend_constant(mut zv: *mut zval) {
         free(c as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn clean_module_constant(
+unsafe fn clean_module_constant(
     mut el: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -671,7 +671,7 @@ pub unsafe fn clean_module_constants(mut module_number: ::core::ffi::c_int) {
     zend_hash_apply_with_argument(
         executor_globals.zend_constants,
         Some(
-            clean_module_constant
+            php_zend_helpers::transmute_const(clean_module_constant as *const ())
                ,
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,

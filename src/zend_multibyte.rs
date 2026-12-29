@@ -300,22 +300,22 @@ pub type zend_encoding_internal_encoding_getter = php_zend_layout::ZendEncodingI
 pub type zend_encoding_internal_encoding_setter = php_zend_layout::ZendEncodingInternalEncodingSetter<zend_encoding>;
 pub type _zend_multibyte_functions = php_zend_layout::ZendMultibyteFunctions<zend_encoding_fetcher, zend_encoding_name_getter, zend_encoding_lexer_compatibility_checker, zend_encoding_detector, zend_encoding_converter, zend_encoding_list_parser, zend_encoding_internal_encoding_getter, zend_encoding_internal_encoding_setter>;
 pub type zend_multibyte_functions = _zend_multibyte_functions;
-extern "C" fn dummy_encoding_fetcher(
+fn dummy_encoding_fetcher(
     mut encoding_name: *const ::core::ffi::c_char,
 ) -> *const zend_encoding {
     return ::core::ptr::null::<zend_encoding>();
 }
-extern "C" fn dummy_encoding_name_getter(
+fn dummy_encoding_name_getter(
     mut encoding: *const zend_encoding,
 ) -> *const ::core::ffi::c_char {
     return encoding as *const ::core::ffi::c_char;
 }
-extern "C" fn dummy_encoding_lexer_compatibility_checker(
+fn dummy_encoding_lexer_compatibility_checker(
     mut encoding: *const zend_encoding,
 ) -> bool {
     return false;
 }
-extern "C" fn dummy_encoding_detector(
+fn dummy_encoding_detector(
     mut string: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut list: *mut *const zend_encoding,
@@ -323,7 +323,7 @@ extern "C" fn dummy_encoding_detector(
 ) -> *const zend_encoding {
     return ::core::ptr::null::<zend_encoding>();
 }
-extern "C" fn dummy_encoding_converter(
+fn dummy_encoding_converter(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
@@ -333,7 +333,7 @@ extern "C" fn dummy_encoding_converter(
 ) -> size_t {
     return -(1 as ::core::ffi::c_int) as size_t;
 }
-unsafe extern "C" fn dummy_encoding_list_parser(
+unsafe fn dummy_encoding_list_parser(
     mut encoding_list: *const ::core::ffi::c_char,
     mut encoding_list_len: size_t,
     mut return_list: *mut *mut *const zend_encoding,
@@ -414,10 +414,10 @@ unsafe extern "C" fn dummy_encoding_list_parser(
     *return_size = 0 as size_t;
     return SUCCESS;
 }
-extern "C" fn dummy_internal_encoding_getter() -> *const zend_encoding {
+fn dummy_internal_encoding_getter() -> *const zend_encoding {
     return ::core::ptr::null::<zend_encoding>();
 }
-extern "C" fn dummy_internal_encoding_setter(
+fn dummy_internal_encoding_setter(
     mut encoding: *const zend_encoding,
 ) -> zend_result {
     return FAILURE;
@@ -437,34 +437,34 @@ static mut multibyte_functions: zend_multibyte_functions = {
     _zend_multibyte_functions {
         provider_name: ::core::ptr::null::<::core::ffi::c_char>(),
         encoding_fetcher: Some(
-            dummy_encoding_fetcher
+            php_zend_helpers::transmute_const(dummy_encoding_fetcher as *const ())
                ,
         ),
         encoding_name_getter: Some(
-            dummy_encoding_name_getter
+            php_zend_helpers::transmute_const(dummy_encoding_name_getter as *const ())
                ,
         ),
         lexer_compatibility_checker: Some(
-            dummy_encoding_lexer_compatibility_checker
+            php_zend_helpers::transmute_const(dummy_encoding_lexer_compatibility_checker as *const ())
                ,
         ),
         encoding_detector: Some(
-            dummy_encoding_detector
+            php_zend_helpers::transmute_const(dummy_encoding_detector as *const ())
                ,
         ),
         encoding_converter: Some(
-            dummy_encoding_converter
+            php_zend_helpers::transmute_const(dummy_encoding_converter as *const ())
                ,
         ),
         encoding_list_parser: Some(
-            dummy_encoding_list_parser
+            php_zend_helpers::transmute_const(dummy_encoding_list_parser as *const ())
                ,
         ),
         internal_encoding_getter: Some(
-            dummy_internal_encoding_getter,
+            php_zend_helpers::transmute_const(dummy_internal_encoding_getter as *const ()),
         ),
         internal_encoding_setter: Some(
-            dummy_internal_encoding_setter
+            php_zend_helpers::transmute_const(dummy_internal_encoding_setter as *const ())
                ,
         ),
     }

@@ -484,7 +484,7 @@ fn zend_is_whitespace(mut c: ::core::ffi::c_char) -> bool {
         || c as ::core::ffi::c_int == '\u{b}' as i32
         || c as ::core::ffi::c_int == '\u{c}' as i32;
 }
-unsafe extern "C" fn zend_remove_ini_entries(
+unsafe fn zend_remove_ini_entries(
     mut el: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -685,7 +685,7 @@ pub unsafe extern "C" fn zend_ini_deactivate() {
         executor_globals.modified_ini_directives = ::core::ptr::null_mut::<HashTable>();
     }
 }
-unsafe extern "C" fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
+unsafe fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
     if crate::zend_type_core::ptr_is_absent((*f).key.is_null()) && crate::zend_type_core::ptr_is_absent((*s).key.is_null()) {
         if (*f).h > (*s).h {
             return -(1 as ::core::ffi::c_int);
@@ -711,7 +711,7 @@ pub unsafe extern "C" fn zend_ini_sort_entries() {
     zend_hash_sort(
         executor_globals.ini_directives,
         Some(
-            ini_key_compare,
+            php_zend_helpers::transmute_const(ini_key_compare as *const ()),
         ),
         false,
     );
@@ -924,7 +924,7 @@ pub unsafe extern "C" fn zend_unregister_ini_entries_ex(
     zend_hash_apply_with_argument(
         ini_directives,
         Some(
-            zend_remove_ini_entries
+            php_zend_helpers::transmute_const(zend_remove_ini_entries as *const ())
                ,
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,

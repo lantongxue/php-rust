@@ -5170,7 +5170,7 @@ pub unsafe extern "C" fn zend_is_auto_global(mut name: *mut zend_string) -> bool
     return crate::zend_type_core::c_bool_is_true(0);
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_register_auto_global(
+pub unsafe fn zend_register_auto_global(
     mut name: *mut zend_string,
     mut jit: bool,
     mut auto_global_callback: zend_auto_global_callback,
@@ -14685,7 +14685,7 @@ unsafe fn zend_compile_attributes(
         }
     }
 }
-unsafe extern "C" fn zend_property_hook_find_property_usage(
+unsafe fn zend_property_hook_find_property_usage(
     mut ast_ptr: *mut *mut zend_ast,
     mut _context: *mut ::core::ffi::c_void,
 ) {
@@ -14733,7 +14733,7 @@ unsafe extern "C" fn zend_property_hook_find_property_usage(
         zend_ast_apply(
             ast,
             Some(
-                zend_property_hook_find_property_usage
+                php_zend_helpers::transmute_const(zend_property_hook_find_property_usage as *const ())
                    ,
             ),
             context as *mut ::core::ffi::c_void,
@@ -22225,7 +22225,7 @@ unsafe fn zend_compile_const_expr_args(mut ast_ptr: *mut *mut zend_ast) {
         (*list).attr = 1 as zend_ast_attr;
     }
 }
-unsafe extern "C" fn zend_compile_const_expr(
+unsafe fn zend_compile_const_expr(
     mut ast_ptr: *mut *mut zend_ast,
     mut context: *mut ::core::ffi::c_void,
 ) {
@@ -22288,7 +22288,7 @@ unsafe extern "C" fn zend_compile_const_expr(
     zend_ast_apply(
         ast,
         Some(
-            zend_compile_const_expr
+            php_zend_helpers::transmute_const(zend_compile_const_expr as *const ())
                ,
         ),
         context,

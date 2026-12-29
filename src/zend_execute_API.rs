@@ -1152,19 +1152,19 @@ unsafe fn zend_extension_deactivator(mut extension: *mut zend_extension) {
         (*extension).deactivate.expect("non-null function pointer")();
     }
 }
-unsafe extern "C" fn clean_non_persistent_constant_full(mut zv: *mut zval) -> ::core::ffi::c_int {
+unsafe fn clean_non_persistent_constant_full(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut c: *mut zend_constant = (*zv).value.ptr as *mut zend_constant;
     return crate::zend_type_core::clean_constant_keep(
         (*c).value.u2.constant_flags,
     );
 }
-unsafe extern "C" fn clean_non_persistent_function_full(mut zv: *mut zval) -> ::core::ffi::c_int {
+unsafe fn clean_non_persistent_function_full(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut function: *mut zend_function = (*zv).value.ptr as *mut zend_function;
     return crate::zend_type_core::clean_function_keep(
         (*function).type_0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn clean_non_persistent_class_full(mut zv: *mut zval) -> ::core::ffi::c_int {
+unsafe fn clean_non_persistent_class_full(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;
     return crate::zend_type_core::clean_class_keep(
         (*ce).type_0 as ::core::ffi::c_int,
@@ -1384,7 +1384,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             zend_hash_reverse_apply(
                 executor_globals.zend_constants,
                 Some(
-                    clean_non_persistent_constant_full
+                    php_zend_helpers::transmute_const(clean_non_persistent_constant_full as *const ())
                        ,
                 ),
             );
@@ -1889,14 +1889,14 @@ pub unsafe extern "C" fn shutdown_executor() {
             zend_hash_reverse_apply(
                 executor_globals.function_table,
                 Some(
-                    clean_non_persistent_function_full
+                    php_zend_helpers::transmute_const(clean_non_persistent_function_full as *const ())
                        ,
                 ),
             );
             zend_hash_reverse_apply(
                 executor_globals.class_table,
                 Some(
-                    clean_non_persistent_class_full
+                    php_zend_helpers::transmute_const(clean_non_persistent_class_full as *const ())
                        ,
                 ),
             );

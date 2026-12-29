@@ -4388,51 +4388,51 @@ unsafe fn zend_binary_op(
     static mut zend_binary_ops: [binary_op_type; 12] = {
         [
             Some(
-                add_function
+                php_zend_helpers::transmute_const(add_function as *const ())
                    ,
             ),
             Some(
-                sub_function
+                php_zend_helpers::transmute_const(sub_function as *const ())
                    ,
             ),
             Some(
-                mul_function
+                php_zend_helpers::transmute_const(mul_function as *const ())
                    ,
             ),
             Some(
-                div_function
+                php_zend_helpers::transmute_const(div_function as *const ())
                    ,
             ),
             Some(
-                mod_function
+                php_zend_helpers::transmute_const(mod_function as *const ())
                    ,
             ),
             Some(
-                shift_left_function
+                php_zend_helpers::transmute_const(shift_left_function as *const ())
                    ,
             ),
             Some(
-                shift_right_function
+                php_zend_helpers::transmute_const(shift_right_function as *const ())
                    ,
             ),
             Some(
-                concat_function
+                php_zend_helpers::transmute_const(concat_function as *const ())
                    ,
             ),
             Some(
-                bitwise_or_function
+                php_zend_helpers::transmute_const(bitwise_or_function as *const ())
                    ,
             ),
             Some(
-                bitwise_and_function
+                php_zend_helpers::transmute_const(bitwise_and_function as *const ())
                    ,
             ),
             Some(
-                bitwise_xor_function
+                php_zend_helpers::transmute_const(bitwise_xor_function as *const ())
                    ,
             ),
             Some(
-                pow_function
+                php_zend_helpers::transmute_const(pow_function as *const ())
                    ,
             ),
         ]

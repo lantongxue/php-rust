@@ -3228,7 +3228,7 @@ unsafe fn zend_adjust_fcall_stack_size_graph(mut op_array: *mut zend_op_array) {
         }
     }
 }
-unsafe extern "C" fn needs_live_range(
+unsafe fn needs_live_range(
     mut op_array: *mut zend_op_array,
     mut def_opline: *mut zend_op,
 ) -> bool {
@@ -3272,7 +3272,7 @@ unsafe fn zend_foreach_op_array_helper(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_foreach_op_array(
+pub unsafe fn zend_foreach_op_array(
     mut script: *mut zend_script,
     mut func: zend_op_array_func_t,
     mut context: *mut ::core::ffi::c_void,
@@ -3397,19 +3397,19 @@ pub unsafe extern "C" fn zend_foreach_op_array(
         _p_0 = _p_0.offset(1);
     }
 }
-unsafe extern "C" fn step_optimize_op_array(
+unsafe fn step_optimize_op_array(
     mut op_array: *mut zend_op_array,
     mut context: *mut ::core::ffi::c_void,
 ) {
     zend_optimize_op_array(op_array, context as *mut zend_optimizer_ctx);
 }
-unsafe extern "C" fn step_adjust_fcall_stack_size(
+unsafe fn step_adjust_fcall_stack_size(
     mut op_array: *mut zend_op_array,
     mut context: *mut ::core::ffi::c_void,
 ) {
     zend_adjust_fcall_stack_size(op_array, context as *mut zend_optimizer_ctx);
 }
-unsafe extern "C" fn step_dump_after_optimizer(
+unsafe fn step_dump_after_optimizer(
     mut op_array: *mut zend_op_array,
     mut context: *mut ::core::ffi::c_void,
 ) {
@@ -3614,7 +3614,7 @@ pub unsafe extern "C" fn zend_optimize_script(
                     zend_recalc_live_ranges(
                         op_array,
                         Some(
-                            needs_live_range
+                            php_zend_helpers::transmute_const(needs_live_range as *const ())
                                ,
                         ),
                     );
@@ -3641,7 +3641,7 @@ pub unsafe extern "C" fn zend_optimize_script(
         zend_foreach_op_array(
             script,
             Some(
-                step_optimize_op_array
+                php_zend_helpers::transmute_const(step_optimize_op_array as *const ())
                    ,
             ),
             &raw mut ctx as *mut ::core::ffi::c_void,
@@ -3650,7 +3650,7 @@ pub unsafe extern "C" fn zend_optimize_script(
             zend_foreach_op_array(
                 script,
                 Some(
-                    step_adjust_fcall_stack_size
+                    php_zend_helpers::transmute_const(step_adjust_fcall_stack_size as *const ())
                        ,
                 ),
                 &raw mut ctx as *mut ::core::ffi::c_void,
@@ -3728,7 +3728,7 @@ pub unsafe extern "C" fn zend_optimize_script(
         zend_foreach_op_array(
             script,
             Some(
-                step_dump_after_optimizer
+                php_zend_helpers::transmute_const(step_dump_after_optimizer as *const ())
                    ,
             ),
             NULL_0,

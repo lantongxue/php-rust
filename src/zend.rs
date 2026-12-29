@@ -2080,7 +2080,7 @@ unsafe fn zend_set_default_compile_time_values() {
     compiler_globals.compiler_options = compiler_options_default as uint32_t;
     compiler_globals.rtd_key_counter = 0 as uint32_t;
 }
-pub unsafe extern "C" fn zend_init_exception_op() {
+pub unsafe fn zend_init_exception_op() {
     memset(
         &raw mut executor_globals.exception_op as *mut zend_op as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2136,11 +2136,11 @@ unsafe fn module_destructor_zval(mut zv: *mut zval) {
     let mut module: *mut zend_module_entry = (*zv).value.ptr as *mut zend_module_entry;
     module_destructor(module);
 }
-extern "C" fn php_auto_globals_create_globals(mut name: *mut zend_string) -> bool {
+fn php_auto_globals_create_globals(mut name: *mut zend_string) -> bool {
     return false;
 }
 #[no_mangle]
-pub unsafe fn zend_startup(mut utility_functions: *mut zend_utility_functions) {
+pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_functions) {
     extern "C" {
         #[link_name = "ini_scanner_globals"]
         static mut ini_scanner_globals_0: zend_ini_scanner_globals;
@@ -2264,7 +2264,7 @@ pub unsafe fn zend_startup(mut utility_functions: *mut zend_utility_functions) {
             true,
         ) as *mut zend_string,
         true,
-        Some(php_auto_globals_create_globals),
+        Some(php_zend_helpers::transmute_const(php_auto_globals_create_globals as *const ())),
     );
     zend_init_rsrc_plist();
     zend_init_exception_op();

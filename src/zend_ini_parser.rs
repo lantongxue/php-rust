@@ -899,7 +899,7 @@ pub unsafe extern "C" fn zend_parse_ini_file(
         ini_parser_cb: None,
         arg: ::core::ptr::null_mut::<::core::ffi::c_void>(),
     };
-    ini_parser_param.ini_parser_cb = ini_parser_cb;
+    ini_parser_param.ini_parser_cb = php_zend_helpers::transmute_const(ini_parser_cb);
     ini_parser_param.arg = arg;
     compiler_globals.ini_parser_param = &raw mut ini_parser_param as *mut _zend_ini_parser_param;
     if zend_ini_open_file_for_scanning(fh, scanner_mode) as ::core::ffi::c_int
@@ -929,7 +929,7 @@ pub unsafe extern "C" fn zend_parse_ini_string(
         ini_parser_cb: None,
         arg: ::core::ptr::null_mut::<::core::ffi::c_void>(),
     };
-    ini_parser_param.ini_parser_cb = ini_parser_cb;
+    ini_parser_param.ini_parser_cb = php_zend_helpers::transmute_const(ini_parser_cb);
     ini_parser_param.arg = arg;
     compiler_globals.ini_parser_param = &raw mut ini_parser_param as *mut _zend_ini_parser_param;
     if zend_ini_prepare_string_for_scanning(str, scanner_mode) as ::core::ffi::c_int
