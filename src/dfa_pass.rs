@@ -563,7 +563,7 @@ pub(crate) unsafe extern "C" fn zend_ssa_next_use(
 }
 pub const ZEND_FUNC_INDIRECT_VAR_ACCESS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zend_dfa_analyze_op_array(
+pub unsafe fn zend_dfa_analyze_op_array(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
     mut ssa: *mut zend_ssa,
@@ -1259,7 +1259,7 @@ unsafe fn variable_defined_or_used_in_range(
     }
     return false;
 }
-pub unsafe extern "C" fn zend_dfa_optimize_calls(
+pub unsafe fn zend_dfa_optimize_calls(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
 ) -> ::core::ffi::c_int {
@@ -6673,7 +6673,7 @@ unsafe fn zend_dfa_try_to_replace_result(
     }
     return false;
 }
-pub unsafe extern "C" fn zend_dfa_optimize_op_array(
+pub unsafe fn zend_dfa_optimize_op_array(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
     mut ssa: *mut zend_ssa,
@@ -7695,7 +7695,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
         );
     }
 }
-pub unsafe extern "C" fn zend_optimize_dfa(
+pub unsafe fn zend_optimize_dfa(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {

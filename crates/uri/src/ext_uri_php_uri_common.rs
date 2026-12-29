@@ -532,7 +532,7 @@ unsafe extern "C" fn get_known_string_by_property_name(
         }
     };
 }
-pub unsafe extern "C" fn php_uri_property_read_helper(
+pub unsafe fn php_uri_property_read_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,
@@ -624,7 +624,7 @@ unsafe fn php_uri_property_write_helper(
         return;
     }
 }
-pub unsafe extern "C" fn php_uri_property_write_str_helper(
+pub unsafe fn php_uri_property_write_str_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,
@@ -703,7 +703,7 @@ pub unsafe extern "C" fn php_uri_property_write_str_helper(
         }) as uint32_t;
     php_uri_property_write_helper(execute_data, return_value, property_name, &raw mut zv);
 }
-pub unsafe extern "C" fn php_uri_property_write_str_or_null_helper(
+pub unsafe fn php_uri_property_write_str_or_null_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,
@@ -786,7 +786,7 @@ pub unsafe extern "C" fn php_uri_property_write_str_or_null_helper(
     }
     php_uri_property_write_helper(execute_data, return_value, property_name, &raw mut zv);
 }
-pub unsafe extern "C" fn php_uri_property_write_long_or_null_helper(
+pub unsafe fn php_uri_property_write_long_or_null_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,

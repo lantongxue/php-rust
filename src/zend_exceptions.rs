@@ -1170,7 +1170,7 @@ pub unsafe extern "C" fn zend_exception_set_previous(
     }
     zend_object_release(add_previous);
 }
-pub unsafe extern "C" fn zend_exception_save() {
+pub unsafe fn zend_exception_save() {
     if crate::zend_type_core::exception_save_link(crate::zend_type_core::ptr_is_present(executor_globals.prev_exception.is_null())) {
         zend_exception_set_previous(executor_globals.exception, executor_globals.prev_exception);
     }
@@ -2585,7 +2585,7 @@ unsafe fn zend_init_exception_class_entry(mut ce: *mut zend_class_entry) {
        ;
     (*ce).default_object_handlers = &raw mut default_exception_handlers;
 }
-pub unsafe extern "C" fn zend_register_default_exception() {
+pub unsafe fn zend_register_default_exception() {
     zend_ce_throwable = register_class_Throwable(zend_ce_stringable);
     (*zend_ce_throwable)
         .c2rust_unnamed_0
@@ -3077,10 +3077,10 @@ pub unsafe extern "C" fn zend_throw_exception_object(mut exception: *mut zval) {
     }
     zend_throw_exception_internal((*exception).value.obj as *mut zend_object);
 }
-pub unsafe extern "C" fn zend_create_unwind_exit() -> *mut zend_object {
+pub unsafe fn zend_create_unwind_exit() -> *mut zend_object {
     return zend_objects_new(&raw mut zend_ce_unwind_exit);
 }
-pub unsafe extern "C" fn zend_create_graceful_exit() -> *mut zend_object {
+pub unsafe fn zend_create_graceful_exit() -> *mut zend_object {
     return zend_objects_new(&raw mut zend_ce_graceful_exit);
 }
 #[no_mangle]

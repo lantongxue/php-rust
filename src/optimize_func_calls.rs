@@ -532,7 +532,7 @@ unsafe fn has_known_send_mode(
         || arg_num <= (*(*info).func).common.num_args
         || crate::zend_type_core::flags_any_set((*(*info).func).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t);
 }
-pub unsafe extern "C" fn zend_optimize_func_calls(
+pub unsafe fn zend_optimize_func_calls(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {

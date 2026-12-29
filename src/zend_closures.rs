@@ -2271,7 +2271,7 @@ unsafe extern "C" fn zend_closure_internal_handler(
         ((1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int) as uint32_t;
     (*execute_data).This.value.obj = &raw mut (*closure).std as *mut zend_object;
 }
-pub unsafe extern "C" fn zend_create_closure(
+pub unsafe fn zend_create_closure(
     mut res: *mut zval,
     mut func: *mut zend_function,
     mut scope: *mut zend_class_entry,
@@ -2347,7 +2347,7 @@ static trampoline_arg_info: php_zend_helpers::SyncStatic<[zend_internal_arg_info
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }]);
-pub unsafe extern "C" fn zend_closure_bind_var(
+pub unsafe fn zend_closure_bind_var(
     mut closure_zv: *mut zval,
     mut var_name: *mut zend_string,
     mut var: *mut zval,
@@ -2370,7 +2370,7 @@ pub unsafe extern "C" fn zend_closure_bind_var(
         var as *mut zval,
     );
 }
-pub unsafe extern "C" fn zend_closure_bind_var_ex(
+pub unsafe fn zend_closure_bind_var_ex(
     mut closure_zv: *mut zval,
     mut offset: uint32_t,
     mut val: *mut zval,
@@ -3171,7 +3171,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // Faithful manual translations of Zend/zend_closures.c, following
 // this TU's own translated idioms.
 
-pub unsafe extern "C" fn zend_register_closure_ce() {
+pub unsafe fn zend_register_closure_ce() {
     zend_ce_closure = register_class_Closure();
     (*zend_ce_closure).c2rust_unnamed_0.create_object = Some(zend_closure_new);
     (*zend_ce_closure).default_object_handlers = &raw const closure_handlers;

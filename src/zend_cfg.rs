@@ -1055,7 +1055,7 @@ unsafe fn zend_mark_reachable_blocks(
         }
     }
 }
-pub unsafe extern "C" fn zend_cfg_remark_reachable_blocks(
+pub unsafe fn zend_cfg_remark_reachable_blocks(
     mut op_array: *const zend_op_array,
     mut cfg: *mut zend_cfg,
 ) {

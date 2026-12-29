@@ -89,7 +89,7 @@ pub static mut __jit_debug_descriptor: zend_gdbjit_descriptor = _zend_gdbjit_des
 pub unsafe extern "C" fn __jit_debug_register_code() {
     asm!("\n", options(preserves_flags, att_syntax));
 }
-pub unsafe extern "C" fn zend_gdb_register_code(
+pub unsafe fn zend_gdb_register_code(
     mut object: *const ::core::ffi::c_void,
     mut size: size_t,
 ) -> bool {
@@ -118,7 +118,7 @@ pub unsafe extern "C" fn zend_gdb_register_code(
     __jit_debug_register_code();
     return true;
 }
-pub unsafe extern "C" fn zend_gdb_unregister_all() {
+pub unsafe fn zend_gdb_unregister_all() {
     let mut entry: *mut zend_gdbjit_code_entry = ::core::ptr::null_mut::<zend_gdbjit_code_entry>();
     __jit_debug_descriptor.action_flag = ZEND_GDBJIT_UNREGISTER as ::core::ffi::c_int as uint32_t;
     loop {
@@ -135,7 +135,7 @@ pub unsafe extern "C" fn zend_gdb_unregister_all() {
         free(entry as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zend_gdb_present() -> bool {
+pub unsafe fn zend_gdb_present() -> bool {
     let mut ret: bool = false;
     let mut fd: ::core::ffi::c_int = open(
         b"/proc/self/status\0" as *const u8 as *const ::core::ffi::c_char,

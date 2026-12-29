@@ -209,7 +209,7 @@ use php_zend_helpers::zend_gc_delref;
 pub const ZEND_FETCH_CLASS_TRAIT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 use php_zend_helpers::zend_string_release_ex;
 
-pub unsafe extern "C" fn spl_add_class_name(
+pub unsafe fn spl_add_class_name(
     mut list: *mut zval,
     mut pce: *mut zend_class_entry,
     mut allow: ::core::ffi::c_int,
@@ -244,7 +244,7 @@ pub unsafe extern "C" fn spl_add_class_name(
         }
     }
 }
-pub unsafe extern "C" fn spl_add_interfaces(
+pub unsafe fn spl_add_interfaces(
     mut list: *mut zval,
     mut pce: *mut zend_class_entry,
     mut allow: ::core::ffi::c_int,
@@ -266,7 +266,7 @@ pub unsafe extern "C" fn spl_add_interfaces(
         }
     }
 }
-pub unsafe extern "C" fn spl_add_traits(
+pub unsafe fn spl_add_traits(
     mut list: *mut zval,
     mut pce: *mut zend_class_entry,
     mut allow: ::core::ffi::c_int,
@@ -284,7 +284,7 @@ pub unsafe extern "C" fn spl_add_traits(
         num_traits = num_traits.wrapping_add(1);
     }
 }
-pub unsafe extern "C" fn spl_add_classes(
+pub unsafe fn spl_add_classes(
     mut pce: *mut zend_class_entry,
     mut list: *mut zval,
     mut sub: bool,
@@ -300,7 +300,7 @@ pub unsafe extern "C" fn spl_add_classes(
         }
     }
 }
-pub unsafe extern "C" fn spl_set_private_debug_info_property(
+pub unsafe fn spl_set_private_debug_info_property(
     mut ce: *const zend_class_entry,
     mut property: *const ::core::ffi::c_char,
     mut property_len: size_t,

@@ -918,7 +918,7 @@ unsafe fn is_escape_use(
     }
     return false;
 }
-pub unsafe extern "C" fn zend_ssa_escape_analysis(
+pub unsafe fn zend_ssa_escape_analysis(
     mut script: *const zend_script,
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,

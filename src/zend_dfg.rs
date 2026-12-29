@@ -639,7 +639,7 @@ pub unsafe extern "C" fn zend_dfg_add_use_def_op(
 ) {
     _zend_dfg_add_use_def_op(op_array, opline, build_flags, use_0, def);
 }
-pub unsafe extern "C" fn zend_build_dfg(
+pub unsafe fn zend_build_dfg(
     mut op_array: *const zend_op_array,
     mut cfg: *const zend_cfg,
     mut dfg: *mut zend_dfg,
@@ -972,7 +972,7 @@ unsafe fn zend_bitset_equal(
     ) == 0 as ::core::ffi::c_int;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn zend_bitset_copy(
+pub(crate) unsafe fn zend_bitset_copy(
     mut set1: zend_bitset,
     mut set2: zend_bitset,
     mut len: uint32_t,

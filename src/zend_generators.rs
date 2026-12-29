@@ -1868,7 +1868,7 @@ unsafe fn zend_generator_get_next_delegated_value(
         }
     };
 }
-pub unsafe extern "C" fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
+pub unsafe fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
     let mut original_execute_data: *mut zend_execute_data =
         ::core::ptr::null_mut::<zend_execute_data>();
     let mut original_jit_trace_num: uint32_t = 0;
@@ -2721,7 +2721,7 @@ unsafe extern "C" fn zend_generator_get_iterator(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return iterator;
 }
-pub unsafe extern "C" fn zend_register_generator_ce() {
+pub unsafe fn zend_register_generator_ce() {
     zend_ce_generator = register_class_Generator(zend_ce_iterator);
     (*zend_ce_generator).c2rust_unnamed_0.create_object = Some(
         zend_generator_create,

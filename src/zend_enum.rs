@@ -1410,7 +1410,7 @@ pub static mut zend_enum_object_handlers: zend_object_handlers = _zend_object_ha
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn zend_enum_new(
+pub unsafe fn zend_enum_new(
     mut result: *mut zval,
     mut ce: *mut zend_class_entry,
     mut case_name: *mut zend_string,
@@ -1619,7 +1619,7 @@ unsafe fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
         );
     }
 }
-pub unsafe extern "C" fn zend_verify_enum(mut ce: *const zend_class_entry) {
+pub unsafe fn zend_verify_enum(mut ce: *const zend_class_entry) {
     zend_verify_enum_properties(ce);
     zend_verify_enum_magic_methods(ce);
     zend_verify_enum_interfaces(ce);
@@ -1663,7 +1663,7 @@ unsafe extern "C" fn zend_implement_backed_enum(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zend_register_enum_ce() {
+pub unsafe fn zend_register_enum_ce() {
     zend_ce_unit_enum = register_class_UnitEnum();
     (*zend_ce_unit_enum)
         .c2rust_unnamed_0
@@ -1691,7 +1691,7 @@ pub unsafe extern "C" fn zend_register_enum_ce() {
            ,
     );
 }
-pub unsafe extern "C" fn zend_enum_add_interfaces(mut ce: *mut zend_class_entry) {
+pub unsafe fn zend_enum_add_interfaces(mut ce: *mut zend_class_entry) {
     let mut num_interfaces_before: uint32_t = (*ce).num_interfaces;
     (*ce).num_interfaces = (*ce).num_interfaces.wrapping_add(1);
     if (*ce).enum_backing_type != IS_UNDEF as uint32_t {
@@ -1739,7 +1739,7 @@ pub unsafe extern "C" fn zend_enum_add_interfaces(mut ce: *mut zend_class_entry)
     }
     (*ce).default_object_handlers = &raw mut zend_enum_object_handlers;
 }
-pub unsafe extern "C" fn zend_enum_build_backed_enum_table(
+pub unsafe fn zend_enum_build_backed_enum_table(
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
     let mut current_block: u64;
@@ -1993,7 +1993,7 @@ unsafe extern "C" fn zend_enum_cases_func(
         _p = _p.offset(1);
     }
 }
-pub unsafe extern "C" fn zend_enum_get_case_by_value(
+pub unsafe fn zend_enum_get_case_by_value(
     mut result: *mut *mut zend_object,
     mut ce: *mut zend_class_entry,
     mut long_key: zend_long,
@@ -2419,7 +2419,7 @@ pub unsafe extern "C" fn zend_enum_register_funcs(mut ce: *mut zend_class_entry)
         zend_enum_register_func(ce, ZEND_STR_TRYFROM_LOWERCASE, try_from_function);
     }
 }
-pub unsafe extern "C" fn zend_enum_register_props(mut ce: *mut zend_class_entry) {
+pub unsafe fn zend_enum_register_props(mut ce: *mut zend_class_entry) {
     (*ce).ce_flags |= ZEND_ACC_NO_DYNAMIC_PROPERTIES as uint32_t;
     let mut name_default_value: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2948,7 +2948,7 @@ unsafe fn create_enum_case_ast(
     }
     return ref_0;
 }
-pub unsafe extern "C" fn zend_enum_add_case(
+pub unsafe fn zend_enum_add_case(
     mut ce: *mut zend_class_entry,
     mut case_name: *mut zend_string,
     mut value: *mut zval,

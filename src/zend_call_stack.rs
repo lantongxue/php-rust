@@ -332,7 +332,7 @@ fn zend_call_stack_limit(
     return (base as *mut int8_t).wrapping_offset(reserved_size as isize) as *mut ::core::ffi::c_void;
 }
 #[inline]
-extern "C" fn zend_call_stack_default_size() -> size_t {
+fn zend_call_stack_default_size() -> size_t {
     return (8 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int)
         as size_t;
 }
@@ -472,25 +472,25 @@ unsafe fn zend_call_stack_get_linux(mut stack: *mut zend_call_stack) -> bool {
     }
     return zend_call_stack_get_linux_pthread(stack);
 }
-extern "C" fn zend_call_stack_get_freebsd(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_freebsd(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
-extern "C" fn zend_call_stack_get_win32(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_win32(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
-extern "C" fn zend_call_stack_get_macos(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_macos(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
-extern "C" fn zend_call_stack_get_openbsd(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_openbsd(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
-extern "C" fn zend_call_stack_get_haiku(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_haiku(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
-extern "C" fn zend_call_stack_get_netbsd(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_netbsd(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
-extern "C" fn zend_call_stack_get_solaris(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_solaris(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
 #[no_mangle]

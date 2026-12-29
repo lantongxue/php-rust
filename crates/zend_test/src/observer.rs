@@ -548,7 +548,7 @@ unsafe extern "C" fn observer_show_opcode(mut execute_data: *mut zend_execute_da
     );
 }
 #[inline]
-extern "C" fn assert_observer_opline(mut execute_data: *mut zend_execute_data) {}
+fn assert_observer_opline(mut execute_data: *mut zend_execute_data) {}
 unsafe extern "C" fn observer_begin(mut execute_data: *mut zend_execute_data) {
     assert_observer_opline(execute_data);
     if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_begin)
@@ -1258,7 +1258,7 @@ static mut ini_entries: [zend_ini_entry_def; 21] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 21];
-pub unsafe extern "C" fn zend_test_observer_init(
+pub unsafe fn zend_test_observer_init(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
@@ -1354,7 +1354,7 @@ pub unsafe extern "C" fn zend_test_observer_init(
         );
     }
 }
-pub unsafe extern "C" fn zend_test_observer_shutdown(
+pub unsafe fn zend_test_observer_shutdown(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
@@ -1371,7 +1371,7 @@ pub unsafe extern "C" fn zend_test_observer_shutdown(
         zend_unregister_ini_entries_ex(module_number, type_0);
     }
 }
-pub unsafe extern "C" fn zend_test_observer_ginit(
+pub unsafe fn zend_test_observer_ginit(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
     (*zend_test_globals_0).observer_observe_function_names = malloc(
@@ -1384,7 +1384,7 @@ pub unsafe extern "C" fn zend_test_observer_ginit(
         true,
     );
 }
-pub unsafe extern "C" fn zend_test_observer_gshutdown(
+pub unsafe fn zend_test_observer_gshutdown(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
     zend_hash_release(

@@ -597,7 +597,7 @@ unsafe extern "C" fn zend_extension_startup(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zend_startup_extensions_mechanism() {
+pub unsafe fn zend_startup_extensions_mechanism() {
     zend_llist_init(
         &raw mut zend_extensions,
         ::core::mem::size_of::<zend_extension>() as size_t,
@@ -626,7 +626,7 @@ pub unsafe extern "C" fn zend_startup_extensions() {
         )),
     );
 }
-pub unsafe extern "C" fn zend_shutdown_extensions() {
+pub unsafe fn zend_shutdown_extensions() {
     zend_llist_apply(
         &raw mut zend_extensions,
         ::core::mem::transmute::<
@@ -663,7 +663,7 @@ unsafe extern "C" fn zend_extension_message_dispatcher(
         .message_handler
         .expect("non-null function pointer")(message, arg);
 }
-pub unsafe extern "C" fn zend_extension_dispatch_message(
+pub unsafe fn zend_extension_dispatch_message(
     mut message: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
@@ -720,7 +720,7 @@ pub unsafe extern "C" fn zend_get_op_array_extension_handle(
     );
     return handle;
 }
-pub unsafe extern "C" fn zend_get_op_array_extension_handles(
+pub unsafe fn zend_get_op_array_extension_handles(
     mut module_name: *const ::core::ffi::c_char,
     mut handles: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -748,7 +748,7 @@ pub unsafe extern "C" fn zend_get_internal_function_extension_handle(
     );
     return handle;
 }
-pub unsafe extern "C" fn zend_get_internal_function_extension_handles(
+pub unsafe fn zend_get_internal_function_extension_handles(
     mut module_name: *const ::core::ffi::c_char,
     mut handles: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -998,7 +998,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
         }
     }
 }
-pub unsafe extern "C" fn zend_reset_internal_run_time_cache() {
+pub unsafe fn zend_reset_internal_run_time_cache() {
     if crate::zend_type_core::ptr_is_present(compiler_globals.internal_run_time_cache.is_null()) {
         memset(
             compiler_globals.internal_run_time_cache,

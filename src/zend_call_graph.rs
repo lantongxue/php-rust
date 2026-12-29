@@ -909,7 +909,7 @@ unsafe fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph) {
         _efree(visited as *mut ::core::ffi::c_void);
     }
 }
-extern "C" fn zend_sort_op_arrays(mut call_graph: *mut zend_call_graph) {}
+fn zend_sort_op_arrays(mut call_graph: *mut zend_call_graph) {}
 #[no_mangle]
 pub unsafe extern "C" fn zend_build_call_graph(
     mut arena: *mut *mut zend_arena,

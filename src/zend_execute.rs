@@ -2171,7 +2171,7 @@ pub const ZEND_USER_OPCODE_ENTER: ::core::ffi::c_int = 3;
 pub const ZEND_USER_OPCODE_LEAVE: ::core::ffi::c_int = 4;
 pub const CACHE_SPECIAL: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 #[inline(always)]
-extern "C" fn zend_get_bad_ptr() -> *mut ::core::ffi::c_void {
+fn zend_get_bad_ptr() -> *mut ::core::ffi::c_void {
     unreachable!();
 }
 #[inline(always)]
@@ -2266,7 +2266,7 @@ pub const ZEND_VM_STACK_PAGE_SLOTS: ::core::ffi::c_int =
     16 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
 pub const ZEND_VM_STACK_PAGE_SIZE: usize =
     (ZEND_VM_STACK_PAGE_SLOTS as usize).wrapping_mul(::core::mem::size_of::<zval>() as usize);
-pub unsafe extern "C" fn zend_vm_stack_init() {
+pub unsafe fn zend_vm_stack_init() {
     executor_globals.vm_stack_page_size = ZEND_VM_STACK_PAGE_SIZE as size_t;
     executor_globals.vm_stack = zend_vm_stack_new_page(
         ZEND_VM_STACK_PAGE_SIZE,
@@ -2275,7 +2275,7 @@ pub unsafe extern "C" fn zend_vm_stack_init() {
     executor_globals.vm_stack_top = (*executor_globals.vm_stack).top;
     executor_globals.vm_stack_end = (*executor_globals.vm_stack).end;
 }
-pub unsafe extern "C" fn zend_vm_stack_init_ex(mut page_size: size_t) {
+pub unsafe fn zend_vm_stack_init_ex(mut page_size: size_t) {
     executor_globals.vm_stack_page_size = page_size;
     executor_globals.vm_stack =
         zend_vm_stack_new_page(page_size, ::core::ptr::null_mut::<_zend_vm_stack>());
@@ -2315,14 +2315,14 @@ pub unsafe extern "C" fn zend_vm_stack_extend(mut size: size_t) -> *mut ::core::
     executor_globals.vm_stack_end = (*stack).end;
     return ptr;
 }
-pub unsafe extern "C" fn zend_get_compiled_variable_value(
+pub unsafe fn zend_get_compiled_variable_value(
     mut execute_data: *const zend_execute_data,
     mut var: uint32_t,
 ) -> *mut zval {
     return (execute_data as *mut ::core::ffi::c_char).offset(var as ::core::ffi::c_int as isize)
         as *mut zval;
 }
-pub extern "C" fn zend_gcc_global_regs() -> bool {
+pub fn zend_gcc_global_regs() -> bool {
     return crate::zend_type_core::c_bool_is_true(1);
 }
 #[inline(always)]
@@ -3197,7 +3197,7 @@ unsafe fn zend_verify_weak_scalar_type_hint(
     }
     return crate::zend_type_core::c_bool_is_true(0);
 }
-pub unsafe extern "C" fn zend_verify_scalar_type_hint(
+pub unsafe fn zend_verify_scalar_type_hint(
     mut type_mask: uint32_t,
     mut arg: *mut zval,
     mut strict: bool,
@@ -3222,7 +3222,7 @@ pub unsafe extern "C" fn zend_verify_scalar_type_hint(
     return zend_verify_weak_scalar_type_hint(type_mask, arg);
 }
 #[inline(never)]
-pub unsafe extern "C" fn zend_verify_class_constant_type_error(
+pub unsafe fn zend_verify_class_constant_type_error(
     mut c: *const zend_class_constant,
     mut name: *const zend_string,
     mut constant: *const zval,
@@ -3240,7 +3240,7 @@ pub unsafe extern "C" fn zend_verify_class_constant_type_error(
 }
 #[no_mangle]
 #[inline(never)]
-pub unsafe extern "C" fn zend_verify_property_type_error(
+pub unsafe fn zend_verify_property_type_error(
     mut info: *const zend_property_info,
     mut property: *const zval,
 ) {
@@ -3262,7 +3262,7 @@ pub unsafe extern "C" fn zend_verify_property_type_error(
     zend_string_release(type_str as *mut zend_string);
 }
 #[inline(never)]
-pub unsafe extern "C" fn zend_magic_get_property_type_inconsistency_error(
+pub unsafe fn zend_magic_get_property_type_inconsistency_error(
     mut info: *const zend_property_info,
     mut property: *const zval,
 ) {
@@ -3283,7 +3283,7 @@ pub unsafe extern "C" fn zend_magic_get_property_type_inconsistency_error(
     );
     zend_string_release(type_str as *mut zend_string);
 }
-pub unsafe extern "C" fn zend_match_unhandled_error(mut value: *const zval) {
+pub unsafe fn zend_match_unhandled_error(mut value: *const zval) {
     let mut max_len: zend_long = executor_globals.exception_string_param_max_len;
     let mut msg: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -3357,14 +3357,14 @@ pub unsafe extern "C" fn zend_readonly_property_indirect_modification_error(
         zend_get_unmangled_property_name((*info).name),
     );
 }
-pub unsafe extern "C" fn zend_invalid_class_constant_type_error(type_0: uint8_t) {
+pub unsafe fn zend_invalid_class_constant_type_error(type_0: uint8_t) {
     zend_type_error(
         b"Cannot use value of type %s as class constant name\0" as *const u8
             as *const ::core::ffi::c_char,
         zend_get_type_by_const(type_0 as ::core::ffi::c_int),
     );
 }
-pub unsafe extern "C" fn zend_object_released_while_assigning_to_property_error(
+pub unsafe fn zend_object_released_while_assigning_to_property_error(
     mut info: *const zend_property_info,
 ) {
     zend_throw_error(
@@ -4085,7 +4085,7 @@ pub unsafe extern "C" fn zend_verify_return_error(
     );
     zend_string_release(need_msg as *mut zend_string);
 }
-pub unsafe extern "C" fn zend_verify_never_error(mut zf: *const zend_function) {
+pub unsafe fn zend_verify_never_error(mut zf: *const zend_function) {
     let mut func_name: *mut zend_string = get_function_or_method_name(zf);
     zend_type_error(
         b"%s(): never-returning %s must not implicitly return\0" as *const u8
@@ -4950,7 +4950,7 @@ pub unsafe extern "C" fn zend_nodiscard_function(mut fbc: *const zend_function) 
     }
     zend_string_release(message_suffix as *mut zend_string);
 }
-pub unsafe extern "C" fn zend_deprecated_class_constant(
+pub unsafe fn zend_deprecated_class_constant(
     mut c: *const zend_class_constant,
     mut constant_name: *const zend_string,
 ) {
@@ -5013,7 +5013,7 @@ pub unsafe extern "C" fn zend_deprecated_constant(
     );
     zend_string_release(message_suffix as *mut zend_string);
 }
-pub unsafe extern "C" fn zend_use_of_deprecated_trait(
+pub unsafe fn zend_use_of_deprecated_trait(
     mut trait_0: *mut zend_class_entry,
     mut used_by: *const zend_string,
 ) {
@@ -6099,7 +6099,7 @@ pub unsafe extern "C" fn zend_non_static_method_call(mut fbc: *const zend_functi
         &raw mut (*(*fbc).common.function_name).val as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zend_param_must_be_ref(
+pub unsafe fn zend_param_must_be_ref(
     mut func: *const zend_function,
     mut arg_num: uint32_t,
 ) {
@@ -7648,7 +7648,7 @@ unsafe fn zend_fetch_dimension_address_LIST_r(
         execute_data,
     );
 }
-pub unsafe extern "C" fn zend_fetch_dimension_const(
+pub unsafe fn zend_fetch_dimension_const(
     mut result: *mut zval,
     mut container: *mut zval,
     mut dim: *mut zval,
@@ -8946,7 +8946,7 @@ pub unsafe extern "C" fn zend_fetch_static_property(
     }
     return result;
 }
-pub unsafe extern "C" fn zend_throw_ref_type_error_type(
+pub unsafe fn zend_throw_ref_type_error_type(
     mut prop1: *const zend_property_info,
     mut prop2: *const zend_property_info,
     mut zv: *const zval,
@@ -8967,7 +8967,7 @@ pub unsafe extern "C" fn zend_throw_ref_type_error_type(
     zend_string_release(type1_str as *mut zend_string);
     zend_string_release(type2_str as *mut zend_string);
 }
-pub unsafe extern "C" fn zend_throw_ref_type_error_zval(
+pub unsafe fn zend_throw_ref_type_error_zval(
     mut prop: *const zend_property_info,
     mut zv: *const zval,
 ) {
@@ -8982,7 +8982,7 @@ pub unsafe extern "C" fn zend_throw_ref_type_error_zval(
     );
     zend_string_release(type_str as *mut zend_string);
 }
-pub unsafe extern "C" fn zend_throw_conflicting_coercion_error(
+pub unsafe fn zend_throw_conflicting_coercion_error(
     mut prop1: *const zend_property_info,
     mut prop2: *const zend_property_info,
     mut zv: *const zval,
@@ -9345,7 +9345,7 @@ pub unsafe extern "C" fn zend_assign_to_typed_ref(
     }
     return result;
 }
-pub unsafe extern "C" fn zend_verify_prop_assignable_by_ref_ex(
+pub unsafe fn zend_verify_prop_assignable_by_ref_ex(
     mut prop_info: *const zend_property_info,
     mut orig_val: *mut zval,
     mut strict: bool,
@@ -10004,7 +10004,7 @@ pub unsafe extern "C" fn zend_fetch_function(mut name: *mut zend_string) -> *mut
     }
     return ::core::ptr::null_mut::<zend_function>();
 }
-pub unsafe extern "C" fn zend_fetch_function_str(
+pub unsafe fn zend_fetch_function_str(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_function {
@@ -10177,7 +10177,7 @@ pub unsafe extern "C" fn zend_init_func_execute_data(
         execute_data,
     );
 }
-pub unsafe extern "C" fn zend_init_code_execute_data(
+pub unsafe fn zend_init_code_execute_data(
     mut execute_data: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
     mut return_value: *mut zval,
@@ -10186,7 +10186,7 @@ pub unsafe extern "C" fn zend_init_code_execute_data(
         executor_globals.current_execute_data as *mut zend_execute_data;
     i_init_code_execute_data(execute_data, op_array, return_value);
 }
-pub unsafe extern "C" fn zend_init_execute_data(
+pub unsafe fn zend_init_execute_data(
     mut execute_data: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
     mut return_value: *mut zval,
@@ -10260,7 +10260,7 @@ fn zend_get_running_generator(
     let mut generator: *mut zend_generator = (*execute_data).return_value as *mut zend_generator;
     return generator;
 }
-pub unsafe extern "C" fn zend_unfinished_calls_gc(
+pub unsafe fn zend_unfinished_calls_gc(
     mut execute_data: *mut zend_execute_data,
     mut call: *mut zend_execute_data,
     mut op_num: uint32_t,
@@ -10735,7 +10735,7 @@ pub unsafe extern "C" fn zend_cleanup_unfinished_execution(
     cleanup_unfinished_calls(execute_data, op_num);
     cleanup_live_vars(execute_data, op_num, catch_op_num);
 }
-pub unsafe extern "C" fn zend_unfinished_execution_gc(
+pub unsafe fn zend_unfinished_execution_gc(
     mut execute_data: *mut zend_execute_data,
     mut call: *mut zend_execute_data,
     mut gc_buffer: *mut zend_get_gc_buffer,
@@ -176776,7 +176776,7 @@ pub unsafe extern "C" fn zend_vm_init() {
     zend_spec_handlers = &raw const specs as *const uint32_t;
 }
 static mut zend_handlers_table: *mut HashTable = ::core::ptr::null::<HashTable>() as *mut HashTable;
-pub unsafe extern "C" fn zend_vm_dtor() {
+pub unsafe fn zend_vm_dtor() {
     if crate::zend_type_core::ptr_is_present(zend_handlers_table.is_null()) {
         zend_hash_destroy(zend_handlers_table);
         free(zend_handlers_table as *mut ::core::ffi::c_void);

@@ -569,7 +569,7 @@ pub(crate) unsafe extern "C" fn zend_bitset_first(
     return -(1 as ::core::ffi::c_int);
 }
 #[inline]
-pub(crate) unsafe extern "C" fn zend_bitset_pop_first(
+pub(crate) unsafe fn zend_bitset_pop_first(
     mut set: zend_bitset,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
@@ -1009,7 +1009,7 @@ unsafe fn try_remove_var_def(
     return false;
 }
 #[inline(always)]
-extern "C" fn may_be_refcounted(mut type_0: uint32_t) -> bool {
+fn may_be_refcounted(mut type_0: uint32_t) -> bool {
     return type_0
         & (MAY_BE_STRING | MAY_BE_ARRAY | MAY_BE_OBJECT | MAY_BE_RESOURCE | MAY_BE_REF)
             as uint32_t
@@ -1176,7 +1176,7 @@ fn may_throw_dce_exception(opline: &zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_ADD_ARRAY_ELEMENT
         && (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED;
 }
-pub unsafe extern "C" fn dce_optimize_op_array(
+pub unsafe fn dce_optimize_op_array(
     mut op_array: *mut zend_op_array,
     mut optimizer_ctx: *mut zend_optimizer_ctx,
     mut ssa: *mut zend_ssa,

@@ -1184,7 +1184,7 @@ static mut zend_builtin_module: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zend_startup_builtin_functions() -> zend_result {
+pub unsafe fn zend_startup_builtin_functions() -> zend_result {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     module = zend_register_module_ex(&raw mut zend_builtin_module, MODULE_PERSISTENT);
     executor_globals.current_module = module as *mut _zend_module_entry;

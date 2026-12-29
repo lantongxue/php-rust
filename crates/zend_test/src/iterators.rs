@@ -502,7 +502,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
 static mut traversable_test_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-extern "C" fn test_traversable_it_fetch(
+fn test_traversable_it_fetch(
     mut iter: *mut zend_object_iterator,
 ) -> *mut test_traversable_it {
     return iter as *mut test_traversable_it;
@@ -749,7 +749,7 @@ unsafe extern "C" fn zim_ZendTest_Iterators_TraversableTest_getIterator(
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
 }
-pub unsafe extern "C" fn zend_test_iterators_init() {
+pub unsafe fn zend_test_iterators_init() {
     traversable_test_ce = register_class_ZendTest_Iterators_TraversableTest(
         zend_ce_aggregate,
     );

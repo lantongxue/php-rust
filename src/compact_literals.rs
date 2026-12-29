@@ -501,7 +501,7 @@ unsafe fn create_str_cache_key(
     );
     return key;
 }
-pub unsafe extern "C" fn zend_optimizer_compact_literals(
+pub unsafe fn zend_optimizer_compact_literals(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {

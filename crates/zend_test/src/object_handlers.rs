@@ -2817,7 +2817,7 @@ unsafe extern "C" fn dimension_handlers_no_ArrayAccess_unset_dimension(
 ) {
     dimension_common_helper(object, offset, 3 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zend_test_object_handlers_init() {
+pub unsafe fn zend_test_object_handlers_init() {
     donc_ce = register_class_DoOperationNoCast();
     (*donc_ce).c2rust_unnamed_0.create_object = Some(
         donc_object_create

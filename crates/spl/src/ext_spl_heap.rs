@@ -713,7 +713,7 @@ pub static mut spl_ce_SplMinHeap: *mut zend_class_entry =
 pub static mut spl_ce_SplPriorityQueue: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
-extern "C" fn spl_heap_from_obj(obj: &mut zend_object) -> *mut spl_heap_object {
+fn spl_heap_from_obj(obj: &mut zend_object) -> *mut spl_heap_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(32 as ::core::ffi::c_ulong as isize))
         as *mut spl_heap_object;
 }
@@ -3334,7 +3334,7 @@ unsafe extern "C" fn spl_pqueue_get_iterator(
     (*iterator).value.u1.type_info = IS_UNDEF as uint32_t;
     return &raw mut (*iterator).it;
 }
-pub unsafe extern "C" fn zm_startup_spl_heap(
+pub unsafe fn zm_startup_spl_heap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

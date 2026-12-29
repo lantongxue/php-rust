@@ -1,1 +1,1 @@
-pub extern "C" fn zend_startup_hrtime() {}
+pub fn zend_startup_hrtime() {}

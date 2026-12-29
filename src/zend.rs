@@ -3144,7 +3144,7 @@ pub unsafe extern "C" fn zend_error_noreturn_unchecked(
     zend_error_va_list(type_0, filename, lineno, format, va.as_va_list());
     abort();
 }
-pub unsafe extern "C" fn zend_strerror_noreturn(
+pub unsafe fn zend_strerror_noreturn(
     mut type_0: ::core::ffi::c_int,
     mut errn: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,

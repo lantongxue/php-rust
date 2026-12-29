@@ -245,7 +245,7 @@ unsafe extern "C" fn in_hitlist(
     }
     return false;
 }
-pub unsafe extern "C" fn zend_optimizer_pass3(
+pub unsafe fn zend_optimizer_pass3(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {

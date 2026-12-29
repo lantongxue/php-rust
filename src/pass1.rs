@@ -543,7 +543,7 @@ unsafe fn replace_by_const_or_qm_assign(
         zend_optimizer_update_op1_const(op_array, opline as *mut zend_op, result);
     };
 }
-pub unsafe extern "C" fn zend_optimizer_pass1(
+pub unsafe fn zend_optimizer_pass1(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {

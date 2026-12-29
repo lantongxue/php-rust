@@ -3826,7 +3826,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_key(
     }
     spl_multiple_iterator_get_all(intern, SPL_MULTIPLE_ITERATOR_GET_ALL_KEY, return_value);
 }
-pub unsafe extern "C" fn zm_startup_spl_observer(
+pub unsafe fn zm_startup_spl_observer(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

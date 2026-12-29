@@ -1613,7 +1613,7 @@ pub unsafe extern "C" fn zm_activate_uri_parser_whatwg(
     );
     return FAILURE;
 }
-pub unsafe extern "C" fn zm_post_zend_deactivate_uri_parser_whatwg() -> zend_result {
+pub unsafe fn zm_post_zend_deactivate_uri_parser_whatwg() -> zend_result {
     lxb_unicode_idna_destroy(&raw mut lexbor_idna, false_0 != 0);
     memset(
         &raw mut lexbor_idna as *mut ::core::ffi::c_void,
@@ -1634,7 +1634,7 @@ pub unsafe extern "C" fn zm_post_zend_deactivate_uri_parser_whatwg() -> zend_res
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_uri_parser_whatwg_parse_ex(
+pub unsafe fn php_uri_parser_whatwg_parse_ex(
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,
     mut lexbor_base_url: *const lxb_url_t,

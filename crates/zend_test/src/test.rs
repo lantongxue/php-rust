@@ -8865,7 +8865,7 @@ pub static mut zend_test_module_entry: zend_module_entry = unsafe {
 pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut zend_test_module_entry;
 }
-pub unsafe extern "C" fn bug78270(
+pub unsafe fn bug78270(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> ::core::ffi::c_int {
@@ -8880,7 +8880,7 @@ pub extern "C" fn bug79096() -> bug79096 {
     b.b = 1 as uint64_t;
     return b;
 }
-pub unsafe extern "C" fn bug79532(mut array: *mut off_t, mut elems: size_t) {
+pub unsafe fn bug79532(mut array: *mut off_t, mut elems: size_t) {
     let mut i: size_t = 0 as size_t;
     while i < elems {
         *array.offset(i as isize) = i as off_t;
@@ -8888,10 +8888,10 @@ pub unsafe extern "C" fn bug79532(mut array: *mut off_t, mut elems: size_t) {
     }
 }
 pub static bug79177_cb: php_zend_layout::OptExternFn0<*mut ::core::ffi::c_int> = None;
-pub unsafe extern "C" fn bug79177() {
+pub unsafe fn bug79177() {
     bug79177_cb.expect("non-null function pointer")();
 }
-pub extern "C" fn ffi_bug80847(mut s: bug80847_02) -> bug80847_02 {
+pub fn ffi_bug80847(mut s: bug80847_02) -> bug80847_02 {
     s.a.b = s.a.b.wrapping_add(10 as uint64_t);
     s.a.c -= 10.0f64;
     return s;
@@ -8903,10 +8903,10 @@ pub static mut bug_gh9090_void_int_char_var_ptr: Option<
 > = None;
 pub static bug_gh9090_void_char_int_ptr: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_char, ::core::ffi::c_int, ()> = None;
 pub static bug_gh9090_int_int_char_ptr: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
-pub unsafe extern "C" fn bug_gh9090_void_none() {
+pub unsafe fn bug_gh9090_void_none() {
     php_printf(b"bug_gh9090_none\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-pub unsafe extern "C" fn bug_gh9090_void_int_char(
+pub unsafe fn bug_gh9090_void_int_char(
     mut i: ::core::ffi::c_int,
     mut s: *mut ::core::ffi::c_char,
 ) {
@@ -8935,22 +8935,22 @@ pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
     _efree(buffer as *mut ::core::ffi::c_void);
 }
 pub static gh11934b_ffi_var_test_cdata: ::core::ffi::c_int = 0;
-pub extern "C" fn bug_gh16013_return_char() -> ::core::ffi::c_char {
+pub fn bug_gh16013_return_char() -> ::core::ffi::c_char {
     return 'A' as i32 as ::core::ffi::c_char;
 }
-pub extern "C" fn bug_gh16013_return_bool() -> bool {
+pub fn bug_gh16013_return_bool() -> bool {
     return true_0 != 0;
 }
-pub extern "C" fn bug_gh16013_return_short() -> ::core::ffi::c_short {
+pub fn bug_gh16013_return_short() -> ::core::ffi::c_short {
     return 12345 as ::core::ffi::c_short;
 }
-pub extern "C" fn bug_gh16013_return_int() -> ::core::ffi::c_int {
+pub fn bug_gh16013_return_int() -> ::core::ffi::c_int {
     return 123456789 as ::core::ffi::c_int;
 }
-pub extern "C" fn bug_gh16013_return_enum() -> bug_gh16013_enum {
+pub fn bug_gh16013_return_enum() -> bug_gh16013_enum {
     return BUG_GH16013_B;
 }
-pub extern "C" fn bug_gh16013_return_struct() -> bug_gh16013_int_struct {
+pub fn bug_gh16013_return_struct() -> bug_gh16013_int_struct {
     let mut ret: bug_gh16013_int_struct = bug_gh16013_int_struct { field: 0 };
     ret.field = 123456789 as ::core::ffi::c_int;
     return ret;

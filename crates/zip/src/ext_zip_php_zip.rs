@@ -2115,7 +2115,7 @@ unsafe fn php_zipobj_closing(mut obj: *mut ze_zip_object) -> bool {
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn php_zip_glob(
+pub unsafe fn php_zip_glob(
     mut pattern: *mut ::core::ffi::c_char,
     mut pattern_len: ::core::ffi::c_int,
     mut flags: zend_long,
@@ -2240,7 +2240,7 @@ pub unsafe extern "C" fn php_zip_glob(
     php_globfree(&raw mut globbuf);
     return ret;
 }
-pub unsafe extern "C" fn php_zip_pcre(
+pub unsafe fn php_zip_pcre(
     mut regexp: *mut zend_string,
     mut path: *mut ::core::ffi::c_char,
     mut path_len: ::core::ffi::c_int,

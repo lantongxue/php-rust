@@ -1007,7 +1007,7 @@ pub unsafe extern "C" fn zim_SensitiveParameter___construct(
         return;
     }
 }
-pub unsafe extern "C" fn zend_sensitive_parameter_value_init(
+pub unsafe fn zend_sensitive_parameter_value_init(
     mut obj: *mut zend_object,
     mut value: *mut zval,
 ) {
@@ -1466,7 +1466,7 @@ unsafe fn get_attribute_str(
     }
     return ::core::ptr::null_mut::<zend_attribute>();
 }
-pub unsafe extern "C" fn zend_get_attribute(
+pub unsafe fn zend_get_attribute(
     mut attributes: *mut HashTable,
     mut lcname: *mut zend_string,
 ) -> *mut zend_attribute {
@@ -1480,7 +1480,7 @@ pub unsafe extern "C" fn zend_get_attribute_str(
 ) -> *mut zend_attribute {
     return get_attribute_str(attributes, str, len, 0 as uint32_t);
 }
-pub unsafe extern "C" fn zend_get_parameter_attribute(
+pub unsafe fn zend_get_parameter_attribute(
     mut attributes: *mut HashTable,
     mut lcname: *mut zend_string,
     mut offset: uint32_t,
@@ -2551,7 +2551,7 @@ pub unsafe extern "C" fn zend_mark_internal_attribute(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zend_internal_attribute_register(
+pub unsafe fn zend_internal_attribute_register(
     mut ce: *mut zend_class_entry,
     mut flags: uint32_t,
 ) -> *mut zend_internal_attribute {
@@ -2564,13 +2564,13 @@ pub unsafe extern "C" fn zend_internal_attribute_register(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return zend_mark_internal_attribute(ce);
 }
-pub unsafe extern "C" fn zend_internal_attribute_get(
+pub unsafe fn zend_internal_attribute_get(
     mut lcname: *mut zend_string,
 ) -> *mut zend_internal_attribute {
     return zend_hash_find_ptr(&raw mut internal_attributes, lcname as *mut zend_string)
         as *mut zend_internal_attribute;
 }
-pub unsafe extern "C" fn zend_register_attribute_ce() {
+pub unsafe fn zend_register_attribute_ce() {
     let mut attr: *mut zend_internal_attribute = ::core::ptr::null_mut::<zend_internal_attribute>();
     _zend_hash_init(
         &raw mut internal_attributes,
@@ -2627,7 +2627,7 @@ pub unsafe extern "C" fn zend_register_attribute_ce() {
     zend_ce_delayed_target_validation = register_class_DelayedTargetValidation();
     attr = zend_mark_internal_attribute(zend_ce_delayed_target_validation);
 }
-pub unsafe extern "C" fn zend_attributes_shutdown() {
+pub unsafe fn zend_attributes_shutdown() {
     zend_hash_destroy(&raw mut internal_attributes);
 }
 pub const ZEND_ATTRIBUTE_TARGET_CLASS: ::core::ffi::c_int =

@@ -242,7 +242,7 @@ use php_zend_helpers::zend_arena_checkpoint;
 use php_zend_helpers::zend_arena_release;
 
 pub const INVALID_VAR: uint32_t = -(1 as ::core::ffi::c_int) as uint32_t;
-pub unsafe extern "C" fn zend_optimize_temporary_variables(
+pub unsafe fn zend_optimize_temporary_variables(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {

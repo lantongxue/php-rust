@@ -2786,7 +2786,7 @@ pub unsafe extern "C" fn zif_spl_object_id(
     (*__z_0).value.lval = (*obj).handle as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn php_spl_object_hash(mut obj: *mut zend_object) -> *mut zend_string {
+pub unsafe fn php_spl_object_hash(mut obj: *mut zend_object) -> *mut zend_string {
     return zend_strpprintf(
         32 as size_t,
         b"%016zx0000000000000000\0" as *const u8 as *const ::core::ffi::c_char,

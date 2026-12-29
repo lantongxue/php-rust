@@ -6604,7 +6604,7 @@ pub unsafe extern "C" fn zim_AppendIterator_getArrayIterator(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe extern "C" fn spl_iterator_apply(
+pub unsafe fn spl_iterator_apply(
     mut obj: *mut zval,
     mut apply_func: spl_iterator_apply_func_t,
     mut puser: *mut ::core::ffi::c_void,
@@ -7070,7 +7070,7 @@ pub unsafe extern "C" fn zif_iterator_apply(
     (*__z).value.lval = apply_info.count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zm_startup_spl_iterators(
+pub unsafe fn zm_startup_spl_iterators(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

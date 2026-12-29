@@ -212,7 +212,7 @@ pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub const ZEND_NOP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_JMP: ::core::ffi::c_int = 42 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zend_optimizer_nop_removal(
+pub unsafe fn zend_optimizer_nop_removal(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {

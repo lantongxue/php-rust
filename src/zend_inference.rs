@@ -1601,7 +1601,7 @@ extern "C" fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool
 }
 pub const RANGE_WARMUP_PASSES: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+fn add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a > ZEND_LONG_MAX as zend_long - b
         || crate::zend_type_core::value_is_negative(b) && a < ZEND_LONG_MIN as zend_long - b;
 }
@@ -3541,7 +3541,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
         _ => {}
     };
 }
-extern "C" fn minOR(
+fn minOR(
     mut a: zend_ulong,
     mut b: zend_ulong,
     mut c: zend_ulong,
@@ -3606,7 +3606,7 @@ extern "C" fn minOR(
     }
     return a | c;
 }
-extern "C" fn maxOR(
+fn maxOR(
     mut a: zend_ulong,
     mut b: zend_ulong,
     mut c: zend_ulong,
@@ -3661,7 +3661,7 @@ extern "C" fn maxOR(
     }
     return b | d;
 }
-extern "C" fn minAND(
+fn minAND(
     mut a: zend_ulong,
     mut b: zend_ulong,
     mut c: zend_ulong,
@@ -3716,7 +3716,7 @@ extern "C" fn minAND(
     }
     return a & c;
 }
-extern "C" fn maxAND(
+fn maxAND(
     mut a: zend_ulong,
     mut b: zend_ulong,
     mut c: zend_ulong,
@@ -4077,11 +4077,11 @@ fn zend_abs_range(
     return true;
 }
 #[inline]
-extern "C" fn safe_shift_left(mut n: zend_long, mut s: zend_long) -> zend_long {
+fn safe_shift_left(mut n: zend_long, mut s: zend_long) -> zend_long {
     return ((n as zend_ulong) << s as zend_ulong) as zend_long;
 }
 #[inline]
-extern "C" fn shift_left_overflows(mut n: zend_long, mut s: zend_long) -> bool {
+fn shift_left_overflows(mut n: zend_long, mut s: zend_long) -> bool {
     let mut current_block_1: u64;
     if (s as zend_ulong
         >= (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
@@ -11053,7 +11053,7 @@ unsafe fn zend_infer_ranges(
         _ => {}
     };
 }
-extern "C" fn get_ssa_alias_types(mut alias: zend_ssa_alias_kind) -> uint32_t {
+fn get_ssa_alias_types(mut alias: zend_ssa_alias_kind) -> uint32_t {
     let mut current_block_3: u64;
     if alias as ::core::ffi::c_uint
         == HTTP_RESPONSE_HEADER_ALIAS as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -11679,7 +11679,7 @@ pub extern "C" fn zend_array_element_type(
     }
     return tmp;
 }
-extern "C" fn assign_dim_array_result_type(
+fn assign_dim_array_result_type(
     mut arr_type: uint32_t,
     mut dim_type: uint32_t,
     mut value_type: uint32_t,
@@ -11879,7 +11879,7 @@ extern "C" fn assign_dim_array_result_type(
     tmp &= !MAY_BE_ARRAY_EMPTY as uint32_t;
     return tmp;
 }
-extern "C" fn assign_dim_result_type(
+fn assign_dim_result_type(
     mut arr_type: uint32_t,
     mut dim_type: uint32_t,
     mut value_type: uint32_t,
@@ -12248,7 +12248,7 @@ unsafe fn binary_op_result_type(
     }
     return tmp;
 }
-extern "C" fn zend_convert_type_declaration_mask(
+fn zend_convert_type_declaration_mask(
     mut type_mask: uint32_t,
 ) -> uint32_t {
     let mut result_mask: uint32_t = type_mask & MAY_BE_ANY as uint32_t;
@@ -41332,7 +41332,7 @@ unsafe fn is_recursive_tail_call(
     }
     return false;
 }
-pub unsafe extern "C" fn zend_get_return_info_from_signature_only(
+pub unsafe fn zend_get_return_info_from_signature_only(
     mut func: *const zend_function,
     mut script: *const zend_script,
     mut ce: *mut *mut zend_class_entry,

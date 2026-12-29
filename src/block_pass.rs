@@ -668,7 +668,7 @@ use crate::zend_dfg::zend_bitset_copy as zend_bitset_copy;
 use php_zend_helpers::zend_bitset_union;
 
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
-pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(
+pub unsafe fn zend_optimizer_get_persistent_constant(
     mut name: *mut zend_string,
     mut result: *mut zval,
     mut copy: ::core::ffi::c_int,
@@ -4166,7 +4166,7 @@ unsafe fn zend_merge_blocks(
     }
 }
 pub const PASSES: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zend_optimize_cfg(
+pub unsafe fn zend_optimize_cfg(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {

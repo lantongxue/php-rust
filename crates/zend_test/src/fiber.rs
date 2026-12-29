@@ -1302,7 +1302,7 @@ unsafe extern "C" fn zim__ZendTestFiber_pipeTo(
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-pub unsafe extern "C" fn zend_test_fiber_init() {
+pub unsafe fn zend_test_fiber_init() {
     zend_test_fiber_class = register_class__ZendTestFiber();
     (*zend_test_fiber_class).c2rust_unnamed_0.create_object = Some(
         zend_test_fiber_object_create

@@ -1794,7 +1794,7 @@ static mut spl_handler_SplFixedArray: zend_object_handlers = _zend_object_handle
 };
 pub static mut spl_ce_SplFixedArray: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-extern "C" fn spl_fixed_array_from_obj(
+fn spl_fixed_array_from_obj(
     obj: &mut zend_object,
 ) -> *mut spl_fixedarray_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(32 as ::core::ffi::c_ulong as isize))
@@ -3429,7 +3429,7 @@ unsafe extern "C" fn spl_fixedarray_get_iterator(
     (*iterator).intern.funcs = &raw const spl_fixedarray_it_funcs as *const _;
     return &raw mut (*iterator).intern;
 }
-pub unsafe extern "C" fn zm_startup_spl_fixedarray(
+pub unsafe fn zm_startup_spl_fixedarray(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

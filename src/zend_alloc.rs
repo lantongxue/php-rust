@@ -991,7 +991,7 @@ pub unsafe extern "C" fn zend_mm_delayed_error_or_panic(
         zend_mm_panic(buf.as_ptr());
     }
 }
-pub unsafe extern "C" fn zend_mm_oom_info_dtor(mut info: *mut zend_oom_info) {
+pub unsafe fn zend_mm_oom_info_dtor(mut info: *mut zend_oom_info) {
     if crate::zend_type_core::ptr_is_present((*info).message.is_null()) {
         zend_string_release((*info).message);
         (*info).message = ::core::ptr::null_mut::<zend_string>();
@@ -1149,7 +1149,7 @@ unsafe fn zend_mm_mmap(mut size: size_t) -> *mut ::core::ffi::c_void {
     return ptr;
 }
 #[inline(always)]
-extern "C" fn zend_mm_bitset_nts(
+fn zend_mm_bitset_nts(
     mut bitset: zend_mm_bitset,
 ) -> ::core::ffi::c_int {
     return (!bitset).trailing_zeros() as i32;
@@ -1819,14 +1819,14 @@ unsafe fn zend_mm_free_large(
     zend_mm_free_pages(heap, chunk, page_num, pages_count);
 }
 #[inline(always)]
-extern "C" fn zend_mm_small_size_to_bit(
+fn zend_mm_small_size_to_bit(
     mut size: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return ((size as ::core::ffi::c_uint).leading_zeros() as i32
         ^ 0x1f as ::core::ffi::c_int) + 1 as ::core::ffi::c_int;
 }
 #[inline(always)]
-extern "C" fn zend_mm_small_size_to_bin(mut size: size_t) -> ::core::ffi::c_int {
+fn zend_mm_small_size_to_bin(mut size: size_t) -> ::core::ffi::c_int {
     let mut t1: ::core::ffi::c_uint = 0;
     let mut t2: ::core::ffi::c_uint = 0;
     if size <= 64 as size_t {
@@ -1851,7 +1851,7 @@ unsafe fn zend_mm_encode_free_slot(
         as *mut zend_mm_free_slot;
 }
 #[inline(always)]
-extern "C" fn zend_mm_decode_free_slot_key(
+fn zend_mm_decode_free_slot_key(
     mut shadow_key: uintptr_t,
     mut slot: *mut zend_mm_free_slot,
 ) -> *mut zend_mm_free_slot {
@@ -2579,7 +2579,7 @@ unsafe fn zend_mm_init_key(mut heap: *mut zend_mm_heap) {
     );
     zend_mm_refresh_key(heap);
 }
-pub unsafe extern "C" fn zend_mm_refresh_key_child(mut heap: *mut zend_mm_heap) {
+pub unsafe fn zend_mm_refresh_key_child(mut heap: *mut zend_mm_heap) {
     let mut old_key: uintptr_t = (*heap).shadow_key;
     zend_mm_init_key(heap);
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3013,7 +3013,7 @@ pub unsafe extern "C" fn _zend_mm_realloc(
 ) -> *mut ::core::ffi::c_void {
     return zend_mm_realloc_heap(heap, ptr, size, false, size);
 }
-pub unsafe extern "C" fn _zend_mm_realloc2(
+pub unsafe fn _zend_mm_realloc2(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -3027,7 +3027,7 @@ pub unsafe extern "C" fn _zend_mm_realloc2(
         copy_size,
     );
 }
-pub unsafe extern "C" fn _zend_mm_block_size(
+pub unsafe fn _zend_mm_block_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> size_t {
@@ -4538,7 +4538,7 @@ pub unsafe extern "C" fn _erealloc(
         size,
     );
 }
-pub unsafe extern "C" fn _erealloc2(
+pub unsafe fn _erealloc2(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut copy_size: size_t,
@@ -4824,7 +4824,7 @@ pub unsafe extern "C" fn _ferealloc(
     (*alloc_globals.mm_heap).fallible = __was_fallible;
     return __result;
 }
-pub unsafe extern "C" fn _ferealloc2(
+pub unsafe fn _ferealloc2(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut copy_size: size_t,
@@ -4865,7 +4865,7 @@ pub unsafe extern "C" fn _safe_ferealloc(
     (*alloc_globals.mm_heap).fallible = __was_fallible;
     return __result;
 }
-extern "C" fn scale_by_percent(
+fn scale_by_percent(
     mut value: size_t,
     mut percent: zend_long,
 ) -> size_t {
@@ -5646,10 +5646,10 @@ pub unsafe extern "C" fn zend_mm_set_heap(
 pub unsafe extern "C" fn zend_mm_get_heap() -> *mut zend_mm_heap {
     return alloc_globals.mm_heap;
 }
-pub unsafe extern "C" fn zend_mm_is_fallible() -> bool {
+pub unsafe fn zend_mm_is_fallible() -> bool {
     return (*alloc_globals.mm_heap).fallible;
 }
-pub unsafe extern "C" fn zend_mm_set_fallible(mut fallible: bool) {
+pub unsafe fn zend_mm_set_fallible(mut fallible: bool) {
     (*alloc_globals.mm_heap).fallible = fallible;
 }
 #[no_mangle]
@@ -5736,7 +5736,7 @@ pub unsafe extern "C" fn zend_mm_get_custom_handlers_ex(
         }
     };
 }
-pub unsafe extern "C" fn zend_mm_get_storage(
+pub unsafe fn zend_mm_get_storage(
     mut heap: *mut zend_mm_heap,
 ) -> *mut zend_mm_storage {
     return (*heap).storage;

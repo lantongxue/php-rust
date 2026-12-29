@@ -667,7 +667,7 @@ unsafe extern "C" fn clean_module_constant(
         return ZEND_HASH_APPLY_KEEP;
     };
 }
-pub unsafe extern "C" fn clean_module_constants(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn clean_module_constants(mut module_number: ::core::ffi::c_int) {
     zend_hash_apply_with_argument(
         executor_globals.zend_constants,
         Some(
@@ -705,7 +705,7 @@ pub unsafe extern "C" fn zend_register_standard_constants() {
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zend_constant;
 }
-pub unsafe extern "C" fn zend_register_null_constant(
+pub unsafe fn zend_register_null_constant(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut flags: ::core::ffi::c_int,
@@ -978,7 +978,7 @@ pub unsafe extern "C" fn zend_verify_const_access(
         crate::zend_type_core::ConstAccess::Protected => zend_check_protected((*c).ce, scope),
     }
 }
-unsafe extern "C" fn zend_get_constant_str_impl(
+unsafe fn zend_get_constant_str_impl(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {

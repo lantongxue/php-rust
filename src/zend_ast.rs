@@ -1005,7 +1005,7 @@ use php_zend_helpers::zend_ast_get_constant_name;
 use php_zend_helpers::zend_ast_get_num_children;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_ast_get_lineno(mut ast: *mut zend_ast) -> uint32_t {
+pub(crate) unsafe fn zend_ast_get_lineno(mut ast: *mut zend_ast) -> uint32_t {
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int {
         let mut zv: *const zval = zend_ast_get_zval(ast);
         return (*zv).u2.lineno;
@@ -1056,7 +1056,7 @@ use php_zend_helpers::zend_call_known_instance_method;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 pub static zend_ast_process: zend_ast_process_t = None;
 #[inline]
-unsafe extern "C" fn zend_ast_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+unsafe fn zend_ast_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     return zend_arena_alloc(&raw mut compiler_globals.ast_arena, size);
 }
 #[inline]
@@ -1070,7 +1070,7 @@ unsafe fn zend_ast_realloc(
     return new;
 }
 #[inline]
-extern "C" fn zend_ast_list_size(mut children: uint32_t) -> size_t {
+fn zend_ast_list_size(mut children: uint32_t) -> size_t {
     return (::core::mem::size_of::<zend_ast_list>() as size_t)
         .wrapping_sub(::core::mem::size_of::<*mut zend_ast>() as size_t)
         .wrapping_add(
@@ -1087,7 +1087,7 @@ pub unsafe extern "C" fn zend_ast_create_znode(mut node: *const znode) -> *mut z
     (*ast).node = *node;
     return ast as *mut zend_ast;
 }
-pub unsafe extern "C" fn zend_ast_create_fcc() -> *mut zend_ast {
+pub unsafe fn zend_ast_create_fcc() -> *mut zend_ast {
     let mut ast: *mut zend_ast_fcc = ::core::ptr::null_mut::<zend_ast_fcc>();
     ast = zend_ast_alloc(::core::mem::size_of::<zend_ast_fcc>() as size_t) as *mut zend_ast_fcc;
     (*ast).kind = ZEND_AST_CALLABLE_CONVERT as ::core::ffi::c_int as zend_ast_kind;
@@ -1115,13 +1115,13 @@ unsafe fn zend_ast_create_zval_int(
     (*ast).val.u2.lineno = lineno;
     return ast as *mut zend_ast;
 }
-pub unsafe extern "C" fn zend_ast_create_zval_with_lineno(
+pub unsafe fn zend_ast_create_zval_with_lineno(
     mut zv: *const zval,
     mut lineno: uint32_t,
 ) -> *mut zend_ast {
     return zend_ast_create_zval_int(zv, 0 as uint32_t, lineno);
 }
-pub unsafe extern "C" fn zend_ast_create_zval_ex(
+pub unsafe fn zend_ast_create_zval_ex(
     mut zv: *const zval,
     mut attr: zend_ast_attr,
 ) -> *mut zend_ast {
@@ -1131,10 +1131,10 @@ pub unsafe extern "C" fn zend_ast_create_zval_ex(
         compiler_globals.zend_lineno as uint32_t,
     );
 }
-pub unsafe extern "C" fn zend_ast_create_zval(mut zv: *const zval) -> *mut zend_ast {
+pub unsafe fn zend_ast_create_zval(mut zv: *const zval) -> *mut zend_ast {
     return zend_ast_create_zval_int(zv, 0 as uint32_t, compiler_globals.zend_lineno as uint32_t);
 }
-pub unsafe extern "C" fn zend_ast_create_zval_from_str(mut str: *mut zend_string) -> *mut zend_ast {
+pub unsafe fn zend_ast_create_zval_from_str(mut str: *mut zend_string) -> *mut zend_ast {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1155,7 +1155,7 @@ pub unsafe extern "C" fn zend_ast_create_zval_from_str(mut str: *mut zend_string
         compiler_globals.zend_lineno as uint32_t,
     );
 }
-pub unsafe extern "C" fn zend_ast_create_zval_from_long(mut lval: zend_long) -> *mut zend_ast {
+pub unsafe fn zend_ast_create_zval_from_long(mut lval: zend_long) -> *mut zend_ast {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1170,7 +1170,7 @@ pub unsafe extern "C" fn zend_ast_create_zval_from_long(mut lval: zend_long) -> 
         compiler_globals.zend_lineno as uint32_t,
     );
 }
-pub unsafe extern "C" fn zend_ast_create_constant(
+pub unsafe fn zend_ast_create_constant(
     mut name: *mut zend_string,
     mut attr: zend_ast_attr,
 ) -> *mut zend_ast {
@@ -1190,7 +1190,7 @@ pub unsafe extern "C" fn zend_ast_create_constant(
     (*ast).val.u2.lineno = compiler_globals.zend_lineno as uint32_t;
     return ast as *mut zend_ast;
 }
-pub unsafe extern "C" fn zend_ast_create_op_array(
+pub unsafe fn zend_ast_create_op_array(
     mut op_array: *mut zend_op_array,
 ) -> *mut zend_ast {
     let mut ast: *mut zend_ast_op_array = ::core::ptr::null_mut::<zend_ast_op_array>();
@@ -1202,7 +1202,7 @@ pub unsafe extern "C" fn zend_ast_create_op_array(
     (*ast).op_array = op_array as *mut zend_op_array;
     return ast as *mut zend_ast;
 }
-pub unsafe extern "C" fn zend_ast_create_class_const_or_name(
+pub unsafe fn zend_ast_create_class_const_or_name(
     mut class_name: *mut zend_ast,
     mut name: *mut zend_ast,
 ) -> *mut zend_ast {
@@ -1230,7 +1230,7 @@ pub unsafe extern "C" fn zend_ast_create_class_const_or_name(
         );
     };
 }
-pub unsafe extern "C" fn zend_ast_create_decl(
+pub unsafe fn zend_ast_create_decl(
     mut kind: zend_ast_kind,
     mut flags: uint32_t,
     mut start_lineno: uint32_t,
@@ -1258,7 +1258,7 @@ pub unsafe extern "C" fn zend_ast_create_decl(
     (*ast).child[4 as ::core::ffi::c_int as usize] = child4;
     return ast as *mut zend_ast;
 }
-pub unsafe extern "C" fn zend_ast_create_0(mut kind: zend_ast_kind) -> *mut zend_ast {
+pub unsafe fn zend_ast_create_0(mut kind: zend_ast_kind) -> *mut zend_ast {
     let mut ast: *mut zend_ast = ::core::ptr::null_mut::<zend_ast>();
     ast = zend_ast_alloc(zend_ast_size(0 as uint32_t)) as *mut zend_ast;
     (*ast).kind = kind;
@@ -1347,7 +1347,7 @@ pub unsafe extern "C" fn zend_ast_create_3(
     (*ast).lineno = lineno;
     return ast;
 }
-pub unsafe extern "C" fn zend_ast_create_4(
+pub unsafe fn zend_ast_create_4(
     mut kind: zend_ast_kind,
     mut child1: *mut zend_ast,
     mut child2: *mut zend_ast,
@@ -1385,7 +1385,7 @@ pub unsafe extern "C" fn zend_ast_create_4(
     (*ast).lineno = lineno;
     return ast;
 }
-pub unsafe extern "C" fn zend_ast_create_5(
+pub unsafe fn zend_ast_create_5(
     mut kind: zend_ast_kind,
     mut child1: *mut zend_ast,
     mut child2: *mut zend_ast,
@@ -1429,7 +1429,7 @@ pub unsafe extern "C" fn zend_ast_create_5(
     (*ast).lineno = lineno;
     return ast;
 }
-pub unsafe extern "C" fn zend_ast_create_va(
+pub unsafe fn zend_ast_create_va(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
     mut va: *mut ::core::ffi::VaList<'_>,
@@ -1479,7 +1479,7 @@ pub unsafe extern "C" fn zend_ast_create_ex_n(
     let mut ast: *mut zend_ast = zend_ast_create_va(kind, attr as zend_ast_attr, &raw mut va);
     return ast;
 }
-pub unsafe extern "C" fn zend_ast_create_list_0(mut kind: zend_ast_kind) -> *mut zend_ast {
+pub unsafe fn zend_ast_create_list_0(mut kind: zend_ast_kind) -> *mut zend_ast {
     let mut ast: *mut zend_ast = ::core::ptr::null_mut::<zend_ast>();
     let mut list: *mut zend_ast_list = ::core::ptr::null_mut::<zend_ast_list>();
     ast = zend_ast_alloc(zend_ast_list_size(4 as uint32_t)) as *mut zend_ast;
@@ -1517,7 +1517,7 @@ pub unsafe extern "C" fn zend_ast_create_list_1(
     (*list).lineno = lineno;
     return ast;
 }
-pub unsafe extern "C" fn zend_ast_create_list_2(
+pub unsafe fn zend_ast_create_list_2(
     mut kind: zend_ast_kind,
     mut child1: *mut zend_ast,
     mut child2: *mut zend_ast,
@@ -1553,7 +1553,7 @@ pub unsafe extern "C" fn zend_ast_create_list_2(
     (*list).lineno = lineno;
     return ast;
 }
-pub unsafe extern "C" fn zend_ast_create_concat_op(
+pub unsafe fn zend_ast_create_concat_op(
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
 ) -> *mut zend_ast {
@@ -1577,7 +1577,7 @@ pub unsafe extern "C" fn zend_ast_create_concat_op(
 extern "C" fn is_power_of_two(mut n: uint32_t) -> bool {
     return crate::zend_type_core::value_is_nonzero(n) && n == n & (!n).wrapping_add(1 as uint32_t);
 }
-pub unsafe extern "C" fn zend_ast_list_add(
+pub unsafe fn zend_ast_list_add(
     mut ast: *mut zend_ast,
     mut op: *mut zend_ast,
 ) -> *mut zend_ast {
@@ -1717,7 +1717,7 @@ unsafe fn zend_ast_fetch_class(
         scope,
     );
 }
-pub unsafe extern "C" fn zend_ast_evaluate_ex(
+pub unsafe fn zend_ast_evaluate_ex(
     mut result: *mut zval,
     mut ast: *mut zend_ast,
     mut scope: *mut zend_class_entry,
@@ -1739,7 +1739,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_ex(
     }
     return r;
 }
-pub unsafe extern "C" fn zend_ast_evaluate_inner(
+pub unsafe fn zend_ast_evaluate_inner(
     mut result: *mut zval,
     mut ast: *mut zend_ast,
     mut scope: *mut zend_class_entry,
@@ -3214,7 +3214,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
     }
     return ret;
 }
-pub unsafe extern "C" fn zend_ast_evaluate(
+pub unsafe fn zend_ast_evaluate(
     mut result: *mut zval,
     mut ast: *mut zend_ast,
     mut scope: *mut zend_class_entry,
@@ -3384,7 +3384,7 @@ unsafe fn zend_ast_tree_copy(
     }
     return buf;
 }
-pub unsafe extern "C" fn zend_ast_copy(mut ast: *mut zend_ast) -> *mut zend_ast_ref {
+pub unsafe fn zend_ast_copy(mut ast: *mut zend_ast) -> *mut zend_ast_ref {
     let mut tree_size: size_t = 0;
     let mut ref_0: *mut zend_ast_ref = ::core::ptr::null_mut::<zend_ast_ref>();
     tree_size =
@@ -3542,7 +3542,7 @@ pub unsafe extern "C" fn zend_ast_ref_destroy(mut ast: *mut zend_ast_ref) {
     );
     _efree(ast as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zend_ast_apply(
+pub unsafe fn zend_ast_apply(
     mut ast: *mut zend_ast,
     mut fn_0: zend_ast_apply_func,
     mut context: *mut ::core::ffi::c_void,
@@ -3712,7 +3712,7 @@ unsafe fn zend_ast_export_ns_name(
     }
     zend_ast_export_ex(str, ast, priority, indent);
 }
-extern "C" fn zend_ast_valid_var_char(mut ch: ::core::ffi::c_char) -> bool {
+fn zend_ast_valid_var_char(mut ch: ::core::ffi::c_char) -> bool {
     let mut c: ::core::ffi::c_uchar = ch as ::core::ffi::c_uchar;
     if c as ::core::ffi::c_int != '_' as i32
         && (c as ::core::ffi::c_int) < 127 as ::core::ffi::c_int
@@ -3756,7 +3756,7 @@ unsafe fn zend_ast_valid_var_name(
     }
     return true;
 }
-extern "C" fn zend_ast_var_needs_braces(mut ch: ::core::ffi::c_char) -> bool {
+fn zend_ast_var_needs_braces(mut ch: ::core::ffi::c_char) -> bool {
     return ch as ::core::ffi::c_int == '[' as i32
         || crate::zend_type_core::value_is_nonzero(zend_ast_valid_var_char(ch) as ::core::ffi::c_int);
 }
@@ -7147,7 +7147,7 @@ pub unsafe extern "C" fn zend_ast_export(
     smart_str_0(&raw mut str);
     return str.s as *mut zend_string;
 }
-pub unsafe extern "C" fn zend_ast_with_attributes(
+pub unsafe fn zend_ast_with_attributes(
     mut ast: *mut zend_ast,
     mut attr: *mut zend_ast,
 ) -> *mut zend_ast {

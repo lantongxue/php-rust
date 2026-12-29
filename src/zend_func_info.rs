@@ -432,7 +432,7 @@ static mut func_info: HashTable = _zend_array {
 };
 #[no_mangle]
 pub static mut zend_func_info_rid: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-pub unsafe extern "C" fn zend_get_internal_func_info(
+pub unsafe fn zend_get_internal_func_info(
     mut callee_func: *const zend_function,
     mut call_info: *const zend_call_info,
     mut ssa: *const zend_ssa,
@@ -575,7 +575,7 @@ pub unsafe extern "C" fn zend_func_info_startup() -> zend_result {
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zend_func_info_shutdown() -> zend_result {
+pub unsafe fn zend_func_info_shutdown() -> zend_result {
     if zend_func_info_rid != -(1 as ::core::ffi::c_int) {
         zend_hash_destroy(&raw mut func_info);
         zend_func_info_rid = -(1 as ::core::ffi::c_int);

@@ -853,7 +853,7 @@ pub unsafe extern "C" fn zend_fiber_switch_block() {
 pub unsafe extern "C" fn zend_fiber_switch_unblock() {
     zend_fiber_switch_blocking = zend_fiber_switch_blocking.wrapping_sub(1);
 }
-pub unsafe extern "C" fn zend_fiber_switch_blocked() -> bool {
+pub unsafe fn zend_fiber_switch_blocked() -> bool {
     return crate::zend_type_core::value_is_nonzero(zend_fiber_switch_blocking);
 }
 #[no_mangle]
@@ -886,7 +886,7 @@ pub unsafe extern "C" fn zend_fiber_init_context(
     zend_observer_fiber_init_notify(context);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zend_fiber_destroy_context(mut context: *mut zend_fiber_context) {
+pub unsafe fn zend_fiber_destroy_context(mut context: *mut zend_fiber_context) {
     zend_observer_fiber_destroy_notify(context);
     if (*context).cleanup.is_some() {
         (*context).cleanup.expect("non-null function pointer")(context);
@@ -1191,7 +1191,7 @@ pub unsafe extern "C" fn zend_fiber_resume(
         return_value,
     );
 }
-pub unsafe extern "C" fn zend_fiber_resume_exception(
+pub unsafe fn zend_fiber_resume_exception(
     mut fiber: *mut zend_fiber,
     mut exception: *mut zval,
     mut return_value: *mut zval,
@@ -2093,7 +2093,7 @@ pub unsafe extern "C" fn zim_FiberError___construct(
         &raw mut (*(*(*(*execute_data).This.value.obj).ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zend_register_fiber_ce() {
+pub unsafe fn zend_register_fiber_ce() {
     zend_ce_fiber = register_class_Fiber();
     (*zend_ce_fiber).c2rust_unnamed_0.create_object = Some(
         zend_fiber_object_create,
@@ -2114,7 +2114,7 @@ pub unsafe extern "C" fn zend_register_fiber_ce() {
     (*zend_ce_fiber_error).c2rust_unnamed_0.create_object =
         (*zend_ce_error).c2rust_unnamed_0.create_object;
 }
-pub unsafe extern "C" fn zend_fiber_init() {
+pub unsafe fn zend_fiber_init() {
     let mut context: *mut zend_fiber_context = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<zend_fiber_context>() as size_t,
@@ -2125,7 +2125,7 @@ pub unsafe extern "C" fn zend_fiber_init() {
     executor_globals.active_fiber = ::core::ptr::null_mut::<zend_fiber>();
     zend_fiber_switch_blocking = 0 as uint32_t;
 }
-pub unsafe extern "C" fn zend_fiber_shutdown() {
+pub unsafe fn zend_fiber_shutdown() {
     _efree(executor_globals.main_fiber_context as *mut ::core::ffi::c_void);
     zend_fiber_switch_block();
 }

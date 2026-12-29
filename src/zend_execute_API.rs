@@ -1323,7 +1323,7 @@ unsafe extern "C" fn zend_throw_or_error(
     }
     crate::zend_alloc::_efree(message as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn shutdown_destructors() {
+pub unsafe fn shutdown_destructors() {
     if compiler_globals.unclean_shutdown {
         executor_globals.symbol_table.pDestructor =
             Some(zend_unclean_zval_ptr_dtor);
@@ -2241,7 +2241,7 @@ pub unsafe extern "C" fn get_active_function_name() -> *const ::core::ffi::c_cha
         }
     };
 }
-pub unsafe extern "C" fn zend_active_function_ex(
+pub unsafe fn zend_active_function_ex(
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zend_function {
     let mut func: *mut zend_function = (*execute_data).func;
@@ -2300,7 +2300,7 @@ pub unsafe extern "C" fn get_active_function_arg_name(
     let mut func: *mut zend_function = zend_active_function();
     return get_function_arg_name(func, arg_num);
 }
-pub unsafe extern "C" fn get_function_arg_name(
+pub unsafe fn get_function_arg_name(
     mut func: *const zend_function,
     mut arg_num: uint32_t,
 ) -> *const ::core::ffi::c_char {
@@ -2467,7 +2467,7 @@ pub unsafe extern "C" fn zend_is_executing() -> bool {
         crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()),
     );
 }
-pub unsafe extern "C" fn zval_update_constant_with_ctx(
+pub unsafe fn zval_update_constant_with_ctx(
     mut p: *mut zval,
     mut scope: *mut zend_class_entry,
     mut ctx: *mut zend_ast_evaluate_ctx,
@@ -4141,7 +4141,7 @@ pub unsafe extern "C" fn zend_eval_stringl_ex(
     }
     return result;
 }
-pub unsafe extern "C" fn zend_eval_string_ex(
+pub unsafe fn zend_eval_string_ex(
     mut str: *const ::core::ffi::c_char,
     mut retval_ptr: *mut zval,
     mut string_name: *const ::core::ffi::c_char,
@@ -4409,7 +4409,7 @@ pub unsafe extern "C" fn zend_fetch_class(
     }
     return ce;
 }
-pub unsafe extern "C" fn zend_fetch_class_with_scope(
+pub unsafe fn zend_fetch_class_with_scope(
     mut class_name: *mut zend_string,
     mut fetch_type: uint32_t,
     mut scope: *mut zend_class_entry,

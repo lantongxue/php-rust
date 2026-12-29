@@ -787,7 +787,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_scheme_write(
         }
     };
 }
-pub unsafe extern "C" fn php_uri_parser_rfc3986_userinfo_read(
+pub unsafe fn php_uri_parser_rfc3986_userinfo_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
@@ -811,7 +811,7 @@ pub unsafe extern "C" fn php_uri_parser_rfc3986_userinfo_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_uri_parser_rfc3986_userinfo_write(
+pub unsafe fn php_uri_parser_rfc3986_userinfo_write(
     mut uri: *mut ::core::ffi::c_void,
     mut value: *mut zval,
     mut errors: *mut zval,
@@ -1404,7 +1404,7 @@ unsafe fn uriparser_create_uris() -> *mut php_uri_parser_rfc3986_uris {
     (*uriparser_uris).normalized_uri_initialized = false_0 != 0;
     return uriparser_uris;
 }
-pub unsafe extern "C" fn php_uri_parser_rfc3986_parse_ex(
+pub unsafe fn php_uri_parser_rfc3986_parse_ex(
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,
     mut uriparser_base_urls: *const php_uri_parser_rfc3986_uris,

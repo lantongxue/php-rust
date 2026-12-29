@@ -988,7 +988,7 @@ static php_xml_compat_handlers: php_zend_helpers::SyncStatic<xmlSAXHandler> = ph
         serror: None,
     }
 });
-pub unsafe extern "C" fn php_XML_ParserCreate(
+pub unsafe fn php_XML_ParserCreate(
     mut encoding: *const XML_Char,
 ) -> XML_Parser {
     return php_XML_ParserCreate_MM(
@@ -997,7 +997,7 @@ pub unsafe extern "C" fn php_XML_ParserCreate(
         ::core::ptr::null::<XML_Char>(),
     );
 }
-pub unsafe extern "C" fn php_XML_ParserCreateNS(
+pub unsafe fn php_XML_ParserCreateNS(
     mut encoding: *const XML_Char,
     sep: XML_Char,
 ) -> XML_Parser {
@@ -1156,7 +1156,7 @@ pub unsafe extern "C" fn php_XML_SetProcessingInstructionHandler(
 ) {
     (*parser).h_pi = pi;
 }
-pub unsafe extern "C" fn php_XML_SetCommentHandler(
+pub unsafe fn php_XML_SetCommentHandler(
     mut parser: XML_Parser,
     mut comment: XML_CommentHandler,
 ) {
@@ -1420,7 +1420,7 @@ static error_mapping: php_zend_helpers::SyncStatic<[*const XML_Char; 102]> = php
     b"Missing encoding in text declaration\0" as *const u8 as *const ::core::ffi::c_char
         as *const XML_Char,
 ]);
-pub unsafe extern "C" fn php_XML_ErrorString(
+pub unsafe fn php_XML_ErrorString(
     mut code: ::core::ffi::c_int,
 ) -> *const XML_Char {
     if code < 0 as ::core::ffi::c_int
@@ -1459,12 +1459,12 @@ pub unsafe extern "C" fn php_XML_GetCurrentByteIndex(
                 as ::core::ffi::c_ulong,
         ) as ::core::ffi::c_long;
 }
-pub unsafe extern "C" fn php_XML_GetCurrentByteCount(
+pub unsafe fn php_XML_GetCurrentByteCount(
     mut parser: XML_Parser,
 ) -> ::core::ffi::c_int {
     return php_XML_GetCurrentByteIndex(parser) as ::core::ffi::c_int;
 }
-pub extern "C" fn php_XML_ExpatVersion() -> *const XML_Char {
+pub fn php_XML_ExpatVersion() -> *const XML_Char {
     return b"1.0\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char;
 }
 #[no_mangle]

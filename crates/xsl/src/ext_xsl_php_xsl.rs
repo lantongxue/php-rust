@@ -1250,13 +1250,13 @@ pub unsafe extern "C" fn xsl_objects_new(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     return &raw mut (*intern).std;
 }
-pub unsafe extern "C" fn xsl_prop_max_template_depth(
+pub unsafe fn xsl_prop_max_template_depth(
     mut object: *mut zend_object,
 ) -> *mut zval {
     return (&raw mut (*object).properties_table as *mut zval)
         .offset(2 as ::core::ffi::c_int as isize) as *mut zval;
 }
-pub unsafe extern "C" fn xsl_prop_max_template_vars(
+pub unsafe fn xsl_prop_max_template_vars(
     mut object: *mut zend_object,
 ) -> *mut zval {
     return (&raw mut (*object).properties_table as *mut zval)

@@ -772,7 +772,7 @@ use php_zend_helpers::_zend_ssa_remove_def;
 
 use crate::dfa_pass::zend_ssa_remove_result_def as zend_ssa_remove_result_def;
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
+pub(crate) unsafe fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
     let mut var: *mut zend_ssa_var =
         (*ssa).vars.wrapping_offset((*ssa_op).op1_def as isize) as *mut zend_ssa_var;
     _zend_ssa_remove_def(&mut *(var));
@@ -4660,7 +4660,7 @@ unsafe fn sccp_context_free(mut sccp: *mut sccp_ctx) {
         i += 1;
     }
 }
-pub unsafe extern "C" fn sccp_optimize_op_array(
+pub unsafe fn sccp_optimize_op_array(
     mut ctx: *mut zend_optimizer_ctx,
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
@@ -4793,7 +4793,7 @@ unsafe fn scdf_add_to_worklist(
     }
 }
 #[inline]
-pub(crate) unsafe extern "C" fn scdf_edge(
+pub(crate) unsafe fn scdf_edge(
     mut cfg: *const zend_cfg,
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,

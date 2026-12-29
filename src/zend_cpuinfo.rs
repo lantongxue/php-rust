@@ -121,7 +121,7 @@ fn detect_cpu() -> FeatureBits {
     FeatureBits::default()
 }
 
-pub extern "C" fn zend_cpu_startup() {
+pub fn zend_cpu_startup() {
     CPU_INFO.get_or_init(detect_cpu);
 }
 
