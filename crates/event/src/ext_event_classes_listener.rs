@@ -436,11 +436,11 @@ use php_zend_helpers::php_event_replace_zval;
 use php_zend_helpers::php_event_base_fetch_object;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn php_event_listener_fetch_object(
+pub(crate) extern "C" fn php_event_listener_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_listener_t {
     return if !obj.is_null() {
-        (obj as *mut ::core::ffi::c_char).offset(-(168 as ::core::ffi::c_ulong as isize))
+        (obj as *mut ::core::ffi::c_char).wrapping_offset(-(168 as ::core::ffi::c_ulong as isize))
             as *mut php_event_listener_t
     } else {
         ::core::ptr::null_mut::<php_event_listener_t>()

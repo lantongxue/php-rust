@@ -1686,9 +1686,9 @@ pub const XSL_SECPREF_WRITE_NETWORK: ::core::ffi::c_int = 32 as ::core::ffi::c_i
 pub const XSL_SECPREF_DEFAULT: ::core::ffi::c_int = XSL_SECPREF_WRITE_NETWORK
     | XSL_SECPREF_CREATE_DIRECTORY | XSL_SECPREF_WRITE_FILE;
 #[inline]
-pub(crate) unsafe extern "C" fn php_xsl_fetch_object(mut obj: *mut zend_object) -> *mut xsl_object {
+pub(crate) extern "C" fn php_xsl_fetch_object(mut obj: *mut zend_object) -> *mut xsl_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(80 as ::core::ffi::c_ulong as isize)) as *mut xsl_object;
+        .wrapping_offset(-(80 as ::core::ffi::c_ulong as isize)) as *mut xsl_object;
 }
 static arginfo_class_XSLTProcessor_importStylesheet: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

@@ -8781,14 +8781,14 @@ pub const PHP_CURL_RETURN: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const PHP_CURL_IGNORE: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const CURLOPT_SAFE_UPLOAD: zend_long = -1 as zend_long;
 #[inline]
-pub(crate) unsafe extern "C" fn curl_from_obj(mut obj: *mut zend_object) -> *mut php_curl {
+pub(crate) extern "C" fn curl_from_obj(mut obj: *mut zend_object) -> *mut php_curl {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(624 as ::core::ffi::c_ulong as isize)) as *mut php_curl;
+        .wrapping_offset(-(624 as ::core::ffi::c_ulong as isize)) as *mut php_curl;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn curl_share_from_obj(mut obj: *mut zend_object) -> *mut php_curlsh {
+pub(crate) extern "C" fn curl_share_from_obj(mut obj: *mut zend_object) -> *mut php_curlsh {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_curlsh;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_curlsh;
 }
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;

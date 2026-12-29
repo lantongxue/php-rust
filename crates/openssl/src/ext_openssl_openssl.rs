@@ -15273,27 +15273,27 @@ pub(crate) unsafe extern "C" fn php_openssl_check_path(
     );
 }
 #[inline]
-pub(crate) unsafe extern "C" fn php_openssl_certificate_from_obj(
+pub(crate) extern "C" fn php_openssl_certificate_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_openssl_certificate_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize))
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut php_openssl_certificate_object;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn php_openssl_request_from_obj(
+pub(crate) extern "C" fn php_openssl_request_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_openssl_request_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize))
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut php_openssl_request_object;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn php_openssl_pkey_from_obj(
+pub(crate) extern "C" fn php_openssl_pkey_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_openssl_pkey_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_openssl_pkey_object;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_openssl_pkey_object;
 }
 static arginfo_openssl_x509_export_to_file: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

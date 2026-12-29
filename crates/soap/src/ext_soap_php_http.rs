@@ -835,11 +835,11 @@ pub const SOAP_SSL_METHOD_SSLv2: zend_long = 1 as zend_long;
 pub const SOAP_SSL_METHOD_SSLv3: zend_long = 2 as zend_long;
 pub const SOAP_SSL_METHOD_SSLv23: zend_long = 3 as zend_long;
 #[inline]
-pub(crate) unsafe extern "C" fn soap_url_object_fetch(
+pub(crate) extern "C" fn soap_url_object_fetch(
     mut obj: *mut zend_object,
 ) -> *mut soap_url_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_url_object;
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_url_object;
 }
 #[no_mangle]
 pub unsafe extern "C" fn proxy_authentication(

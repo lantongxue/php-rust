@@ -762,8 +762,8 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 #[inline]
-pub(crate) unsafe extern "C" fn php_uri_object_from_obj(mut object: *mut zend_object) -> *mut php_uri_object {
-    return (object as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
+pub(crate) extern "C" fn php_uri_object_from_obj(mut object: *mut zend_object) -> *mut php_uri_object {
+    return (object as *mut ::core::ffi::c_char).wrapping_offset(-(16 as ::core::ffi::c_ulong as isize))
         as *mut php_uri_object;
 }
 pub const PHP_URI_PARSER_PHP_PARSE_URL: [::core::ffi::c_char; 10] =
