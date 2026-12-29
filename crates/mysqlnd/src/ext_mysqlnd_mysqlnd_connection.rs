@@ -3253,10 +3253,10 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_info_pub(
 ) -> *const ::core::ffi::c_char {
     return (*conn).last_message.s;
 }
-pub extern "C" fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char {
+pub fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char {
     return b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char;
 }
-pub extern "C" fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong {
+pub fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong {
     return MYSQLND_VERSION_ID as ::core::ffi::c_ulong;
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_get_server_info_pub(
@@ -4773,7 +4773,7 @@ pub static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods = {
         ),
     }
 };
-pub unsafe extern "C" fn mysqlnd_stream_array_check_for_readiness(
+pub unsafe fn mysqlnd_stream_array_check_for_readiness(
     mut conn_array: *mut *mut MYSQLND,
 ) -> *mut *mut MYSQLND {
     let mut cnt: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;

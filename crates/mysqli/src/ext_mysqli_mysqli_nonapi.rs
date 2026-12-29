@@ -1300,7 +1300,7 @@ unsafe fn php_mysqli_set_error(
         mysqli_globals.error_msg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     };
 }
-pub unsafe extern "C" fn mysqli_common_connect(
+pub unsafe fn mysqli_common_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_real_connect: bool,

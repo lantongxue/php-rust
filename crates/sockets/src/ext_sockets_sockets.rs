@@ -9837,7 +9837,7 @@ pub unsafe extern "C" fn zif_socket_clear_error(
         sockets_globals.last_error = 0 as ::core::ffi::c_int;
     };
 }
-pub unsafe extern "C" fn socket_import_file_descriptor(
+pub unsafe fn socket_import_file_descriptor(
     mut socket_0: PHP_SOCKET,
     mut retsock: *mut php_socket,
 ) -> bool {

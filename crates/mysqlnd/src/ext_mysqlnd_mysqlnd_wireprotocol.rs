@@ -1442,7 +1442,7 @@ static packet_type_to_statistic_packet_count: php_zend_helpers::SyncStatic<[enum
     STAT_BYTES_SENT,
     STAT_BYTES_SENT,
 ]);
-pub unsafe extern "C" fn php_mysqlnd_net_field_length(
+pub unsafe fn php_mysqlnd_net_field_length(
     mut packet: *mut *const zend_uchar,
     mut remaining_size: size_t,
 ) -> zend_ulong {
@@ -1525,7 +1525,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length(
         }
     };
 }
-pub unsafe extern "C" fn php_mysqlnd_net_field_length_ll(
+pub unsafe fn php_mysqlnd_net_field_length_ll(
     mut packet: *mut *const zend_uchar,
     mut remaining_size: size_t,
 ) -> MYSQLND_OPTIONAL_UINT64_T {
@@ -1645,7 +1645,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length_ll(
         }
     };
 }
-pub unsafe extern "C" fn php_mysqlnd_net_store_length(
+pub unsafe fn php_mysqlnd_net_store_length(
     mut packet: *mut zend_uchar,
     length: uint64_t,
 ) -> *mut zend_uchar {
@@ -1703,7 +1703,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_store_length(
         (def_temp2 >> 24 as ::core::ffi::c_int) as ::core::ffi::c_char;
     return packet.offset(8 as ::core::ffi::c_int as isize);
 }
-pub extern "C" fn php_mysqlnd_net_store_length_size(mut length: uint64_t) -> size_t {
+pub fn php_mysqlnd_net_store_length_size(mut length: uint64_t) -> size_t {
     if length < 251 as ::core::ffi::c_longlong as uint64_t {
         return 1 as size_t;
     }

@@ -891,7 +891,7 @@ static mut random_randomizer_object_handlers: zend_object_handlers = _zend_objec
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn php_random_range32(
+pub unsafe fn php_random_range32(
     mut engine: php_random_algo_with_state,
     mut umax: uint32_t,
 ) -> uint32_t {
@@ -951,7 +951,7 @@ pub unsafe extern "C" fn php_random_range32(
     }
     return result.wrapping_rem(umax);
 }
-pub unsafe extern "C" fn php_random_range64(
+pub unsafe fn php_random_range64(
     mut engine: php_random_algo_with_state,
     mut umax: uint64_t,
 ) -> uint64_t {
@@ -1060,7 +1060,7 @@ unsafe extern "C" fn randomizer_free_obj(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*randomizer).std);
 }
-pub unsafe extern "C" fn php_random_status_alloc(
+pub unsafe fn php_random_status_alloc(
     mut algo: *const php_random_algo,
     persistent: bool,
 ) -> *mut ::core::ffi::c_void {
@@ -1074,14 +1074,14 @@ pub unsafe extern "C" fn php_random_status_alloc(
         NULL_0
     };
 }
-pub unsafe extern "C" fn php_random_status_copy(
+pub unsafe fn php_random_status_copy(
     mut algo: *const php_random_algo,
     mut old_status: *mut ::core::ffi::c_void,
     mut new_status: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     return memcpy(new_status, old_status, (*algo).state_size);
 }
-pub unsafe extern "C" fn php_random_status_free(
+pub unsafe fn php_random_status_free(
     mut status: *mut ::core::ffi::c_void,
     persistent: bool,
 ) {
@@ -1133,7 +1133,7 @@ pub unsafe extern "C" fn php_random_engine_common_clone_object(
     zend_objects_clone_members(&raw mut (*new_engine).std, &raw mut (*old_engine).std);
     return &raw mut (*new_engine).std;
 }
-pub unsafe extern "C" fn php_random_range(
+pub unsafe fn php_random_range(
     mut engine: php_random_algo_with_state,
     mut min: zend_long,
     mut max: zend_long,
@@ -1160,7 +1160,7 @@ pub unsafe extern "C" fn php_random_default_status() -> *mut ::core::ffi::c_void
     return state as *mut ::core::ffi::c_void;
 }
 static hexconvtab: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn php_random_bin2hex_le(
+pub unsafe fn php_random_bin2hex_le(
     mut ptr: *const ::core::ffi::c_void,
     len: size_t,
 ) -> *mut zend_string {
@@ -1191,7 +1191,7 @@ pub unsafe extern "C" fn php_random_bin2hex_le(
         '\0' as i32 as ::core::ffi::c_char;
     return str;
 }
-pub unsafe extern "C" fn php_random_hex2bin_le(
+pub unsafe fn php_random_hex2bin_le(
     mut hexstr: *mut zend_string,
     mut dest: *mut ::core::ffi::c_void,
 ) -> bool {
@@ -1260,7 +1260,7 @@ pub unsafe extern "C" fn php_random_hex2bin_le(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn php_combined_lcg() -> ::core::ffi::c_double {
+pub unsafe fn php_combined_lcg() -> ::core::ffi::c_double {
     let mut state: *mut int32_t = &raw mut random_globals.combined_lcg as *mut int32_t;
     if !random_globals.combined_lcg_seeded {
         let mut seed: uint64_t = 0 as uint64_t;
@@ -1303,24 +1303,24 @@ pub unsafe extern "C" fn php_combined_lcg() -> ::core::ffi::c_double {
     }
     return z as uint64_t as ::core::ffi::c_double * 4.656613e-10f64;
 }
-pub unsafe extern "C" fn php_mt_srand(mut seed: uint32_t) {
+pub unsafe fn php_mt_srand(mut seed: uint32_t) {
     php_random_mt19937_seed32(
         php_random_default_status() as *mut php_random_status_state_mt19937,
         seed,
     );
 }
-pub unsafe extern "C" fn php_mt_rand() -> uint32_t {
+pub unsafe fn php_mt_rand() -> uint32_t {
     return php_random_algo_mt19937
         .generate
         .expect("non-null function pointer")(php_random_default_status())
     .result as uint32_t;
 }
-pub unsafe extern "C" fn php_mt_rand_range(mut min: zend_long, mut max: zend_long) -> zend_long {
+pub unsafe fn php_mt_rand_range(mut min: zend_long, mut max: zend_long) -> zend_long {
     return php_random_algo_mt19937
         .range
         .expect("non-null function pointer")(php_random_default_status(), min, max);
 }
-pub unsafe extern "C" fn php_mt_rand_common(mut min: zend_long, mut max: zend_long) -> zend_long {
+pub unsafe fn php_mt_rand_common(mut min: zend_long, mut max: zend_long) -> zend_long {
     let mut s: *mut php_random_status_state_mt19937 =
         php_random_default_status() as *mut php_random_status_state_mt19937;
     if (*s).mode as ::core::ffi::c_uint

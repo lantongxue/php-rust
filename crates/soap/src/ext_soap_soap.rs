@@ -1726,7 +1726,7 @@ static mut soap_sdl_object_handlers: zend_object_handlers = _zend_object_handler
 pub static mut soap_lang_en: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
 #[inline]
-extern "C" fn soap_server_object_fetch(
+fn soap_server_object_fetch(
     obj: &mut zend_object,
 ) -> *mut soap_server_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
@@ -9220,7 +9220,7 @@ unsafe fn add_soap_fault_ex_en(
         soap_lang_en,
     );
 }
-pub unsafe extern "C" fn add_soap_fault(
+pub unsafe fn add_soap_fault(
     mut obj: *mut zval,
     mut fault_code: *mut ::core::ffi::c_char,
     mut fault_string: *mut ::core::ffi::c_char,

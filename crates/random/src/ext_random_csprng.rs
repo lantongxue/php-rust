@@ -532,7 +532,7 @@ pub unsafe extern "C" fn php_random_bytes(
     }
     return result;
 }
-pub unsafe extern "C" fn php_random_int(
+pub unsafe fn php_random_int(
     mut min: zend_long,
     mut max: zend_long,
     mut result: *mut zend_long,
@@ -617,7 +617,7 @@ pub unsafe extern "C" fn php_random_int(
     *result = trial.wrapping_rem(umax).wrapping_add(min as zend_ulong) as zend_long;
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_random_csprng_shutdown() {
+pub unsafe fn php_random_csprng_shutdown() {
     let mut fd: ::core::ffi::c_int = zend_atomic_int_exchange(
         &raw mut random_fd,
         -(1 as ::core::ffi::c_int),

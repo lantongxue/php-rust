@@ -473,7 +473,7 @@ pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn TRACE_ALLOC_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
 #[inline]
-extern "C" fn TRACE_ALLOC_ENTER(func_name: *const ::core::ffi::c_char) {}
+fn TRACE_ALLOC_ENTER(func_name: *const ::core::ffi::c_char) {}
 static mysqlnd_emalloc_name: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"_mysqlnd_emalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mysqlnd_pemalloc_name: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"_mysqlnd_pemalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mysqlnd_ecalloc_name: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"_mysqlnd_ecalloc\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

@@ -353,7 +353,7 @@ pub unsafe extern "C" fn php_set_inet6_addr(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_set_inet_addr(
+pub unsafe fn php_set_inet_addr(
     mut sin: *mut sockaddr_in,
     mut string: *mut zend_string,
     mut php_sock: *mut php_socket,
@@ -410,7 +410,7 @@ pub unsafe extern "C" fn php_set_inet_addr(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_set_inet46_addr(
+pub unsafe fn php_set_inet46_addr(
     mut ss: *mut php_sockaddr_storage,
     mut ss_len: *mut socklen_t,
     mut string: *mut zend_string,

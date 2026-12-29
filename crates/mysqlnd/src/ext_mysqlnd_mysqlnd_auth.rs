@@ -2180,7 +2180,7 @@ unsafe fn php_mysqlnd_crypt(
         *fresh2 = (*fresh0 as ::core::ffi::c_int ^ *fresh1 as ::core::ffi::c_int) as zend_uchar;
     }
 }
-pub unsafe extern "C" fn php_mysqlnd_scramble(
+pub unsafe fn php_mysqlnd_scramble(
     buffer: *mut zend_uchar,
     scramble: *const zend_uchar,
     password: *const zend_uchar,

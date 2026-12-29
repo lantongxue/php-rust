@@ -638,7 +638,7 @@ pub static mut spl_ce_SplQueue: *mut zend_class_entry =
 pub static mut spl_ce_SplStack: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
-extern "C" fn spl_dllist_from_obj(obj: &mut zend_object) -> *mut spl_dllist_object {
+fn spl_dllist_from_obj(obj: &mut zend_object) -> *mut spl_dllist_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(72 as ::core::ffi::c_ulong as isize))
         as *mut spl_dllist_object;
 }
@@ -2648,7 +2648,7 @@ unsafe extern "C" fn spl_dllist_get_iterator(
     }
     return &raw mut (*iterator).intern;
 }
-pub unsafe extern "C" fn zm_startup_spl_dllist(
+pub unsafe fn zm_startup_spl_dllist(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

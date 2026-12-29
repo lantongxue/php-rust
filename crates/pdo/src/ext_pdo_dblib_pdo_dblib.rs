@@ -786,7 +786,7 @@ pub unsafe extern "C" fn pdo_dblib_msg_handler(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn pdo_dblib_err_dtor(mut err: *mut pdo_dblib_err) {
+pub unsafe fn pdo_dblib_err_dtor(mut err: *mut pdo_dblib_err) {
     if php_zend_type_core::ptr_is_absent(err.is_null()) {
         return;
     }

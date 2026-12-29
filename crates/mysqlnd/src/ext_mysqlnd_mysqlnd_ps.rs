@@ -1254,7 +1254,7 @@ pub static mut mysqlnd_not_bound_as_blob: *const ::core::ffi::c_char =
         as *const ::core::ffi::c_char;
 pub static mut mysqlnd_stmt_not_prepared: *const ::core::ffi::c_char =
     b"Statement not prepared\0" as *const u8 as *const ::core::ffi::c_char;
-unsafe extern "C" fn mysqlnd_stmt_send_cursor_fetch_command(
+unsafe fn mysqlnd_stmt_send_cursor_fetch_command(
     mut stmt: *const MYSQLND_STMT_DATA,
     mut max_rows: ::core::ffi::c_uint,
 ) -> enum_func_status {

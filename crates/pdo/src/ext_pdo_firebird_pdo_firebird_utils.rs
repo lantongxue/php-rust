@@ -54,14 +54,14 @@ unsafe fn fb_util_method<T>(util: *mut c_void, index: usize) -> T {
 
 /// Returns the client version. 0 bytes are minor version, 1 bytes are
 /// major version. (Comment carried from pdo_firebird_utils.cpp.)
-pub unsafe extern "C" fn fb_get_client_version() -> c_uint {
+pub unsafe fn fb_get_client_version() -> c_uint {
     let util = fb_util_interface();
     let get_client_version: unsafe extern "C" fn(*mut c_void) -> c_uint =
         fb_util_method(util, 12);
     get_client_version(util)
 }
 
-pub unsafe extern "C" fn fb_encode_time(
+pub unsafe fn fb_encode_time(
     hours: c_uint,
     minutes: c_uint,
     seconds: c_uint,
@@ -73,7 +73,7 @@ pub unsafe extern "C" fn fb_encode_time(
     encode_time(util, hours, minutes, seconds, fractions)
 }
 
-pub unsafe extern "C" fn fb_encode_date(year: c_uint, month: c_uint, day: c_uint) -> ISC_DATE {
+pub unsafe fn fb_encode_date(year: c_uint, month: c_uint, day: c_uint) -> ISC_DATE {
     let util = fb_util_interface();
     let encode_date: unsafe extern "C" fn(*mut c_void, c_uint, c_uint, c_uint) -> ISC_DATE =
         fb_util_method(util, 9);

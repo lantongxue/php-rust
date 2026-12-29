@@ -1753,7 +1753,7 @@ pub static mut reflection_constant_ptr: *mut zend_class_entry =
 pub static mut reflection_property_hook_type_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
-unsafe extern "C" fn reflection_object_from_obj(
+unsafe fn reflection_object_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut reflection_object {
     return (obj as *mut ::core::ffi::c_char).offset(-(40 as ::core::ffi::c_ulong as isize))
@@ -4255,7 +4255,7 @@ unsafe fn _function_check_flag(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zend_reflection_class_factory(
+pub unsafe fn zend_reflection_class_factory(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
 ) {
@@ -4435,7 +4435,7 @@ unsafe fn reflection_parameter_factory(
         }
     };
 }
-extern "C" fn get_type_kind(mut type_0: zend_type) -> reflection_type_kind {
+fn get_type_kind(mut type_0: zend_type) -> reflection_type_kind {
     let mut type_mask_without_null: uint32_t = type_0.type_mask
         & _ZEND_TYPE_MAY_BE_MASK as uint32_t
         & !(_ZEND_TYPE_NULLABLE_BIT as uint32_t);
@@ -12661,7 +12661,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceArgs(
         );
     }
 }
-pub unsafe extern "C" fn reflection_class_new_lazy(
+pub unsafe fn reflection_class_new_lazy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut strategy: ::core::ffi::c_int,

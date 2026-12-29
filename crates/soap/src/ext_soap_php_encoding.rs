@@ -9992,7 +9992,7 @@ unsafe fn xmlSearchNsPrefixByHref(
     }
     return ::core::ptr::null_mut::<xmlNs>();
 }
-pub unsafe extern "C" fn encode_add_ns(
+pub unsafe fn encode_add_ns(
     mut node: xmlNodePtr,
     mut ns: *const ::core::ffi::c_char,
 ) -> xmlNsPtr {
@@ -10104,7 +10104,7 @@ unsafe fn set_xsi_type(
         type_0,
     );
 }
-pub unsafe extern "C" fn encode_reset_ns() {
+pub unsafe fn encode_reset_ns() {
     soap_globals.cur_uniq_ns = 0 as ::core::ffi::c_int;
     soap_globals.cur_uniq_ref = 0 as ::core::ffi::c_int;
     soap_globals.decode_depth = 0 as ::core::ffi::c_uint;
@@ -10190,7 +10190,7 @@ pub unsafe extern "C" fn encode_reset_ns() {
         false,
     );
 }
-pub unsafe extern "C" fn encode_finish() {
+pub unsafe fn encode_finish() {
     soap_globals.cur_uniq_ns = 0 as ::core::ffi::c_int;
     soap_globals.cur_uniq_ref = 0 as ::core::ffi::c_int;
     soap_globals.decode_depth = 0 as ::core::ffi::c_uint;

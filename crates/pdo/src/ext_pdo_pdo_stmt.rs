@@ -4980,7 +4980,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getColumnMeta(
         (*col).precision as zend_long,
     );
 }
-pub unsafe extern "C" fn pdo_stmt_free_default_fetch_mode(mut stmt: *mut pdo_stmt_t) {
+pub unsafe fn pdo_stmt_free_default_fetch_mode(mut stmt: *mut pdo_stmt_t) {
     let mut default_fetch_mode: pdo_fetch_type =
         ((*stmt).default_fetch_type as ::core::ffi::c_uint & !PDO_FETCH_FLAGS) as pdo_fetch_type;
     if default_fetch_mode as ::core::ffi::c_uint
@@ -5864,7 +5864,7 @@ pub static mut pdo_row_object_handlers: zend_object_handlers = _zend_object_hand
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn php_pdo_free_statement(mut stmt: *mut pdo_stmt_t) {
+pub unsafe fn php_pdo_free_statement(mut stmt: *mut pdo_stmt_t) {
     if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
         zend_hash_destroy((*stmt).bound_params);
         if false {
@@ -6602,7 +6602,7 @@ unsafe extern "C" fn pdo_row_new(mut ce: *mut zend_class_entry) -> *mut zend_obj
     object_properties_init(&raw mut (*row).std, ce);
     return &raw mut (*row).std;
 }
-pub unsafe extern "C" fn pdo_stmt_init() {
+pub unsafe fn pdo_stmt_init() {
     pdo_dbstmt_ce = register_class_PDOStatement(zend_ce_aggregate);
     (*pdo_dbstmt_ce).get_iterator = Some(
         pdo_stmt_iter_get

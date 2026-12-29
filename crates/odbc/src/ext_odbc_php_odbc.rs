@@ -2002,7 +2002,7 @@ pub unsafe extern "C" fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn odbc_sql_error(
+pub unsafe fn odbc_sql_error(
     mut conn_resource: *mut odbc_connection,
     mut stmt: SQLHANDLE,
     mut func: *mut ::core::ffi::c_char,
@@ -2080,7 +2080,7 @@ pub unsafe extern "C" fn odbc_sql_error(
         );
     };
 }
-pub unsafe extern "C" fn php_odbc_fetch_attribs(
+pub unsafe fn php_odbc_fetch_attribs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
@@ -2114,7 +2114,7 @@ pub unsafe extern "C" fn php_odbc_fetch_attribs(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn odbc_bindcols(mut result: *mut odbc_result) {
+pub unsafe fn odbc_bindcols(mut result: *mut odbc_result) {
     let mut rc: RETCODE = 0;
     let mut i: ::core::ffi::c_int = 0;
     let mut colnamelen: SQLSMALLINT = 0;
@@ -2350,7 +2350,7 @@ pub unsafe extern "C" fn odbc_bindcols(mut result: *mut odbc_result) {
         i += 1;
     }
 }
-pub unsafe extern "C" fn odbc_transact(
+pub unsafe fn odbc_transact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -2449,7 +2449,7 @@ unsafe fn odbc_colattribute_failed(
         pv_num as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn odbc_column_lengths(
+pub unsafe fn odbc_column_lengths(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -5384,7 +5384,7 @@ pub unsafe extern "C" fn zif_odbc_pconnect(
 ) {
     odbc_do_connect(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn odbc_sqlconnect(
+pub unsafe fn odbc_sqlconnect(
     mut zv: *mut zval,
     mut db: *mut ::core::ffi::c_char,
     mut uid: *mut ::core::ffi::c_char,
@@ -5820,7 +5820,7 @@ pub unsafe extern "C" fn odbc_sqlconnect(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn odbc_do_connect(
+pub unsafe fn odbc_do_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut persistent: ::core::ffi::c_int,

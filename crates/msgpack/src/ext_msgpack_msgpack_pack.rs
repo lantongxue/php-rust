@@ -612,7 +612,7 @@ unsafe fn msgpack_var_add(
     zend_hash_str_add(var_hash, p, len as size_t, &raw mut zv);
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn msgpack_serialize_var_init(
+pub unsafe fn msgpack_serialize_var_init(
     mut var_hash: *mut msgpack_serialize_data_t,
 ) {
     let mut var_hash_ptr: *mut *mut HashTable = var_hash as *mut *mut HashTable;
@@ -700,7 +700,7 @@ pub unsafe extern "C" fn msgpack_serialize_var_init(
     }
     msgpack_globals.serialize.level = msgpack_globals.serialize.level.wrapping_add(1);
 }
-pub unsafe extern "C" fn msgpack_serialize_var_destroy(
+pub unsafe fn msgpack_serialize_var_destroy(
     mut var_hash: *mut msgpack_serialize_data_t,
 ) {
     let mut var_hash_ptr: *mut *mut HashTable = var_hash as *mut *mut HashTable;

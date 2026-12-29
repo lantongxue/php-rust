@@ -1144,7 +1144,7 @@ unsafe fn pcre_handle_exec_error(mut pcre_code: ::core::ffi::c_int) {
     }
     pcre_globals.error_code = preg_code as php_pcre_error_code;
 }
-extern "C" fn php_pcre_get_error_msg(
+fn php_pcre_get_error_msg(
     mut error_code: php_pcre_error_code,
 ) -> *const ::core::ffi::c_char {
     return crate::pcre_core::error_msg(error_code as ::core::ffi::c_uint).as_ptr()
@@ -3797,7 +3797,7 @@ unsafe fn preg_do_repl_func(
     zval_ptr_dtor(&raw mut retval);
     return result_str;
 }
-pub unsafe extern "C" fn php_pcre_replace(
+pub unsafe fn php_pcre_replace(
     mut regex: *mut zend_string,
     mut subject_str: *mut zend_string,
     mut subject: *const ::core::ffi::c_char,
@@ -7099,7 +7099,7 @@ pub unsafe extern "C" fn zif_preg_grep(
     php_pcre_grep_impl(pce, input, return_value, flags);
     (*pce).refcount = (*pce).refcount.wrapping_sub(1);
 }
-pub unsafe extern "C" fn php_pcre_grep_impl(
+pub unsafe fn php_pcre_grep_impl(
     mut pce: *mut pcre_cache_entry,
     mut input: *mut zval,
     mut return_value: *mut zval,

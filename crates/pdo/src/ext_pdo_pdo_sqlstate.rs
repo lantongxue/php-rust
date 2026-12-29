@@ -1325,10 +1325,10 @@ static mut err_initializer: [pdo_sqlstate_info; 266] = unsafe {
         },
     ]
 };
-pub unsafe extern "C" fn pdo_sqlstate_fini_error_table() {
+pub unsafe fn pdo_sqlstate_fini_error_table() {
     zend_hash_destroy(&raw mut err_hash);
 }
-pub unsafe extern "C" fn pdo_sqlstate_init_error_table() {
+pub unsafe fn pdo_sqlstate_init_error_table() {
     let mut i: size_t = 0;
     let mut info: *const pdo_sqlstate_info = ::core::ptr::null::<pdo_sqlstate_info>();
     _zend_hash_init(
@@ -1354,7 +1354,7 @@ pub unsafe extern "C" fn pdo_sqlstate_init_error_table() {
         i = i.wrapping_add(1);
     }
 }
-pub unsafe extern "C" fn pdo_sqlstate_state_to_description(
+pub unsafe fn pdo_sqlstate_state_to_description(
     mut state: *mut ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
     let mut info: *const pdo_sqlstate_info = ::core::ptr::null::<pdo_sqlstate_info>();

@@ -565,7 +565,7 @@ unsafe fn master_to_zval_with_doc_cleanup(
         );
     }
 }
-pub unsafe extern "C" fn parse_packet_soap(
+pub unsafe fn parse_packet_soap(
     mut this_ptr: *mut zval,
     mut buffer: *mut ::core::ffi::c_char,
     mut buffer_size: ::core::ffi::c_int,

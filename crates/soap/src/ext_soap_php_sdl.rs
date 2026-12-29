@@ -14462,7 +14462,7 @@ unsafe extern "C" fn delete_psdl(mut zv: *mut zval) {
     delete_psdl_int((*zv).value.ptr as *mut sdl_cache_bucket);
     free((*zv).value.ptr);
 }
-pub unsafe extern "C" fn get_sdl(
+pub unsafe fn get_sdl(
     mut this_ptr: *mut zval,
     mut uri: *mut ::core::ffi::c_char,
     mut cache_wsdl: zend_long,
@@ -15356,7 +15356,7 @@ pub unsafe extern "C" fn get_sdl(
     }
     return sdl;
 }
-pub unsafe extern "C" fn delete_sdl_impl(mut handle: *mut ::core::ffi::c_void) {
+pub unsafe fn delete_sdl_impl(mut handle: *mut ::core::ffi::c_void) {
     let mut tmp: sdlPtr = handle as sdlPtr;
     zend_hash_destroy(&raw mut (*tmp).functions);
     if php_zend_type_core::ptr_is_present((*tmp).source.is_null()) {
@@ -15391,7 +15391,7 @@ pub unsafe extern "C" fn delete_sdl_impl(mut handle: *mut ::core::ffi::c_void) {
     }
     _efree(tmp as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn delete_sdl(mut handle: *mut sdl) {
+pub unsafe fn delete_sdl(mut handle: *mut sdl) {
     if !(*handle).is_persistent {
         delete_sdl_impl(handle as *mut ::core::ffi::c_void);
     }

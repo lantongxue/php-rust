@@ -985,7 +985,7 @@ pub static mut spl_ce_SplFileObject: *mut zend_class_entry =
 pub static mut spl_ce_SplTempFileObject: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
-extern "C" fn spl_filesystem_from_obj(
+fn spl_filesystem_from_obj(
     obj: &mut zend_object,
 ) -> *mut spl_filesystem_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(4224 as ::core::ffi::c_ulong as isize))
@@ -6251,7 +6251,7 @@ pub unsafe extern "C" fn zim_SplFileObject___toString(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-pub unsafe extern "C" fn zm_startup_spl_directory(
+pub unsafe fn zm_startup_spl_directory(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

@@ -6,7 +6,7 @@ extern "C" {
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
 }
 pub type size_t = usize;
-pub unsafe extern "C" fn php_odbc_connstr_is_quoted(
+pub unsafe fn php_odbc_connstr_is_quoted(
     mut str: *const ::core::ffi::c_char,
 ) -> bool {
     if *str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != '{' as i32
@@ -29,18 +29,18 @@ pub unsafe extern "C" fn php_odbc_connstr_is_quoted(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn php_odbc_connstr_should_quote(
+pub unsafe fn php_odbc_connstr_should_quote(
     mut str: *const ::core::ffi::c_char,
 ) -> bool {
     return !strpbrk(str, b"[]{}(),;?*=!@ \0" as *const u8 as *const ::core::ffi::c_char)
         .is_null();
 }
-pub unsafe extern "C" fn php_odbc_connstr_estimate_quote_length(
+pub unsafe fn php_odbc_connstr_estimate_quote_length(
     mut in_str: *const ::core::ffi::c_char,
 ) -> size_t {
     return strlen(in_str).wrapping_mul(2 as size_t).wrapping_add(3 as size_t);
 }
-pub unsafe extern "C" fn php_odbc_connstr_quote(
+pub unsafe fn php_odbc_connstr_quote(
     mut out_str: *mut ::core::ffi::c_char,
     mut in_str: *const ::core::ffi::c_char,
     mut out_str_size: size_t,

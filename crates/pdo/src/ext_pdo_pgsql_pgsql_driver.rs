@@ -1668,7 +1668,7 @@ pub static pdo_pgsql_lob_stream_ops: php_zend_helpers::SyncStatic<php_stream_ops
         set_option: None,
     }
 });
-pub unsafe extern "C" fn pdo_pgsql_create_lob_stream(
+pub unsafe fn pdo_pgsql_create_lob_stream(
     mut dbh: *mut zend_object,
     mut lfd: ::core::ffi::c_int,
     mut oid: Oid,
@@ -2131,7 +2131,7 @@ unsafe extern "C" fn pdo_pgsql_last_insert_id(
     }
     return id;
 }
-pub unsafe extern "C" fn pdo_libpq_version(
+pub unsafe fn pdo_libpq_version(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) {
@@ -2459,7 +2459,7 @@ unsafe fn _pdo_pgsql_send_copy_data(
     zend_string_release_ex(query as *mut zend_string, false_0 != 0);
     return true_0 != 0;
 }
-pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
+pub unsafe fn pgsqlCopyFromArray_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2979,7 +2979,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyFromArray(
 ) {
     pgsqlCopyFromArray_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
+pub unsafe fn pgsqlCopyFromFile_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3266,7 +3266,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyFromFile(
 ) {
     pgsqlCopyFromFile_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pgsqlCopyToFile_internal(
+pub unsafe fn pgsqlCopyToFile_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3527,7 +3527,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyToFile(
 ) {
     pgsqlCopyToFile_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pgsqlCopyToArray_internal(
+pub unsafe fn pgsqlCopyToArray_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3733,7 +3733,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyToArray(
 ) {
     pgsqlCopyToArray_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pgsqlLOBCreate_internal(
+pub unsafe fn pgsqlLOBCreate_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3811,7 +3811,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlLOBCreate(
 ) {
     pgsqlLOBCreate_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pgsqlLOBOpen_internal(
+pub unsafe fn pgsqlLOBOpen_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3915,7 +3915,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlLOBOpen(
 ) {
     pgsqlLOBOpen_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pgsqlLOBUnlink_internal(
+pub unsafe fn pgsqlLOBUnlink_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3997,7 +3997,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlLOBUnlink(
 ) {
     pgsqlLOBUnlink_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pgsqlGetNotify_internal(
+pub unsafe fn pgsqlGetNotify_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4173,7 +4173,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlGetNotify(
 ) {
     pgsqlGetNotify_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pgsqlGetPid_internal(
+pub unsafe fn pgsqlGetPid_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4206,7 +4206,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlGetPid(
 ) {
     pgsqlGetPid_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlSetNoticeCallback(
+pub unsafe fn zim_PDO_PGSql_Ext_pgsqlSetNoticeCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

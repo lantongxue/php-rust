@@ -522,7 +522,7 @@ unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
     (*state).count = 0 as uint32_t;
 }
 #[inline]
-pub unsafe extern "C" fn php_random_mt19937_seed32(
+pub unsafe fn php_random_mt19937_seed32(
     mut state: *mut php_random_status_state_mt19937,
     mut seed: uint32_t,
 ) {
@@ -682,7 +682,7 @@ pub static php_random_algo_mt19937: php_random_algo = {
         ),
     }
 };
-pub unsafe extern "C" fn php_random_mt19937_seed_default(
+pub unsafe fn php_random_mt19937_seed_default(
     mut state: *mut php_random_status_state_mt19937,
 ) {
     let mut seed: uint32_t = 0 as uint32_t;

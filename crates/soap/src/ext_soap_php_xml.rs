@@ -562,7 +562,7 @@ pub unsafe extern "C" fn soap_xmlParseFile(
     }
     return ret;
 }
-pub unsafe extern "C" fn soap_xmlParseMemory(
+pub unsafe fn soap_xmlParseMemory(
     mut buf: *const ::core::ffi::c_void,
     mut buf_size: size_t,
 ) -> xmlDocPtr {
@@ -577,7 +577,7 @@ pub unsafe extern "C" fn soap_xmlParseMemory(
     }
     return ret;
 }
-pub unsafe extern "C" fn node_find_ns(mut node: xmlNodePtr) -> xmlNsPtr {
+pub unsafe fn node_find_ns(mut node: xmlNodePtr) -> xmlNsPtr {
     if php_zend_type_core::ptr_is_present((*node).ns.is_null()) {
         return (*node).ns as xmlNsPtr
     } else {
@@ -588,7 +588,7 @@ pub unsafe extern "C" fn node_find_ns(mut node: xmlNodePtr) -> xmlNsPtr {
         )
     };
 }
-pub unsafe extern "C" fn attr_is_equal_ex(
+pub unsafe fn attr_is_equal_ex(
     mut node: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
     mut ns: *const ::core::ffi::c_char,
@@ -641,7 +641,7 @@ pub unsafe extern "C" fn node_is_equal_ex(
     }
     return FALSE;
 }
-pub unsafe extern "C" fn node_is_equal_ex_one_of(
+pub unsafe fn node_is_equal_ex_one_of(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
     mut namespaces: *const *const ::core::ffi::c_char,
@@ -668,7 +668,7 @@ pub unsafe extern "C" fn node_is_equal_ex_one_of(
     }
     return FALSE;
 }
-pub unsafe extern "C" fn get_attribute_any_ns(
+pub unsafe fn get_attribute_any_ns(
     mut node: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
 ) -> xmlAttrPtr {
@@ -711,7 +711,7 @@ pub unsafe extern "C" fn get_node_ex(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-pub unsafe extern "C" fn get_node_with_attribute_ex(
+pub unsafe fn get_node_with_attribute_ex(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
     mut name_ns: *const ::core::ffi::c_char,
@@ -743,7 +743,7 @@ pub unsafe extern "C" fn get_node_with_attribute_ex(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-pub unsafe extern "C" fn get_node_with_attribute_recursive_ex(
+pub unsafe fn get_node_with_attribute_recursive_ex(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
     mut name_ns: *const ::core::ffi::c_char,

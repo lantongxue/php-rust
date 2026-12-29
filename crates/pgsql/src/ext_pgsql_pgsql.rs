@@ -17279,7 +17279,7 @@ pub unsafe extern "C" fn zif_pg_flush(
         }
     };
 }
-pub unsafe extern "C" fn php_pgsql_meta_data(
+pub unsafe fn php_pgsql_meta_data(
     mut pg_link: *mut PGconn,
     mut table_name: *const zend_string,
     mut meta: *mut zval,
@@ -18149,7 +18149,7 @@ unsafe fn php_pgsql_add_quotes(
         strlen(b"'\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zend_string;
 }
-pub unsafe extern "C" fn php_pgsql_convert(
+pub unsafe fn php_pgsql_convert(
     mut pg_link: *mut PGconn,
     mut table_name: *const zend_string,
     mut values: *const zval,
@@ -20361,7 +20361,7 @@ unsafe fn build_tablename(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_pgsql_insert(
+pub unsafe fn php_pgsql_insert(
     mut pg_link: *mut PGconn,
     mut table: *const zend_string,
     mut var_array: *mut zval,
@@ -21237,7 +21237,7 @@ unsafe fn build_assignment_string(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_pgsql_update(
+pub unsafe fn php_pgsql_update(
     mut pg_link: *mut PGconn,
     mut table: *const zend_string,
     mut var_array: *mut zval,
@@ -21669,7 +21669,7 @@ pub unsafe extern "C" fn zif_pg_update(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn php_pgsql_delete(
+pub unsafe fn php_pgsql_delete(
     mut pg_link: *mut PGconn,
     mut table: *const zend_string,
     mut ids_array: *mut zval,
@@ -22017,7 +22017,7 @@ pub unsafe extern "C" fn zif_pg_delete(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn php_pgsql_result2array(
+pub unsafe fn php_pgsql_result2array(
     mut pg_result: *mut PGresult,
     mut ret_array: *mut zval,
     mut result_type: ::core::ffi::c_long,
@@ -22087,7 +22087,7 @@ pub unsafe extern "C" fn php_pgsql_result2array(
         pg_row += 1;
     }
 }
-pub unsafe extern "C" fn php_pgsql_select(
+pub unsafe fn php_pgsql_select(
     mut pg_link: *mut PGconn,
     mut table: *const zend_string,
     mut ids_array: *mut zval,

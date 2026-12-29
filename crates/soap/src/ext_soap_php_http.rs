@@ -805,7 +805,7 @@ pub(crate) extern "C" fn soap_url_object_fetch(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_url_object;
 }
-pub unsafe extern "C" fn proxy_authentication(
+pub unsafe fn proxy_authentication(
     mut this_ptr: *mut zval,
     mut soap_headers: *mut smart_str,
 ) -> ::core::ffi::c_int {
@@ -850,7 +850,7 @@ pub unsafe extern "C" fn proxy_authentication(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn basic_authentication(
+pub unsafe fn basic_authentication(
     mut this_ptr: *mut zval,
     mut soap_headers: *mut smart_str,
 ) -> ::core::ffi::c_int {
@@ -1046,7 +1046,7 @@ unsafe fn http_context_add_header(
         };
     }
 }
-pub unsafe extern "C" fn http_context_headers(
+pub unsafe fn http_context_headers(
     mut context: *mut php_stream_context,
     mut has_authorization: bool,
     mut has_proxy_authorization: bool,
@@ -1388,7 +1388,7 @@ unsafe fn in_domain(
         )
     };
 }
-pub unsafe extern "C" fn make_http_soap_request(
+pub unsafe fn make_http_soap_request(
     mut this_ptr: *mut zval,
     mut buf: *mut zend_string,
     mut location: *mut zend_string,

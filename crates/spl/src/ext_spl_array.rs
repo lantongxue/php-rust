@@ -927,7 +927,7 @@ static mut spl_handler_ArrayObject: zend_object_handlers = _zend_object_handlers
 pub static mut spl_ce_ArrayObject: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
-extern "C" fn spl_array_from_obj(obj: &mut zend_object) -> *mut spl_array_object {
+fn spl_array_from_obj(obj: &mut zend_object) -> *mut spl_array_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(88 as ::core::ffi::c_ulong as isize))
         as *mut spl_array_object;
 }
@@ -1937,7 +1937,7 @@ pub unsafe extern "C" fn zim_ArrayObject_offsetSet(
         value,
     );
 }
-pub unsafe extern "C" fn spl_array_iterator_append(
+pub unsafe fn spl_array_iterator_append(
     mut object: *mut zval,
     mut append_value: *mut zval,
 ) {
@@ -4065,7 +4065,7 @@ pub unsafe extern "C" fn zim_ArrayIterator_current(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe extern "C" fn spl_array_iterator_key(
+pub unsafe fn spl_array_iterator_key(
     mut object: *mut zval,
     mut return_value: *mut zval,
 ) {
@@ -4271,7 +4271,7 @@ pub unsafe extern "C" fn zim_RecursiveArrayIterator_getChildren(
         &raw mut flags,
     );
 }
-pub unsafe extern "C" fn zm_startup_spl_array(
+pub unsafe fn zm_startup_spl_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

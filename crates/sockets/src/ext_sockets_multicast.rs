@@ -326,7 +326,7 @@ pub const IP_MULTICAST_LOOP: ::core::ffi::c_int = 34;
 pub const IPV6_MULTICAST_IF: ::core::ffi::c_int = 17;
 pub const IPV6_MULTICAST_HOPS: ::core::ffi::c_int = 18;
 pub const IPV6_MULTICAST_LOOP: ::core::ffi::c_int = 19;
-pub unsafe extern "C" fn php_string_to_if_index(
+pub unsafe fn php_string_to_if_index(
     mut val: *const ::core::ffi::c_char,
     mut out: *mut ::core::ffi::c_uint,
 ) -> zend_result {
@@ -425,7 +425,7 @@ unsafe fn php_get_address_from_array(
     zend_tmp_string_release(tmp_str);
     return SUCCESS;
 }
-extern "C" fn php_mcast_option_name(
+fn php_mcast_option_name(
     mut optname: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     match optname {
@@ -678,7 +678,7 @@ unsafe fn php_do_mcast_opt(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_do_setsockopt_ip_mcast(
+pub unsafe fn php_do_setsockopt_ip_mcast(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
@@ -777,7 +777,7 @@ pub unsafe extern "C" fn php_do_setsockopt_ip_mcast(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_do_setsockopt_ipv6_mcast(
+pub unsafe fn php_do_setsockopt_ipv6_mcast(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
@@ -1054,7 +1054,7 @@ unsafe fn _php_mcast_source_op(
         ::core::mem::size_of::<group_source_req>() as socklen_t,
     );
 }
-extern "C" fn _php_source_op_to_rfc3678_op(
+fn _php_source_op_to_rfc3678_op(
     mut sop: source_op,
 ) -> ::core::ffi::c_int {
     match sop as ::core::ffi::c_uint {
@@ -1066,7 +1066,7 @@ extern "C" fn _php_source_op_to_rfc3678_op(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_if_index_to_addr4(
+pub unsafe fn php_if_index_to_addr4(
     mut if_index: ::core::ffi::c_uint,
     mut php_sock: *mut php_socket,
     mut out_addr: *mut in_addr,
@@ -1127,7 +1127,7 @@ pub unsafe extern "C" fn php_if_index_to_addr4(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_add4_to_if_index(
+pub unsafe fn php_add4_to_if_index(
     mut addr: *mut in_addr,
     mut php_sock: *mut php_socket,
     mut if_index: *mut ::core::ffi::c_uint,

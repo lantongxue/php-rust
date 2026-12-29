@@ -1178,7 +1178,7 @@ pub static mysqlnd_stats_values_names: php_zend_helpers::SyncStatic<[MYSQLND_STR
                 .wrapping_sub(1 as size_t),
         },
     ]);
-pub unsafe extern "C" fn mysqlnd_fill_stats_hash(
+pub unsafe fn mysqlnd_fill_stats_hash(
     stats: *const MYSQLND_STATS,
     mut names: *const MYSQLND_STRING,
     mut return_value: *mut zval,

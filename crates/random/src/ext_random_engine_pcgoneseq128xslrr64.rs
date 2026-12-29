@@ -306,11 +306,11 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::php_random_bytes_throw;
 
 #[inline]
-extern "C" fn php_random_uint128_hi(mut num: php_random_uint128_t) -> uint64_t {
+fn php_random_uint128_hi(mut num: php_random_uint128_t) -> uint64_t {
     return (num >> 64 as ::core::ffi::c_int) as uint64_t;
 }
 #[inline]
-extern "C" fn php_random_uint128_lo(mut num: php_random_uint128_t) -> uint64_t {
+fn php_random_uint128_lo(mut num: php_random_uint128_t) -> uint64_t {
     return num as uint64_t;
 }
 #[inline]
@@ -324,21 +324,21 @@ extern "C" fn php_random_uint128_constant(
     return r;
 }
 #[inline]
-extern "C" fn php_random_uint128_add(
+fn php_random_uint128_add(
     mut num1: php_random_uint128_t,
     mut num2: php_random_uint128_t,
 ) -> php_random_uint128_t {
     return num1.wrapping_add(num2);
 }
 #[inline]
-extern "C" fn php_random_uint128_multiply(
+fn php_random_uint128_multiply(
     mut num1: php_random_uint128_t,
     mut num2: php_random_uint128_t,
 ) -> php_random_uint128_t {
     return num1.wrapping_mul(num2);
 }
 #[inline]
-extern "C" fn php_random_pcgoneseq128xslrr64_rotr64(
+fn php_random_pcgoneseq128xslrr64_rotr64(
     mut num: php_random_uint128_t,
 ) -> uint64_t {
     let v: uint64_t = (num >> 64 as ::core::ffi::c_uint) as uint64_t ^ num as uint64_t;
@@ -366,7 +366,7 @@ fn step(s: &mut php_random_status_state_pcgoneseq128xslrr64) {
 #[inline]
 // Round 489: non-static in C (ext/random/php_random.h); ext/session
 // calls it, so export it like the other cross-TU symbols.
-pub unsafe extern "C" fn php_random_pcgoneseq128xslrr64_seed128(
+pub unsafe fn php_random_pcgoneseq128xslrr64_seed128(
     mut s: *mut php_random_status_state_pcgoneseq128xslrr64,
     mut seed: php_random_uint128_t,
 ) {
@@ -494,7 +494,7 @@ pub static php_random_algo_pcgoneseq128xslrr64: php_random_algo = {
         ),
     }
 };
-pub unsafe extern "C" fn php_random_pcgoneseq128xslrr64_advance(
+pub unsafe fn php_random_pcgoneseq128xslrr64_advance(
     mut state: *mut php_random_status_state_pcgoneseq128xslrr64,
     mut advance: uint64_t,
 ) {

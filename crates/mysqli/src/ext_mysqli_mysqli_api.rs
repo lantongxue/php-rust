@@ -2586,7 +2586,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_execute(
         );
     }
 }
-pub unsafe extern "C" fn close_stmt_and_copy_errors(
+pub unsafe fn close_stmt_and_copy_errors(
     mut stmt: *mut MY_STMT,
     mut mysql: *mut MY_MYSQL,
 ) {
@@ -2921,7 +2921,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
     *fresh5 = mysqli_resource as *mut ::core::ffi::c_void;
     close_stmt_and_copy_errors(stmt, mysql);
 }
-pub unsafe extern "C" fn mysqli_stmt_fetch_mysqlnd(
+pub unsafe fn mysqli_stmt_fetch_mysqlnd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4014,7 +4014,7 @@ pub unsafe extern "C" fn zif_mysqli_info(
         return;
     }
 }
-pub unsafe extern "C" fn php_mysqli_init(
+pub unsafe fn php_mysqli_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_method: bool,
@@ -4664,7 +4664,7 @@ pub unsafe extern "C" fn zif_mysqli_num_rows(
         return;
     };
 }
-extern "C" fn mysqli_options_get_option_zval_type(
+fn mysqli_options_get_option_zval_type(
     mut option: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return crate::mysqli_core::options_get_option_zval_type(option);

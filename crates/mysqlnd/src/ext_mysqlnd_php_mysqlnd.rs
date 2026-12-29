@@ -1062,7 +1062,7 @@ pub const ZEND_HASH_APPLY_KEEP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MYSQLND_NET_CMD_BUFFER_MIN_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-pub unsafe extern "C" fn mysqlnd_minfo_print_hash(mut values: *mut zval) {
+pub unsafe fn mysqlnd_minfo_print_hash(mut values: *mut zval) {
     let mut values_entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut __ht: *const HashTable = (*values).value.arr;

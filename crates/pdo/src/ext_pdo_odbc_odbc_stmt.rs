@@ -1031,13 +1031,13 @@ pub const SQL_PARAM_INPUT_OUTPUT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const SQL_PARAM_OUTPUT: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const LONG_COLUMN_BUFFER_SIZE: SQLINTEGER = (ZEND_MM_PAGE_SIZE as size_t)
     .wrapping_sub(ZSTR_MAX_OVERHEAD) as SQLINTEGER;
-extern "C" fn pdo_odbc_sqltype_is_unicode(
+fn pdo_odbc_sqltype_is_unicode(
     mut S: *mut pdo_odbc_stmt,
     mut sqltype: SQLSMALLINT,
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn pdo_odbc_utf82ucs2(
+fn pdo_odbc_utf82ucs2(
     mut stmt: *mut pdo_stmt_t,
     mut is_unicode: ::core::ffi::c_int,
     mut buf: *const ::core::ffi::c_char,
@@ -1046,7 +1046,7 @@ extern "C" fn pdo_odbc_utf82ucs2(
 ) -> ::core::ffi::c_int {
     return PDO_ODBC_CONV_NOT_REQUIRED as ::core::ffi::c_int;
 }
-extern "C" fn pdo_odbc_ucs22utf8(
+fn pdo_odbc_ucs22utf8(
     mut is_unicode: ::core::ffi::c_int,
     mut result: *mut zval,
 ) -> ::core::ffi::c_int {

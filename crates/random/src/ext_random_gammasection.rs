@@ -211,7 +211,7 @@ unsafe fn ceilint(
 ) -> uint64_t {
     return crate::random_core::ceilint(a, b, g);
 }
-pub unsafe extern "C" fn php_random_gammasection_closed_open(
+pub unsafe fn php_random_gammasection_closed_open(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
@@ -243,7 +243,7 @@ pub unsafe extern "C" fn php_random_gammasection_closed_open(
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
 }
-pub unsafe extern "C" fn php_random_gammasection_closed_closed(
+pub unsafe fn php_random_gammasection_closed_closed(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
@@ -272,7 +272,7 @@ pub unsafe extern "C" fn php_random_gammasection_closed_closed(
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
 }
-pub unsafe extern "C" fn php_random_gammasection_open_closed(
+pub unsafe fn php_random_gammasection_open_closed(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
@@ -301,7 +301,7 @@ pub unsafe extern "C" fn php_random_gammasection_open_closed(
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
 }
-pub unsafe extern "C" fn php_random_gammasection_open_open(
+pub unsafe fn php_random_gammasection_open_open(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,

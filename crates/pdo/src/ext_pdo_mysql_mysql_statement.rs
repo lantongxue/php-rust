@@ -1340,7 +1340,7 @@ pub const BLOB_FLAG: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
 extern "C" fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
 #[inline]
-extern "C" fn PDO_DBG_ERR(mut msg: *mut ::core::ffi::c_char) {}
+fn PDO_DBG_ERR(mut msg: *mut ::core::ffi::c_char) {}
 #[inline]
 unsafe extern "C" fn PDO_DBG_INF_FMT(mut format: *mut ::core::ffi::c_char, mut args: ...) {}
 #[inline]
@@ -1999,7 +1999,7 @@ unsafe extern "C" fn pdo_mysql_stmt_get_col(
     }
     return 1 as ::core::ffi::c_int;
 }
-extern "C" fn type_to_name_native(
+fn type_to_name_native(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     match type_0 {

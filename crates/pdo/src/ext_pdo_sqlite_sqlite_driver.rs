@@ -1778,7 +1778,7 @@ unsafe extern "C" fn php_sqlite3_func_callback(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
+pub unsafe fn pdo_sqlite_create_function_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2023,7 +2023,7 @@ pub unsafe extern "C" fn zim_PDO_SQLite_Ext_sqliteCreateFunction(
 ) {
     pdo_sqlite_create_function_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
+pub unsafe fn pdo_sqlite_create_aggregate_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2283,7 +2283,7 @@ pub unsafe extern "C" fn zim_PDO_SQLite_Ext_sqliteCreateAggregate(
 ) {
     pdo_sqlite_create_aggregate_internal(execute_data, return_value);
 }
-pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
+pub unsafe fn pdo_sqlite_create_collation_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut callback: Option<pdo_sqlite_create_collation_callback>,

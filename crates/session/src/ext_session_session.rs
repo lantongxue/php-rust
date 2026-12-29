@@ -1544,7 +1544,7 @@ unsafe fn php_rshutdown_session_globals() {
     php_session_cleanup_filename();
     ps_globals.session_status = php_session_none;
 }
-pub unsafe extern "C" fn php_session_destroy() -> zend_result {
+pub unsafe fn php_session_destroy() -> zend_result {
     let mut retval: zend_result = SUCCESS;
     if ps_globals.session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1579,7 +1579,7 @@ pub unsafe extern "C" fn php_session_destroy() -> zend_result {
     php_rinit_session_globals();
     return retval;
 }
-pub unsafe extern "C" fn php_add_session_var(mut name: *mut zend_string) {
+pub unsafe fn php_add_session_var(mut name: *mut zend_string) {
     if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
         && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
@@ -1616,7 +1616,7 @@ pub unsafe extern "C" fn php_add_session_var(mut name: *mut zend_string) {
         }
     }
 }
-pub unsafe extern "C" fn php_set_session_var(
+pub unsafe fn php_set_session_var(
     mut name: *mut zend_string,
     mut state_val: *mut zval,
     mut var_hash: *mut php_unserialize_data_t,
@@ -1650,7 +1650,7 @@ pub unsafe extern "C" fn php_set_session_var(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-pub unsafe extern "C" fn php_get_session_var(mut name: *mut zend_string) -> *mut zval {
+pub unsafe fn php_get_session_var(mut name: *mut zend_string) -> *mut zval {
     if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
         && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
@@ -1663,7 +1663,7 @@ pub unsafe extern "C" fn php_get_session_var(mut name: *mut zend_string) -> *mut
     }
     return ::core::ptr::null_mut::<zval>();
 }
-pub unsafe extern "C" fn php_get_session_var_str(
+pub unsafe fn php_get_session_var_str(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zval {
@@ -1909,7 +1909,7 @@ unsafe fn bin_to_readable(
     }
     *out = '\0' as i32 as ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn php_session_create_id(
+pub unsafe fn php_session_create_id(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
     let mut rbuf: [::core::ffi::c_uchar; 256] = [0; 256];
@@ -1960,12 +1960,12 @@ unsafe fn php_session_valid_key_len(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_session_valid_key_ex(
+pub unsafe fn php_session_valid_key_ex(
     mut key: *const zend_string,
 ) -> zend_result {
     return php_session_valid_key_len(&raw const (*key).val as *const ::core::ffi::c_char, (*key).len);
 }
-pub unsafe extern "C" fn php_session_valid_key(
+pub unsafe fn php_session_valid_key(
     mut key: *const ::core::ffi::c_char,
 ) -> zend_result {
     return php_session_valid_key_len(key, strlen(key));
@@ -4009,7 +4009,7 @@ static mut ps_serializers: [ps_serializer; 33] = {
         },
     ]
 };
-pub unsafe extern "C" fn php_session_register_serializer(
+pub unsafe fn php_session_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut encode: php_zend_layout::OptExternFn0<*mut zend_string>,
     mut decode: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, zend_result>,
@@ -4071,7 +4071,7 @@ static mut ps_modules: [*const ps_module; 33] = {
         ::core::ptr::null::<ps_module>(),
     ]
 };
-pub unsafe extern "C" fn php_session_register_module(
+pub unsafe fn php_session_register_module(
     mut ptr: *const ps_module,
 ) -> zend_result {
     let mut ret: zend_result = FAILURE;
@@ -4087,7 +4087,7 @@ pub unsafe extern "C" fn php_session_register_module(
     }
     return ret;
 }
-pub extern "C" fn php_session_validate_sid(
+pub fn php_session_validate_sid(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -4514,7 +4514,7 @@ unsafe fn php_session_send_cookie() -> zend_result {
     smart_str_free(&raw mut ncookie);
     return result;
 }
-pub unsafe extern "C" fn _php_find_ps_module(
+pub unsafe fn _php_find_ps_module(
     mut name: *const ::core::ffi::c_char,
 ) -> *const ps_module {
     let mut found_module: *const ps_module = ::core::ptr::null::<ps_module>();
@@ -4537,7 +4537,7 @@ pub unsafe extern "C" fn _php_find_ps_module(
     }
     return found_module;
 }
-pub unsafe extern "C" fn _php_find_ps_serializer(
+pub unsafe fn _php_find_ps_serializer(
     mut name: *const ::core::ffi::c_char,
 ) -> *const ps_serializer {
     let mut found_serializer: *const ps_serializer = ::core::ptr::null::<
@@ -4711,7 +4711,7 @@ unsafe fn proposed_session_id_to_session_id(
         ps_globals.send_cookie = true;
     };
 }
-pub unsafe extern "C" fn php_session_reset_id() -> zend_result {
+pub unsafe fn php_session_reset_id() -> zend_result {
     let mut module_number: ::core::ffi::c_int = ps_globals.module_number;
     let mut sid: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4905,7 +4905,7 @@ pub unsafe extern "C" fn php_session_reset_id() -> zend_result {
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_session_start() -> zend_result {
+pub unsafe fn php_session_start() -> zend_result {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -5016,7 +5016,7 @@ pub unsafe extern "C" fn php_session_start() -> zend_result {
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_session_flush(
+pub unsafe fn php_session_flush(
     mut write: ::core::ffi::c_int,
 ) -> zend_result {
     if ps_globals.session_status as ::core::ffi::c_uint
@@ -5028,7 +5028,7 @@ pub unsafe extern "C" fn php_session_flush(
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn php_get_session_status() -> php_session_status {
+pub unsafe fn php_get_session_status() -> php_session_status {
     return ps_globals.session_status;
 }
 unsafe fn php_session_abort() -> zend_result {
@@ -5057,7 +5057,7 @@ unsafe fn php_session_reset() -> zend_result {
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn session_adapt_url(
+pub unsafe fn session_adapt_url(
     mut url: *const ::core::ffi::c_char,
     mut url_len: size_t,
     mut new_url: *mut *mut ::core::ffi::c_char,

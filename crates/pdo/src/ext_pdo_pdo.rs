@@ -741,7 +741,7 @@ pub static mut pdo_driver_specific_ce_hash: HashTable = _zend_array {
     pDestructor: None,
 };
 static mut le_ppdo: ::core::ffi::c_int = 0;
-pub unsafe extern "C" fn php_pdo_list_entry() -> ::core::ffi::c_int {
+pub unsafe fn php_pdo_list_entry() -> ::core::ffi::c_int {
     return le_ppdo;
 }
 #[no_mangle]
@@ -944,7 +944,7 @@ pub unsafe extern "C" fn pdo_find_driver(
     return zend_hash_str_find_ptr(&raw mut pdo_driver_hash, name, namelen as size_t)
         as *mut pdo_driver_t;
 }
-pub unsafe extern "C" fn php_pdo_parse_data_source(
+pub unsafe fn php_pdo_parse_data_source(
     mut data_source: *const ::core::ffi::c_char,
     mut data_source_len: zend_ulong,
     mut parsed: *mut pdo_data_src_parser,

@@ -256,7 +256,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::c
     }
     return ZEND_HASH_APPLY_REMOVE;
 }
-pub unsafe extern "C" fn mysqlnd_plugin_subsystem_end() {
+pub unsafe fn mysqlnd_plugin_subsystem_end() {
     zend_hash_apply(
         &raw mut mysqlnd_registered_plugins,
         Some(
@@ -265,7 +265,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_subsystem_end() {
     );
     zend_hash_destroy(&raw mut mysqlnd_registered_plugins);
 }
-pub unsafe extern "C" fn mysqlnd_plugin_register() -> ::core::ffi::c_uint {
+pub unsafe fn mysqlnd_plugin_register() -> ::core::ffi::c_uint {
     return mysqlnd_plugin_register_ex(::core::ptr::null_mut::<st_mysqlnd_plugin_header>());
 }
 #[no_mangle]
@@ -297,7 +297,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_register_ex(
     mysqlnd_plugins_counter = mysqlnd_plugins_counter.wrapping_add(1);
     return fresh0;
 }
-pub unsafe extern "C" fn mysqlnd_plugin_find(
+pub unsafe fn mysqlnd_plugin_find(
     name: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
     let mut plugin: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

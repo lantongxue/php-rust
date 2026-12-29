@@ -1003,7 +1003,7 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
         ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn php_do_setsockopt_ipv6_rfc3542(
+pub unsafe fn php_do_setsockopt_ipv6_rfc3542(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
@@ -1073,7 +1073,7 @@ pub unsafe extern "C" fn php_do_setsockopt_ipv6_rfc3542(
         _ => return 1 as ::core::ffi::c_int,
     };
 }
-pub unsafe extern "C" fn php_do_getsockopt_ipv6_rfc3542(
+pub unsafe fn php_do_getsockopt_ipv6_rfc3542(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
@@ -1157,11 +1157,11 @@ pub unsafe extern "C" fn php_do_getsockopt_ipv6_rfc3542(
         FAILURE as ::core::ffi::c_int
     };
 }
-pub extern "C" fn php_socket_sendrecvmsg_init(
+pub fn php_socket_sendrecvmsg_init(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {}
-pub unsafe extern "C" fn php_socket_sendrecvmsg_shutdown(
+pub unsafe fn php_socket_sendrecvmsg_shutdown(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {

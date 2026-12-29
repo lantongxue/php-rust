@@ -1978,7 +1978,7 @@ pub unsafe extern "C" fn php_mysqli_dtor(mut res: *mut zend_resource) {
         free(plist as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn php_le_pmysqli() -> ::core::ffi::c_int {
+pub unsafe fn php_le_pmysqli() -> ::core::ffi::c_int {
     return le_pmysqli;
 }
 #[no_mangle]
@@ -2176,7 +2176,7 @@ pub unsafe extern "C" fn mysqli_write_property(
     }
     return zend_std_write_property(object, name, value as *mut zval, cache_slot) as *mut zval;
 }
-pub unsafe extern "C" fn mysqli_add_property(
+pub unsafe fn mysqli_add_property(
     mut h: *mut HashTable,
     mut pname: *const ::core::ffi::c_char,
     mut pname_len: size_t,
@@ -3148,7 +3148,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash_aux(
         }
     }
 }
-pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
+pub unsafe fn php_mysqli_fetch_into_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut override_flags: ::core::ffi::c_int,

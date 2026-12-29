@@ -898,7 +898,7 @@ pub unsafe extern "C" fn err_msg_dispose(mut err: *mut err_s) {
         }
     }
 }
-pub unsafe extern "C" fn allocations_dispose(mut allocations: *mut *mut zend_llist) {
+pub unsafe fn allocations_dispose(mut allocations: *mut *mut zend_llist) {
     zend_llist_destroy(*allocations);
     _efree(*allocations as *mut ::core::ffi::c_void);
     *allocations = ::core::ptr::null_mut::<zend_llist>();

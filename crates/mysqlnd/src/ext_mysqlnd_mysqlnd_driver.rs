@@ -1211,7 +1211,7 @@ static mut mysqlnd_plugin_core: st_mysqlnd_plugin_core = {
         },
     }
 };
-pub unsafe extern "C" fn mysqlnd_library_end() {
+pub unsafe fn mysqlnd_library_end() {
     if mysqlnd_library_initted as ::core::ffi::c_int == TRUE {
         mysqlnd_plugin_subsystem_end();
         mysqlnd_stats_end(mysqlnd_global_stats, true);

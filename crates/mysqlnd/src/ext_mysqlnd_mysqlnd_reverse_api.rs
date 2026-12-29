@@ -1008,10 +1008,10 @@ pub unsafe extern "C" fn mysqlnd_reverse_api_init() {
 pub unsafe extern "C" fn mysqlnd_reverse_api_end() {
     zend_hash_destroy(&raw mut mysqlnd_api_ext_ht);
 }
-pub extern "C" fn mysqlnd_reverse_api_get_api_list() -> *mut HashTable {
+pub fn mysqlnd_reverse_api_get_api_list() -> *mut HashTable {
     return &raw mut mysqlnd_api_ext_ht;
 }
-pub unsafe extern "C" fn mysqlnd_reverse_api_register_api(mut apiext: *const MYSQLND_REVERSE_API) {
+pub unsafe fn mysqlnd_reverse_api_register_api(mut apiext: *const MYSQLND_REVERSE_API) {
     zend_hash_str_add_ptr(
         &raw mut mysqlnd_api_ext_ht,
         (*(*apiext).module).name,
@@ -1019,7 +1019,7 @@ pub unsafe extern "C" fn mysqlnd_reverse_api_register_api(mut apiext: *const MYS
         apiext as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zval_to_mysqlnd(
+pub unsafe fn zval_to_mysqlnd(
     mut zv: *mut zval,
     client_api_capabilities: ::core::ffi::c_uint,
     mut save_client_api_capabilities: *mut ::core::ffi::c_uint,

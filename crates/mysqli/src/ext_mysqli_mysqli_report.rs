@@ -188,7 +188,7 @@ pub unsafe extern "C" fn zif_mysqli_report(
     mysqli_globals.report_mode = flags;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn php_mysqli_report_error(
+pub unsafe fn php_mysqli_report_error(
     mut sqlstate: *const ::core::ffi::c_char,
     mut errorno: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
@@ -200,7 +200,7 @@ pub unsafe extern "C" fn php_mysqli_report_error(
         error,
     );
 }
-pub unsafe extern "C" fn php_mysqli_report_index(
+pub unsafe fn php_mysqli_report_index(
     mut query: *const ::core::ffi::c_char,
     mut status: ::core::ffi::c_uint,
 ) {

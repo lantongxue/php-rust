@@ -1228,7 +1228,7 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_parameter_attribute;
 
-pub unsafe extern "C" fn pdo_throw_exception(
+pub unsafe fn pdo_throw_exception(
     mut driver_errcode: ::core::ffi::c_uint,
     mut driver_errmsg: *mut ::core::ffi::c_char,
     mut pdo_error: *mut pdo_error_type,
@@ -1688,7 +1688,7 @@ unsafe fn create_driver_specific_pdo_object(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn php_pdo_internal_construct_driver(
+pub unsafe fn php_pdo_internal_construct_driver(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut current_object: *mut zend_object,
@@ -4726,7 +4726,7 @@ static mut pdo_dbh_object_handlers: zend_object_handlers = _zend_object_handlers
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
     pdo_dbh_ce = register_class_PDO();
     (*pdo_dbh_ce).c2rust_unnamed_0.create_object =
         Some(pdo_dbh_new)

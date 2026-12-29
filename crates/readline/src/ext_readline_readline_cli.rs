@@ -1451,7 +1451,7 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
     zend_string_release_ex(prompt as *mut zend_string, false);
     return executor_globals.exit_status;
 }
-pub unsafe extern "C" fn zm_startup_cli_readline(
+pub unsafe fn zm_startup_cli_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1504,7 +1504,7 @@ pub unsafe extern "C" fn zm_startup_cli_readline(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_cli_readline(
+pub unsafe fn zm_shutdown_cli_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1533,7 +1533,7 @@ pub unsafe extern "C" fn zm_shutdown_cli_readline(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_cli_readline(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_cli_readline(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

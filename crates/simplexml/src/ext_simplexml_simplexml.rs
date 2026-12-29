@@ -880,7 +880,7 @@ pub static mut ce_SimpleXMLIterator: *mut zend_class_entry = ::core::ptr::null::
 pub static mut ce_SimpleXMLElement: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-pub unsafe extern "C" fn sxe_get_element_class_entry() -> *mut zend_class_entry {
+pub unsafe fn sxe_get_element_class_entry() -> *mut zend_class_entry {
     return ce_SimpleXMLElement;
 }
 unsafe fn sxe_unlink_node(mut node: xmlNodePtr) {
@@ -3165,7 +3165,7 @@ unsafe extern "C" fn sxe_objects_compare(
     }
     return ZEND_UNCOMPARABLE;
 }
-extern "C" fn sxe_get_object_type_name(
+fn sxe_get_object_type_name(
     mut type_0: xmlXPathObjectType,
 ) -> *const ::core::ffi::c_char {
     match type_0 as ::core::ffi::c_uint {
@@ -5452,7 +5452,7 @@ unsafe extern "C" fn php_sxe_iterator_current_key(
         (*key).u1.type_info = IS_NULL as uint32_t;
     };
 }
-pub unsafe extern "C" fn php_sxe_move_forward_iterator(mut sxe: *mut php_sxe_object) {
+pub unsafe fn php_sxe_move_forward_iterator(mut sxe: *mut php_sxe_object) {
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     if !(zval_get_type(&raw mut (*sxe).iter.data) as ::core::ffi::c_int == IS_UNDEF) {
@@ -5478,7 +5478,7 @@ unsafe extern "C" fn php_sxe_iterator_move_forward(mut iter: *mut zend_object_it
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
     php_sxe_move_forward_iterator((*iterator).sxe);
 }
-pub unsafe extern "C" fn php_sxe_rewind_iterator(mut sxe: *mut php_sxe_object) {
+pub unsafe fn php_sxe_rewind_iterator(mut sxe: *mut php_sxe_object) {
     php_sxe_reset_iterator(sxe);
 }
 unsafe extern "C" fn php_sxe_iterator_rewind(mut iter: *mut zend_object_iterator) {

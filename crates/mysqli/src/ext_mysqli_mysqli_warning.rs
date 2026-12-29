@@ -1058,7 +1058,7 @@ use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::php_mysqli_fetch_object;
 
-pub unsafe extern "C" fn php_clear_warnings(mut w: *mut MYSQLI_WARNING) {
+pub unsafe fn php_clear_warnings(mut w: *mut MYSQLI_WARNING) {
     let mut n: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     while php_zend_type_core::ptr_is_present(w.is_null()) {
         n = w;
