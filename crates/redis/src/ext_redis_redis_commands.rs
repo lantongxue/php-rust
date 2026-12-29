@@ -12505,9 +12505,10 @@ pub unsafe extern "C" fn redis_bless_parse(
                     );
                     return FAILURE as ::core::ffi::c_int;
                 }
-                if zval_get_type(value) as ::core::ffi::c_int != IS_LONG
-                    || (*value).value.lval < 1 as zend_long
-                {
+                if !crate::redis_core::count_valid(
+                    zval_get_type(value) as ::core::ffi::c_int == IS_LONG,
+                    (*value).value.lval,
+                ) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -16323,7 +16324,7 @@ pub unsafe extern "C" fn redis_setbit_cmd(
         }
         return ::core::ptr::null_mut::<RedisCmd>();
     }
-    if offset < BITOP_MIN_OFFSET as zend_long || offset > BITOP_MAX_OFFSET as zend_long {
+    if !crate::redis_core::bitop_offset_valid(offset) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -16792,9 +16793,10 @@ unsafe fn redis_get_lmovem_options(
             {
                 zcount = &raw mut (*(*zcount).value.ref_0).val;
             }
-            if zval_get_type(zcount) as ::core::ffi::c_int != IS_LONG
-                || php_zend_type_core::value_is_nonpositive((*zcount).value.lval)
-            {
+            if !crate::redis_core::count_valid(
+                zval_get_type(zcount) as ::core::ffi::c_int == IS_LONG,
+                (*zcount).value.lval,
+            ) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
