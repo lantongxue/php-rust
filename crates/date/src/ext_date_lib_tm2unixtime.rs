@@ -118,14 +118,14 @@ unsafe extern "C" fn do_range_limit(
         *a -= adj * (*a / adj);
     }
 }
-unsafe fn inc_month(mut y: *mut timelib_sll, mut m: *mut timelib_sll) {
+fn inc_month(y: &mut timelib_sll, m: &mut timelib_sll) {
     *m += 1;
     if *m > 12 as timelib_sll {
         *m -= 12 as timelib_sll;
         *y += 1;
     }
 }
-unsafe fn dec_month(mut y: *mut timelib_sll, mut m: *mut timelib_sll) {
+fn dec_month(y: &mut timelib_sll, m: &mut timelib_sll) {
     *m -= 1;
     if *m < 1 as timelib_sll {
         *m += 12 as timelib_sll;
@@ -155,7 +155,7 @@ unsafe fn do_range_limit_days_relative(
     month = *base_m;
     if php_zend_type_core::value_is_zero(invert) {
         while *d < 0 as timelib_sll {
-            dec_month(&raw mut year, &raw mut month);
+            dec_month(&mut year, &mut month);
             leapyear = (year % 4 as timelib_sll == 0 as timelib_sll
                 && (year % 100 as timelib_sll != 0 as timelib_sll
                     || year % 400 as timelib_sll == 0 as timelib_sll))
@@ -181,7 +181,7 @@ unsafe fn do_range_limit_days_relative(
             }) as timelib_sll;
             *d += days;
             *m -= 1;
-            inc_month(&raw mut year, &raw mut month);
+            inc_month(&mut year, &mut month);
         }
     };
 }

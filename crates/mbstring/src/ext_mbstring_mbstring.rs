@@ -9744,7 +9744,7 @@ unsafe fn duplicate_elist(
     );
     return new_elist;
 }
-unsafe fn estimate_demerits(mut w: uint32_t) -> ::core::ffi::c_uint {
+fn estimate_demerits(mut w: uint32_t) -> ::core::ffi::c_uint {
     if w > 0xffff as uint32_t {
         return 40 as ::core::ffi::c_uint;
     } else if w >= 0x21 as uint32_t && w <= 0x2f as uint32_t {

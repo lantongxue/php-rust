@@ -2286,7 +2286,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
     }
     return PASS;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_disable_ssl_pub(
+extern "C" fn mysqlnd_mysqlnd_vio_disable_ssl_pub(
     vio: *mut MYSQLND_VIO,
 ) -> enum_func_status {
     DBG_ENTER(b"mysqlnd_vio::disable_ssl\0" as *const u8 as *const ::core::ffi::c_char);

@@ -67,11 +67,11 @@ unsafe fn astro_sunpos(
     *lon = lon_v;
     *r = r_v;
 }
-unsafe fn astro_sun_RA_dec(
-    mut d: ::core::ffi::c_double,
-    mut RA: *mut ::core::ffi::c_double,
-    mut dec: *mut ::core::ffi::c_double,
-    mut r: *mut ::core::ffi::c_double,
+fn astro_sun_RA_dec(
+    d: ::core::ffi::c_double,
+    RA: &mut ::core::ffi::c_double,
+    dec: &mut ::core::ffi::c_double,
+    r: &mut ::core::ffi::c_double,
 ) {
     let (ra_v, dec_v, r_v) = crate::date_core::astro_sun_ra_dec(d);
     *RA = ra_v;
@@ -120,7 +120,7 @@ pub unsafe extern "C" fn timelib_astro_rise_set_altitude(
     d = timelib_ts_to_j2000(timestamp) + 2 as ::core::ffi::c_int as ::core::ffi::c_double
         - lon / 360.0f64;
     sidtime = astro_revolution(astro_GMST0(d) + 180.0f64 + lon);
-    astro_sun_RA_dec(d, &raw mut sRA, &raw mut sdec, &raw mut sr);
+    astro_sun_RA_dec(d, &mut sRA, &mut sdec, &mut sr);
     tsouth = 12.0f64 - astro_rev180(sidtime - sRA) / 15.0f64;
     sradius = 0.2666f64 / sr;
     if php_zend_type_core::value_is_nonzero(upper_limb) {

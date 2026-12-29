@@ -1429,8 +1429,8 @@ unsafe fn spl_filesystem_dir_read(mut intern: *mut spl_filesystem_object) {
     }
 }
 #[inline]
-unsafe fn spl_filesystem_is_dot(mut d_name: *const ::core::ffi::c_char) -> bool {
-    return crate::spl_core::is_dot(::core::ffi::CStr::from_ptr(d_name).to_bytes());
+fn spl_filesystem_is_dot(d_name: &::core::ffi::CStr) -> bool {
+    return crate::spl_core::is_dot(d_name.to_bytes());
 }
 unsafe fn spl_filesystem_dir_open(
     mut intern: *mut spl_filesystem_object,
@@ -1480,7 +1480,7 @@ unsafe fn spl_filesystem_dir_open(
             spl_filesystem_dir_read(intern);
             if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
                 && spl_filesystem_is_dot(
-                    &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
+                    ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
                 ) as ::core::ffi::c_int
                     != 0)
             {
@@ -1623,7 +1623,7 @@ unsafe extern "C" fn spl_filesystem_object_clone(
                     spl_filesystem_dir_read(intern);
                     if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
                         && spl_filesystem_is_dot(
-                            &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
+                            ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
                         ) as ::core::ffi::c_int
                             != 0)
                     {
@@ -1911,10 +1911,8 @@ unsafe fn spl_filesystem_object_create_type(
     }
     return ::core::ptr::null_mut::<spl_filesystem_object>();
 }
-unsafe fn spl_filesystem_is_invalid_or_dot(
-    mut d_name: *const ::core::ffi::c_char,
-) -> bool {
-    return crate::spl_core::is_invalid_or_dot(::core::ffi::CStr::from_ptr(d_name).to_bytes());
+fn spl_filesystem_is_invalid_or_dot(d_name: &::core::ffi::CStr) -> bool {
+    return crate::spl_core::is_invalid_or_dot(d_name.to_bytes());
 }
 unsafe fn spl_filesystem_object_get_pathname(
     mut intern: *mut spl_filesystem_object,
@@ -2342,7 +2340,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_next(
         spl_filesystem_dir_read(intern);
         if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
-                &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
+                ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
             ) as ::core::ffi::c_int
                 != 0)
         {
@@ -2996,7 +2994,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_isDot(
         return;
     }
     (*return_value).u1.type_info = (if spl_filesystem_is_dot(
-        &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
+        ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
     ) as ::core::ffi::c_int
         != 0
     {
@@ -3922,7 +3920,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_rewind(
         spl_filesystem_dir_read(intern);
         if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
-                &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
+                ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
             ) as ::core::ffi::c_int
                 != 0)
         {
@@ -4053,7 +4051,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_hasChildren(
         return;
     }
     if spl_filesystem_is_invalid_or_dot(
-        &raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char,
+        ::core::ffi::CStr::from_ptr(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char),
     ) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -4548,7 +4546,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_move_forward(mut iter: *mut zend_obj
         spl_filesystem_dir_read(object);
         if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
-                &raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char,
+                ::core::ffi::CStr::from_ptr(&raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char),
             ) as ::core::ffi::c_int
                 != 0)
         {
@@ -4580,7 +4578,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_rewind(mut iter: *mut zend_object_it
         spl_filesystem_dir_read(object);
         if !(php_zend_type_core::value_is_nonzero(skip_dots as ::core::ffi::c_int)
             && spl_filesystem_is_dot(
-                &raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char,
+                ::core::ffi::CStr::from_ptr(&raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char),
             ) as ::core::ffi::c_int
                 != 0)
         {

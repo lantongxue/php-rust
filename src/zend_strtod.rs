@@ -498,7 +498,7 @@ extern "C" fn hi0bits(mut x: uint32_t) -> ::core::ffi::c_int {
     }
     return k;
 }
-unsafe fn lo0bits(mut y: *mut uint32_t) -> ::core::ffi::c_int {
+fn lo0bits(y: &mut uint32_t) -> ::core::ffi::c_int {
     let mut k: ::core::ffi::c_int = 0;
     let mut x: uint32_t = *y;
     if x & 7 as uint32_t != 0 {
@@ -955,7 +955,7 @@ unsafe fn d2b(
     }
     y = (*d).L[0 as ::core::ffi::c_int as usize];
     if crate::zend_type_core::value_is_nonzero(y) {
-        k = lo0bits(&raw mut y);
+        k = lo0bits(&mut y);
         if crate::zend_type_core::value_is_nonzero(k) {
             *x.offset(0 as ::core::ffi::c_int as isize) = y
                 | z << 32 as ::core::ffi::c_int - k;
@@ -972,7 +972,7 @@ unsafe fn d2b(
         };
         i = (*b).wds;
     } else {
-        k = lo0bits(&raw mut z);
+        k = lo0bits(&mut z);
         *x.offset(0 as ::core::ffi::c_int as isize) = z;
         (*b).wds = 1 as ::core::ffi::c_int;
         i = (*b).wds;

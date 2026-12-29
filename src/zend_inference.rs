@@ -4047,11 +4047,11 @@ unsafe fn zend_ssa_range_and(
     };
 }
 #[inline]
-unsafe fn zend_abs_range(
-    mut min: zend_long,
-    mut max: zend_long,
-    mut abs_min: *mut zend_long,
-    mut abs_max: *mut zend_long,
+fn zend_abs_range(
+    min: zend_long,
+    max: zend_long,
+    abs_min: &mut zend_long,
+    abs_max: &mut zend_long,
 ) -> bool {
     let mut current_block_1: u64;
     if min == ZEND_LONG_MIN as zend_long {
@@ -4129,12 +4129,7 @@ extern "C" fn shift_left_overflows(mut n: zend_long, mut s: zend_long) -> bool {
     let mut shifted: zend_long = ((n as zend_ulong) << s as zend_ulong) as zend_long;
     return shifted >> s != n;
 }
-unsafe fn float_div(
-    mut a: zend_long,
-    mut b: zend_long,
-    mut r1: *mut zend_long,
-    mut r2: *mut zend_long,
-) {
+fn float_div(a: zend_long, b: zend_long, r1: &mut zend_long, r2: &mut zend_long) {
     *r2 = a / b;
     *r1 = *r2;
     let mut current_block_6: u64;
@@ -4258,8 +4253,8 @@ unsafe fn zend_inference_calc_binary_op_range(
                             if !zend_abs_range(
                                 op2_min,
                                 op2_max,
-                                &raw mut op2_abs_min,
-                                &raw mut op2_abs_max,
+                                &mut op2_abs_min,
+                                &mut op2_abs_max,
                             ) {
                                 current_block_207 = 9240481512215375588;
                             } else {
@@ -4675,10 +4670,10 @@ unsafe fn zend_inference_calc_binary_op_range(
                             let mut t2_: zend_long = 0;
                             let mut t3_: zend_long = 0;
                             let mut t4_: zend_long = 0;
-                            float_div(op1_min, op2_min, &raw mut t1, &raw mut t1_);
-                            float_div(op1_min, op2_max, &raw mut t2, &raw mut t2_);
-                            float_div(op1_max, op2_min, &raw mut t3, &raw mut t3_);
-                            float_div(op1_max, op2_max, &raw mut t4, &raw mut t4_);
+                            float_div(op1_min, op2_min, &mut t1, &mut t1_);
+                            float_div(op1_min, op2_max, &mut t2, &mut t2_);
+                            float_div(op1_max, op2_min, &mut t3, &mut t3_);
+                            float_div(op1_max, op2_max, &mut t4, &mut t4_);
                             (*tmp).min = if (if (if t1 < t2 { t1 } else { t2 })
                                 < (if t3 < t4 { t3 } else { t4 })
                             {

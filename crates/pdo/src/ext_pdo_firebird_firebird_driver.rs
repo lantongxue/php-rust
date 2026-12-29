@@ -1107,7 +1107,7 @@ static classes_array: [::core::ffi::c_char; 128] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
 #[inline]
-unsafe fn php_firebird_classes(
+fn php_firebird_classes(
     mut idx: ::core::ffi::c_char,
 ) -> ::core::ffi::c_char {
     let mut uidx: ::core::ffi::c_uchar = idx as ::core::ffi::c_uchar;
