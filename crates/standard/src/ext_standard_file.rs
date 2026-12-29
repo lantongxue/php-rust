@@ -1230,7 +1230,7 @@ pub unsafe extern "C" fn php_flock_common(
     let mut flock_values: [::core::ffi::c_int; 3] = [LOCK_SH, LOCK_EX, LOCK_UN];
     let mut act: ::core::ffi::c_int = 0;
     act = (operation & PHP_LOCK_UN as zend_long) as ::core::ffi::c_int;
-    if act < 1 as ::core::ffi::c_int || act > 3 as ::core::ffi::c_int {
+    if !crate::filestat_core::flock_action_valid(act) {
         zend_argument_value_error(
             operation_arg_num,
             b"must be one of LOCK_SH, LOCK_EX, or LOCK_UN\0" as *const u8
@@ -2001,7 +2001,7 @@ pub unsafe extern "C" fn zif_file_get_contents(
     }
     if maxlen_is_null {
         maxlen = PHP_STREAM_COPY_ALL as ssize_t as zend_long;
-    } else if php_zend_type_core::value_is_negative(maxlen) {
+    } else if !crate::filestat_core::copy_maxlen_valid(maxlen) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3857,7 +3857,7 @@ pub unsafe extern "C" fn zif_fgets(
                 IS_STRING_EX
             }) as uint32_t;
     } else {
-        if php_zend_type_core::value_is_nonpositive(len) {
+        if !crate::filestat_core::read_length_valid(len) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6101,7 +6101,7 @@ pub unsafe extern "C" fn zif_ftruncate(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(size) {
+    if !crate::filestat_core::truncate_size_valid(size) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7040,7 +7040,7 @@ pub unsafe extern "C" fn zif_fread(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(len) {
+    if !crate::filestat_core::read_length_valid(len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7122,7 +7122,7 @@ pub unsafe extern "C" fn php_csv_handle_escape_argument(
     mut arg_num: uint32_t,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(escape_str.is_null()) {
-        if (*escape_str).len > 1 as size_t {
+        if !crate::filestat_core::csv_escape_len_valid((*escape_str).len as u64) {
             zend_argument_value_error(
                 arg_num,
                 b"must be empty or a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7437,7 +7437,7 @@ pub unsafe extern "C" fn zif_fputcsv(
         return;
     }
     if php_zend_type_core::ptr_is_present(delimiter_str.is_null()) {
-        if php_zend_type_core::value_is_not_one(delimiter_str_len) {
+        if !crate::filestat_core::csv_delimiter_len_valid(delimiter_str_len as u64) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7447,7 +7447,7 @@ pub unsafe extern "C" fn zif_fputcsv(
         delimiter = *delimiter_str;
     }
     if php_zend_type_core::ptr_is_present(enclosure_str.is_null()) {
-        if php_zend_type_core::value_is_not_one(enclosure_str_len) {
+        if !crate::filestat_core::csv_delimiter_len_valid(enclosure_str_len as u64) {
             zend_argument_value_error(
                 4 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7853,7 +7853,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
         return;
     }
     if php_zend_type_core::ptr_is_present(delimiter_str.is_null()) {
-        if php_zend_type_core::value_is_not_one(delimiter_str_len) {
+        if !crate::filestat_core::csv_delimiter_len_valid(delimiter_str_len as u64) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7863,7 +7863,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
         delimiter = *delimiter_str.offset(0 as ::core::ffi::c_int as isize);
     }
     if php_zend_type_core::ptr_is_present(enclosure_str.is_null()) {
-        if php_zend_type_core::value_is_not_one(enclosure_str_len) {
+        if !crate::filestat_core::csv_delimiter_len_valid(enclosure_str_len as u64) {
             zend_argument_value_error(
                 4 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
