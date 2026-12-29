@@ -2251,7 +2251,7 @@ unsafe fn xdebug_base_overloaded_functions_setup() {
         );
     }
 }
-unsafe extern "C" fn xdebug_closure_serialize_deny_wrapper(
+unsafe fn xdebug_closure_serialize_deny_wrapper(
     mut object: *mut zval,
     mut buffer: *mut *mut ::core::ffi::c_uchar,
     mut buf_len: *mut size_t,

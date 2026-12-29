@@ -866,12 +866,12 @@ pub unsafe fn cli_server_color() -> bool {
 static CLI_SERVER_INI_ENTRIES: php_zend_helpers::SyncStatic<[zi::zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
     zi::zend_ini_entry_def {
         name: b"cli_server.color\0" as *const u8 as *const c_char,
-        on_modify: Some(zi::OnUpdateBool),
+        on_modify: Some(php_zend_helpers::transmute_const(zi::OnUpdateBool as *const ())),
         mh_arg1: 0 as *mut ::core::ffi::c_void,
         mh_arg2: &raw mut CLI_SERVER_GLOBALS as *mut ::core::ffi::c_void,
         mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
         value: b"0\0" as *const u8 as *const c_char,
-        displayer: Some(zi::zend_ini_boolean_displayer_cb),
+        displayer: Some(php_zend_helpers::transmute_const(zi::zend_ini_boolean_displayer_cb as *const ())),
         value_length: 1,
         name_length: 16,
         modifiable: 7,

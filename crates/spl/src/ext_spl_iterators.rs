@@ -1083,7 +1083,7 @@ fn spl_dual_it_from_obj(mut obj: *mut zend_object) -> *mut spl_dual_it_object {
     return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(136 as ::core::ffi::c_ulong as isize))
         as *mut spl_dual_it_object;
 }
-unsafe extern "C" fn spl_recursive_it_dtor(mut _iter: *mut zend_object_iterator) {
+unsafe fn spl_recursive_it_dtor(mut _iter: *mut zend_object_iterator) {
     let mut iter: *mut spl_recursive_it_iterator = _iter as *mut spl_recursive_it_iterator;
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*iter).intern.data.value.obj as *mut zend_object);
@@ -1142,13 +1142,13 @@ unsafe fn spl_recursive_it_valid_ex(
     (*object).in_iteration = false;
     return FAILURE;
 }
-unsafe extern "C" fn spl_recursive_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
+unsafe fn spl_recursive_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
     return spl_recursive_it_valid_ex(
         spl_recursive_it_from_obj((*iter).data.value.obj as *mut zend_object),
         &raw mut (*iter).data,
     );
 }
-unsafe extern "C" fn spl_recursive_it_get_current_data(
+unsafe fn spl_recursive_it_get_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
     let mut object: *mut spl_recursive_it_object =
@@ -1160,7 +1160,7 @@ unsafe extern "C" fn spl_recursive_it_get_current_data(
         .expect("non-null function pointer")(sub_iter as *mut zend_object_iterator)
         as *mut zval;
 }
-unsafe extern "C" fn spl_recursive_it_get_current_key(
+unsafe fn spl_recursive_it_get_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -1645,13 +1645,13 @@ unsafe fn spl_recursive_it_rewind_ex(
     (*object).in_iteration = true;
     spl_recursive_it_move_forward_ex(object, zthis);
 }
-unsafe extern "C" fn spl_recursive_it_move_forward(mut iter: *mut zend_object_iterator) {
+unsafe fn spl_recursive_it_move_forward(mut iter: *mut zend_object_iterator) {
     spl_recursive_it_move_forward_ex(
         spl_recursive_it_from_obj((*iter).data.value.obj as *mut zend_object),
         &raw mut (*iter).data,
     );
 }
-unsafe extern "C" fn spl_recursive_it_rewind(mut iter: *mut zend_object_iterator) {
+unsafe fn spl_recursive_it_rewind(mut iter: *mut zend_object_iterator) {
     spl_recursive_it_rewind_ex(
         spl_recursive_it_from_obj((*iter).data.value.obj as *mut zend_object),
         &raw mut (*iter).data,
@@ -1682,7 +1682,7 @@ static spl_recursive_it_iterator_funcs: php_zend_helpers::SyncStatic<zend_object
         get_gc: None,
     }
 });
-unsafe extern "C" fn spl_recursive_it_get_iterator(
+unsafe fn spl_recursive_it_get_iterator(
     mut ce: *mut zend_class_entry,
     mut zobject: *mut zval,
     mut by_ref: ::core::ffi::c_int,
@@ -2590,7 +2590,7 @@ pub unsafe fn zim_RecursiveIteratorIterator_getMaxDepth(
         return;
     };
 }
-unsafe extern "C" fn spl_recursive_it_get_method(
+unsafe fn spl_recursive_it_get_method(
     mut zobject: *mut *mut zend_object,
     mut method: *mut zend_string,
     mut key: *const zval,
@@ -2629,7 +2629,7 @@ unsafe extern "C" fn spl_recursive_it_get_method(
     }
     return function_handler;
 }
-unsafe extern "C" fn spl_RecursiveIteratorIterator_free_storage(mut _object: *mut zend_object) {
+unsafe fn spl_RecursiveIteratorIterator_free_storage(mut _object: *mut zend_object) {
     let mut object: *mut spl_recursive_it_object = spl_recursive_it_from_obj(_object);
     spl_RecursiveIteratorIterator_free_iterators(object);
     zend_object_std_dtor(&raw mut (*object).std);
@@ -2644,7 +2644,7 @@ unsafe extern "C" fn spl_RecursiveIteratorIterator_free_storage(mut _object: *mu
         zend_string_release((*object).postfix[0 as ::core::ffi::c_int as usize]);
     }
 }
-unsafe extern "C" fn spl_RecursiveIteratorIterator_get_gc(
+unsafe fn spl_RecursiveIteratorIterator_get_gc(
     mut obj: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -2707,12 +2707,12 @@ unsafe fn spl_RecursiveIteratorIterator_new_ex(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn spl_RecursiveIteratorIterator_new(
+unsafe fn spl_RecursiveIteratorIterator_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return spl_RecursiveIteratorIterator_new_ex(class_type, 0 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn spl_RecursiveTreeIterator_new(
+unsafe fn spl_RecursiveTreeIterator_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return spl_RecursiveIteratorIterator_new_ex(class_type, 1 as ::core::ffi::c_int);
@@ -3140,7 +3140,7 @@ pub unsafe fn zim_RecursiveTreeIterator_key(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn spl_dual_it_get_method(
+unsafe fn spl_dual_it_get_method(
     mut object: *mut *mut zend_object,
     mut method: *mut zend_string,
     mut key: *const zval,
@@ -4754,7 +4754,7 @@ pub unsafe fn zim_RecursiveRegexIterator_accept(
         return_value,
     );
 }
-unsafe extern "C" fn spl_dual_it_free_storage(mut _object: *mut zend_object) {
+unsafe fn spl_dual_it_free_storage(mut _object: *mut zend_object) {
     let mut object: *mut spl_dual_it_object = spl_dual_it_from_obj(_object);
     spl_dual_it_free(object);
     if php_zend_type_core::ptr_is_present((*object).inner.iterator.is_null()) {
@@ -4799,7 +4799,7 @@ unsafe extern "C" fn spl_dual_it_free_storage(mut _object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*object).std);
 }
-unsafe extern "C" fn spl_dual_it_get_gc(
+unsafe fn spl_dual_it_get_gc(
     mut obj: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -4834,7 +4834,7 @@ unsafe extern "C" fn spl_dual_it_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(obj);
 }
-unsafe extern "C" fn spl_dual_it_new(mut class_type: *mut zend_class_entry) -> *mut zend_object {
+unsafe fn spl_dual_it_new(mut class_type: *mut zend_class_entry) -> *mut zend_object {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     intern = zend_object_alloc(
         ::core::mem::size_of::<spl_dual_it_object>() as size_t,

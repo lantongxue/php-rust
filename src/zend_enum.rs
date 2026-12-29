@@ -1624,7 +1624,7 @@ pub unsafe fn zend_verify_enum(mut ce: *const zend_class_entry) {
     zend_verify_enum_magic_methods(ce);
     zend_verify_enum_interfaces(ce);
 }
-unsafe extern "C" fn zend_implement_unit_enum(
+unsafe fn zend_implement_unit_enum(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
@@ -1639,7 +1639,7 @@ unsafe extern "C" fn zend_implement_unit_enum(
         &raw mut (*(*interface).name).val as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn zend_implement_backed_enum(
+unsafe fn zend_implement_backed_enum(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
@@ -1687,7 +1687,7 @@ pub unsafe fn zend_register_enum_ce() {
     );
     zend_enum_object_handlers.clone_obj = None;
     zend_enum_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
 }
@@ -1816,7 +1816,7 @@ pub unsafe fn zend_enum_build_backed_enum_table(
     _zend_hash_init(
         backed_enum_table,
         0 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     zend_class_set_backed_enum_table(ce, backed_enum_table);
@@ -2760,7 +2760,7 @@ pub unsafe extern "C" fn zend_register_internal_enum(
         _zend_hash_init(
             backed_enum_table,
             0 as uint32_t,
-            Some(zval_ptr_dtor),
+            Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
             true,
         );
         zend_class_set_backed_enum_table(ce, backed_enum_table);

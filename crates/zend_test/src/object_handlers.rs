@@ -2034,7 +2034,7 @@ unsafe fn donc_object_create_ex(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return obj;
 }
-unsafe extern "C" fn donc_object_create(
+unsafe fn donc_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return donc_object_create_ex(ce, 0 as zend_long);
@@ -2107,7 +2107,7 @@ unsafe fn donc_mul(
     }
     donc_create(result, val_1 * val_2);
 }
-unsafe extern "C" fn donc_do_operation(
+unsafe fn donc_do_operation(
     mut opcode: zend_uchar,
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -2282,12 +2282,12 @@ unsafe fn long_castable_no_operation_object_create_ex(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return obj;
 }
-unsafe extern "C" fn long_castable_no_operation_object_create(
+unsafe fn long_castable_no_operation_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return long_castable_no_operation_object_create_ex(ce, 0 as zend_long);
 }
-unsafe extern "C" fn long_castable_no_operation_cast_object(
+unsafe fn long_castable_no_operation_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -2352,12 +2352,12 @@ unsafe fn float_castable_no_operation_object_create_ex(
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     return obj;
 }
-unsafe extern "C" fn float_castable_no_operation_object_create(
+unsafe fn float_castable_no_operation_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return float_castable_no_operation_object_create_ex(ce, 0.0f64);
 }
-unsafe extern "C" fn float_castable_no_operation_cast_object(
+unsafe fn float_castable_no_operation_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -2507,7 +2507,7 @@ unsafe fn numeric_castable_no_operation_object_create_ex(
     }
     return obj;
 }
-unsafe extern "C" fn numeric_castable_no_operation_object_create(
+unsafe fn numeric_castable_no_operation_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut tmp: zval = _zval_struct {
@@ -2520,7 +2520,7 @@ unsafe extern "C" fn numeric_castable_no_operation_object_create(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return numeric_castable_no_operation_object_create_ex(ce, &raw mut tmp);
 }
-unsafe extern "C" fn numeric_castable_no_operation_cast_object(
+unsafe fn numeric_castable_no_operation_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -2669,12 +2669,12 @@ unsafe fn vm_interrupt_comparable_object_create_ex(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return obj;
 }
-unsafe extern "C" fn vm_interrupt_comparable_object_create(
+unsafe fn vm_interrupt_comparable_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return vm_interrupt_comparable_object_create_ex(ce, 0 as zend_long);
 }
-unsafe extern "C" fn vm_interrupt_comparable_compare(
+unsafe fn vm_interrupt_comparable_compare(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -2742,7 +2742,7 @@ static mut dimension_handlers_no_ArrayAccess_object_handlers: zend_object_handle
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn dimension_handlers_no_ArrayAccess_object_create(
+unsafe fn dimension_handlers_no_ArrayAccess_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut object: *mut zend_object = zend_objects_new(ce);
@@ -2777,7 +2777,7 @@ unsafe fn dimension_common_helper(
         }
     }
 }
-unsafe extern "C" fn dimension_handlers_no_ArrayAccess_read_dimension(
+unsafe fn dimension_handlers_no_ArrayAccess_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -2792,14 +2792,14 @@ unsafe extern "C" fn dimension_handlers_no_ArrayAccess_read_dimension(
         as uint32_t;
     return rv;
 }
-unsafe extern "C" fn dimension_handlers_no_ArrayAccess_write_dimension(
+unsafe fn dimension_handlers_no_ArrayAccess_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
     dimension_common_helper(object, offset, 1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn dimension_handlers_no_ArrayAccess_has_dimension(
+unsafe fn dimension_handlers_no_ArrayAccess_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -2811,7 +2811,7 @@ unsafe extern "C" fn dimension_handlers_no_ArrayAccess_has_dimension(
     dimension_common_helper(object, offset, 2 as ::core::ffi::c_int);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn dimension_handlers_no_ArrayAccess_unset_dimension(
+unsafe fn dimension_handlers_no_ArrayAccess_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {

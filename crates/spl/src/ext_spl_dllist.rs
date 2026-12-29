@@ -1015,7 +1015,7 @@ unsafe fn spl_ptr_llist_copy(mut from: *mut spl_ptr_llist, mut to: *mut spl_ptr_
         current = next;
     }
 }
-unsafe extern "C" fn spl_dllist_object_free_storage(mut object: *mut zend_object) {
+unsafe fn spl_dllist_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut spl_dllist_object = spl_dllist_from_obj(&mut *(object));
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1141,7 +1141,7 @@ unsafe fn spl_dllist_object_new_ex(
     }
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn spl_dllist_object_new(
+unsafe fn spl_dllist_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return spl_dllist_object_new_ex(
@@ -1150,7 +1150,7 @@ unsafe extern "C" fn spl_dllist_object_new(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn spl_dllist_object_clone(mut old_object: *mut zend_object) -> *mut zend_object {
+unsafe fn spl_dllist_object_clone(mut old_object: *mut zend_object) -> *mut zend_object {
     let mut new_object: *mut zend_object = spl_dllist_object_new_ex(
         (*old_object).ce as *mut zend_class_entry,
         old_object,
@@ -1159,7 +1159,7 @@ unsafe extern "C" fn spl_dllist_object_clone(mut old_object: *mut zend_object) -
     zend_objects_clone_members(new_object, old_object);
     return new_object;
 }
-unsafe extern "C" fn spl_dllist_object_count_elements(
+unsafe fn spl_dllist_object_count_elements(
     mut object: *mut zend_object,
     mut count: *mut zend_long,
 ) -> zend_result {
@@ -1262,7 +1262,7 @@ unsafe fn spl_dllist_object_get_debug_info(mut obj: *mut zend_object) -> *mut Ha
     );
     return debug_info;
 }
-unsafe extern "C" fn spl_dllist_object_get_gc(
+unsafe fn spl_dllist_object_get_gc(
     mut obj: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_data_count: *mut ::core::ffi::c_int,
@@ -1787,7 +1787,7 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetUnset(
         return;
     };
 }
-unsafe extern "C" fn spl_dllist_it_dtor(mut iter: *mut zend_object_iterator) {
+unsafe fn spl_dllist_it_dtor(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
     if php_zend_type_core::ptr_is_present((*iterator).traverse_pointer.is_null()) && {
         (*(*iterator).traverse_pointer).data.u2.extra = (*(*iterator).traverse_pointer)
@@ -1870,7 +1870,7 @@ unsafe fn spl_dllist_it_helper_move_forward(
         }
     }
 }
-unsafe extern "C" fn spl_dllist_it_rewind(mut iter: *mut zend_object_iterator) {
+unsafe fn spl_dllist_it_rewind(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
     let mut object: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
@@ -1882,7 +1882,7 @@ unsafe extern "C" fn spl_dllist_it_rewind(mut iter: *mut zend_object_iterator) {
         (*iterator).flags,
     );
 }
-unsafe extern "C" fn spl_dllist_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
+unsafe fn spl_dllist_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
     let mut element: *mut spl_ptr_llist_element = (*iterator).traverse_pointer;
     return (if php_zend_type_core::ptr_is_present(element.is_null()) {
@@ -1891,7 +1891,7 @@ unsafe extern "C" fn spl_dllist_it_valid(mut iter: *mut zend_object_iterator) ->
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-unsafe extern "C" fn spl_dllist_it_get_current_data(
+unsafe fn spl_dllist_it_get_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
@@ -1903,7 +1903,7 @@ unsafe extern "C" fn spl_dllist_it_get_current_data(
     }
     return &raw mut (*element).data;
 }
-unsafe extern "C" fn spl_dllist_it_get_current_key(
+unsafe fn spl_dllist_it_get_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -1912,7 +1912,7 @@ unsafe extern "C" fn spl_dllist_it_get_current_key(
     (*__z).value.lval = (*iterator).traverse_position as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn spl_dllist_it_move_forward(mut iter: *mut zend_object_iterator) {
+unsafe fn spl_dllist_it_move_forward(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
     let mut object: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
@@ -2545,7 +2545,7 @@ static spl_dllist_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_fu
         get_gc: None,
     }
 });
-unsafe extern "C" fn spl_dllist_get_iterator(
+unsafe fn spl_dllist_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,

@@ -3016,7 +3016,7 @@ pub unsafe fn zm_activate_basic(
     _zend_hash_init(
         &raw mut basic_globals.putenv_ht,
         1 as uint32_t,
-        Some(php_putenv_destructor),
+        Some(php_zend_helpers::transmute_const(php_putenv_destructor as *const ())),
         false,
     );
     basic_globals.user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
@@ -6145,7 +6145,7 @@ pub unsafe fn zif_forward_static_call_array(
         (*_z1).u1.type_info = _t;
     }
 }
-unsafe extern "C" fn user_shutdown_function_dtor(mut zv: *mut zval) {
+unsafe fn user_shutdown_function_dtor(mut zv: *mut zval) {
     let mut shutdown_function_entry: *mut php_shutdown_function_entry =
         (*zv).value.ptr as *mut php_shutdown_function_entry;
     let mut i: uint32_t = 0 as uint32_t;

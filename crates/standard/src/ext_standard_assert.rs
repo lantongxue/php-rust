@@ -615,7 +615,7 @@ extern "C" fn php_must_emit_ini_deprecation(mut stage: ::core::ffi::c_int) -> bo
         && stage != ZEND_INI_STAGE_SHUTDOWN
         && stage != ZEND_INI_STAGE_ASSERT_OPTIONS;
 }
-unsafe extern "C" fn OnChangeCallback(
+unsafe fn OnChangeCallback(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -751,7 +751,7 @@ unsafe extern "C" fn OnChangeCallback(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateActiveBool(
+unsafe fn OnUpdateActiveBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -771,7 +771,7 @@ unsafe extern "C" fn OnUpdateActiveBool(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateBailBool(
+unsafe fn OnUpdateBailBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -793,7 +793,7 @@ unsafe extern "C" fn OnUpdateBailBool(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateExceptionBool(
+unsafe fn OnUpdateExceptionBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -814,7 +814,7 @@ unsafe extern "C" fn OnUpdateExceptionBool(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateWarningBool(
+unsafe fn OnUpdateWarningBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1405,7 +1405,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -1428,7 +1428,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -1451,7 +1451,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -1494,7 +1494,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

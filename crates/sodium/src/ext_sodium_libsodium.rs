@@ -1196,7 +1196,7 @@ unsafe fn sodium_remove_param_values_from_backtrace(
         }
     }
 }
-unsafe extern "C" fn sodium_exception_create_object(
+unsafe fn sodium_exception_create_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut obj: *mut zend_object = (*zend_ce_exception)

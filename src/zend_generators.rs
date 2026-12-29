@@ -1088,7 +1088,7 @@ unsafe fn check_node_running_in_fiber(mut generator: *mut zend_generator) -> boo
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn zend_generator_dtor_storage(mut object: *mut zend_object) {
+unsafe fn zend_generator_dtor_storage(mut object: *mut zend_object) {
     let mut generator: *mut zend_generator = object as *mut zend_generator;
     let mut current_generator: *mut zend_generator = zend_generator_get_current(generator);
     let mut ex: *mut zend_execute_data = (*generator).execute_data;
@@ -1234,7 +1234,7 @@ unsafe extern "C" fn zend_generator_dtor_storage(mut object: *mut zend_object) {
     }
     zend_generator_close(generator, false);
 }
-unsafe extern "C" fn zend_generator_free_storage(mut object: *mut zend_object) {
+unsafe fn zend_generator_free_storage(mut object: *mut zend_object) {
     let mut generator: *mut zend_generator = object as *mut zend_generator;
     zend_generator_close(generator, false);
     if crate::zend_type_core::ptr_is_present((*generator).func.is_null())
@@ -1284,7 +1284,7 @@ pub unsafe extern "C" fn zend_generator_frame_gc(
     }
     return ht;
 }
-unsafe extern "C" fn zend_generator_get_gc(
+unsafe fn zend_generator_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -1324,7 +1324,7 @@ unsafe extern "C" fn zend_generator_get_gc(
     zend_get_gc_buffer_use(gc_buffer_0, table as *mut *mut zval, n);
     return ht;
 }
-unsafe extern "C" fn zend_generator_create(
+unsafe fn zend_generator_create(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut generator: *mut zend_generator = (if false {
@@ -1410,7 +1410,7 @@ unsafe extern "C" fn zend_generator_create(
     zend_object_std_init(&raw mut (*generator).std, class_type);
     return generator as *mut zend_object;
 }
-unsafe extern "C" fn zend_generator_get_constructor(
+unsafe fn zend_generator_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -2507,10 +2507,10 @@ pub unsafe fn zim_Generator___debugInfo(
         &raw mut val,
     );
 }
-unsafe extern "C" fn zend_generator_iterator_dtor(mut iterator: *mut zend_object_iterator) {
+unsafe fn zend_generator_iterator_dtor(mut iterator: *mut zend_object_iterator) {
     zval_ptr_dtor(&raw mut (*iterator).data);
 }
-unsafe extern "C" fn zend_generator_iterator_valid(
+unsafe fn zend_generator_iterator_valid(
     mut iterator: *mut zend_object_iterator,
 ) -> zend_result {
     let mut generator: *mut zend_generator = (*iterator).data.value.obj as *mut zend_generator;
@@ -2522,7 +2522,7 @@ unsafe extern "C" fn zend_generator_iterator_valid(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-unsafe extern "C" fn zend_generator_iterator_get_data(
+unsafe fn zend_generator_iterator_get_data(
     mut iterator: *mut zend_object_iterator,
 ) -> *mut zval {
     let mut generator: *mut zend_generator = (*iterator).data.value.obj as *mut zend_generator;
@@ -2531,7 +2531,7 @@ unsafe extern "C" fn zend_generator_iterator_get_data(
     root = zend_generator_get_current(generator);
     return &raw mut (*root).value;
 }
-unsafe extern "C" fn zend_generator_iterator_get_key(
+unsafe fn zend_generator_iterator_get_key(
     mut iterator: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -2566,16 +2566,16 @@ unsafe extern "C" fn zend_generator_iterator_get_key(
         (*key).u1.type_info = IS_NULL as uint32_t;
     };
 }
-unsafe extern "C" fn zend_generator_iterator_move_forward(mut iterator: *mut zend_object_iterator) {
+unsafe fn zend_generator_iterator_move_forward(mut iterator: *mut zend_object_iterator) {
     let mut generator: *mut zend_generator = (*iterator).data.value.obj as *mut zend_generator;
     zend_generator_ensure_initialized(generator);
     zend_generator_resume(generator);
 }
-unsafe extern "C" fn zend_generator_iterator_rewind(mut iterator: *mut zend_object_iterator) {
+unsafe fn zend_generator_iterator_rewind(mut iterator: *mut zend_object_iterator) {
     let mut generator: *mut zend_generator = (*iterator).data.value.obj as *mut zend_generator;
     zend_generator_rewind(generator);
 }
-unsafe extern "C" fn zend_generator_iterator_get_gc(
+unsafe fn zend_generator_iterator_get_gc(
     mut iterator: *mut zend_object_iterator,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -2615,7 +2615,7 @@ static zend_generator_iterator_functions: php_zend_helpers::SyncStatic<zend_obje
         ),
     }
 });
-unsafe extern "C" fn zend_generator_get_iterator(
+unsafe fn zend_generator_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,

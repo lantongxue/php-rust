@@ -12950,7 +12950,7 @@ unsafe fn php_splice(
         } else {
             0 as uint32_t
         }) as zend_long) as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     if php_zend_type_core::flags_any_set((*in_hash).u.flags, HASH_FLAG_PACKED as uint32_t) {
@@ -13893,7 +13893,7 @@ pub unsafe fn zif_array_unshift(
     _zend_hash_init(
         &raw mut new_hash,
         zend_hash_num_elements(&*((*stack).value.arr)).wrapping_add(argc),
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     let mut i: uint32_t = 0 as uint32_t;

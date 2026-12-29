@@ -679,7 +679,7 @@ unsafe extern "C" fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_trans
     }
     (*fiber).caller = ::core::ptr::null_mut::<zend_fiber_context>();
 }
-unsafe extern "C" fn zend_test_fiber_object_create(
+unsafe fn zend_test_fiber_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut fiber: *mut zend_test_fiber = ::core::ptr::null_mut::<zend_test_fiber>();
@@ -762,7 +762,7 @@ unsafe extern "C" fn zend_test_fiber_object_create(
     zend_object_std_init(&raw mut (*fiber).std, ce);
     return &raw mut (*fiber).std;
 }
-unsafe extern "C" fn zend_test_fiber_object_destroy(mut object: *mut zend_object) {
+unsafe fn zend_test_fiber_object_destroy(mut object: *mut zend_object) {
     let mut fiber: *mut zend_test_fiber = object as *mut zend_test_fiber;
     if (*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -799,7 +799,7 @@ unsafe extern "C" fn zend_test_fiber_object_destroy(mut object: *mut zend_object
         executor_globals.exception = exception;
     };
 }
-unsafe extern "C" fn zend_test_fiber_object_free(mut object: *mut zend_object) {
+unsafe fn zend_test_fiber_object_free(mut object: *mut zend_object) {
     let mut fiber: *mut zend_test_fiber = object as *mut zend_test_fiber;
     if (*fiber).context.status as ::core::ffi::c_uint
         == ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint

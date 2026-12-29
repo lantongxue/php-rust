@@ -847,7 +847,7 @@ unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
             IsTrueDecision::Object => {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
-                        zend_std_cast_object_tostring
+                        php_zend_helpers::transmute_const(zend_std_cast_object_tostring as *const ())
                            ,
                     ))
                 {
@@ -986,7 +986,7 @@ unsafe extern "C" fn spl_object_storage_from_obj(
     return (obj as *mut ::core::ffi::c_char).offset(-(88 as ::core::ffi::c_ulong as isize))
         as *mut spl_SplObjectStorage;
 }
-unsafe extern "C" fn spl_SplObjectStorage_free_storage(mut object: *mut zend_object) {
+unsafe fn spl_SplObjectStorage_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
     zend_object_std_dtor(&raw mut (*intern).std);
     zend_hash_destroy(&raw mut (*intern).storage);
@@ -1049,7 +1049,7 @@ unsafe fn spl_object_storage_free_hash(
         zend_string_release_ex((*key).key, false);
     }
 }
-unsafe extern "C" fn spl_object_storage_dtor(mut element: *mut zval) {
+unsafe fn spl_object_storage_dtor(mut element: *mut zval) {
     let mut el: *mut spl_SplObjectStorageElement =
         (*element).value.ptr as *mut spl_SplObjectStorageElement;
     if php_zend_type_core::ptr_is_present(el.is_null()) {
@@ -1446,7 +1446,7 @@ unsafe fn spl_object_storage_new_ex(
     }
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn spl_object_storage_clone(
+unsafe fn spl_object_storage_clone(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -1570,7 +1570,7 @@ unsafe fn spl_object_storage_debug_info(mut obj: *mut zend_object) -> *mut HashT
     );
     return debug_info;
 }
-unsafe extern "C" fn spl_object_storage_get_gc(
+unsafe fn spl_object_storage_get_gc(
     mut obj: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -1612,7 +1612,7 @@ unsafe extern "C" fn spl_object_storage_compare_info(
         (*e2).value.ptr as *mut spl_SplObjectStorageElement;
     return zend_compare(&raw mut (*s1).inf, &raw mut (*s2).inf);
 }
-unsafe extern "C" fn spl_object_storage_compare_objects(
+unsafe fn spl_object_storage_compare_objects(
     mut o1: *mut zval,
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1650,7 +1650,7 @@ unsafe extern "C" fn spl_object_storage_compare_objects(
         false,
     );
 }
-unsafe extern "C" fn spl_SplObjectStorage_new(
+unsafe fn spl_SplObjectStorage_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return spl_object_storage_new_ex(class_type, ::core::ptr::null_mut::<zend_object>());
@@ -1772,7 +1772,7 @@ pub unsafe fn zim_SplObjectStorage_attach(
     }
     spl_object_storage_attach(intern, obj, inf);
 }
-unsafe extern "C" fn spl_object_storage_has_dimension(
+unsafe fn spl_object_storage_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -1798,7 +1798,7 @@ unsafe extern "C" fn spl_object_storage_has_dimension(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn spl_object_storage_read_dimension(
+unsafe fn spl_object_storage_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -1852,7 +1852,7 @@ unsafe extern "C" fn spl_object_storage_read_dimension(
         return rv;
     };
 }
-unsafe extern "C" fn spl_object_storage_write_dimension(
+unsafe fn spl_object_storage_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut inf: *mut zval,
@@ -1869,7 +1869,7 @@ unsafe extern "C" fn spl_object_storage_write_dimension(
     }
     spl_object_storage_attach_handle(intern, (*offset).value.obj as *mut zend_object, inf);
 }
-unsafe extern "C" fn spl_multiple_iterator_write_dimension(
+unsafe fn spl_multiple_iterator_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut inf: *mut zval,
@@ -1897,7 +1897,7 @@ unsafe extern "C" fn spl_multiple_iterator_write_dimension(
     }
     spl_object_storage_attach_handle(intern, (*offset).value.obj as *mut zend_object, inf);
 }
-unsafe extern "C" fn spl_object_storage_unset_dimension(
+unsafe fn spl_object_storage_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {

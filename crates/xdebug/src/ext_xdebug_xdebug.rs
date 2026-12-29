@@ -1058,7 +1058,7 @@ pub static mut xdebug_globals: zend_xdebug_globals = _zend_xdebug_globals {
         },
     },
 };
-unsafe extern "C" fn OnUpdateServer(
+unsafe fn OnUpdateServer(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1082,7 +1082,7 @@ unsafe extern "C" fn OnUpdateServer(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateGet(
+unsafe fn OnUpdateGet(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1103,7 +1103,7 @@ unsafe extern "C" fn OnUpdateGet(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdatePost(
+unsafe fn OnUpdatePost(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1124,7 +1124,7 @@ unsafe extern "C" fn OnUpdatePost(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateCookie(
+unsafe fn OnUpdateCookie(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1148,7 +1148,7 @@ unsafe extern "C" fn OnUpdateCookie(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateFiles(
+unsafe fn OnUpdateFiles(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1169,7 +1169,7 @@ unsafe extern "C" fn OnUpdateFiles(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateEnv(
+unsafe fn OnUpdateEnv(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1190,7 +1190,7 @@ unsafe extern "C" fn OnUpdateEnv(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateRequest(
+unsafe fn OnUpdateRequest(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1214,7 +1214,7 @@ unsafe extern "C" fn OnUpdateRequest(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateSession(
+unsafe fn OnUpdateSession(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1238,7 +1238,7 @@ unsafe extern "C" fn OnUpdateSession(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateStartWithRequest(
+unsafe fn OnUpdateStartWithRequest(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1257,7 +1257,7 @@ unsafe extern "C" fn OnUpdateStartWithRequest(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateStartUponError(
+unsafe fn OnUpdateStartUponError(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1276,7 +1276,7 @@ unsafe extern "C" fn OnUpdateStartUponError(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateRemovedSetting(
+unsafe fn OnUpdateRemovedSetting(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1307,7 +1307,7 @@ unsafe extern "C" fn OnUpdateRemovedSetting(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateChangedSetting(
+unsafe fn OnUpdateChangedSetting(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1338,7 +1338,7 @@ unsafe extern "C" fn OnUpdateChangedSetting(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateCtrlSocket(
+unsafe fn OnUpdateCtrlSocket(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1357,7 +1357,7 @@ unsafe extern "C" fn OnUpdateCtrlSocket(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn display_removed_setting(
+pub unsafe fn display_removed_setting(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -1371,7 +1371,7 @@ pub unsafe extern "C" fn display_removed_setting(
         ),
     );
 }
-pub unsafe extern "C" fn display_changed_setting(
+pub unsafe fn display_changed_setting(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -1385,7 +1385,7 @@ pub unsafe extern "C" fn display_changed_setting(
         ),
     );
 }
-pub unsafe extern "C" fn display_control_socket(
+pub unsafe fn display_control_socket(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -1421,7 +1421,7 @@ static xdebug_start_with_request_types: php_zend_helpers::SyncStatic<[*const ::c
     b"no\0" as *const u8 as *const ::core::ffi::c_char,
     b"trigger\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-pub unsafe extern "C" fn display_start_with_request(
+pub unsafe fn display_start_with_request(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -1465,7 +1465,7 @@ static xdebug_start_upon_error_types: php_zend_helpers::SyncStatic<[*const ::cor
     b"yes\0" as *const u8 as *const ::core::ffi::c_char,
     b"no\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-pub unsafe extern "C" fn display_start_upon_error(
+pub unsafe fn display_start_upon_error(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -3781,7 +3781,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.mode\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5640 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -3842,7 +3842,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.output_dir\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5648 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -3861,7 +3861,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.use_compression\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5681 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -3880,7 +3880,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.trigger_value\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5656 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -3899,7 +3899,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.file_link_format\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5664 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -3918,7 +3918,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.filename_format\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5672 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -3959,7 +3959,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.path_mapping\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5680 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -3978,7 +3978,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.log\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5712 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -3997,7 +3997,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.log_level\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5720 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4017,7 +4017,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.var_display_max_children\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5688 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4037,7 +4037,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.var_display_max_data\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5696 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4057,7 +4057,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.var_display_max_depth\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5704 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4077,7 +4077,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.max_nesting_level\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5504 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4096,7 +4096,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.cli_color\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5616 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4116,7 +4116,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.force_display_errors\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5595 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4124,7 +4124,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4137,7 +4137,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.force_error_reporting\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5600 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4154,7 +4154,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.halt_level\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5608 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4174,7 +4174,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.max_stack_frames\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5584 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4194,7 +4194,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.show_error_trace\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5593 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4202,7 +4202,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4217,7 +4217,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.show_exception_trace\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5592 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4225,7 +4225,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4239,7 +4239,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.show_local_vars\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5594 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4247,7 +4247,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4413,7 +4413,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.dump_globals\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5624 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4421,7 +4421,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4435,7 +4435,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.dump_once\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5625 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4443,7 +4443,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4457,7 +4457,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.dump_undefined\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5626 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4465,7 +4465,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4480,7 +4480,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.profiler_output_name\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5728 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4498,7 +4498,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.profiler_append\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5736 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4506,7 +4506,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4519,7 +4519,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.cloud_id\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5520 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4536,7 +4536,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.client_host\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5544 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4555,7 +4555,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.client_port\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5536 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4575,7 +4575,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.discover_client_host\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5552 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4583,7 +4583,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4598,7 +4598,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.client_discovery_header\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5560 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4618,7 +4618,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.idekey\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5576 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4638,7 +4638,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.connect_timeout_ms\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5568 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4657,7 +4657,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.scream\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5627 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4665,7 +4665,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4680,7 +4680,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.gc_stats_output_name\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5632 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4699,7 +4699,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.trace_output_name\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 5744 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4718,7 +4718,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.trace_format\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5760 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4737,7 +4737,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.trace_options\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 5752 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4757,7 +4757,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"xdebug.collect_assignments\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5768 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4765,7 +4765,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4779,7 +4779,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.collect_params\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5769 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4787,7 +4787,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4801,7 +4801,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"xdebug.collect_return\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5770 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4809,7 +4809,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

@@ -59,7 +59,7 @@ struct UserConfigCacheEntry {
 }
 
 /// user_config_cache_entry_dtor (cgi_main.c:181-188).
-unsafe extern "C" fn user_config_cache_entry_dtor(el: *mut crate::zend_hash::zval) {
+unsafe fn user_config_cache_entry_dtor(el: *mut crate::zend_hash::zval) {
     let entry = (*el).value.ptr as *mut UserConfigCacheEntry;
     crate::zend_hash::zend_hash_destroy(std::mem::transmute(
         (*entry).user_config,
@@ -99,12 +99,12 @@ pub static mut CGI_INI_ENTRIES: [crate::zend_ini::zend_ini_entry_def; 9] = {
     ) -> E {
         E {
             name: name.as_ptr() as *const c_char,
-            on_modify: Some(crate::zend_ini::OnUpdateBool),
+            on_modify: Some(php_zend_helpers::transmute_const(crate::zend_ini::OnUpdateBool as *const ())),
             mh_arg1: offset as *mut c_void,
             mh_arg2: &raw mut CGI_GLOBALS as *mut c_void,
             mh_arg3: std::ptr::null_mut(),
             value: value.as_ptr() as *const c_char,
-            displayer: Some(crate::zend_ini::zend_ini_boolean_displayer_cb),
+            displayer: Some(php_zend_helpers::transmute_const(crate::zend_ini::zend_ini_boolean_displayer_cb as *const ())),
             value_length: (value.len() - 1) as u32,
             name_length: (name.len() - 1) as u16,
             modifiable: modifiable as u8,
@@ -137,7 +137,7 @@ pub static mut CGI_INI_ENTRIES: [crate::zend_ini::zend_ini_entry_def; 9] = {
         ),
         E {
             name: b"cgi.redirect_status_env\0" as *const u8 as *const c_char,
-            on_modify: Some(crate::zend_ini::OnUpdateString),
+            on_modify: Some(php_zend_helpers::transmute_const(crate::zend_ini::OnUpdateString as *const ())),
             mh_arg1: std::mem::offset_of!(CgiGlobals, redirect_status_env)
                 as *mut c_void,
             mh_arg2: &raw mut CGI_GLOBALS as *mut c_void,
@@ -884,7 +884,7 @@ unsafe fn php_cgi_ini_activate_user_config(
             8,
             Some(std::mem::transmute::<
                 unsafe extern "C" fn(*mut crate::main_php_ini::zval),
-                unsafe extern "C" fn(*mut crate::zend_hash::zval),
+                unsafe fn(*mut crate::zend_hash::zval),
             >(crate::main_php_ini::config_zval_dtor)),
             true,
         );

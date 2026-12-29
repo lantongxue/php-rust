@@ -1331,7 +1331,7 @@ pub unsafe fn zm_startup_password(
     _zend_hash_init(
         &raw mut php_password_algos,
         4 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         true,
     );
     // NOTE (round 12, kept in round 514 re-transpile with

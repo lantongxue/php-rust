@@ -1091,7 +1091,7 @@ unsafe fn file_globals_dtor(mut file_globals_p: *mut php_file_globals) {
         free((*file_globals_p).tmp_host_buf as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn OnUpdateAutoDetectLineEndings(
+unsafe fn OnUpdateAutoDetectLineEndings(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -10153,7 +10153,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"user_agent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -10173,7 +10173,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"from\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -10193,7 +10193,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"default_socket_timeout\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -10221,7 +10221,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

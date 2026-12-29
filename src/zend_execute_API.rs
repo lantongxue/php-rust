@@ -1190,7 +1190,7 @@ pub unsafe extern "C" fn init_executor() {
     _zend_hash_init(
         &raw mut executor_globals.symbol_table,
         64 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     zend_llist_apply(
@@ -1274,7 +1274,7 @@ unsafe extern "C" fn zval_call_destructor(mut zv: *mut zval) -> ::core::ffi::c_i
         },
     );
 }
-unsafe extern "C" fn zend_unclean_zval_ptr_dtor(mut zv: *mut zval) {
+unsafe fn zend_unclean_zval_ptr_dtor(mut zv: *mut zval) {
     if crate::zend_type_core::dtor_deref_indirect(
         zval_get_type(zv) as ::core::ffi::c_int,
     ) {
@@ -1780,7 +1780,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             ::core::mem::transmute::<
                 php_zend_layout::OptExternFn1<*mut zval, ()>,
                 php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-            >(Some(zval_ptr_dtor)),
+            >(Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ()))),
             true,
         );
         zend_stack_clean(
@@ -1788,7 +1788,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             ::core::mem::transmute::<
                 php_zend_layout::OptExternFn1<*mut zval, ()>,
                 php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-            >(Some(zval_ptr_dtor)),
+            >(Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ()))),
             true,
         );
     } else {

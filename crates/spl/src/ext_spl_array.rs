@@ -1019,7 +1019,7 @@ unsafe fn spl_array_get_pos_ptr(
         .offset((*intern).ht_iter as isize))
     .pos;
 }
-unsafe extern "C" fn spl_array_object_free_storage(mut object: *mut zend_object) {
+unsafe fn spl_array_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut spl_array_object = spl_array_from_obj(&mut *(object));
     if (*intern).ht_iter != -(1 as ::core::ffi::c_int) as uint32_t {
         zend_hash_iterator_del((*intern).ht_iter);
@@ -1146,7 +1146,7 @@ unsafe fn spl_array_object_new_ex(
     (*intern).ht_iter = -(1 as ::core::ffi::c_int) as uint32_t;
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn spl_array_object_new(
+unsafe fn spl_array_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return spl_array_object_new_ex(
@@ -1155,7 +1155,7 @@ unsafe extern "C" fn spl_array_object_new(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn spl_array_object_clone(mut old_object: *mut zend_object) -> *mut zend_object {
+unsafe fn spl_array_object_clone(mut old_object: *mut zend_object) -> *mut zend_object {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     new_object = spl_array_object_new_ex(
         (*old_object).ce as *mut zend_class_entry,
@@ -1574,7 +1574,7 @@ unsafe fn spl_array_read_dimension_ex(
     }
     return ret;
 }
-unsafe extern "C" fn spl_array_read_dimension(
+unsafe fn spl_array_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -1655,7 +1655,7 @@ unsafe fn spl_array_write_dimension_ex(
         zend_hash_index_update(ht, key.h, value as *mut zval);
     };
 }
-unsafe extern "C" fn spl_array_write_dimension(
+unsafe fn spl_array_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut value: *mut zval,
@@ -1737,7 +1737,7 @@ unsafe fn spl_array_unset_dimension_ex(
         zend_hash_index_del(ht, key.h);
     };
 }
-unsafe extern "C" fn spl_array_unset_dimension(
+unsafe fn spl_array_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
@@ -1833,7 +1833,7 @@ unsafe fn spl_array_has_dimension_ex(
     }
     return result;
 }
-unsafe extern "C" fn spl_array_has_dimension(
+unsafe fn spl_array_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -2019,7 +2019,7 @@ pub unsafe fn zim_ArrayObject_getArrayCopy(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-unsafe extern "C" fn spl_array_get_properties_for(
+unsafe fn spl_array_get_properties_for(
     mut object: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
@@ -2093,7 +2093,7 @@ unsafe fn spl_array_get_debug_info(mut obj: *mut zend_object) -> *mut HashTable 
         return debug_info;
     };
 }
-unsafe extern "C" fn spl_array_get_gc(
+unsafe fn spl_array_get_gc(
     mut obj: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_data_count: *mut ::core::ffi::c_int,
@@ -2103,7 +2103,7 @@ unsafe extern "C" fn spl_array_get_gc(
     *gc_data_count = 1 as ::core::ffi::c_int;
     return zend_std_get_properties(obj);
 }
-unsafe extern "C" fn spl_array_read_property(
+unsafe fn spl_array_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -2137,7 +2137,7 @@ unsafe extern "C" fn spl_array_read_property(
     }
     return zend_std_read_property(object, name, type_0, cache_slot, rv as *mut zval) as *mut zval;
 }
-unsafe extern "C" fn spl_array_write_property(
+unsafe fn spl_array_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn spl_array_write_property(
     }
     return zend_std_write_property(object, name, value as *mut zval, cache_slot) as *mut zval;
 }
-unsafe extern "C" fn spl_array_get_property_ptr_ptr(
+unsafe fn spl_array_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -2221,7 +2221,7 @@ unsafe extern "C" fn spl_array_get_property_ptr_ptr(
     }
     return zend_std_get_property_ptr_ptr(object, name, type_0, cache_slot) as *mut zval;
 }
-unsafe extern "C" fn spl_array_has_property(
+unsafe fn spl_array_has_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
@@ -2254,7 +2254,7 @@ unsafe extern "C" fn spl_array_has_property(
     }
     return zend_std_has_property(object, name, has_set_exists, cache_slot);
 }
-unsafe extern "C" fn spl_array_unset_property(
+unsafe fn spl_array_unset_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -2287,7 +2287,7 @@ unsafe extern "C" fn spl_array_unset_property(
     }
     zend_std_unset_property(object, name, cache_slot);
 }
-unsafe extern "C" fn spl_array_compare_objects(
+unsafe fn spl_array_compare_objects(
     mut o1: *mut zval,
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -2454,7 +2454,7 @@ unsafe fn spl_array_set_array(
                 (*(*(*array).value.obj).handlers).get_properties;
             if handler
                 != Some(
-                    zend_std_get_properties
+                    php_zend_helpers::transmute_const(zend_std_get_properties as *const ())
                        ,
                 )
                 || (*(*(*array).value.obj).handlers)
@@ -2827,7 +2827,7 @@ unsafe fn spl_array_object_count_elements_helper(
         return zend_hash_num_elements(&*(aht)) as zend_long;
     };
 }
-unsafe extern "C" fn spl_array_object_count_elements(
+unsafe fn spl_array_object_count_elements(
     mut object: *mut zend_object,
     mut count: *mut zend_long,
 ) -> zend_result {
@@ -3623,16 +3623,16 @@ unsafe fn spl_array_next(mut intern: *mut spl_array_object) -> zend_result {
     let mut aht: *mut HashTable = spl_array_get_hash_table(intern);
     return spl_array_next_ex(intern, aht);
 }
-pub(crate) unsafe extern "C" fn spl_array_it_dtor(mut iter: *mut zend_object_iterator) {
+pub(crate) unsafe fn spl_array_it_dtor(mut iter: *mut zend_object_iterator) {
     zval_ptr_dtor(&raw mut (*iter).data);
 }
-unsafe extern "C" fn spl_array_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
+unsafe fn spl_array_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
     let mut object: *mut spl_array_object =
         spl_array_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
     let mut aht: *mut HashTable = spl_array_get_hash_table(object);
     return zend_hash_has_more_elements_ex(aht, spl_array_get_pos_ptr(aht, object));
 }
-unsafe extern "C" fn spl_array_it_get_current_data(
+unsafe fn spl_array_it_get_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
     let mut array_iter: *mut spl_array_iterator = iter as *mut spl_array_iterator;
@@ -3760,7 +3760,7 @@ unsafe extern "C" fn spl_array_it_get_current_data(
     }
     return data;
 }
-unsafe extern "C" fn spl_array_it_get_current_key(
+unsafe fn spl_array_it_get_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -3769,7 +3769,7 @@ unsafe extern "C" fn spl_array_it_get_current_key(
     let mut aht: *mut HashTable = spl_array_get_hash_table(object);
     zend_hash_get_current_key_zval_ex(aht, key as *mut zval, spl_array_get_pos_ptr(aht, object));
 }
-unsafe extern "C" fn spl_array_it_move_forward(mut iter: *mut zend_object_iterator) {
+unsafe fn spl_array_it_move_forward(mut iter: *mut zend_object_iterator) {
     let mut object: *mut spl_array_object =
         spl_array_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
     let mut aht: *mut HashTable = spl_array_get_hash_table(object);
@@ -3787,12 +3787,12 @@ unsafe fn spl_array_rewind(mut intern: *mut spl_array_object) {
         spl_array_skip_protected(intern, aht);
     };
 }
-unsafe extern "C" fn spl_array_it_rewind(mut iter: *mut zend_object_iterator) {
+unsafe fn spl_array_it_rewind(mut iter: *mut zend_object_iterator) {
     let mut object: *mut spl_array_object =
         spl_array_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
     spl_array_rewind(object);
 }
-unsafe extern "C" fn spl_array_it_get_gc(
+unsafe fn spl_array_it_get_gc(
     mut iter: *mut zend_object_iterator,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -3821,12 +3821,12 @@ static spl_array_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_fun
         rewind: Some(spl_array_it_rewind),
         invalidate_current: None,
         get_gc: Some(
-            spl_array_it_get_gc
+            php_zend_helpers::transmute_const(spl_array_it_get_gc as *const ())
                ,
         ),
     }
 });
-unsafe extern "C" fn spl_array_get_iterator(
+unsafe fn spl_array_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,

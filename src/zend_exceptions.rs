@@ -1008,7 +1008,7 @@ static mut default_exception_handlers: zend_object_handlers = _zend_object_handl
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn zend_implement_throwable(
+unsafe fn zend_implement_throwable(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
@@ -1330,7 +1330,7 @@ unsafe fn zend_update_property_num_checked(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-unsafe extern "C" fn zend_default_exception_new(
+unsafe fn zend_default_exception_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut tmp: zval = _zval_struct {

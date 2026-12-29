@@ -4156,7 +4156,7 @@ fn inflate_context_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_sub(::core::mem::offset_of!(RustInflateContext, std)) as *mut RustInflateContext;
 }
-unsafe extern "C" fn inflate_context_create_object(
+unsafe fn inflate_context_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut RustInflateContext = zend_object_alloc(
@@ -4172,7 +4172,7 @@ unsafe extern "C" fn inflate_context_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn inflate_context_get_constructor(
+unsafe fn inflate_context_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -4182,7 +4182,7 @@ unsafe extern "C" fn inflate_context_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn inflate_context_free_obj(mut object: *mut zend_object) {
+unsafe fn inflate_context_free_obj(mut object: *mut zend_object) {
     let mut intern: *mut RustInflateContext = inflate_context_from_obj(object);
     if php_zend_type_core::ptr_is_present((*intern).inflateDict.is_null()) {
         _efree((*intern).inflateDict as *mut ::core::ffi::c_void);
@@ -4228,7 +4228,7 @@ fn deflate_context_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(176 as ::core::ffi::c_ulong as isize)) as *mut php_zlib_context;
 }
-unsafe extern "C" fn deflate_context_create_object(
+unsafe fn deflate_context_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_zlib_context = zend_object_alloc(
@@ -4239,7 +4239,7 @@ unsafe extern "C" fn deflate_context_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn deflate_context_get_constructor(
+unsafe fn deflate_context_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -4249,7 +4249,7 @@ unsafe extern "C" fn deflate_context_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn deflate_context_free_obj(mut object: *mut zend_object) {
+unsafe fn deflate_context_free_obj(mut object: *mut zend_object) {
     let mut intern: *mut php_zlib_context = deflate_context_from_obj(object);
     deflateEnd(&raw mut (*intern).Z);
     zend_object_std_dtor(&raw mut (*intern).std);
@@ -14955,7 +14955,7 @@ pub unsafe fn zif_deflate_add(
         }
     };
 }
-unsafe extern "C" fn OnUpdate_zlib_output_compression(
+unsafe fn OnUpdate_zlib_output_compression(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -15040,7 +15040,7 @@ unsafe extern "C" fn OnUpdate_zlib_output_compression(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdate_zlib_output_handler(
+unsafe fn OnUpdate_zlib_output_handler(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -15146,7 +15146,7 @@ pub unsafe fn zm_startup_zlib(
     );
     inflate_context_object_handlers.clone_obj = None;
     inflate_context_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     deflate_context_ce = register_class_DeflateContext();
@@ -15171,7 +15171,7 @@ pub unsafe fn zm_startup_zlib(
     );
     deflate_context_object_handlers.clone_obj = None;
     deflate_context_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     register_zlib_symbols(module_number);
@@ -15332,7 +15332,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -15347,7 +15347,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"zlib.output_compression_level\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

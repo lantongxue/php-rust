@@ -454,7 +454,7 @@ fn sysvshm_from_obj(mut obj: *mut zend_object) -> *mut sysvshm_shm {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut sysvshm_shm;
 }
-unsafe extern "C" fn sysvshm_create_object(
+unsafe fn sysvshm_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut sysvshm_shm = zend_object_alloc(
@@ -465,7 +465,7 @@ unsafe extern "C" fn sysvshm_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn sysvshm_get_constructor(
+unsafe fn sysvshm_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -475,7 +475,7 @@ unsafe extern "C" fn sysvshm_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn sysvshm_free_obj(mut object: *mut zend_object) {
+unsafe fn sysvshm_free_obj(mut object: *mut zend_object) {
     let mut sysvshm: *mut sysvshm_shm = sysvshm_from_obj(object);
     if php_zend_type_core::ptr_is_present((*sysvshm).ptr.is_null()) {
         shmdt((*sysvshm).ptr as *mut ::core::ffi::c_void);
@@ -542,7 +542,7 @@ pub unsafe fn zm_startup_sysvshm(
     );
     sysvshm_object_handlers.clone_obj = None;
     sysvshm_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     if cfg_get_long(

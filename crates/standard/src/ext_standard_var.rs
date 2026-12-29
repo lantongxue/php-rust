@@ -3047,7 +3047,7 @@ unsafe fn php_var_serialize_get_sleep_props(
     _zend_hash_init(
         ht,
         zend_hash_num_elements(&*(sleep_retval)),
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     let mut __ht: *const HashTable = sleep_retval;
@@ -3825,7 +3825,7 @@ unsafe extern "C" fn php_var_serialize_intern(
                         .is_none()
                     && (*(*(*struc).value.obj).handlers).get_properties
                         == Some(
-                            zend_std_get_properties
+                            php_zend_helpers::transmute_const(zend_std_get_properties as *const ())
                                ,
                         )
                     && !zend_object_is_lazy(&*((*struc).value.obj))
@@ -4044,7 +4044,7 @@ pub unsafe extern "C" fn php_var_serialize_init() -> php_serialize_data_t {
         _zend_hash_init(
             &raw mut (*d).ht,
             16 as uint32_t,
-            Some(zval_ptr_dtor),
+            Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
             false,
         );
         (*d).n = 0 as uint32_t;
@@ -4912,7 +4912,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"unserialize_max_depth\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 1352 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

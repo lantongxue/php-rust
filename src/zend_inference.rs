@@ -28132,7 +28132,7 @@ unsafe fn _zend_update_type_info(
                             || (*ce_0).c2rust_unnamed_0.create_object.is_some()
                             || (*(*ce_0).default_object_handlers).write_property
                                 != Some(
-                                    zend_std_write_property
+                                    php_zend_helpers::transmute_const(zend_std_write_property as *const ())
                                        ,
                                 )
                             || (*ssa_var_info.offset((*ssa_op).op1_use as isize))
@@ -36590,7 +36590,7 @@ unsafe fn _zend_update_type_info(
                                                 && (*ce_1).c2rust_unnamed_0.create_object.is_none()
                                                 && (*(*ce_1).default_object_handlers).read_property
                                                     == Some(
-                                                        zend_std_read_property
+                                                        php_zend_helpers::transmute_const(zend_std_read_property as *const ())
                                                            ,
                                                     ) && crate::zend_type_core::ptr_is_absent((*ce_1).__get.is_null())
                                                 && !result_may_be_separated(ssa, ssa_op)
@@ -43763,12 +43763,12 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                         || crate::zend_type_core::ptr_is_absent(ce.is_null()) || (*ce).c2rust_unnamed_0.create_object.is_some()
                         || (*(*ce).default_object_handlers).write_property
                             != Some(
-                                zend_std_write_property
+                                php_zend_helpers::transmute_const(zend_std_write_property as *const ())
                                    ,
                             )
                         || (*(*ce).default_object_handlers).get_property_ptr_ptr
                             != Some(
-                                zend_std_get_property_ptr_ptr
+                                php_zend_helpers::transmute_const(zend_std_get_property_ptr_ptr as *const ())
                                    ,
                             ) || crate::zend_type_core::ptr_is_present((*ce).__get.is_null()) || crate::zend_type_core::ptr_is_present((*ce).__set.is_null())
                         || crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null())

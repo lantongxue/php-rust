@@ -638,7 +638,7 @@ fn sysvmsg_queue_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut sysvmsg_queue_t;
 }
-unsafe extern "C" fn sysvmsg_queue_create_object(
+unsafe fn sysvmsg_queue_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut sysvmsg_queue_t = zend_object_alloc(
@@ -649,7 +649,7 @@ unsafe extern "C" fn sysvmsg_queue_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn sysvmsg_queue_get_constructor(
+unsafe fn sysvmsg_queue_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -659,7 +659,7 @@ unsafe extern "C" fn sysvmsg_queue_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn sysvmsg_queue_free_obj(mut object: *mut zend_object) {
+unsafe fn sysvmsg_queue_free_obj(mut object: *mut zend_object) {
     let mut sysvmsg_queue: *mut sysvmsg_queue_t = sysvmsg_queue_from_obj(object);
     zend_object_std_dtor(&raw mut (*sysvmsg_queue).std);
 }
@@ -689,7 +689,7 @@ pub unsafe fn zm_startup_sysvmsg(
     );
     sysvmsg_queue_object_handlers.clone_obj = None;
     sysvmsg_queue_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     register_sysvmsg_symbols(module_number);

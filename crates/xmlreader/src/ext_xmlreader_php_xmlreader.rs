@@ -1294,7 +1294,7 @@ unsafe fn xmlreader_property_reader(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xmlreader_get_property_ptr_ptr(
+unsafe fn xmlreader_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -1342,7 +1342,7 @@ unsafe fn xmlreader_get_prop_handler(
         return hnd;
     };
 }
-unsafe extern "C" fn xmlreader_has_property(
+unsafe fn xmlreader_has_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -1380,7 +1380,7 @@ unsafe extern "C" fn xmlreader_has_property(
     }
     return zend_std_has_property(object, name, type_0, cache_slot);
 }
-unsafe extern "C" fn xmlreader_read_property(
+unsafe fn xmlreader_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -1410,7 +1410,7 @@ unsafe extern "C" fn xmlreader_read_property(
     }
     return retval;
 }
-unsafe extern "C" fn xmlreader_write_property(
+unsafe fn xmlreader_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -1431,7 +1431,7 @@ unsafe extern "C" fn xmlreader_write_property(
     }
     return value;
 }
-pub unsafe extern "C" fn xmlreader_unset_property(
+pub unsafe fn xmlreader_unset_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -1451,7 +1451,7 @@ pub unsafe extern "C" fn xmlreader_unset_property(
     }
     zend_std_unset_property(object, name, cache_slot);
 }
-unsafe extern "C" fn xmlreader_get_method(
+unsafe fn xmlreader_get_method(
     mut obj: *mut *mut zend_object,
     mut name: *mut zend_string,
     mut key: *const zval,
@@ -1478,7 +1478,7 @@ unsafe extern "C" fn xmlreader_get_method(
     }
     return method;
 }
-unsafe extern "C" fn xmlreader_get_debug_info(
+unsafe fn xmlreader_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -1715,12 +1715,12 @@ unsafe fn xmlreader_free_resources(mut intern: *mut xmlreader_object) {
         (*intern).schema = NULL_0;
     }
 }
-pub unsafe extern "C" fn xmlreader_objects_free_storage(mut object: *mut zend_object) {
+pub unsafe fn xmlreader_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut xmlreader_object = php_xmlreader_fetch_object(object);
     zend_object_std_dtor(&raw mut (*intern).std);
     xmlreader_free_resources(intern);
 }
-pub unsafe extern "C" fn xmlreader_objects_new(
+pub unsafe fn xmlreader_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut xmlreader_object = ::core::ptr::null_mut::<xmlreader_object>();

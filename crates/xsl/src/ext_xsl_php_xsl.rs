@@ -1101,7 +1101,7 @@ pub static mut xsl_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn xsl_objects_get_gc(
+unsafe fn xsl_objects_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -1125,7 +1125,7 @@ pub unsafe extern "C" fn xsl_free_sheet(mut intern: *mut xsl_object) {
         (*intern).ptr = NULL;
     }
 }
-pub unsafe extern "C" fn xsl_objects_free_storage(mut object: *mut zend_object) {
+pub unsafe fn xsl_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut xsl_object = php_xsl_fetch_object(object);
     zend_object_std_dtor(&raw mut (*intern).std);
     if php_zend_type_core::ptr_is_present((*intern).parameter.is_null()) {
@@ -1221,7 +1221,7 @@ pub unsafe extern "C" fn xsl_objects_free_storage(mut object: *mut zend_object) 
         zend_string_release((*intern).profiling as *mut zend_string);
     }
 }
-pub unsafe extern "C" fn xsl_objects_new(
+pub unsafe fn xsl_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut xsl_object = ::core::ptr::null_mut::<xsl_object>();
@@ -1290,7 +1290,7 @@ unsafe fn xsl_objects_write_property_with_validation(
     }
     return property;
 }
-unsafe extern "C" fn xsl_objects_write_property(
+unsafe fn xsl_objects_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
@@ -1336,7 +1336,7 @@ unsafe fn xsl_is_validated_property(mut member: *const zend_string) -> bool {
     );
     return crate::xsl_core::is_validated_property(name);
 }
-unsafe extern "C" fn xsl_objects_get_property_ptr_ptr(
+unsafe fn xsl_objects_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -1348,7 +1348,7 @@ unsafe extern "C" fn xsl_objects_get_property_ptr_ptr(
     return zend_std_get_property_ptr_ptr(object, member, type_0, cache_slot)
         as *mut zval;
 }
-unsafe extern "C" fn xsl_objects_read_property(
+unsafe fn xsl_objects_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -1370,7 +1370,7 @@ unsafe extern "C" fn xsl_objects_read_property(
     return zend_std_read_property(object, member, type_0, cache_slot, rv as *mut zval)
         as *mut zval;
 }
-unsafe extern "C" fn xsl_objects_unset_property(
+unsafe fn xsl_objects_unset_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,

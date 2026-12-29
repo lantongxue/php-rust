@@ -407,7 +407,7 @@ pub unsafe fn zend_test_mm_custom_handlers_rinit() {
         zend_test_mm_custom_handlers_init();
     }
 }
-unsafe extern "C" fn OnUpdateZendTestMMCustomHandlersEnabled(
+unsafe fn OnUpdateZendTestMMCustomHandlersEnabled(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -469,7 +469,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

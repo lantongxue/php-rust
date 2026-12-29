@@ -627,7 +627,7 @@ pub const PHP_OUTPUT_HANDLER_FINAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_i
 pub const PHP_OUTPUT_HANDLER_CONT: ::core::ffi::c_int = PHP_OUTPUT_HANDLER_WRITE;
 pub const PHP_OUTPUT_HANDLER_END: ::core::ffi::c_int = PHP_OUTPUT_HANDLER_FINAL;
 pub const PHP_OUTPUT_HANDLER_STDFLAGS: ::core::ffi::c_int = 0x70 as ::core::ffi::c_int;
-unsafe extern "C" fn tag_dtor(mut zv: *mut zval) {
+unsafe fn tag_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
 }
 unsafe fn php_ini_on_update_tags(
@@ -728,7 +728,7 @@ unsafe fn php_ini_on_update_tags(
     _efree(tmp as *mut ::core::ffi::c_void);
     return SUCCESS;
 }
-unsafe extern "C" fn OnUpdateSessionTags(
+unsafe fn OnUpdateSessionTags(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -758,7 +758,7 @@ unsafe extern "C" fn OnUpdateSessionTags(
         php_zend_type_core::value_is_nonzero(true_0),
     ) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateOutputTags(
+unsafe fn OnUpdateOutputTags(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -850,7 +850,7 @@ unsafe fn php_ini_on_update_hosts(
     _efree(tmp as *mut ::core::ffi::c_void);
     return SUCCESS;
 }
-unsafe extern "C" fn OnUpdateSessionHosts(
+unsafe fn OnUpdateSessionHosts(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -876,7 +876,7 @@ unsafe extern "C" fn OnUpdateSessionHosts(
         php_zend_type_core::value_is_nonzero(true_0),
     ) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateOutputHosts(
+unsafe fn OnUpdateOutputHosts(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,

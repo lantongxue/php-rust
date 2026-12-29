@@ -3658,28 +3658,28 @@ pub unsafe extern "C" fn php_uri_object_create(
     (*uri_object).uri = NULL_0;
     return uri_object;
 }
-unsafe extern "C" fn php_uri_object_create_rfc3986(
+unsafe fn php_uri_object_create_rfc3986(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_uri_object_create
        )(ce, &raw const php_uri_parser_rfc3986 as *const _))
     .std;
 }
-unsafe extern "C" fn php_uri_object_create_whatwg(
+unsafe fn php_uri_object_create_whatwg(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_uri_object_create
        )(ce, &raw const php_uri_parser_whatwg as *const _))
     .std;
 }
-pub unsafe extern "C" fn php_uri_object_handler_free(mut object: *mut zend_object) {
+pub unsafe fn php_uri_object_handler_free(mut object: *mut zend_object) {
     let mut uri_object: *mut php_uri_object = php_uri_object_from_obj(object);
     (*(*uri_object).parser)
         .destroy
         .expect("non-null function pointer")((*uri_object).uri);
     zend_object_std_dtor(&raw mut (*uri_object).std);
 }
-pub unsafe extern "C" fn php_uri_object_handler_clone(
+pub unsafe fn php_uri_object_handler_clone(
     mut object: *mut zend_object,
 ) -> *mut zend_object {
     let mut uri_object: *mut php_uri_object = php_uri_object_from_obj(object);

@@ -7313,7 +7313,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
             .is_none()
         && (*(*(*expr).value.obj).handlers).get_properties
             == Some(
-                zend_std_get_properties,
+                php_zend_helpers::transmute_const(zend_std_get_properties as *const ()),
             )
         && (!zend_object_is_lazy_proxy(&*((*expr).value.obj))
             || !zend_lazy_object_initialized(&*((*expr).value.obj)))

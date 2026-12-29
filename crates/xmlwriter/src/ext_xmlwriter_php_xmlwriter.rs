@@ -781,12 +781,12 @@ unsafe fn xmlwriter_destroy_libxml_objects(
         (*intern).output = ::core::ptr::null_mut::<smart_str>();
     }
 }
-unsafe extern "C" fn xmlwriter_object_dtor(mut object: *mut zend_object) {
+unsafe fn xmlwriter_object_dtor(mut object: *mut zend_object) {
     let mut intern: *mut ze_xmlwriter_object = php_xmlwriter_fetch_object(object);
     xmlwriter_destroy_libxml_objects(intern);
     zend_objects_destroy_object(object);
 }
-unsafe extern "C" fn xmlwriter_object_new(
+unsafe fn xmlwriter_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut ze_xmlwriter_object = ::core::ptr::null_mut::<

@@ -1,3 +1,4 @@
+use crate::zend_variables::zval_internal_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -142,7 +143,6 @@ extern "C" {
         len: size_t,
     ) -> *mut zval;
     fn rc_dtor_func(p: *mut zend_refcounted);
-    fn zval_internal_ptr_dtor(zvalue: *mut zval);
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     fn zend_str_tolower_copy(
         dest: *mut ::core::ffi::c_char,
@@ -621,7 +621,7 @@ static mut false_const: *mut zend_constant =
 static mut true_const: *mut zend_constant =
     ::core::ptr::null::<zend_constant>() as *mut zend_constant;
 #[no_mangle]
-pub unsafe extern "C" fn free_zend_constant(mut zv: *mut zval) {
+pub unsafe fn free_zend_constant(mut zv: *mut zval) {
     let mut c: *mut zend_constant = (*zv).value.ptr as *mut zend_constant;
     if !crate::zend_type_core::const_is_persistent((*c).value.u2.constant_flags) {
         zval_ptr_dtor_nogc(&raw mut (*c).value);

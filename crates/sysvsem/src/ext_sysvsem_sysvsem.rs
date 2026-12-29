@@ -998,7 +998,7 @@ fn sysvsem_from_obj(mut obj: *mut zend_object) -> *mut sysvsem_sem {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut sysvsem_sem;
 }
-unsafe extern "C" fn sysvsem_create_object(
+unsafe fn sysvsem_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut sysvsem_sem = zend_object_alloc(
@@ -1009,7 +1009,7 @@ unsafe extern "C" fn sysvsem_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn sysvsem_get_constructor(
+unsafe fn sysvsem_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1019,7 +1019,7 @@ unsafe extern "C" fn sysvsem_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn sysvsem_free_obj(mut object: *mut zend_object) {
+unsafe fn sysvsem_free_obj(mut object: *mut zend_object) {
     let mut sem_ptr: *mut sysvsem_sem = sysvsem_from_obj(object);
     let mut sop: [sembuf; 2] = [sembuf {
         sem_num: 0,
@@ -1072,7 +1072,7 @@ pub unsafe fn zm_startup_sysvsem(
     );
     sysvsem_object_handlers.clone_obj = None;
     sysvsem_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     return SUCCESS;

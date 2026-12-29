@@ -1000,7 +1000,7 @@ pub const ZEND_HASH_APPLY_REMOVE: ::core::ffi::c_int =
 pub const ZEND_HASH_APPLY_STOP: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
-pub extern "C" fn zend_hash_num_elements(ht: &HashTable) -> uint32_t {
+pub fn zend_hash_num_elements(ht: &HashTable) -> uint32_t {
     return (*ht).nNumOfElements;
 }
 #[inline(always)]
@@ -3491,7 +3491,7 @@ pub unsafe extern "C" fn _zend_new_array_0() -> *mut HashTable {
     _zend_hash_init_int(
         ht,
         HT_MIN_SIZE as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     return ht;
@@ -3575,7 +3575,7 @@ pub unsafe extern "C" fn _zend_fnew_array_0() -> *mut HashTable {
     if (_zend_hash_finit_int(
         ht,
         8 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
         true,
     ) as ::core::ffi::c_int
@@ -3666,7 +3666,7 @@ pub unsafe extern "C" fn _zend_new_array(mut nSize: uint32_t) -> *mut HashTable 
     _zend_hash_init_int(
         ht,
         nSize,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     return ht;
@@ -3750,7 +3750,7 @@ pub unsafe extern "C" fn _zend_fnew_array(mut nSize: uint32_t) -> *mut HashTable
     if (_zend_hash_finit_int(
         ht,
         nSize,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
         true,
     ) as ::core::ffi::c_int
@@ -3839,7 +3839,7 @@ pub unsafe extern "C" fn zend_new_pair(
     _zend_hash_init_int(
         ht,
         HT_MIN_SIZE as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     (*ht).nNextFreeElement = 2 as zend_long;
@@ -8036,7 +8036,7 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
     }
     (*ht).gc.u.type_info = GC_NULL as uint32_t;
     if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
-        if ((*ht).pDestructor != Some(zval_ptr_dtor))
+        if ((*ht).pDestructor != Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())))
         {
             zend_hash_destroy(ht);
             current_block = 5873636479469602746;
@@ -9117,7 +9117,7 @@ pub unsafe extern "C" fn zend_array_dup(mut source: *const HashTable) -> *mut Ha
     zend_gc_set_refcount(&mut (*target).gc, 1 as uint32_t);
     (*target).gc.u.type_info = GC_ARRAY as uint32_t;
     (*target).pDestructor =
-        Some(zval_ptr_dtor);
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ()));
     if crate::zend_type_core::value_is_zero((*source).nNumOfElements) {
         (*target).u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
         (*target).nTableMask = HT_MIN_MASK;
@@ -12419,7 +12419,7 @@ pub unsafe extern "C" fn run_static_initializers() {
         nTableSize: HT_MIN_SIZE as uint32_t,
         nInternalPointer: 0 as uint32_t,
         nNextFreeElement: ZEND_LONG_MIN as zend_long,
-        pDestructor: Some(zval_ptr_dtor),
+        pDestructor: Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
     };
 }
 #[used]

@@ -654,7 +654,7 @@ pub const XDEBUG_OBJECT_ITEM_TYPE_STATIC_PROPERTY: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const XDEBUG_OBJECT_ITEM_TYPE_READONLY: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-unsafe extern "C" fn merged_hash_object_item_dtor(mut data: *mut zval) {
+unsafe fn merged_hash_object_item_dtor(mut data: *mut zval) {
     let mut item: *mut xdebug_object_item = (*data).value.ptr as *mut xdebug_object_item;
     free(item as *mut ::core::ffi::c_void);
 }

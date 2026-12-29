@@ -538,7 +538,7 @@ unsafe fn zend_restore_ini_entry_cb(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn free_ini_entry(mut zv: *mut zval) {
+unsafe fn free_ini_entry(mut zv: *mut zval) {
     let mut entry: *mut zend_ini_entry = (*zv).value.ptr as *mut zend_ini_entry;
     zend_string_release_ex(
         (*entry).name as *mut zend_string,
@@ -1186,7 +1186,7 @@ pub unsafe extern "C" fn zend_restore_ini_entry(
 pub unsafe fn zend_ini_register_displayer(
     mut name: *const ::core::ffi::c_char,
     mut name_length: uint32_t,
-    mut displayer: php_zend_layout::OptExternFn2<*mut zend_ini_entry, ::core::ffi::c_int, ()>,
+    mut displayer: php_zend_layout::OptRustFn2<*mut zend_ini_entry, ::core::ffi::c_int, ()>,
 ) -> zend_result {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     ini_entry = zend_hash_str_find_ptr(registered_zend_ini_directives, name, name_length as size_t)

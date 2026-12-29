@@ -507,7 +507,7 @@ fn test_traversable_it_fetch(
 ) -> *mut test_traversable_it {
     return iter as *mut test_traversable_it;
 }
-unsafe extern "C" fn test_traversable_it_dtor(mut iter: *mut zend_object_iterator) {
+unsafe fn test_traversable_it_dtor(mut iter: *mut zend_object_iterator) {
     php_output_write(
         b"TraversableTest::drop\n\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
@@ -516,7 +516,7 @@ unsafe extern "C" fn test_traversable_it_dtor(mut iter: *mut zend_object_iterato
     let mut iterator: *mut test_traversable_it = test_traversable_it_fetch(iter);
     zval_ptr_dtor(&raw mut (*iterator).intern.data);
 }
-unsafe extern "C" fn test_traversable_it_rewind(mut iter: *mut zend_object_iterator) {
+unsafe fn test_traversable_it_rewind(mut iter: *mut zend_object_iterator) {
     php_output_write(
         b"TraversableTest::rewind\n\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
@@ -527,7 +527,7 @@ unsafe extern "C" fn test_traversable_it_rewind(mut iter: *mut zend_object_itera
     (*__z).value.lval = 0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn test_traversable_it_next(mut iter: *mut zend_object_iterator) {
+unsafe fn test_traversable_it_next(mut iter: *mut zend_object_iterator) {
     php_output_write(
         b"TraversableTest::next\n\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
@@ -538,7 +538,7 @@ unsafe extern "C" fn test_traversable_it_next(mut iter: *mut zend_object_iterato
     (*__z).value.lval = (*iterator).current.value.lval + 1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn test_traversable_it_valid(
+unsafe fn test_traversable_it_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
     php_output_write(
@@ -552,7 +552,7 @@ unsafe extern "C" fn test_traversable_it_valid(
     }
     return FAILURE;
 }
-unsafe extern "C" fn test_traversable_it_key(
+unsafe fn test_traversable_it_key(
     mut iter: *mut zend_object_iterator,
     mut return_value: *mut zval,
 ) {
@@ -566,7 +566,7 @@ unsafe extern "C" fn test_traversable_it_key(
     (*__z).value.lval = (*iterator).current.value.lval;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn test_traversable_it_current(
+unsafe fn test_traversable_it_current(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
     php_output_write(
@@ -607,7 +607,7 @@ static test_traversable_it_vtable: php_zend_helpers::SyncStatic<zend_object_iter
         get_gc: None,
     }
 });
-unsafe extern "C" fn test_traversable_get_iterator(
+unsafe fn test_traversable_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,

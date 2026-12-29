@@ -1725,7 +1725,7 @@ pub unsafe fn zim_Closure_getCurrent(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-unsafe extern "C" fn zend_closure_get_constructor(
+unsafe fn zend_closure_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1735,7 +1735,7 @@ unsafe extern "C" fn zend_closure_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn zend_closure_compare(
+unsafe fn zend_closure_compare(
     mut o1: *mut zval,
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1791,7 +1791,7 @@ pub unsafe extern "C" fn zend_get_closure_this_ptr(mut obj: *mut zval) -> *mut z
     let mut closure: *mut zend_closure = (*obj).value.obj as *mut zend_closure;
     return &raw mut (*closure).this_ptr;
 }
-unsafe extern "C" fn zend_closure_get_method(
+unsafe fn zend_closure_get_method(
     mut object: *mut *mut zend_object,
     mut method: *mut zend_string,
     mut key: *const zval,
@@ -1810,7 +1810,7 @@ unsafe extern "C" fn zend_closure_get_method(
     }
     return zend_std_get_method(object, method, key as *const zval) as *mut zend_function;
 }
-unsafe extern "C" fn zend_closure_free_storage(mut object: *mut zend_object) {
+unsafe fn zend_closure_free_storage(mut object: *mut zend_object) {
     let mut closure: *mut zend_closure = object as *mut zend_closure;
     zend_object_std_dtor(&raw mut (*closure).std);
     if (*closure).func.type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
@@ -1825,7 +1825,7 @@ unsafe extern "C" fn zend_closure_free_storage(mut object: *mut zend_object) {
         zval_ptr_dtor(&raw mut (*closure).this_ptr);
     }
 }
-unsafe extern "C" fn zend_closure_new(mut class_type: *mut zend_class_entry) -> *mut zend_object {
+unsafe fn zend_closure_new(mut class_type: *mut zend_class_entry) -> *mut zend_object {
     let mut closure: *mut zend_closure = ::core::ptr::null_mut::<zend_closure>();
     closure = (if false {
         if ::core::mem::size_of::<zend_closure>() as usize <= 8 as usize {
@@ -1904,7 +1904,7 @@ unsafe extern "C" fn zend_closure_new(mut class_type: *mut zend_class_entry) -> 
     zend_object_std_init(&raw mut (*closure).std, class_type);
     return closure as *mut zend_object;
 }
-unsafe extern "C" fn zend_closure_clone(mut zobject: *mut zend_object) -> *mut zend_object {
+unsafe fn zend_closure_clone(mut zobject: *mut zend_object) -> *mut zend_object {
     let mut closure: *mut zend_closure = zobject as *mut zend_closure;
     let mut result: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1920,7 +1920,7 @@ unsafe extern "C" fn zend_closure_clone(mut zobject: *mut zend_object) -> *mut z
     );
     return result.value.obj as *mut zend_object;
 }
-unsafe extern "C" fn zend_closure_get_closure(
+unsafe fn zend_closure_get_closure(
     mut obj: *mut zend_object,
     mut ce_ptr: *mut *mut zend_class_entry,
     mut fptr_ptr: *mut *mut zend_function,
@@ -1937,7 +1937,7 @@ unsafe extern "C" fn zend_closure_get_closure(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn zend_closure_get_debug_info(
+unsafe fn zend_closure_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -2214,7 +2214,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
     }
     return debug_info;
 }
-unsafe extern "C" fn zend_closure_get_gc(
+unsafe fn zend_closure_get_gc(
     mut obj: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,

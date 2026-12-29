@@ -7869,10 +7869,10 @@ pub unsafe fn zend_verify_abstract_class(mut ce: *mut zend_class_entry) {
         (*ce).ce_flags &= !ZEND_ACC_IMPLICIT_ABSTRACT_CLASS as uint32_t;
     };
 }
-unsafe extern "C" fn variance_obligation_dtor(mut zv: *mut zval) {
+unsafe fn variance_obligation_dtor(mut zv: *mut zval) {
     _efree((*zv).value.ptr);
 }
-unsafe extern "C" fn variance_obligation_ht_dtor(mut zv: *mut zval) {
+unsafe fn variance_obligation_ht_dtor(mut zv: *mut zval) {
     zend_hash_destroy((*zv).value.ptr as *mut HashTable);
     if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -8924,7 +8924,7 @@ unsafe fn zend_lazy_class_load(
         }
     }
     (*ce).function_table.pDestructor =
-        Some(zend_function_dtor);
+        Some(php_zend_helpers::transmute_const(zend_function_dtor as *const ()));
     if crate::zend_type_core::flags_are_clear((*ce).function_table.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
         let mut p: *mut Bucket = (if false {
             if ((*ce).function_table.nTableSize as size_t)

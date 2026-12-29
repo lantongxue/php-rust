@@ -345,7 +345,7 @@ unsafe fn throw_incomplete_class_error(
         zend_string_release_ex(class_name as *mut zend_string, false);
     }
 }
-unsafe extern "C" fn incomplete_class_get_property(
+unsafe fn incomplete_class_get_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -360,7 +360,7 @@ unsafe extern "C" fn incomplete_class_get_property(
         return &raw mut executor_globals.uninitialized_zval;
     };
 }
-unsafe extern "C" fn incomplete_class_write_property(
+unsafe fn incomplete_class_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
@@ -372,7 +372,7 @@ unsafe extern "C" fn incomplete_class_write_property(
     );
     return value;
 }
-unsafe extern "C" fn incomplete_class_get_property_ptr_ptr(
+unsafe fn incomplete_class_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -384,7 +384,7 @@ unsafe extern "C" fn incomplete_class_get_property_ptr_ptr(
     );
     return &raw mut executor_globals.error_zval;
 }
-unsafe extern "C" fn incomplete_class_unset_property(
+unsafe fn incomplete_class_unset_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -394,7 +394,7 @@ unsafe extern "C" fn incomplete_class_unset_property(
         b"modify a property\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn incomplete_class_has_property(
+unsafe fn incomplete_class_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut check_empty: ::core::ffi::c_int,
@@ -403,7 +403,7 @@ unsafe extern "C" fn incomplete_class_has_property(
     incomplete_class_message(object);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn incomplete_class_get_method(
+unsafe fn incomplete_class_get_method(
     mut object: *mut *mut zend_object,
     mut method: *mut zend_string,
     mut key: *const zval,
@@ -414,7 +414,7 @@ unsafe extern "C" fn incomplete_class_get_method(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn php_create_incomplete_object(
+unsafe fn php_create_incomplete_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();

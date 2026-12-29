@@ -1,3 +1,4 @@
+use crate::zend_variables::zval_internal_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -209,7 +210,6 @@ extern "C" {
     fn zend_array_destroy(ht: *mut HashTable);
     fn zval_copy_ctor_func(zvalue: *mut zval);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_internal_ptr_dtor(zvalue: *mut zval);
     fn zend_string_tolower_ex(str: *mut zend_string, persistent: bool) -> *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
@@ -1113,7 +1113,7 @@ pub unsafe fn zim_SensitiveParameterValue___debugInfo(
     (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY as uint32_t;
 }
-extern "C" fn attributes_sensitive_parameter_value_get_properties_for(
+fn attributes_sensitive_parameter_value_get_properties_for(
     mut zobj: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
@@ -1921,7 +1921,7 @@ pub unsafe extern "C" fn zend_is_attribute_repeated(
     }
     return false;
 }
-unsafe extern "C" fn attr_free(mut v: *mut zval) {
+unsafe fn attr_free(mut v: *mut zval) {
     let mut attr: *mut zend_attribute = (*v).value.ptr as *mut zend_attribute;
     let mut persistent: bool = crate::zend_type_core::attribute_persistent((*attr).flags);
     zend_string_release((*attr).name as *mut zend_string);
@@ -2357,7 +2357,7 @@ pub unsafe extern "C" fn zend_add_attribute(
     zend_hash_next_index_insert_ptr(*attributes, attr as *mut ::core::ffi::c_void);
     return attr;
 }
-unsafe extern "C" fn free_internal_attribute(mut v: *mut zval) {
+unsafe fn free_internal_attribute(mut v: *mut zval) {
     if true {
         free((*v).value.ptr);
     } else {

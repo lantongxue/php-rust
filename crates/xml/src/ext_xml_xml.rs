@@ -1391,7 +1391,7 @@ pub unsafe fn zm_startup_xml(
     );
     xml_parser_object_handlers.clone_obj = None;
     xml_parser_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     register_xml_symbols(module_number);
@@ -1482,7 +1482,7 @@ fn xml_parser_from_obj(mut obj: *mut zend_object) -> *mut xml_parser {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(520 as ::core::ffi::c_ulong as isize)) as *mut xml_parser;
 }
-unsafe extern "C" fn xml_parser_create_object(
+unsafe fn xml_parser_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut xml_parser = zend_object_alloc(
@@ -1509,7 +1509,7 @@ unsafe fn xml_parser_free_ltags(mut parser: *mut xml_parser) {
         _efree((*parser).ltags as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn xml_parser_free_obj(mut object: *mut zend_object) {
+unsafe fn xml_parser_free_obj(mut object: *mut zend_object) {
     let mut parser: *mut xml_parser = xml_parser_from_obj(object);
     zval_ptr_dtor(&raw mut (*parser).info);
     zval_ptr_dtor(&raw mut (*parser).data);
@@ -1585,7 +1585,7 @@ unsafe extern "C" fn xml_parser_free_obj(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*parser).std);
 }
-unsafe extern "C" fn xml_parser_get_gc(
+unsafe fn xml_parser_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -1645,7 +1645,7 @@ unsafe extern "C" fn xml_parser_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(object);
 }
-unsafe extern "C" fn xml_parser_get_constructor(
+unsafe fn xml_parser_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(

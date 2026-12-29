@@ -3861,7 +3861,7 @@ unsafe fn zend_resolve_class_name_ast(mut ast: *mut zend_ast) -> *mut zend_strin
         (*ast).attr as uint32_t,
     );
 }
-unsafe extern "C" fn label_ptr_dtor(mut zv: *mut zval) {
+unsafe fn label_ptr_dtor(mut zv: *mut zval) {
     if false {
         if ::core::mem::size_of::<zend_label>() as usize <= 8 as usize {
             _efree_8((*zv).value.ptr);
@@ -3938,7 +3938,7 @@ unsafe extern "C" fn label_ptr_dtor(mut zv: *mut zval) {
         _efree((*zv).value.ptr);
     };
 }
-unsafe extern "C" fn str_dtor(mut zv: *mut zval) {
+unsafe fn str_dtor(mut zv: *mut zval) {
     zend_string_release_ex(
         (*zv).value.str_0 as *mut zend_string,
         crate::zend_type_core::c_bool_is_true(0),
@@ -5298,7 +5298,7 @@ pub unsafe fn zend_initialize_class_data(
     _zend_hash_init(
         &raw mut (*ce).function_table,
         8 as uint32_t,
-        Some(zend_function_dtor),
+        Some(php_zend_helpers::transmute_const(zend_function_dtor as *const ())),
         persistent_hashes,
     );
     (*ce).doc_comment = ::core::ptr::null_mut::<zend_string>();
@@ -16681,7 +16681,7 @@ unsafe fn zend_compile_property_hooks(
     (*ce).num_hooked_props = (*ce).num_hooked_props.wrapping_add(1);
     if (*ce).get_iterator.is_none() {
         (*ce).get_iterator = Some(
-            zend_hooked_object_get_iterator
+            php_zend_helpers::transmute_const(zend_hooked_object_get_iterator as *const ())
                ,
         )
            ;
@@ -20510,7 +20510,7 @@ unsafe fn zend_compile_coalesce(mut result: *mut znode, mut ast: *mut zend_ast) 
         .offset(opnum as isize) as *mut zend_op as *mut zend_op;
     (*opline).op2.opline_num = get_next_op_number();
 }
-unsafe extern "C" fn znode_dtor(mut zv: *mut zval) {
+unsafe fn znode_dtor(mut zv: *mut zval) {
     let mut node: *mut znode = (*zv).value.ptr as *mut znode;
     if (*node).op_type as ::core::ffi::c_int == IS_CONST {
         zval_ptr_dtor_nogc(&raw mut (*node).u.constant);

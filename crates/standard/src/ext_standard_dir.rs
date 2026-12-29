@@ -760,7 +760,7 @@ static mut dir_class_object_handlers: zend_object_handlers = _zend_object_handle
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn dir_class_get_constructor(mut object: *mut zend_object) -> *mut zend_function {
+unsafe fn dir_class_get_constructor(mut object: *mut zend_object) -> *mut zend_function {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Directory, use dir() instead\0" as *const u8
@@ -805,7 +805,7 @@ pub unsafe fn zm_startup_dir(
     );
     dir_class_object_handlers.clone_obj = None;
     dir_class_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     return SUCCESS;

@@ -2140,7 +2140,7 @@ unsafe fn php_tidy_file_to_mem(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return data;
 }
-unsafe extern "C" fn tidy_object_free_storage(mut object: *mut zend_object) {
+unsafe fn tidy_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut PHPTidyObj = php_tidy_fetch_object(object);
     zend_object_std_dtor(&raw mut (*intern).std);
     if php_zend_type_core::ptr_is_present((*intern).ptdoc.is_null()) {
@@ -2359,17 +2359,17 @@ unsafe fn tidy_object_new(
     (*intern).std.handlers = handlers;
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn tidy_object_new_node(
+unsafe fn tidy_object_new_node(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return tidy_object_new(class_type, &raw mut tidy_object_handlers_node, is_node);
 }
-unsafe extern "C" fn tidy_object_new_doc(
+unsafe fn tidy_object_new_doc(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return tidy_object_new(class_type, &raw mut tidy_object_handlers_doc, is_doc);
 }
-unsafe extern "C" fn tidy_doc_cast_handler(
+unsafe fn tidy_doc_cast_handler(
     mut in_0: *mut zend_object,
     mut out: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -2421,7 +2421,7 @@ unsafe extern "C" fn tidy_doc_cast_handler(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn tidy_node_cast_handler(
+unsafe fn tidy_node_cast_handler(
     mut in_0: *mut zend_object,
     mut out: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -3139,7 +3139,7 @@ unsafe fn zm_info_tidy(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-unsafe extern "C" fn php_tidy_set_clean_output(
+unsafe fn php_tidy_set_clean_output(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -10496,7 +10496,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"tidy.default_config\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -10521,7 +10521,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

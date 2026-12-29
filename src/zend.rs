@@ -1,3 +1,4 @@
+use crate::zend_constants::free_zend_constant;
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs);
 // round 8 lifts the zend_spprintf / zend_strpprintf lossy stubs
 // to real variadic forwarding through it.
@@ -90,7 +91,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     fn zend_init_rsrc_list_dtors();
     static mut ini_scanner_globals: zend_ini_scanner_globals;
-    fn free_zend_constant(zv: *mut zval);
     fn compile_file(
         file_handle: *mut zend_file_handle,
         type_0: ::core::ffi::c_int,
@@ -1246,7 +1246,7 @@ pub static mut zend_on_timeout: php_zend_layout::OptExternFn1<::core::ffi::c_int
 // ZMSG_FAILED_INCLUDE_FOPEN produce their warnings.
 pub static mut zend_message_dispatcher_p: php_zend_layout::OptExternFn2<zend_long, *const ::core::ffi::c_void, ()> = None;
 pub static mut zend_get_configuration_directive_p: php_zend_layout::OptExternFn1<*mut zend_string, *mut zval> = None;
-unsafe extern "C" fn OnUpdateErrorReporting(
+unsafe fn OnUpdateErrorReporting(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1262,7 +1262,7 @@ unsafe extern "C" fn OnUpdateErrorReporting(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateGCEnabled(
+unsafe fn OnUpdateGCEnabled(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1275,7 +1275,7 @@ unsafe extern "C" fn OnUpdateGCEnabled(
     gc_enable(val);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zend_gc_enabled_displayer_cb(
+unsafe fn zend_gc_enabled_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -1291,7 +1291,7 @@ unsafe extern "C" fn zend_gc_enabled_displayer_cb(
         );
     };
 }
-unsafe extern "C" fn OnUpdateScriptEncoding(
+unsafe fn OnUpdateScriptEncoding(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1318,7 +1318,7 @@ unsafe extern "C" fn OnUpdateScriptEncoding(
         },
     ) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateAssertions(
+unsafe fn OnUpdateAssertions(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1344,7 +1344,7 @@ unsafe extern "C" fn OnUpdateAssertions(
     *p = val;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnSetExceptionStringParamMaxLen(
+unsafe fn OnSetExceptionStringParamMaxLen(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1361,7 +1361,7 @@ unsafe extern "C" fn OnSetExceptionStringParamMaxLen(
         return FAILURE as ::core::ffi::c_int;
     };
 }
-unsafe extern "C" fn OnUpdateMaxAllowedStackSize(
+unsafe fn OnUpdateMaxAllowedStackSize(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1384,7 +1384,7 @@ unsafe extern "C" fn OnUpdateMaxAllowedStackSize(
     executor_globals.max_allowed_stack_size = size;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateReservedStackSize(
+unsafe fn OnUpdateReservedStackSize(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1419,7 +1419,7 @@ unsafe extern "C" fn OnUpdateReservedStackSize(
     executor_globals.reserved_stack_size = size;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateFiberStackSize(
+unsafe fn OnUpdateFiberStackSize(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -2111,7 +2111,7 @@ pub unsafe fn zend_init_call_trampoline_op() {
     executor_globals.call_trampoline_op.opcode = ZEND_CALL_TRAMPOLINE as uint8_t;
     zend_vm_set_opcode_handler(&raw mut executor_globals.call_trampoline_op);
 }
-unsafe extern "C" fn auto_global_dtor(mut zv: *mut zval) {
+unsafe fn auto_global_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
 }
 unsafe fn ini_scanner_globals_ctor(
@@ -2132,7 +2132,7 @@ unsafe fn php_scanner_globals_ctor(
         ::core::mem::size_of::<zend_php_scanner_globals>() as size_t,
     );
 }
-unsafe extern "C" fn module_destructor_zval(mut zv: *mut zval) {
+unsafe fn module_destructor_zval(mut zv: *mut zval) {
     let mut module: *mut zend_module_entry = (*zv).value.ptr as *mut zend_module_entry;
     module_destructor(module);
 }
@@ -2209,13 +2209,13 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     _zend_hash_init(
         compiler_globals.function_table,
         1024 as uint32_t,
-        Some(zend_function_dtor),
+        Some(php_zend_helpers::transmute_const(zend_function_dtor as *const ())),
         true,
     );
     _zend_hash_init(
         compiler_globals.class_table,
         64 as uint32_t,
-        Some(destroy_zend_class),
+        Some(php_zend_helpers::transmute_const(destroy_zend_class as *const ())),
         true,
     );
     _zend_hash_init(
@@ -4147,7 +4147,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"fatal_error_backtraces\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 428 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4155,7 +4155,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4213,7 +4213,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"zend.multibyte\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 440 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4221,7 +4221,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4253,7 +4253,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"zend.detect_unicode\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 441 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4261,7 +4261,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4276,7 +4276,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"zend.signal_check\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4284,7 +4284,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -4296,7 +4296,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"zend.exception_ignore_args\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 724 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -4304,7 +4304,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

@@ -1585,7 +1585,7 @@ unsafe fn autoload_func_info_destroy(mut alfi: *mut autoload_func_info) {
     }
     _efree(alfi as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn autoload_func_info_zval_dtor(mut element: *mut zval) {
+unsafe fn autoload_func_info_zval_dtor(mut element: *mut zval) {
     autoload_func_info_destroy((*element).value.ptr as *mut autoload_func_info);
 }
 unsafe fn autoload_func_info_from_fci(
