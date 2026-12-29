@@ -126,6 +126,64 @@ pub fn is_auto_name(name: &[u8]) -> bool {
     name.eq_ignore_ascii_case(b"auto")
 }
 
+
+/// mb_str_split length classification: 0 ok, 1 must be
+/// greater than 0, 2 too large (above UINT_MAX/4).
+pub fn split_len_error(split_len: i64) -> i32 {
+    if split_len <= 0 {
+        1
+    } else if split_len > 1_073_741_823 {
+        2
+    } else {
+        0
+    }
+}
+
+/// mb_substr start/length must not be ZEND_LONG_MIN (its
+/// negation would overflow upstream).
+pub fn substr_arg_valid(value: i64) -> bool {
+    value != i64::MIN
+}
+
+/// mb_strimwidth adjusted start out of range: still
+/// negative after wrapping add, or beyond the string length.
+pub fn strimwidth_from_out_of_range(from: i64, str_len: u64) -> bool {
+    from < 0 || from as u64 > str_len
+}
+
+/// mb_convert_kana flag conflict classification in upstream
+/// order: 0 none, 1 H+K, 2 h+C, 3 h+c, 4 k+C, 5 k+c. The
+/// h branch shadows the k branch (else-if upstream).
+pub fn kana_conflict(opt: u32) -> i32 {
+    let has = |bit: u32| opt & bit != 0;
+    if has(0x20) && has(0x10) {
+        1
+    } else if has(0x2000) {
+        if has(0x80) {
+            2
+        } else if has(0x8000) {
+            3
+        } else {
+            0
+        }
+    } else if has(0x1000) {
+        if has(0x80) {
+            4
+        } else if has(0x8000) {
+            5
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+/// mb_str_pad pad type range STR_PAD_LEFT..=STR_PAD_BOTH.
+pub fn pad_type_valid(value: i64) -> bool {
+    (0..=2).contains(&value)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -159,5 +217,28 @@ mod tests {
         assert!(has_surrogate(0xd800, false));
         assert!(!has_surrogate(0xd800, true));
         assert!(!has_surrogate(0xdc00, false));
+
+        assert_eq!(split_len_error(0), 1);
+        assert_eq!(split_len_error(-5), 1);
+        assert_eq!(split_len_error(1), 0);
+        assert_eq!(split_len_error(1_073_741_823), 0);
+        assert_eq!(split_len_error(1_073_741_824), 2);
+        assert!(!substr_arg_valid(i64::MIN));
+        assert!(substr_arg_valid(i64::MIN + 1));
+        assert!(strimwidth_from_out_of_range(-1, 5));
+        assert!(strimwidth_from_out_of_range(6, 5));
+        assert!(!strimwidth_from_out_of_range(5, 5));
+        assert_eq!(kana_conflict(0x20 | 0x10), 1);
+        assert_eq!(kana_conflict(0x2000 | 0x80), 2);
+        assert_eq!(kana_conflict(0x2000 | 0x8000), 3);
+        assert_eq!(kana_conflict(0x1000 | 0x80), 4);
+        assert_eq!(kana_conflict(0x1000 | 0x8000), 5);
+        assert_eq!(kana_conflict(0x2000 | 0x1000 | 0x80), 2);
+        assert_eq!(kana_conflict(0x10), 0);
+        assert!(pad_type_valid(0));
+        assert!(pad_type_valid(2));
+        assert!(!pad_type_valid(3));
+        assert!(!pad_type_valid(-1));
+
     }
 }

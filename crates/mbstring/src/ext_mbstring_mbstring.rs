@@ -4934,13 +4934,13 @@ pub unsafe extern "C" fn zif_mb_str_split(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(split_len) {
+    if crate::mbstring_core::split_len_error(split_len) == 1 {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
-    } else if split_len > UINT_MAX.wrapping_div(4 as ::core::ffi::c_uint) as zend_long {
+    } else if crate::mbstring_core::split_len_error(split_len) == 2 {
         zend_argument_value_error(
             2 as uint32_t,
             b"is too large\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7109,7 +7109,7 @@ pub unsafe extern "C" fn zif_mb_substr(
         }
         return;
     }
-    if from == ZEND_LONG_MIN as zend_long {
+    if !crate::mbstring_core::substr_arg_valid(from) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between %ld and %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7118,7 +7118,7 @@ pub unsafe extern "C" fn zif_mb_substr(
         );
         return;
     }
-    if !len_is_null && len == ZEND_LONG_MIN as zend_long {
+    if !len_is_null && !crate::mbstring_core::substr_arg_valid(len) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between %ld and %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8061,7 +8061,7 @@ pub unsafe extern "C" fn zif_mb_strimwidth(
         if php_zend_type_core::value_is_negative(from) {
             from = (from as size_t).wrapping_add(str_len) as zend_long as zend_long;
         }
-        if php_zend_type_core::value_is_negative(from) || from as size_t > str_len {
+        if crate::mbstring_core::strimwidth_from_out_of_range(from, str_len as u64) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"is out of range\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11007,24 +11007,23 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
             );
             return;
         }
-        if php_zend_type_core::flags_any_set(opt, MBFL_HAN2ZEN_HIRAGANA as ::core::ffi::c_uint)
-            && php_zend_type_core::flags_any_set(opt, MBFL_HAN2ZEN_KATAKANA as ::core::ffi::c_uint)
-        {
-            zend_argument_value_error(
-                2 as uint32_t,
-                b"must not combine 'H' and 'K' flags\0" as *const u8 as *const ::core::ffi::c_char,
-            );
-            return;
-        }
-        if php_zend_type_core::flags_any_set(opt, MBFL_ZEN2HAN_HIRAGANA as ::core::ffi::c_uint) {
-            if php_zend_type_core::flags_any_set(opt, MBFL_ZENKAKU_HIRA2KATA as ::core::ffi::c_uint) {
+        match crate::mbstring_core::kana_conflict(opt) {
+            1 => {
+                zend_argument_value_error(
+                    2 as uint32_t,
+                    b"must not combine 'H' and 'K' flags\0" as *const u8 as *const ::core::ffi::c_char,
+                );
+                return;
+            }
+            2 => {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must not combine 'h' and 'C' flags\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 return;
-            } else if php_zend_type_core::flags_any_set(opt, MBFL_ZENKAKU_KATA2HIRA as ::core::ffi::c_uint) {
+            }
+            3 => {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must not combine 'h' and 'c' flags\0" as *const u8
@@ -11032,15 +11031,15 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
                 );
                 return;
             }
-        } else if php_zend_type_core::flags_any_set(opt, MBFL_ZEN2HAN_KATAKANA as ::core::ffi::c_uint) {
-            if php_zend_type_core::flags_any_set(opt, MBFL_ZENKAKU_HIRA2KATA as ::core::ffi::c_uint) {
+            4 => {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must not combine 'k' and 'C' flags\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 return;
-            } else if php_zend_type_core::flags_any_set(opt, MBFL_ZENKAKU_KATA2HIRA as ::core::ffi::c_uint) {
+            }
+            5 => {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must not combine 'k' and 'c' flags\0" as *const u8
@@ -11048,6 +11047,7 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
                 );
                 return;
             }
+            _ => {}
         }
     } else {
         opt = (MBFL_HAN2ZEN_KATAKANA | MBFL_HAN2ZEN_GLUE) as ::core::ffi::c_uint;
@@ -14922,8 +14922,7 @@ pub unsafe extern "C" fn zif_mb_str_pad(
         zend_argument_must_not_be_empty_error(3 as uint32_t);
         return;
     }
-    if pad_type_val < PHP_STR_PAD_LEFT as zend_long || pad_type_val > PHP_STR_PAD_BOTH as zend_long
-    {
+    if !crate::mbstring_core::pad_type_valid(pad_type_val) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be STR_PAD_LEFT, STR_PAD_RIGHT, or STR_PAD_BOTH\0" as *const u8
