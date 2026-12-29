@@ -471,7 +471,7 @@ unsafe fn _zend_object_std_init(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_object_std_init(
+pub unsafe fn zend_object_std_init(
     mut object: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) {
@@ -1237,7 +1237,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
         }
     }
 }
-pub unsafe extern "C" fn zend_objects_clone_obj_with(
+pub unsafe fn zend_objects_clone_obj_with(
     mut old_object: *mut zend_object,
     mut scope: *const zend_class_entry,
     mut properties: *const HashTable,
@@ -1351,7 +1351,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
     }
     return new_object;
 }
-pub unsafe extern "C" fn zend_objects_clone_obj(
+pub unsafe fn zend_objects_clone_obj(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();

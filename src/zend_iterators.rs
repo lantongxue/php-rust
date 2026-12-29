@@ -369,12 +369,12 @@ pub unsafe fn zend_register_iterator_wrapper() {
         ::core::ptr::null::<_zend_function_entry>();
     zend_iterator_class_entry.default_object_handlers = &raw const iterator_object_handlers as *const _;
 }
-unsafe extern "C" fn iter_wrapper_free(mut object: *mut zend_object) {
+unsafe fn iter_wrapper_free(mut object: *mut zend_object) {
     let mut iter: *mut zend_object_iterator = object as *mut zend_object_iterator;
     (*(*iter).funcs).dtor.expect("non-null function pointer")(iter as *mut zend_object_iterator);
 }
-extern "C" fn iter_wrapper_dtor(mut object: *mut zend_object) {}
-unsafe extern "C" fn iter_wrapper_get_gc(
+fn iter_wrapper_dtor(mut object: *mut zend_object) {}
+unsafe fn iter_wrapper_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,

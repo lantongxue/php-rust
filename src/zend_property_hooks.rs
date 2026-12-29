@@ -1230,7 +1230,7 @@ unsafe fn zho_it_fetch_current(mut iter: *mut zend_object_iterator) {
         zho_it_move_forward(iter);
     }
 }
-unsafe extern "C" fn zho_it_dtor(mut iter: *mut zend_object_iterator) {
+unsafe fn zho_it_dtor(mut iter: *mut zend_object_iterator) {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     zval_ptr_dtor(&raw mut (*iter).data);
@@ -1239,7 +1239,7 @@ unsafe extern "C" fn zho_it_dtor(mut iter: *mut zend_object_iterator) {
     zval_ptr_dtor(&raw mut (*hooked_iter).current_data);
     zend_hash_iterator_del((*hooked_iter).dynamic_prop_it);
 }
-unsafe extern "C" fn zho_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
+unsafe fn zho_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     zho_it_fetch_current(iter);
@@ -1250,13 +1250,13 @@ unsafe extern "C" fn zho_it_valid(mut iter: *mut zend_object_iterator) -> zend_r
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-unsafe extern "C" fn zho_it_get_current_data(mut iter: *mut zend_object_iterator) -> *mut zval {
+unsafe fn zho_it_get_current_data(mut iter: *mut zend_object_iterator) -> *mut zval {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     zho_it_fetch_current(iter);
     return &raw mut (*hooked_iter).current_data;
 }
-unsafe extern "C" fn zho_it_get_current_key(
+unsafe fn zho_it_get_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -1273,7 +1273,7 @@ unsafe extern "C" fn zho_it_get_current_key(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-unsafe extern "C" fn zho_it_move_forward(mut iter: *mut zend_object_iterator) {
+unsafe fn zho_it_move_forward(mut iter: *mut zend_object_iterator) {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     zval_ptr_dtor(&raw mut (*hooked_iter).current_data);
@@ -1303,7 +1303,7 @@ unsafe extern "C" fn zho_it_move_forward(mut iter: *mut zend_object_iterator) {
         .pos = pos;
     }
 }
-unsafe extern "C" fn zho_it_rewind(mut iter: *mut zend_object_iterator) {
+unsafe fn zho_it_rewind(mut iter: *mut zend_object_iterator) {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     zval_ptr_dtor(&raw mut (*hooked_iter).current_data);
@@ -1320,7 +1320,7 @@ unsafe extern "C" fn zho_it_rewind(mut iter: *mut zend_object_iterator) {
         .offset((*hooked_iter).dynamic_prop_it as isize))
     .pos = (*hooked_iter).dynamic_prop_offset as HashPosition;
 }
-unsafe extern "C" fn zho_it_get_gc(
+unsafe fn zho_it_get_gc(
     mut iter: *mut zend_object_iterator,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,

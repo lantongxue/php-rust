@@ -974,7 +974,7 @@ pub unsafe extern "C" fn zend_get_properties_no_lazy_init(
     mut zobj: *mut zend_object,
 ) -> *mut HashTable {
     if (*(*zobj).handlers).get_properties
-        == Some(zend_std_get_properties)
+        == Some(php_zend_helpers::transmute_const(zend_std_get_properties as *const ()))
     {
         if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(&*(zobj)) as ::core::ffi::c_int)
             && crate::zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(zobj)) as ::core::ffi::c_int))
@@ -998,7 +998,7 @@ pub unsafe extern "C" fn zend_std_get_gc(
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
     if (*(*zobj).handlers).get_properties
-        != Some(zend_std_get_properties)
+        != Some(php_zend_helpers::transmute_const(zend_std_get_properties as *const ()))
     {
         *table = ::core::ptr::null_mut::<zval>();
         *n = 0 as ::core::ffi::c_int;
@@ -1698,7 +1698,7 @@ pub unsafe extern "C" fn zend_asymmetric_property_has_set_access(
         != 0
         && is_protected_compatible_scope((*(*prop_info).prototype).ce, scope) != 0);
 }
-unsafe extern "C" fn zend_property_guard_dtor(mut el: *mut zval) {
+unsafe fn zend_property_guard_dtor(mut el: *mut zval) {
     let mut ptr: *mut uint32_t = (*el).value.ptr as *mut uint32_t;
     if (ptr as uintptr_t & 1 as ::core::ffi::c_int as uintptr_t == 0) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2289,7 +2289,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                         == Some(execute_ex)
                     && (*(*ce).default_object_handlers).read_property
                         == Some(
-                            zend_std_read_property
+                            php_zend_helpers::transmute_const(zend_std_read_property as *const ())
                                ,
                         )
                     && (*ce).c2rust_unnamed_0.create_object.is_none()
@@ -5394,7 +5394,7 @@ unsafe fn zend_bad_constructor_call(
         );
     };
 }
-pub unsafe extern "C" fn zend_std_get_constructor(
+pub unsafe fn zend_std_get_constructor(
     mut zobj: *mut zend_object,
 ) -> *mut zend_function {
     let mut constructor: *mut zend_function = (*(*zobj).ce).constructor as *mut zend_function;
@@ -5878,7 +5878,7 @@ pub unsafe extern "C" fn zend_std_has_property(
     }
     return result as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zend_std_get_class_name(mut zobj: *const zend_object) -> *mut zend_string {
+pub unsafe fn zend_std_get_class_name(mut zobj: *const zend_object) -> *mut zend_string {
     return zend_string_copy((*(*zobj).ce).name as *mut zend_string) as *mut zend_string;
 }
 #[no_mangle]
@@ -5942,7 +5942,7 @@ pub unsafe extern "C" fn zend_std_cast_object_tostring(
         _ => return FAILURE,
     };
 }
-pub unsafe extern "C" fn zend_std_get_closure(
+pub unsafe fn zend_std_get_closure(
     mut obj: *mut zend_object,
     mut ce_ptr: *mut *mut zend_class_entry,
     mut fptr_ptr: *mut *mut zend_function,
@@ -6036,8 +6036,8 @@ pub unsafe extern "C" fn zend_get_properties_for(
 pub static std_object_handlers: php_zend_helpers::SyncStatic<zend_object_handlers> = php_zend_helpers::SyncStatic({
     _zend_object_handlers {
         offset: 0 as ::core::ffi::c_int,
-        free_obj: Some(zend_object_std_dtor),
-        dtor_obj: Some(zend_objects_destroy_object),
+        free_obj: Some(php_zend_helpers::transmute_const(zend_object_std_dtor as *const ())),
+        dtor_obj: Some(php_zend_helpers::transmute_const(zend_objects_destroy_object as *const ())),
         clone_obj: Some(
             zend_objects_clone_obj,
         ),
@@ -6046,45 +6046,45 @@ pub static std_object_handlers: php_zend_helpers::SyncStatic<zend_object_handler
                ,
         ),
         read_property: Some(
-            zend_std_read_property
+            php_zend_helpers::transmute_const(zend_std_read_property as *const ())
                ,
         ),
         write_property: Some(
-            zend_std_write_property
+            php_zend_helpers::transmute_const(zend_std_write_property as *const ())
                ,
         ),
         read_dimension: Some(
-            zend_std_read_dimension
+            php_zend_helpers::transmute_const(zend_std_read_dimension as *const ())
                ,
         ),
         write_dimension: Some(
-            zend_std_write_dimension
+            php_zend_helpers::transmute_const(zend_std_write_dimension as *const ())
                ,
         ),
         get_property_ptr_ptr: Some(
-            zend_std_get_property_ptr_ptr
+            php_zend_helpers::transmute_const(zend_std_get_property_ptr_ptr as *const ())
                ,
         ),
         has_property: Some(
-            zend_std_has_property
+            php_zend_helpers::transmute_const(zend_std_has_property as *const ())
                ,
         ),
         unset_property: Some(
-            zend_std_unset_property
+            php_zend_helpers::transmute_const(zend_std_unset_property as *const ())
                ,
         ),
         has_dimension: Some(
-            zend_std_has_dimension
+            php_zend_helpers::transmute_const(zend_std_has_dimension as *const ())
                ,
         ),
         unset_dimension: Some(
-            zend_std_unset_dimension,
+            php_zend_helpers::transmute_const(zend_std_unset_dimension as *const ()),
         ),
         get_properties: Some(
-            zend_std_get_properties,
+            php_zend_helpers::transmute_const(zend_std_get_properties as *const ()),
         ),
         get_method: Some(
-            zend_std_get_method
+            php_zend_helpers::transmute_const(zend_std_get_method as *const ())
                ,
         ),
         get_constructor: Some(
@@ -6095,12 +6095,12 @@ pub static std_object_handlers: php_zend_helpers::SyncStatic<zend_object_handler
             zend_std_get_class_name,
         ),
         cast_object: Some(
-            zend_std_cast_object_tostring
+            php_zend_helpers::transmute_const(zend_std_cast_object_tostring as *const ())
                ,
         ),
         count_elements: None,
         get_debug_info: Some(
-            zend_std_get_debug_info
+            php_zend_helpers::transmute_const(zend_std_get_debug_info as *const ())
                ,
         ),
         get_closure: Some(
@@ -6108,12 +6108,12 @@ pub static std_object_handlers: php_zend_helpers::SyncStatic<zend_object_handler
                ,
         ),
         get_gc: Some(
-            zend_std_get_gc
+            php_zend_helpers::transmute_const(zend_std_get_gc as *const ())
                ,
         ),
         do_operation: None,
         compare: Some(
-            zend_std_compare_objects
+            php_zend_helpers::transmute_const(zend_std_compare_objects as *const ())
                ,
         ),
         get_properties_for: None,

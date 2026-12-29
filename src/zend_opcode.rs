@@ -1,3 +1,4 @@
+use crate::zend_variables::zval_internal_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -135,7 +136,6 @@ extern "C" {
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_array_destroy(ht: *mut HashTable);
     fn rc_dtor_func(p: *mut zend_refcounted);
-    fn zval_internal_ptr_dtor(zvalue: *mut zval);
     fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn sub_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;

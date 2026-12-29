@@ -1165,7 +1165,7 @@ pub unsafe extern "C" fn zend_weakrefs_notify(mut object: *mut zend_object) {
 pub unsafe fn zend_weakrefs_shutdown() {
     zend_hash_destroy(&raw mut executor_globals.weakrefs);
 }
-unsafe extern "C" fn zend_weakref_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+unsafe fn zend_weakref_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut wr: *mut zend_weakref = zend_object_alloc(
         ::core::mem::size_of::<zend_weakref>() as size_t,
         zend_ce_weakref,
@@ -1273,7 +1273,7 @@ unsafe fn zend_weakref_get(mut weakref: *mut zval, mut return_value: *mut zval) 
         (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     }
 }
-unsafe extern "C" fn zend_weakref_free(mut zo: *mut zend_object) {
+unsafe fn zend_weakref_free(mut zo: *mut zend_object) {
     let mut wr: *mut zend_weakref = (zo as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut zend_weakref;
@@ -1286,7 +1286,7 @@ unsafe extern "C" fn zend_weakref_free(mut zo: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*wr).std);
 }
-unsafe extern "C" fn zend_weakref_get_debug_info(
+unsafe fn zend_weakref_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -1420,7 +1420,7 @@ pub unsafe fn zim_WeakReference_get(
     }
     zend_weakref_get(&raw mut (*execute_data).This, return_value);
 }
-unsafe extern "C" fn zend_weakmap_create_object(mut ce: *mut zend_class_entry) -> *mut zend_object {
+unsafe fn zend_weakmap_create_object(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut wm: *mut zend_weakmap =
         zend_object_alloc(::core::mem::size_of::<zend_weakmap>() as size_t, ce)
             as *mut zend_weakmap;
@@ -1428,12 +1428,12 @@ unsafe extern "C" fn zend_weakmap_create_object(mut ce: *mut zend_class_entry) -
     _zend_hash_init(
         &raw mut (*wm).ht,
         0 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     return &raw mut (*wm).std;
 }
-unsafe extern "C" fn zend_weakmap_free_obj(mut object: *mut zend_object) {
+unsafe fn zend_weakmap_free_obj(mut object: *mut zend_object) {
     let mut wm: *mut zend_weakmap = (object as *mut ::core::ffi::c_char)
         .offset(-(56 as ::core::ffi::c_ulong as isize))
         as *mut zend_weakmap;
@@ -1441,7 +1441,7 @@ unsafe extern "C" fn zend_weakmap_free_obj(mut object: *mut zend_object) {
     zend_hash_destroy(&raw mut (*wm).ht);
     zend_object_std_dtor(&raw mut (*wm).std);
 }
-unsafe extern "C" fn zend_weakmap_read_dimension(
+unsafe fn zend_weakmap_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -1572,7 +1572,7 @@ unsafe extern "C" fn zend_weakmap_read_dimension(
     }
     return zv;
 }
-unsafe extern "C" fn zend_weakmap_write_dimension(
+unsafe fn zend_weakmap_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut value: *mut zval,
@@ -1632,7 +1632,7 @@ unsafe extern "C" fn zend_weakmap_write_dimension(
     );
     zend_hash_index_add_new(&raw mut (*wm).ht, obj_key, value as *mut zval);
 }
-unsafe extern "C" fn zend_weakmap_has_dimension(
+unsafe fn zend_weakmap_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -1662,7 +1662,7 @@ unsafe extern "C" fn zend_weakmap_has_dimension(
     }
     return (zval_get_type(zv) as ::core::ffi::c_int != IS_NULL) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zend_weakmap_unset_dimension(
+unsafe fn zend_weakmap_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
@@ -1690,7 +1690,7 @@ unsafe extern "C" fn zend_weakmap_unset_dimension(
         true,
     );
 }
-unsafe extern "C" fn zend_weakmap_count_elements(
+unsafe fn zend_weakmap_count_elements(
     mut object: *mut zend_object,
     mut count: *mut zend_long,
 ) -> zend_result {
@@ -1700,7 +1700,7 @@ unsafe extern "C" fn zend_weakmap_count_elements(
     *count = zend_hash_num_elements(&(*wm).ht) as zend_long;
     return SUCCESS;
 }
-unsafe extern "C" fn zend_weakmap_get_properties_for(
+unsafe fn zend_weakmap_get_properties_for(
     mut object: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
@@ -1785,7 +1785,7 @@ unsafe extern "C" fn zend_weakmap_get_properties_for(
     _zend_hash_init(
         ht,
         zend_hash_num_elements(&(*wm).ht),
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     let mut obj_key: zend_ulong = 0;
@@ -1847,7 +1847,7 @@ unsafe extern "C" fn zend_weakmap_get_properties_for(
     }
     return ht;
 }
-pub unsafe extern "C" fn zend_weakmap_get_gc(
+pub unsafe fn zend_weakmap_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -2077,7 +2077,7 @@ pub unsafe fn zend_weakmap_get_object_entry_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
 }
-unsafe extern "C" fn zend_weakmap_clone_obj(mut old_object: *mut zend_object) -> *mut zend_object {
+unsafe fn zend_weakmap_clone_obj(mut old_object: *mut zend_object) -> *mut zend_object {
     let mut new_object: *mut zend_object = zend_weakmap_create_object(zend_ce_weakmap);
     let mut old_wm: *mut zend_weakmap = (old_object as *mut ::core::ffi::c_char)
         .offset(-(56 as ::core::ffi::c_ulong as isize))
@@ -2125,12 +2125,12 @@ unsafe fn zend_weakmap_iterator_get_pos_ptr(
         .offset((*iter).ht_iter as isize))
     .pos;
 }
-unsafe extern "C" fn zend_weakmap_iterator_dtor(mut obj_iter: *mut zend_object_iterator) {
+unsafe fn zend_weakmap_iterator_dtor(mut obj_iter: *mut zend_object_iterator) {
     let mut iter: *mut zend_weakmap_iterator = obj_iter as *mut zend_weakmap_iterator;
     zend_hash_iterator_del((*iter).ht_iter);
     zval_ptr_dtor(&raw mut (*iter).it.data);
 }
-unsafe extern "C" fn zend_weakmap_iterator_valid(
+unsafe fn zend_weakmap_iterator_valid(
     mut obj_iter: *mut zend_object_iterator,
 ) -> zend_result {
     let mut iter: *mut zend_weakmap_iterator = obj_iter as *mut zend_weakmap_iterator;
@@ -2140,7 +2140,7 @@ unsafe extern "C" fn zend_weakmap_iterator_valid(
     let mut pos: *mut HashPosition = zend_weakmap_iterator_get_pos_ptr(iter);
     return zend_hash_has_more_elements_ex(&raw mut (*wm).ht, pos);
 }
-unsafe extern "C" fn zend_weakmap_iterator_get_current_data(
+unsafe fn zend_weakmap_iterator_get_current_data(
     mut obj_iter: *mut zend_object_iterator,
 ) -> *mut zval {
     let mut iter: *mut zend_weakmap_iterator = obj_iter as *mut zend_weakmap_iterator;
@@ -2150,7 +2150,7 @@ unsafe extern "C" fn zend_weakmap_iterator_get_current_data(
     let mut pos: *mut HashPosition = zend_weakmap_iterator_get_pos_ptr(iter);
     return zend_hash_get_current_data_ex(&raw mut (*wm).ht, pos) as *mut zval;
 }
-unsafe extern "C" fn zend_weakmap_iterator_get_current_key(
+unsafe fn zend_weakmap_iterator_get_current_key(
     mut obj_iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -2181,7 +2181,7 @@ unsafe extern "C" fn zend_weakmap_iterator_get_current_key(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-unsafe extern "C" fn zend_weakmap_iterator_move_forward(mut obj_iter: *mut zend_object_iterator) {
+unsafe fn zend_weakmap_iterator_move_forward(mut obj_iter: *mut zend_object_iterator) {
     let mut iter: *mut zend_weakmap_iterator = obj_iter as *mut zend_weakmap_iterator;
     let mut wm: *mut zend_weakmap = ((*iter).it.data.value.obj as *mut ::core::ffi::c_char)
         .offset(-(56 as ::core::ffi::c_ulong as isize))
@@ -2189,7 +2189,7 @@ unsafe extern "C" fn zend_weakmap_iterator_move_forward(mut obj_iter: *mut zend_
     let mut pos: *mut HashPosition = zend_weakmap_iterator_get_pos_ptr(iter);
     zend_hash_move_forward_ex(&raw mut (*wm).ht, pos);
 }
-unsafe extern "C" fn zend_weakmap_iterator_rewind(mut obj_iter: *mut zend_object_iterator) {
+unsafe fn zend_weakmap_iterator_rewind(mut obj_iter: *mut zend_object_iterator) {
     let mut iter: *mut zend_weakmap_iterator = obj_iter as *mut zend_weakmap_iterator;
     let mut wm: *mut zend_weakmap = ((*iter).it.data.value.obj as *mut ::core::ffi::c_char)
         .offset(-(56 as ::core::ffi::c_ulong as isize))
@@ -2225,7 +2225,7 @@ static zend_weakmap_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_ite
         get_gc: None,
     }
 });
-unsafe extern "C" fn zend_weakmap_get_iterator(
+unsafe fn zend_weakmap_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,

@@ -490,7 +490,7 @@ use php_zend_helpers::zend_get_gc_buffer_add_obj;
 
 use php_zend_helpers::zend_get_gc_buffer_use;
 
-unsafe extern "C" fn zend_lazy_object_info_dtor_func(mut pElement: *mut zval) {
+unsafe fn zend_lazy_object_info_dtor_func(mut pElement: *mut zval) {
     let mut info: *mut zend_lazy_object_info = (*pElement).value.ptr as *mut zend_lazy_object_info;
     if crate::zend_type_core::flags_any_set((*info).flags as ::core::ffi::c_int, ZEND_LAZY_OBJECT_INITIALIZED) {
         zend_object_release((*info).u.instance);
@@ -734,7 +734,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
             {
                 if (*(*obj).handlers).dtor_obj
                     != Some(
-                        zend_objects_destroy_object,
+                        php_zend_helpers::transmute_const(zend_objects_destroy_object as *const ()),
                     )
                     || !(*(*obj).ce).destructor.is_null()
                 {

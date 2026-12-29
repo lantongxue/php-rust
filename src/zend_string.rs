@@ -498,7 +498,7 @@ pub unsafe extern "C" fn zend_hash_func(
 ) -> zend_ulong {
     return zend_inline_hash_func(str, len);
 }
-pub unsafe extern "C" fn _str_dtor(mut zv: *mut zval) {
+pub unsafe fn _str_dtor(mut zv: *mut zval) {
     let mut str: *mut zend_string = (*zv).value.str_0 as *mut zend_string;
     if zval_gc_flags((*str).gc.u.type_info)
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t

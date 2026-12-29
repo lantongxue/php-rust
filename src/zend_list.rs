@@ -693,7 +693,7 @@ pub unsafe extern "C" fn zend_fetch_resource2_ex(
         resource_type2,
     );
 }
-pub unsafe extern "C" fn list_entry_destructor(mut zv: *mut zval) {
+pub unsafe fn list_entry_destructor(mut zv: *mut zval) {
     let mut res: *mut zend_resource = (*zv).value.res;
     (*zv).u1.type_info = IS_UNDEF as uint32_t;
     if (*res).type_0 >= 0 as ::core::ffi::c_int {
@@ -775,7 +775,7 @@ pub unsafe extern "C" fn list_entry_destructor(mut zv: *mut zval) {
         _efree(res as *mut ::core::ffi::c_void);
     };
 }
-pub unsafe extern "C" fn plist_entry_destructor(mut zv: *mut zval) {
+pub unsafe fn plist_entry_destructor(mut zv: *mut zval) {
     let mut res: *mut zend_resource = (*zv).value.res;
     if (*res).type_0 >= 0 as ::core::ffi::c_int {
         let mut ld: *mut zend_rsrc_list_dtors_entry =
@@ -973,7 +973,7 @@ pub unsafe fn zend_fetch_list_dtor_id(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn list_destructors_dtor(mut zv: *mut zval) {
+unsafe fn list_destructors_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
 }
 #[no_mangle]
