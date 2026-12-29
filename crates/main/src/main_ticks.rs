@@ -20,7 +20,7 @@ extern "C" {
     fn zend_llist_del_element(
         l: *mut zend_llist,
         element: *mut ::core::ffi::c_void,
-        compare: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+        compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
     fn zend_llist_destroy(l: *mut zend_llist);
     fn zend_llist_clean(l: *mut zend_llist);
@@ -201,10 +201,10 @@ pub type php_core_globals = _php_core_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_tick_function {
-    pub func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
+    pub func: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     pub arg: *mut ::core::ffi::c_void,
 }
-pub unsafe extern "C" fn php_startup_ticks() {
+pub unsafe fn php_startup_ticks() {
     zend_llist_init(
         &raw mut core_globals.tick_functions,
         ::core::mem::size_of::<st_tick_function>() as size_t,
@@ -218,7 +218,7 @@ pub unsafe extern "C" fn php_deactivate_ticks() {
 pub unsafe fn php_shutdown_ticks(mut core_globals_0: *mut php_core_globals) {
     zend_llist_destroy(&raw mut (*core_globals_0).tick_functions);
 }
-unsafe extern "C" fn php_compare_tick_functions(
+unsafe fn php_compare_tick_functions(
     mut elem1: *mut ::core::ffi::c_void,
     mut elem2: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -226,8 +226,8 @@ unsafe extern "C" fn php_compare_tick_functions(
     let mut e2: *mut st_tick_function = elem2 as *mut st_tick_function;
     return ((*e1).func == (*e2).func && (*e1).arg == (*e2).arg) as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_add_tick_function(
-    mut func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
+pub unsafe fn php_add_tick_function(
+    mut func: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut tmp: st_tick_function = st_tick_function {
@@ -240,7 +240,7 @@ pub unsafe extern "C" fn php_add_tick_function(
     );
 }
 pub unsafe fn php_remove_tick_function(
-    mut func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
+    mut func: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut tmp: st_tick_function = st_tick_function {

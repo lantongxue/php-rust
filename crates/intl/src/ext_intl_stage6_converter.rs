@@ -327,7 +327,7 @@ unsafe fn read_error_arg(zargs: *mut zval, p_error: *mut UErrorCode) {
 }
 
 /// php_converter_to_u_callback (ICU callback)
-unsafe extern "C" fn to_u_callback(
+unsafe fn to_u_callback(
     context: *const ::core::ffi::c_void,
     args: *mut UConverterToUnicodeArgs,
     code_units: *const ::core::ffi::c_char,
@@ -423,7 +423,7 @@ unsafe fn append_from_unicode_target(
 }
 
 /// php_converter_from_u_callback (ICU callback)
-unsafe extern "C" fn from_u_callback(
+unsafe fn from_u_callback(
     context: *const ::core::ffi::c_void,
     args: *mut UConverterFromUnicodeArgs,
     code_units: *const u16,
@@ -1195,7 +1195,7 @@ pub unsafe fn zim_UConverter_getStandards(
 
 // ---- create/clone/free/register ----
 
-unsafe extern "C" fn conv_free_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn conv_free_obj(object: *mut ::core::ffi::c_void) {
     let objval = conv_from_zo(object);
     (*objval).convert_depth += 1;
     if php_zend_type_core::ptr_is_present((*objval).src.is_null()) {
@@ -1249,7 +1249,7 @@ unsafe extern "C" fn conv_create_object(
     zo as *mut ::core::ffi::c_void
 }
 
-unsafe extern "C" fn conv_clone_obj(
+unsafe fn conv_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let old = conv_from_zo(object);

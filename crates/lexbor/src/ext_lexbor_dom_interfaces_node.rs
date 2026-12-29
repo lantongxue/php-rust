@@ -524,7 +524,7 @@ pub struct lxb_dom_node_cb_ctx {
     pub value: *const lxb_char_t,
     pub value_length: size_t,
 }
-pub type lxb_dom_node_attr_cmp_f = php_zend_layout::OptExternFn2<*mut lxb_dom_node_cb_ctx_t, *mut lxb_dom_attr_t, bool>;
+pub type lxb_dom_node_attr_cmp_f = php_zend_layout::OptRustFn2<*mut lxb_dom_node_cb_ctx_t, *mut lxb_dom_attr_t, bool>;
 pub type C2RustUnnamed_3 = ::core::ffi::c_uint;
 pub const LXB_DOM_ATTR_WIDTH: C2RustUnnamed_3 = 36;
 pub const LXB_DOM_ATTR_TYPE: C2RustUnnamed_3 = 35;
@@ -2031,7 +2031,7 @@ unsafe extern "C" fn lxb_dom_node_by_attr_cb(
     }
     return LEXBOR_ACTION_OK;
 }
-unsafe extern "C" fn lxb_dom_node_by_attr_cmp_full(
+unsafe fn lxb_dom_node_by_attr_cmp_full(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
@@ -2043,7 +2043,7 @@ unsafe extern "C" fn lxb_dom_node_by_attr_cmp_full(
     }
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
-unsafe extern "C" fn lxb_dom_node_by_attr_cmp_full_case(
+unsafe fn lxb_dom_node_by_attr_cmp_full_case(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
@@ -2058,7 +2058,7 @@ unsafe extern "C" fn lxb_dom_node_by_attr_cmp_full_case(
     }
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
-unsafe extern "C" fn lxb_dom_node_by_attr_cmp_begin(
+unsafe fn lxb_dom_node_by_attr_cmp_begin(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
@@ -2070,7 +2070,7 @@ unsafe extern "C" fn lxb_dom_node_by_attr_cmp_begin(
     }
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
-unsafe extern "C" fn lxb_dom_node_by_attr_cmp_begin_case(
+unsafe fn lxb_dom_node_by_attr_cmp_begin_case(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
@@ -2085,7 +2085,7 @@ unsafe extern "C" fn lxb_dom_node_by_attr_cmp_begin_case(
     }
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
-unsafe extern "C" fn lxb_dom_node_by_attr_cmp_end(
+unsafe fn lxb_dom_node_by_attr_cmp_end(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
@@ -2101,7 +2101,7 @@ unsafe extern "C" fn lxb_dom_node_by_attr_cmp_end(
     }
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
-unsafe extern "C" fn lxb_dom_node_by_attr_cmp_end_case(
+unsafe fn lxb_dom_node_by_attr_cmp_end_case(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
@@ -2117,7 +2117,7 @@ unsafe extern "C" fn lxb_dom_node_by_attr_cmp_end_case(
     }
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
-unsafe extern "C" fn lxb_dom_node_by_attr_cmp_contain(
+unsafe fn lxb_dom_node_by_attr_cmp_contain(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
@@ -2133,7 +2133,7 @@ unsafe extern "C" fn lxb_dom_node_by_attr_cmp_contain(
     }
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
-unsafe extern "C" fn lxb_dom_node_by_attr_cmp_contain_case(
+unsafe fn lxb_dom_node_by_attr_cmp_contain_case(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {

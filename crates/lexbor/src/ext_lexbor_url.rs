@@ -423,7 +423,7 @@ pub struct lxb_url_search_params_t {
     pub mraw: *mut lexbor_mraw_t,
     pub length: size_t,
 }
-pub type lxb_url_search_params_match_f = php_zend_layout::OptExternFn3<*mut lxb_url_search_params_t, *mut lxb_url_search_entry_t, *mut ::core::ffi::c_void, lexbor_action_t>;
+pub type lxb_url_search_params_match_f = php_zend_layout::OptRustFn3<*mut lxb_url_search_params_t, *mut lxb_url_search_entry_t, *mut ::core::ffi::c_void, lexbor_action_t>;
 pub type lxb_url_map_type_t = ::core::ffi::c_uint;
 pub const LXB_URL_MAP_ALL: lxb_url_map_type_t = 255;
 pub const LXB_URL_MAP_X_WWW_FORM: lxb_url_map_type_t = 128;
@@ -7235,7 +7235,7 @@ unsafe fn lxb_url_serialize_body(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_url_serialize(
+pub unsafe fn lxb_url_serialize(
     mut url: *const lxb_url_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -7949,7 +7949,7 @@ pub unsafe fn lxb_url_search_params_append(
     lexbor_mraw_free((*search_params).mraw, entry as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<lxb_url_search_entry_t>();
 }
-unsafe extern "C" fn lxb_url_search_params_delete_cb(
+unsafe fn lxb_url_search_params_delete_cb(
     mut sp: *mut lxb_url_search_params_t,
     mut entry: *mut lxb_url_search_entry_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -8029,7 +8029,7 @@ pub unsafe fn lxb_url_search_params_get(
     }
     return &raw mut (*entry).value;
 }
-unsafe extern "C" fn lxb_url_search_params_get_all_cb(
+unsafe fn lxb_url_search_params_get_all_cb(
     mut sp: *mut lxb_url_search_params_t,
     mut entry: *mut lxb_url_search_entry_t,
     mut context: *mut ::core::ffi::c_void,
@@ -8073,7 +8073,7 @@ pub unsafe fn lxb_url_search_params_get_all(
     );
     return ctx.out_length;
 }
-unsafe extern "C" fn lxb_url_search_params_get_count_cb(
+unsafe fn lxb_url_search_params_get_count_cb(
     mut sp: *mut lxb_url_search_params_t,
     mut entry: *mut lxb_url_search_entry_t,
     mut context: *mut ::core::ffi::c_void,
@@ -8201,7 +8201,7 @@ pub unsafe fn lxb_url_search_params_match(
         entry = next;
     }
 }
-unsafe extern "C" fn lxb_url_search_params_has_cb(
+unsafe fn lxb_url_search_params_has_cb(
     mut sp: *mut lxb_url_search_params_t,
     mut entry: *mut lxb_url_search_entry_t,
     mut ctx: *mut ::core::ffi::c_void,

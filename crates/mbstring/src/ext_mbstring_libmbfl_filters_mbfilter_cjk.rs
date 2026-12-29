@@ -2009,7 +2009,7 @@ fn convert_emoji_cp(mut cp: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
     return cp;
 }
-pub unsafe extern "C" fn mbfilter_sjis_emoji_kddi2unicode(
+pub unsafe fn mbfilter_sjis_emoji_kddi2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -13247,7 +13247,7 @@ unsafe extern "C" fn mb_wchar_to_sjismac(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-pub unsafe extern "C" fn mbfilter_sjis_emoji_docomo2unicode(
+pub unsafe fn mbfilter_sjis_emoji_docomo2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -13284,7 +13284,7 @@ pub unsafe extern "C" fn mbfilter_sjis_emoji_docomo2unicode(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfilter_sjis_emoji_sb2unicode(
+pub unsafe fn mbfilter_sjis_emoji_sb2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

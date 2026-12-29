@@ -32,7 +32,7 @@ use crate::zend_API::VaListImpl;
 pub type size_t = usize;
 
 pub type zend_write_func_t =
-    php_zend_layout::OptExternFn2<*const c_char, size_t, size_t>;
+    php_zend_layout::OptRustFn2<*const c_char, size_t, size_t>;
 
 extern "C" {
     fn zend_vspprintf(

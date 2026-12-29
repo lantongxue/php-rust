@@ -1103,7 +1103,7 @@ pub type xmlParserCtxtPtr = *mut xmlParserCtxt;
 pub type xmlNsPtr = *mut xmlNs;
 pub type xmlDtd = _xmlDtd;
 pub type xmlDtdPtr = *mut xmlDtd;
-pub type xmlHashDeallocator = php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *const xmlChar, ()>;
+pub type xmlHashDeallocator = php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *const xmlChar, ()>;
 pub type xmlHashScanner = php_zend_layout::XmlHashScanner<xmlChar>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const XML_BUF_OVERFLOW: C2RustUnnamed_15 = 7000;
@@ -1841,7 +1841,7 @@ pub const XML_ERR_NO_MEMORY: C2RustUnnamed_15 = 2;
 pub const XML_ERR_INTERNAL_ERROR: C2RustUnnamed_15 = 1;
 pub const XML_ERR_OK: C2RustUnnamed_15 = 0;
 pub type xmlGenericErrorFunc = php_zend_layout::XmlGenericErrorFunc;
-pub type xmlExternalEntityLoader = php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, *const ::core::ffi::c_char, xmlParserCtxtPtr, xmlParserInputPtr>;
+pub type xmlExternalEntityLoader = php_zend_layout::OptRustFn3<*const ::core::ffi::c_char, *const ::core::ffi::c_char, xmlParserCtxtPtr, xmlParserInputPtr>;
 pub type xmlCharEncoding = ::core::ffi::c_int;
 pub const XML_CHAR_ENCODING_ASCII: xmlCharEncoding = 22;
 pub const XML_CHAR_ENCODING_EUC_JP: xmlCharEncoding = 21;
@@ -1869,8 +1869,8 @@ pub const XML_CHAR_ENCODING_NONE: xmlCharEncoding = 0;
 pub const XML_CHAR_ENCODING_ERROR: xmlCharEncoding = -1;
 pub type xmlFreeFunc = php_zend_layout::XmlFreeFunc;
 pub type xmlMallocFunc = php_zend_layout::XmlMallocFunc;
-pub type xmlParserInputBufferCreateFilenameFunc = php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, xmlCharEncoding, xmlParserInputBufferPtr>;
-pub type xmlOutputBufferCreateFilenameFunc = php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, xmlCharEncodingHandlerPtr, ::core::ffi::c_int, xmlOutputBufferPtr>;
+pub type xmlParserInputBufferCreateFilenameFunc = php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, xmlCharEncoding, xmlParserInputBufferPtr>;
+pub type xmlOutputBufferCreateFilenameFunc = php_zend_layout::OptRustFn3<*const ::core::ffi::c_char, xmlCharEncodingHandlerPtr, ::core::ffi::c_int, xmlOutputBufferPtr>;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const XML_PARSE_BIG_LINES: C2RustUnnamed_16 = 4194304;
 pub const XML_PARSE_IGNORE_ENC: C2RustUnnamed_16 = 2097152;
@@ -2863,7 +2863,7 @@ unsafe extern "C" fn php_libxml_streams_IO_close(
 ) -> ::core::ffi::c_int {
     return _php_stream_free(context as *mut php_stream, PHP_STREAM_FREE_CLOSE);
 }
-unsafe extern "C" fn php_libxml_input_buffer_create_filename(
+unsafe fn php_libxml_input_buffer_create_filename(
     mut URI: *const ::core::ffi::c_char,
     mut enc: xmlCharEncoding,
 ) -> xmlParserInputBufferPtr {
@@ -2912,7 +2912,7 @@ unsafe extern "C" fn php_libxml_input_buffer_create_filename(
     }
     return ret;
 }
-unsafe extern "C" fn php_libxml_output_buffer_create_filename(
+unsafe fn php_libxml_output_buffer_create_filename(
     mut URI: *const ::core::ffi::c_char,
     mut encoder: xmlCharEncodingHandlerPtr,
     mut compression: ::core::ffi::c_int,
@@ -3447,7 +3447,7 @@ unsafe fn php_libxml_external_entity_loader(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-unsafe extern "C" fn php_libxml_pre_ext_ent_loader(
+unsafe fn php_libxml_pre_ext_ent_loader(
     mut URL: *const ::core::ffi::c_char,
     mut ID: *const ::core::ffi::c_char,
     mut context: xmlParserCtxtPtr,

@@ -161,7 +161,7 @@ extern "C" {
     #[link_name = "ucnv_setToUCallBack_74"]
     pub fn ucnv_setToUCallBack(
         cnv: *mut UConverter,
-        callback: php_zend_layout::OptExternFn6<*const ::core::ffi::c_void, *mut UConverterToUnicodeArgs, *const ::core::ffi::c_char, i32, i32, *mut UErrorCode, ()>,
+        callback: php_zend_layout::OptRustFn6<*const ::core::ffi::c_void, *mut UConverterToUnicodeArgs, *const ::core::ffi::c_char, i32, i32, *mut UErrorCode, ()>,
         context: *const ::core::ffi::c_void,
         old_callback: *mut ::core::ffi::c_void,
         old_context: *mut ::core::ffi::c_void,
@@ -170,7 +170,7 @@ extern "C" {
     #[link_name = "ucnv_setFromUCallBack_74"]
     pub fn ucnv_setFromUCallBack(
         cnv: *mut UConverter,
-        callback: php_zend_layout::OptExternFn7<*const ::core::ffi::c_void, *mut UConverterFromUnicodeArgs, *const u16, i32, i32, i32, *mut UErrorCode, ()>,
+        callback: php_zend_layout::OptRustFn7<*const ::core::ffi::c_void, *mut UConverterFromUnicodeArgs, *const u16, i32, i32, i32, *mut UErrorCode, ()>,
         context: *const ::core::ffi::c_void,
         old_callback: *mut ::core::ffi::c_void,
         old_context: *mut ::core::ffi::c_void,
@@ -437,7 +437,7 @@ pub unsafe fn ce_set_get_iterator(
     ) -> *mut ::core::ffi::c_void,
 ) {
     *((ce as *mut u8).add(392)
-        as *mut php_zend_layout::OptExternFn3<*mut zend_class_entry, *mut zval, i32, *mut ::core::ffi::c_void>) = Some(f);
+        as *mut php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zval, i32, *mut ::core::ffi::c_void>) = Some(php_zend_helpers::transmute_const(f as *const ()));
 }
 
 /// register_internal_class + parent + interfaces.

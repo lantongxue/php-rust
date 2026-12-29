@@ -546,9 +546,9 @@ pub type fcgi_req_hook = _fcgi_req_hook;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _fcgi_req_hook {
-    pub on_accept: php_zend_layout::OptExternFn0<()>,
-    pub on_read: php_zend_layout::OptExternFn0<()>,
-    pub on_close: php_zend_layout::OptExternFn0<()>,
+    pub on_accept: php_zend_layout::OptRustFn0<()>,
+    pub on_read: php_zend_layout::OptRustFn0<()>,
+    pub on_close: php_zend_layout::OptRustFn0<()>,
 }
 pub type fcgi_header = _fcgi_header;
 #[derive(Copy, Clone)]
@@ -1365,13 +1365,13 @@ pub unsafe fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
         }
     }
 }
-extern "C" fn fcgi_hook_dummy() {}
+fn fcgi_hook_dummy() {}
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_init_request(
+pub unsafe fn fcgi_init_request(
     mut listen_socket: ::core::ffi::c_int,
-    mut on_accept: php_zend_layout::OptExternFn0<()>,
-    mut on_read: php_zend_layout::OptExternFn0<()>,
-    mut on_close: php_zend_layout::OptExternFn0<()>,
+    mut on_accept: php_zend_layout::OptRustFn0<()>,
+    mut on_read: php_zend_layout::OptRustFn0<()>,
+    mut on_close: php_zend_layout::OptRustFn0<()>,
 ) -> *mut fcgi_request {
     let mut req: *mut fcgi_request = calloc(
         1 as size_t,

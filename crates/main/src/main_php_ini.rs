@@ -774,7 +774,7 @@ pub unsafe extern "C" fn config_zval_dtor(mut zvalue: *mut zval) {
         );
     }
 }
-unsafe extern "C" fn php_ini_parser_cb(
+unsafe fn php_ini_parser_cb(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
@@ -963,7 +963,7 @@ unsafe extern "C" fn php_ini_parser_cb(
                         section_arr.value.arr as *mut HashTable,
                         8 as uint32_t,
                         ::core::mem::transmute::<
-                            php_zend_layout::OptExternFn1<*mut zval, ()>,
+                            php_zend_layout::OptRustFn1<*mut zval, ()>,
                             dtor_func_t,
                         >(Some(
                             php_zend_helpers::transmute_const(config_zval_dtor as *const ()),
@@ -1382,7 +1382,7 @@ pub unsafe extern "C" fn php_init_config() {
             true_0 != 0,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
                 zend_ini_parser_cb_t,
             >(Some(
                 php_ini_parser_cb
@@ -1575,7 +1575,7 @@ pub unsafe extern "C" fn php_init_config() {
                                         true_0 != 0,
                                         ZEND_INI_SCANNER_NORMAL,
                                         ::core::mem::transmute::<
-                                            php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
+                                            php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
                                             zend_ini_parser_cb_t,
                                         >(Some(
                                             php_ini_parser_cb
@@ -1665,7 +1665,7 @@ pub unsafe extern "C" fn php_init_config() {
             true_0 != 0,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
                 zend_ini_parser_cb_t,
             >(Some(
                 php_ini_parser_cb
@@ -1769,7 +1769,7 @@ pub unsafe fn php_parse_user_ini_file(
                     true_0 != 0,
                     ZEND_INI_SCANNER_NORMAL,
                     ::core::mem::transmute::<
-                        php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
+                        php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut HashTable, ()>,
                         zend_ini_parser_cb_t,
                     >(Some(
                         php_ini_parser_cb

@@ -775,11 +775,11 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-pub static mut php_import_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()> =
+pub static mut php_import_environment_variables: php_zend_layout::OptRustFn1<*mut zval, ()> =
     { Some(_php_import_environment_variables) };
-pub static mut php_load_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()> =
+pub static mut php_load_environment_variables: php_zend_layout::OptRustFn1<*mut zval, ()> =
     { Some(_php_load_environment_variables) };
-pub unsafe extern "C" fn php_register_variable(
+pub unsafe fn php_register_variable(
     mut var: *const ::core::ffi::c_char,
     mut strval: *const ::core::ffi::c_char,
     mut track_vars_array: *mut zval,
@@ -9637,7 +9637,7 @@ pub unsafe fn php_std_post_handler(
         }
     }
 }
-pub unsafe extern "C" fn php_default_input_filter(
+pub unsafe fn php_default_input_filter(
     mut arg: ::core::ffi::c_int,
     mut var: *const ::core::ffi::c_char,
     mut val: *mut *mut ::core::ffi::c_char,
@@ -9649,7 +9649,7 @@ pub unsafe extern "C" fn php_default_input_filter(
     }
     return 1 as ::core::ffi::c_uint;
 }
-pub unsafe extern "C" fn php_default_treat_data(
+pub unsafe fn php_default_treat_data(
     mut arg: ::core::ffi::c_int,
     mut str: *mut ::core::ffi::c_char,
     mut destArray: *mut zval,
@@ -9913,14 +9913,14 @@ unsafe fn import_environment_variable(
         php_register_variable_quick(env, name_len, &raw mut val, ht);
     };
 }
-unsafe extern "C" fn _php_import_environment_variables(mut array_ptr: *mut zval) {
+unsafe fn _php_import_environment_variables(mut array_ptr: *mut zval) {
     let mut env: *mut *mut ::core::ffi::c_char = environ;
     while php_zend_type_core::ptr_is_present(env.is_null()) && php_zend_type_core::ptr_is_present((*env).is_null()) {
         import_environment_variable((*array_ptr).value.arr as *mut HashTable, *env);
         env = env.offset(1);
     }
 }
-unsafe extern "C" fn _php_load_environment_variables(mut array_ptr: *mut zval) {
+unsafe fn _php_load_environment_variables(mut array_ptr: *mut zval) {
     php_import_environment_variables.expect("non-null function pointer")(array_ptr);
 }
 pub unsafe extern "C" fn php_build_argv(

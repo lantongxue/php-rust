@@ -615,7 +615,7 @@ unsafe fn msgpack_convert_string_to_properties(
     zend_string_release(prot_name as *mut zend_string);
     return return_code;
 }
-pub unsafe extern "C" fn msgpack_convert_array(
+pub unsafe fn msgpack_convert_array(
     mut return_value: *mut zval,
     mut tpl: *mut zval,
     mut value: *mut zval,
@@ -741,7 +741,7 @@ pub unsafe extern "C" fn msgpack_convert_array(
                 data = _z;
                 if !key.is_null() {
                     let mut dataval: *mut zval = ::core::ptr::null_mut::<zval>();
-                    let mut convert_function: php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int> = None;
+                    let mut convert_function: php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int> = None;
                     match zval_get_type(data) as ::core::ffi::c_int {
                         IS_ARRAY => {
                             convert_function = Some(
@@ -817,7 +817,7 @@ pub unsafe extern "C" fn msgpack_convert_array(
     } else {
         let mut arydata: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut pos: HashPosition = 0;
-        let mut convert_function_0: php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int> = None;
+        let mut convert_function_0: php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int> = None;
         if zval_get_type(value) as ::core::ffi::c_int != IS_ARRAY {
             if msgpack_globals.error_display {
                 zend_error(
@@ -991,7 +991,7 @@ pub unsafe extern "C" fn msgpack_convert_array(
         return SUCCESS as ::core::ffi::c_int;
     };
 }
-pub unsafe extern "C" fn msgpack_convert_object(
+pub unsafe fn msgpack_convert_object(
     mut return_value: *mut zval,
     mut tpl: *mut zval,
     mut value: *mut zval,
@@ -1593,7 +1593,7 @@ pub unsafe extern "C" fn msgpack_convert_object(
                         _efree(var as *mut ::core::ffi::c_void);
                     }
                 } else {
-                    let mut convert_function: php_zend_layout::OptExternFn3<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int> = None;
+                    let mut convert_function: php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int> = None;
                     let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<
                         ::core::ffi::c_char,
                     >();

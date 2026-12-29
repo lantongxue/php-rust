@@ -619,7 +619,7 @@ unsafe fn lxb_css_syntax_state_delim_set_cp(
     (*(token as *mut lxb_css_syntax_token_delim_t)).character = cp;
     return data;
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_delim(
+pub unsafe fn lxb_css_syntax_state_delim(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -628,7 +628,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_delim(
     lxb_css_syntax_state_delim_set(token, data, *data);
     return data.offset(1 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_comment(
+pub unsafe fn lxb_css_syntax_state_comment(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -831,7 +831,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_comment(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_COMMENT;
     return lxb_css_syntax_state_string_set(tkz, token, data);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_whitespace(
+pub unsafe fn lxb_css_syntax_state_whitespace(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -906,7 +906,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_whitespace(
     }
     return lxb_css_syntax_state_string_set(tkz, token, data);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_string(
+pub unsafe fn lxb_css_syntax_state_string(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1138,7 +1138,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_string(
     }
     return lxb_css_syntax_state_string_set(tkz, token, data);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_hash(
+pub unsafe fn lxb_css_syntax_state_hash(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1214,7 +1214,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_hash(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_HASH;
     return lxb_css_syntax_state_consume_ident(tkz, token, data, end);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_lparenthesis(
+pub unsafe fn lxb_css_syntax_state_lparenthesis(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1223,7 +1223,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_lparenthesis(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_L_PARENTHESIS;
     return data.offset(1 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_rparenthesis(
+pub unsafe fn lxb_css_syntax_state_rparenthesis(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1232,7 +1232,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_rparenthesis(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_R_PARENTHESIS;
     return data.offset(1 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_plus(
+pub unsafe fn lxb_css_syntax_state_plus(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1280,7 +1280,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_plus(
         '+' as i32 as lxb_char_t,
     );
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_comma(
+pub unsafe fn lxb_css_syntax_state_comma(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1289,7 +1289,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_comma(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_COMMA;
     return data.offset(1 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_minus(
+pub unsafe fn lxb_css_syntax_state_minus(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1325,7 +1325,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_minus(
     }
     return lxb_css_syntax_state_delim_set(token, data, '-' as i32 as lxb_char_t);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_full_stop(
+pub unsafe fn lxb_css_syntax_state_full_stop(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1337,7 +1337,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_full_stop(
     }
     return lxb_css_syntax_state_delim_set(token, data, '.' as i32 as lxb_char_t);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_colon(
+pub unsafe fn lxb_css_syntax_state_colon(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1346,7 +1346,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_colon(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_COLON;
     return data.offset(1 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_semicolon(
+pub unsafe fn lxb_css_syntax_state_semicolon(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1355,7 +1355,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_semicolon(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_SEMICOLON;
     return data.offset(1 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_less_sign(
+pub unsafe fn lxb_css_syntax_state_less_sign(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1375,7 +1375,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_less_sign(
     }
     return lxb_css_syntax_state_delim_set(token, data, '<' as i32 as lxb_char_t);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_at(
+pub unsafe fn lxb_css_syntax_state_at(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1392,7 +1392,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_at(
         '@' as i32 as lxb_char_t,
     );
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_ls_bracket(
+pub unsafe fn lxb_css_syntax_state_ls_bracket(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1401,7 +1401,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_ls_bracket(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_LS_BRACKET;
     return data.offset(1 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_rsolidus(
+pub unsafe fn lxb_css_syntax_state_rsolidus(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1412,7 +1412,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_rsolidus(
     }
     return lxb_css_syntax_state_delim_set(token, data, '\\' as i32 as lxb_char_t);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_rs_bracket(
+pub unsafe fn lxb_css_syntax_state_rs_bracket(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1421,7 +1421,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_rs_bracket(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_RS_BRACKET;
     return data.offset(1 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_lc_bracket(
+pub unsafe fn lxb_css_syntax_state_lc_bracket(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1430,7 +1430,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_lc_bracket(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_LC_BRACKET;
     return data.offset(1 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_rc_bracket(
+pub unsafe fn lxb_css_syntax_state_rc_bracket(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1465,7 +1465,7 @@ unsafe fn lxb_css_syntax_consume_numeric_set(
     (*(token as *mut lxb_css_syntax_token_number_t)).is_float = is_float;
     (*(token as *mut lxb_css_syntax_token_number_t)).num = num;
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_consume_before_numeric(
+pub unsafe fn lxb_css_syntax_state_consume_before_numeric(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -1937,7 +1937,7 @@ unsafe fn lxb_css_syntax_state_consume_unicode_range(
     (*(token as *mut lxb_css_syntax_token_unicode_range_t)).end = cp;
     return data;
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_ident_like(
+pub unsafe fn lxb_css_syntax_state_ident_like(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -2001,7 +2001,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_ident_like(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_IDENT;
     return data;
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_ident_like_not_url_start(
+pub unsafe fn lxb_css_syntax_state_ident_like_not_url_start(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -2013,7 +2013,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_ident_like_not_url_start(
     }
     return lxb_css_syntax_state_delim_set_cp(token, begin, end);
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_ident_like_not_url(
+pub unsafe fn lxb_css_syntax_state_ident_like_not_url(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
@@ -2030,7 +2030,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_ident_like_not_url(
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_IDENT;
     return data;
 }
-pub unsafe extern "C" fn lxb_css_syntax_state_ident_like_not_url_surrogate(
+pub unsafe fn lxb_css_syntax_state_ident_like_not_url_surrogate(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,

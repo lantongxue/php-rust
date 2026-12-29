@@ -255,7 +255,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn onig_foreach_name(
         reg: OnigRegex,
-        func: php_zend_layout::OptExternFn6<*const OnigUChar, *const OnigUChar, ::core::ffi::c_int, *mut ::core::ffi::c_int, OnigRegex, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+        func: php_zend_layout::OptRustFn6<*const OnigUChar, *const OnigUChar, ::core::ffi::c_int, *mut ::core::ffi::c_int, OnigRegex, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
         arg: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn onig_number_of_names(reg: OnigRegex) -> ::core::ffi::c_int;
@@ -671,31 +671,31 @@ pub type OnigEncodingType = OnigEncodingTypeST;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct OnigEncodingTypeST {
-    pub mbc_enc_len: php_zend_layout::OptExternFn1<*const OnigUChar, ::core::ffi::c_int>,
+    pub mbc_enc_len: php_zend_layout::OptRustFn1<*const OnigUChar, ::core::ffi::c_int>,
     pub name: *const ::core::ffi::c_char,
     pub max_enc_len: ::core::ffi::c_int,
     pub min_enc_len: ::core::ffi::c_int,
     pub is_mbc_newline:
-        php_zend_layout::OptExternFn2<*const OnigUChar, *const OnigUChar, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*const OnigUChar, *const OnigUChar, ::core::ffi::c_int>,
     pub mbc_to_code:
-        php_zend_layout::OptExternFn2<*const OnigUChar, *const OnigUChar, OnigCodePoint>,
-    pub code_to_mbclen: php_zend_layout::OptExternFn1<OnigCodePoint, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*const OnigUChar, *const OnigUChar, OnigCodePoint>,
+    pub code_to_mbclen: php_zend_layout::OptRustFn1<OnigCodePoint, ::core::ffi::c_int>,
     pub code_to_mbc:
-        php_zend_layout::OptExternFn2<OnigCodePoint, *mut OnigUChar, ::core::ffi::c_int>,
-    pub mbc_case_fold: php_zend_layout::OptExternFn4<OnigCaseFoldType, *mut *const OnigUChar, *const OnigUChar, *mut OnigUChar, ::core::ffi::c_int>,
-    pub apply_all_case_fold: php_zend_layout::OptExternFn3<OnigCaseFoldType, OnigApplyAllCaseFoldFunc, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
-    pub get_case_fold_codes_by_str: php_zend_layout::OptExternFn4<OnigCaseFoldType, *const OnigUChar, *const OnigUChar, *mut OnigCaseFoldCodeItem, ::core::ffi::c_int>,
-    pub property_name_to_ctype: php_zend_layout::OptExternFn3<*mut OnigEncodingTypeST, *mut OnigUChar, *mut OnigUChar, ::core::ffi::c_int>,
-    pub is_code_ctype: php_zend_layout::OptExternFn2<OnigCodePoint, OnigCtype, ::core::ffi::c_int>,
-    pub get_ctype_code_range: php_zend_layout::OptExternFn3<OnigCtype, *mut OnigCodePoint, *mut *const OnigCodePoint, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<OnigCodePoint, *mut OnigUChar, ::core::ffi::c_int>,
+    pub mbc_case_fold: php_zend_layout::OptRustFn4<OnigCaseFoldType, *mut *const OnigUChar, *const OnigUChar, *mut OnigUChar, ::core::ffi::c_int>,
+    pub apply_all_case_fold: php_zend_layout::OptRustFn3<OnigCaseFoldType, OnigApplyAllCaseFoldFunc, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
+    pub get_case_fold_codes_by_str: php_zend_layout::OptRustFn4<OnigCaseFoldType, *const OnigUChar, *const OnigUChar, *mut OnigCaseFoldCodeItem, ::core::ffi::c_int>,
+    pub property_name_to_ctype: php_zend_layout::OptRustFn3<*mut OnigEncodingTypeST, *mut OnigUChar, *mut OnigUChar, ::core::ffi::c_int>,
+    pub is_code_ctype: php_zend_layout::OptRustFn2<OnigCodePoint, OnigCtype, ::core::ffi::c_int>,
+    pub get_ctype_code_range: php_zend_layout::OptRustFn3<OnigCtype, *mut OnigCodePoint, *mut *const OnigCodePoint, ::core::ffi::c_int>,
     pub left_adjust_char_head:
-        php_zend_layout::OptExternFn2<*const OnigUChar, *const OnigUChar, *mut OnigUChar>,
+        php_zend_layout::OptRustFn2<*const OnigUChar, *const OnigUChar, *mut OnigUChar>,
     pub is_allowed_reverse_match:
-        php_zend_layout::OptExternFn2<*const OnigUChar, *const OnigUChar, ::core::ffi::c_int>,
-    pub init: php_zend_layout::OptExternFn0<::core::ffi::c_int>,
-    pub is_initialized: php_zend_layout::OptExternFn0<::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*const OnigUChar, *const OnigUChar, ::core::ffi::c_int>,
+    pub init: php_zend_layout::OptRustFn0<::core::ffi::c_int>,
+    pub is_initialized: php_zend_layout::OptRustFn0<::core::ffi::c_int>,
     pub is_valid_mbc_string:
-        php_zend_layout::OptExternFn2<*const OnigUChar, *const OnigUChar, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*const OnigUChar, *const OnigUChar, ::core::ffi::c_int>,
     pub flag: ::core::ffi::c_uint,
     pub sb_range: OnigCodePoint,
     pub index: ::core::ffi::c_int,
@@ -710,7 +710,7 @@ pub struct OnigCaseFoldCodeItem {
     pub code: [OnigCodePoint; 3],
 }
 pub type OnigCaseFoldType = ::core::ffi::c_uint;
-pub type OnigApplyAllCaseFoldFunc = php_zend_layout::OptExternFn4<OnigCodePoint, *mut OnigCodePoint, ::core::ffi::c_int, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
+pub type OnigApplyAllCaseFoldFunc = php_zend_layout::OptRustFn4<OnigCodePoint, *mut OnigCodePoint, ::core::ffi::c_int, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
 pub type zend_mbstring_globals = _zend_mbstring_globals;
 pub type _zend_mbstring_globals = php_zend_layout::ZendMbstringGlobals<zend_string, HashTable, mbfl_encoding, mbfl_no_encoding, mbfl_no_language, _zend_mb_regex_globals>;
 pub type mbfl_no_language = ::core::ffi::c_int;
@@ -1519,7 +1519,7 @@ unsafe fn _php_mb_regex_init_options(
     }
     return php_zend_type_core::value_is_nonzero(true_0);
 }
-unsafe extern "C" fn mb_regex_groups_iter(
+unsafe fn mb_regex_groups_iter(
     mut name: *const OnigUChar,
     mut name_end: *const OnigUChar,
     mut ngroup_num: ::core::ffi::c_int,

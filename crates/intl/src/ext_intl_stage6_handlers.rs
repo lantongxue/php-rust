@@ -55,7 +55,7 @@ fn rb_err(rb: &mut resourcebundle_layout) -> *mut intl_error_layout {
     &raw mut (*rb).err
 }
 
-unsafe extern "C" fn rb_free_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn rb_free_obj(object: *mut ::core::ffi::c_void) {
     let rb = rb_from_zo(&mut *(object));
     intl_error_reset(rb_err(&mut *(rb)) as *mut intl_error);
     if php_zend_type_core::ptr_is_present((*rb).me.is_null()) {
@@ -679,7 +679,7 @@ unsafe fn rb_iterator_read(iterator: *mut rb_iterator_layout) {
         (*iterator).current.u1 = IS_UNDEF;
     }
 }
-unsafe extern "C" fn rb_iterator_invalidate(iter: *mut zend_object_iterator_layout) {
+unsafe fn rb_iterator_invalidate(iter: *mut zend_object_iterator_layout) {
     let iterator = iter as *mut rb_iterator_layout;
     if (*iterator).current.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*iterator).current);
@@ -690,12 +690,12 @@ unsafe extern "C" fn rb_iterator_invalidate(iter: *mut zend_object_iterator_layo
         (*iterator).currentkey = ::core::ptr::null_mut();
     }
 }
-unsafe extern "C" fn rb_iterator_dtor(iter: *mut zend_object_iterator_layout) {
+unsafe fn rb_iterator_dtor(iter: *mut zend_object_iterator_layout) {
     let iterator = iter as *mut rb_iterator_layout;
     rb_iterator_invalidate(iter);
     zval_ptr_dtor(&raw mut (*iterator).intern.data);
 }
-unsafe extern "C" fn rb_iterator_has_more(iter: *mut zend_object_iterator_layout) -> i32 {
+unsafe fn rb_iterator_has_more(iter: *mut zend_object_iterator_layout) -> i32 {
     let iterator = iter as *mut rb_iterator_layout;
     if (*iterator).i < (*iterator).length {
         SUCCESS
@@ -703,7 +703,7 @@ unsafe extern "C" fn rb_iterator_has_more(iter: *mut zend_object_iterator_layout
         FAILURE
     }
 }
-unsafe extern "C" fn rb_iterator_current(
+unsafe fn rb_iterator_current(
     iter: *mut zend_object_iterator_layout,
 ) -> *mut zval {
     let iterator = iter as *mut rb_iterator_layout;
@@ -712,7 +712,7 @@ unsafe extern "C" fn rb_iterator_current(
     }
     &raw mut (*iterator).current
 }
-unsafe extern "C" fn rb_iterator_key(iter: *mut zend_object_iterator_layout, key: *mut zval) {
+unsafe fn rb_iterator_key(iter: *mut zend_object_iterator_layout, key: *mut zval) {
     let iterator = iter as *mut rb_iterator_layout;
     if (*iterator).current.u1 & 0xff == IS_UNDEF {
         rb_iterator_read(iterator);
@@ -727,12 +727,12 @@ unsafe extern "C" fn rb_iterator_key(iter: *mut zend_object_iterator_layout, key
         retval_long(&mut *(key), (*iterator).i);
     }
 }
-unsafe extern "C" fn rb_iterator_step(iter: *mut zend_object_iterator_layout) {
+unsafe fn rb_iterator_step(iter: *mut zend_object_iterator_layout) {
     let iterator = iter as *mut rb_iterator_layout;
     (*iterator).i += 1;
     rb_iterator_invalidate(iter);
 }
-unsafe extern "C" fn rb_iterator_reset(iter: *mut zend_object_iterator_layout) {
+unsafe fn rb_iterator_reset(iter: *mut zend_object_iterator_layout) {
     let iterator = iter as *mut rb_iterator_layout;
     (*iterator).i = 0;
     rb_iterator_invalidate(iter);
@@ -818,7 +818,7 @@ static mut DTPG_HANDLERS: zend_object_handlers = handlers_box();
 unsafe fn dtpg_fetch(object: *mut zval) -> *mut intl_object_layout {
     fetch_intl_object(object)
 }
-unsafe extern "C" fn dtpg_free_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn dtpg_free_obj(object: *mut ::core::ffi::c_void) {
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     if php_zend_type_core::ptr_is_present((*co).handle.is_null()) {
         udatpg_close((*co).handle as *mut UDateTimePatternGenerator);
@@ -838,7 +838,7 @@ unsafe extern "C" fn dtpg_create_object(
     set_handlers(zo, &raw const DTPG_HANDLERS);
     zo as *mut ::core::ffi::c_void
 }
-unsafe extern "C" fn dtpg_clone_obj(
+unsafe fn dtpg_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let orig = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
@@ -1092,7 +1092,7 @@ unsafe fn spoof_destroy(co: *mut spoof_layout) {
     }
     intl_error_reset(spoof_err(&mut *(co)) as *mut intl_error);
 }
-unsafe extern "C" fn spoof_free_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn spoof_free_obj(object: *mut ::core::ffi::c_void) {
     let co = spoof_from_zo(&mut *(object));
     zend_object_std_dtor(object);
     spoof_destroy(co);
@@ -1109,7 +1109,7 @@ unsafe extern "C" fn spoof_create_object(
     set_handlers(zo, &raw const SPOOF_HANDLERS);
     zo as *mut ::core::ffi::c_void
 }
-unsafe extern "C" fn spoof_clone_obj(
+unsafe fn spoof_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let orig = spoof_from_zo(&mut *(object));

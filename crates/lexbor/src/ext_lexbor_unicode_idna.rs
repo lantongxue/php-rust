@@ -128,7 +128,7 @@ pub struct lxb_unicode_idna_entry_t {
     pub length: uint8_t,
     pub index: uint16_t,
 }
-pub type lxb_unicode_idna_cb_f = php_zend_layout::OptExternFn4<*const lxb_codepoint_t, size_t, *mut ::core::ffi::c_void, lxb_status_t, lxb_status_t>;
+pub type lxb_unicode_idna_cb_f = php_zend_layout::OptRustFn4<*const lxb_codepoint_t, size_t, *mut ::core::ffi::c_void, lxb_status_t, lxb_status_t>;
 pub type lxb_unicode_idna_flag_t = ::core::ffi::c_uint;
 pub const LXB_UNICODE_IDNA_FLAG_VERIFY_DNS_LENGTH: lxb_unicode_idna_flag_t = 64;
 pub const LXB_UNICODE_IDNA_FLAG_TRANSITIONAL_PROCESSING: lxb_unicode_idna_flag_t = 32;
@@ -739,7 +739,7 @@ unsafe fn lxb_unicode_idna_to_ascii_body(
     }
     return status;
 }
-unsafe extern "C" fn lxb_unicode_idna_to_ascii_cb(
+unsafe fn lxb_unicode_idna_to_ascii_cb(
     mut part: *const lxb_codepoint_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1079,7 +1079,7 @@ unsafe fn lxb_unicode_idna_to_unicode_body(
     }
     return status;
 }
-unsafe extern "C" fn lxb_unicode_idna_to_unicode_cb(
+unsafe fn lxb_unicode_idna_to_unicode_cb(
     mut part: *const lxb_codepoint_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,

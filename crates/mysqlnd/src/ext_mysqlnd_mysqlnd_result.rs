@@ -652,7 +652,7 @@ pub struct st_mysqlnd_memory_pool {
     pub arena: *mut zend_arena,
     pub checkpoint: *mut ::core::ffi::c_void,
     pub get_chunk:
-        php_zend_layout::OptExternFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
+        php_zend_layout::OptRustFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
 }
 pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
 pub type st_mysqlnd_row_buffer = php_zend_layout::StMysqlndRowBuffer;

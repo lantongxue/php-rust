@@ -32,7 +32,7 @@ extern "C" {
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: u32,
-        pDestructor: php_zend_layout::OptExternFn1<*mut zval, ()>,
+        pDestructor: php_zend_layout::OptRustFn1<*mut zval, ()>,
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
@@ -324,7 +324,7 @@ pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *c
 // basic_functions_module, ftp/gettext/zlib carry the php_
 // prefix); redis is a PECL extension and, like the oracle
 // phpdbg, is not in this table.
-pub unsafe extern "C" fn php_register_internal_extensions() -> c_int {
+pub unsafe fn php_register_internal_extensions() -> c_int {
     static mut BUILTIN: [*mut c_void; 67] = [
         &raw mut date_module_entry as *mut ::core::ffi::c_void, // phpext_date_ptr
         &raw mut libxml_module_entry as *mut ::core::ffi::c_void, // phpext_libxml_ptr

@@ -24,14 +24,14 @@ extern "C" {
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_register_post_entries(post_entry: *const sapi_post_entry) -> ::core::ffi::c_int;
     fn sapi_register_default_post_reader(
-        default_post_reader: php_zend_layout::OptExternFn0<()>,
+        default_post_reader: php_zend_layout::OptRustFn0<()>,
     ) -> ::core::ffi::c_int;
     fn sapi_register_treat_data(
-        treat_data: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval, ()>,
+        treat_data: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval, ()>,
     ) -> ::core::ffi::c_int;
     fn sapi_register_input_filter(
-        input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
-        input_filter_init: php_zend_layout::OptExternFn0<::core::ffi::c_uint>,
+        input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
+        input_filter_init: php_zend_layout::OptRustFn0<::core::ffi::c_uint>,
     ) -> ::core::ffi::c_int;
     fn sapi_read_standard_form_data();
 }
@@ -291,7 +291,7 @@ static php_post_entries: php_zend_helpers::SyncStatic<[sapi_post_entry; 3]> = ph
             post_handler: None,
         },
     ]);
-pub unsafe extern "C" fn php_default_post_reader() {
+pub unsafe fn php_default_post_reader() {
     if strcmp(
         sapi_globals.request_info.request_method,
         b"POST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -302,7 +302,7 @@ pub unsafe extern "C" fn php_default_post_reader() {
         }
     }
 }
-pub unsafe extern "C" fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
+pub unsafe fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
     sapi_register_default_post_reader(Some(
         php_default_post_reader,
     ));

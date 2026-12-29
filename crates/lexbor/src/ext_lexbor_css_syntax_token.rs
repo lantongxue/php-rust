@@ -336,7 +336,7 @@ pub const LXB_CSS_LOG_ERROR: lxb_css_log_type_t = 2;
 pub const LXB_CSS_LOG_WARNING: lxb_css_log_type_t = 1;
 pub const LXB_CSS_LOG_INFO: lxb_css_log_type_t = 0;
 pub type lxb_css_log_message_t = php_lexbor_layout::LxbCssLogMessage<lexbor_str_t, lxb_css_log_type_t>;
-pub type lxb_css_syntax_token_cb_f = php_zend_layout::OptExternFn3<*const lxb_char_t, size_t, *mut ::core::ffi::c_void, lxb_status_t>;
+pub type lxb_css_syntax_token_cb_f = php_zend_layout::OptRustFn3<*const lxb_char_t, size_t, *mut ::core::ffi::c_void, lxb_status_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_syntax_token_ctx_t {
@@ -2005,7 +2005,7 @@ pub unsafe fn lxb_css_syntax_token_serialize_str(
         &raw mut ctx as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn lxb_css_syntax_token_str_cb(
+unsafe fn lxb_css_syntax_token_str_cb(
     mut data: *const lxb_char_t,
     mut len: size_t,
     mut cb_ctx: *mut ::core::ffi::c_void,
@@ -2032,7 +2032,7 @@ pub unsafe fn lxb_css_syntax_token_serialize_char(
     status = lxb_css_syntax_token_serialize(
         token,
         Some(
-            lexbor_serialize_length_cb
+            php_zend_helpers::transmute_const(lexbor_serialize_length_cb as *const ())
                ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
@@ -2044,7 +2044,7 @@ pub unsafe fn lxb_css_syntax_token_serialize_char(
             status = lxb_css_syntax_token_serialize(
                 token,
                 Some(
-                    lexbor_serialize_copy_cb
+                    php_zend_helpers::transmute_const(lexbor_serialize_copy_cb as *const ())
                        ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,

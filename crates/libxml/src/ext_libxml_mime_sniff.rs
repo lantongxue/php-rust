@@ -305,22 +305,22 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-extern "C" fn is_not_slash(mut c: ::core::ffi::c_char) -> bool {
+fn is_not_slash(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_not_slash(c);
 }
-extern "C" fn is_not_semicolon(mut c: ::core::ffi::c_char) -> bool {
+fn is_not_semicolon(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_not_semicolon(c);
 }
-extern "C" fn is_not_semicolon_or_equals(mut c: ::core::ffi::c_char) -> bool {
+fn is_not_semicolon_or_equals(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_not_semicolon_or_equals(c);
 }
-extern "C" fn is_not_quote_or_backslash(mut c: ::core::ffi::c_char) -> bool {
+fn is_not_quote_or_backslash(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_not_quote_or_backslash(c);
 }
 extern "C" fn is_http_tab_or_space(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_http_tab_or_space(c);
 }
-extern "C" fn is_http_whitespace(mut c: ::core::ffi::c_char) -> bool {
+fn is_http_whitespace(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_http_whitespace(c);
 }
 extern "C" fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) -> bool {
@@ -330,7 +330,7 @@ extern "C" fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) -> bool {
 unsafe fn collect_a_sequence_of_code_points(
     mut position: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
-    mut condition: php_zend_layout::OptExternFn1<::core::ffi::c_char, bool>,
+    mut condition: php_zend_layout::OptRustFn1<::core::ffi::c_char, bool>,
 ) -> size_t {
     let mut start: *const ::core::ffi::c_char = position;
     while position < end

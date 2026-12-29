@@ -525,7 +525,7 @@ extern "C" {
     fn sapi_register_post_entries(post_entry: *const sapi_post_entry) -> ::core::ffi::c_int;
     fn sapi_unregister_post_entry(post_entry: *const sapi_post_entry);
     fn sapi_register_treat_data(
-        treat_data: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval, ()>,
+        treat_data: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval, ()>,
     ) -> ::core::ffi::c_int;
     fn sapi_read_standard_form_data();
     static mbfl_encoding_utf8: mbfl_encoding;
@@ -3255,7 +3255,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 12] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 12];
-unsafe extern "C" fn mbstring_internal_encoding_changed_hook() {
+unsafe fn mbstring_internal_encoding_changed_hook() {
     if !mbstring_globals.internal_encoding_set {
         let mut encoding: *const ::core::ffi::c_char = php_get_internal_encoding();
         _php_mb_ini_mbstring_internal_encoding_set(encoding, strlen(encoding));

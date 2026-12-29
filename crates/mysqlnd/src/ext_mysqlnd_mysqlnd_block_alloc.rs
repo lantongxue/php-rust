@@ -43,7 +43,7 @@ pub struct st_mysqlnd_memory_pool {
     pub arena: *mut zend_arena,
     pub checkpoint: *mut ::core::ffi::c_void,
     pub get_chunk:
-        php_zend_layout::OptExternFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
+        php_zend_layout::OptRustFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
 }
 pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
@@ -68,7 +68,7 @@ use php_zend_helpers::zend_arena_release;
 
 use php_zend_helpers::DBG_ENTER;
 
-unsafe extern "C" fn mysqlnd_mempool_get_chunk(
+unsafe fn mysqlnd_mempool_get_chunk(
     mut pool: *mut MYSQLND_MEMORY_POOL,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {

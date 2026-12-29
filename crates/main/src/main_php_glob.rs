@@ -943,7 +943,7 @@ unsafe fn glob3(
     let mut dirp: *mut DIR = ::core::ptr::null_mut::<DIR>();
     let mut err: ::core::ffi::c_int = 0;
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
-    let mut readdirfunc: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut dirent> =
+    let mut readdirfunc: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut dirent> =
         None;
     if pathend > pathend_last {
         return 1 as ::core::ffi::c_int;
@@ -970,11 +970,11 @@ unsafe fn glob3(
     }
     err = 0 as ::core::ffi::c_int;
     if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_ALTDIRFUNC) {
-        readdirfunc = (*pglob).gl_readdir;
+        readdirfunc = php_zend_helpers::transmute_const((*pglob).gl_readdir);
     } else {
         readdirfunc = ::core::mem::transmute::<
             php_zend_layout::OptExternFn1<*mut DIR, *mut dirent>,
-            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut dirent>,
+            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut dirent>,
         >(Some(
             readdir,
         ));

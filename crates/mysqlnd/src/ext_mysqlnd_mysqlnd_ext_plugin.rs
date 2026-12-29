@@ -466,7 +466,7 @@ pub struct st_mysqlnd_memory_pool {
     pub arena: *mut zend_arena,
     pub checkpoint: *mut ::core::ffi::c_void,
     pub get_chunk:
-        php_zend_layout::OptExternFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
+        php_zend_layout::OptRustFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
 }
 pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
 pub type st_mysqlnd_row_buffer = php_zend_layout::StMysqlndRowBuffer;
@@ -964,15 +964,15 @@ pub type func_mysqlnd_object_factory__get_connection = php_zend_layout::FuncMysq
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_mysqlnd_plugin__plugin_area_getters {
-    pub get_connection_area: php_zend_layout::OptExternFn2<*const MYSQLND, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_connection_data_area: php_zend_layout::OptExternFn2<*const MYSQLND_CONN_DATA, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_result_area: php_zend_layout::OptExternFn2<*const MYSQLND_RES, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_unbuffered_area: php_zend_layout::OptExternFn2<*const MYSQLND_RES_UNBUFFERED, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_result_buffered_aread: php_zend_layout::OptExternFn2<*const MYSQLND_RES_BUFFERED, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_stmt_area: php_zend_layout::OptExternFn2<*const MYSQLND_STMT, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_protocol_decoder_area: php_zend_layout::OptExternFn2<*const MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_pfc_area: php_zend_layout::OptExternFn2<*const MYSQLND_PFC, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_vio_area: php_zend_layout::OptExternFn2<*const MYSQLND_VIO, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_connection_area: php_zend_layout::OptRustFn2<*const MYSQLND, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_connection_data_area: php_zend_layout::OptRustFn2<*const MYSQLND_CONN_DATA, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_result_area: php_zend_layout::OptRustFn2<*const MYSQLND_RES, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_unbuffered_area: php_zend_layout::OptRustFn2<*const MYSQLND_RES_UNBUFFERED, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_result_buffered_aread: php_zend_layout::OptRustFn2<*const MYSQLND_RES_BUFFERED, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_stmt_area: php_zend_layout::OptRustFn2<*const MYSQLND_STMT, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_protocol_decoder_area: php_zend_layout::OptRustFn2<*const MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_pfc_area: php_zend_layout::OptRustFn2<*const MYSQLND_PFC, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
+    pub get_vio_area: php_zend_layout::OptRustFn2<*const MYSQLND_VIO, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
 }
 pub type st_mysqlnd_plugin_methods_xetters = php_zend_layout::StMysqlndPluginMethodsXetters<st_mnd_object_factory_xetters, st_mnd_connection_xetters, st_mnd_connection_data_xetters, st_mnd_result_xetters, st_mnd_unbuffered_result_xetters, st_mnd_buffered_result_xetters, st_mnd_stmt_xetters, st_mnd_protocol_xetters, st_mnd_pfc_xetters, st_mnd_vio_xetters, st_mnd_error_info_xetters, st_mnd_command_xetters>;
 pub type st_mnd_command_xetters = php_zend_layout::StMndCommandXetters<st_mysqlnd_command_methods>;
@@ -997,7 +997,7 @@ static mut mysqlnd_conn_data_methods: *mut st_mysqlnd_conn_data_methods =
     ::core::ptr::null::<st_mysqlnd_conn_data_methods>() as *mut st_mysqlnd_conn_data_methods;
 static mut mysqlnd_stmt_methods: *mut st_mysqlnd_stmt_methods =
     ::core::ptr::null::<st_mysqlnd_stmt_methods>() as *mut st_mysqlnd_stmt_methods;
-unsafe extern "C" fn mysqlnd_plugin__get_plugin_connection_data(
+unsafe fn mysqlnd_plugin__get_plugin_connection_data(
     mut conn: *const MYSQLND,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
@@ -1019,7 +1019,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_connection_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn mysqlnd_plugin__get_plugin_connection_data_data(
+unsafe fn mysqlnd_plugin__get_plugin_connection_data_data(
     mut conn: *const MYSQLND_CONN_DATA,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
@@ -1042,7 +1042,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_connection_data_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn mysqlnd_plugin__get_plugin_result_data(
+unsafe fn mysqlnd_plugin__get_plugin_result_data(
     mut result: *const MYSQLND_RES,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
@@ -1064,7 +1064,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_result_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn mysqlnd_plugin__get_plugin_result_unbuffered_data(
+unsafe fn mysqlnd_plugin__get_plugin_result_unbuffered_data(
     mut result: *const MYSQLND_RES_UNBUFFERED,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
@@ -1087,7 +1087,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_result_unbuffered_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn mysqlnd_plugin__get_plugin_result_buffered_data(
+unsafe fn mysqlnd_plugin__get_plugin_result_buffered_data(
     mut result: *const MYSQLND_RES_BUFFERED,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
@@ -1110,7 +1110,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_result_buffered_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn mysqlnd_plugin__get_plugin_protocol_data(
+unsafe fn mysqlnd_plugin__get_plugin_protocol_data(
     mut factory: *const MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
@@ -1134,7 +1134,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_protocol_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn mysqlnd_plugin__get_plugin_stmt_data(
+unsafe fn mysqlnd_plugin__get_plugin_stmt_data(
     mut stmt: *const MYSQLND_STMT,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
@@ -1154,7 +1154,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_stmt_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn mysqlnd_plugin__get_plugin_pfc_data(
+unsafe fn mysqlnd_plugin__get_plugin_pfc_data(
     mut pfc: *const MYSQLND_PFC,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
@@ -1174,7 +1174,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_pfc_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn mysqlnd_plugin__get_plugin_vio_data(
+unsafe fn mysqlnd_plugin__get_plugin_vio_data(
     mut vio: *const MYSQLND_VIO,
     plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {

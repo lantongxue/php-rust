@@ -537,7 +537,7 @@ pub const PARSE_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PARSE_GET: ::core::ffi::c_int = 1;
 pub const PARSE_COOKIE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PARSE_STRING: ::core::ffi::c_int = 3;
-pub unsafe extern "C" fn mbstr_treat_data(
+pub unsafe fn mbstr_treat_data(
     mut arg: ::core::ffi::c_int,
     mut str: *mut ::core::ffi::c_char,
     mut destArray: *mut zval,

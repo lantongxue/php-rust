@@ -332,7 +332,7 @@ extern "C" {
     fn zend_ptr_stack_destroy(stack: *mut zend_ptr_stack);
     fn zend_ptr_stack_clean(
         stack: *mut zend_ptr_stack,
-        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         free_elements: bool,
     );
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
@@ -1281,7 +1281,7 @@ pub struct st_mysqlnd_memory_pool {
     pub arena: *mut zend_arena,
     pub checkpoint: *mut ::core::ffi::c_void,
     pub get_chunk:
-        php_zend_layout::OptExternFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
+        php_zend_layout::OptRustFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
 }
 pub type MYSQLND_RES_UNBUFFERED = st_mysqlnd_unbuffered_result;
 #[derive(Copy, Clone)]
@@ -1960,7 +1960,7 @@ unsafe fn free_prop_handler(mut el: *mut zval) {
         _efree((*el).value.ptr);
     };
 }
-pub unsafe extern "C" fn php_mysqli_dtor_p_elements(mut data: *mut ::core::ffi::c_void) {
+pub unsafe fn php_mysqli_dtor_p_elements(mut data: *mut ::core::ffi::c_void) {
     let mut mysql: *mut MYSQLND = data as *mut MYSQLND;
     (*(*mysql).m).close.expect("non-null function pointer")(mysql, MYSQLND_CLOSE_IMPLICIT);
 }

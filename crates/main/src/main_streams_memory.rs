@@ -1080,7 +1080,7 @@ unsafe fn php_stream_temp_set_option(
                 zend_hash_copy(
                     (*(ptrparam as *mut zval)).value.arr as *mut HashTable,
                     (*ts).meta.value.arr,
-                    Some(zval_add_ref),
+                    Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())),
                 );
             }
             return PHP_STREAM_OPTION_RETURN_OK;

@@ -882,7 +882,7 @@ pub unsafe fn lxb_css_syntax_anb_serialize_char(
     status = lxb_css_syntax_anb_serialize(
         anb,
         Some(
-            lexbor_serialize_length_cb
+            php_zend_helpers::transmute_const(lexbor_serialize_length_cb as *const ())
                ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
@@ -894,7 +894,7 @@ pub unsafe fn lxb_css_syntax_anb_serialize_char(
             status = lxb_css_syntax_anb_serialize(
                 anb,
                 Some(
-                    lexbor_serialize_copy_cb
+                    php_zend_helpers::transmute_const(lexbor_serialize_copy_cb as *const ())
                        ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
