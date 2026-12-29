@@ -1,6 +1,17 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::block_pass::zend_optimizer_get_persistent_constant;
+use crate::zend_optimizer::zend_optimizer_collect_constant;
+use crate::zend_optimizer::zend_optimizer_eval_binary_op;
+use crate::zend_optimizer::zend_optimizer_eval_unary_op;
+use crate::zend_optimizer::zend_optimizer_eval_cast;
+use crate::zend_optimizer::zend_optimizer_eval_strlen;
+use crate::zend_optimizer::zend_optimizer_eval_special_func_call;
+use crate::zend_optimizer::zend_optimizer_get_collected_constant;
+use crate::zend_optimizer::zend_optimizer_update_op1_const;
+use crate::zend_optimizer::zend_optimizer_replace_by_const;
+use crate::zend_optimizer::zend_fetch_class_const_info;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -61,58 +72,6 @@ extern "C" {
         len2: size_t,
     ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn zend_optimizer_get_persistent_constant(
-        name: *mut zend_string,
-        result: *mut zval,
-        copy: ::core::ffi::c_int,
-    ) -> bool;
-    fn zend_optimizer_collect_constant(
-        ctx: *mut zend_optimizer_ctx,
-        name: *mut zval,
-        value: *mut zval,
-    );
-    fn zend_optimizer_get_collected_constant(
-        constants: *mut HashTable,
-        name: *mut zval,
-        value: *mut zval,
-    ) -> bool;
-    fn zend_optimizer_eval_binary_op(
-        result: *mut zval,
-        opcode: uint8_t,
-        op1: *mut zval,
-        op2: *mut zval,
-    ) -> zend_result;
-    fn zend_optimizer_eval_unary_op(
-        result: *mut zval,
-        opcode: uint8_t,
-        op1: *mut zval,
-    ) -> zend_result;
-    fn zend_optimizer_eval_cast(result: *mut zval, type_0: uint32_t, op1: *mut zval)
-        -> zend_result;
-    fn zend_optimizer_eval_strlen(result: *mut zval, op1: *const zval) -> zend_result;
-    fn zend_optimizer_eval_special_func_call(
-        result: *mut zval,
-        name: *mut zend_string,
-        arg: *mut zend_string,
-    ) -> zend_result;
-    fn zend_optimizer_update_op1_const(
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        val: *mut zval,
-    ) -> bool;
-    fn zend_optimizer_replace_by_const(
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        type_0: uint8_t,
-        var: uint32_t,
-        val: *mut zval,
-    ) -> bool;
-    fn zend_fetch_class_const_info(
-        script: *const zend_script,
-        op_array: *const zend_op_array,
-        opline: *const zend_op,
-        is_prototype: *mut bool,
-    ) -> *const zend_class_constant;
     fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;
 }
 pub type size_t = usize;
@@ -584,7 +543,6 @@ unsafe fn replace_by_const_or_qm_assign(
         zend_optimizer_update_op1_const(op_array, opline as *mut zend_op, result);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_pass1(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,

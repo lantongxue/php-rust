@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_llist::zend_llist_apply_with_del;
+use crate::zend_llist::zend_llist_apply_with_arguments;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -113,20 +115,10 @@ extern "C" {
     fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
     fn zend_llist_destroy(l: *mut zend_llist);
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
-    fn zend_llist_apply_with_del(
-        l: *mut zend_llist,
-        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
-    );
     fn zend_llist_apply_with_argument(
         l: *mut zend_llist,
         func: llist_apply_with_arg_func_t,
         arg: *mut ::core::ffi::c_void,
-    );
-    fn zend_llist_apply_with_arguments(
-        l: *mut zend_llist,
-        func: llist_apply_with_args_func_t,
-        num_args: ::core::ffi::c_int,
-        ...
     );
     fn zend_add_system_entropy(
         module_name: *const ::core::ffi::c_char,
@@ -404,9 +396,7 @@ pub static mut zend_extensions: zend_llist = _zend_llist {
     persistent: 0,
     traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
 };
-#[no_mangle]
 pub static mut zend_extension_flags: uint32_t = 0 as uint32_t;
-#[no_mangle]
 pub static mut zend_op_array_extension_handles: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub static mut zend_internal_function_extension_handles: ::core::ffi::c_int =
     0 as ::core::ffi::c_int;
@@ -607,7 +597,6 @@ unsafe extern "C" fn zend_extension_startup(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_startup_extensions_mechanism() {
     zend_llist_init(
         &raw mut zend_extensions,
@@ -637,7 +626,6 @@ pub unsafe extern "C" fn zend_startup_extensions() {
         )),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shutdown_extensions() {
     zend_llist_apply(
         &raw mut zend_extensions,
@@ -732,7 +720,6 @@ pub unsafe extern "C" fn zend_get_op_array_extension_handle(
     );
     return handle;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_op_array_extension_handles(
     mut module_name: *const ::core::ffi::c_char,
     mut handles: ::core::ffi::c_int,
@@ -761,7 +748,6 @@ pub unsafe extern "C" fn zend_get_internal_function_extension_handle(
     );
     return handle;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_internal_function_extension_handles(
     mut module_name: *const ::core::ffi::c_char,
     mut handles: ::core::ffi::c_int,
@@ -1012,7 +998,6 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_reset_internal_run_time_cache() {
     if crate::zend_type_core::ptr_is_present(compiler_globals.internal_run_time_cache.is_null()) {
         memset(

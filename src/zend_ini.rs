@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_uv;
+use crate::zend::zend_printf;
+use crate::zend::zend_get_configuration_directive;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -52,11 +55,8 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_printf: Option<unsafe extern "C" fn(*const ::core::ffi::c_char, ...) -> size_t>;
     static mut zend_write: zend_write_func_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    static mut zend_uv: zend_utility_values;
-    fn zend_get_configuration_directive(name: *mut zend_string) -> *mut zval;
     static mut module_registry: HashTable;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -555,7 +555,6 @@ unsafe extern "C" fn free_ini_entry(mut zv: *mut zval) {
     }
     free(entry as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ini_startup() {
     registered_zend_ini_directives =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
@@ -581,7 +580,6 @@ pub unsafe extern "C" fn zend_ini_global_shutdown() {
     zend_hash_destroy(registered_zend_ini_directives);
     free(registered_zend_ini_directives as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ini_deactivate() {
     if crate::zend_type_core::ptr_is_present(executor_globals.modified_ini_directives.is_null()) {
         let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();

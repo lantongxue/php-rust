@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_printf;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -40,7 +41,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    static mut zend_printf: Option<unsafe extern "C" fn(*const ::core::ffi::c_char, ...) -> size_t>;
     static mut zend_write: zend_write_func_t;
     fn lex_scan(zendlval: *mut zval, elem: *mut zend_parser_stack_elem) -> ::core::ffi::c_int;
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -454,7 +454,6 @@ pub unsafe extern "C" fn zend_html_puts(mut s: *const ::core::ffi::c_char, mut l
         _efree(filtered as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_highlight(
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
 ) {

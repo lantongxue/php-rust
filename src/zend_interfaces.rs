@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_API::zend_get_object_type_case;
+use crate::zend_exceptions::zend_exception_uncaught_error;
+use crate::zend_execute::zend_fetch_function_str;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -90,10 +93,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    fn zend_get_object_type_case(
-        ce: *const zend_class_entry,
-        upper_case: bool,
-    ) -> *const ::core::ffi::c_char;
     fn zend_wrong_parameters_none_error();
     fn zend_iterator_init(iter: *mut zend_object_iterator);
     fn zend_iterator_dtor(iter: *mut zend_object_iterator);
@@ -195,8 +194,6 @@ extern "C" {
     fn zend_object_is_true(op: *const zval) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_fetch_function_str(name: *const ::core::ffi::c_char, len: size_t)
-        -> *mut zend_function;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_object_std_dtor(object: *mut zend_object);
     fn zend_throw_exception_ex(
@@ -205,7 +202,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    fn zend_exception_uncaught_error(prefix: *const ::core::ffi::c_char, ...) -> !;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2013,7 +2009,6 @@ pub unsafe extern "C" fn zim_InternalIterator_rewind(
         .expect("non-null function pointer")((*intern).iter as *mut zend_object_iterator);
     (*(*intern).iter).index = 0 as zend_ulong;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_interfaces() {
     zend_ce_traversable = register_class_Traversable();
     (*zend_ce_traversable)

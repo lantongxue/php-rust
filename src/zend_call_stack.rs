@@ -347,7 +347,6 @@ extern "C" fn zend_call_stack_default_size() -> size_t {
 use php_zend_helpers::zend_call_stack_position;
 
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_call_stack_init() {
     if !zend_call_stack_get(&raw mut executor_globals.call_stack) {
         executor_globals.call_stack = _zend_call_stack {

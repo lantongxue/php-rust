@@ -1,6 +1,16 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_error_zstr_at;
+use crate::zend_API::zend_class_redeclaration_error_ex;
+use crate::zend_attributes::zend_ce_sensitive_parameter_value;
+use crate::zend_attributes::zend_sensitive_parameter_value_init;
+use crate::zend_default_classes::zend_register_default_classes;
+use crate::zend_list::zend_fetch_list_dtor_id;
+use crate::zend_object_handlers::zend_std_get_class_name;
+use crate::zend_operators::zend_binary_strncmp;
+use crate::zend_stack::zend_stack_int_top;
+use crate::zend_stack::zend_stack_is_empty;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -63,7 +73,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     fn zend_get_properties_no_lazy_init(zobj: *mut zend_object) -> *mut HashTable;
-    fn zend_std_get_class_name(zobj: *const zend_object) -> *mut zend_string;
     fn zend_bad_method_call(
         fbc: *const zend_function,
         method_name: *const zend_string,
@@ -78,12 +87,6 @@ extern "C" {
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
     static mut zend_write: zend_write_func_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_error_zstr_at(
-        type_0: ::core::ffi::c_int,
-        filename: *mut zend_string,
-        lineno: uint32_t,
-        message: *mut zend_string,
-    );
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,
@@ -182,11 +185,6 @@ extern "C" {
     );
     fn zend_argument_type_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn zend_class_redeclaration_error_ex(
-        type_0: ::core::ffi::c_int,
-        new_name: *mut zend_string,
-        old_ce: *mut zend_class_entry,
-    );
     fn zend_parse_arg_bool_slow(arg: *const zval, dest: *mut bool, arg_num: uint32_t) -> bool;
     fn zend_parse_arg_long_slow(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
     fn zend_parse_arg_str_slow(
@@ -331,13 +329,6 @@ extern "C" {
         s2: *const ::core::ffi::c_char,
         len2: size_t,
     ) -> ::core::ffi::c_int;
-    fn zend_binary_strncmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-        length: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,
@@ -360,8 +351,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
     fn zend_stack_del_top(stack: *mut zend_stack);
-    fn zend_stack_int_top(stack: *const zend_stack) -> ::core::ffi::c_int;
-    fn zend_stack_is_empty(stack: *const zend_stack) -> bool;
     fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
     fn zend_lookup_class_ex(
         name: *mut zend_string,
@@ -381,14 +370,12 @@ extern "C" {
         execute_data: *const zend_execute_data,
     ) -> *mut zval;
     fn zend_rsrc_list_get_rsrc_type(res: *mut zend_resource) -> *const ::core::ffi::c_char;
-    fn zend_fetch_list_dtor_id(type_name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn zend_get_constant_ex(
         name: *mut zend_string,
         scope: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zval;
     fn zend_register_constant(c: *mut zend_constant) -> *mut zend_constant;
-    static mut zend_ce_sensitive_parameter_value: *mut zend_class_entry;
     fn zend_get_parameter_attribute_str(
         attributes: *mut HashTable,
         str: *const ::core::ffi::c_char,
@@ -403,8 +390,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    fn zend_sensitive_parameter_value_init(obj: *mut zend_object, value: *mut zval);
-    fn zend_register_default_classes();
     fn zend_trace_to_string(trace: *const HashTable, include_main: bool) -> *mut zend_string;
     fn zend_throw_unwind_exit();
     static mut zend_extensions: zend_llist;
@@ -1199,7 +1184,6 @@ static mut zend_builtin_module: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zend_startup_builtin_functions() -> zend_result {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     module = zend_register_module_ex(&raw mut zend_builtin_module, MODULE_PERSISTENT);

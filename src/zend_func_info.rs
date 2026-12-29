@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_inference::zend_get_return_info_from_signature_only;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -53,13 +54,6 @@ extern "C" {
     fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
     fn zend_get_resource_handle(module_name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn zend_array_type_info(zv: *const zval) -> uint32_t;
-    fn zend_get_return_info_from_signature_only(
-        func: *const zend_function,
-        script: *const zend_script,
-        ce: *mut *mut zend_class_entry,
-        ce_is_instanceof: *mut bool,
-        use_tentative_return_info: bool,
-    ) -> uint32_t;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
 }
 pub type size_t = usize;
@@ -549,7 +543,6 @@ unsafe fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_func_info_startup() -> zend_result {
     if zend_func_info_rid == -(1 as ::core::ffi::c_int) {
         zend_func_info_rid = zend_get_resource_handle(
@@ -582,7 +575,6 @@ pub unsafe extern "C" fn zend_func_info_startup() -> zend_result {
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_func_info_shutdown() -> zend_result {
     if zend_func_info_rid != -(1 as ::core::ffi::c_int) {
         zend_hash_destroy(&raw mut func_info);

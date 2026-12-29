@@ -1,6 +1,19 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_dump::zend_dump_ht;
+use crate::zend_dump::zend_dump_const;
+use crate::zend_dump::zend_dump_op_array_name;
+use crate::zend_optimizer::zend_optimizer_eval_binary_op;
+use crate::zend_optimizer::zend_optimizer_eval_unary_op;
+use crate::zend_optimizer::zend_optimizer_eval_cast;
+use crate::zend_optimizer::zend_optimizer_eval_strlen;
+use crate::zend_optimizer::zend_optimizer_eval_special_func_call;
+use crate::zend_optimizer::zend_optimizer_add_literal;
+use crate::zend_optimizer::zend_optimizer_update_op1_const;
+use crate::zend_optimizer::zend_optimizer_update_op2_const;
+use crate::zend_ssa::zend_ssa_remove_instr;
+use crate::zend_ssa::zend_ssa_remove_phi;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -44,6 +57,19 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn scdf_solve(scdf: *mut scdf_ctx, name: *const ::core::ffi::c_char);
+    fn scdf_remove_unreachable_blocks(scdf: *mut scdf_ctx) -> uint32_t;
+    fn scdf_mark_edge_feasible(
+        scdf: *mut scdf_ctx,
+        from: ::core::ffi::c_int,
+        to: ::core::ffi::c_int,
+    );
+    fn scdf_init(
+        ctx: *mut zend_optimizer_ctx,
+        scdf: *mut scdf_ctx,
+        op_array: *mut zend_op_array,
+        ssa: *mut zend_ssa,
+    );
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -153,8 +179,6 @@ extern "C" {
         op: ::core::ffi::c_int,
         var: ::core::ffi::c_int,
     );
-    fn zend_ssa_remove_instr(ssa: *mut zend_ssa, opline: *mut zend_op, ssa_op: *mut zend_ssa_op);
-    fn zend_ssa_remove_phi(ssa: *mut zend_ssa, phi: *mut zend_ssa_phi);
     fn zend_ssa_rename_var_uses(
         ssa: *mut zend_ssa,
         old_var: ::core::ffi::c_int,
@@ -162,61 +186,12 @@ extern "C" {
         update_types: bool,
     );
     fn zend_dump_var(op_array: *const zend_op_array, var_type: uint8_t, var_num: uint32_t);
-    fn zend_dump_op_array_name(op_array: *const zend_op_array);
-    fn zend_dump_const(zv: *const zval);
-    fn zend_dump_ht(ht: *mut HashTable);
     fn zend_may_throw(
         opline: *const zend_op,
         ssa_op: *const zend_ssa_op,
         op_array: *const zend_op_array,
         ssa: *const zend_ssa,
     ) -> bool;
-    fn zend_optimizer_add_literal(
-        op_array: *mut zend_op_array,
-        zv: *const zval,
-    ) -> ::core::ffi::c_int;
-    fn zend_optimizer_eval_binary_op(
-        result: *mut zval,
-        opcode: uint8_t,
-        op1: *mut zval,
-        op2: *mut zval,
-    ) -> zend_result;
-    fn zend_optimizer_eval_unary_op(
-        result: *mut zval,
-        opcode: uint8_t,
-        op1: *mut zval,
-    ) -> zend_result;
-    fn zend_optimizer_eval_cast(result: *mut zval, type_0: uint32_t, op1: *mut zval)
-        -> zend_result;
-    fn zend_optimizer_eval_strlen(result: *mut zval, op1: *const zval) -> zend_result;
-    fn zend_optimizer_eval_special_func_call(
-        result: *mut zval,
-        name: *mut zend_string,
-        arg: *mut zend_string,
-    ) -> zend_result;
-    fn zend_optimizer_update_op1_const(
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        val: *mut zval,
-    ) -> bool;
-    fn zend_optimizer_update_op2_const(
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        val: *mut zval,
-    ) -> bool;
-    fn scdf_init(
-        ctx: *mut zend_optimizer_ctx,
-        scdf: *mut scdf_ctx,
-        op_array: *mut zend_op_array,
-        ssa: *mut zend_ssa,
-    );
-    fn scdf_solve(scdf: *mut scdf_ctx, name: *const ::core::ffi::c_char);
-    fn scdf_remove_unreachable_blocks(scdf: *mut scdf_ctx) -> uint32_t;
-    fn scdf_mark_edge_feasible(
-        scdf: *mut scdf_ctx,
-        from: ::core::ffi::c_int,
-        to: ::core::ffi::c_int,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -4685,7 +4660,6 @@ unsafe fn sccp_context_free(mut sccp: *mut sccp_ctx) {
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn sccp_optimize_op_array(
     mut ctx: *mut zend_optimizer_ctx,
     mut op_array: *mut zend_op_array,

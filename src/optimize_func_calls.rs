@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::zend_get_call_op;
+use crate::zend_optimizer::zend_optimizer_convert_to_free_op1;
+use crate::zend_optimizer::zend_optimizer_add_literal;
+use crate::zend_optimizer::zend_optimizer_get_called_func;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -24,11 +28,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    fn zend_get_call_op(
-        init_op: *const zend_op,
-        fbc: *mut zend_function,
-        result_used: bool,
-    ) -> uint8_t;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_384() -> *mut ::core::ffi::c_void;
@@ -64,17 +63,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn rc_dtor_func(p: *mut zend_refcounted);
-    fn zend_optimizer_convert_to_free_op1(op_array: *mut zend_op_array, opline: *mut zend_op);
-    fn zend_optimizer_add_literal(
-        op_array: *mut zend_op_array,
-        zv: *const zval,
-    ) -> ::core::ffi::c_int;
-    fn zend_optimizer_get_called_func(
-        script: *mut zend_script,
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        is_prototype: *mut bool,
-    ) -> *mut zend_function;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -544,7 +532,6 @@ unsafe fn has_known_send_mode(
         || arg_num <= (*(*info).func).common.num_args
         || crate::zend_type_core::flags_any_set((*(*info).func).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_optimize_func_calls(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,

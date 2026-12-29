@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_optimizer::zend_optimizer_classify_function;
+use crate::zend_optimizer::zend_optimizer_get_loop_var_def;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -84,11 +86,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_optimizer_get_loop_var_def(
-        op_array: *const zend_op_array,
-        free_opline: *mut zend_op,
-    ) -> *mut zend_op;
-    fn zend_optimizer_classify_function(name: *mut zend_string, num_args: uint32_t) -> uint32_t;
     static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
@@ -1058,7 +1055,6 @@ unsafe fn zend_mark_reachable_blocks(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_cfg_remark_reachable_blocks(
     mut op_array: *const zend_op_array,
     mut cfg: *mut zend_cfg,

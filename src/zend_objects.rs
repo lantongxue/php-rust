@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_lazy_objects::zend_lazy_object_del_info;
+use crate::zend_lazy_objects::zend_lazy_object_clone;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -44,8 +46,6 @@ extern "C" {
         ...
     );
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
-    fn zend_lazy_object_del_info(obj: *const zend_object);
-    fn zend_lazy_object_clone(old_obj: *mut zend_object) -> *mut zend_object;
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -477,7 +477,6 @@ pub unsafe extern "C" fn zend_object_std_init(
 ) {
     _zend_object_std_init(object, ce);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_object_dtor_dynamic_properties(mut object: *mut zend_object) {
     if crate::zend_type_core::ptr_is_present((*object).properties.is_null()) {
         if (zval_gc_flags((*(*object).properties).gc.u.type_info)
@@ -495,7 +494,6 @@ pub unsafe extern "C" fn zend_object_dtor_dynamic_properties(mut object: *mut ze
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_object_dtor_property(mut object: *mut zend_object, mut p: *mut zval) {
     if crate::zend_type_core::TypeFlags::new((*p).u1.v.type_flags).is_nonzero() {
         if (zval_get_type(p) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -900,7 +898,6 @@ pub unsafe extern "C" fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut
     _zend_object_std_init(object, ce);
     return object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut object: *mut zend_object = (if true {
         _femalloc(
@@ -1240,7 +1237,6 @@ pub unsafe extern "C" fn zend_objects_clone_members(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_objects_clone_obj_with(
     mut old_object: *mut zend_object,
     mut scope: *const zend_class_entry,
@@ -1355,7 +1351,6 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
     }
     return new_object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_objects_clone_obj(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {

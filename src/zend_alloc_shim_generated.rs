@@ -40,10 +40,8 @@ pub static mut sapi_globals: sapi_globals_struct = unsafe { ::core::mem::zeroed(
 #[no_mangle]
 pub static mut sapi_module: sapi_module_struct = unsafe { ::core::mem::zeroed() };
 
-#[no_mangle]
 pub static mut zend_flf_capacity: size_t = 0;
 
-#[no_mangle]
 pub static mut zend_flf_count: size_t = 0;
 
 #[no_mangle]

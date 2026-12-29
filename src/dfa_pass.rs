@@ -1,6 +1,20 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::dce::dce_optimize_op_array;
+use crate::escape_analysis::zend_ssa_escape_analysis;
+use crate::sccp::sccp_optimize_op_array;
+use crate::zend_dump::zend_dump_dominators;
+use crate::zend_dump::zend_dump_ssa_variables;
+use crate::zend_optimizer::zend_optimizer_add_literal;
+use crate::zend_optimizer::zend_optimizer_migrate_jump;
+use crate::zend_optimizer::zend_optimizer_shift_jump;
+use crate::zend_optimizer::zend_optimizer_get_class_entry;
+use crate::zend_ssa::zend_ssa_remove_instr;
+use crate::zend_ssa::zend_ssa_remove_phi;
+use crate::zend_ssa::zend_ssa_remove_uses_of_var;
+use crate::zend_ssa::zend_ssa_remove_predecessor;
+use crate::zend_ssa::zend_ssa_remove_block;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -116,19 +130,6 @@ extern "C" {
         new_op: ::core::ffi::c_int,
         var: ::core::ffi::c_int,
     );
-    fn zend_ssa_remove_predecessor(
-        ssa: *mut zend_ssa,
-        from: ::core::ffi::c_int,
-        to: ::core::ffi::c_int,
-    );
-    fn zend_ssa_remove_instr(ssa: *mut zend_ssa, opline: *mut zend_op, ssa_op: *mut zend_ssa_op);
-    fn zend_ssa_remove_phi(ssa: *mut zend_ssa, phi: *mut zend_ssa_phi);
-    fn zend_ssa_remove_uses_of_var(ssa: *mut zend_ssa, var_num: ::core::ffi::c_int);
-    fn zend_ssa_remove_block(
-        op_array: *mut zend_op_array,
-        ssa: *mut zend_ssa,
-        b: ::core::ffi::c_int,
-    );
     fn zend_ssa_rename_var_uses(
         ssa: *mut zend_ssa,
         old_var: ::core::ffi::c_int,
@@ -141,12 +142,6 @@ extern "C" {
         dump_flags: uint32_t,
         msg: *const ::core::ffi::c_char,
         data: *const ::core::ffi::c_void,
-    );
-    fn zend_dump_dominators(op_array: *const zend_op_array, cfg: *const zend_cfg);
-    fn zend_dump_ssa_variables(
-        op_array: *const zend_op_array,
-        ssa: *const zend_ssa,
-        dump_flags: uint32_t,
     );
     fn zend_array_type_info(zv: *const zval) -> uint32_t;
     fn zend_ssa_find_false_dependencies(op_array: *const zend_op_array, ssa: *mut zend_ssa);
@@ -164,42 +159,6 @@ extern "C" {
         op_array: *const zend_op_array,
         ssa: *const zend_ssa,
     ) -> bool;
-    fn zend_optimizer_add_literal(
-        op_array: *mut zend_op_array,
-        zv: *const zval,
-    ) -> ::core::ffi::c_int;
-    fn zend_optimizer_get_class_entry(
-        script: *const zend_script,
-        op_array: *const zend_op_array,
-        lcname: *mut zend_string,
-    ) -> *mut zend_class_entry;
-    fn zend_optimizer_migrate_jump(
-        op_array: *mut zend_op_array,
-        new_opline: *mut zend_op,
-        opline: *mut zend_op,
-    );
-    fn zend_optimizer_shift_jump(
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        shiftlist: *mut uint32_t,
-    );
-    fn sccp_optimize_op_array(
-        ctx: *mut zend_optimizer_ctx,
-        op_array: *mut zend_op_array,
-        ssa: *mut zend_ssa,
-        call_map: *mut *mut zend_call_info,
-    ) -> ::core::ffi::c_int;
-    fn dce_optimize_op_array(
-        op_array: *mut zend_op_array,
-        optimizer_ctx: *mut zend_optimizer_ctx,
-        ssa: *mut zend_ssa,
-        reorder_dtor_effects: bool,
-    ) -> ::core::ffi::c_int;
-    fn zend_ssa_escape_analysis(
-        script: *const zend_script,
-        op_array: *mut zend_op_array,
-        ssa: *mut zend_ssa,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -604,7 +563,6 @@ pub(crate) unsafe extern "C" fn zend_ssa_next_use(
 }
 pub const ZEND_FUNC_INDIRECT_VAR_ACCESS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zend_dfa_analyze_op_array(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
@@ -6715,7 +6673,6 @@ unsafe fn zend_dfa_try_to_replace_result(
     }
     return false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_dfa_optimize_op_array(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
@@ -7738,7 +7695,6 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_optimize_dfa(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,

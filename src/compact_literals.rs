@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::zend_create_member_string;
+use crate::zend_extensions::zend_op_array_extension_handles;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -30,10 +32,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    fn zend_create_member_string(
-        class_name: *mut zend_string,
-        member_name: *mut zend_string,
-    ) -> *mut zend_string;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_16() -> *mut ::core::ffi::c_void;
@@ -99,7 +97,6 @@ extern "C" {
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn rc_dtor_func(p: *mut zend_refcounted);
-    static mut zend_op_array_extension_handles: ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -504,7 +501,6 @@ unsafe fn create_str_cache_key(
     );
     return key;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_compact_literals(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,

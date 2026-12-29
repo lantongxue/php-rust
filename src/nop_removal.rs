@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_optimizer::zend_optimizer_migrate_jump;
+use crate::zend_optimizer::zend_optimizer_shift_jump;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -48,16 +50,6 @@ extern "C" {
     fn _emalloc_96() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_optimizer_migrate_jump(
-        op_array: *mut zend_op_array,
-        new_opline: *mut zend_op,
-        opline: *mut zend_op,
-    );
-    fn zend_optimizer_shift_jump(
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        shiftlist: *mut uint32_t,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -220,7 +212,6 @@ pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub const ZEND_NOP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_JMP: ::core::ffi::c_int = 42 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_nop_removal(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,

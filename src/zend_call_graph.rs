@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_optimizer::zend_optimizer_get_called_func;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -70,12 +71,6 @@ extern "C" {
         context: *mut ::core::ffi::c_void,
     );
     static mut zend_func_info_rid: ::core::ffi::c_int;
-    fn zend_optimizer_get_called_func(
-        script: *mut zend_script,
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        is_prototype: *mut bool,
-    ) -> *mut zend_function;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_extensions::zend_get_op_array_extension_handles;
+use crate::zend_extensions::zend_get_internal_function_extension_handles;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -55,14 +57,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    fn zend_get_op_array_extension_handles(
-        module_name: *const ::core::ffi::c_char,
-        handles: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_get_internal_function_extension_handles(
-        module_name: *const ::core::ffi::c_char,
-        handles: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -404,7 +398,6 @@ static mut zend_observer_fiber_destroy: zend_llist = _zend_llist {
 pub static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int = 0;
 #[no_mangle]
 pub static mut zend_observer_fcall_internal_function_extension: ::core::ffi::c_int = 0;
-#[no_mangle]
 pub static mut zend_observer_errors_observed: bool = false;
 #[no_mangle]
 pub static mut zend_observer_function_declared_observed: bool = false;
@@ -555,7 +548,6 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_observer_activate() {
     executor_globals.current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
 }
@@ -925,7 +917,6 @@ pub unsafe extern "C" fn zend_observer_fcall_begin_prechecked(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_observer_generator_resume(mut execute_data: *mut zend_execute_data) {
     _zend_observe_fcall_begin(execute_data);
 }
@@ -1066,7 +1057,6 @@ pub unsafe extern "C" fn zend_observer_error_register(mut cb: zend_observer_erro
         &raw mut cb as *const ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn _zend_observer_error_notify(
     mut type_0: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,

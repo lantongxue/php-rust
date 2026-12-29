@@ -1,6 +1,12 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_ssa::zend_ssa_remove_instr;
+use crate::zend_ssa::zend_ssa_remove_defs_of_instr;
+use crate::zend_ssa::zend_ssa_remove_phi;
+use crate::zend_ssa::zend_ssa_remove_uses_of_var;
+use crate::zend_ssa::zend_ssa_remove_block;
+use crate::zend_ssa::zend_ssa_remove_block_from_cfg;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -62,16 +68,6 @@ extern "C" {
     fn _emalloc_320() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_ssa_remove_defs_of_instr(ssa: *mut zend_ssa, ssa_op: *mut zend_ssa_op);
-    fn zend_ssa_remove_instr(ssa: *mut zend_ssa, opline: *mut zend_op, ssa_op: *mut zend_ssa_op);
-    fn zend_ssa_remove_phi(ssa: *mut zend_ssa, phi: *mut zend_ssa_phi);
-    fn zend_ssa_remove_uses_of_var(ssa: *mut zend_ssa, var_num: ::core::ffi::c_int);
-    fn zend_ssa_remove_block(
-        op_array: *mut zend_op_array,
-        ssa: *mut zend_ssa,
-        b: ::core::ffi::c_int,
-    );
-    fn zend_ssa_remove_block_from_cfg(ssa: *mut zend_ssa, b: ::core::ffi::c_int);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

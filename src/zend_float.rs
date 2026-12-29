@@ -231,11 +231,9 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type zend_executor_globals = _zend_executor_globals;
-#[no_mangle]
 pub unsafe extern "C" fn zend_init_fpu() {
     executor_globals.saved_fpu_cw_ptr = NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shutdown_fpu() {
     executor_globals.saved_fpu_cw_ptr = NULL;
 }

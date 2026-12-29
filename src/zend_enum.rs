@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::zval_make_interned_string;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -60,7 +61,6 @@ extern "C" {
     );
     fn zend_type_error(format: *const ::core::ffi::c_char, ...);
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zval_make_interned_string(zv: *mut zval) -> *mut zend_string;
     fn zend_register_functions(
         scope: *mut zend_class_entry,
         functions: *const zend_function_entry,
@@ -1410,7 +1410,6 @@ pub static mut zend_enum_object_handlers: zend_object_handlers = _zend_object_ha
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn zend_enum_new(
     mut result: *mut zval,
     mut ce: *mut zend_class_entry,
@@ -1620,7 +1619,6 @@ unsafe fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_verify_enum(mut ce: *const zend_class_entry) {
     zend_verify_enum_properties(ce);
     zend_verify_enum_magic_methods(ce);
@@ -1665,7 +1663,6 @@ unsafe extern "C" fn zend_implement_backed_enum(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_enum_ce() {
     zend_ce_unit_enum = register_class_UnitEnum();
     (*zend_ce_unit_enum)
@@ -1694,7 +1691,6 @@ pub unsafe extern "C" fn zend_register_enum_ce() {
            ,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_enum_add_interfaces(mut ce: *mut zend_class_entry) {
     let mut num_interfaces_before: uint32_t = (*ce).num_interfaces;
     (*ce).num_interfaces = (*ce).num_interfaces.wrapping_add(1);
@@ -1743,7 +1739,6 @@ pub unsafe extern "C" fn zend_enum_add_interfaces(mut ce: *mut zend_class_entry)
     }
     (*ce).default_object_handlers = &raw mut zend_enum_object_handlers;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_enum_build_backed_enum_table(
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
@@ -2358,7 +2353,6 @@ unsafe fn zend_enum_register_func(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
     let fn_flags: uint32_t =
         (ZEND_ACC_PUBLIC | ZEND_ACC_STATIC | ZEND_ACC_HAS_RETURN_TYPE | ZEND_ACC_ARENA_ALLOCATED)
@@ -2425,7 +2419,6 @@ pub unsafe extern "C" fn zend_enum_register_funcs(mut ce: *mut zend_class_entry)
         zend_enum_register_func(ce, ZEND_STR_TRYFROM_LOWERCASE, try_from_function);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_enum_register_props(mut ce: *mut zend_class_entry) {
     (*ce).ce_flags |= ZEND_ACC_NO_DYNAMIC_PROPERTIES as uint32_t;
     let mut name_default_value: zval = _zval_struct {

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_execute::zend_deprecated_class_constant;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -157,10 +158,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
-    fn zend_deprecated_class_constant(
-        c: *const zend_class_constant,
-        constant_name: *const zend_string,
-    );
     fn zend_deprecated_constant(c: *const zend_constant, constant_name: *const zend_string);
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
@@ -670,7 +667,6 @@ unsafe extern "C" fn clean_module_constant(
         return ZEND_HASH_APPLY_KEEP;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn clean_module_constants(mut module_number: ::core::ffi::c_int) {
     zend_hash_apply_with_argument(
         executor_globals.zend_constants,
@@ -691,7 +687,6 @@ pub unsafe extern "C" fn zend_startup_constants() {
         true,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_standard_constants() {
     register_zend_constants_symbols(0 as ::core::ffi::c_int);
     true_const = zend_hash_str_find_ptr(
@@ -955,7 +950,6 @@ unsafe fn zend_get_halt_offset_constant(
         return ::core::ptr::null_mut::<zend_constant>();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn _zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -973,7 +967,6 @@ pub unsafe extern "C" fn _zend_get_special_const(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_verify_const_access(
     mut c: *mut zend_class_constant,
     mut scope: *mut zend_class_entry,
@@ -1040,7 +1033,6 @@ pub unsafe extern "C" fn zend_get_constant(mut name: *mut zend_string) -> *mut z
     }
     return ::core::ptr::null_mut::<zval>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_class_constant_ex(
     mut class_name: *mut zend_string,
     mut constant_name: *mut zend_string,
@@ -1710,7 +1702,6 @@ pub unsafe extern "C" fn zend_register_constant(mut c: *mut zend_constant) -> *m
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_constant_add_attributes(
     mut c: *mut zend_constant,
     mut attributes: *mut HashTable,

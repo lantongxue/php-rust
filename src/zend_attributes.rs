@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_API::zend_get_object_type_case;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -107,10 +108,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn zend_get_object_type_case(
-        ce: *const zend_class_entry,
-        upper_case: bool,
-    ) -> *const ::core::ffi::c_char;
     fn zend_wrong_parameters_none_error();
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(
@@ -726,15 +723,12 @@ pub static mut zend_ce_allow_dynamic_properties: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut zend_ce_sensitive_parameter: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_sensitive_parameter_value: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut zend_ce_override: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_deprecated: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_nodiscard: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut zend_ce_delayed_target_validation: *mut zend_class_entry =
@@ -1013,7 +1007,6 @@ pub unsafe extern "C" fn zim_SensitiveParameter___construct(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_sensitive_parameter_value_init(
     mut obj: *mut zend_object,
     mut value: *mut zval,
@@ -2571,14 +2564,12 @@ pub unsafe extern "C" fn zend_internal_attribute_register(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return zend_mark_internal_attribute(ce);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_internal_attribute_get(
     mut lcname: *mut zend_string,
 ) -> *mut zend_internal_attribute {
     return zend_hash_find_ptr(&raw mut internal_attributes, lcname as *mut zend_string)
         as *mut zend_internal_attribute;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_attribute_ce() {
     let mut attr: *mut zend_internal_attribute = ::core::ptr::null_mut::<zend_internal_attribute>();
     _zend_hash_init(
@@ -2636,7 +2627,6 @@ pub unsafe extern "C" fn zend_register_attribute_ce() {
     zend_ce_delayed_target_validation = register_class_DelayedTargetValidation();
     attr = zend_mark_internal_attribute(zend_ce_delayed_target_validation);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_attributes_shutdown() {
     zend_hash_destroy(&raw mut internal_attributes);
 }

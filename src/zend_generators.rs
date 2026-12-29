@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_observer::zend_observer_generator_resume;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -34,6 +35,17 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
+    fn zend_unfinished_execution_gc_ex(
+        execute_data: *mut zend_execute_data,
+        call: *mut zend_execute_data,
+        gc_buffer: *mut zend_get_gc_buffer,
+        suspended_by_yield: bool,
+    ) -> *mut HashTable;
+    fn zend_cleanup_unfinished_execution(
+        execute_data: *mut zend_execute_data,
+        op_num: uint32_t,
+        catch_op_num: uint32_t,
+    );
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -144,17 +156,6 @@ extern "C" {
     fn zend_free_extra_named_params(extra_named_params: *mut zend_array);
     fn zend_clean_and_cache_symbol_table(symbol_table: *mut zend_array);
     fn zend_free_compiled_variables(execute_data: *mut zend_execute_data);
-    fn zend_cleanup_unfinished_execution(
-        execute_data: *mut zend_execute_data,
-        op_num: uint32_t,
-        catch_op_num: uint32_t,
-    );
-    fn zend_unfinished_execution_gc_ex(
-        execute_data: *mut zend_execute_data,
-        call: *mut zend_execute_data,
-        gc_buffer: *mut zend_get_gc_buffer,
-        suspended_by_yield: bool,
-    ) -> *mut HashTable;
     fn zend_objects_store_del(object: *mut zend_object);
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_object_std_dtor(object: *mut zend_object);
@@ -170,7 +171,6 @@ extern "C" {
     ) -> *mut zend_object;
     fn zend_throw_exception_object(exception: *mut zval);
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-    fn zend_observer_generator_resume(execute_data: *mut zend_execute_data);
     fn zend_observer_fcall_end_prechecked(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -2721,7 +2721,6 @@ unsafe extern "C" fn zend_generator_get_iterator(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return iterator;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_generator_ce() {
     zend_ce_generator = register_class_Generator(zend_ce_iterator);
     (*zend_ce_generator).c2rust_unnamed_0.create_object = Some(

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_error_zstr_at;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -44,6 +45,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    static mut zend_random_bytes_insecure: php_zend_layout::OptExternFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()>;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -99,13 +101,6 @@ extern "C" {
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    static mut zend_random_bytes_insecure: php_zend_layout::OptExternFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()>;
-    fn zend_error_zstr_at(
-        type_0: ::core::ffi::c_int,
-        filename: *mut zend_string,
-        lineno: uint32_t,
-        message: *mut zend_string,
-    );
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
     fn zend_is_compiling() -> bool;
@@ -983,7 +978,6 @@ unsafe extern "C" fn zend_mm_delayed_error(
     zend_mm_delayed_verror(format, args);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_mm_delayed_error_or_panic(
     delay: bool,
     format: *const ::core::ffi::c_char,
@@ -997,7 +991,6 @@ pub unsafe extern "C" fn zend_mm_delayed_error_or_panic(
         zend_mm_panic(buf.as_ptr());
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_mm_oom_info_dtor(mut info: *mut zend_oom_info) {
     if crate::zend_type_core::ptr_is_present((*info).message.is_null()) {
         zend_string_release((*info).message);
@@ -4545,7 +4538,6 @@ pub unsafe extern "C" fn _erealloc(
         size,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn _erealloc2(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -4832,7 +4824,6 @@ pub unsafe extern "C" fn _ferealloc(
     (*alloc_globals.mm_heap).fallible = __was_fallible;
     return __result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _ferealloc2(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -5638,7 +5629,6 @@ unsafe fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
         poison_enable((*alloc_globals_0).mm_heap, tmp);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn start_memory_manager() {
     _real_page_size = sysconf(_SC_PAGESIZE as ::core::ffi::c_int) as size_t;
     alloc_globals_ctor(&raw mut alloc_globals);

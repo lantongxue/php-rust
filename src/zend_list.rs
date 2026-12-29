@@ -526,7 +526,6 @@ pub unsafe extern "C" fn zend_list_delete(mut res: *mut zend_resource) -> zend_r
         return SUCCESS;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_list_free(mut res: *mut zend_resource) {
     zend_hash_index_del(
         &raw mut executor_globals.regular_list,
@@ -799,7 +798,6 @@ pub unsafe extern "C" fn zend_init_rsrc_list() {
     );
     executor_globals.regular_list.nNextFreeElement = 0 as zend_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_init_rsrc_plist() {
     _zend_hash_init(
         &raw mut executor_globals.persistent_list,
@@ -906,7 +904,6 @@ unsafe extern "C" fn zend_clean_module_rsrc_dtors_cb(
         return 0 as ::core::ffi::c_int;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_clean_module_rsrc_dtors(mut module_number: ::core::ffi::c_int) {
     zend_hash_apply_with_argument(
         &raw mut list_destructors,
@@ -946,7 +943,6 @@ pub unsafe extern "C" fn zend_register_list_destructors_ex(
     }
     return (list_destructors.nNextFreeElement - 1 as zend_long) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_fetch_list_dtor_id(
     mut type_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -990,7 +986,6 @@ pub unsafe extern "C" fn zend_init_rsrc_list_dtors() {
     );
     list_destructors.nNextFreeElement = 1 as zend_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_destroy_rsrc_list_dtors() {
     zend_hash_destroy(&raw mut list_destructors);
 }

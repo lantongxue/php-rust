@@ -1,6 +1,14 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_execute::zend_object_released_while_assigning_to_property_error;
+use crate::zend_execute::zend_verify_prop_assignable_by_ref_ex;
+use crate::zend_lazy_objects::zend_lazy_object_get_flags;
+use crate::zend_lazy_objects::zend_lazy_object_debug_info;
+use crate::zend_lazy_objects::zend_lazy_object_get_gc;
+use crate::zend_objects::zend_objects_clone_obj_with;
+use crate::zend_objects::zend_objects_clone_obj;
+use crate::zend_property_hooks::zend_hooked_object_build_properties;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -65,17 +73,7 @@ extern "C" {
     ) -> zend_result;
     fn zend_lazy_object_init(obj: *mut zend_object) -> *mut zend_object;
     fn zend_lazy_object_get_instance(obj: *mut zend_object) -> *mut zend_object;
-    fn zend_lazy_object_get_flags(obj: *const zend_object) -> zend_lazy_object_flags_t;
     fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
-    fn zend_lazy_object_debug_info(
-        object: *mut zend_object,
-        is_temp: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
-    fn zend_lazy_object_get_gc(
-        zobj: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
     fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn zend_call_known_function(
@@ -203,7 +201,6 @@ extern "C" {
     fn zval_copy_ctor_func(zvalue: *mut zval);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn gc_possible_root(ref_0: *mut zend_refcounted);
-    fn zend_hooked_object_build_properties(zobj: *mut zend_object) -> *mut zend_array;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn instanceof_function_slow(
@@ -224,15 +221,8 @@ extern "C" {
     static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_get_this_object(ex: *mut zend_execute_data) -> *mut zend_object;
-    fn zend_verify_prop_assignable_by_ref_ex(
-        prop_info: *const zend_property_info,
-        orig_val: *mut zval,
-        strict: bool,
-        context: zend_verify_prop_assignable_by_ref_context,
-    ) -> bool;
     fn zend_readonly_property_modification_error(info: *const zend_property_info);
     fn zend_readonly_property_indirect_modification_error(info: *const zend_property_info);
-    fn zend_object_released_while_assigning_to_property_error(info: *const zend_property_info);
     fn zend_asymmetric_visibility_property_modification_error(
         prop_info: *const zend_property_info,
         operation: *const ::core::ffi::c_char,
@@ -257,12 +247,6 @@ extern "C" {
     fn zend_objects_store_del(object: *mut zend_object);
     fn zend_object_std_dtor(object: *mut zend_object);
     fn zend_objects_destroy_object(object: *mut zend_object);
-    fn zend_objects_clone_obj(object: *mut zend_object) -> *mut zend_object;
-    fn zend_objects_clone_obj_with(
-        object: *mut zend_object,
-        scope: *const zend_class_entry,
-        properties: *const HashTable,
-    ) -> *mut zend_object;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
 }
 pub type size_t = usize;
@@ -937,7 +921,6 @@ pub unsafe extern "C" fn rebuild_object_properties_internal(
     }
     return (*zobj).properties;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_std_build_object_properties_array(
     mut zobj: *mut zend_object,
 ) -> *mut HashTable {
@@ -3867,7 +3850,6 @@ pub unsafe extern "C" fn zend_check_protected(
     }
     return false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_call_trampoline_func(
     mut ce: *const zend_class_entry,
     mut method_name: *mut zend_string,
@@ -5376,7 +5358,6 @@ pub unsafe extern "C" fn zend_std_get_static_property(
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     return zend_std_get_static_property_with_info(ce, property_name, type_0, &raw mut prop_info);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_std_unset_static_property(
     mut ce: *const zend_class_entry,
     mut property_name: *const zend_string,
@@ -5413,7 +5394,6 @@ unsafe fn zend_bad_constructor_call(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_std_get_constructor(
     mut zobj: *mut zend_object,
 ) -> *mut zend_function {
@@ -5898,7 +5878,6 @@ pub unsafe extern "C" fn zend_std_has_property(
     }
     return result as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_std_get_class_name(mut zobj: *const zend_object) -> *mut zend_string {
     return zend_string_copy((*(*zobj).ce).name as *mut zend_string) as *mut zend_string;
 }

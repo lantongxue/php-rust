@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_API::zend_get_object_type_case;
+use crate::zend_observer::zend_observer_errors_observed;
+use crate::zend_observer::_zend_observer_error_notify;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -132,10 +135,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    fn zend_get_object_type_case(
-        ce: *const zend_class_entry,
-        upper_case: bool,
-    ) -> *const ::core::ffi::c_char;
     fn zend_wrong_parameters_none_error();
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -244,13 +243,6 @@ extern "C" {
         value: *const zval,
         truncate: size_t,
     ) -> zend_result;
-    static mut zend_observer_errors_observed: bool;
-    fn _zend_observer_error_notify(
-        type_0: ::core::ffi::c_int,
-        error_filename: *mut zend_string,
-        error_lineno: uint32_t,
-        message: *mut zend_string,
-    );
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -684,16 +676,13 @@ pub static mut zend_ce_error_exception: *mut zend_class_entry =
 #[no_mangle]
 pub static mut zend_ce_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_compile_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_parse_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
 pub static mut zend_ce_type_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_argument_count_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
@@ -705,7 +694,6 @@ pub static mut zend_ce_arithmetic_error: *mut zend_class_entry =
 #[no_mangle]
 pub static mut zend_ce_division_by_zero_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_unhandled_match_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
@@ -1182,7 +1170,6 @@ pub unsafe extern "C" fn zend_exception_set_previous(
     }
     zend_object_release(add_previous);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_exception_save() {
     if crate::zend_type_core::exception_save_link(crate::zend_type_core::ptr_is_present(executor_globals.prev_exception.is_null())) {
         zend_exception_set_previous(executor_globals.exception, executor_globals.prev_exception);
@@ -2598,7 +2585,6 @@ unsafe fn zend_init_exception_class_entry(mut ce: *mut zend_class_entry) {
        ;
     (*ce).default_object_handlers = &raw mut default_exception_handlers;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_default_exception() {
     zend_ce_throwable = register_class_Throwable(zend_ce_stringable);
     (*zend_ce_throwable)
@@ -3025,7 +3011,6 @@ pub unsafe extern "C" fn zend_exception_error(
     zend_object_release(ex);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_exception_uncaught_error(
     mut format: *const ::core::ffi::c_char,
     mut args: ...
@@ -3095,7 +3080,6 @@ pub unsafe extern "C" fn zend_throw_exception_object(mut exception: *mut zval) {
 pub unsafe extern "C" fn zend_create_unwind_exit() -> *mut zend_object {
     return zend_objects_new(&raw mut zend_ce_unwind_exit);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_create_graceful_exit() -> *mut zend_object {
     return zend_objects_new(&raw mut zend_ce_graceful_exit);
 }

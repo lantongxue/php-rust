@@ -1,6 +1,32 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_ast::zend_ast_process;
+use crate::zend_ast::zend_ast_create_zval_with_lineno;
+use crate::zend_compile::zend_oparray_context_begin;
+use crate::zend_compile::zend_oparray_context_end;
+use crate::zend_compile::zend_file_context_begin;
+use crate::zend_compile::zend_file_context_end;
+use crate::zend_compile::zend_restore_compiled_filename;
+use crate::zend_compile::zend_emit_final_return;
+use crate::zend_compile::zend_compile_top_stmt;
+use crate::zend_exceptions::zend_ce_parse_error;
+use crate::zend_exceptions::zend_exception_save;
+use crate::zend_highlight::zend_highlight;
+use crate::zend_multibyte::zend_multibyte_encoding_utf32be;
+use crate::zend_multibyte::zend_multibyte_encoding_utf32le;
+use crate::zend_multibyte::zend_multibyte_encoding_utf16be;
+use crate::zend_multibyte::zend_multibyte_encoding_utf16le;
+use crate::zend_multibyte::zend_multibyte_encoding_utf8;
+use crate::zend_multibyte::zend_multibyte_get_encoding_name;
+use crate::zend_multibyte::zend_multibyte_check_lexer_compatibility;
+use crate::zend_opcode::pass_two;
+use crate::zend_ptr_stack::zend_ptr_stack_init;
+use crate::zend_ptr_stack::zend_ptr_stack_reverse_apply;
+use crate::zend_stack::zend_stack_is_empty;
+use crate::zend_strtod::zend_hex_strtod;
+use crate::zend_strtod::zend_oct_strtod;
+use crate::zend_strtod::zend_bin_strtod;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -117,26 +143,13 @@ extern "C" {
     fn zend_begin_record_errors();
     fn zend_emit_recorded_errors();
     fn zend_free_recorded_errors();
-    fn zend_compile_top_stmt(ast: *mut zend_ast);
-    fn zend_oparray_context_begin(
-        prev_context: *mut zend_oparray_context,
-        op_array: *mut zend_op_array,
-    );
-    fn zend_oparray_context_end(prev_context: *mut zend_oparray_context);
-    fn zend_file_context_begin(prev_context: *mut zend_file_context);
-    fn zend_file_context_end(prev_context: *mut zend_file_context);
     static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn zend_set_compiled_filename(new_compiled_filename: *mut zend_string) -> *mut zend_string;
-    fn zend_restore_compiled_filename(original_compiled_filename: *mut zend_string);
-    fn zend_emit_final_return(return_one: bool);
     fn init_op_array(
         op_array: *mut zend_op_array,
         type_0: uint8_t,
         initial_ops_size: ::core::ffi::c_int,
     );
-    fn pass_two(op_array: *mut zend_op_array);
-    static mut zend_ast_process: zend_ast_process_t;
-    fn zend_ast_create_zval_with_lineno(zv: *const zval, lineno: uint32_t) -> *mut zend_ast;
     fn zend_ast_destroy(ast: *mut zend_ast);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -203,18 +216,6 @@ extern "C" {
         s00: *const ::core::ffi::c_char,
         se: *mut *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_double;
-    fn zend_hex_strtod(
-        str: *const ::core::ffi::c_char,
-        endptr: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
-    fn zend_oct_strtod(
-        str: *const ::core::ffi::c_char,
-        endptr: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
-    fn zend_bin_strtod(
-        str: *const ::core::ffi::c_char,
-        endptr: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
     fn zend_stream_init_filename(
         handle: *mut zend_file_handle,
         filename: *const ::core::ffi::c_char,
@@ -236,19 +237,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
     fn zend_stack_del_top(stack: *mut zend_stack);
-    fn zend_stack_is_empty(stack: *const zend_stack) -> bool;
     fn zend_stack_destroy(stack: *mut zend_stack);
-    static mut zend_multibyte_encoding_utf32be: *const zend_encoding;
-    static mut zend_multibyte_encoding_utf32le: *const zend_encoding;
-    static mut zend_multibyte_encoding_utf16be: *const zend_encoding;
-    static mut zend_multibyte_encoding_utf16le: *const zend_encoding;
-    static mut zend_multibyte_encoding_utf8: *const zend_encoding;
-    fn zend_multibyte_get_encoding_name(
-        encoding: *const zend_encoding,
-    ) -> *const ::core::ffi::c_char;
-    fn zend_multibyte_check_lexer_compatibility(
-        encoding: *const zend_encoding,
-    ) -> ::core::ffi::c_int;
     fn zend_multibyte_encoding_detector(
         string: *const ::core::ffi::c_uchar,
         length: size_t,
@@ -264,20 +253,12 @@ extern "C" {
         encoding_from: *const zend_encoding,
     ) -> size_t;
     fn zend_multibyte_get_internal_encoding() -> *const zend_encoding;
-    fn zend_ptr_stack_init(stack: *mut zend_ptr_stack);
     fn zend_ptr_stack_destroy(stack: *mut zend_ptr_stack);
-    fn zend_ptr_stack_reverse_apply(
-        stack: *mut zend_ptr_stack,
-        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-    );
     fn zend_ptr_stack_clean(
         stack: *mut zend_ptr_stack,
         func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
         free_elements: bool,
     );
-    fn zend_highlight(syntax_highlighter_ini: *mut zend_syntax_highlighter_ini);
-    static mut zend_ce_parse_error: *mut zend_class_entry;
-    fn zend_exception_save();
     fn zend_exception_restore();
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
@@ -1001,7 +982,6 @@ unsafe extern "C" fn yy_scan_buffer(mut str: *mut ::core::ffi::c_char, mut len: 
         language_scanner_globals.yy_start = language_scanner_globals.yy_cursor;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn startup_scanner() {
     compiler_globals.parse_error = 0 as uint8_t;
     compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
@@ -1020,7 +1000,6 @@ pub unsafe extern "C" fn startup_scanner() {
 unsafe extern "C" fn heredoc_label_dtor(mut heredoc_label: *mut zend_heredoc_label) {
     _efree((*heredoc_label).label as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn shutdown_scanner() {
     compiler_globals.parse_error = 0 as uint8_t;
     if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
@@ -1137,7 +1116,6 @@ pub unsafe extern "C" fn zend_restore_lexical_state(mut lex_state: *mut zend_lex
         compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_lex_tstring(
     mut zv: *mut zval,
     mut ident: *mut ::core::ffi::c_uchar,
@@ -1414,7 +1392,6 @@ unsafe fn zend_multibyte_find_script_encoding() -> *const zend_encoding {
         .script_encoding_list
         .offset(0 as ::core::ffi::c_int as isize);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_multibyte_set_filter(
     mut onetime_encoding: *const zend_encoding,
 ) -> zend_result {
@@ -1884,7 +1861,6 @@ pub unsafe extern "C" fn zend_compile_string_to_ast(
     zval_ptr_dtor_str(&raw mut code_zv);
     return ast;
 }
-#[no_mangle]
 pub unsafe extern "C" fn compile_filename(
     mut type_0: ::core::ffi::c_int,
     mut filename: *mut zend_string,
@@ -1992,7 +1968,6 @@ pub unsafe extern "C" fn zend_prepare_string_for_scanning(
         compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_scanned_file_offset() -> size_t {
     let mut offset: size_t = language_scanner_globals
         .yy_cursor
@@ -2281,7 +2256,6 @@ pub unsafe extern "C" fn highlight_string(
     zend_restore_lexical_state(&raw mut original_lex_state);
     zval_ptr_dtor(&raw mut str_zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_multibyte_yyinput_again(
     mut old_input_filter: zend_encoding_filter,
     mut old_encoding: *const zend_encoding,

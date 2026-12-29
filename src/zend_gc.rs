@@ -1,6 +1,11 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_weakrefs::zend_weakmap_get_gc;
+use crate::zend_weakrefs::zend_weakmap_get_key_entry_gc;
+use crate::zend_weakrefs::zend_weakmap_get_entry_gc;
+use crate::zend_weakrefs::zend_weakmap_get_object_key_entry_gc;
+use crate::zend_weakrefs::zend_weakmap_get_object_entry_gc;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -24,6 +29,9 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 
 extern "C" {
+    fn zend_fiber_suspend(fiber: *mut zend_fiber, value: *mut zval, return_value: *mut zval);
+    fn zend_fiber_start(fiber: *mut zend_fiber, return_value: *mut zval) -> zend_result;
+    fn zend_fiber_resume(fiber: *mut zend_fiber, value: *mut zval, return_value: *mut zval);
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
@@ -76,35 +84,7 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn zend_objects_store_del(object: *mut zend_object);
     static mut zend_ce_fiber: *mut zend_class_entry;
-    fn zend_fiber_start(fiber: *mut zend_fiber, return_value: *mut zval) -> zend_result;
-    fn zend_fiber_resume(fiber: *mut zend_fiber, value: *mut zval, return_value: *mut zval);
-    fn zend_fiber_suspend(fiber: *mut zend_fiber, value: *mut zval, return_value: *mut zval);
     fn zend_objects_destroy_object(object: *mut zend_object);
-    fn zend_weakmap_get_gc(
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
-    fn zend_weakmap_get_key_entry_gc(
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
-    fn zend_weakmap_get_entry_gc(
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
-    fn zend_weakmap_get_object_key_entry_gc(
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
-    fn zend_weakmap_get_object_entry_gc(
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
     fn zend_exception_set_previous(exception: *mut zend_object, add_previous: *mut zend_object);
     fn clock_gettime(__clock_id: clockid_t, __tp: *mut timespec) -> ::core::ffi::c_int;
 }
@@ -695,7 +675,6 @@ pub unsafe extern "C" fn gc_globals_ctor() {
 pub unsafe extern "C" fn gc_globals_dtor() {
     root_buffer_dtor(&raw mut gc_globals);
 }
-#[no_mangle]
 pub unsafe extern "C" fn gc_reset() {
     if crate::zend_type_core::ptr_is_present(gc_globals.buf.is_null()) {
         gc_globals.gc_active = false;
@@ -913,7 +892,6 @@ pub unsafe extern "C" fn gc_enable(mut enable: bool) -> bool {
 pub unsafe extern "C" fn gc_enabled() -> bool {
     return gc_globals.gc_enabled;
 }
-#[no_mangle]
 pub unsafe extern "C" fn gc_protect(mut protect: bool) -> bool {
     let mut old_protected: bool = gc_globals.gc_protected;
     gc_globals.gc_protected = protect;
@@ -2798,7 +2776,6 @@ unsafe fn gc_call_destructors_in_fiber(mut end: uint32_t) {
         zend_rethrow_exception(executor_globals.current_execute_data as *mut zend_execute_data);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
     let mut total_count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut should_rerun_gc: bool = false;
@@ -3218,7 +3195,6 @@ static mut gc_destructor_fiber: zend_internal_function = {
         reserved: [::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void; 6],
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn gc_init() {
     gc_destructor_fiber.function_name = zend_string_init_interned
         .expect("non-null function pointer")(

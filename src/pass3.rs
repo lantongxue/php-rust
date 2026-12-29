@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_optimizer::zend_optimizer_convert_to_free_op1;
+use crate::zend_optimizer::zend_optimizer_add_literal;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -48,11 +50,6 @@ extern "C" {
     fn _emalloc_80() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_optimizer_convert_to_free_op1(op_array: *mut zend_op_array, opline: *mut zend_op);
-    fn zend_optimizer_add_literal(
-        op_array: *mut zend_op_array,
-        zv: *const zval,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -248,7 +245,6 @@ unsafe extern "C" fn in_hitlist(
     }
     return false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_pass3(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,

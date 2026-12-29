@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_object_handlers::zend_std_get_constructor;
+use crate::zend_optimizer::zend_optimizer_get_class_entry;
+use crate::zend_optimizer::zend_optimizer_get_class_entry_from_op1;
+use crate::zend_optimizer::zend_fetch_class_const_info;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -45,7 +49,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_std_get_constructor(object: *mut zend_object) -> *mut zend_function;
     fn zend_get_property_info(
         ce: *const zend_class_entry,
         member: *mut zend_string,
@@ -138,22 +141,6 @@ extern "C" {
     static mut zend_ce_generator: *mut zend_class_entry;
     static mut zend_ce_closure: *mut zend_class_entry;
     static mut executor_globals: zend_executor_globals;
-    fn zend_optimizer_get_class_entry(
-        script: *const zend_script,
-        op_array: *const zend_op_array,
-        lcname: *mut zend_string,
-    ) -> *mut zend_class_entry;
-    fn zend_optimizer_get_class_entry_from_op1(
-        script: *const zend_script,
-        op_array: *const zend_op_array,
-        opline: *const zend_op,
-    ) -> *mut zend_class_entry;
-    fn zend_fetch_class_const_info(
-        script: *const zend_script,
-        op_array: *const zend_op_array,
-        opline: *const zend_op,
-        is_prototype: *mut bool,
-    ) -> *const zend_class_constant;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -41345,7 +41332,6 @@ unsafe fn is_recursive_tail_call(
     }
     return false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_return_info_from_signature_only(
     mut func: *const zend_function,
     mut script: *const zend_script,

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_API::zend_copy_parameters_array;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -72,7 +73,6 @@ extern "C" {
     fn zend_type_error(format: *const ::core::ffi::c_char, ...);
     fn destroy_op_array(op_array: *mut zend_op_array);
     fn zend_destroy_static_vars(op_array: *mut zend_op_array);
-    fn zend_copy_parameters_array(param_count: uint32_t, argument_array: *mut zval) -> zend_result;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
@@ -2271,7 +2271,6 @@ unsafe extern "C" fn zend_closure_internal_handler(
         ((1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int) as uint32_t;
     (*execute_data).This.value.obj = &raw mut (*closure).std as *mut zend_object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_create_closure(
     mut res: *mut zval,
     mut func: *mut zend_function,
@@ -2371,7 +2370,6 @@ pub unsafe extern "C" fn zend_closure_bind_var(
         var as *mut zval,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_closure_bind_var_ex(
     mut closure_zv: *mut zval,
     mut offset: uint32_t,
@@ -3173,7 +3171,6 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // Faithful manual translations of Zend/zend_closures.c, following
 // this TU's own translated idioms.
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_closure_ce() {
     zend_ce_closure = register_class_Closure();
     (*zend_ce_closure).c2rust_unnamed_0.create_object = Some(zend_closure_new);
@@ -3718,8 +3715,8 @@ pub unsafe extern "C" fn zim_Closure_bind(
     }
     do_closure_bind(return_value, zclosure, newthis, scope_obj, scope_str);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zend_closure_from_frame(
     mut return_value: *mut zval,
     mut call: *mut zend_execute_data,

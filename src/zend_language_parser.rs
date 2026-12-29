@@ -1,6 +1,33 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zenderror;
+use crate::zend_ast::zend_ast_create_fcc;
+use crate::zend_ast::zend_ast_create_zval_ex;
+use crate::zend_ast::zend_ast_create_zval;
+use crate::zend_ast::zend_ast_create_zval_from_str;
+use crate::zend_ast::zend_ast_create_zval_from_long;
+use crate::zend_ast::zend_ast_create_class_const_or_name;
+use crate::zend_ast::zend_ast_create_decl;
+use crate::zend_ast::zend_ast_create_0;
+use crate::zend_ast::zend_ast_create_4;
+use crate::zend_ast::zend_ast_create_ex_n;
+use crate::zend_ast::zend_ast_create_list_0;
+use crate::zend_ast::zend_ast_create_list_2;
+use crate::zend_ast::zend_ast_create_concat_op;
+use crate::zend_ast::zend_ast_list_add;
+use crate::zend_ast::zend_ast_with_attributes;
+use crate::zend_compile::zend_stop_lexing;
+use crate::zend_compile::zend_modifier_token_to_flag;
+use crate::zend_compile::zend_modifier_list_to_flags;
+use crate::zend_compile::zend_add_class_modifier;
+use crate::zend_compile::zend_add_anonymous_class_modifier;
+use crate::zend_compile::zendlex;
+use crate::zend_compile::zend_negate_num_string;
+use crate::zend_compile::zend_handle_encoding_declaration;
+use crate::zend_exceptions::zend_ce_compile_error;
+use crate::zend_language_scanner::zend_lex_tstring;
+use crate::zend_language_scanner::zend_get_scanned_file_offset;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -39,6 +66,19 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
+    fn zend_ast_create_list_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
+    fn zend_ast_create_3(
+        kind: zend_ast_kind,
+        child1: *mut zend_ast,
+        child2: *mut zend_ast,
+        child3: *mut zend_ast,
+    ) -> *mut zend_ast;
+    fn zend_ast_create_2(
+        kind: zend_ast_kind,
+        child1: *mut zend_ast,
+        child2: *mut zend_ast,
+    ) -> *mut zend_ast;
+    fn zend_ast_create_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memchr(
@@ -61,79 +101,12 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn zenderror(error: *const ::core::ffi::c_char);
-    fn zend_get_scanned_file_offset() -> size_t;
-    fn zend_stop_lexing();
-    fn zend_negate_num_string(ast: *mut zend_ast) -> *mut zend_ast;
-    fn zend_add_class_modifier(flags: uint32_t, new_flag: uint32_t) -> uint32_t;
-    fn zend_add_anonymous_class_modifier(flags: uint32_t, new_flag: uint32_t) -> uint32_t;
-    fn zend_modifier_token_to_flag(target: zend_modifier_target, flags: uint32_t) -> uint32_t;
-    fn zend_modifier_list_to_flags(
-        target: zend_modifier_target,
-        modifiers: *mut zend_ast,
-    ) -> uint32_t;
-    fn zend_handle_encoding_declaration(ast: *mut zend_ast) -> bool;
-    fn zendlex(elem: *mut zend_parser_stack_elem) -> ::core::ffi::c_int;
-    fn zend_ast_create_zval_ex(zv: *const zval, attr: zend_ast_attr) -> *mut zend_ast;
-    fn zend_ast_create_zval(zv: *const zval) -> *mut zend_ast;
-    fn zend_ast_create_zval_from_str(str: *mut zend_string) -> *mut zend_ast;
-    fn zend_ast_create_zval_from_long(lval: zend_long) -> *mut zend_ast;
-    fn zend_ast_create_class_const_or_name(
-        class_name: *mut zend_ast,
-        name: *mut zend_ast,
-    ) -> *mut zend_ast;
-    fn zend_ast_create_0(kind: zend_ast_kind) -> *mut zend_ast;
-    fn zend_ast_create_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
-    fn zend_ast_create_2(
-        kind: zend_ast_kind,
-        child1: *mut zend_ast,
-        child2: *mut zend_ast,
-    ) -> *mut zend_ast;
-    fn zend_ast_create_3(
-        kind: zend_ast_kind,
-        child1: *mut zend_ast,
-        child2: *mut zend_ast,
-        child3: *mut zend_ast,
-    ) -> *mut zend_ast;
-    fn zend_ast_create_4(
-        kind: zend_ast_kind,
-        child1: *mut zend_ast,
-        child2: *mut zend_ast,
-        child3: *mut zend_ast,
-        child4: *mut zend_ast,
-    ) -> *mut zend_ast;
-    fn zend_ast_create_ex_n(kind: zend_ast_kind, attr: ::core::ffi::c_uint, ...) -> *mut zend_ast;
-    fn zend_ast_create_list_0(kind: zend_ast_kind) -> *mut zend_ast;
-    fn zend_ast_create_list_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
-    fn zend_ast_create_list_2(
-        kind: zend_ast_kind,
-        child1: *mut zend_ast,
-        child2: *mut zend_ast,
-    ) -> *mut zend_ast;
-    fn zend_ast_list_add(list: *mut zend_ast, op: *mut zend_ast) -> *mut zend_ast;
-    fn zend_ast_create_decl(
-        kind: zend_ast_kind,
-        flags: uint32_t,
-        start_lineno: uint32_t,
-        doc_comment: *mut zend_string,
-        name: *mut zend_string,
-        child0: *mut zend_ast,
-        child1: *mut zend_ast,
-        child2: *mut zend_ast,
-        child3: *mut zend_ast,
-        child4: *mut zend_ast,
-    ) -> *mut zend_ast;
-    fn zend_ast_create_fcc() -> *mut zend_ast;
     fn zend_ast_destroy(ast: *mut zend_ast);
-    fn zend_ast_create_concat_op(op0: *mut zend_ast, op1: *mut zend_ast) -> *mut zend_ast;
-    fn zend_ast_with_attributes(ast: *mut zend_ast, attr: *mut zend_ast) -> *mut zend_ast;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut language_scanner_globals: zend_php_scanner_globals;
-    fn zend_lex_tstring(zv: *mut zval, ident: *mut ::core::ffi::c_uchar) -> zend_result;
-    static mut zend_ce_compile_error: *mut zend_class_entry;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,

@@ -645,7 +645,6 @@ pub unsafe extern "C" fn zend_llist_copy(mut dst: *mut zend_llist, mut src: *mut
         ptr = (*ptr).next as *mut zend_llist_element;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_llist_apply_with_del(
     mut l: *mut zend_llist,
     mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
@@ -974,7 +973,6 @@ pub unsafe extern "C" fn zend_llist_apply_with_argument(
         element = (*element).next as *mut zend_llist_element;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_llist_apply_with_arguments(
     mut l: *mut zend_llist,
     mut func: llist_apply_with_args_func_t,

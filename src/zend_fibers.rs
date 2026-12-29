@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_exceptions::zend_create_graceful_exit;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -14,6 +15,22 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 
 extern "C" {
+    fn zend_unfinished_execution_gc_ex(
+        execute_data: *mut zend_execute_data,
+        call: *mut zend_execute_data,
+        gc_buffer: *mut zend_get_gc_buffer,
+        suspended_by_yield: bool,
+    ) -> *mut HashTable;
+    fn zend_observer_fiber_switch_notify(
+        from: *mut zend_fiber_context,
+        to: *mut zend_fiber_context,
+    );
+    fn zend_observer_fiber_init_notify(initializing: *mut zend_fiber_context);
+    fn zend_observer_fiber_destroy_notify(destroying: *mut zend_fiber_context);
+    fn zend_generator_frame_gc(
+        gc_buffer: *mut zend_get_gc_buffer,
+        generator: *mut zend_generator,
+    ) -> *mut HashTable;
     fn abort() -> !;
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -118,12 +135,6 @@ extern "C" {
         -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_vm_stack_destroy();
-    fn zend_unfinished_execution_gc_ex(
-        execute_data: *mut zend_execute_data,
-        call: *mut zend_execute_data,
-        gc_buffer: *mut zend_get_gc_buffer,
-        suspended_by_yield: bool,
-    ) -> *mut HashTable;
     fn zend_objects_store_del(object: *mut zend_object);
     fn make_fcontext(
         sp: *mut ::core::ffi::c_void,
@@ -151,14 +162,7 @@ extern "C" {
         exception: *mut zend_object,
         severity: ::core::ffi::c_int,
     ) -> zend_result;
-    fn zend_create_graceful_exit() -> *mut zend_object;
     fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
-    fn zend_observer_fiber_init_notify(initializing: *mut zend_fiber_context);
-    fn zend_observer_fiber_switch_notify(
-        from: *mut zend_fiber_context,
-        to: *mut zend_fiber_context,
-    );
-    fn zend_observer_fiber_destroy_notify(destroying: *mut zend_fiber_context);
     fn mmap(
         __addr: *mut ::core::ffi::c_void,
         __len: size_t,
@@ -179,10 +183,6 @@ extern "C" {
         __advice: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    fn zend_generator_frame_gc(
-        gc_buffer: *mut zend_get_gc_buffer,
-        generator: *mut zend_generator,
-    ) -> *mut HashTable;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;
@@ -2093,7 +2093,6 @@ pub unsafe extern "C" fn zim_FiberError___construct(
         &raw mut (*(*(*(*execute_data).This.value.obj).ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_fiber_ce() {
     zend_ce_fiber = register_class_Fiber();
     (*zend_ce_fiber).c2rust_unnamed_0.create_object = Some(
@@ -2115,7 +2114,6 @@ pub unsafe extern "C" fn zend_register_fiber_ce() {
     (*zend_ce_fiber_error).c2rust_unnamed_0.create_object =
         (*zend_ce_error).c2rust_unnamed_0.create_object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_fiber_init() {
     let mut context: *mut zend_fiber_context = _ecalloc(
         1 as size_t,
@@ -2127,7 +2125,6 @@ pub unsafe extern "C" fn zend_fiber_init() {
     executor_globals.active_fiber = ::core::ptr::null_mut::<zend_fiber>();
     zend_fiber_switch_blocking = 0 as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_fiber_shutdown() {
     _efree(executor_globals.main_fiber_context as *mut ::core::ffi::c_void);
     zend_fiber_switch_block();

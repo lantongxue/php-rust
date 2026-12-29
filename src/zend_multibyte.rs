@@ -469,19 +469,14 @@ static mut multibyte_functions: zend_multibyte_functions = {
         ),
     }
 };
-#[no_mangle]
 pub static mut zend_multibyte_encoding_utf32be: *const zend_encoding =
     b"UTF-32BE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
-#[no_mangle]
 pub static mut zend_multibyte_encoding_utf32le: *const zend_encoding =
     b"UTF-32LE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
-#[no_mangle]
 pub static mut zend_multibyte_encoding_utf16be: *const zend_encoding =
     b"UTF-16BE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
-#[no_mangle]
 pub static mut zend_multibyte_encoding_utf16le: *const zend_encoding =
     b"UTF-32LE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
-#[no_mangle]
 pub static mut zend_multibyte_encoding_utf8: *const zend_encoding =
     b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
 #[no_mangle]
@@ -558,7 +553,6 @@ pub unsafe extern "C" fn zend_multibyte_fetch_encoding(
         .encoding_fetcher
         .expect("non-null function pointer")(name);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_multibyte_get_encoding_name(
     mut encoding: *const zend_encoding,
 ) -> *const ::core::ffi::c_char {
@@ -566,7 +560,6 @@ pub unsafe extern "C" fn zend_multibyte_get_encoding_name(
         .encoding_name_getter
         .expect("non-null function pointer")(encoding);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_multibyte_check_lexer_compatibility(
     mut encoding: *const zend_encoding,
 ) -> ::core::ffi::c_int {
@@ -654,7 +647,6 @@ pub unsafe extern "C" fn zend_multibyte_set_internal_encoding(
         .internal_encoding_setter
         .expect("non-null function pointer")(encoding);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_multibyte_set_script_encoding_by_string(
     mut new_value: *const ::core::ffi::c_char,
     mut new_value_length: size_t,

@@ -1,6 +1,16 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_cfg::zend_cfg_remark_reachable_blocks;
+use crate::zend_constants::_zend_get_special_const;
+use crate::zend_optimizer::zend_optimizer_eval_binary_op;
+use crate::zend_optimizer::zend_optimizer_eval_unary_op;
+use crate::zend_optimizer::zend_optimizer_eval_cast;
+use crate::zend_optimizer::zend_optimizer_eval_strlen;
+use crate::zend_optimizer::zend_optimizer_convert_to_free_op1;
+use crate::zend_optimizer::zend_optimizer_add_literal;
+use crate::zend_optimizer::zend_optimizer_update_op1_const;
+use crate::zend_optimizer::zend_optimizer_update_op2_const;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -143,40 +153,6 @@ extern "C" {
         build_flags: uint32_t,
         cfg: *mut zend_cfg,
     );
-    fn zend_cfg_remark_reachable_blocks(op_array: *const zend_op_array, cfg: *mut zend_cfg);
-    fn zend_optimizer_convert_to_free_op1(op_array: *mut zend_op_array, opline: *mut zend_op);
-    fn zend_optimizer_add_literal(
-        op_array: *mut zend_op_array,
-        zv: *const zval,
-    ) -> ::core::ffi::c_int;
-    fn zend_optimizer_eval_binary_op(
-        result: *mut zval,
-        opcode: uint8_t,
-        op1: *mut zval,
-        op2: *mut zval,
-    ) -> zend_result;
-    fn zend_optimizer_eval_unary_op(
-        result: *mut zval,
-        opcode: uint8_t,
-        op1: *mut zval,
-    ) -> zend_result;
-    fn zend_optimizer_eval_cast(result: *mut zval, type_0: uint32_t, op1: *mut zval)
-        -> zend_result;
-    fn zend_optimizer_eval_strlen(result: *mut zval, op1: *const zval) -> zend_result;
-    fn zend_optimizer_update_op1_const(
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        val: *mut zval,
-    ) -> bool;
-    fn zend_optimizer_update_op2_const(
-        op_array: *mut zend_op_array,
-        opline: *mut zend_op,
-        val: *mut zval,
-    ) -> bool;
-    fn _zend_get_special_const(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-    ) -> *mut zend_constant;
     fn zend_dump_op_array(
         op_array: *const zend_op_array,
         dump_flags: uint32_t,
@@ -692,7 +668,6 @@ use crate::zend_dfg::zend_bitset_copy as zend_bitset_copy;
 use php_zend_helpers::zend_bitset_union;
 
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
-#[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(
     mut name: *mut zend_string,
     mut result: *mut zval,
@@ -4191,7 +4166,6 @@ unsafe fn zend_merge_blocks(
     }
 }
 pub const PASSES: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zend_optimize_cfg(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,

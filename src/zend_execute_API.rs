@@ -1,6 +1,31 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_API::zend_get_callable_name_ex;
+use crate::zend_ast::zend_ast_evaluate_ex;
+use crate::zend_compile::zend_create_member_string;
+use crate::zend_compile::zend_get_class_fetch_type;
+use crate::zend_exceptions::zend_exception_save;
+use crate::zend_exceptions::zend_exception_uncaught_error;
+use crate::zend_execute::zend_vm_stack_init;
+use crate::zend_execute::zend_param_must_be_ref;
+use crate::zend_fibers::zend_fiber_init;
+use crate::zend_fibers::zend_fiber_shutdown;
+use crate::zend_float::zend_init_fpu;
+use crate::zend_float::zend_shutdown_fpu;
+use crate::zend_hash::zend_hash_del_ind;
+use crate::zend_hash::zend_hash_reverse_apply;
+use crate::zend_lazy_objects::zend_lazy_objects_init;
+use crate::zend_lazy_objects::zend_lazy_objects_destroy;
+use crate::zend_objects_API::zend_objects_store_init;
+use crate::zend_objects_API::zend_objects_store_destroy;
+use crate::zend_objects_API::zend_objects_store_call_destructors;
+use crate::zend_objects_API::zend_objects_store_free_object_storage;
+use crate::zend_opcode::zend_cleanup_internal_class_data;
+use crate::zend_opcode::zend_cleanup_mutable_class_data;
+use crate::zend_stack::zend_stack_clean;
+use crate::zend_weakrefs::zend_weakrefs_init;
+use crate::zend_weakrefs::zend_weakrefs_shutdown;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -34,6 +59,24 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
+    fn zend_vm_stack_copy_call_frame(
+        call: *mut zend_execute_data,
+        passed_args: uint32_t,
+        additional_args: uint32_t,
+    ) -> *mut zend_execute_data;
+    static mut zend_on_timeout: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>;
+    fn zend_observer_fcall_begin(execute_data: *mut zend_execute_data);
+    fn zend_init_func_execute_data(
+        execute_data: *mut zend_execute_data,
+        op_array: *mut zend_op_array,
+        return_value: *mut zval,
+    );
+    fn zend_handle_named_arg(
+        call_ptr: *mut *mut zend_execute_data,
+        arg_name: *mut zend_string,
+        arg_num_ptr: *mut uint32_t,
+        cache_slot: *mut *mut ::core::ffi::c_void,
+    ) -> *mut zval;
     fn snprintf(
         __s: *mut ::core::ffi::c_char,
         __maxlen: size_t,
@@ -67,7 +110,6 @@ extern "C" {
         ap: ::core::ffi::VaList,
     ) -> size_t;
     static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
-    static mut zend_on_timeout: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()>;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
@@ -83,28 +125,10 @@ extern "C" {
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
     fn destroy_op_array(op_array: *mut zend_op_array);
     fn zend_destroy_static_vars(op_array: *mut zend_op_array);
-    fn zend_cleanup_mutable_class_data(ce: *mut zend_class_entry);
-    fn zend_cleanup_internal_class_data(ce: *mut zend_class_entry);
-    fn zend_create_member_string(
-        class_name: *mut zend_string,
-        member_name: *mut zend_string,
-    ) -> *mut zend_string;
     fn destroy_zend_class(zv: *mut zval);
     fn zend_is_compiling() -> bool;
-    fn zend_get_class_fetch_type(name: *const zend_string) -> uint32_t;
-    fn zend_lazy_objects_init(store: *mut zend_lazy_objects_store);
-    fn zend_lazy_objects_destroy(store: *mut zend_lazy_objects_store);
-    fn zend_ast_evaluate_ex(
-        result: *mut zval,
-        ast: *mut zend_ast,
-        scope: *mut zend_class_entry,
-        short_circuited_ptr: *mut bool,
-        ctx: *mut zend_ast_evaluate_ctx,
-    ) -> zend_result;
     static mut zend_flf_functions: *mut *mut zend_function;
     fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
-    fn zend_get_callable_name_ex(callable: *mut zval, object: *mut zend_object)
-        -> *mut zend_string;
     fn zend_is_callable_ex(
         callable: *mut zval,
         object: *mut zend_object,
@@ -212,49 +236,15 @@ extern "C" {
     pub static mut executor_globals: zend_executor_globals;
     fn zend_stack_init(stack: *mut zend_stack, size: ::core::ffi::c_int);
     fn zend_stack_destroy(stack: *mut zend_stack);
-    fn zend_stack_clean(
-        stack: *mut zend_stack,
-        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-        free_elements: bool,
-    );
-    fn zend_init_func_execute_data(
-        execute_data: *mut zend_execute_data,
-        op_array: *mut zend_op_array,
-        return_value: *mut zval,
-    );
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn zend_deprecated_function(fbc: *const zend_function);
-    fn zend_param_must_be_ref(func: *const zend_function, arg_num: uint32_t);
-    fn zend_vm_stack_init();
     fn zend_vm_stack_destroy();
     fn zend_vm_stack_extend(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_vm_stack_copy_call_frame(
-        call: *mut zend_execute_data,
-        passed_args: uint32_t,
-        additional_args: uint32_t,
-    ) -> *mut zend_execute_data;
     fn zend_free_extra_named_params(extra_named_params: *mut zend_array);
-    fn zend_handle_named_arg(
-        call_ptr: *mut *mut zend_execute_data,
-        arg_name: *mut zend_string,
-        arg_num_ptr: *mut uint32_t,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zval;
     fn zend_handle_undef_args(call: *mut zend_execute_data) -> zend_result;
-    fn zend_objects_store_init(objects: *mut zend_objects_store, init_size: uint32_t);
-    fn zend_objects_store_call_destructors(objects: *mut zend_objects_store);
     fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
-    fn zend_objects_store_free_object_storage(
-        objects: *mut zend_objects_store,
-        fast_shutdown: bool,
-    );
-    fn zend_objects_store_destroy(objects: *mut zend_objects_store);
     fn zend_objects_store_del(object: *mut zend_object);
-    fn zend_fiber_init();
-    fn zend_fiber_shutdown();
     fn gc_possible_root(ref_0: *mut zend_refcounted);
-    fn zend_init_fpu();
-    fn zend_shutdown_fpu();
     fn zend_get_constant_ex(
         name: *mut zend_string,
         scope: *mut zend_class_entry,
@@ -292,9 +282,7 @@ extern "C" {
     fn zend_hash_index_add_empty_element(ht: *mut HashTable, h: zend_ulong) -> *mut zval;
     fn zend_hash_add_empty_element(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_graceful_reverse_destroy(ht: *mut HashTable);
-    fn zend_hash_reverse_apply(ht: *mut HashTable, apply_func: apply_func_t);
     fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn zend_hash_del_ind(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
@@ -303,7 +291,6 @@ extern "C" {
     fn zend_close_rsrc_list(ht: *mut HashTable);
     static mut zend_extensions: zend_llist;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-    fn zend_observer_fcall_begin(execute_data: *mut zend_execute_data);
     fn zend_observer_fcall_end_prechecked(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -311,16 +298,12 @@ extern "C" {
     fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_copy_ctor_func(zvalue: *mut zval);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_weakrefs_init();
-    fn zend_weakrefs_shutdown();
-    fn zend_exception_save();
     fn zend_exception_restore();
     fn zend_throw_exception_internal(exception: *mut zend_object);
     fn zend_exception_error(
         exception: *mut zend_object,
         severity: ::core::ffi::c_int,
     ) -> zend_result;
-    fn zend_exception_uncaught_error(prefix: *const ::core::ffi::c_char, ...) -> !;
     fn setitimer(
         __which: __itimer_which_t,
         __new: *const itimerval,
@@ -1187,7 +1170,6 @@ unsafe extern "C" fn clean_non_persistent_class_full(mut zv: *mut zval) -> ::cor
         (*ce).type_0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn init_executor() {
     zend_init_fpu();
     executor_globals.uninitialized_zval.u1.type_info = IS_NULL as uint32_t;
@@ -1341,7 +1323,6 @@ unsafe extern "C" fn zend_throw_or_error(
     }
     crate::zend_alloc::_efree(message as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn shutdown_destructors() {
     if compiler_globals.unclean_shutdown {
         executor_globals.symbol_table.pDestructor =
@@ -1842,7 +1823,6 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
     executor_globals.error_handling = EH_NORMAL;
     executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn shutdown_executor() {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2261,7 +2241,6 @@ pub unsafe extern "C" fn get_active_function_name() -> *const ::core::ffi::c_cha
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_active_function_ex(
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zend_function {
@@ -2321,7 +2300,6 @@ pub unsafe extern "C" fn get_active_function_arg_name(
     let mut func: *mut zend_function = zend_active_function();
     return get_function_arg_name(func, arg_num);
 }
-#[no_mangle]
 pub unsafe extern "C" fn get_function_arg_name(
     mut func: *const zend_function,
     mut arg_num: uint32_t,
@@ -2489,7 +2467,6 @@ pub unsafe extern "C" fn zend_is_executing() -> bool {
         crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zval_update_constant_with_ctx(
     mut p: *mut zval,
     mut scope: *mut zend_class_entry,
@@ -4432,7 +4409,6 @@ pub unsafe extern "C" fn zend_fetch_class(
     }
     return ce;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_fetch_class_with_scope(
     mut class_name: *mut zend_string,
     mut fetch_type: uint32_t,

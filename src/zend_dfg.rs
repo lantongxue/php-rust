@@ -639,7 +639,6 @@ pub unsafe extern "C" fn zend_dfg_add_use_def_op(
 ) {
     _zend_dfg_add_use_def_op(op_array, opline, build_flags, use_0, def);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_build_dfg(
     mut op_array: *const zend_op_array,
     mut cfg: *const zend_cfg,

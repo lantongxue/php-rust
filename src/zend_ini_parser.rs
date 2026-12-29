@@ -1,6 +1,13 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_get_configuration_directive;
+use crate::zend_ini_scanner::shutdown_ini_scanner;
+use crate::zend_ini_scanner::zend_ini_scanner_get_lineno;
+use crate::zend_ini_scanner::zend_ini_scanner_get_filename;
+use crate::zend_ini_scanner::zend_ini_open_file_for_scanning;
+use crate::zend_ini_scanner::zend_ini_prepare_string_for_scanning;
+use crate::zend_ini_scanner::ini_lex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -29,6 +36,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
+    static mut zend_getenv: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>;
+    static mut ini_scanner_globals: zend_ini_scanner_globals;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -63,9 +72,7 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    static mut zend_getenv: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_get_configuration_directive(name: *mut zend_string) -> *mut zval;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _safe_erealloc(
@@ -136,21 +143,8 @@ extern "C" {
     fn _convert_to_string(op: *mut zval);
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut ini_scanner_globals: zend_ini_scanner_globals;
     fn zval_update_constant_ex(pp: *mut zval, scope: *mut zend_class_entry) -> zend_result;
     fn zend_get_constant(name: *mut zend_string) -> *mut zval;
-    fn zend_ini_scanner_get_lineno() -> ::core::ffi::c_int;
-    fn zend_ini_scanner_get_filename() -> *const ::core::ffi::c_char;
-    fn zend_ini_open_file_for_scanning(
-        fh: *mut zend_file_handle,
-        scanner_mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_ini_prepare_string_for_scanning(
-        str: *const ::core::ffi::c_char,
-        scanner_mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn ini_lex(ini_lval: *mut zval) -> ::core::ffi::c_int;
-    fn shutdown_ini_scanner();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

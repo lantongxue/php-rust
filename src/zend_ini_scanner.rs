@@ -367,8 +367,8 @@ use php_zend_helpers::zend_string_init;
 use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release;
-
 #[no_mangle]
+
 pub static mut ini_scanner_globals: zend_ini_scanner_globals = _zend_ini_scanner_globals {
     yy_in: ::core::ptr::null::<zend_file_handle>() as *mut zend_file_handle,
     yy_out: ::core::ptr::null::<zend_file_handle>() as *mut zend_file_handle,
@@ -468,18 +468,15 @@ unsafe fn init_ini_scanner(
     ini_scanner_globals.yy_state = yycINITIAL as ::core::ffi::c_int;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn shutdown_ini_scanner() {
     zend_stack_destroy(&raw mut ini_scanner_globals.state_stack);
     if crate::zend_type_core::ptr_is_present(ini_scanner_globals.filename.is_null()) {
         zend_string_release(ini_scanner_globals.filename as *mut zend_string);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ini_scanner_get_lineno() -> ::core::ffi::c_int {
     return ini_scanner_globals.lineno;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ini_scanner_get_filename() -> *const ::core::ffi::c_char {
     return if crate::zend_type_core::ptr_is_present(ini_scanner_globals.filename.is_null()) {
         &raw mut (*ini_scanner_globals.filename).val as *mut ::core::ffi::c_char
@@ -488,7 +485,6 @@ pub unsafe extern "C" fn zend_ini_scanner_get_filename() -> *const ::core::ffi::
         b"Unknown\0" as *const u8 as *const ::core::ffi::c_char
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ini_open_file_for_scanning(
     mut fh: *mut zend_file_handle,
     mut scanner_mode: ::core::ffi::c_int,
@@ -507,7 +503,6 @@ pub unsafe extern "C" fn zend_ini_open_file_for_scanning(
     yy_scan_buffer(buf, size as ::core::ffi::c_uint);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ini_prepare_string_for_scanning(
     mut str: *const ::core::ffi::c_char,
     mut scanner_mode: ::core::ffi::c_int,
@@ -604,7 +599,6 @@ unsafe fn zend_ini_escape_string(
     }
     *t = 0 as ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;

@@ -353,7 +353,6 @@ static iterator_object_handlers: php_zend_helpers::SyncStatic<zend_object_handle
         get_properties_for: None,
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_iterator_wrapper() {
     memset(
         &raw mut zend_iterator_class_entry as *mut ::core::ffi::c_void,
@@ -403,7 +402,6 @@ pub unsafe extern "C" fn zend_iterator_dtor(mut iter: *mut zend_object_iterator)
     }
     zend_objects_store_del(&raw mut (*iter).std);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_iterator_unwrap(
     mut array_ptr: *mut zval,
 ) -> *mut zend_object_iterator {

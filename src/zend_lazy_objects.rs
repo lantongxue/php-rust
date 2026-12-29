@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_hash::zend_hash_reverse_apply;
+use crate::zend_objects::zend_object_dtor_dynamic_properties;
+use crate::zend_objects::zend_object_dtor_property;
+use crate::zend_objects::zend_objects_clone_obj;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -115,7 +119,6 @@ extern "C" {
         pData: *mut zval,
     ) -> *mut zval;
     fn zend_hash_index_add_new(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
-    fn zend_hash_reverse_apply(ht: *mut HashTable, apply_func: apply_func_t);
     fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
@@ -144,9 +147,6 @@ extern "C" {
     ) -> *mut zend_property_info;
     fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     fn zend_objects_destroy_object(object: *mut zend_object);
-    fn zend_objects_clone_obj(object: *mut zend_object) -> *mut zend_object;
-    fn zend_object_dtor_dynamic_properties(object: *mut zend_object);
-    fn zend_object_dtor_property(object: *mut zend_object, p: *mut zval);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -500,7 +500,6 @@ unsafe extern "C" fn zend_lazy_object_info_dtor_func(mut pElement: *mut zval) {
     }
     _efree(info as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_lazy_objects_init(mut store: *mut zend_lazy_objects_store) {
     _zend_hash_init(
         &raw mut (*store).infos,
@@ -509,7 +508,6 @@ pub unsafe extern "C" fn zend_lazy_objects_init(mut store: *mut zend_lazy_object
         false,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_lazy_objects_destroy(mut store: *mut zend_lazy_objects_store) {
     zend_hash_destroy(&raw mut (*store).infos);
 }
@@ -562,13 +560,11 @@ pub unsafe extern "C" fn zend_lazy_object_get_instance(
     }
     return obj;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_lazy_object_get_flags(
     mut obj: *const zend_object,
 ) -> zend_lazy_object_flags_t {
     return (*zend_lazy_object_get_info(obj)).flags;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_lazy_object_del_info(mut obj: *const zend_object) {
     let mut res: zend_result = zend_hash_index_del(
         &raw mut executor_globals.lazy_objects_store.infos,
@@ -1453,7 +1449,6 @@ pub unsafe extern "C" fn zend_lazy_object_get_properties(
     object = tmp;
     return zend_std_get_properties_ex(object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_lazy_object_clone(mut old_obj: *mut zend_object) -> *mut zend_object {
     if (!zend_lazy_object_initialized(&*(old_obj)) && zend_lazy_object_init(old_obj).is_null())
     {
@@ -1567,7 +1562,6 @@ pub unsafe extern "C" fn zend_lazy_object_clone(mut old_obj: *mut zend_object) -
     zend_lazy_object_set_info(new_proxy, new_info);
     return new_proxy;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_lazy_object_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
@@ -1605,7 +1599,6 @@ pub unsafe extern "C" fn zend_lazy_object_debug_info(
     *is_temp = 0 as ::core::ffi::c_int;
     return zend_get_properties_no_lazy_init(object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_lazy_object_get_gc(
     mut zobj: *mut zend_object,
     mut table: *mut *mut zval,

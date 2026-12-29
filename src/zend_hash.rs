@@ -1,3 +1,6 @@
+use crate::zend_alloc::zend_mm_delayed_error_or_panic;
+use crate::zend_alloc::_erealloc2;
+use crate::zend_alloc::_ferealloc2;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -39,11 +42,6 @@ extern "C" {
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _erealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _erealloc2(
-        ptr: *mut ::core::ffi::c_void,
-        size: size_t,
-        copy_size: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc_768() -> *mut ::core::ffi::c_void;
     fn _emalloc_1792() -> *mut ::core::ffi::c_void;
     fn _emalloc_8() -> *mut ::core::ffi::c_void;
@@ -111,12 +109,6 @@ extern "C" {
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _ferealloc2(
-        ptr: *mut ::core::ffi::c_void,
-        size: size_t,
-        copy_size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_mm_delayed_error_or_panic(delay: bool, format: *const ::core::ffi::c_char, ...);
     fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
     fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
@@ -3970,7 +3962,6 @@ pub unsafe extern "C" fn zend_hash_packed_fgrow(
 pub unsafe extern "C" fn zend_hash_packed_grow(mut ht: *mut HashTable) {
     zend_hash_packed_fgrow(ht, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_real_init(mut ht: *mut HashTable, mut packed: bool) {
     zend_hash_real_init_ex(ht, packed);
 }
@@ -7728,7 +7719,6 @@ pub unsafe extern "C" fn zend_hash_del(
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_del_ind(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
@@ -8367,7 +8357,6 @@ pub unsafe extern "C" fn zend_hash_clean(mut ht: *mut HashTable) {
     (*ht).nNextFreeElement = ZEND_LONG_MIN as zend_long;
     (*ht).nInternalPointer = 0 as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_symtable_clean(mut ht: *mut HashTable) {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut end: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
@@ -8701,7 +8690,6 @@ pub unsafe extern "C" fn zend_hash_apply_with_arguments(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_reverse_apply(
     mut ht: *mut HashTable,
     mut apply_func: apply_func_t,

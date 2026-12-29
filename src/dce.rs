@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_ssa::zend_ssa_remove_instr;
+use crate::zend_ssa::zend_ssa_remove_phi;
+use crate::zend_ssa::zend_ssa_remove_uses_of_var;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -63,9 +66,6 @@ extern "C" {
     fn _emalloc_224() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_ssa_remove_instr(ssa: *mut zend_ssa, opline: *mut zend_op, ssa_op: *mut zend_ssa_op);
-    fn zend_ssa_remove_phi(ssa: *mut zend_ssa, phi: *mut zend_ssa_phi);
-    fn zend_ssa_remove_uses_of_var(ssa: *mut zend_ssa, var_num: ::core::ffi::c_int);
     fn zend_ssa_rename_var_uses(
         ssa: *mut zend_ssa,
         old_var: ::core::ffi::c_int,
@@ -1176,7 +1176,6 @@ fn may_throw_dce_exception(opline: &zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_ADD_ARRAY_ELEMENT
         && (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dce_optimize_op_array(
     mut op_array: *mut zend_op_array,
     mut optimizer_ctx: *mut zend_optimizer_ctx,
