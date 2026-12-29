@@ -86,7 +86,7 @@ extern "C" {
         ...
     ) -> *mut zend_string;
     static mut zend_write: zend_write_func_t;
-    static mut zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result>;
+    static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
@@ -370,7 +370,7 @@ extern "C" {
     fn ffi_prep_closure_loc(
         _: *mut ffi_closure,
         _: *mut ffi_cif,
-        fun: php_zend_layout::OptExternFn4<*mut ffi_cif, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
+        fun: php_zend_layout::OptRustFn4<*mut ffi_cif, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
         user_data: *mut ::core::ffi::c_void,
         codeloc: *mut ::core::ffi::c_void,
     ) -> ffi_status;
@@ -391,7 +391,7 @@ extern "C" {
     ) -> ffi_status;
     fn ffi_call(
         cif: *mut ffi_cif,
-        fn_0: php_zend_layout::OptExternFn0<()>,
+        fn_0: php_zend_layout::OptRustFn0<()>,
         rvalue: *mut ::core::ffi::c_void,
         avalue: *mut *mut ::core::ffi::c_void,
     );
@@ -403,7 +403,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
+        _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
@@ -1028,7 +1028,7 @@ pub const FFI_BAD_TYPEDEF: ffi_status = 1;
 pub struct ffi_closure {
     pub c2rust_unnamed: C2RustUnnamed_23,
     pub cif: *mut ffi_cif,
-    pub fun: php_zend_layout::OptExternFn4<*mut ffi_cif, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
+    pub fun: php_zend_layout::OptRustFn4<*mut ffi_cif, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
     pub user_data: *mut ::core::ffi::c_void,
 }
 pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V9;
@@ -3080,7 +3080,7 @@ unsafe fn zend_ffi_callback_hash_dtor(mut zv: *mut zval) {
     }
     _efree(callback_data as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn zend_ffi_callback_trampoline(
+unsafe fn zend_ffi_callback_trampoline(
     mut cif: *mut ffi_cif,
     mut ret: *mut ::core::ffi::c_void,
     mut args: *mut *mut ::core::ffi::c_void,
@@ -9266,7 +9266,7 @@ unsafe fn zif_ffi_trampoline(
                 &raw mut cif,
                 ::core::mem::transmute::<
                     *mut ::core::ffi::c_void,
-                    php_zend_layout::OptExternFn0<()>,
+                    php_zend_layout::OptRustFn0<()>,
                 >(addr),
                 ret,
                 arg_values,
@@ -15959,8 +15959,8 @@ unsafe fn zend_ffi_preload(
     }
     return SUCCESS;
 }
-static mut prev_zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result> = None;
-pub unsafe extern "C" fn ffi_fixup_temporaries() -> zend_result {
+static mut prev_zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
+pub unsafe fn ffi_fixup_temporaries() -> zend_result {
     if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
         zend_ffi_new_fn.T = zend_ffi_new_fn.T.wrapping_add(1);
         zend_ffi_cast_fn.T = zend_ffi_cast_fn.T.wrapping_add(1);

@@ -1384,7 +1384,7 @@ static mut php_cgi_globals: php_cgi_globals_struct = _php_cgi_globals_struct {
     error_header: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     fpm_config: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 };
-unsafe extern "C" fn module_name_cmp(
+unsafe fn module_name_cmp(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1467,7 +1467,7 @@ unsafe fn print_modules() {
 unsafe fn print_extension_info(mut ext: *mut zend_extension) {
     php_printf(b"%s\n\0" as *const u8 as *const ::core::ffi::c_char, (*ext).name);
 }
-unsafe extern "C" fn extension_name_cmp(
+unsafe fn extension_name_cmp(
     mut f: *mut *const zend_llist_element,
     mut s: *mut *const zend_llist_element,
 ) -> ::core::ffi::c_int {
@@ -1493,7 +1493,7 @@ unsafe fn print_extensions() {
     zend_llist_sort(
         &raw mut sorted_exts,
         Some(
-            extension_name_cmp
+            php_zend_helpers::transmute_const(extension_name_cmp as *const ())
                ,
         ),
     );

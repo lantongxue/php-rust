@@ -386,7 +386,7 @@ use crate::ext_lexbor_html_tokenizer_state_rawtext::lxb_html_tokenizer_temp_real
 use crate::ext_lexbor_html_tokenizer_state_rawtext::lxb_html_tokenizer_temp_append_data as lxb_html_tokenizer_temp_append_data;
 use crate::ext_lexbor_html_tokenizer_state_rawtext::lxb_html_tokenizer_temp_append as lxb_html_tokenizer_temp_append;
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tokenizer_state_script_data_before(
+pub unsafe fn lxb_html_tokenizer_state_script_data_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,

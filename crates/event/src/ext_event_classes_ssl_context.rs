@@ -379,7 +379,7 @@ pub const X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT: ::core::ffi::c_int = 18
     as ::core::ffi::c_int;
 pub const X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN: ::core::ffi::c_int = 19
     as ::core::ffi::c_int;
-unsafe extern "C" fn verify_callback(
+unsafe fn verify_callback(
     mut ok: ::core::ffi::c_int,
     mut ctx: *mut X509_STORE_CTX,
 ) -> ::core::ffi::c_int {

@@ -601,7 +601,7 @@ extern "C" fn lxb_html_parser_state(
     return (*parser).state as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_document_interface_create_handler(
+unsafe fn lxb_html_document_interface_create_handler(
     mut document: *mut lxb_dom_document_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
@@ -636,11 +636,11 @@ pub unsafe extern "C" fn lxb_html_document_interface_create(
                ,
         ),
         Some(
-            lxb_html_interface_clone
+            php_zend_helpers::transmute_const(lxb_html_interface_clone as *const ())
                ,
         ),
         Some(
-            lxb_html_interface_destroy
+            php_zend_helpers::transmute_const(lxb_html_interface_destroy as *const ())
                ,
         ),
         LXB_DOM_DOCUMENT_DTYPE_HTML,
@@ -954,7 +954,7 @@ pub unsafe fn lxb_html_document_title_raw(
     }
     return lxb_html_title_element_text(title, len);
 }
-unsafe extern "C" fn lxb_html_document_title_walker(
+unsafe fn lxb_html_document_title_walker(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {

@@ -1657,7 +1657,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
     }
     return yyresult;
 }
-unsafe extern "C" fn php_json_parser_array_create(
+unsafe fn php_json_parser_array_create(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1666,7 +1666,7 @@ unsafe extern "C" fn php_json_parser_array_create(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_json_parser_array_append(
+unsafe fn php_json_parser_array_append(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
     mut zvalue: *mut zval,
@@ -1680,7 +1680,7 @@ unsafe extern "C" fn php_json_parser_array_append(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_json_parser_object_create(
+unsafe fn php_json_parser_object_create(
     mut parser: *mut php_json_parser,
     mut object: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1743,28 +1743,28 @@ unsafe extern "C" fn php_json_parser_object_update(
     zend_string_release_ex(key as *mut zend_string, false);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_json_parser_array_create_validate(
+unsafe fn php_json_parser_array_create_validate(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
 ) -> ::core::ffi::c_int {
     (*array).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-extern "C" fn php_json_parser_array_append_validate(
+fn php_json_parser_array_append_validate(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
     mut zvalue: *mut zval,
 ) -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_json_parser_object_create_validate(
+unsafe fn php_json_parser_object_create_validate(
     mut parser: *mut php_json_parser,
     mut object: *mut zval,
 ) -> ::core::ffi::c_int {
     (*object).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-extern "C" fn php_json_parser_object_update_validate(
+fn php_json_parser_object_update_validate(
     mut parser: *mut php_json_parser,
     mut object: *mut zval,
     mut key: *mut zend_string,
@@ -1832,7 +1832,7 @@ static default_parser_methods: php_zend_helpers::SyncStatic<php_json_parser_meth
                ,
         ),
         object_update: Some(
-            php_json_parser_object_update
+            php_zend_helpers::transmute_const(php_json_parser_object_update as *const ())
                ,
         ),
         object_start: None,

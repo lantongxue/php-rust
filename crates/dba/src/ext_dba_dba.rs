@@ -1757,7 +1757,7 @@ unsafe fn dba_info_shares_stream(mut info: *const dba_info) -> bool {
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn remove_pconnection_from_list(
+unsafe fn remove_pconnection_from_list(
     mut zv: *mut zval,
     mut p: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -1767,7 +1767,7 @@ unsafe extern "C" fn remove_pconnection_from_list(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn close_pconnection(mut rsrc: *mut zend_resource) {
+unsafe fn close_pconnection(mut rsrc: *mut zend_resource) {
     let mut info: *mut dba_info = (*rsrc).ptr as *mut dba_info;
     dba_close_info(info);
     (*rsrc).ptr = NULL_0;

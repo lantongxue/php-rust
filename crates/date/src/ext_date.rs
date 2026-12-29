@@ -1992,7 +1992,7 @@ unsafe fn php_date_parse_tzfile(
     }
     return tzi;
 }
-unsafe extern "C" fn php_date_parse_tzfile_wrapper(
+unsafe fn php_date_parse_tzfile_wrapper(
     mut formal_tzname: *const ::core::ffi::c_char,
     mut tzdb: *const timelib_tzdb,
     mut dummy_error_code: *mut ::core::ffi::c_int,

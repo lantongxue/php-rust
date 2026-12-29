@@ -39,22 +39,22 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 static mut lexbor_memory_malloc: lexbor_memory_malloc_f = {
-    Some(malloc)
+    Some(php_zend_helpers::transmute_const(malloc as *const ()))
 };
 static mut lexbor_memory_realloc: lexbor_memory_realloc_f = {
     Some(
-        realloc
+        php_zend_helpers::transmute_const(realloc as *const ())
            ,
     )
 };
 static mut lexbor_memory_calloc: lexbor_memory_calloc_f = {
-    Some(calloc)
+    Some(php_zend_helpers::transmute_const(calloc as *const ()))
 };
 static mut lexbor_memory_free: lexbor_memory_free_f = {
-    Some(free)
+    Some(php_zend_helpers::transmute_const(free as *const ()))
 };
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+pub unsafe fn lexbor_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     return lexbor_memory_malloc.expect("non-null function pointer")(size);
 }
 #[no_mangle]
@@ -78,7 +78,7 @@ pub unsafe extern "C" fn lexbor_free(
     lexbor_memory_free.expect("non-null function pointer")(dst);
     return NULL;
 }
-pub unsafe extern "C" fn lexbor_memory_setup(
+pub unsafe fn lexbor_memory_setup(
     mut new_malloc: lexbor_memory_malloc_f,
     mut new_realloc: lexbor_memory_realloc_f,
     mut new_calloc: lexbor_memory_calloc_f,

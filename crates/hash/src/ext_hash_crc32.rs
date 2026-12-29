@@ -340,11 +340,11 @@ pub static php_hash_crc32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_CRC32_SPEC.as_ptr(),
@@ -390,11 +390,11 @@ pub static php_hash_crc32b_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_CRC32_SPEC.as_ptr(),
@@ -440,11 +440,11 @@ pub static php_hash_crc32c_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_CRC32_SPEC.as_ptr(),

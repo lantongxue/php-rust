@@ -1178,7 +1178,7 @@ pub const LC_NUMERIC: ::core::ffi::c_int = __LC_NUMERIC;
 pub const IMAGICK_LC_NUMERIC_LOCALE: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"C\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::php_imagickpixel_fetch_object;
 
-pub unsafe extern "C" fn php_imagick_progress_monitor(
+pub unsafe fn php_imagick_progress_monitor(
     mut text: *const ::core::ffi::c_char,
     offset: MagickOffsetType,
     span: MagickSizeType,
@@ -1223,7 +1223,7 @@ pub unsafe fn php_imagick_cleanup_progress_callback(
         zval_ptr_dtor(&raw mut (*progress_callback).user_callback);
     }
 }
-pub unsafe extern "C" fn php_imagick_progress_monitor_callable(
+pub unsafe fn php_imagick_progress_monitor_callable(
     mut text: *const ::core::ffi::c_char,
     offset: MagickOffsetType,
     span: MagickSizeType,

@@ -2002,7 +2002,7 @@ unsafe fn log_cb(
         msg,
     );
 }
-unsafe extern "C" fn read_property_default(
+unsafe fn read_property_default(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -2014,7 +2014,7 @@ unsafe extern "C" fn read_property_default(
     );
     return retval;
 }
-unsafe extern "C" fn write_property_default(
+unsafe fn write_property_default(
     mut obj: *mut ::core::ffi::c_void,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -2414,7 +2414,7 @@ unsafe extern "C" fn get_properties(
     }
     return props;
 }
-unsafe fn get_gc(
+unsafe extern "C" fn get_gc(
     mut object: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_count: *mut ::core::ffi::c_int,
@@ -5360,7 +5360,7 @@ unsafe fn php_event_add_property(
            
     } else {
         Some(
-            read_property_default
+            php_zend_helpers::transmute_const(read_property_default as *const ())
                ,
         )
     });
@@ -5369,7 +5369,7 @@ unsafe fn php_event_add_property(
            
     } else {
         Some(
-            write_property_default
+            php_zend_helpers::transmute_const(write_property_default as *const ())
                ,
         )
     });

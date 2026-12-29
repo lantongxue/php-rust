@@ -3227,7 +3227,7 @@ pub unsafe extern "C" fn lexbor_str_data_ncasecmp(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn lexbor_str_data_nlocmp_right(
+pub unsafe fn lexbor_str_data_nlocmp_right(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,
     mut size: size_t,
@@ -3244,7 +3244,7 @@ pub unsafe extern "C" fn lexbor_str_data_nlocmp_right(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn lexbor_str_data_nupcmp_right(
+pub unsafe fn lexbor_str_data_nupcmp_right(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,
     mut size: size_t,
@@ -3316,7 +3316,7 @@ pub unsafe fn lexbor_str_data_ncmp_contain(
     return false_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_ncmp(
+pub unsafe fn lexbor_str_data_ncmp(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,
     mut size: size_t,

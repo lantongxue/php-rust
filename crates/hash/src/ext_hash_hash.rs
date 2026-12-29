@@ -1341,7 +1341,7 @@ pub unsafe extern "C" fn php_hash_unserialize_spec(
     return HASH_SPEC_SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_hash_serialize(
+pub unsafe fn php_hash_serialize(
     mut hash: *const php_hashcontext_object,
     mut magic: *mut zend_long,
     mut zv: *mut zval,
@@ -1353,7 +1353,7 @@ pub unsafe extern "C" fn php_hash_serialize(
     return php_hash_serialize_spec(hash, zv, (*(*hash).ops).serialize_spec);
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_hash_unserialize(
+pub unsafe fn php_hash_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,

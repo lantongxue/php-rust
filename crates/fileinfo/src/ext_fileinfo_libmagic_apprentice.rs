@@ -4186,7 +4186,7 @@ unsafe fn parse(
     (*m).mimetype[0 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn parse_strength(
+unsafe fn parse_strength(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut line: *const ::core::ffi::c_char,
@@ -4431,7 +4431,7 @@ unsafe fn parse_extra(
     );
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn parse_apple(
+unsafe fn parse_apple(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut line: *const ::core::ffi::c_char,
@@ -4449,7 +4449,7 @@ unsafe extern "C" fn parse_apple(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn parse_ext(
+unsafe fn parse_ext(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut line: *const ::core::ffi::c_char,
@@ -4467,7 +4467,7 @@ unsafe extern "C" fn parse_ext(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn parse_mime(
+unsafe fn parse_mime(
     mut ms: *mut magic_set,
     mut me: *mut magic_entry,
     mut line: *const ::core::ffi::c_char,

@@ -288,11 +288,11 @@ pub static php_hash_murmur3a_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_MURMUR3A_SPEC.as_ptr(),
@@ -410,11 +410,11 @@ pub static php_hash_murmur3c_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_MURMUR3C_SPEC.as_ptr(),
@@ -605,11 +605,11 @@ pub static php_hash_murmur3f_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_MURMUR3F_SPEC.as_ptr(),

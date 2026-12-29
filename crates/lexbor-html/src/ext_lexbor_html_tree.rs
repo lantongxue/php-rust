@@ -760,12 +760,12 @@ extern "C" fn lxb_html_tokenizer_callback_token_done_set(
     mut call_func: lxb_html_tokenizer_token_f,
     ctx: &mut ::core::ffi::c_void,
 ) {
-    (*tkz).callback_token_done = call_func;
+    (*tkz).callback_token_done = php_zend_helpers::transmute_const(call_func);
     (*tkz).callback_token_ctx = (ctx as *mut ::core::ffi::c_void);
 }
 #[inline]
 fn lxb_html_tokenizer_state_set(tkz: &mut lxb_html_tokenizer_t, mut state: lxb_html_tokenizer_state_f) {
-    tkz.state = state;
+    tkz.state = php_zend_helpers::transmute_const(state);
 }
 #[inline]
 fn lxb_html_tokenizer_tmp_tag_id_set(tkz: &mut lxb_html_tokenizer_t, mut tag_id: lxb_tag_id_t) {
@@ -781,7 +781,7 @@ unsafe extern "C" fn lxb_html_tree_create_node(
         as *mut lxb_dom_node_t;
 }
 #[inline]
-extern "C" fn lxb_html_tree_node_is(
+fn lxb_html_tree_node_is(
     node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
@@ -801,7 +801,7 @@ unsafe extern "C" fn lxb_html_tree_current_node(
         as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_adjusted_current_node(
+unsafe fn lxb_html_tree_adjusted_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) && (*(*tree).open_elements).length == 1 as size_t {
@@ -810,7 +810,7 @@ unsafe extern "C" fn lxb_html_tree_adjusted_current_node(
     return lxb_html_tree_current_node(tree);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insert_html_element(
+unsafe fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
@@ -1251,7 +1251,7 @@ unsafe extern "C" fn lxb_html_tree_open_elements_push(
     return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_pop(
+unsafe fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
@@ -1364,7 +1364,7 @@ pub unsafe extern "C" fn lxb_html_tree_init(
     (*tree).foster_parenting = false_0 != 0;
     (*tree).frameset_ok = true_0 != 0;
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_initial
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_initial as *const ())
            ,
     );
     (*tree).before_append_attr = None;
@@ -1411,7 +1411,7 @@ pub unsafe extern "C" fn lxb_html_tree_clean(mut tree: *mut lxb_html_tree_t) {
     (*tree).foster_parenting = false_0 != 0;
     (*tree).frameset_ok = true_0 != 0;
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_initial
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_initial as *const ())
            ,
     );
     (*tree).before_append_attr = None;
@@ -1441,7 +1441,7 @@ pub unsafe extern "C" fn lxb_html_tree_destroy(
     (*tree).tkz_ref = lxb_html_tokenizer_unref((*tree).tkz_ref);
     return lexbor_free(tree as *mut ::core::ffi::c_void) as *mut lxb_html_tree_t;
 }
-unsafe extern "C" fn lxb_html_tree_token_callback(
+unsafe fn lxb_html_tree_token_callback(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut token: *mut lxb_html_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1462,7 +1462,7 @@ pub unsafe extern "C" fn lxb_html_tree_stop_parsing(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_process_abort(
+pub unsafe fn lxb_html_tree_process_abort(
     mut tree: *mut lxb_html_tree_t,
 ) -> bool {
     if (*tree).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -1473,7 +1473,7 @@ pub unsafe extern "C" fn lxb_html_tree_process_abort(
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_parse_error(
+pub unsafe fn lxb_html_tree_parse_error(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
     mut id: lxb_html_tree_error_id_t,
@@ -1611,7 +1611,7 @@ pub unsafe extern "C" fn lxb_html_tree_appropriate_place_inserting_node(
     return adjusted_location;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insert_foreign_element(
+pub unsafe fn lxb_html_tree_insert_foreign_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
     mut ns: lxb_ns_id_t,
@@ -2133,13 +2133,13 @@ pub unsafe extern "C" fn lxb_html_tree_generic_rawtext_parsing(
     lxb_html_tokenizer_state_set(
         &mut *((*tree).tkz_ref),
         Some(
-            lxb_html_tokenizer_state_rawtext_before
+            php_zend_helpers::transmute_const(lxb_html_tokenizer_state_rawtext_before as *const ())
                ,
         ),
     );
     (*tree).original_mode = (*tree).mode;
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_text
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_text as *const ())
            ,
     );
     return element;
@@ -2160,13 +2160,13 @@ pub unsafe extern "C" fn lxb_html_tree_generic_rcdata_parsing(
     lxb_html_tokenizer_state_set(
         &mut *((*tree).tkz_ref),
         Some(
-            lxb_html_tokenizer_state_rcdata_before
+            php_zend_helpers::transmute_const(lxb_html_tokenizer_state_rcdata_before as *const ())
                ,
         ),
     );
     (*tree).original_mode = (*tree).mode;
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_text
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_text as *const ())
            ,
     );
     return element;
@@ -2232,7 +2232,7 @@ pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
         if (*node).ns != LXB_NS_HTML as ::core::ffi::c_int as uintptr_t {
             if last {
                 (*tree).mode = Some(
-                    lxb_html_tree_insertion_mode_in_body
+                    php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_body as *const ())
                        ,
                 );
                 return;
@@ -2242,7 +2242,7 @@ pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
                 180 | 185 => {
                     if last as ::core::ffi::c_int == false_0 {
                         (*tree).mode = Some(
-                            lxb_html_tree_insertion_mode_in_cell
+                            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_cell as *const ())
                                ,
                         );
                         return;
@@ -2250,35 +2250,35 @@ pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
                 }
                 189 => {
                     (*tree).mode = Some(
-                        lxb_html_tree_insertion_mode_in_row
+                        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_row as *const ())
                            ,
                     );
                     return;
                 }
                 179 | 184 | 186 => {
                     (*tree).mode = Some(
-                        lxb_html_tree_insertion_mode_in_table_body
+                        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table_body as *const ())
                            ,
                     );
                     return;
                 }
                 35 => {
                     (*tree).mode = Some(
-                        lxb_html_tree_insertion_mode_in_caption
+                        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_caption as *const ())
                            ,
                     );
                     return;
                 }
                 41 => {
                     (*tree).mode = Some(
-                        lxb_html_tree_insertion_mode_in_column_group
+                        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_column_group as *const ())
                            ,
                     );
                     return;
                 }
                 178 => {
                     (*tree).mode = Some(
-                        lxb_html_tree_insertion_mode_in_table
+                        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table as *const ())
                            ,
                     );
                     return;
@@ -2290,7 +2290,7 @@ pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
                 97 => {
                     if last as ::core::ffi::c_int == false_0 {
                         (*tree).mode = Some(
-                            lxb_html_tree_insertion_mode_in_head
+                            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_head as *const ())
                                ,
                         );
                         return;
@@ -2298,14 +2298,14 @@ pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
                 }
                 31 => {
                     (*tree).mode = Some(
-                        lxb_html_tree_insertion_mode_in_body
+                        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_body as *const ())
                            ,
                     );
                     return;
                 }
                 89 => {
                     (*tree).mode = Some(
-                        lxb_html_tree_insertion_mode_in_frameset
+                        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_frameset as *const ())
                            ,
                     );
                     return;
@@ -2313,13 +2313,13 @@ pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
                 101 => {
                     if (*(*tree).document).head.is_null() {
                         (*tree).mode = Some(
-                            lxb_html_tree_insertion_mode_before_head
+                            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_before_head as *const ())
                                ,
                         );
                         return;
                     }
                     (*tree).mode = Some(
-                        lxb_html_tree_insertion_mode_after_head
+                        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_after_head as *const ())
                            ,
                     );
                     return;
@@ -2328,7 +2328,7 @@ pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
             }
             if last {
                 (*tree).mode = Some(
-                    lxb_html_tree_insertion_mode_in_body
+                    php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_body as *const ())
                        ,
                 );
                 return;
@@ -2848,7 +2848,7 @@ pub unsafe extern "C" fn lxb_html_tree_html_integration_point(
     return false_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_adjust_attributes_mathml(
+pub unsafe fn lxb_html_tree_adjust_attributes_mathml(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -2861,7 +2861,7 @@ pub unsafe extern "C" fn lxb_html_tree_adjust_attributes_mathml(
     return lxb_html_tree_adjust_foreign_attributes(tree, attr, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_adjust_attributes_svg(
+pub unsafe fn lxb_html_tree_adjust_attributes_svg(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,
     mut ctx: *mut ::core::ffi::c_void,

@@ -212,7 +212,7 @@ pub static mut fpm_signal_names: [*const ::core::ffi::c_char; 66] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-unsafe extern "C" fn sig_soft_quit(mut signo: ::core::ffi::c_int) {
+unsafe fn sig_soft_quit(mut signo: ::core::ffi::c_int) {
     let mut saved_errno: ::core::ffi::c_int = *__errno_location();
     close(fpm_globals.listening_socket);
     if 0 as ::core::ffi::c_int
@@ -228,7 +228,7 @@ unsafe extern "C" fn sig_soft_quit(mut signo: ::core::ffi::c_int) {
     fpm_php_soft_quit();
     *__errno_location() = saved_errno;
 }
-unsafe extern "C" fn sig_handler(mut signo: ::core::ffi::c_int) {
+unsafe fn sig_handler(mut signo: ::core::ffi::c_int) {
     static sig_chars: [::core::ffi::c_char; 66] = [
         0,
         0,
@@ -376,7 +376,7 @@ pub unsafe extern "C" fn fpm_signals_init_main() -> ::core::ffi::c_int {
         ::core::mem::size_of::<sigaction>() as size_t,
     );
     act.__sigaction_handler.sa_handler = Some(
-        sig_handler,
+        php_zend_helpers::transmute_const(sig_handler as *const ()),
     );
     sigfillset(&raw mut act.sa_mask);
     if 0 as ::core::ffi::c_int
@@ -441,7 +441,7 @@ pub unsafe extern "C" fn fpm_signals_init_child() -> ::core::ffi::c_int {
         ::core::mem::size_of::<sigaction>() as size_t,
     );
     act.__sigaction_handler.sa_handler = Some(
-        sig_soft_quit,
+        php_zend_helpers::transmute_const(sig_soft_quit as *const ()),
     );
     act.sa_flags |= SA_RESTART;
     act_dfl.__sigaction_handler.sa_handler = SIG_DFL;

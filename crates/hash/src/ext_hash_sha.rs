@@ -499,11 +499,11 @@ pub static php_hash_sha1_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_z
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_SHA1_SPEC.as_ptr(),
@@ -547,11 +547,11 @@ pub static php_hash_sha256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_SHA256_SPEC.as_ptr(),
@@ -595,11 +595,11 @@ pub static php_hash_sha224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_SHA224_SPEC.as_ptr(),
@@ -1106,11 +1106,11 @@ pub static php_hash_sha384_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_SHA384_SPEC.as_ptr(),
@@ -1332,11 +1332,11 @@ pub static php_hash_sha512_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_SHA512_SPEC.as_ptr(),
@@ -1380,11 +1380,11 @@ pub static php_hash_sha512_256_ops: php_zend_helpers::SyncStatic<php_hash_ops> =
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_SHA512_SPEC.as_ptr(),
@@ -1428,11 +1428,11 @@ pub static php_hash_sha512_224_ops: php_zend_helpers::SyncStatic<php_hash_ops> =
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_SHA512_SPEC.as_ptr(),

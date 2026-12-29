@@ -1177,11 +1177,11 @@ pub unsafe fn zm_startup_apcu(
             _apc_register_serializer(
                 b"php\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
-                    php_apc_serializer
+                    php_zend_helpers::transmute_const(php_apc_serializer as *const ())
                        ,
                 ),
                 Some(
-                    php_apc_unserializer
+                    php_zend_helpers::transmute_const(php_apc_unserializer as *const ())
                        ,
                 ),
                 NULL_0,
@@ -1930,7 +1930,7 @@ pub unsafe fn zif_apcu_add(
 ) {
     apc_store_helper(execute_data, return_value, true);
 }
-unsafe extern "C" fn php_inc_updater(
+unsafe fn php_inc_updater(
     mut cache: *mut apc_cache_t,
     mut entry: *mut zend_long,
     mut data: *mut ::core::ffi::c_void,
@@ -2119,7 +2119,7 @@ pub unsafe fn zif_apcu_inc(
     if php_apc_update(
         key,
         Some(
-            php_inc_updater
+            php_zend_helpers::transmute_const(php_inc_updater as *const ())
                ,
         ),
         &raw mut args as *mut ::core::ffi::c_void,
@@ -2367,7 +2367,7 @@ pub unsafe fn zif_apcu_dec(
     if php_apc_update(
         key,
         Some(
-            php_inc_updater
+            php_zend_helpers::transmute_const(php_inc_updater as *const ())
                ,
         ),
         &raw mut args as *mut ::core::ffi::c_void,
@@ -2437,7 +2437,7 @@ pub unsafe fn zif_apcu_dec(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe extern "C" fn php_cas_updater(
+unsafe fn php_cas_updater(
     mut cache: *mut apc_cache_t,
     mut entry: *mut zend_long,
     mut data: *mut ::core::ffi::c_void,
@@ -2599,7 +2599,7 @@ pub unsafe fn zif_apcu_cas(
         apc_user_cache,
         key,
         Some(
-            php_cas_updater
+            php_zend_helpers::transmute_const(php_cas_updater as *const ())
                ,
         ),
         &raw mut vals as *mut ::core::ffi::c_void,

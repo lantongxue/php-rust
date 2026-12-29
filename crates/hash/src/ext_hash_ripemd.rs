@@ -254,11 +254,11 @@ pub static php_hash_ripemd128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_RIPEMD128_SPEC.as_ptr(),
@@ -331,11 +331,11 @@ pub static php_hash_ripemd160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_RIPEMD160_SPEC.as_ptr(),
@@ -408,11 +408,11 @@ pub static php_hash_ripemd256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_RIPEMD256_SPEC.as_ptr(),
@@ -485,11 +485,11 @@ pub static php_hash_ripemd320_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_RIPEMD320_SPEC.as_ptr(),

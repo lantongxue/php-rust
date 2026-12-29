@@ -530,7 +530,7 @@ extern "C" fn lxb_html_tokenizer_callback_token_done_set(
     mut call_func: lxb_html_tokenizer_token_f,
     ctx: &mut ::core::ffi::c_void,
 ) {
-    (*tkz).callback_token_done = call_func;
+    (*tkz).callback_token_done = php_zend_helpers::transmute_const(call_func);
     (*tkz).callback_token_ctx = (ctx as *mut ::core::ffi::c_void);
 }
 #[inline]
@@ -539,7 +539,7 @@ fn lxb_html_tokenizer_callback_token_done_ctx(tkz: &lxb_html_tokenizer_t) -> *mu
 }
 #[inline]
 fn lxb_html_tokenizer_state_set(tkz: &mut lxb_html_tokenizer_t, mut state: lxb_html_tokenizer_state_f) {
-    tkz.state = state;
+    tkz.state = php_zend_helpers::transmute_const(state);
 }
 #[inline]
 fn lxb_html_tokenizer_tmp_tag_id_set(tkz: &mut lxb_html_tokenizer_t, mut tag_id: lxb_tag_id_t) {
@@ -600,7 +600,7 @@ unsafe extern "C" fn lxb_html_tree_current_node(
         as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_adjusted_current_node(
+unsafe fn lxb_html_tree_adjusted_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) && (*(*tree).open_elements).length == 1 as size_t {

@@ -214,7 +214,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insert_html_element(
+unsafe fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
@@ -284,7 +284,7 @@ pub extern "C" fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_elem
     return &raw mut lxb_html_tree_active_formatting_marker_static;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_active_formatting_up_to_last_marker(
+pub unsafe fn lxb_html_tree_active_formatting_up_to_last_marker(
     mut tree: *mut lxb_html_tree_t,
 ) {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).active_formatting).list;

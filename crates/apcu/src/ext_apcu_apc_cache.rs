@@ -775,7 +775,7 @@ unsafe fn apc_cache_wlocked_gc(mut cache: *mut apc_cache_t) {
         }
     }
 }
-pub unsafe extern "C" fn php_apc_serializer(
+pub unsafe fn php_apc_serializer(
     mut buf: *mut *mut ::core::ffi::c_uchar,
     mut buf_len: *mut size_t,
     mut value: *const zval,
@@ -811,7 +811,7 @@ pub unsafe extern "C" fn php_apc_serializer(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_apc_unserializer(
+pub unsafe fn php_apc_unserializer(
     mut value: *mut zval,
     mut buf: *mut ::core::ffi::c_uchar,
     mut buf_len: size_t,

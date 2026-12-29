@@ -2741,7 +2741,7 @@ unsafe fn seek_to_tz_position(
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub extern "C" fn timelib_builtin_db() -> *const timelib_tzdb {
+pub fn timelib_builtin_db() -> *const timelib_tzdb {
     return &raw const timezonedb_builtin as *const _;
 }
 pub unsafe fn timelib_timezone_identifiers_list(

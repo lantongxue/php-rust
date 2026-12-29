@@ -396,7 +396,7 @@ pub static php_hash_xxh32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
@@ -469,7 +469,7 @@ pub unsafe fn PHP_XXH32Copy(
     (*copy_context).s = (*orig_context).s;
     return SUCCESS;
 }
-unsafe extern "C" fn php_hash_xxh32_unserialize(
+unsafe fn php_hash_xxh32_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,
@@ -525,7 +525,7 @@ pub static php_hash_xxh64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
@@ -633,11 +633,11 @@ pub static php_hash_xxh3_64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -793,7 +793,7 @@ pub unsafe fn PHP_XXH3_64_Copy(
     (*copy_context).s = (*orig_context).s;
     return SUCCESS;
 }
-unsafe extern "C" fn php_hash_xxh64_unserialize(
+unsafe fn php_hash_xxh64_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,
@@ -850,11 +850,11 @@ pub static php_hash_xxh3_128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),

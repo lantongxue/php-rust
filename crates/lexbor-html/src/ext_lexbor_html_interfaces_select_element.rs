@@ -445,7 +445,7 @@ pub unsafe extern "C" fn lxb_html_select_get_enabled_selectedcontent(
     }
     return selectedcontent as *mut lxb_html_selectedcontent_element_t;
 }
-unsafe extern "C" fn lxb_html_select_find_selectedcontent_cb(
+unsafe fn lxb_html_select_find_selectedcontent_cb(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {

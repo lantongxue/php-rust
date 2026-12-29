@@ -250,11 +250,11 @@ pub static php_hash_md5_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_ze
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_MD5_SPEC.as_ptr(),
@@ -297,11 +297,11 @@ pub static php_hash_md4_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_ze
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_MD4_SPEC.as_ptr(),
@@ -344,7 +344,7 @@ pub static php_hash_md2_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_ze
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
@@ -412,7 +412,7 @@ pub unsafe fn PHP_MD2Final(
     // Zend reserves 16 bytes for the digest.
     { ::core::ptr::copy_nonoverlapping(digest.as_ptr(), output, digest.len()) };
 }
-unsafe extern "C" fn php_md2_unserialize(
+unsafe fn php_md2_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,

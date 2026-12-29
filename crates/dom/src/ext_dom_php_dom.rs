@@ -3282,7 +3282,7 @@ unsafe fn dom_get_debug_info(
 ) -> *mut HashTable {
     return dom_get_debug_info_helper(object, is_temp);
 }
-pub unsafe extern "C" fn php_dom_export_node(
+pub unsafe fn php_dom_export_node(
     mut object: *mut zval,
 ) -> *mut ::core::ffi::c_void {
     let mut intern: *mut php_libxml_node_object = ::core::ptr::null_mut::<

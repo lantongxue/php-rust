@@ -1623,7 +1623,7 @@ unsafe fn dom_find_line_and_column_using_cache(
     (*cache).last_line = last_line;
     (*cache).last_offset = last_offset;
 }
-unsafe extern "C" fn dom_lexbor_libxml2_bridge_tokenizer_error_reporter(
+unsafe fn dom_lexbor_libxml2_bridge_tokenizer_error_reporter(
     mut application_data_voidptr: *mut ::core::ffi::c_void,
     mut error: *mut lxb_html_tokenizer_error_t,
     mut offset: size_t,
@@ -1647,7 +1647,7 @@ unsafe extern "C" fn dom_lexbor_libxml2_bridge_tokenizer_error_reporter(
         (*application_data).cache_tokenizer.last_column,
     );
 }
-unsafe extern "C" fn dom_lexbor_libxml2_bridge_tree_error_reporter(
+unsafe fn dom_lexbor_libxml2_bridge_tree_error_reporter(
     mut application_data_voidptr: *mut ::core::ffi::c_void,
     mut error: *mut lxb_html_tree_error_t,
     mut line: size_t,

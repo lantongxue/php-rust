@@ -323,7 +323,7 @@ unsafe fn zm_info_ctype(mut zend_module: *mut zend_module_entry) {
 unsafe fn ctype_fallback(
     mut c: *mut zval,
     mut return_value: *mut zval,
-    mut iswhat: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    mut iswhat: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
     mut allow_digits: bool,
     mut allow_minus: bool,
 ) {
@@ -442,7 +442,7 @@ pub unsafe fn zif_ctype_alnum(
     ctype_fallback(
         c,
         return_value,
-        Some(isalnum),
+        Some(php_zend_helpers::transmute_const(isalnum as *const ())),
         true,
         false,
     );
@@ -530,7 +530,7 @@ pub unsafe fn zif_ctype_alpha(
     ctype_fallback(
         c,
         return_value,
-        Some(isalpha),
+        Some(php_zend_helpers::transmute_const(isalpha as *const ())),
         false,
         false,
     );
@@ -618,7 +618,7 @@ pub unsafe fn zif_ctype_cntrl(
     ctype_fallback(
         c,
         return_value,
-        Some(iscntrl),
+        Some(php_zend_helpers::transmute_const(iscntrl as *const ())),
         false,
         false,
     );
@@ -706,7 +706,7 @@ pub unsafe fn zif_ctype_digit(
     ctype_fallback(
         c,
         return_value,
-        Some(isdigit),
+        Some(php_zend_helpers::transmute_const(isdigit as *const ())),
         true,
         false,
     );
@@ -794,7 +794,7 @@ pub unsafe fn zif_ctype_lower(
     ctype_fallback(
         c,
         return_value,
-        Some(islower),
+        Some(php_zend_helpers::transmute_const(islower as *const ())),
         false,
         false,
     );
@@ -882,7 +882,7 @@ pub unsafe fn zif_ctype_graph(
     ctype_fallback(
         c,
         return_value,
-        Some(isgraph),
+        Some(php_zend_helpers::transmute_const(isgraph as *const ())),
         true,
         true,
     );
@@ -970,7 +970,7 @@ pub unsafe fn zif_ctype_print(
     ctype_fallback(
         c,
         return_value,
-        Some(isprint),
+        Some(php_zend_helpers::transmute_const(isprint as *const ())),
         true,
         true,
     );
@@ -1058,7 +1058,7 @@ pub unsafe fn zif_ctype_punct(
     ctype_fallback(
         c,
         return_value,
-        Some(ispunct),
+        Some(php_zend_helpers::transmute_const(ispunct as *const ())),
         false,
         false,
     );
@@ -1146,7 +1146,7 @@ pub unsafe fn zif_ctype_space(
     ctype_fallback(
         c,
         return_value,
-        Some(isspace),
+        Some(php_zend_helpers::transmute_const(isspace as *const ())),
         false,
         false,
     );
@@ -1234,7 +1234,7 @@ pub unsafe fn zif_ctype_upper(
     ctype_fallback(
         c,
         return_value,
-        Some(isupper),
+        Some(php_zend_helpers::transmute_const(isupper as *const ())),
         false,
         false,
     );
@@ -1322,7 +1322,7 @@ pub unsafe fn zif_ctype_xdigit(
     ctype_fallback(
         c,
         return_value,
-        Some(isxdigit),
+        Some(php_zend_helpers::transmute_const(isxdigit as *const ())),
         true,
         false,
     );

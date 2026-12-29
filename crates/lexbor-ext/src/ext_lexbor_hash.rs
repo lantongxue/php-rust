@@ -109,7 +109,7 @@ pub static lexbor_hash_insert_var: lexbor_hash_insert_t = {
                ,
         ),
         cmp: Some(
-            lexbor_str_data_ncmp
+            php_zend_helpers::transmute_const(lexbor_str_data_ncmp as *const ())
                ,
         ),
         copy: Some(
@@ -169,7 +169,7 @@ pub static lexbor_hash_search_var: lexbor_hash_search_t = {
                ,
         ),
         cmp: Some(
-            lexbor_str_data_ncmp
+            php_zend_helpers::transmute_const(lexbor_str_data_ncmp as *const ())
                ,
         ),
     }
@@ -315,7 +315,7 @@ pub unsafe fn lexbor_hash_destroy(
     return hash;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_hash_insert(
+pub unsafe fn lexbor_hash_insert(
     mut hash: *mut lexbor_hash_t,
     mut insert: *const lexbor_hash_insert_t,
     mut key: *const lxb_char_t,
@@ -404,7 +404,7 @@ pub unsafe fn lexbor_hash_remove(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_hash_search(
+pub unsafe fn lexbor_hash_search(
     mut hash: *mut lexbor_hash_t,
     mut search: *const lexbor_hash_search_t,
     mut key: *const lxb_char_t,
@@ -487,7 +487,7 @@ pub unsafe fn lexbor_hash_search_by_hash_id(
     }
     return NULL;
 }
-pub unsafe extern "C" fn lexbor_hash_make_id(
+pub unsafe fn lexbor_hash_make_id(
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> uint32_t {
@@ -506,7 +506,7 @@ pub unsafe extern "C" fn lexbor_hash_make_id(
     hash_id = hash_id.wrapping_add(hash_id << 15 as ::core::ffi::c_int);
     return hash_id;
 }
-pub unsafe extern "C" fn lexbor_hash_make_id_lower(
+pub unsafe fn lexbor_hash_make_id_lower(
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> uint32_t {
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn lexbor_hash_make_id_lower(
     hash_id = hash_id.wrapping_add(hash_id << 15 as ::core::ffi::c_int);
     return hash_id;
 }
-pub unsafe extern "C" fn lexbor_hash_make_id_upper(
+pub unsafe fn lexbor_hash_make_id_upper(
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> uint32_t {
@@ -552,7 +552,7 @@ pub unsafe extern "C" fn lexbor_hash_make_id_upper(
     hash_id = hash_id.wrapping_add(hash_id << 15 as ::core::ffi::c_int);
     return hash_id;
 }
-pub unsafe extern "C" fn lexbor_hash_copy(
+pub unsafe fn lexbor_hash_copy(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
     mut key: *const lxb_char_t,
@@ -576,7 +576,7 @@ pub unsafe extern "C" fn lexbor_hash_copy(
     *to.offset(length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lexbor_hash_copy_lower(
+pub unsafe fn lexbor_hash_copy_lower(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
     mut key: *const lxb_char_t,
@@ -605,7 +605,7 @@ pub unsafe extern "C" fn lexbor_hash_copy_lower(
     *to.offset(length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lexbor_hash_copy_upper(
+pub unsafe fn lexbor_hash_copy_upper(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
     mut key: *const lxb_char_t,

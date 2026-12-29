@@ -595,7 +595,7 @@ unsafe extern "C" fn lxb_html_tree_open_elements_push(
     return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_template_insertion_push(
+unsafe fn lxb_html_tree_template_insertion_push(
     mut tree: *mut lxb_html_tree_t,
     mut mode: lxb_html_tree_insertion_mode_f,
 ) -> lxb_status_t {
@@ -803,7 +803,7 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_begin(
                     (*parser).status = lxb_html_tree_template_insertion_push(
                         (*parser).tree,
                         Some(
-                            lxb_html_tree_insertion_mode_in_template
+                            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_template as *const ())
                                ,
                         ),
                     );

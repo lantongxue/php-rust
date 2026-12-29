@@ -103,7 +103,7 @@ pub extern "C" fn zend_gc_delref(p: &mut zend_refcounted_h) -> u32 {
 }
 
 #[inline(always)]
-pub extern "C" fn zend_gc_addref(p: &mut zend_refcounted_h) -> u32 {
+pub fn zend_gc_addref(p: &mut zend_refcounted_h) -> u32 {
     (*p).refcount = (*p).refcount.wrapping_add(1);
     (*p).refcount
 }
@@ -236,7 +236,7 @@ pub unsafe extern "C" fn zend_string_copy(s: *mut zend_string) -> *mut zend_stri
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_str_find_ptr(
+pub unsafe fn zend_hash_str_find_ptr(
     ht: *const HashTable,
     str: *const ::core::ffi::c_char,
     len: usize,
@@ -2373,7 +2373,7 @@ pub unsafe extern "C" fn zend_arena_release(
     (*arena).ptr = checkpoint as *mut ::core::ffi::c_char;
 }
 #[inline(always)]
-pub extern "C" fn zend_arena_checkpoint(arena: &mut zend_arena) -> *mut ::core::ffi::c_void {
+pub fn zend_arena_checkpoint(arena: &mut zend_arena) -> *mut ::core::ffi::c_void {
     (*arena).ptr as *mut ::core::ffi::c_void
 }
 #[inline(always)]

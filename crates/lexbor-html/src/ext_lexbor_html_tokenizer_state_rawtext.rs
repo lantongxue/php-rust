@@ -439,7 +439,7 @@ pub(crate) unsafe extern "C" fn lxb_html_tokenizer_temp_append(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tokenizer_state_rawtext_before(
+pub unsafe fn lxb_html_tokenizer_state_rawtext_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,

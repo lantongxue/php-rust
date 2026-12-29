@@ -276,11 +276,11 @@ pub static php_hash_adler32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
                    ,
             )),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
-                php_hash_unserialize
+                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
                    ,
             ),
             serialize_spec: PHP_ADLER32_SPEC.as_ptr(),

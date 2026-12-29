@@ -933,7 +933,7 @@ pub unsafe fn dom_xpath_get_gc(
         n,
     );
 }
-unsafe extern "C" fn dom_xpath_proxy_factory(
+unsafe fn dom_xpath_proxy_factory(
     mut node: xmlNodePtr,
     mut child: *mut zval,
     mut intern: *mut dom_object,
@@ -1000,19 +1000,19 @@ unsafe fn dom_xpath_ext_function_php(
         );
     };
 }
-unsafe extern "C" fn dom_xpath_ext_function_string_php(
+unsafe fn dom_xpath_ext_function_string_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
     dom_xpath_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_STRING);
 }
-unsafe extern "C" fn dom_xpath_ext_function_object_php(
+unsafe fn dom_xpath_ext_function_object_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
     dom_xpath_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_NODESET);
 }
-unsafe extern "C" fn dom_xpath_ext_function_trampoline(
+unsafe fn dom_xpath_ext_function_trampoline(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
@@ -1650,7 +1650,7 @@ pub unsafe fn zim_DOMXPath_registerPhpFunctions(
         None,
     );
 }
-unsafe extern "C" fn dom_xpath_register_func_in_ctx(
+unsafe fn dom_xpath_register_func_in_ctx(
     mut ctxt: *mut ::core::ffi::c_void,
     mut ns: *const zend_string,
     mut name: *const zend_string,

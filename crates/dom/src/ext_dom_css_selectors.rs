@@ -675,7 +675,7 @@ unsafe fn dom_quirks_opt(
     }
     return options;
 }
-pub unsafe extern "C" fn dom_query_selector_find_single_callback(
+pub unsafe fn dom_query_selector_find_single_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -684,7 +684,7 @@ pub unsafe extern "C" fn dom_query_selector_find_single_callback(
     *result = node as xmlNodePtr;
     return LXB_STATUS_STOP as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn dom_query_selector_find_array_callback(
+pub unsafe fn dom_query_selector_find_array_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -700,7 +700,7 @@ pub unsafe extern "C" fn dom_query_selector_find_array_callback(
     zend_hash_next_index_insert_new((*qsa_ctx).list, &raw mut object);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn dom_query_selector_find_matches_callback(
+pub unsafe fn dom_query_selector_find_matches_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,

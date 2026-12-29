@@ -1462,7 +1462,7 @@ unsafe fn lxb_selectors_run(
     (*current).entry = (*current).top;
     return (*selectors).status;
 }
-unsafe extern "C" fn lxb_selectors_state_find(
+unsafe fn lxb_selectors_state_find(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -1502,7 +1502,7 @@ unsafe extern "C" fn lxb_selectors_state_find(
     }
     return (*(*selectors).current).entry;
 }
-unsafe extern "C" fn lxb_selectors_state_find_forward(
+unsafe fn lxb_selectors_state_find_forward(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -1585,7 +1585,7 @@ unsafe fn lxb_selectors_exit(
     (*selectors).state = (*current).return_state;
     return (*current).entry;
 }
-unsafe extern "C" fn lxb_selectors_state_found_check(
+unsafe fn lxb_selectors_state_found_check(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -1629,7 +1629,7 @@ unsafe extern "C" fn lxb_selectors_state_found_check(
     (*(*entry).prev).node = node;
     return (*entry).prev;
 }
-unsafe extern "C" fn lxb_selectors_state_found_check_forward(
+unsafe fn lxb_selectors_state_found_check_forward(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -1736,7 +1736,7 @@ unsafe fn lxb_selectors_state_found_forward(
     }
     return lxb_selectors_done(selectors);
 }
-unsafe extern "C" fn lxb_selectors_state_not_found(
+unsafe fn lxb_selectors_state_not_found(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -1773,7 +1773,7 @@ unsafe extern "C" fn lxb_selectors_state_not_found(
     );
     return entry;
 }
-unsafe extern "C" fn lxb_selectors_state_not_found_forward(
+unsafe fn lxb_selectors_state_not_found_forward(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -1891,7 +1891,7 @@ unsafe fn lxb_selectors_make_following_forward(
     (*current).entry = next;
     return next;
 }
-unsafe extern "C" fn lxb_selectors_state_after_find(
+unsafe fn lxb_selectors_state_after_find(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -1899,7 +1899,7 @@ unsafe extern "C" fn lxb_selectors_state_after_find(
     lxb_selectors_switch_to_not_found(&mut *(selectors), &mut *((*selectors).current));
     return (*(*selectors).current).entry;
 }
-unsafe extern "C" fn lxb_selectors_state_after_not(
+unsafe fn lxb_selectors_state_after_not(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -1954,7 +1954,7 @@ unsafe fn lxb_selectors_state_nth_child_done(
     }
     return (*(*selectors).current).entry;
 }
-unsafe extern "C" fn lxb_selectors_state_after_nth_child(
+unsafe fn lxb_selectors_state_after_nth_child(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -1985,7 +1985,7 @@ unsafe extern "C" fn lxb_selectors_state_after_nth_child(
     );
     return entry;
 }
-unsafe extern "C" fn lxb_selectors_state_nth_child_found(
+unsafe fn lxb_selectors_state_nth_child_found(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
@@ -2952,7 +2952,7 @@ unsafe fn lxb_selectors_anb_calc(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn lxb_selectors_cb_ok(
+unsafe fn lxb_selectors_cb_ok(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -2961,7 +2961,7 @@ unsafe extern "C" fn lxb_selectors_cb_ok(
     lxb_selectors_switch_to_found_check(&mut *(selectors), &mut *((*(*selectors).current).parent));
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_selectors_cb_not(
+unsafe fn lxb_selectors_cb_not(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -2970,7 +2970,7 @@ unsafe extern "C" fn lxb_selectors_cb_not(
     lxb_selectors_switch_to_not_found(&mut *(selectors), &mut *((*(*selectors).current).parent));
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_selectors_cb_nth_ok(
+unsafe fn lxb_selectors_cb_nth_ok(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,

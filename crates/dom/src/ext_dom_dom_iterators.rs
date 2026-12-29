@@ -378,7 +378,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-unsafe extern "C" fn itemHashScanner(
+unsafe fn itemHashScanner(
     mut payload: *mut ::core::ffi::c_void,
     mut data: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,

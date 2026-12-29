@@ -79498,7 +79498,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_data(
     return data;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tokenizer_state_plaintext_before(
+pub unsafe fn lxb_html_tokenizer_state_plaintext_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,

@@ -271,7 +271,7 @@ pub unsafe fn PHP_TIGER192Final(
     // Zend reserves 24 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-unsafe extern "C" fn php_tiger_unserialize(
+unsafe fn php_tiger_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,
@@ -324,7 +324,7 @@ pub static php_hash_3tiger128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
@@ -371,7 +371,7 @@ pub static php_hash_3tiger160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
@@ -418,7 +418,7 @@ pub static php_hash_3tiger192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
@@ -465,7 +465,7 @@ pub static php_hash_4tiger128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
@@ -512,7 +512,7 @@ pub static php_hash_4tiger160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(
@@ -559,7 +559,7 @@ pub static php_hash_4tiger192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             ),
             hash_serialize: Some(
-                php_hash_serialize
+                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
                    ,
             ),
             hash_unserialize: Some(

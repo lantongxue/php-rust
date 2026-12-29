@@ -1631,7 +1631,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_parse_context_init(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_libxml2_bridge_parse_set_error_callbacks(
+pub unsafe fn lexbor_libxml2_bridge_parse_set_error_callbacks(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
     mut tokenizer_error_reporter: lexbor_libxml2_bridge_tokenizer_error_reporter,
     mut tree_error_reporter: lexbor_libxml2_bridge_tree_error_reporter,

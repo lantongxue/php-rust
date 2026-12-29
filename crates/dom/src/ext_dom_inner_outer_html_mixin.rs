@@ -1215,7 +1215,7 @@ unsafe fn dom_inner_html_write_string_len(
     smart_str_appendl(output, buf, len);
     return SUCCESS;
 }
-pub(crate) unsafe extern "C" fn dom_write_smart_str(
+pub(crate) unsafe fn dom_write_smart_str(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,

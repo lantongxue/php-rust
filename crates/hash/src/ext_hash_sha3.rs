@@ -223,7 +223,7 @@ pub type PHP_SHA3_512_CTX = PHP_SHA3_CTX;
 pub const PHP_HASH_SERIALIZE_MAGIC_KECCAK: ::core::ffi::c_int = 100 as ::core::ffi::c_int;
 pub const PHP_KECCAK_SPEC: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b"b200IiIIB\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn php_keccak_serialize(
+unsafe fn php_keccak_serialize(
     mut hash: *const php_hashcontext_object,
     mut magic: *mut zend_long,
     mut zv: *mut zval,
@@ -231,7 +231,7 @@ unsafe extern "C" fn php_keccak_serialize(
     *magic = PHP_HASH_SERIALIZE_MAGIC_KECCAK as zend_long;
     return php_hash_serialize_spec(hash, zv, PHP_KECCAK_SPEC.as_ptr());
 }
-unsafe extern "C" fn php_keccak_unserialize(
+unsafe fn php_keccak_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,

@@ -381,7 +381,7 @@ unsafe fn get_ssl_option(
         ::core::ptr::null_mut::<zval>()
     };
 }
-unsafe extern "C" fn event_pending_prop_read(
+unsafe fn event_pending_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -408,7 +408,7 @@ unsafe extern "C" fn event_pending_prop_read(
     }) as uint32_t;
     return retval;
 }
-unsafe extern "C" fn event_data_prop_get_ptr_ptr(
+unsafe fn event_data_prop_get_ptr_ptr(
     mut obj: *mut ::core::ffi::c_void,
 ) -> *mut zval {
     let mut e: *mut php_event_t = obj as *mut php_event_t;
@@ -420,7 +420,7 @@ unsafe extern "C" fn event_data_prop_get_ptr_ptr(
         ::core::ptr::null_mut::<zval>()
     };
 }
-unsafe extern "C" fn event_data_prop_read(
+unsafe fn event_data_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -431,7 +431,7 @@ unsafe extern "C" fn event_data_prop_read(
     _prop_read_zval(&raw mut (*e).data, retval);
     return retval;
 }
-unsafe extern "C" fn event_data_prop_write(
+unsafe fn event_data_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -442,7 +442,7 @@ unsafe extern "C" fn event_data_prop_write(
     _prop_write_zval(&raw mut (*e).data, value);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn event_buffer_length_prop_read(
+unsafe fn event_buffer_length_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -459,7 +459,7 @@ unsafe extern "C" fn event_buffer_length_prop_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return retval;
 }
-unsafe extern "C" fn event_buffer_contiguous_space_prop_read(
+unsafe fn event_buffer_contiguous_space_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -472,7 +472,7 @@ unsafe extern "C" fn event_buffer_contiguous_space_prop_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return retval;
 }
-unsafe extern "C" fn event_listener_fd_prop_read(
+unsafe fn event_listener_fd_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -492,7 +492,7 @@ unsafe extern "C" fn event_listener_fd_prop_read(
     }
     return retval;
 }
-unsafe extern "C" fn event_bevent_priority_prop_write(
+unsafe fn event_bevent_priority_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -509,14 +509,14 @@ unsafe extern "C" fn event_bevent_priority_prop_write(
         SUCCESS as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn event_bevent_priority_prop_read(
+unsafe fn event_bevent_priority_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return retval;
 }
-unsafe extern "C" fn event_bevent_fd_prop_read(
+unsafe fn event_bevent_fd_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -535,7 +535,7 @@ unsafe extern "C" fn event_bevent_fd_prop_read(
     }
     return retval;
 }
-unsafe extern "C" fn event_bevent_input_prop_read(
+unsafe fn event_bevent_input_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -569,7 +569,7 @@ unsafe extern "C" fn event_bevent_input_prop_read(
     }
     return retval;
 }
-unsafe extern "C" fn event_bevent_output_prop_read(
+unsafe fn event_bevent_output_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -603,7 +603,7 @@ unsafe extern "C" fn event_bevent_output_prop_read(
     }
     return retval;
 }
-unsafe extern "C" fn event_bevent_input_prop_ptr_ptr(
+unsafe fn event_bevent_input_prop_ptr_ptr(
     mut obj: *mut ::core::ffi::c_void,
 ) -> *mut zval {
     let mut bev: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
@@ -614,7 +614,7 @@ unsafe extern "C" fn event_bevent_input_prop_ptr_ptr(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn event_bevent_output_prop_ptr_ptr(
+unsafe fn event_bevent_output_prop_ptr_ptr(
     mut obj: *mut ::core::ffi::c_void,
 ) -> *mut zval {
     let mut bev: *mut php_event_bevent_t = obj as *mut php_event_bevent_t;
@@ -625,7 +625,7 @@ unsafe extern "C" fn event_bevent_output_prop_ptr_ptr(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn event_bevent_allow_ssl_dirty_shutdown_prop_write(
+unsafe fn event_bevent_allow_ssl_dirty_shutdown_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -642,7 +642,7 @@ unsafe extern "C" fn event_bevent_allow_ssl_dirty_shutdown_prop_write(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn event_bevent_allow_ssl_dirty_shutdown_prop_read(
+unsafe fn event_bevent_allow_ssl_dirty_shutdown_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -660,7 +660,7 @@ unsafe extern "C" fn event_bevent_allow_ssl_dirty_shutdown_prop_read(
     }) as uint32_t;
     return retval;
 }
-unsafe extern "C" fn event_ssl_context_local_cert_prop_write(
+unsafe fn event_ssl_context_local_cert_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -690,7 +690,7 @@ unsafe extern "C" fn event_ssl_context_local_cert_prop_write(
         SUCCESS as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn event_ssl_context_local_cert_prop_read(
+unsafe fn event_ssl_context_local_cert_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -713,7 +713,7 @@ unsafe extern "C" fn event_ssl_context_local_cert_prop_read(
     }
     return retval;
 }
-unsafe extern "C" fn event_ssl_context_local_pk_prop_write(
+unsafe fn event_ssl_context_local_pk_prop_write(
     mut obj: *mut ::core::ffi::c_void,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -728,7 +728,7 @@ unsafe extern "C" fn event_ssl_context_local_pk_prop_write(
         SUCCESS as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn event_ssl_context_local_pk_prop_read(
+unsafe fn event_ssl_context_local_pk_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
@@ -757,7 +757,7 @@ pub static event_property_entries: php_zend_helpers::SyncStatic<[php_event_prope
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_pending_prop_read
+                php_zend_helpers::transmute_const(event_pending_prop_read as *const ())
                    ,
             ),
             write_func: None,
@@ -768,15 +768,15 @@ pub static event_property_entries: php_zend_helpers::SyncStatic<[php_event_prope
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_data_prop_read
+                php_zend_helpers::transmute_const(event_data_prop_read as *const ())
                    ,
             ),
             write_func: Some(
-                event_data_prop_write
+                php_zend_helpers::transmute_const(event_data_prop_write as *const ())
                    ,
             ),
             get_ptr_ptr_func: Some(
-                event_data_prop_get_ptr_ptr
+                php_zend_helpers::transmute_const(event_data_prop_get_ptr_ptr as *const ())
                    ,
             ),
         },
@@ -794,11 +794,11 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_bevent_priority_prop_read
+                php_zend_helpers::transmute_const(event_bevent_priority_prop_read as *const ())
                    ,
             ),
             write_func: Some(
-                event_bevent_priority_prop_write
+                php_zend_helpers::transmute_const(event_bevent_priority_prop_write as *const ())
                    ,
             ),
             get_ptr_ptr_func: None,
@@ -808,7 +808,7 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_bevent_fd_prop_read
+                php_zend_helpers::transmute_const(event_bevent_fd_prop_read as *const ())
                    ,
             ),
             write_func: None,
@@ -819,12 +819,12 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_bevent_input_prop_read
+                php_zend_helpers::transmute_const(event_bevent_input_prop_read as *const ())
                    ,
             ),
             write_func: None,
             get_ptr_ptr_func: Some(
-                event_bevent_input_prop_ptr_ptr
+                php_zend_helpers::transmute_const(event_bevent_input_prop_ptr_ptr as *const ())
                    ,
             ),
         },
@@ -833,12 +833,12 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_bevent_output_prop_read
+                php_zend_helpers::transmute_const(event_bevent_output_prop_read as *const ())
                    ,
             ),
             write_func: None,
             get_ptr_ptr_func: Some(
-                event_bevent_output_prop_ptr_ptr
+                php_zend_helpers::transmute_const(event_bevent_output_prop_ptr_ptr as *const ())
                    ,
             ),
         },
@@ -848,11 +848,11 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_bevent_allow_ssl_dirty_shutdown_prop_read
+                php_zend_helpers::transmute_const(event_bevent_allow_ssl_dirty_shutdown_prop_read as *const ())
                    ,
             ),
             write_func: Some(
-                event_bevent_allow_ssl_dirty_shutdown_prop_write
+                php_zend_helpers::transmute_const(event_bevent_allow_ssl_dirty_shutdown_prop_write as *const ())
                    ,
             ),
             get_ptr_ptr_func: None,
@@ -871,7 +871,7 @@ pub static event_buffer_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_buffer_length_prop_read
+                php_zend_helpers::transmute_const(event_buffer_length_prop_read as *const ())
                    ,
             ),
             write_func: None,
@@ -882,7 +882,7 @@ pub static event_buffer_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_buffer_contiguous_space_prop_read
+                php_zend_helpers::transmute_const(event_buffer_contiguous_space_prop_read as *const ())
                    ,
             ),
             write_func: None,
@@ -902,7 +902,7 @@ pub static event_listener_property_entries: php_zend_helpers::SyncStatic<[php_ev
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_listener_fd_prop_read
+                php_zend_helpers::transmute_const(event_listener_fd_prop_read as *const ())
                    ,
             ),
             write_func: None,
@@ -922,11 +922,11 @@ pub static event_ssl_context_property_entries: php_zend_helpers::SyncStatic<[php
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_ssl_context_local_cert_prop_read
+                php_zend_helpers::transmute_const(event_ssl_context_local_cert_prop_read as *const ())
                    ,
             ),
             write_func: Some(
-                event_ssl_context_local_cert_prop_write
+                php_zend_helpers::transmute_const(event_ssl_context_local_cert_prop_write as *const ())
                    ,
             ),
             get_ptr_ptr_func: None,
@@ -936,11 +936,11 @@ pub static event_ssl_context_property_entries: php_zend_helpers::SyncStatic<[php
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                event_ssl_context_local_pk_prop_read
+                php_zend_helpers::transmute_const(event_ssl_context_local_pk_prop_read as *const ())
                    ,
             ),
             write_func: Some(
-                event_ssl_context_local_pk_prop_write
+                php_zend_helpers::transmute_const(event_ssl_context_local_pk_prop_write as *const ())
                    ,
             ),
             get_ptr_ptr_func: None,
