@@ -1663,7 +1663,7 @@ pub unsafe extern "C" fn zif_header_register_callback(
 
 // `zif_cli_set_process_title` (sapi/cli/php_cli_process_title.c:26).
 // Parses one string ("s"), calls the ps_title port, warns on error.
-pub unsafe extern "C" fn zif_cli_set_process_title(
+pub unsafe fn zif_cli_set_process_title(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
@@ -1702,7 +1702,7 @@ pub unsafe extern "C" fn zif_cli_set_process_title(
 
 // `zif_cli_get_process_title` (sapi/cli/php_cli_process_title.c:46).
 // No args; returns the current title string, or NULL with a warning.
-pub unsafe extern "C" fn zif_cli_get_process_title(
+pub unsafe fn zif_cli_get_process_title(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
@@ -1749,7 +1749,7 @@ pub unsafe extern "C" fn zif_cli_get_process_title(
 // own zif_apache_request_headers (fpm_main.c) is the strong
 // definition in the php-fpm bin, like the C SAPI binaries
 // each carrying their own.
-pub unsafe extern "C" fn zif_apache_request_headers_cli(
+pub unsafe fn zif_apache_request_headers_cli(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
@@ -1783,7 +1783,7 @@ pub unsafe extern "C" fn zif_apache_request_headers_cli(
 // ':' with trailing spaces/tabs trimmed, the value skips leading
 // spaces/tabs after the ':' (trailing kept); lines without ':' (or
 // with an empty name) are skipped.
-pub unsafe extern "C" fn zif_apache_response_headers(
+pub unsafe fn zif_apache_response_headers(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {

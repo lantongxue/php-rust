@@ -616,7 +616,7 @@ unsafe extern "C" fn php_pack_parse_double(
     let inp = ::core::slice::from_raw_parts(src as *const u8, 8);
     crate::pack_core::parse_double(php_zend_type_core::value_is_nonzero(is_little_endian), inp)
 }
-pub unsafe extern "C" fn zif_pack(
+pub unsafe fn zif_pack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2209,7 +2209,7 @@ pub unsafe extern "C" fn zif_pack(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zif_unpack(
+pub unsafe fn zif_unpack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -796,7 +796,7 @@ pub unsafe fn xdebug_superglobals_dump_tok(
         tok = strtok(::core::ptr::null_mut::<::core::ffi::c_char>(), sep);
     }
 }
-pub unsafe extern "C" fn zif_xdebug_dump_superglobals(
+pub unsafe fn zif_xdebug_dump_superglobals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

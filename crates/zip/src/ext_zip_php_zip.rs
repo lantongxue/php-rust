@@ -2936,7 +2936,7 @@ pub static mut zip_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zif_zip_open(
+pub unsafe fn zif_zip_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3068,7 +3068,7 @@ pub unsafe extern "C" fn zif_zip_open(
     );
     (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
 }
-pub unsafe extern "C" fn zif_zip_close(
+pub unsafe fn zif_zip_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3089,7 +3089,7 @@ pub unsafe extern "C" fn zif_zip_close(
     }
     zend_list_close((*zip).value.res);
 }
-pub unsafe extern "C" fn zif_zip_read(
+pub unsafe fn zif_zip_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3225,7 +3225,7 @@ pub unsafe extern "C" fn zif_zip_read(
         return;
     };
 }
-pub unsafe extern "C" fn zif_zip_entry_open(
+pub unsafe fn zif_zip_entry_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3269,7 +3269,7 @@ pub unsafe extern "C" fn zif_zip_entry_open(
         return;
     };
 }
-pub unsafe extern "C" fn zif_zip_entry_close(
+pub unsafe fn zif_zip_entry_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3294,7 +3294,7 @@ pub unsafe extern "C" fn zif_zip_entry_close(
     zend_list_close((*zip_entry).value.res);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_zip_entry_read(
+pub unsafe fn zif_zip_entry_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3530,31 +3530,31 @@ unsafe fn php_zip_entry_get_info(
         _ => {}
     };
 }
-pub unsafe extern "C" fn zif_zip_entry_name(
+pub unsafe fn zif_zip_entry_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_entry_get_info(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_zip_entry_compressedsize(
+pub unsafe fn zif_zip_entry_compressedsize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_entry_get_info(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_zip_entry_filesize(
+pub unsafe fn zif_zip_entry_filesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_entry_get_info(execute_data, return_value, 2 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_zip_entry_compressionmethod(
+pub unsafe fn zif_zip_entry_compressionmethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_entry_get_info(execute_data, return_value, 3 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_ZipArchive_open(
+pub unsafe fn zim_ZipArchive_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3668,7 +3668,7 @@ pub unsafe extern "C" fn zim_ZipArchive_open(
     (*ze_obj).archive = php_zip_archive_create(intern);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setPassword(
+pub unsafe fn zim_ZipArchive_setPassword(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3719,7 +3719,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setPassword(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_close(
+pub unsafe fn zim_ZipArchive_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3789,7 +3789,7 @@ pub unsafe extern "C" fn zim_ZipArchive_close(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_count(
+pub unsafe fn zim_ZipArchive_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3827,7 +3827,7 @@ pub unsafe extern "C" fn zim_ZipArchive_count(
     }) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_clearError(
+pub unsafe fn zim_ZipArchive_clearError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3854,7 +3854,7 @@ pub unsafe extern "C" fn zim_ZipArchive_clearError(
         (*ze_obj).err_sys = 0 as ::core::ffi::c_int;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_getStatusString(
+pub unsafe fn zim_ZipArchive_getStatusString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3907,7 +3907,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getStatusString(
         zip_error_fini(&raw mut err_0);
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_addEmptyDir(
+pub unsafe fn zim_ZipArchive_addEmptyDir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4243,19 +4243,19 @@ unsafe fn php_zip_add_from_pattern(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_addGlob(
+pub unsafe fn zim_ZipArchive_addGlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_add_from_pattern(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_ZipArchive_addPattern(
+pub unsafe fn zim_ZipArchive_addPattern(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_add_from_pattern(execute_data, return_value, 2 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_ZipArchive_addFile(
+pub unsafe fn zim_ZipArchive_addFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4313,7 +4313,7 @@ pub unsafe extern "C" fn zim_ZipArchive_addFile(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_replaceFile(
+pub unsafe fn zim_ZipArchive_replaceFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4371,7 +4371,7 @@ pub unsafe extern "C" fn zim_ZipArchive_replaceFile(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_addFromString(
+pub unsafe fn zim_ZipArchive_addFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4598,7 +4598,7 @@ pub unsafe extern "C" fn zim_ZipArchive_addFromString(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_statName(
+pub unsafe fn zim_ZipArchive_statName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4705,7 +4705,7 @@ pub unsafe extern "C" fn zim_ZipArchive_statName(
         sb.encryption_method as zend_long,
     );
 }
-pub unsafe extern "C" fn zim_ZipArchive_statIndex(
+pub unsafe fn zim_ZipArchive_statIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4808,7 +4808,7 @@ pub unsafe extern "C" fn zim_ZipArchive_statIndex(
         sb.encryption_method as zend_long,
     );
 }
-pub unsafe extern "C" fn zim_ZipArchive_locateName(
+pub unsafe fn zim_ZipArchive_locateName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4856,7 +4856,7 @@ pub unsafe extern "C" fn zim_ZipArchive_locateName(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_getNameIndex(
+pub unsafe fn zim_ZipArchive_getNameIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4907,7 +4907,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getNameIndex(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_setArchiveComment(
+pub unsafe fn zim_ZipArchive_setArchiveComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4962,7 +4962,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setArchiveComment(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_getArchiveComment(
+pub unsafe fn zim_ZipArchive_getArchiveComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5010,7 +5010,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getArchiveComment(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setArchiveFlag(
+pub unsafe fn zim_ZipArchive_setArchiveFlag(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5056,7 +5056,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setArchiveFlag(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_getArchiveFlag(
+pub unsafe fn zim_ZipArchive_getArchiveFlag(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5092,7 +5092,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getArchiveFlag(
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setCommentName(
+pub unsafe fn zim_ZipArchive_setCommentName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5162,7 +5162,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCommentName(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setCommentIndex(
+pub unsafe fn zim_ZipArchive_setCommentIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5242,7 +5242,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCommentIndex(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesName(
+pub unsafe fn zim_ZipArchive_setExternalAttributesName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5306,7 +5306,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesIndex(
+pub unsafe fn zim_ZipArchive_setExternalAttributesIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5378,7 +5378,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setExternalAttributesIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesName(
+pub unsafe fn zim_ZipArchive_getExternalAttributesName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5491,7 +5491,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesIndex(
+pub unsafe fn zim_ZipArchive_getExternalAttributesIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5612,7 +5612,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getExternalAttributesIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setEncryptionName(
+pub unsafe fn zim_ZipArchive_setEncryptionName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5692,7 +5692,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setEncryptionName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setEncryptionIndex(
+pub unsafe fn zim_ZipArchive_setEncryptionIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5758,7 +5758,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setEncryptionIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_getCommentName(
+pub unsafe fn zim_ZipArchive_getCommentName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5820,7 +5820,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getCommentName(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_getCommentIndex(
+pub unsafe fn zim_ZipArchive_getCommentIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5889,7 +5889,7 @@ pub unsafe extern "C" fn zim_ZipArchive_getCommentIndex(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setCompressionName(
+pub unsafe fn zim_ZipArchive_setCompressionName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5948,7 +5948,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCompressionName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setCompressionIndex(
+pub unsafe fn zim_ZipArchive_setCompressionIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5993,7 +5993,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setCompressionIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setMtimeName(
+pub unsafe fn zim_ZipArchive_setMtimeName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6052,7 +6052,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setMtimeName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_setMtimeIndex(
+pub unsafe fn zim_ZipArchive_setMtimeIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6097,7 +6097,7 @@ pub unsafe extern "C" fn zim_ZipArchive_setMtimeIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_deleteIndex(
+pub unsafe fn zim_ZipArchive_deleteIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6139,7 +6139,7 @@ pub unsafe extern "C" fn zim_ZipArchive_deleteIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_deleteName(
+pub unsafe fn zim_ZipArchive_deleteName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6206,7 +6206,7 @@ pub unsafe extern "C" fn zim_ZipArchive_deleteName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_renameIndex(
+pub unsafe fn zim_ZipArchive_renameIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6263,7 +6263,7 @@ pub unsafe extern "C" fn zim_ZipArchive_renameIndex(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_renameName(
+pub unsafe fn zim_ZipArchive_renameName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6342,7 +6342,7 @@ pub unsafe extern "C" fn zim_ZipArchive_renameName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_unchangeIndex(
+pub unsafe fn zim_ZipArchive_unchangeIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6387,7 +6387,7 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeIndex(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_unchangeName(
+pub unsafe fn zim_ZipArchive_unchangeName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6456,7 +6456,7 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeName(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_unchangeAll(
+pub unsafe fn zim_ZipArchive_unchangeAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6497,7 +6497,7 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeAll(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_unchangeArchive(
+pub unsafe fn zim_ZipArchive_unchangeArchive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6538,7 +6538,7 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeArchive(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_extractTo(
+pub unsafe fn zim_ZipArchive_extractTo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6986,13 +6986,13 @@ unsafe fn php_zip_get_from(
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_getFromName(
+pub unsafe fn zim_ZipArchive_getFromName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_get_from(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_ZipArchive_getFromIndex(
+pub unsafe fn zim_ZipArchive_getFromIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7112,19 +7112,19 @@ unsafe fn php_zip_get_stream(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ZipArchive_getStreamName(
+pub unsafe fn zim_ZipArchive_getStreamName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_get_stream(execute_data, return_value, 1 as ::core::ffi::c_int, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_ZipArchive_getStreamIndex(
+pub unsafe fn zim_ZipArchive_getStreamIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_zip_get_stream(execute_data, return_value, 0 as ::core::ffi::c_int, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_ZipArchive_getStream(
+pub unsafe fn zim_ZipArchive_getStream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7158,7 +7158,7 @@ unsafe extern "C" fn php_zip_progress_callback(
         ::core::ptr::null_mut::<HashTable>(),
     );
 }
-pub unsafe extern "C" fn zim_ZipArchive_registerProgressCallback(
+pub unsafe fn zim_ZipArchive_registerProgressCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7266,7 +7266,7 @@ unsafe extern "C" fn php_zip_cancel_callback(
     zval_ptr_dtor(&raw mut cb_retval);
     return retval as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zim_ZipArchive_registerCancelCallback(
+pub unsafe fn zim_ZipArchive_registerCancelCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7337,7 +7337,7 @@ pub unsafe extern "C" fn zim_ZipArchive_registerCancelCallback(
     zend_fcc_dup(&raw mut (*archive).cancel_callback, &raw mut fcc);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_isCompressionMethodSupported(
+pub unsafe fn zim_ZipArchive_isCompressionMethodSupported(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7362,7 +7362,7 @@ pub unsafe extern "C" fn zim_ZipArchive_isCompressionMethodSupported(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_ZipArchive_isEncryptionMethodSupported(
+pub unsafe fn zim_ZipArchive_isEncryptionMethodSupported(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

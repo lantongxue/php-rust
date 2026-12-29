@@ -2315,7 +2315,7 @@ unsafe fn info_extension_flags_set(
         );
     }
 }
-pub unsafe extern "C" fn zif_xdebug_info(
+pub unsafe fn zif_xdebug_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

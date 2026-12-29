@@ -803,7 +803,7 @@ unsafe fn _php_check_fd_setsize(
 }
 pub const PHP_SOCK_CHUNK_SIZE: ::core::ffi::c_int = 8192 as ::core::ffi::c_int;
 pub const PHP_TIMEOUT_ULL_MAX: ::core::ffi::c_ulonglong = ULLONG_MAX;
-pub unsafe extern "C" fn zif_stream_socket_pair(
+pub unsafe fn zif_stream_socket_pair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1020,7 +1020,7 @@ pub unsafe extern "C" fn zif_stream_socket_pair(
     add_next_index_resource(return_value, (*s1).res);
     add_next_index_resource(return_value, (*s2).res);
 }
-pub unsafe extern "C" fn zif_stream_socket_client(
+pub unsafe fn zif_stream_socket_client(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1494,7 +1494,7 @@ pub unsafe extern "C" fn zif_stream_socket_client(
     (*__z_9).u1.type_info = IS_RESOURCE_EX as uint32_t;
     (*stream).set___exposed(1 as uint16_t as uint16_t);
 }
-pub unsafe extern "C" fn zif_stream_socket_server(
+pub unsafe fn zif_stream_socket_server(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1870,7 +1870,7 @@ pub unsafe extern "C" fn zif_stream_socket_server(
     (*__z_8).u1.type_info = IS_RESOURCE_EX as uint32_t;
     (*stream).set___exposed(1 as uint16_t as uint16_t);
 }
-pub unsafe extern "C" fn zif_stream_socket_accept(
+pub unsafe fn zif_stream_socket_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2104,7 +2104,7 @@ pub unsafe extern "C" fn zif_stream_socket_accept(
         zend_string_release_ex(errstr as *mut zend_string, false);
     }
 }
-pub unsafe extern "C" fn zif_stream_socket_get_name(
+pub unsafe fn zif_stream_socket_get_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2244,7 +2244,7 @@ pub unsafe extern "C" fn zif_stream_socket_get_name(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_socket_sendto(
+pub unsafe fn zif_stream_socket_sendto(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2478,7 +2478,7 @@ pub unsafe extern "C" fn zif_stream_socket_sendto(
     ) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_socket_recvfrom(
+pub unsafe fn zif_stream_socket_recvfrom(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2750,7 +2750,7 @@ pub unsafe extern "C" fn zif_stream_socket_recvfrom(
     zend_string_efree(read_buf as *mut zend_string);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_get_contents(
+pub unsafe fn zif_stream_get_contents(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2953,7 +2953,7 @@ pub unsafe extern "C" fn zif_stream_get_contents(
         return;
     };
 }
-pub unsafe extern "C" fn zif_stream_copy_to_stream(
+pub unsafe fn zif_stream_copy_to_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3176,7 +3176,7 @@ pub unsafe extern "C" fn zif_stream_copy_to_stream(
     (*__z_3).value.lval = len as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_get_meta_data(
+pub unsafe fn zif_stream_get_meta_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3330,7 +3330,7 @@ pub unsafe extern "C" fn zif_stream_get_meta_data(
         );
     }
 }
-pub unsafe extern "C" fn zif_stream_get_transports(
+pub unsafe fn zif_stream_get_transports(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3380,7 +3380,7 @@ pub unsafe extern "C" fn zif_stream_get_transports(
         _p = _p.offset(1);
     }
 }
-pub unsafe extern "C" fn zif_stream_get_wrappers(
+pub unsafe fn zif_stream_get_wrappers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3700,7 +3700,7 @@ unsafe fn stream_array_emulate_read_fd_set(
     }
     return ret;
 }
-pub unsafe extern "C" fn zif_stream_select(
+pub unsafe fn zif_stream_select(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4441,7 +4441,7 @@ unsafe fn decode_context_param(
     }
     return context;
 }
-pub unsafe extern "C" fn zif_stream_context_get_options(
+pub unsafe fn zif_stream_context_get_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4522,7 +4522,7 @@ pub unsafe extern "C" fn zif_stream_context_get_options(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zif_stream_context_set_option(
+pub unsafe fn zif_stream_context_set_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4760,7 +4760,7 @@ pub unsafe extern "C" fn zif_stream_context_set_option(
         return;
     };
 }
-pub unsafe extern "C" fn zif_stream_context_set_options(
+pub unsafe fn zif_stream_context_set_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4875,7 +4875,7 @@ pub unsafe extern "C" fn zif_stream_context_set_options(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_context_set_params(
+pub unsafe fn zif_stream_context_set_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4989,7 +4989,7 @@ pub unsafe extern "C" fn zif_stream_context_set_params(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_context_get_params(
+pub unsafe fn zif_stream_context_get_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5106,7 +5106,7 @@ pub unsafe extern "C" fn zif_stream_context_get_params(
         &raw mut (*context).options,
     );
 }
-pub unsafe extern "C" fn zif_stream_context_get_default(
+pub unsafe fn zif_stream_context_get_default(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5192,7 +5192,7 @@ pub unsafe extern "C" fn zif_stream_context_get_default(
     (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
     zend_gc_addref(&mut (*(*context).res).gc);
 }
-pub unsafe extern "C" fn zif_stream_context_set_default(
+pub unsafe fn zif_stream_context_set_default(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5275,7 +5275,7 @@ pub unsafe extern "C" fn zif_stream_context_set_default(
     (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
     zend_gc_addref(&mut (*(*context).res).gc);
 }
-pub unsafe extern "C" fn zif_stream_context_create(
+pub unsafe fn zif_stream_context_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5670,19 +5670,19 @@ unsafe fn apply_filter_to_stream(
         return;
     };
 }
-pub unsafe extern "C" fn zif_stream_filter_prepend(
+pub unsafe fn zif_stream_filter_prepend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     apply_filter_to_stream(false, execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_stream_filter_append(
+pub unsafe fn zif_stream_filter_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     apply_filter_to_stream(true, execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_stream_filter_remove(
+pub unsafe fn zif_stream_filter_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5794,7 +5794,7 @@ pub unsafe extern "C" fn zif_stream_filter_remove(
     php_stream_filter_remove(filter, true);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_get_line(
+pub unsafe fn zif_stream_get_line(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5970,7 +5970,7 @@ pub unsafe extern "C" fn zif_stream_get_line(
         return;
     };
 }
-pub unsafe extern "C" fn zif_stream_set_blocking(
+pub unsafe fn zif_stream_set_blocking(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6089,7 +6089,7 @@ pub unsafe extern "C" fn zif_stream_set_blocking(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_set_timeout(
+pub unsafe fn zif_stream_set_timeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6260,7 +6260,7 @@ pub unsafe extern "C" fn zif_stream_set_timeout(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_set_write_buffer(
+pub unsafe fn zif_stream_set_write_buffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6393,7 +6393,7 @@ pub unsafe extern "C" fn zif_stream_set_write_buffer(
     }) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_set_chunk_size(
+pub unsafe fn zif_stream_set_chunk_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6529,7 +6529,7 @@ pub unsafe extern "C" fn zif_stream_set_chunk_size(
     };
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_set_read_buffer(
+pub unsafe fn zif_stream_set_read_buffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6662,7 +6662,7 @@ pub unsafe extern "C" fn zif_stream_set_read_buffer(
     }) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_socket_enable_crypto(
+pub unsafe fn zif_stream_socket_enable_crypto(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6916,7 +6916,7 @@ pub unsafe extern "C" fn zif_stream_socket_enable_crypto(
         }
     };
 }
-pub unsafe extern "C" fn zif_stream_resolve_include_path(
+pub unsafe fn zif_stream_resolve_include_path(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6999,7 +6999,7 @@ pub unsafe extern "C" fn zif_stream_resolve_include_path(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_is_local(
+pub unsafe fn zif_stream_is_local(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7083,7 +7083,7 @@ pub unsafe extern "C" fn zif_stream_is_local(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_supports_lock(
+pub unsafe fn zif_stream_supports_lock(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7170,7 +7170,7 @@ pub unsafe extern "C" fn zif_stream_supports_lock(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_isatty(
+pub unsafe fn zif_stream_isatty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7279,7 +7279,7 @@ pub unsafe extern "C" fn zif_stream_isatty(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_socket_shutdown(
+pub unsafe fn zif_stream_socket_shutdown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

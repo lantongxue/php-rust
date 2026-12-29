@@ -1812,7 +1812,7 @@ pub unsafe fn xdebug_code_coverage_end_of_function(
     }
     xdebug_path_free(path);
 }
-pub unsafe extern "C" fn zif_xdebug_start_code_coverage(
+pub unsafe fn zif_xdebug_start_code_coverage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1846,7 +1846,7 @@ pub unsafe extern "C" fn zif_xdebug_start_code_coverage(
     xdebug_globals.globals.coverage.code_coverage_active = true;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_stop_code_coverage(
+pub unsafe fn zif_xdebug_stop_code_coverage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2333,7 +2333,7 @@ unsafe extern "C" fn add_file(
     }
     _efree(lines as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zif_xdebug_get_code_coverage(
+pub unsafe fn zif_xdebug_get_code_coverage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2361,7 +2361,7 @@ pub unsafe extern "C" fn zif_xdebug_get_code_coverage(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xdebug_get_function_count(
+pub unsafe fn zif_xdebug_get_function_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2369,7 +2369,7 @@ pub unsafe extern "C" fn zif_xdebug_get_function_count(
     (*__z).value.lval = xdebug_globals.globals.base.function_count as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_code_coverage_started(
+pub unsafe fn zif_xdebug_code_coverage_started(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

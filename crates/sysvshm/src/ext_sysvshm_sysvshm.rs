@@ -563,7 +563,7 @@ pub unsafe extern "C" fn zm_info_sysvshm(mut zend_module: *mut zend_module_entry
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zif_shm_attach(
+pub unsafe fn zif_shm_attach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -746,7 +746,7 @@ pub unsafe extern "C" fn zif_shm_attach(
     (*shm_list_ptr).id = shm_id;
     (*shm_list_ptr).ptr = chunk_ptr;
 }
-pub unsafe extern "C" fn zif_shm_detach(
+pub unsafe fn zif_shm_detach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -775,7 +775,7 @@ pub unsafe extern "C" fn zif_shm_detach(
     (*shm_list_ptr).ptr = ::core::ptr::null_mut::<sysvshm_chunk_head>();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_shm_remove(
+pub unsafe fn zif_shm_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -820,7 +820,7 @@ pub unsafe extern "C" fn zif_shm_remove(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_shm_put_var(
+pub unsafe fn zif_shm_put_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -884,7 +884,7 @@ pub unsafe extern "C" fn zif_shm_put_var(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_shm_get_var(
+pub unsafe fn zif_shm_get_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -956,7 +956,7 @@ pub unsafe extern "C" fn zif_shm_get_var(
         zend_unwrap_reference(return_value as *mut zval);
     }
 }
-pub unsafe extern "C" fn zif_shm_has_var(
+pub unsafe fn zif_shm_has_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -991,7 +991,7 @@ pub unsafe extern "C" fn zif_shm_has_var(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_shm_remove_var(
+pub unsafe fn zif_shm_remove_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

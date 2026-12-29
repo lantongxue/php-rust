@@ -243,7 +243,7 @@ pub unsafe fn php_getgid() -> zend_long {
     php_statpage();
     return basic_globals.page_gid;
 }
-pub unsafe extern "C" fn zif_getmyuid(
+pub unsafe fn zif_getmyuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -266,7 +266,7 @@ pub unsafe extern "C" fn zif_getmyuid(
         return;
     };
 }
-pub unsafe extern "C" fn zif_getmygid(
+pub unsafe fn zif_getmygid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -289,7 +289,7 @@ pub unsafe extern "C" fn zif_getmygid(
         return;
     };
 }
-pub unsafe extern "C" fn zif_getmypid(
+pub unsafe fn zif_getmypid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -312,7 +312,7 @@ pub unsafe extern "C" fn zif_getmypid(
         return;
     };
 }
-pub unsafe extern "C" fn zif_getmyinode(
+pub unsafe fn zif_getmyinode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -338,7 +338,7 @@ pub unsafe fn php_getlastmod() -> time_t {
     php_statpage();
     return basic_globals.page_mtime;
 }
-pub unsafe extern "C" fn zif_getlastmod(
+pub unsafe fn zif_getlastmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -1453,7 +1453,7 @@ pub unsafe fn php_password_algo_identify_ex(
         algo
     };
 }
-pub unsafe extern "C" fn zif_password_get_info(
+pub unsafe fn zif_password_get_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1602,7 +1602,7 @@ pub unsafe extern "C" fn zif_password_get_info(
         &raw mut options,
     );
 }
-pub unsafe extern "C" fn zif_password_needs_rehash(
+pub unsafe fn zif_password_needs_rehash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1782,7 +1782,7 @@ pub unsafe extern "C" fn zif_password_needs_rehash(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_password_verify(
+pub unsafe fn zif_password_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1901,7 +1901,7 @@ pub unsafe extern "C" fn zif_password_verify(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_password_hash(
+pub unsafe fn zif_password_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2076,7 +2076,7 @@ pub unsafe extern "C" fn zif_password_hash(
     (*__z_2).value.str_0 = __s as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zif_password_algos(
+pub unsafe fn zif_password_algos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

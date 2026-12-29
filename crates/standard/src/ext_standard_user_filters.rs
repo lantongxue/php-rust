@@ -761,7 +761,7 @@ pub const PHP_STREAM_BRIGADE_RES_NAME: [::core::ffi::c_char; 26] = { const __S: 
 pub const PHP_STREAM_BUCKET_RES_NAME: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"userfilter.bucket\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut le_bucket_brigade: ::core::ffi::c_int = 0;
 static mut le_bucket: ::core::ffi::c_int = 0;
-pub unsafe extern "C" fn zim_php_user_filter_filter(
+pub unsafe fn zim_php_user_filter_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -785,7 +785,7 @@ pub unsafe extern "C" fn zim_php_user_filter_filter(
     (*__z).value.lval = PSFS_ERR_FATAL as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_php_user_filter_onCreate(
+pub unsafe fn zim_php_user_filter_onCreate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -798,7 +798,7 @@ pub unsafe extern "C" fn zim_php_user_filter_onCreate(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_php_user_filter_onClose(
+pub unsafe fn zim_php_user_filter_onClose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1336,7 +1336,7 @@ unsafe extern "C" fn filter_item_dtor(mut zv: *mut zval) {
     );
     _efree(fdat as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zif_stream_bucket_make_writeable(
+pub unsafe fn zif_stream_bucket_make_writeable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1671,19 +1671,19 @@ unsafe fn php_stream_bucket_attach(
         php_stream_bucket_prepend(brigade, bucket);
     };
 }
-pub unsafe extern "C" fn zif_stream_bucket_prepend(
+pub unsafe fn zif_stream_bucket_prepend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_stream_bucket_attach(0 as ::core::ffi::c_int, execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_stream_bucket_append(
+pub unsafe fn zif_stream_bucket_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_stream_bucket_attach(1 as ::core::ffi::c_int, execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_stream_bucket_new(
+pub unsafe fn zif_stream_bucket_new(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1916,7 +1916,7 @@ pub unsafe extern "C" fn zif_stream_bucket_new(
         (*bucket).buflen as zend_long,
     );
 }
-pub unsafe extern "C" fn zif_stream_get_filters(
+pub unsafe fn zif_stream_get_filters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1981,7 +1981,7 @@ pub unsafe extern "C" fn zif_stream_get_filters(
         return;
     };
 }
-pub unsafe extern "C" fn zif_stream_filter_register(
+pub unsafe fn zif_stream_filter_register(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

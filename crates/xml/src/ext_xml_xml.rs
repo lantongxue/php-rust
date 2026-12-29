@@ -3174,13 +3174,13 @@ unsafe fn php_xml_parser_create_impl(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe extern "C" fn zif_xml_parser_create(
+pub unsafe fn zif_xml_parser_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xml_parser_create_impl(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_xml_parser_create_ns(
+pub unsafe fn zif_xml_parser_create_ns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3226,7 +3226,7 @@ unsafe fn php_xml_check_string_method_arg(
     (*parser_handler_fcc).object = object;
     return true_0 != 0;
 }
-pub unsafe extern "C" fn zif_xml_set_object(
+pub unsafe fn zif_xml_set_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3548,7 +3548,7 @@ pub unsafe extern "C" fn zif_xml_set_object(
     zend_gc_addref(&mut (*(*parser).object).gc);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_set_element_handler(
+pub unsafe fn zif_xml_set_element_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3890,7 +3890,7 @@ unsafe fn php_xml_set_handler_parse_callable(
         return;
     };
 }
-pub unsafe extern "C" fn zif_xml_set_character_data_handler(
+pub unsafe fn zif_xml_set_character_data_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3930,7 +3930,7 @@ pub unsafe extern "C" fn zif_xml_set_character_data_handler(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_set_processing_instruction_handler(
+pub unsafe fn zif_xml_set_processing_instruction_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3973,7 +3973,7 @@ pub unsafe extern "C" fn zif_xml_set_processing_instruction_handler(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_set_default_handler(
+pub unsafe fn zif_xml_set_default_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4013,7 +4013,7 @@ pub unsafe extern "C" fn zif_xml_set_default_handler(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_set_unparsed_entity_decl_handler(
+pub unsafe fn zif_xml_set_unparsed_entity_decl_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4053,7 +4053,7 @@ pub unsafe extern "C" fn zif_xml_set_unparsed_entity_decl_handler(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_set_notation_decl_handler(
+pub unsafe fn zif_xml_set_notation_decl_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4093,7 +4093,7 @@ pub unsafe extern "C" fn zif_xml_set_notation_decl_handler(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_set_external_entity_ref_handler(
+pub unsafe fn zif_xml_set_external_entity_ref_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4133,7 +4133,7 @@ pub unsafe extern "C" fn zif_xml_set_external_entity_ref_handler(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_set_start_namespace_decl_handler(
+pub unsafe fn zif_xml_set_start_namespace_decl_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4173,7 +4173,7 @@ pub unsafe extern "C" fn zif_xml_set_start_namespace_decl_handler(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_set_end_namespace_decl_handler(
+pub unsafe fn zif_xml_set_end_namespace_decl_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4213,7 +4213,7 @@ pub unsafe extern "C" fn zif_xml_set_end_namespace_decl_handler(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_parse(
+pub unsafe fn zif_xml_parse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4249,7 +4249,7 @@ pub unsafe extern "C" fn zif_xml_parse(
     (*__z).value.lval = xml_parse_helper(parser, data, data_len, isFinal) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_parse_into_struct(
+pub unsafe fn zif_xml_parse_into_struct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4348,7 +4348,7 @@ pub unsafe extern "C" fn zif_xml_parse_into_struct(
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_get_error_code(
+pub unsafe fn zif_xml_get_error_code(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4368,7 +4368,7 @@ pub unsafe extern "C" fn zif_xml_get_error_code(
     (*__z).value.lval = php_XML_GetErrorCode((*parser).parser) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_error_string(
+pub unsafe fn zif_xml_error_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4397,7 +4397,7 @@ pub unsafe extern "C" fn zif_xml_error_string(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-pub unsafe extern "C" fn zif_xml_get_current_line_number(
+pub unsafe fn zif_xml_get_current_line_number(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4417,7 +4417,7 @@ pub unsafe extern "C" fn zif_xml_get_current_line_number(
     (*__z).value.lval = php_XML_GetCurrentLineNumber((*parser).parser) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_get_current_column_number(
+pub unsafe fn zif_xml_get_current_column_number(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4437,7 +4437,7 @@ pub unsafe extern "C" fn zif_xml_get_current_column_number(
     (*__z).value.lval = php_XML_GetCurrentColumnNumber((*parser).parser) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_get_current_byte_index(
+pub unsafe fn zif_xml_get_current_byte_index(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4457,7 +4457,7 @@ pub unsafe extern "C" fn zif_xml_get_current_byte_index(
     (*__z).value.lval = php_XML_GetCurrentByteIndex((*parser).parser) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_parser_free(
+pub unsafe fn zif_xml_parser_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4485,7 +4485,7 @@ pub unsafe extern "C" fn zif_xml_parser_free(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_parser_set_option(
+pub unsafe fn zif_xml_parser_set_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4581,7 +4581,7 @@ pub unsafe extern "C" fn zif_xml_parser_set_option(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xml_parser_get_option(
+pub unsafe fn zif_xml_parser_get_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

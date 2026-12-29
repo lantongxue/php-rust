@@ -896,7 +896,7 @@ unsafe extern "C" fn validate_deprecated(
     }
     ::core::ptr::null_mut::<zend_string>()
 }
-pub unsafe extern "C" fn zim_Attribute___construct(
+pub unsafe fn zim_Attribute___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -971,7 +971,7 @@ pub unsafe extern "C" fn zim_Attribute___construct(
     (*__z_0).value.lval = flags;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ReturnTypeWillChange___construct(
+pub unsafe fn zim_ReturnTypeWillChange___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -983,7 +983,7 @@ pub unsafe extern "C" fn zim_ReturnTypeWillChange___construct(
         return;
     }
 }
-pub unsafe extern "C" fn zim_AllowDynamicProperties___construct(
+pub unsafe fn zim_AllowDynamicProperties___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -995,7 +995,7 @@ pub unsafe extern "C" fn zim_AllowDynamicProperties___construct(
         return;
     }
 }
-pub unsafe extern "C" fn zim_SensitiveParameter___construct(
+pub unsafe fn zim_SensitiveParameter___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1019,7 +1019,7 @@ pub unsafe fn zend_sensitive_parameter_value_init(
         value,
     );
 }
-pub unsafe extern "C" fn zim_SensitiveParameterValue___construct(
+pub unsafe fn zim_SensitiveParameterValue___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1075,7 +1075,7 @@ pub unsafe extern "C" fn zim_SensitiveParameterValue___construct(
     }
     zend_sensitive_parameter_value_init((*execute_data).This.value.obj as *mut zend_object, value);
 }
-pub unsafe extern "C" fn zim_SensitiveParameterValue_getValue(
+pub unsafe fn zim_SensitiveParameterValue_getValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1098,7 +1098,7 @@ pub unsafe extern "C" fn zim_SensitiveParameterValue_getValue(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zim_SensitiveParameterValue___debugInfo(
+pub unsafe fn zim_SensitiveParameterValue___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1119,7 +1119,7 @@ extern "C" fn attributes_sensitive_parameter_value_get_properties_for(
 ) -> *mut HashTable {
     return ::core::ptr::null_mut::<HashTable>();
 }
-pub unsafe extern "C" fn zim_Override___construct(
+pub unsafe fn zim_Override___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1131,7 +1131,7 @@ pub unsafe extern "C" fn zim_Override___construct(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Deprecated___construct(
+pub unsafe fn zim_Deprecated___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1303,7 +1303,7 @@ unsafe extern "C" fn validate_nodiscard(
     (*op_array).fn_flags |= crate::zend_type_core::nodiscard_flag();
     return ::core::ptr::null_mut::<zend_string>();
 }
-pub unsafe extern "C" fn zim_NoDiscard___construct(
+pub unsafe fn zim_NoDiscard___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

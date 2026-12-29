@@ -461,7 +461,7 @@ pub unsafe extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_ent
     }
     free(func_name as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zif_xdebug_start_function_monitor(
+pub unsafe fn zif_xdebug_start_function_monitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -520,7 +520,7 @@ pub unsafe extern "C" fn zif_xdebug_start_function_monitor(
     xdebug_disable_opcache_optimizer();
     xdebug_globals.globals.develop.do_monitor_functions = true;
 }
-pub unsafe extern "C" fn zif_xdebug_stop_function_monitor(
+pub unsafe fn zif_xdebug_stop_function_monitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -549,7 +549,7 @@ pub unsafe extern "C" fn zif_xdebug_stop_function_monitor(
     }
     xdebug_globals.globals.develop.do_monitor_functions = false;
 }
-pub unsafe extern "C" fn zif_xdebug_get_monitored_functions(
+pub unsafe fn zif_xdebug_get_monitored_functions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

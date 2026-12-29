@@ -726,7 +726,7 @@ unsafe extern "C" fn test_traversable_get_iterator(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     return iterator as *mut zend_object_iterator;
 }
-pub(crate) unsafe extern "C" fn zim_ZendTest_Iterators_TraversableTest___construct(
+pub(crate) unsafe fn zim_ZendTest_Iterators_TraversableTest___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -737,7 +737,7 @@ pub(crate) unsafe extern "C" fn zim_ZendTest_Iterators_TraversableTest___constru
         return;
     }
 }
-unsafe extern "C" fn zim_ZendTest_Iterators_TraversableTest_getIterator(
+unsafe fn zim_ZendTest_Iterators_TraversableTest_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

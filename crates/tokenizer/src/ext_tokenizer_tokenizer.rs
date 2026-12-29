@@ -982,7 +982,7 @@ unsafe fn php_token_get_text(mut obj: *mut zval) -> *mut zend_string {
     }
     return (*text_zval).value.str_0 as *mut zend_string;
 }
-pub unsafe extern "C" fn zim_PhpToken_tokenize(
+pub unsafe fn zim_PhpToken_tokenize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1113,7 +1113,7 @@ pub unsafe extern "C" fn zim_PhpToken_tokenize(
         return;
     }
 }
-pub unsafe extern "C" fn zim_PhpToken___construct(
+pub unsafe fn zim_PhpToken___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1322,7 +1322,7 @@ pub unsafe extern "C" fn zim_PhpToken___construct(
     (*__z_6).value.lval = pos;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_PhpToken_is(
+pub unsafe fn zim_PhpToken_is(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1485,7 +1485,7 @@ pub unsafe extern "C" fn zim_PhpToken_is(
         return;
     };
 }
-pub unsafe extern "C" fn zim_PhpToken_isIgnorable(
+pub unsafe fn zim_PhpToken_isIgnorable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1511,7 +1511,7 @@ pub unsafe extern "C" fn zim_PhpToken_isIgnorable(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_PhpToken_getTokenName(
+pub unsafe fn zim_PhpToken_getTokenName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1552,7 +1552,7 @@ pub unsafe extern "C" fn zim_PhpToken_getTokenName(
         return;
     };
 }
-pub unsafe extern "C" fn zim_PhpToken___toString(
+pub unsafe fn zim_PhpToken___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2249,7 +2249,7 @@ unsafe fn tokenize_common(
         return php_zend_type_core::value_is_nonzero(success);
     };
 }
-pub unsafe extern "C" fn zif_token_get_all(
+pub unsafe fn zif_token_get_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2367,7 +2367,7 @@ pub unsafe extern "C" fn zif_token_get_all(
         return;
     }
 }
-pub unsafe extern "C" fn zif_token_name(
+pub unsafe fn zif_token_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

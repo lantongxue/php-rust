@@ -683,7 +683,7 @@ unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
     }
     fflush(xdebug_globals.globals.gc_stats.file);
 }
-pub unsafe extern "C" fn zif_xdebug_get_gcstats_filename(
+pub unsafe fn zif_xdebug_get_gcstats_filename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -706,7 +706,7 @@ pub unsafe extern "C" fn zif_xdebug_get_gcstats_filename(
         return;
     };
 }
-pub unsafe extern "C" fn zif_xdebug_start_gcstats(
+pub unsafe fn zif_xdebug_start_gcstats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -762,7 +762,7 @@ pub unsafe extern "C" fn zif_xdebug_start_gcstats(
     xdebug_globals.globals.gc_stats.active = false;
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_stop_gcstats(
+pub unsafe fn zif_xdebug_stop_gcstats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -786,7 +786,7 @@ pub unsafe extern "C" fn zif_xdebug_stop_gcstats(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_get_gc_run_count(
+pub unsafe fn zif_xdebug_get_gc_run_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -809,7 +809,7 @@ pub unsafe extern "C" fn zif_xdebug_get_gc_run_count(
     (*__z).value.lval = status.runs as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_get_gc_total_collected_roots(
+pub unsafe fn zif_xdebug_get_gc_total_collected_roots(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

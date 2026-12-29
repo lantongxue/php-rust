@@ -2158,7 +2158,7 @@ unsafe extern "C" fn donc_do_operation(
     }
     return status;
 }
-unsafe extern "C" fn zim_DoOperationNoCast___construct(
+unsafe fn zim_DoOperationNoCast___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2377,7 +2377,7 @@ unsafe extern "C" fn float_castable_no_operation_cast_object(
     }
     return FAILURE;
 }
-unsafe extern "C" fn zim_FloatCastableNoOperations___construct(
+unsafe fn zim_FloatCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2540,7 +2540,7 @@ unsafe extern "C" fn numeric_castable_no_operation_cast_object(
     }
     return FAILURE;
 }
-unsafe extern "C" fn zim_NumericCastableNoOperations___construct(
+unsafe fn zim_NumericCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

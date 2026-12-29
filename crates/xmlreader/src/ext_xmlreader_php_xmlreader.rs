@@ -1915,7 +1915,7 @@ unsafe fn php_xmlreader_set_relaxng_schema(
         return;
     };
 }
-pub unsafe extern "C" fn zim_XMLReader_close(
+pub unsafe fn zim_XMLReader_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1937,7 +1937,7 @@ pub unsafe extern "C" fn zim_XMLReader_close(
     xmlreader_free_resources(intern);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_XMLReader_getAttribute(
+pub unsafe fn zim_XMLReader_getAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1950,7 +1950,7 @@ pub unsafe extern "C" fn zim_XMLReader_getAttribute(
         ),
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_getAttributeNo(
+pub unsafe fn zim_XMLReader_getAttributeNo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1981,7 +1981,7 @@ pub unsafe extern "C" fn zim_XMLReader_getAttributeNo(
         xmlFree.expect("non-null function pointer")(retchar as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_XMLReader_getAttributeNs(
+pub unsafe fn zim_XMLReader_getAttributeNs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2031,7 +2031,7 @@ pub unsafe extern "C" fn zim_XMLReader_getAttributeNs(
         xmlFree.expect("non-null function pointer")(retchar as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_XMLReader_getParserProperty(
+pub unsafe fn zim_XMLReader_getParserProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2071,7 +2071,7 @@ pub unsafe extern "C" fn zim_XMLReader_getParserProperty(
     (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(retval) { IS_TRUE } else { IS_FALSE })
         as uint32_t;
 }
-pub unsafe extern "C" fn zim_XMLReader_isValid(
+pub unsafe fn zim_XMLReader_isValid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2084,7 +2084,7 @@ pub unsafe extern "C" fn zim_XMLReader_isValid(
         ),
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_lookupNamespace(
+pub unsafe fn zim_XMLReader_lookupNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2097,7 +2097,7 @@ pub unsafe extern "C" fn zim_XMLReader_lookupNamespace(
         ),
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_moveToAttribute(
+pub unsafe fn zim_XMLReader_moveToAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2132,7 +2132,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToAttribute(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_XMLReader_moveToAttributeNo(
+pub unsafe fn zim_XMLReader_moveToAttributeNo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2162,7 +2162,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToAttributeNo(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_XMLReader_moveToAttributeNs(
+pub unsafe fn zim_XMLReader_moveToAttributeNs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2211,7 +2211,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToAttributeNs(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_XMLReader_moveToElement(
+pub unsafe fn zim_XMLReader_moveToElement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2224,7 +2224,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToElement(
         ),
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_moveToFirstAttribute(
+pub unsafe fn zim_XMLReader_moveToFirstAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2237,7 +2237,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToFirstAttribute(
         ),
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_moveToNextAttribute(
+pub unsafe fn zim_XMLReader_moveToNextAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2250,7 +2250,7 @@ pub unsafe extern "C" fn zim_XMLReader_moveToNextAttribute(
         ),
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_read(
+pub unsafe fn zim_XMLReader_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2288,7 +2288,7 @@ pub unsafe extern "C" fn zim_XMLReader_read(
         return;
     };
 }
-pub unsafe extern "C" fn zim_XMLReader_next(
+pub unsafe fn zim_XMLReader_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2479,13 +2479,13 @@ unsafe fn xml_reader_from_uri(
     (*intern).ptr = reader;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_XMLReader_open(
+pub unsafe fn zim_XMLReader_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     xml_reader_from_uri(execute_data, return_value, xmlreader_class_entry, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_XMLReader_fromUri(
+pub unsafe fn zim_XMLReader_fromUri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2515,7 +2515,7 @@ unsafe extern "C" fn xml_reader_stream_close(
     zend_list_delete(resource);
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zim_XMLReader_fromStream(
+pub unsafe fn zim_XMLReader_fromStream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2780,7 +2780,7 @@ pub unsafe extern "C" fn zim_XMLReader_fromStream(
         xmlFreeTextReader(reader);
     };
 }
-pub unsafe extern "C" fn zim_XMLReader_readInnerXml(
+pub unsafe fn zim_XMLReader_readInnerXml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2793,7 +2793,7 @@ pub unsafe extern "C" fn zim_XMLReader_readInnerXml(
         ),
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_readOuterXml(
+pub unsafe fn zim_XMLReader_readOuterXml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2806,7 +2806,7 @@ pub unsafe extern "C" fn zim_XMLReader_readOuterXml(
         ),
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_readString(
+pub unsafe fn zim_XMLReader_readString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2819,7 +2819,7 @@ pub unsafe extern "C" fn zim_XMLReader_readString(
         ),
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_setSchema(
+pub unsafe fn zim_XMLReader_setSchema(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2891,7 +2891,7 @@ pub unsafe extern "C" fn zim_XMLReader_setSchema(
         return;
     };
 }
-pub unsafe extern "C" fn zim_XMLReader_setParserProperty(
+pub unsafe fn zim_XMLReader_setParserProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2933,13 +2933,13 @@ pub unsafe extern "C" fn zim_XMLReader_setParserProperty(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_XMLReader_setRelaxNGSchema(
+pub unsafe fn zim_XMLReader_setRelaxNGSchema(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xmlreader_set_relaxng_schema(execute_data, return_value, XMLREADER_LOAD_FILE);
 }
-pub unsafe extern "C" fn zim_XMLReader_setRelaxNGSchemaSource(
+pub unsafe fn zim_XMLReader_setRelaxNGSchemaSource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3132,7 +3132,7 @@ unsafe fn xml_reader_from_string(
         return;
     };
 }
-pub unsafe extern "C" fn zim_XMLReader_XML(
+pub unsafe fn zim_XMLReader_XML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3143,7 +3143,7 @@ pub unsafe extern "C" fn zim_XMLReader_XML(
         false_0 != 0,
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_fromString(
+pub unsafe fn zim_XMLReader_fromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3154,7 +3154,7 @@ pub unsafe extern "C" fn zim_XMLReader_fromString(
         true_0 != 0,
     );
 }
-pub unsafe extern "C" fn zim_XMLReader_expand(
+pub unsafe fn zim_XMLReader_expand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

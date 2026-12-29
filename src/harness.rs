@@ -5212,11 +5212,11 @@ pub unsafe fn request_startup() {
             },
             default_value: ::core::ptr::null(),
         }]));
-        type CgiZif = unsafe extern "C" fn(
+        type CgiZif = unsafe fn(
             *mut bf::zend_execute_data,
             *mut bf::zval,
         );
-        type CgiSrcZif = unsafe extern "C" fn(
+        type CgiSrcZif = unsafe fn(
             *mut crate::zend_execute::zend_execute_data,
             *mut crate::zend::zval,
         );
@@ -5393,8 +5393,8 @@ pub unsafe fn request_startup() {
         bf::zend_function_entry {
             fname: b"dl\0".as_ptr() as *const c_char,
             handler: Some(std::mem::transmute::<
-                unsafe extern "C" fn(*mut dlm::zend_execute_data, *mut dlm::zval),
-                unsafe extern "C" fn(*mut bf::zend_execute_data, *mut bf::zval),
+                unsafe fn(*mut dlm::zend_execute_data, *mut dlm::zval),
+                unsafe fn(*mut bf::zend_execute_data, *mut bf::zval),
             >(dlm::zif_dl)),
             arg_info: dl_arginfo.as_ptr() as *const bf::_zend_internal_arg_info,
             num_args: 1,
@@ -5476,11 +5476,11 @@ pub unsafe fn request_startup() {
     // zval are the zend_execute / zend flavours, transmuted to the
     // bf flavour like `dl`'s handler above (explicit type params —
     // a bare transmute sees the zero-sized fn-item type).
-    type Zif = unsafe extern "C" fn(
+    type Zif = unsafe fn(
         *mut bf::zend_execute_data,
         *mut bf::zval,
     );
-    type SrcZif = unsafe extern "C" fn(
+    type SrcZif = unsafe fn(
         *mut crate::zend_execute::zend_execute_data,
         *mut crate::zend::zval,
     );

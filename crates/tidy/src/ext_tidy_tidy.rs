@@ -3320,7 +3320,7 @@ unsafe extern "C" fn php_tidy_output_handler(
     }
     return status;
 }
-pub unsafe extern "C" fn zif_tidy_parse_string(
+pub unsafe fn zif_tidy_parse_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3494,7 +3494,7 @@ pub unsafe extern "C" fn zif_tidy_parse_string(
         return;
     }
 }
-pub unsafe extern "C" fn zif_tidy_get_error_buffer(
+pub unsafe fn zif_tidy_get_error_buffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3532,7 +3532,7 @@ pub unsafe extern "C" fn zif_tidy_get_error_buffer(
         return;
     };
 }
-pub unsafe extern "C" fn zif_tidy_get_output(
+pub unsafe fn zif_tidy_get_output(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3579,7 +3579,7 @@ pub unsafe extern "C" fn zif_tidy_get_output(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     tidyBufFree(&raw mut output);
 }
-pub unsafe extern "C" fn zif_tidy_parse_file(
+pub unsafe fn zif_tidy_parse_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3810,7 +3810,7 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
     }
     zend_string_release_ex(contents as *mut zend_string, false);
 }
-pub unsafe extern "C" fn zif_tidy_clean_repair(
+pub unsafe fn zif_tidy_clean_repair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3840,19 +3840,19 @@ pub unsafe extern "C" fn zif_tidy_clean_repair(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_repair_string(
+pub unsafe fn zif_tidy_repair_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_quick_repair(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zif_tidy_repair_file(
+pub unsafe fn zif_tidy_repair_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_quick_repair(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zif_tidy_diagnose(
+pub unsafe fn zif_tidy_diagnose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3884,7 +3884,7 @@ pub unsafe extern "C" fn zif_tidy_diagnose(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_get_release(
+pub unsafe fn zif_tidy_get_release(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3905,7 +3905,7 @@ pub unsafe extern "C" fn zif_tidy_get_release(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_get_opt_doc(
+pub unsafe fn zif_tidy_get_opt_doc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3969,7 +3969,7 @@ pub unsafe extern "C" fn zif_tidy_get_opt_doc(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_get_config(
+pub unsafe fn zif_tidy_get_config(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4039,7 +4039,7 @@ pub unsafe extern "C" fn zif_tidy_get_config(
         }
     }
 }
-pub unsafe extern "C" fn zif_tidy_get_status(
+pub unsafe fn zif_tidy_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4066,7 +4066,7 @@ pub unsafe extern "C" fn zif_tidy_get_status(
     (*__z).value.lval = tidyStatus((*(*obj).ptdoc).doc) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_get_html_ver(
+pub unsafe fn zif_tidy_get_html_ver(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4101,7 +4101,7 @@ pub unsafe extern "C" fn zif_tidy_get_html_ver(
     (*__z).value.lval = tidyDetectedHtmlVersion((*(*obj).ptdoc).doc) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_is_xhtml(
+pub unsafe fn zif_tidy_is_xhtml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4140,7 +4140,7 @@ pub unsafe extern "C" fn zif_tidy_is_xhtml(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_is_xml(
+pub unsafe fn zif_tidy_is_xml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4179,7 +4179,7 @@ pub unsafe extern "C" fn zif_tidy_is_xml(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_error_count(
+pub unsafe fn zif_tidy_error_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4206,7 +4206,7 @@ pub unsafe extern "C" fn zif_tidy_error_count(
     (*__z).value.lval = tidyErrorCount((*(*obj).ptdoc).doc) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_warning_count(
+pub unsafe fn zif_tidy_warning_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4233,7 +4233,7 @@ pub unsafe extern "C" fn zif_tidy_warning_count(
     (*__z).value.lval = tidyWarningCount((*(*obj).ptdoc).doc) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_access_count(
+pub unsafe fn zif_tidy_access_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4260,7 +4260,7 @@ pub unsafe extern "C" fn zif_tidy_access_count(
     (*__z).value.lval = tidyAccessWarningCount((*(*obj).ptdoc).doc) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_config_count(
+pub unsafe fn zif_tidy_config_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4287,7 +4287,7 @@ pub unsafe extern "C" fn zif_tidy_config_count(
     (*__z).value.lval = tidyConfigErrorCount((*(*obj).ptdoc).doc) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_getopt(
+pub unsafe fn zif_tidy_getopt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4368,7 +4368,7 @@ pub unsafe extern "C" fn zif_tidy_getopt(
         _ => {}
     };
 }
-pub unsafe extern "C" fn zim_tidy___construct(
+pub unsafe fn zim_tidy___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4618,7 +4618,7 @@ pub unsafe extern "C" fn zim_tidy___construct(
         );
     }
 }
-pub unsafe extern "C" fn zim_tidy_parseFile(
+pub unsafe fn zim_tidy_parseFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4853,7 +4853,7 @@ pub unsafe extern "C" fn zim_tidy_parseFile(
     }) as uint32_t;
     zend_string_release_ex(contents as *mut zend_string, false);
 }
-pub unsafe extern "C" fn zim_tidy_parseString(
+pub unsafe fn zim_tidy_parseString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5030,31 +5030,31 @@ pub unsafe extern "C" fn zim_tidy_parseString(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_tidy_get_root(
+pub unsafe fn zif_tidy_get_root(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_create_node(execute_data, return_value, is_root_node);
 }
-pub unsafe extern "C" fn zif_tidy_get_html(
+pub unsafe fn zif_tidy_get_html(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_create_node(execute_data, return_value, is_html_node);
 }
-pub unsafe extern "C" fn zif_tidy_get_head(
+pub unsafe fn zif_tidy_get_head(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_create_node(execute_data, return_value, is_head_node);
 }
-pub unsafe extern "C" fn zif_tidy_get_body(
+pub unsafe fn zif_tidy_get_body(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_create_node(execute_data, return_value, is_body_node);
 }
-pub unsafe extern "C" fn zim_tidyNode_hasChildren(
+pub unsafe fn zim_tidyNode_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5075,7 +5075,7 @@ pub unsafe extern "C" fn zim_tidyNode_hasChildren(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_tidyNode_hasSiblings(
+pub unsafe fn zim_tidyNode_hasSiblings(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5098,7 +5098,7 @@ pub unsafe extern "C" fn zim_tidyNode_hasSiblings(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_tidyNode_isComment(
+pub unsafe fn zim_tidyNode_isComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5122,7 +5122,7 @@ pub unsafe extern "C" fn zim_tidyNode_isComment(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_tidyNode_isHtml(
+pub unsafe fn zim_tidyNode_isHtml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5148,7 +5148,7 @@ pub unsafe extern "C" fn zim_tidyNode_isHtml(
         }
     };
 }
-pub unsafe extern "C" fn zim_tidyNode_isText(
+pub unsafe fn zim_tidyNode_isText(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5172,7 +5172,7 @@ pub unsafe extern "C" fn zim_tidyNode_isText(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_tidyNode_isJste(
+pub unsafe fn zim_tidyNode_isJste(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5196,7 +5196,7 @@ pub unsafe extern "C" fn zim_tidyNode_isJste(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_tidyNode_isAsp(
+pub unsafe fn zim_tidyNode_isAsp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5220,7 +5220,7 @@ pub unsafe extern "C" fn zim_tidyNode_isAsp(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_tidyNode_isPhp(
+pub unsafe fn zim_tidyNode_isPhp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5244,7 +5244,7 @@ pub unsafe extern "C" fn zim_tidyNode_isPhp(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_tidyNode_getParent(
+pub unsafe fn zim_tidyNode_getParent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5264,7 +5264,7 @@ pub unsafe extern "C" fn zim_tidyNode_getParent(
         tidy_create_node_object(return_value, (*obj).ptdoc, parent_node);
     }
 }
-pub unsafe extern "C" fn zim_tidyNode_getPreviousSibling(
+pub unsafe fn zim_tidyNode_getPreviousSibling(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5284,7 +5284,7 @@ pub unsafe extern "C" fn zim_tidyNode_getPreviousSibling(
         tidy_create_node_object(return_value, (*obj).ptdoc, previous_node);
     }
 }
-pub unsafe extern "C" fn zim_tidyNode_getNextSibling(
+pub unsafe fn zim_tidyNode_getNextSibling(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5304,7 +5304,7 @@ pub unsafe extern "C" fn zim_tidyNode_getNextSibling(
         tidy_create_node_object(return_value, (*obj).ptdoc, next_node);
     }
 }
-pub unsafe extern "C" fn zim_tidyNode___construct(
+pub unsafe fn zim_tidyNode___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -2532,7 +2532,7 @@ pub unsafe fn xdebug_debugger_restart_if_pid_changed() {
         xdebug_restart_debugger();
     }
 }
-pub unsafe extern "C" fn zif_xdebug_break(
+pub unsafe fn zif_xdebug_break(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2557,7 +2557,7 @@ pub unsafe extern "C" fn zif_xdebug_break(
     >();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_connect_to_client(
+pub unsafe fn zif_xdebug_connect_to_client(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2575,7 +2575,7 @@ pub unsafe extern "C" fn zif_xdebug_connect_to_client(
         as ::core::ffi::c_int;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_is_debugger_active(
+pub unsafe fn zif_xdebug_is_debugger_active(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2589,7 +2589,7 @@ pub unsafe extern "C" fn zif_xdebug_is_debugger_active(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_notify(
+pub unsafe fn zif_xdebug_notify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

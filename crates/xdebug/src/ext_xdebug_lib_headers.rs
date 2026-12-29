@@ -415,7 +415,7 @@ pub unsafe fn xdebug_lib_zend_shutdown_restore_sapi_headers() {
     sapi_module.header_handler = xdebug_orig_header_handler;
     xdebug_orig_header_handler = None;
 }
-pub unsafe extern "C" fn zif_xdebug_get_headers(
+pub unsafe fn zif_xdebug_get_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

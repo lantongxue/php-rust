@@ -643,7 +643,7 @@ pub unsafe extern "C" fn xdebug_filter_run(mut fse: *mut function_stack_entry) {
         );
     }
 }
-pub unsafe extern "C" fn zif_xdebug_set_filter(
+pub unsafe fn zif_xdebug_set_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

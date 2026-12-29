@@ -838,7 +838,7 @@ unsafe fn delegate_transfer_result(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-unsafe extern "C" fn zim__ZendTestFiber___construct(
+unsafe fn zim__ZendTestFiber___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -927,7 +927,7 @@ unsafe extern "C" fn zim__ZendTestFiber___construct(
         zval_addref_p(_pz as *mut zval);
     }
 }
-unsafe extern "C" fn zim__ZendTestFiber_start(
+unsafe fn zim__ZendTestFiber_start(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1015,7 +1015,7 @@ unsafe extern "C" fn zim__ZendTestFiber_start(
     );
     delegate_transfer_result(fiber, &raw mut transfer, execute_data, return_value);
 }
-unsafe extern "C" fn zim__ZendTestFiber_suspend(
+unsafe fn zim__ZendTestFiber_suspend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1090,7 +1090,7 @@ unsafe extern "C" fn zim__ZendTestFiber_suspend(
     }
     delegate_transfer_result(fiber, &raw mut transfer, execute_data, return_value);
 }
-unsafe extern "C" fn zim__ZendTestFiber_resume(
+unsafe fn zim__ZendTestFiber_resume(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1175,7 +1175,7 @@ unsafe extern "C" fn zim__ZendTestFiber_resume(
     );
     delegate_transfer_result(fiber, &raw mut transfer, execute_data, return_value);
 }
-unsafe extern "C" fn zim__ZendTestFiber_pipeTo(
+unsafe fn zim__ZendTestFiber_pipeTo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

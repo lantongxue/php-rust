@@ -2799,7 +2799,7 @@ pub unsafe fn xdebug_base_use_xdebug_throw_exception_hook() {
         xdebug_throw_exception_hook,
     );
 }
-pub unsafe extern "C" fn zif_xdebug_set_time_limit(
+pub unsafe fn zif_xdebug_set_time_limit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2810,7 +2810,7 @@ pub unsafe extern "C" fn zif_xdebug_set_time_limit(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_error_reporting(
+pub unsafe fn zif_xdebug_error_reporting(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2826,21 +2826,21 @@ pub unsafe extern "C" fn zif_xdebug_error_reporting(
     orig_error_reporting_func
         .expect("non-null function pointer")(execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_xdebug_pcntl_exec(
+pub unsafe fn zif_xdebug_pcntl_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     xdebug_profiler_pcntl_exec_handler();
     orig_pcntl_exec_func.expect("non-null function pointer")(execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_xdebug_exit(
+pub unsafe fn zif_xdebug_exit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     orig_exit_func.expect("non-null function pointer")(execute_data, return_value);
     xdebug_profiler_exit_function_handler();
 }
-pub unsafe extern "C" fn zif_xdebug_pcntl_fork(
+pub unsafe fn zif_xdebug_pcntl_fork(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

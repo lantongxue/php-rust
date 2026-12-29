@@ -642,7 +642,7 @@ pub unsafe fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
             "non-null function pointer",
         )(xdebug_globals.globals.tracing.trace_context);
 }
-pub unsafe extern "C" fn zif_xdebug_start_trace(
+pub unsafe fn zif_xdebug_start_trace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -715,7 +715,7 @@ pub unsafe extern "C" fn zif_xdebug_start_trace(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_stop_trace(
+pub unsafe fn zif_xdebug_stop_trace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -759,7 +759,7 @@ pub unsafe extern "C" fn zif_xdebug_stop_trace(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     xdebug_stop_trace();
 }
-pub unsafe extern "C" fn zif_xdebug_get_tracefile_name(
+pub unsafe fn zif_xdebug_get_tracefile_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

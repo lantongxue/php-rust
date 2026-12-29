@@ -1594,7 +1594,7 @@ static mut zend_test_class_handlers: zend_object_handlers = _zend_object_handler
     get_properties_for: None,
 };
 static mut le_throwing_resource: ::core::ffi::c_int = 0;
-unsafe extern "C" fn zif_zend_test_func(
+unsafe fn zif_zend_test_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1622,7 +1622,7 @@ unsafe extern "C" fn zif_zend_test_func(
     }
     (*execute_data).func = ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn zif_zend_trigger_bailout(
+unsafe fn zif_zend_trigger_bailout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1635,7 +1635,7 @@ unsafe extern "C" fn zif_zend_trigger_bailout(
     zend_error(E_ERROR, b"Bailout\0" as *const u8 as *const ::core::ffi::c_char);
 }
 use crate::iterators::zim_ZendTest_Iterators_TraversableTest___construct as zif_zend_test_array_return;
-unsafe extern "C" fn zif_zend_test_nullable_array_return(
+unsafe fn zif_zend_test_nullable_array_return(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1660,7 +1660,7 @@ unsafe extern "C" fn pass2(
 ) {
     php_printf(b"pass2\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn zif_zend_test_deprecated(
+unsafe fn zif_zend_test_deprecated(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1672,7 +1672,7 @@ unsafe extern "C" fn zif_zend_test_deprecated(
     );
 }
 use self::zif_zend_test_array_return as zif_zend_test_deprecated_attr;
-unsafe extern "C" fn zif_zend_test_nodiscard(
+unsafe fn zif_zend_test_nodiscard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1687,7 +1687,7 @@ unsafe extern "C" fn zif_zend_test_nodiscard(
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 use self::zif_zend_test_nodiscard as zif_zend_test_deprecated_nodiscard;
-unsafe extern "C" fn zif_zend_create_unterminated_string(
+unsafe fn zif_zend_create_unterminated_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1718,7 +1718,7 @@ unsafe extern "C" fn zif_zend_create_unterminated_string(
         IS_STRING_EX
     }) as uint32_t;
 }
-unsafe extern "C" fn zif_zend_terminate_string(
+unsafe fn zif_zend_terminate_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1734,7 +1734,7 @@ unsafe extern "C" fn zif_zend_terminate_string(
     *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize) = '\0'
         as i32 as ::core::ffi::c_char;
 }
-unsafe extern "C" fn zif_zend_leak_bytes(
+unsafe fn zif_zend_leak_bytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1877,7 +1877,7 @@ unsafe extern "C" fn zif_zend_leak_bytes(
         _emalloc(leakbytes as size_t);
     };
 }
-unsafe extern "C" fn zif_zend_test_erealloc_block_size(
+unsafe fn zif_zend_test_erealloc_block_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2165,7 +2165,7 @@ unsafe extern "C" fn zif_zend_test_erealloc_block_size(
     _efree(fresh);
     _efree(ptr);
 }
-unsafe extern "C" fn zif_zend_test_emalloc(
+unsafe fn zif_zend_test_emalloc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2311,7 +2311,7 @@ unsafe extern "C" fn zif_zend_test_emalloc(
     memset(ptr, 0 as ::core::ffi::c_int, size as size_t);
     _efree(ptr);
 }
-unsafe extern "C" fn zif_zend_test_callback(
+unsafe fn zif_zend_test_callback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2408,7 +2408,7 @@ unsafe extern "C" fn zif_zend_test_callback(
     zval_ptr_dtor(&raw mut result);
     free(p);
 }
-unsafe extern "C" fn zif_zend_leak_variable(
+unsafe fn zif_zend_leak_variable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2431,7 +2431,7 @@ unsafe extern "C" fn zif_zend_leak_variable(
     }
     zval_addref_p(zv as *mut zval);
 }
-unsafe extern "C" fn zif_zend_delref(
+unsafe fn zif_zend_delref(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2450,7 +2450,7 @@ unsafe extern "C" fn zif_zend_delref(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-unsafe extern "C" fn zif_zend_string_or_object(
+unsafe fn zif_zend_string_or_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2546,7 +2546,7 @@ unsafe extern "C" fn zif_zend_string_or_object(
         return;
     };
 }
-unsafe extern "C" fn zif_zend_string_or_object_or_null(
+unsafe fn zif_zend_string_or_object_or_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2645,7 +2645,7 @@ unsafe extern "C" fn zif_zend_string_or_object_or_null(
         return;
     };
 }
-unsafe extern "C" fn zif_zend_string_or_stdclass(
+unsafe fn zif_zend_string_or_stdclass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2751,7 +2751,7 @@ unsafe extern "C" fn zif_zend_string_or_stdclass(
         return;
     };
 }
-unsafe extern "C" fn zif_zend_test_compile_string(
+unsafe fn zif_zend_test_compile_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3135,7 +3135,7 @@ unsafe extern "C" fn zif_zend_test_compile_string(
         }
     }
 }
-unsafe extern "C" fn zif_zend_string_or_stdclass_or_null(
+unsafe fn zif_zend_string_or_stdclass_or_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3244,7 +3244,7 @@ unsafe extern "C" fn zif_zend_string_or_stdclass_or_null(
         return;
     };
 }
-unsafe extern "C" fn zif_zend_number_or_string(
+unsafe fn zif_zend_number_or_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3347,7 +3347,7 @@ unsafe extern "C" fn zif_zend_number_or_string(
         }
     };
 }
-unsafe extern "C" fn zif_zend_number_or_string_or_null(
+unsafe fn zif_zend_number_or_string_or_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3454,7 +3454,7 @@ unsafe extern "C" fn zif_zend_number_or_string_or_null(
         }
     };
 }
-unsafe extern "C" fn zif_zend_weakmap_attach(
+unsafe fn zif_zend_weakmap_attach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3562,7 +3562,7 @@ unsafe extern "C" fn zif_zend_weakmap_attach(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe extern "C" fn zif_zend_weakmap_remove(
+unsafe fn zif_zend_weakmap_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3645,7 +3645,7 @@ unsafe extern "C" fn zif_zend_weakmap_remove(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn zif_zend_weakmap_dump(
+unsafe fn zif_zend_weakmap_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3661,7 +3661,7 @@ unsafe extern "C" fn zif_zend_weakmap_dump(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-unsafe extern "C" fn zif_zend_get_current_func_name(
+unsafe fn zif_zend_get_current_func_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3684,7 +3684,7 @@ unsafe extern "C" fn zif_zend_get_current_func_name(
         IS_STRING_EX
     }) as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_override_libxml_global_state(
+unsafe fn zif_zend_test_override_libxml_global_state(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3701,7 +3701,7 @@ unsafe extern "C" fn zif_zend_test_override_libxml_global_state(
     xmlLineNumbersDefault(1 as ::core::ffi::c_int);
     xmlKeepBlanksDefault(0 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn zif_zend_iterable(
+unsafe fn zif_zend_iterable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3808,7 +3808,7 @@ unsafe extern "C" fn zif_zend_iterable(
         return;
     }
 }
-unsafe extern "C" fn zif_zend_iterable_legacy(
+unsafe fn zif_zend_iterable_legacy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4079,7 +4079,7 @@ static mut ext_function_legacy: [zend_function_entry; 2] = [_zend_function_entry
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 2];
-unsafe extern "C" fn zif_zend_call_method(
+unsafe fn zif_zend_call_method(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4266,7 +4266,7 @@ unsafe extern "C" fn zif_zend_call_method(
         arg2,
     );
 }
-unsafe extern "C" fn zif_zend_object_init_with_constructor(
+unsafe fn zif_zend_object_init_with_constructor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4377,7 +4377,7 @@ unsafe extern "C" fn zif_zend_object_init_with_constructor(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-unsafe extern "C" fn zif_zend_object_init_with_constructor_array(
+unsafe fn zif_zend_object_init_with_constructor_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4502,7 +4502,7 @@ unsafe extern "C" fn zif_zend_object_init_with_constructor_array(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-unsafe extern "C" fn zif_zend_call_method_if_exists(
+unsafe fn zif_zend_call_method_if_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4648,7 +4648,7 @@ unsafe extern "C" fn zif_zend_call_method_if_exists(
         return;
     }
 }
-unsafe extern "C" fn zif_zend_get_unit_enum(
+unsafe fn zif_zend_get_unit_enum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4667,7 +4667,7 @@ unsafe extern "C" fn zif_zend_get_unit_enum(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_zend_ini_parse_quantity(
+unsafe fn zif_zend_test_zend_ini_parse_quantity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4753,7 +4753,7 @@ unsafe extern "C" fn zif_zend_test_zend_ini_parse_quantity(
         zend_string_release(errstr as *mut zend_string);
     }
 }
-unsafe extern "C" fn zif_zend_test_zend_ini_parse_uquantity(
+unsafe fn zif_zend_test_zend_ini_parse_uquantity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4839,7 +4839,7 @@ unsafe extern "C" fn zif_zend_test_zend_ini_parse_uquantity(
         zend_string_release(errstr as *mut zend_string);
     }
 }
-unsafe extern "C" fn zif_zend_test_zend_ini_str(
+unsafe fn zif_zend_test_zend_ini_str(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4859,7 +4859,7 @@ unsafe extern "C" fn zif_zend_test_zend_ini_str(
         IS_STRING_EX
     }) as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_is_string_marked_as_valid_utf8(
+unsafe fn zif_zend_test_is_string_marked_as_valid_utf8(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4940,7 +4940,7 @@ unsafe extern "C" fn zif_zend_test_is_string_marked_as_valid_utf8(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn zif_ZendTestNS2_namespaced_func(
+unsafe fn zif_ZendTestNS2_namespaced_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4955,7 +4955,7 @@ unsafe extern "C" fn zif_ZendTestNS2_namespaced_func(
 use self::zif_zend_test_array_return as zif_ZendTestNS2_namespaced_deprecated_func;
 use self::zif_ZendTestNS2_namespaced_func as zif_ZendTestNS2_ZendSubNS_namespaced_func;
 use self::zif_zend_test_array_return as zif_ZendTestNS2_ZendSubNS_namespaced_deprecated_func;
-unsafe extern "C" fn zif_zend_test_parameter_with_attribute(
+unsafe fn zif_zend_test_parameter_with_attribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5033,7 +5033,7 @@ unsafe extern "C" fn zif_zend_test_parameter_with_attribute(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
 use self::zif_zend_test_array_return as zif_zend_test_attribute_with_named_argument;
-unsafe extern "C" fn zif_zend_test_zend_call_stack_get(
+unsafe fn zif_zend_test_zend_call_stack_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5115,7 +5115,7 @@ unsafe extern "C" fn zend_call_stack_use_all(
     return 1 as zend_long
         + zend_call_stack_use_all_fun.expect("non-null function pointer")(limit);
 }
-unsafe extern "C" fn zif_zend_test_zend_call_stack_use_all(
+unsafe fn zif_zend_test_zend_call_stack_use_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5149,7 +5149,7 @@ unsafe extern "C" fn zif_zend_test_zend_call_stack_use_all(
     (*__z).value.lval = zend_call_stack_use_all(limit);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn zif_zend_get_map_ptr_last(
+unsafe fn zif_zend_get_map_ptr_last(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5163,7 +5163,7 @@ unsafe extern "C" fn zif_zend_get_map_ptr_last(
     (*__z).value.lval = compiler_globals.map_ptr_last as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_crash(
+unsafe fn zif_zend_test_crash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5247,7 +5247,7 @@ unsafe extern "C" fn zif_zend_test_crash(
         as *mut ::core::ffi::c_char;
     php_printf(b"%s\0" as *const u8 as *const ::core::ffi::c_char, invalid);
 }
-unsafe extern "C" fn zif_zend_test_uri_parser(
+unsafe fn zif_zend_test_uri_parser(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5721,7 +5721,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
     php_uri_struct_free(uri_struct);
     php_uri_free(uri);
 }
-unsafe extern "C" fn zif_zend_test_raise_and_throw(
+unsafe fn zif_zend_test_raise_and_throw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5881,7 +5881,7 @@ unsafe extern "C" fn OnUpdateZendTestObserveOplineInZendMM(
     }
     return OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
 }
-unsafe extern "C" fn zif_zend_test_fill_packed_array(
+unsafe fn zif_zend_test_fill_packed_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6020,7 +6020,7 @@ unsafe extern "C" fn zif_zend_test_fill_packed_array(
     (*__fill_ht).nNextFreeElement = __fill_idx as zend_long;
     (*__fill_ht).nInternalPointer = 0 as uint32_t;
 }
-unsafe extern "C" fn zif_get_open_basedir(
+unsafe fn zif_get_open_basedir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6076,7 +6076,7 @@ unsafe extern "C" fn OnUpdateZendTestWarnOnStartup(
     return result as ::core::ffi::c_int;
 }
 use self::zif_ZendTestNS2_namespaced_func as zif_zend_test_is_pcre_bundled;
-unsafe extern "C" fn zif_zend_test_cast_fread(
+unsafe fn zif_zend_test_cast_fread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6197,7 +6197,7 @@ unsafe extern "C" fn zif_zend_test_cast_fread(
         );
     }
 }
-unsafe extern "C" fn zif_zend_test_is_zend_ptr(
+unsafe fn zif_zend_test_is_zend_ptr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6279,7 +6279,7 @@ unsafe extern "C" fn zif_zend_test_is_zend_ptr(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_log_err_debug(
+unsafe fn zif_zend_test_log_err_debug(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6407,7 +6407,7 @@ unsafe extern "C" fn zend_test_read_post(
     );
     return if php_zend_type_core::value_is_positive(read_bytes) { read_bytes as size_t } else { 0 as size_t };
 }
-unsafe extern "C" fn zif_zend_test_handle_post_data(
+unsafe fn zif_zend_test_handle_post_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6655,7 +6655,7 @@ unsafe extern "C" fn zif_zend_test_handle_post_data(
         );
     }
 }
-unsafe extern "C" fn zif_zend_new_singleton_array(
+unsafe fn zif_zend_new_singleton_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6670,7 +6670,7 @@ unsafe extern "C" fn zif_zend_new_singleton_array(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_set_local_var(
+unsafe fn zif_zend_test_set_local_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7165,7 +7165,7 @@ pub unsafe extern "C" fn zend_attribute_validate_zendtestattribute(
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-unsafe extern "C" fn zim__ZendTestClass___toString(
+unsafe fn zim__ZendTestClass___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7180,7 +7180,7 @@ unsafe extern "C" fn zim__ZendTestClass___toString(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn zim__ZendTestClass_is_object(
+unsafe fn zim__ZendTestClass_is_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7194,7 +7194,7 @@ unsafe extern "C" fn zim__ZendTestClass_is_object(
     (*__z).value.lval = 42 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn zim__ZendTestClass_returnsStatic(
+unsafe fn zim__ZendTestClass_returnsStatic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7206,7 +7206,7 @@ unsafe extern "C" fn zim__ZendTestClass_returnsStatic(
     }
     object_init_ex(return_value, zend_get_called_scope(execute_data));
 }
-unsafe extern "C" fn zim__ZendTestClass_returnsThrowable(
+unsafe fn zim__ZendTestClass_returnsThrowable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7221,7 +7221,7 @@ unsafe extern "C" fn zim__ZendTestClass_returnsThrowable(
         b"Dummy\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn zim__ZendTestClass_variadicTest(
+unsafe fn zim__ZendTestClass_variadicTest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7306,7 +7306,7 @@ unsafe extern "C" fn zim__ZendTestClass_variadicTest(
 use self::zim__ZendTestClass_returnsThrowable as zim__ZendTestChildClass_returnsThrowable;
 use self::zif_ZendTestNS2_namespaced_func as zim_ZendAttributeTest_testMethod;
 use self::zif_ZendTestNS2_namespaced_func as zim__ZendTestTrait_testMethod;
-unsafe extern "C" fn zim_ZendTestNS_Foo_method(
+unsafe fn zim_ZendTestNS_Foo_method(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7324,7 +7324,7 @@ use self::zif_zend_test_nullable_array_return as zim_ZendTestNS_UnlikelyCompileE
 use self::zif_zend_test_nullable_array_return as zim_ZendTestNS_NotUnlikelyCompileError_method;
 use self::zif_zend_test_array_return as zim_ZendTestNS2_Foo_method;
 use self::zif_zend_test_array_return as zim_ZendTestNS2_ZendSubNS_Foo_method;
-unsafe extern "C" fn zim_ZendTestParameterAttribute___construct(
+unsafe fn zim_ZendTestParameterAttribute___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7410,7 +7410,7 @@ unsafe extern "C" fn zim_ZendTestParameterAttribute___construct(
     };
 }
 use self::zim_ZendTestParameterAttribute___construct as zim_ZendTestPropertyAttribute___construct;
-unsafe extern "C" fn zim_ZendTestAttributeWithArguments___construct(
+unsafe fn zim_ZendTestAttributeWithArguments___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7487,7 +7487,7 @@ unsafe extern "C" fn zim_ZendTestAttributeWithArguments___construct(
     );
     zend_string_release(property_name as *mut zend_string);
 }
-unsafe extern "C" fn zim_ZendTestClassWithMethodWithParameterAttribute_no_override(
+unsafe fn zim_ZendTestClassWithMethodWithParameterAttribute_no_override(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7564,7 +7564,7 @@ unsafe extern "C" fn zim_ZendTestClassWithMethodWithParameterAttribute_no_overri
     (*__z_0).value.lval = 2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn zim_ZendTestClassWithMethodWithParameterAttribute_override(
+unsafe fn zim_ZendTestClassWithMethodWithParameterAttribute_override(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7641,7 +7641,7 @@ unsafe extern "C" fn zim_ZendTestClassWithMethodWithParameterAttribute_override(
     (*__z_0).value.lval = 3 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn zim_ZendTestChildClassWithMethodWithParameterAttribute_override(
+unsafe fn zim_ZendTestChildClassWithMethodWithParameterAttribute_override(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7718,7 +7718,7 @@ unsafe extern "C" fn zim_ZendTestChildClassWithMethodWithParameterAttribute_over
     (*__z_0).value.lval = 4 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn zim_ZendTestForbidDynamicCall_call(
+unsafe fn zim_ZendTestForbidDynamicCall_call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7731,7 +7731,7 @@ unsafe extern "C" fn zim_ZendTestForbidDynamicCall_call(
     zend_forbid_dynamic_call();
 }
 use self::zim_ZendTestForbidDynamicCall_call as zim_ZendTestForbidDynamicCall_callStatic;
-unsafe extern "C" fn zim__ZendTestMagicCall___call(
+unsafe fn zim__ZendTestMagicCall___call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7863,7 +7863,7 @@ unsafe extern "C" fn zim__ZendTestMagicCall___call(
     (*__z_2).value.arr = __arr_1 as *mut zend_array;
     (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-unsafe extern "C" fn zim__ZendTestMagicCallForward___call(
+unsafe fn zim__ZendTestMagicCallForward___call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8054,7 +8054,7 @@ unsafe extern "C" fn le_throwing_resource_dtor(mut rsrc: *mut zend_resource) {
         0 as zend_long,
     );
 }
-unsafe extern "C" fn zim__ZendTestClass_takesUnionType(
+unsafe fn zim__ZendTestClass_takesUnionType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8974,7 +8974,7 @@ pub unsafe extern "C" fn copy_file_range(
     return original_copy_file_range
         .expect("non-null function pointer")(fd_in, off_in, fd_out, off_out, len, flags);
 }
-unsafe extern "C" fn zif_zend_test_create_throwing_resource(
+unsafe fn zif_zend_test_create_throwing_resource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8992,7 +8992,7 @@ unsafe extern "C" fn zif_zend_test_create_throwing_resource(
     (*__z).value.res = res;
     (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_compile_to_ast(
+unsafe fn zif_zend_test_compile_to_ast(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9091,7 +9091,7 @@ unsafe extern "C" fn zif_zend_test_compile_to_ast(
         IS_STRING_EX
     }) as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_gh18756(
+unsafe fn zif_zend_test_gh18756(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9106,7 +9106,7 @@ unsafe extern "C" fn zif_zend_test_gh18756(
     zend_mm_gc(heap);
     zend_mm_shutdown(heap, true_0 != 0, false_0 != 0);
 }
-unsafe extern "C" fn zif_zend_test_opcache_preloading(
+unsafe fn zif_zend_test_opcache_preloading(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9122,7 +9122,7 @@ unsafe extern "C" fn zif_zend_test_opcache_preloading(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn zif_zend_test_gh19792(
+unsafe fn zif_zend_test_gh19792(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -1086,7 +1086,7 @@ pub unsafe extern "C" fn zm_info_sysvsem(mut zend_module: *mut zend_module_entry
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zif_sem_get(
+pub unsafe fn zif_sem_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1297,19 +1297,19 @@ unsafe fn php_sysvsem_semop(
         };
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_sem_acquire(
+pub unsafe fn zif_sem_acquire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_sysvsem_semop(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zif_sem_release(
+pub unsafe fn zif_sem_release(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_sysvsem_semop(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zif_sem_remove(
+pub unsafe fn zif_sem_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

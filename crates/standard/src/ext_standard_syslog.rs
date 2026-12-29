@@ -339,7 +339,7 @@ pub unsafe fn zm_deactivate_syslog(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zif_openlog(
+pub unsafe fn zif_openlog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -495,7 +495,7 @@ pub unsafe extern "C" fn zif_openlog(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_closelog(
+pub unsafe fn zif_closelog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -513,7 +513,7 @@ pub unsafe extern "C" fn zif_closelog(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_syslog(
+pub unsafe fn zif_syslog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

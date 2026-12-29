@@ -1256,7 +1256,7 @@ pub unsafe fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_s
     smart_str_0(&raw mut s);
     return s.s;
 }
-pub unsafe extern "C" fn zif_mail(
+pub unsafe fn zif_mail(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

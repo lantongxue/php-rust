@@ -1337,7 +1337,7 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
         }
     }
 }
-pub unsafe extern "C" fn zif_var_dump(
+pub unsafe fn zif_var_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1852,7 +1852,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
         }
     };
 }
-pub unsafe extern "C" fn zif_debug_zval_dump(
+pub unsafe fn zif_debug_zval_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2577,7 +2577,7 @@ pub unsafe fn php_var_export(mut struc: *mut zval, mut level: ::core::ffi::c_int
     }
     smart_str_free(&raw mut buf);
 }
-pub unsafe extern "C" fn zif_var_export(
+pub unsafe fn zif_var_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4080,7 +4080,7 @@ pub unsafe extern "C" fn php_var_serialize_destroy(mut d: php_serialize_data_t) 
         }
     };
 }
-pub unsafe extern "C" fn zif_serialize(
+pub unsafe fn zif_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4552,7 +4552,7 @@ pub unsafe fn php_unserialize_with_options(
         zend_unwrap_reference(return_value as *mut zval);
     }
 }
-pub unsafe extern "C" fn zif_unserialize(
+pub unsafe fn zif_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4667,7 +4667,7 @@ pub unsafe extern "C" fn zif_unserialize(
         b"unserialize\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zif_memory_get_usage(
+pub unsafe fn zif_memory_get_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4740,7 +4740,7 @@ pub unsafe extern "C" fn zif_memory_get_usage(
     (*__z_0).value.lval = zend_memory_usage(real_usage) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_memory_get_peak_usage(
+pub unsafe fn zif_memory_get_peak_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4813,7 +4813,7 @@ pub unsafe extern "C" fn zif_memory_get_peak_usage(
     (*__z_0).value.lval = zend_memory_peak_usage(real_usage) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_memory_reset_peak_usage(
+pub unsafe fn zif_memory_reset_peak_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

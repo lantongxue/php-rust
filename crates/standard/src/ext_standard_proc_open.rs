@@ -1235,7 +1235,7 @@ pub unsafe fn zm_startup_proc_open(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zif_proc_terminate(
+pub unsafe fn zif_proc_terminate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1353,7 +1353,7 @@ pub unsafe extern "C" fn zif_proc_terminate(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_proc_close(
+pub unsafe fn zif_proc_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1451,7 +1451,7 @@ pub unsafe extern "C" fn zif_proc_close(
     (*__z_1).value.lval = file_globals.pclose_ret as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_proc_get_status(
+pub unsafe fn zif_proc_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2146,7 +2146,7 @@ unsafe fn efree_argv(mut argv: *mut *mut ::core::ffi::c_char) {
         _efree(argv as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zif_proc_open(
+pub unsafe fn zif_proc_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

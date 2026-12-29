@@ -344,7 +344,7 @@ pub unsafe extern "C" fn php_version_compare(
     let is_alnum = |b: u8| *table.offset(b as isize) as ::core::ffi::c_int & _ISalnum as ::core::ffi::c_int != 0;
     crate::versioning_core::version_compare(ver1, ver2, &is_digit, &is_alnum)
 }
-pub unsafe extern "C" fn zif_version_compare(
+pub unsafe fn zif_version_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

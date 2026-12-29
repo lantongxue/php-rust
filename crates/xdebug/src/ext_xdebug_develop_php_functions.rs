@@ -401,7 +401,7 @@ pub const ZEND_CALL_HAS_SYMBOL_TABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_
     << 20 as ::core::ffi::c_int;
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
-pub unsafe extern "C" fn zif_xdebug_var_dump(
+pub unsafe fn zif_xdebug_var_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -460,7 +460,7 @@ pub unsafe extern "C" fn zif_xdebug_var_dump(
     }
     _efree(args as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zif_xdebug_debug_zval(
+pub unsafe fn zif_xdebug_debug_zval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -570,7 +570,7 @@ pub unsafe extern "C" fn zif_xdebug_debug_zval(
     }
     _efree(args as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zif_xdebug_debug_zval_stdout(
+pub unsafe fn zif_xdebug_debug_zval_stdout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -659,7 +659,7 @@ pub unsafe extern "C" fn zif_xdebug_debug_zval_stdout(
     }
     _efree(args as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zif_xdebug_start_error_collection(
+pub unsafe fn zif_xdebug_start_error_collection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -689,7 +689,7 @@ pub unsafe extern "C" fn zif_xdebug_start_error_collection(
     }
     xdebug_globals.globals.library.do_collect_errors = true;
 }
-pub unsafe extern "C" fn zif_xdebug_stop_error_collection(
+pub unsafe fn zif_xdebug_stop_error_collection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -719,7 +719,7 @@ pub unsafe extern "C" fn zif_xdebug_stop_error_collection(
     }
     xdebug_globals.globals.library.do_collect_errors = false;
 }
-pub unsafe extern "C" fn zif_xdebug_memory_usage(
+pub unsafe fn zif_xdebug_memory_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -727,7 +727,7 @@ pub unsafe extern "C" fn zif_xdebug_memory_usage(
     (*__z).value.lval = zend_memory_usage(false) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_peak_memory_usage(
+pub unsafe fn zif_xdebug_peak_memory_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -736,7 +736,7 @@ pub unsafe extern "C" fn zif_xdebug_peak_memory_usage(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_time_index(
+pub unsafe fn zif_xdebug_time_index(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -764,7 +764,7 @@ pub unsafe extern "C" fn zif_xdebug_time_index(
         / 1000000000 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_print_function_stack(
+pub unsafe fn zif_xdebug_print_function_stack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -827,7 +827,7 @@ pub unsafe extern "C" fn zif_xdebug_print_function_stack(
     php_printf(b"%s\0" as *const u8 as *const ::core::ffi::c_char, tmp);
     free(tmp as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zif_xdebug_call_class(
+pub unsafe fn zif_xdebug_call_class(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -876,7 +876,7 @@ pub unsafe extern "C" fn zif_xdebug_call_class(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-pub unsafe extern "C" fn zif_xdebug_call_function(
+pub unsafe fn zif_xdebug_call_function(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -925,7 +925,7 @@ pub unsafe extern "C" fn zif_xdebug_call_function(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-pub unsafe extern "C" fn zif_xdebug_call_line(
+pub unsafe fn zif_xdebug_call_line(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -964,7 +964,7 @@ pub unsafe extern "C" fn zif_xdebug_call_line(
     (*__z).value.lval = (*fse).lineno as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_call_file(
+pub unsafe fn zif_xdebug_call_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1009,7 +1009,7 @@ pub unsafe extern "C" fn zif_xdebug_call_file(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-pub unsafe extern "C" fn zif_xdebug_get_collected_errors(
+pub unsafe fn zif_xdebug_get_collected_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

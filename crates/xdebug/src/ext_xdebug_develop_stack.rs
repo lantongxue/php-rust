@@ -3261,7 +3261,7 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
         }
     }
 }
-pub unsafe extern "C" fn zif_xdebug_get_stack_depth(
+pub unsafe fn zif_xdebug_get_stack_depth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3288,7 +3288,7 @@ pub unsafe extern "C" fn zif_xdebug_get_stack_depth(
         .wrapping_sub(1 as size_t) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_xdebug_get_function_stack(
+pub unsafe fn zif_xdebug_get_function_stack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

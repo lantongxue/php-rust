@@ -1078,7 +1078,7 @@ unsafe fn php_xmlwriter_end(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_set_indent(
+pub unsafe fn zif_xmlwriter_set_indent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1122,7 +1122,7 @@ pub unsafe extern "C" fn zif_xmlwriter_set_indent(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_set_indent_string(
+pub unsafe fn zif_xmlwriter_set_indent_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1136,7 +1136,7 @@ pub unsafe extern "C" fn zif_xmlwriter_set_indent_string(
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_attribute(
+pub unsafe fn zif_xmlwriter_start_attribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1151,7 +1151,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_attribute(
             as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_attribute(
+pub unsafe fn zif_xmlwriter_end_attribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1164,7 +1164,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_attribute(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_attribute_ns(
+pub unsafe fn zif_xmlwriter_start_attribute_ns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1247,7 +1247,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_attribute_ns(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_attribute(
+pub unsafe fn zif_xmlwriter_write_attribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1323,7 +1323,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_attribute(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_attribute_ns(
+pub unsafe fn zif_xmlwriter_write_attribute_ns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1413,7 +1413,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_attribute_ns(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_element(
+pub unsafe fn zif_xmlwriter_start_element(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1428,7 +1428,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_element(
             as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_element_ns(
+pub unsafe fn zif_xmlwriter_start_element_ns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1511,7 +1511,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_element_ns(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_element(
+pub unsafe fn zif_xmlwriter_end_element(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1524,7 +1524,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_element(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_full_end_element(
+pub unsafe fn zif_xmlwriter_full_end_element(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1537,7 +1537,7 @@ pub unsafe extern "C" fn zif_xmlwriter_full_end_element(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_element(
+pub unsafe fn zif_xmlwriter_write_element(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1622,7 +1622,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_element(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_element_ns(
+pub unsafe fn zif_xmlwriter_write_element_ns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1726,7 +1726,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_element_ns(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_pi(
+pub unsafe fn zif_xmlwriter_start_pi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1741,7 +1741,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_pi(
             as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_pi(
+pub unsafe fn zif_xmlwriter_end_pi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1754,7 +1754,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_pi(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_pi(
+pub unsafe fn zif_xmlwriter_write_pi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1826,7 +1826,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_pi(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_cdata(
+pub unsafe fn zif_xmlwriter_start_cdata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1868,7 +1868,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_cdata(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_cdata(
+pub unsafe fn zif_xmlwriter_end_cdata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1881,7 +1881,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_cdata(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_cdata(
+pub unsafe fn zif_xmlwriter_write_cdata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1895,7 +1895,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_cdata(
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_raw(
+pub unsafe fn zif_xmlwriter_write_raw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1909,7 +1909,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_raw(
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_text(
+pub unsafe fn zif_xmlwriter_text(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1923,7 +1923,7 @@ pub unsafe extern "C" fn zif_xmlwriter_text(
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_comment(
+pub unsafe fn zif_xmlwriter_start_comment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1965,7 +1965,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_comment(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_comment(
+pub unsafe fn zif_xmlwriter_end_comment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1978,7 +1978,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_comment(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_comment(
+pub unsafe fn zif_xmlwriter_write_comment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1992,7 +1992,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_comment(
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_document(
+pub unsafe fn zif_xmlwriter_start_document(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2052,7 +2052,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_document(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_document(
+pub unsafe fn zif_xmlwriter_end_document(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2065,7 +2065,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_document(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_dtd(
+pub unsafe fn zif_xmlwriter_start_dtd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2130,7 +2130,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_dtd(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_dtd(
+pub unsafe fn zif_xmlwriter_end_dtd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2143,7 +2143,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_dtd(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_dtd(
+pub unsafe fn zif_xmlwriter_write_dtd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2215,7 +2215,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_dtd(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_dtd_element(
+pub unsafe fn zif_xmlwriter_start_dtd_element(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2230,7 +2230,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_dtd_element(
             as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_dtd_element(
+pub unsafe fn zif_xmlwriter_end_dtd_element(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2243,7 +2243,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_dtd_element(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_dtd_element(
+pub unsafe fn zif_xmlwriter_write_dtd_element(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2319,7 +2319,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_dtd_element(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_dtd_attlist(
+pub unsafe fn zif_xmlwriter_start_dtd_attlist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2334,7 +2334,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_dtd_attlist(
             as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_dtd_attlist(
+pub unsafe fn zif_xmlwriter_end_dtd_attlist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2347,7 +2347,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_dtd_attlist(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_dtd_attlist(
+pub unsafe fn zif_xmlwriter_write_dtd_attlist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2423,7 +2423,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_dtd_attlist(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_start_dtd_entity(
+pub unsafe fn zif_xmlwriter_start_dtd_entity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2495,7 +2495,7 @@ pub unsafe extern "C" fn zif_xmlwriter_start_dtd_entity(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_end_dtd_entity(
+pub unsafe fn zif_xmlwriter_end_dtd_entity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2508,7 +2508,7 @@ pub unsafe extern "C" fn zif_xmlwriter_end_dtd_entity(
         ),
     );
 }
-pub unsafe extern "C" fn zif_xmlwriter_write_dtd_entity(
+pub unsafe fn zif_xmlwriter_write_dtd_entity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2608,7 +2608,7 @@ pub unsafe extern "C" fn zif_xmlwriter_write_dtd_entity(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_xmlwriter_open_uri(
+pub unsafe fn zif_xmlwriter_open_uri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2684,7 +2684,7 @@ pub unsafe extern "C" fn zif_xmlwriter_open_uri(
         return;
     };
 }
-pub unsafe extern "C" fn zim_XMLWriter_toUri(
+pub unsafe fn zim_XMLWriter_toUri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2917,7 +2917,7 @@ unsafe fn xml_writer_create_in_memory(
     *output_ptr = output;
     return writer;
 }
-pub unsafe extern "C" fn zif_xmlwriter_open_memory(
+pub unsafe fn zif_xmlwriter_open_memory(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2969,7 +2969,7 @@ pub unsafe extern "C" fn zif_xmlwriter_open_memory(
         return;
     };
 }
-pub unsafe extern "C" fn zim_XMLWriter_toMemory(
+pub unsafe fn zim_XMLWriter_toMemory(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3010,7 +3010,7 @@ unsafe extern "C" fn xml_writer_stream_close(
     zend_list_delete(resource);
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zim_XMLWriter_toStream(
+pub unsafe fn zim_XMLWriter_toStream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3220,13 +3220,13 @@ unsafe fn php_xmlwriter_flush(
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
     };
 }
-pub unsafe extern "C" fn zif_xmlwriter_output_memory(
+pub unsafe fn zif_xmlwriter_output_memory(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xmlwriter_flush(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_xmlwriter_flush(
+pub unsafe fn zif_xmlwriter_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

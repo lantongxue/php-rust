@@ -1310,7 +1310,7 @@ pub unsafe extern "C" fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_c
     }
     return xdebug_globals.globals.profiler.profile_file.name;
 }
-pub unsafe extern "C" fn zif_xdebug_get_profiler_filename(
+pub unsafe fn zif_xdebug_get_profiler_filename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

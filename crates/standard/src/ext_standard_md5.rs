@@ -444,7 +444,7 @@ pub unsafe fn make_digest_ex(
     }
     *md5str.offset(len.wrapping_mul(2 as size_t) as isize) = '\0' as i32 as ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn zif_md5(
+pub unsafe fn zif_md5(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -588,7 +588,7 @@ pub unsafe extern "C" fn zif_md5(
         );
     };
 }
-pub unsafe extern "C" fn zif_md5_file(
+pub unsafe fn zif_md5_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

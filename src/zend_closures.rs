@@ -783,7 +783,7 @@ static mut closure_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn zim_Closure___invoke(
+pub unsafe fn zim_Closure___invoke(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -940,7 +940,7 @@ unsafe fn zend_valid_closure_binding(
     }
     return true;
 }
-pub unsafe extern "C" fn zim_Closure_call(
+pub unsafe fn zim_Closure_call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1411,7 +1411,7 @@ unsafe fn do_closure_bind(
         newthis,
     );
 }
-pub unsafe extern "C" fn zim_Closure_bindTo(
+pub unsafe fn zim_Closure_bindTo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1528,7 +1528,7 @@ pub unsafe extern "C" fn zim_Closure_bindTo(
         scope_str,
     );
 }
-unsafe extern "C" fn zend_closure_call_magic(
+unsafe fn zend_closure_call_magic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1692,7 +1692,7 @@ unsafe extern "C" fn zend_closure_call_magic(
     zend_call_function(&raw mut fci, &raw mut fcc);
     zval_ptr_dtor(fci.params.offset(1 as ::core::ffi::c_int as isize) as *mut zval);
 }
-pub unsafe extern "C" fn zim_Closure_getCurrent(
+pub unsafe fn zim_Closure_getCurrent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2247,7 +2247,7 @@ unsafe extern "C" fn zend_closure_get_gc(
         NULL
     }) as *mut HashTable;
 }
-pub unsafe extern "C" fn zim_Closure___construct(
+pub unsafe fn zim_Closure___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2257,7 +2257,7 @@ pub unsafe extern "C" fn zim_Closure___construct(
             as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn zend_closure_internal_handler(
+unsafe fn zend_closure_internal_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3538,7 +3538,7 @@ unsafe fn zend_create_closure_from_callable(
     return SUCCESS;
 }
 
-pub unsafe extern "C" fn zim_Closure_fromCallable(
+pub unsafe fn zim_Closure_fromCallable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3617,7 +3617,7 @@ pub unsafe extern "C" fn zim_Closure_fromCallable(
     }
 }
 
-pub unsafe extern "C" fn zim_Closure_bind(
+pub unsafe fn zim_Closure_bind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
