@@ -476,7 +476,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 static mut registered_zend_ini_directives: *mut HashTable =
     ::core::ptr::null::<HashTable>() as *mut HashTable;
 #[inline]
-extern "C" fn zend_is_whitespace(mut c: ::core::ffi::c_char) -> bool {
+fn zend_is_whitespace(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int == ' ' as i32
         || c as ::core::ffi::c_int == '\t' as i32
         || c as ::core::ffi::c_int == '\n' as i32
@@ -572,11 +572,11 @@ pub unsafe extern "C" fn zend_ini_startup() {
 pub unsafe extern "C" fn zend_ini_shutdown() {
     zend_ini_dtor(executor_globals.ini_directives);
 }
-pub unsafe extern "C" fn zend_ini_dtor(mut ini_directives: *mut HashTable) {
+pub unsafe fn zend_ini_dtor(mut ini_directives: *mut HashTable) {
     zend_hash_destroy(ini_directives);
     free(ini_directives as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zend_ini_global_shutdown() {
+pub unsafe fn zend_ini_global_shutdown() {
     zend_hash_destroy(registered_zend_ini_directives);
     free(registered_zend_ini_directives as *mut ::core::ffi::c_void);
 }
@@ -1183,7 +1183,7 @@ pub unsafe extern "C" fn zend_restore_ini_entry(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zend_ini_register_displayer(
+pub unsafe fn zend_ini_register_displayer(
     mut name: *const ::core::ffi::c_char,
     mut name_length: uint32_t,
     mut displayer: php_zend_layout::OptExternFn2<*mut zend_ini_entry, ::core::ffi::c_int, ()>,

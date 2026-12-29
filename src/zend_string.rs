@@ -615,7 +615,7 @@ pub unsafe fn zend_init_interned_strings_ht(
         zend_hash_real_init_mixed(interned_strings);
     }
 }
-pub unsafe extern "C" fn zend_interned_strings_init() {
+pub unsafe fn zend_interned_strings_init() {
     let mut s: [::core::ffi::c_char; 2] = [0; 2];
     interned_string_request_handler = Some(
         zend_new_interned_string_request
@@ -1037,7 +1037,7 @@ pub unsafe fn zend_add_interned_string(
     zend_hash_add_new(interned_strings, str as *mut zend_string, &raw mut val);
     return str;
 }
-pub unsafe extern "C" fn zend_interned_string_find_permanent(
+pub unsafe fn zend_interned_string_find_permanent(
     mut str: *mut zend_string,
 ) -> *mut zend_string {
     zend_string_hash_val(str as *mut zend_string);
@@ -1247,7 +1247,7 @@ pub unsafe extern "C" fn zend_interned_strings_switch_storage(mut request: bool)
         );
     };
 }
-pub unsafe extern "C" fn _vgr00000ZU_NONE_zend_string_equal_val(
+pub unsafe fn _vgr00000ZU_NONE_zend_string_equal_val(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {

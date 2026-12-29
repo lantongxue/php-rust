@@ -780,7 +780,7 @@ pub static mut zend_optimizer_registered_passes: C2RustUnnamed_15 = C2RustUnname
     ],
     last: 0 as ::core::ffi::c_int,
 };
-pub unsafe extern "C" fn zend_optimizer_collect_constant(
+pub unsafe fn zend_optimizer_collect_constant(
     mut ctx: *mut zend_optimizer_ctx,
     mut name: *mut zval,
     mut value: *mut zval,
@@ -810,7 +810,7 @@ pub unsafe extern "C" fn zend_optimizer_collect_constant(
         }
     }
 }
-pub unsafe extern "C" fn zend_optimizer_eval_binary_op(
+pub unsafe fn zend_optimizer_eval_binary_op(
     mut result: *mut zval,
     mut opcode: uint8_t,
     mut op1: *mut zval,
@@ -822,7 +822,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_binary_op(
     let mut binary_op: binary_op_type = get_binary_op(opcode as ::core::ffi::c_int);
     return binary_op.expect("non-null function pointer")(result, op1, op2);
 }
-pub unsafe extern "C" fn zend_optimizer_eval_unary_op(
+pub unsafe fn zend_optimizer_eval_unary_op(
     mut result: *mut zval,
     mut opcode: uint8_t,
     mut op1: *mut zval,
@@ -847,7 +847,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_unary_op(
         return SUCCESS;
     };
 }
-pub unsafe extern "C" fn zend_optimizer_eval_cast(
+pub unsafe fn zend_optimizer_eval_cast(
     mut result: *mut zval,
     mut type_0: uint32_t,
     mut op1: *mut zval,
@@ -857,7 +857,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_cast(
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn zend_optimizer_eval_strlen(
+pub unsafe fn zend_optimizer_eval_strlen(
     mut result: *mut zval,
     mut op1: *const zval,
 ) -> zend_result {
@@ -869,7 +869,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_strlen(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zend_optimizer_eval_special_func_call(
+pub unsafe fn zend_optimizer_eval_special_func_call(
     mut result: *mut zval,
     mut name: *mut zend_string,
     mut arg: *mut zend_string,
@@ -1012,7 +1012,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_special_func_call(
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn zend_optimizer_get_collected_constant(
+pub unsafe fn zend_optimizer_get_collected_constant(
     mut constants: *mut HashTable,
     mut name: *mut zval,
     mut value: *mut zval,
@@ -1033,7 +1033,7 @@ pub unsafe extern "C" fn zend_optimizer_get_collected_constant(
     }
     return false;
 }
-pub unsafe extern "C" fn zend_optimizer_convert_to_free_op1(
+pub unsafe fn zend_optimizer_convert_to_free_op1(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
 ) {
@@ -1067,7 +1067,7 @@ pub unsafe extern "C" fn zend_optimizer_convert_to_free_op1(
         (*opline).result.num = -(1 as ::core::ffi::c_int) as uint32_t;
     };
 }
-pub unsafe extern "C" fn zend_optimizer_add_literal(
+pub unsafe fn zend_optimizer_add_literal(
     mut op_array: *mut zend_op_array,
     mut zv: *const zval,
 ) -> ::core::ffi::c_int {
@@ -1144,7 +1144,7 @@ unsafe fn alloc_cache_slots(
     ) as ::core::ffi::c_int as ::core::ffi::c_int;
     return ret;
 }
-pub unsafe extern "C" fn zend_optimizer_update_op1_const(
+pub unsafe fn zend_optimizer_update_op1_const(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
     mut val: *mut zval,
@@ -1390,7 +1390,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
     }
     return true;
 }
-pub unsafe extern "C" fn zend_optimizer_update_op2_const(
+pub unsafe fn zend_optimizer_update_op2_const(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
     mut val: *mut zval,
@@ -1690,7 +1690,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
     }
     return true;
 }
-pub unsafe extern "C" fn zend_optimizer_replace_by_const(
+pub unsafe fn zend_optimizer_replace_by_const(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
     mut type_0: uint8_t,
@@ -1781,7 +1781,7 @@ pub unsafe extern "C" fn zend_optimizer_replace_by_const(
     }
     return true;
 }
-pub unsafe extern "C" fn zend_optimizer_migrate_jump(
+pub unsafe fn zend_optimizer_migrate_jump(
     mut op_array: *mut zend_op_array,
     mut new_opline: *mut zend_op,
     mut opline: *mut zend_op,
@@ -1884,7 +1884,7 @@ pub unsafe extern "C" fn zend_optimizer_migrate_jump(
         _ => {}
     };
 }
-pub unsafe extern "C" fn zend_optimizer_shift_jump(
+pub unsafe fn zend_optimizer_shift_jump(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
     mut shiftlist: *mut uint32_t,
@@ -2075,7 +2075,7 @@ unsafe fn zend_optimizer_ignore_function(
         return true_0 != 0;
     };
 }
-pub unsafe extern "C" fn zend_optimizer_get_class_entry(
+pub unsafe fn zend_optimizer_get_class_entry(
     mut script: *const zend_script,
     mut op_array: *const zend_op_array,
     mut lcname: *mut zend_string,
@@ -2116,7 +2116,7 @@ pub unsafe extern "C" fn zend_optimizer_get_class_entry(
     }
     return ::core::ptr::null_mut::<zend_class_entry>();
 }
-pub unsafe extern "C" fn zend_optimizer_get_class_entry_from_op1(
+pub unsafe fn zend_optimizer_get_class_entry_from_op1(
     mut script: *const zend_script,
     mut op_array: *const zend_op_array,
     mut opline: *const zend_op,
@@ -2149,7 +2149,7 @@ pub unsafe extern "C" fn zend_optimizer_get_class_entry_from_op1(
     }
     return ::core::ptr::null_mut::<zend_class_entry>();
 }
-pub unsafe extern "C" fn zend_fetch_class_const_info(
+pub unsafe fn zend_fetch_class_const_info(
     mut script: *const zend_script,
     mut op_array: *const zend_op_array,
     mut opline: *const zend_op,
@@ -2247,7 +2247,7 @@ pub unsafe extern "C" fn zend_fetch_class_const_info(
         && crate::zend_type_core::flags_are_clear((*const_info).value.u2.constant_flags, ZEND_ACC_FINAL as uint32_t);
     return const_info;
 }
-pub unsafe extern "C" fn zend_optimizer_get_called_func(
+pub unsafe fn zend_optimizer_get_called_func(
     mut script: *mut zend_script,
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
@@ -2488,7 +2488,7 @@ pub unsafe extern "C" fn zend_optimizer_get_called_func(
     }
     return ::core::ptr::null_mut::<zend_function>();
 }
-pub unsafe extern "C" fn zend_optimizer_classify_function(
+pub unsafe fn zend_optimizer_classify_function(
     mut name: *mut zend_string,
     mut num_args: uint32_t,
 ) -> uint32_t {
@@ -2538,7 +2538,7 @@ pub unsafe extern "C" fn zend_optimizer_classify_function(
         return 0 as uint32_t;
     };
 }
-pub unsafe extern "C" fn zend_optimizer_get_loop_var_def(
+pub unsafe fn zend_optimizer_get_loop_var_def(
     mut op_array: *const zend_op_array,
     mut free_opline: *mut zend_op,
 ) -> *mut zend_op {
@@ -3754,13 +3754,13 @@ pub unsafe extern "C" fn zend_optimizer_register_pass(
     zend_optimizer_registered_passes.pass[fresh0 as usize] = pass;
     return zend_optimizer_registered_passes.last;
 }
-pub unsafe extern "C" fn zend_optimizer_unregister_pass(mut idx: ::core::ffi::c_int) {
+pub unsafe fn zend_optimizer_unregister_pass(mut idx: ::core::ffi::c_int) {
     zend_optimizer_registered_passes.pass[(idx - 1 as ::core::ffi::c_int) as usize] = None;
 }
 pub unsafe extern "C" fn zend_optimizer_startup() -> zend_result {
     return zend_func_info_startup();
 }
-pub unsafe extern "C" fn zend_optimizer_shutdown() -> zend_result {
+pub unsafe fn zend_optimizer_shutdown() -> zend_result {
     return zend_func_info_shutdown();
 }
 pub const ZEND_FUNC_INDIRECT_VAR_ACCESS: ::core::ffi::c_int =

@@ -413,7 +413,7 @@ static mut list_destructors: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-pub unsafe extern "C" fn zend_list_insert(
+pub unsafe fn zend_list_insert(
     mut ptr: *mut ::core::ffi::c_void,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zval {
@@ -798,7 +798,7 @@ pub unsafe extern "C" fn zend_init_rsrc_list() {
     );
     executor_globals.regular_list.nNextFreeElement = 0 as zend_long;
 }
-pub unsafe extern "C" fn zend_init_rsrc_plist() {
+pub unsafe fn zend_init_rsrc_plist() {
     _zend_hash_init(
         &raw mut executor_globals.persistent_list,
         8 as uint32_t,
@@ -904,7 +904,7 @@ unsafe extern "C" fn zend_clean_module_rsrc_dtors_cb(
         return 0 as ::core::ffi::c_int;
     };
 }
-pub unsafe extern "C" fn zend_clean_module_rsrc_dtors(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn zend_clean_module_rsrc_dtors(mut module_number: ::core::ffi::c_int) {
     zend_hash_apply_with_argument(
         &raw mut list_destructors,
         Some(
@@ -943,7 +943,7 @@ pub unsafe extern "C" fn zend_register_list_destructors_ex(
     }
     return (list_destructors.nNextFreeElement - 1 as zend_long) as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zend_fetch_list_dtor_id(
+pub unsafe fn zend_fetch_list_dtor_id(
     mut type_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut lde: *mut zend_rsrc_list_dtors_entry =
@@ -986,7 +986,7 @@ pub unsafe extern "C" fn zend_init_rsrc_list_dtors() {
     );
     list_destructors.nNextFreeElement = 1 as zend_long;
 }
-pub unsafe extern "C" fn zend_destroy_rsrc_list_dtors() {
+pub unsafe fn zend_destroy_rsrc_list_dtors() {
     zend_hash_destroy(&raw mut list_destructors);
 }
 #[no_mangle]

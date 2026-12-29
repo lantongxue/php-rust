@@ -645,7 +645,7 @@ pub unsafe extern "C" fn zend_llist_copy(mut dst: *mut zend_llist, mut src: *mut
         ptr = (*ptr).next as *mut zend_llist_element;
     }
 }
-pub unsafe extern "C" fn zend_llist_apply_with_del(
+pub unsafe fn zend_llist_apply_with_del(
     mut l: *mut zend_llist,
     mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
 ) {
@@ -1049,7 +1049,7 @@ pub unsafe extern "C" fn zend_llist_get_next_ex(
     }
     return NULL;
 }
-pub unsafe extern "C" fn zend_llist_get_prev_ex(
+pub unsafe fn zend_llist_get_prev_ex(
     mut l: *mut zend_llist,
     mut pos: *mut zend_llist_position,
 ) -> *mut ::core::ffi::c_void {

@@ -553,14 +553,14 @@ pub unsafe extern "C" fn zend_multibyte_fetch_encoding(
         .encoding_fetcher
         .expect("non-null function pointer")(name);
 }
-pub unsafe extern "C" fn zend_multibyte_get_encoding_name(
+pub unsafe fn zend_multibyte_get_encoding_name(
     mut encoding: *const zend_encoding,
 ) -> *const ::core::ffi::c_char {
     return multibyte_functions
         .encoding_name_getter
         .expect("non-null function pointer")(encoding);
 }
-pub unsafe extern "C" fn zend_multibyte_check_lexer_compatibility(
+pub unsafe fn zend_multibyte_check_lexer_compatibility(
     mut encoding: *const zend_encoding,
 ) -> ::core::ffi::c_int {
     return multibyte_functions
@@ -622,10 +622,10 @@ pub unsafe extern "C" fn zend_multibyte_get_internal_encoding() -> *const zend_e
         .internal_encoding_getter
         .expect("non-null function pointer")();
 }
-pub unsafe extern "C" fn zend_multibyte_get_script_encoding() -> *const zend_encoding {
+pub unsafe fn zend_multibyte_get_script_encoding() -> *const zend_encoding {
     return language_scanner_globals.script_encoding;
 }
-pub unsafe extern "C" fn zend_multibyte_set_script_encoding(
+pub unsafe fn zend_multibyte_set_script_encoding(
     mut encoding_list: *mut *const zend_encoding,
     mut encoding_list_size: size_t,
 ) -> zend_result {
@@ -647,7 +647,7 @@ pub unsafe extern "C" fn zend_multibyte_set_internal_encoding(
         .internal_encoding_setter
         .expect("non-null function pointer")(encoding);
 }
-pub unsafe extern "C" fn zend_multibyte_set_script_encoding_by_string(
+pub unsafe fn zend_multibyte_set_script_encoding_by_string(
     mut new_value: *const ::core::ffi::c_char,
     mut new_value_length: size_t,
 ) -> zend_result {

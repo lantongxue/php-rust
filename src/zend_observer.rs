@@ -548,7 +548,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
         }
     }
 }
-pub unsafe extern "C" fn zend_observer_activate() {
+pub unsafe fn zend_observer_activate() {
     executor_globals.current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
 }
 #[no_mangle]
@@ -917,7 +917,7 @@ pub unsafe extern "C" fn zend_observer_fcall_begin_prechecked(
         }
     }
 }
-pub unsafe extern "C" fn zend_observer_generator_resume(mut execute_data: *mut zend_execute_data) {
+pub unsafe fn zend_observer_generator_resume(mut execute_data: *mut zend_execute_data) {
     _zend_observe_fcall_begin(execute_data);
 }
 #[no_mangle]
@@ -1050,14 +1050,14 @@ pub unsafe extern "C" fn _zend_observer_class_linked_notify(
         element = (*element).next as *mut zend_llist_element;
     }
 }
-pub unsafe extern "C" fn zend_observer_error_register(mut cb: zend_observer_error_cb) {
+pub unsafe fn zend_observer_error_register(mut cb: zend_observer_error_cb) {
     zend_observer_errors_observed = true_0 != 0;
     zend_llist_add_element(
         &raw mut zend_observer_error_callbacks,
         &raw mut cb as *const ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn _zend_observer_error_notify(
+pub unsafe fn _zend_observer_error_notify(
     mut type_0: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     mut error_lineno: uint32_t,

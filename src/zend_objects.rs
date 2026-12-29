@@ -477,7 +477,7 @@ pub unsafe extern "C" fn zend_object_std_init(
 ) {
     _zend_object_std_init(object, ce);
 }
-pub unsafe extern "C" fn zend_object_dtor_dynamic_properties(mut object: *mut zend_object) {
+pub unsafe fn zend_object_dtor_dynamic_properties(mut object: *mut zend_object) {
     if crate::zend_type_core::ptr_is_present((*object).properties.is_null()) {
         if (zval_gc_flags((*(*object).properties).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
@@ -494,7 +494,7 @@ pub unsafe extern "C" fn zend_object_dtor_dynamic_properties(mut object: *mut ze
         }
     }
 }
-pub unsafe extern "C" fn zend_object_dtor_property(mut object: *mut zend_object, mut p: *mut zval) {
+pub unsafe fn zend_object_dtor_property(mut object: *mut zend_object, mut p: *mut zval) {
     if crate::zend_type_core::TypeFlags::new((*p).u1.v.type_flags).is_nonzero() {
         if (zval_get_type(p) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             && (crate::zend_type_core::value_is_nonzero(ZEND_DEBUG) || !(*(*p).value.ref_0).sources.ptr.is_null())

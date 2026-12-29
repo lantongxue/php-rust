@@ -421,7 +421,7 @@ unsafe fn i_smart_str_erealloc(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn smart_str_erealloc(mut str: *mut smart_str, mut len: size_t) {
+pub unsafe fn smart_str_erealloc(mut str: *mut smart_str, mut len: size_t) {
     i_smart_str_erealloc(str, len, false_0 != 0);
 }
 #[no_mangle]
@@ -509,7 +509,7 @@ unsafe fn i_smart_str_realloc(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn smart_str_realloc(mut str: *mut smart_str, mut len: size_t) {
+pub unsafe fn smart_str_realloc(mut str: *mut smart_str, mut len: size_t) {
     i_smart_str_realloc(str, len, false_0 != 0);
 }
 #[no_mangle]
@@ -1041,7 +1041,7 @@ pub unsafe extern "C" fn _smart_string_alloc(mut str: *mut smart_string, mut len
         ) as *mut ::core::ffi::c_char;
     };
 }
-pub unsafe extern "C" fn smart_str_append_escaped_truncated(
+pub unsafe fn smart_str_append_escaped_truncated(
     mut str: *mut smart_str,
     mut value: *const zend_string,
     mut length: size_t,
@@ -1064,7 +1064,7 @@ pub unsafe extern "C" fn smart_str_append_escaped_truncated(
         );
     }
 }
-pub unsafe extern "C" fn smart_str_append_scalar(
+pub unsafe fn smart_str_append_scalar(
     mut dest: *mut smart_str,
     mut value: *const zval,
     mut truncate: size_t,

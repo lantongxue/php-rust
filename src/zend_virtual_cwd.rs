@@ -416,7 +416,7 @@ unsafe fn cwd_globals_dtor(mut cwd_g: *mut virtual_cwd_globals) {
         &raw mut (*cwd_g).realpath_cache_size,
     );
 }
-pub unsafe extern "C" fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
+pub unsafe fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
     let mut cwd: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut result: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if crate::zend_type_core::value_is_nonzero(reinit) {
@@ -432,11 +432,11 @@ pub unsafe extern "C" fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
     main_cwd_state.cwd_length = strlen(&raw mut cwd as *mut ::core::ffi::c_char);
     main_cwd_state.cwd = strdup(&raw mut cwd as *mut ::core::ffi::c_char);
 }
-pub unsafe extern "C" fn virtual_cwd_startup() {
+pub unsafe fn virtual_cwd_startup() {
     virtual_cwd_main_cwd_init(0 as uint8_t);
     cwd_globals_ctor(&raw mut cwd_globals);
 }
-pub unsafe extern "C" fn virtual_cwd_shutdown() {
+pub unsafe fn virtual_cwd_shutdown() {
     cwd_globals_dtor(&raw mut cwd_globals);
     free(main_cwd_state.cwd as *mut ::core::ffi::c_void);
 }
@@ -616,7 +616,7 @@ pub unsafe extern "C" fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::co
     *length = (*state).cwd_length;
     return _estrdup((*state).cwd);
 }
-pub unsafe extern "C" fn virtual_getcwd(
+pub unsafe fn virtual_getcwd(
     mut buf: *mut ::core::ffi::c_char,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -836,7 +836,7 @@ unsafe fn realpath_cache_find(
     }
     return ::core::ptr::null_mut::<realpath_cache_bucket>();
 }
-pub unsafe extern "C" fn realpath_cache_lookup(
+pub unsafe fn realpath_cache_lookup(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
     mut t: time_t,
@@ -1483,7 +1483,7 @@ pub unsafe extern "C" fn virtual_file_ex(
     }
     return ret;
 }
-pub unsafe extern "C" fn virtual_chdir(mut path: *const ::core::ffi::c_char) -> zend_result {
+pub unsafe fn virtual_chdir(mut path: *const ::core::ffi::c_char) -> zend_result {
     return (if virtual_file_ex(
         &raw mut cwd_globals.cwd,
         path,
@@ -1617,7 +1617,7 @@ pub unsafe extern "C" fn virtual_chdir_file(
     }
     return retval;
 }
-pub unsafe extern "C" fn virtual_realpath(
+pub unsafe fn virtual_realpath(
     mut path: *const ::core::ffi::c_char,
     mut real_path: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -1876,7 +1876,7 @@ pub unsafe extern "C" fn virtual_realpath(
     new_state.cwd_length = 0 as size_t;
     return retval;
 }
-pub unsafe extern "C" fn virtual_filepath_ex(
+pub unsafe fn virtual_filepath_ex(
     mut path: *const ::core::ffi::c_char,
     mut filepath: *mut *mut ::core::ffi::c_char,
     mut verify_path: verify_path_func,
@@ -1965,7 +1965,7 @@ pub unsafe extern "C" fn virtual_filepath_ex(
     *filepath = new_state.cwd;
     return retval;
 }
-pub unsafe extern "C" fn virtual_filepath(
+pub unsafe fn virtual_filepath(
     mut path: *const ::core::ffi::c_char,
     mut filepath: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -1975,7 +1975,7 @@ pub unsafe extern "C" fn virtual_filepath(
         Some(php_is_file_ok),
     );
 }
-pub unsafe extern "C" fn virtual_fopen(
+pub unsafe fn virtual_fopen(
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
 ) -> *mut FILE {
@@ -2072,7 +2072,7 @@ pub unsafe extern "C" fn virtual_fopen(
     new_state.cwd_length = 0 as size_t;
     return f;
 }
-pub unsafe extern "C" fn virtual_access(
+pub unsafe fn virtual_access(
     mut pathname: *const ::core::ffi::c_char,
     mut mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -2166,7 +2166,7 @@ pub unsafe extern "C" fn virtual_access(
     new_state.cwd_length = 0 as size_t;
     return ret;
 }
-pub unsafe extern "C" fn virtual_utime(
+pub unsafe fn virtual_utime(
     mut filename: *const ::core::ffi::c_char,
     mut buf: *mut utimbuf,
 ) -> ::core::ffi::c_int {
@@ -2260,7 +2260,7 @@ pub unsafe extern "C" fn virtual_utime(
     new_state.cwd_length = 0 as size_t;
     return ret;
 }
-pub unsafe extern "C" fn virtual_chmod(
+pub unsafe fn virtual_chmod(
     mut filename: *const ::core::ffi::c_char,
     mut mode: mode_t,
 ) -> ::core::ffi::c_int {
@@ -2354,7 +2354,7 @@ pub unsafe extern "C" fn virtual_chmod(
     new_state.cwd_length = 0 as size_t;
     return ret;
 }
-pub unsafe extern "C" fn virtual_chown(
+pub unsafe fn virtual_chown(
     mut filename: *const ::core::ffi::c_char,
     mut owner: uid_t,
     mut group: gid_t,
@@ -2563,7 +2563,7 @@ pub unsafe extern "C" fn virtual_open(
     new_state.cwd_length = 0 as size_t;
     return f;
 }
-pub unsafe extern "C" fn virtual_creat(
+pub unsafe fn virtual_creat(
     mut path: *const ::core::ffi::c_char,
     mut mode: mode_t,
 ) -> ::core::ffi::c_int {
@@ -2657,7 +2657,7 @@ pub unsafe extern "C" fn virtual_creat(
     new_state.cwd_length = 0 as size_t;
     return f;
 }
-pub unsafe extern "C" fn virtual_rename(
+pub unsafe fn virtual_rename(
     mut oldname: *const ::core::ffi::c_char,
     mut newname: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -2841,7 +2841,7 @@ pub unsafe extern "C" fn virtual_rename(
     new_state.cwd_length = 0 as size_t;
     return retval;
 }
-pub unsafe extern "C" fn virtual_stat(
+pub unsafe fn virtual_stat(
     mut path: *const ::core::ffi::c_char,
     mut buf: *mut zend_stat_t,
 ) -> ::core::ffi::c_int {
@@ -2935,7 +2935,7 @@ pub unsafe extern "C" fn virtual_stat(
     new_state.cwd_length = 0 as size_t;
     return retval;
 }
-pub unsafe extern "C" fn virtual_lstat(
+pub unsafe fn virtual_lstat(
     mut path: *const ::core::ffi::c_char,
     mut buf: *mut zend_stat_t,
 ) -> ::core::ffi::c_int {
@@ -3029,7 +3029,7 @@ pub unsafe extern "C" fn virtual_lstat(
     new_state.cwd_length = 0 as size_t;
     return retval;
 }
-pub unsafe extern "C" fn virtual_unlink(
+pub unsafe fn virtual_unlink(
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut new_state: cwd_state = _cwd_state {
@@ -3122,7 +3122,7 @@ pub unsafe extern "C" fn virtual_unlink(
     new_state.cwd_length = 0 as size_t;
     return retval;
 }
-pub unsafe extern "C" fn virtual_mkdir(
+pub unsafe fn virtual_mkdir(
     mut pathname: *const ::core::ffi::c_char,
     mut mode: mode_t,
 ) -> ::core::ffi::c_int {
@@ -3216,7 +3216,7 @@ pub unsafe extern "C" fn virtual_mkdir(
     new_state.cwd_length = 0 as size_t;
     return retval;
 }
-pub unsafe extern "C" fn virtual_rmdir(
+pub unsafe fn virtual_rmdir(
     mut pathname: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut new_state: cwd_state = _cwd_state {
@@ -3309,7 +3309,7 @@ pub unsafe extern "C" fn virtual_rmdir(
     new_state.cwd_length = 0 as size_t;
     return retval;
 }
-pub unsafe extern "C" fn virtual_opendir(mut pathname: *const ::core::ffi::c_char) -> *mut DIR {
+pub unsafe fn virtual_opendir(mut pathname: *const ::core::ffi::c_char) -> *mut DIR {
     let mut new_state: cwd_state = _cwd_state {
         cwd: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
         cwd_length: 0,
@@ -3400,7 +3400,7 @@ pub unsafe extern "C" fn virtual_opendir(mut pathname: *const ::core::ffi::c_cha
     new_state.cwd_length = 0 as size_t;
     return retval;
 }
-pub unsafe extern "C" fn virtual_popen(
+pub unsafe fn virtual_popen(
     mut command: *const ::core::ffi::c_char,
     mut type_0: *const ::core::ffi::c_char,
 ) -> *mut FILE {

@@ -306,7 +306,7 @@ pub const Big0: ::core::ffi::c_int = Frac_mask1
 pub const Big1: ::core::ffi::c_uint = 0xffffffff as ::core::ffi::c_uint;
 pub const FFFFFFFF: ::core::ffi::c_ulong = 0xffffffff as ::core::ffi::c_ulong;
 pub const Kmax: ::core::ffi::c_int = ZEND_STRTOD_K_MAX;
-pub unsafe extern "C" fn zend_shutdown_strtod() -> ::core::ffi::c_int {
+pub unsafe fn zend_shutdown_strtod() -> ::core::ffi::c_int {
     destroy_freelist();
     free_p5s();
     return 1 as ::core::ffi::c_int;
@@ -471,7 +471,7 @@ unsafe fn s2b(
     }
     return b;
 }
-extern "C" fn hi0bits(mut x: uint32_t) -> ::core::ffi::c_int {
+fn hi0bits(mut x: uint32_t) -> ::core::ffi::c_int {
     let mut k: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if x & 0xffff0000 as uint32_t == 0 {
         k = 16 as ::core::ffi::c_int;
@@ -3366,7 +3366,7 @@ pub unsafe extern "C" fn zend_dtoa(
     }
     return s0;
 }
-pub unsafe extern "C" fn zend_hex_strtod(
+pub unsafe fn zend_hex_strtod(
     mut str: *const ::core::ffi::c_char,
     mut endptr: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
@@ -3420,7 +3420,7 @@ pub unsafe extern "C" fn zend_hex_strtod(
     }
     return value;
 }
-pub unsafe extern "C" fn zend_oct_strtod(
+pub unsafe fn zend_oct_strtod(
     mut str: *const ::core::ffi::c_char,
     mut endptr: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
@@ -3461,7 +3461,7 @@ pub unsafe extern "C" fn zend_oct_strtod(
     }
     return value;
 }
-pub unsafe extern "C" fn zend_bin_strtod(
+pub unsafe fn zend_bin_strtod(
     mut str: *const ::core::ffi::c_char,
     mut endptr: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {

@@ -921,7 +921,7 @@ pub unsafe extern "C" fn rebuild_object_properties_internal(
     }
     return (*zobj).properties;
 }
-pub unsafe extern "C" fn zend_std_build_object_properties_array(
+pub unsafe fn zend_std_build_object_properties_array(
     mut zobj: *mut zend_object,
 ) -> *mut HashTable {
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
@@ -1786,7 +1786,7 @@ unsafe fn zend_get_guard_value(mut zobj: *mut zend_object) -> *mut zval {
     return (&raw mut (*zobj).properties_table as *mut zval)
         .wrapping_offset((*(*zobj).ce).default_properties_count as isize);
 }
-pub unsafe extern "C" fn zend_get_property_guard(
+pub unsafe fn zend_get_property_guard(
     mut zobj: *mut zend_object,
     mut member: *mut zend_string,
 ) -> *mut uint32_t {
@@ -3850,7 +3850,7 @@ pub unsafe extern "C" fn zend_check_protected(
     }
     return false;
 }
-pub unsafe extern "C" fn zend_get_call_trampoline_func(
+pub unsafe fn zend_get_call_trampoline_func(
     mut ce: *const zend_class_entry,
     mut method_name: *mut zend_string,
     mut is_static: bool,
@@ -5358,7 +5358,7 @@ pub unsafe extern "C" fn zend_std_get_static_property(
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     return zend_std_get_static_property_with_info(ce, property_name, type_0, &raw mut prop_info);
 }
-pub unsafe extern "C" fn zend_std_unset_static_property(
+pub unsafe fn zend_std_unset_static_property(
     mut ce: *const zend_class_entry,
     mut property_name: *const zend_string,
 ) -> bool {

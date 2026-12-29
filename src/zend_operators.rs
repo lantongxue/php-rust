@@ -1667,13 +1667,13 @@ unsafe extern "C" fn zend_atol_internal(
     };
     return crate::zend_ini_quantity_core::atol_apply_suffix(retval, last) as zend_long;
 }
-pub unsafe extern "C" fn zend_atol(
+pub unsafe fn zend_atol(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> zend_long {
     return zend_atol_internal(str, str_len);
 }
-pub unsafe extern "C" fn zend_atoi(
+pub unsafe fn zend_atoi(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> ::core::ffi::c_int {
@@ -2711,7 +2711,7 @@ pub unsafe extern "C" fn zend_incompatible_double_to_long_error(
         d,
     );
 }
-pub unsafe extern "C" fn zend_incompatible_string_to_long_error(
+pub unsafe fn zend_incompatible_string_to_long_error(
     mut s: *const zend_string,
 ) {
     zend_error(
@@ -2729,7 +2729,7 @@ pub unsafe extern "C" fn zend_oob_double_to_long_error(mut d: ::core::ffi::c_dou
         d,
     );
 }
-pub unsafe extern "C" fn zend_oob_string_to_long_error(mut s: *const zend_string) {
+pub unsafe fn zend_oob_string_to_long_error(mut s: *const zend_string) {
     zend_error_unchecked(
         E_WARNING,
         crate::zend_type_core::oob_string_to_long_format().as_ptr() as *const ::core::ffi::c_char,
@@ -5386,7 +5386,7 @@ pub unsafe extern "C" fn concat_function(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn string_compare_function_ex(
+pub unsafe fn string_compare_function_ex(
     mut op1: *mut zval,
     mut op2: *mut zval,
     mut case_insensitive: bool,
@@ -6647,7 +6647,7 @@ pub unsafe extern "C" fn zend_str_tolower_copy(
     *dest.offset(length as isize) = '\0' as i32 as ::core::ffi::c_char;
     return dest;
 }
-pub unsafe extern "C" fn zend_str_toupper_copy(
+pub unsafe fn zend_str_toupper_copy(
     mut dest: *mut ::core::ffi::c_char,
     mut source: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -6735,7 +6735,7 @@ pub unsafe extern "C" fn zend_str_tolower_dup(
         length,
     );
 }
-pub unsafe extern "C" fn zend_str_toupper_dup(
+pub unsafe fn zend_str_toupper_dup(
     mut source: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -6935,7 +6935,7 @@ pub unsafe extern "C" fn zend_str_tolower_dup_ex(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe extern "C" fn zend_str_toupper_dup_ex(
+pub unsafe fn zend_str_toupper_dup_ex(
     mut source: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -7182,7 +7182,7 @@ pub unsafe extern "C" fn zend_binary_strncasecmp(
         &tolower,
     );
 }
-pub unsafe extern "C" fn zend_binary_strcasecmp_l(
+pub unsafe fn zend_binary_strcasecmp_l(
     mut s1: *const ::core::ffi::c_char,
     mut len1: size_t,
     mut s2: *const ::core::ffi::c_char,
@@ -7201,7 +7201,7 @@ pub unsafe extern "C" fn zend_binary_strcasecmp_l(
         &tolower,
     );
 }
-pub unsafe extern "C" fn zend_binary_strncasecmp_l(
+pub unsafe fn zend_binary_strncasecmp_l(
     mut s1: *const ::core::ffi::c_char,
     mut len1: size_t,
     mut s2: *const ::core::ffi::c_char,
@@ -7221,7 +7221,7 @@ pub unsafe extern "C" fn zend_binary_strncasecmp_l(
         &tolower,
     );
 }
-pub unsafe extern "C" fn zend_binary_zval_strcmp(
+pub unsafe fn zend_binary_zval_strcmp(
     mut s1: *mut zval,
     mut s2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -7232,7 +7232,7 @@ pub unsafe extern "C" fn zend_binary_zval_strcmp(
         (*(*s2).value.str_0).len,
     );
 }
-pub unsafe extern "C" fn zend_binary_zval_strncmp(
+pub unsafe fn zend_binary_zval_strncmp(
     mut s1: *mut zval,
     mut s2: *mut zval,
     mut s3: *mut zval,
@@ -7409,7 +7409,7 @@ pub unsafe extern "C" fn zend_compare_symbol_tables(
     }
     return ret;
 }
-pub unsafe extern "C" fn zend_compare_arrays(
+pub unsafe fn zend_compare_arrays(
     mut a1: *mut zval,
     mut a2: *mut zval,
 ) -> ::core::ffi::c_int {

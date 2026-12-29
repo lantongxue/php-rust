@@ -318,7 +318,7 @@ pub const EG_FLAGS_OBJECT_STORE_NO_REUSE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const OBJ_BUCKET_INVALID: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zend_objects_store_init(
+pub unsafe fn zend_objects_store_init(
     mut objects: *mut zend_objects_store,
     mut init_size: uint32_t,
 ) {
@@ -504,11 +504,11 @@ pub unsafe extern "C" fn zend_objects_store_init(
         ::core::mem::size_of::<*mut zend_object>() as size_t,
     );
 }
-pub unsafe extern "C" fn zend_objects_store_destroy(mut objects: *mut zend_objects_store) {
+pub unsafe fn zend_objects_store_destroy(mut objects: *mut zend_objects_store) {
     _efree((*objects).object_buckets as *mut ::core::ffi::c_void);
     (*objects).object_buckets = ::core::ptr::null_mut::<*mut zend_object>();
 }
-pub unsafe extern "C" fn zend_objects_store_call_destructors(mut objects: *mut zend_objects_store) {
+pub unsafe fn zend_objects_store_call_destructors(mut objects: *mut zend_objects_store) {
     executor_globals.flags =
         (executor_globals.flags as ::core::ffi::c_int | EG_FLAGS_OBJECT_STORE_NO_REUSE) as uint8_t;
     if (*objects).top > 1 as uint32_t {
@@ -559,7 +559,7 @@ pub unsafe extern "C" fn zend_objects_store_mark_destructed(mut objects: *mut ze
         }
     }
 }
-pub unsafe extern "C" fn zend_objects_store_free_object_storage(
+pub unsafe fn zend_objects_store_free_object_storage(
     mut objects: *mut zend_objects_store,
     mut fast_shutdown: bool,
 ) {

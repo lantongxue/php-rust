@@ -67,7 +67,7 @@ pub unsafe extern "C" fn zend_stack_top(mut stack: *const zend_stack) -> *mut ::
 pub unsafe extern "C" fn zend_stack_del_top(mut stack: *mut zend_stack) {
     (*stack).top -= 1;
 }
-pub unsafe extern "C" fn zend_stack_int_top(mut stack: *const zend_stack) -> ::core::ffi::c_int {
+pub unsafe fn zend_stack_int_top(mut stack: *const zend_stack) -> ::core::ffi::c_int {
     let mut e: *mut ::core::ffi::c_int = zend_stack_top(stack) as *mut ::core::ffi::c_int;
     if crate::zend_type_core::ptr_is_present(e.is_null()) {
         return *e;
@@ -75,7 +75,7 @@ pub unsafe extern "C" fn zend_stack_int_top(mut stack: *const zend_stack) -> ::c
         return FAILURE as ::core::ffi::c_int;
     };
 }
-pub unsafe extern "C" fn zend_stack_is_empty(mut stack: *const zend_stack) -> bool {
+pub unsafe fn zend_stack_is_empty(mut stack: *const zend_stack) -> bool {
     return (*stack).top == 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
@@ -93,7 +93,7 @@ pub unsafe extern "C" fn zend_stack_base(mut stack: *const zend_stack) -> *mut :
 pub unsafe extern "C" fn zend_stack_count(mut stack: *const zend_stack) -> ::core::ffi::c_int {
     return (*stack).top;
 }
-pub unsafe extern "C" fn zend_stack_apply(
+pub unsafe fn zend_stack_apply(
     mut stack: *mut zend_stack,
     mut type_0: ::core::ffi::c_int,
     mut apply_function: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
@@ -173,7 +173,7 @@ pub unsafe extern "C" fn zend_stack_apply_with_argument(
         _ => {}
     };
 }
-pub unsafe extern "C" fn zend_stack_clean(
+pub unsafe fn zend_stack_clean(
     mut stack: *mut zend_stack,
     mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     mut free_elements: bool,

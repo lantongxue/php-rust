@@ -913,7 +913,7 @@ pub unsafe extern "C" fn init_op_array(
         );
     }
 }
-pub unsafe extern "C" fn destroy_zend_function(mut function: *mut zend_function) {
+pub unsafe fn destroy_zend_function(mut function: *mut zend_function) {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -923,7 +923,7 @@ pub unsafe extern "C" fn destroy_zend_function(mut function: *mut zend_function)
     tmp.u1.type_info = IS_PTR as uint32_t;
     zend_function_dtor(&raw mut tmp);
 }
-pub unsafe extern "C" fn zend_type_release(mut type_0: zend_type, mut persistent: bool) {
+pub unsafe fn zend_type_release(mut type_0: zend_type, mut persistent: bool) {
     if type_0.type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         let mut list_type: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
         let mut _list: *mut zend_type =
@@ -946,7 +946,7 @@ pub unsafe extern "C" fn zend_type_release(mut type_0: zend_type, mut persistent
         zend_string_release(type_0.ptr as *mut zend_string);
     }
 }
-pub unsafe extern "C" fn zend_free_internal_arg_info(mut function: *mut zend_internal_function) {
+pub unsafe fn zend_free_internal_arg_info(mut function: *mut zend_internal_function) {
     if (*function).fn_flags & (ZEND_ACC_HAS_RETURN_TYPE | ZEND_ACC_HAS_TYPE_HINTS) as uint32_t != 0
         && crate::zend_type_core::ptr_is_present((*function).arg_info.is_null())
     {
@@ -1002,7 +1002,7 @@ pub unsafe extern "C" fn zend_function_dtor(mut zv: *mut zval) {
         }
     };
 }
-pub unsafe extern "C" fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
+pub unsafe fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
     if crate::zend_type_core::ptr_is_present((*ce).static_members_table__ptr.is_null())
         && !((if (*ce).static_members_table__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
@@ -1172,7 +1172,7 @@ unsafe fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
         _efree((*ce).trait_precedences as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
+pub unsafe fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
     let mut mutable_data: *mut zend_class_mutable_data =
         *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*ce).mutable_data__ptr as intptr_t as isize)
@@ -1619,7 +1619,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
         _ => {}
     };
 }
-pub unsafe extern "C" fn zend_class_add_ref(mut zv: *mut zval) {
+pub unsafe fn zend_class_add_ref(mut zv: *mut zval) {
     let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;
     if zval_get_type(zv) as ::core::ffi::c_int != IS_ALIAS_PTR
         && crate::zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_IMMUTABLE as uint32_t)
@@ -2554,7 +2554,7 @@ unsafe fn zend_calc_live_ranges(
         _efree(last_use as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zend_recalc_live_ranges(
+pub unsafe fn zend_recalc_live_ranges(
     mut op_array: *mut zend_op_array,
     mut needs_live_range: zend_needs_live_range_cb,
 ) {
@@ -2563,7 +2563,7 @@ pub unsafe extern "C" fn zend_recalc_live_ranges(
     (*op_array).last_live_range = 0 as ::core::ffi::c_int;
     zend_calc_live_ranges(op_array, needs_live_range);
 }
-pub unsafe extern "C" fn pass_two(mut op_array: *mut zend_op_array) {
+pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     if !((*op_array).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION) {
@@ -2868,7 +2868,7 @@ pub unsafe extern "C" fn pass_two(mut op_array: *mut zend_op_array) {
     }
     zend_calc_live_ranges(op_array, None);
 }
-pub unsafe extern "C" fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
+pub unsafe fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
     match opcode {
         ZEND_BW_NOT => {
             return ::core::mem::transmute::<

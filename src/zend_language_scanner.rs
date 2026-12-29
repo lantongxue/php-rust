@@ -1000,7 +1000,7 @@ pub unsafe extern "C" fn startup_scanner() {
 unsafe extern "C" fn heredoc_label_dtor(mut heredoc_label: *mut zend_heredoc_label) {
     _efree((*heredoc_label).label as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn shutdown_scanner() {
+pub unsafe fn shutdown_scanner() {
     compiler_globals.parse_error = 0 as uint8_t;
     if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
         zend_string_release_ex(
@@ -1116,7 +1116,7 @@ pub unsafe extern "C" fn zend_restore_lexical_state(mut lex_state: *mut zend_lex
         compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
 }
-pub unsafe extern "C" fn zend_lex_tstring(
+pub unsafe fn zend_lex_tstring(
     mut zv: *mut zval,
     mut ident: *mut ::core::ffi::c_uchar,
 ) -> zend_result {
@@ -1392,7 +1392,7 @@ unsafe fn zend_multibyte_find_script_encoding() -> *const zend_encoding {
         .script_encoding_list
         .offset(0 as ::core::ffi::c_int as isize);
 }
-pub unsafe extern "C" fn zend_multibyte_set_filter(
+pub unsafe fn zend_multibyte_set_filter(
     mut onetime_encoding: *const zend_encoding,
 ) -> zend_result {
     let mut internal_encoding: *const zend_encoding = zend_multibyte_get_internal_encoding();
@@ -1968,7 +1968,7 @@ pub unsafe extern "C" fn zend_prepare_string_for_scanning(
         compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
 }
-pub unsafe extern "C" fn zend_get_scanned_file_offset() -> size_t {
+pub unsafe fn zend_get_scanned_file_offset() -> size_t {
     let mut offset: size_t = language_scanner_globals
         .yy_cursor
         .offset_from(language_scanner_globals.yy_start)
@@ -2256,7 +2256,7 @@ pub unsafe extern "C" fn highlight_string(
     zend_restore_lexical_state(&raw mut original_lex_state);
     zval_ptr_dtor(&raw mut str_zv);
 }
-pub unsafe extern "C" fn zend_multibyte_yyinput_again(
+pub unsafe fn zend_multibyte_yyinput_again(
     mut old_input_filter: zend_encoding_filter,
     mut old_encoding: *const zend_encoding,
 ) {

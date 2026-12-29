@@ -666,7 +666,7 @@ unsafe fn pi_not_type_mask(mut phi: *mut zend_ssa_phi, mut type_mask: uint32_t) 
     pi_type_mask(phi, !type_mask & relevant);
 }
 #[inline]
-extern "C" fn mask_for_type_check(mut type_0: uint32_t) -> uint32_t {
+fn mask_for_type_check(mut type_0: uint32_t) -> uint32_t {
     if crate::zend_type_core::flags_any_set(type_0, MAY_BE_ARRAY as uint32_t) {
         return type_0
             | (MAY_BE_ARRAY_KEY_ANY | MAY_BE_ARRAY_OF_ANY | MAY_BE_ARRAY_OF_REF) as uint32_t;
@@ -6190,7 +6190,7 @@ pub unsafe extern "C" fn zend_ssa_replace_use_chain(
     }
     unreachable!();
 }
-pub unsafe extern "C" fn zend_ssa_remove_instr(
+pub unsafe fn zend_ssa_remove_instr(
     mut ssa: *mut zend_ssa,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
@@ -6306,7 +6306,7 @@ unsafe fn zend_ssa_remove_phi_from_block(
     }
     *cur = (**cur).next;
 }
-pub unsafe extern "C" fn zend_ssa_remove_defs_of_instr(
+pub unsafe fn zend_ssa_remove_defs_of_instr(
     mut ssa: *mut zend_ssa,
     mut ssa_op: *mut zend_ssa_op,
 ) {
@@ -6369,14 +6369,14 @@ unsafe fn zend_ssa_remove_phi_source(
     }
     zend_ssa_remove_use_of_phi_source(ssa, phi, var_num, next_phi);
 }
-pub unsafe extern "C" fn zend_ssa_remove_phi(mut ssa: *mut zend_ssa, mut phi: *mut zend_ssa_phi) {
+pub unsafe fn zend_ssa_remove_phi(mut ssa: *mut zend_ssa, mut phi: *mut zend_ssa_phi) {
     zend_ssa_remove_uses_of_phi_sources(ssa, phi);
     zend_ssa_remove_phi_from_block(ssa, phi);
     let ref mut fresh23 = (*(*ssa).vars.offset((*phi).ssa_var as isize)).definition_phi;
     *fresh23 = ::core::ptr::null_mut::<zend_ssa_phi>();
     (*phi).ssa_var = -(1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zend_ssa_remove_uses_of_var(
+pub unsafe fn zend_ssa_remove_uses_of_var(
     mut ssa: *mut zend_ssa,
     mut var_num: ::core::ffi::c_int,
 ) {
@@ -6429,7 +6429,7 @@ pub unsafe extern "C" fn zend_ssa_remove_uses_of_var(
     }
     (*var).use_chain = -(1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zend_ssa_remove_predecessor(
+pub unsafe fn zend_ssa_remove_predecessor(
     mut ssa: *mut zend_ssa,
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,
@@ -6490,7 +6490,7 @@ pub unsafe extern "C" fn zend_ssa_remove_predecessor(
         );
     }
 }
-pub unsafe extern "C" fn zend_ssa_remove_block(
+pub unsafe fn zend_ssa_remove_block(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut i: ::core::ffi::c_int,
@@ -6522,7 +6522,7 @@ pub unsafe extern "C" fn zend_ssa_remove_block(
     }
     zend_ssa_remove_block_from_cfg(ssa, i);
 }
-pub unsafe extern "C" fn zend_ssa_remove_block_from_cfg(
+pub unsafe fn zend_ssa_remove_block_from_cfg(
     mut ssa: *mut zend_ssa,
     mut i: ::core::ffi::c_int,
 ) {

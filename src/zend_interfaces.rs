@@ -753,7 +753,7 @@ pub unsafe extern "C" fn zend_call_method(
     );
     return retval_ptr;
 }
-pub unsafe extern "C" fn zend_user_it_new_iterator(
+pub unsafe fn zend_user_it_new_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut retval: *mut zval,
@@ -2009,7 +2009,7 @@ pub unsafe extern "C" fn zim_InternalIterator_rewind(
         .expect("non-null function pointer")((*intern).iter as *mut zend_object_iterator);
     (*(*intern).iter).index = 0 as zend_ulong;
 }
-pub unsafe extern "C" fn zend_register_interfaces() {
+pub unsafe fn zend_register_interfaces() {
     zend_ce_traversable = register_class_Traversable();
     (*zend_ce_traversable)
         .c2rust_unnamed_0
