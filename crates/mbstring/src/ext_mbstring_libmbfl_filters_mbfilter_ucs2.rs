@@ -237,7 +237,6 @@ pub static mut mbfl_encoding_ucs2le: mbfl_encoding = {
         cut: None,
     }
 };
-#[no_mangle]
 pub static vtbl_ucs2_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs2,
@@ -257,7 +256,6 @@ pub static vtbl_ucs2_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_ucs2: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -277,7 +275,6 @@ pub static vtbl_wchar_ucs2: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_ucs2be_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs2be,
@@ -297,7 +294,6 @@ pub static vtbl_ucs2be_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_ucs2be: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -317,7 +313,6 @@ pub static vtbl_wchar_ucs2be: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_ucs2le_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs2le,
@@ -337,7 +332,6 @@ pub static vtbl_ucs2le_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_ucs2le: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -357,7 +351,6 @@ pub static vtbl_wchar_ucs2le: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_ucs2_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -481,7 +474,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs2le_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_wchar_ucs2le(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

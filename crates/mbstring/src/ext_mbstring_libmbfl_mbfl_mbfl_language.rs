@@ -147,7 +147,6 @@ static mbfl_language_ptr_table: php_zend_helpers::SyncStatic<[*const mbfl_langua
         ::core::ptr::null::<mbfl_language>(),
     ]
 });
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_name2language(
     mut name: *const ::core::ffi::c_char,
 ) -> *const mbfl_language {

@@ -215,7 +215,6 @@ pub static vtbl_uuencode_8bit: mbfl_convert_vtbl = {
     }
 };
 static uuenc_begin_text: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"begin \0" as *const u8 as *const ::core::ffi::c_char);
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_uudec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

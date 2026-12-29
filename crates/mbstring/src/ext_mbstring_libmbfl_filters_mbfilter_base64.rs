@@ -310,7 +310,6 @@ static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x2f as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_base64enc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -407,7 +406,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_base64enc(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_base64enc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -529,7 +527,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_base64enc_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_base64dec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -623,7 +620,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_base64dec(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_base64dec_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {

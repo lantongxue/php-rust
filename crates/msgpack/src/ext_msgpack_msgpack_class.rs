@@ -2170,7 +2170,6 @@ static mut msgpack_unpacker_methods: [zend_function_entry; 8] = [_zend_function_
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 8];
-#[no_mangle]
 pub unsafe extern "C" fn php_msgpack_base_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -2191,7 +2190,6 @@ unsafe extern "C" fn php_msgpack_base_free(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*intern).object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_msgpack_unpacker_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {

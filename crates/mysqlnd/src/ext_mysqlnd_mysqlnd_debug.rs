@@ -1541,7 +1541,6 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_set_mode_pub(
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub static mut mysqlnd_mysqlnd_debug_methods: st_mysqlnd_debug_methods = {
     st_mysqlnd_debug_methods {
         open: Some(
@@ -1581,7 +1580,6 @@ pub static mut mysqlnd_mysqlnd_debug_methods: st_mysqlnd_debug_methods = {
 unsafe extern "C" fn free_ptr(mut zv: *mut zval) {
     _efree((*zv).value.ptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_debug_init(
     mut skip_functions: *mut *const ::core::ffi::c_char,
 ) -> *mut MYSQLND_DEBUG {

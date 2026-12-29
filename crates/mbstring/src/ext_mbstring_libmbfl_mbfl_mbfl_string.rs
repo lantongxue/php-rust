@@ -144,7 +144,6 @@ pub unsafe extern "C" fn mbfl_string_init_set(
 pub unsafe extern "C" fn mbfl_string_init(mut string: *mut mbfl_string) {
     mbfl_string_init_set(string, &raw const mbfl_encoding_pass);
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_string_clear(mut string: *mut mbfl_string) {
     if php_zend_type_core::ptr_is_present((*string).val.is_null()) {
         _efree((*string).val as *mut ::core::ffi::c_void);

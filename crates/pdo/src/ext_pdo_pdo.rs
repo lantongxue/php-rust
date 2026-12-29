@@ -758,7 +758,6 @@ pub unsafe extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
 pub unsafe extern "C" fn php_pdo_get_exception() -> *mut zend_class_entry {
     return pdo_exception_ce;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_pdo_drivers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1232,7 +1231,6 @@ pub unsafe extern "C" fn zm_startup_pdo(
     pdo_stmt_init();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_pdo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1242,7 +1240,6 @@ pub unsafe extern "C" fn zm_shutdown_pdo(
     pdo_sqlstate_fini_error_table();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_pdo(mut zend_module: *mut zend_module_entry) {
     let mut drivers: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut ldrivers: *mut ::core::ffi::c_char =

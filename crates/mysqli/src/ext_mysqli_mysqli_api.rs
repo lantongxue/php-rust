@@ -2950,7 +2950,6 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
     *fresh5 = mysqli_resource as *mut ::core::ffi::c_void;
     close_stmt_and_copy_errors(stmt, mysql);
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqli_stmt_fetch_mysqlnd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

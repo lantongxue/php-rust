@@ -460,7 +460,6 @@ pub unsafe extern "C" fn php_unicode_is_prop1(
 ) -> bool {
     return prop_lookup(code, prop as ::core::ffi::c_ulong);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_unicode_is_prop(
     mut code: ::core::ffi::c_ulong,
     mut args: ...

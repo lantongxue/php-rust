@@ -219,7 +219,6 @@ pub static vtbl_qprint_8bit: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_qprintenc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -372,7 +371,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_qprintenc(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_qprintenc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -652,7 +650,6 @@ static hex2code_map: [::core::ffi::c_int; 256] = [
     -(1 as ::core::ffi::c_int),
     -(1 as ::core::ffi::c_int),
 ];
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_qprintdec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -766,7 +763,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_qprintdec(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_qprintdec_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {

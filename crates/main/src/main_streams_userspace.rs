@@ -3055,7 +3055,6 @@ pub static mut php_stream_userspace_ops: php_stream_ops = {
         ),
     }
 };
-#[no_mangle]
 pub static mut php_stream_userspace_dir_ops: php_stream_ops = {
     _php_stream_ops {
         write: None,

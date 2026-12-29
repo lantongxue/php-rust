@@ -1988,12 +1988,10 @@ unsafe extern "C" fn free_prop_handler(mut el: *mut zval) {
         _efree((*el).value.ptr);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mysqli_dtor_p_elements(mut data: *mut ::core::ffi::c_void) {
     let mut mysql: *mut MYSQLND = data as *mut MYSQLND;
     (*(*mysql).m).close.expect("non-null function pointer")(mysql, MYSQLND_CLOSE_IMPLICIT);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mysqli_dtor(mut res: *mut zend_resource) {
     if php_zend_type_core::ptr_is_present((*res).ptr.is_null()) {
         let mut plist: *mut mysqli_plist_entry = (*res).ptr as *mut mysqli_plist_entry;
@@ -2149,7 +2147,6 @@ pub unsafe extern "C" fn mysqli_read_property(
     }
     return zend_std_read_property(object, name, type_0, cache_slot, rv as *mut zval) as *mut zval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqli_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
@@ -2294,7 +2291,6 @@ unsafe extern "C" fn mysqli_object_has_property(
     }
     return has_property as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqli_object_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
@@ -2746,7 +2742,6 @@ pub unsafe extern "C" fn zm_startup_mysqli(
     mysqlnd_reverse_api_register_api(&raw const mysqli_reverse_api);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2780,7 +2775,6 @@ pub unsafe extern "C" fn zm_deactivate_mysqli(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_mysqli(mut zend_module: *mut zend_module_entry) {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
@@ -2897,7 +2891,6 @@ pub static mut mysqli_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zim_mysqli_stmt___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3011,7 +3004,6 @@ pub unsafe extern "C" fn zim_mysqli_stmt___construct(
         (*mysqli_resource).status = MYSQLI_STATUS_VALID;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_mysqli_result___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3134,7 +3126,6 @@ pub unsafe extern "C" fn zim_mysqli_result___construct(
     .ptr;
     *fresh45 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_mysqli_result_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

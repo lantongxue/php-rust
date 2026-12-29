@@ -782,7 +782,6 @@ pub const DBSETPWD: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const DBSETAPP: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const DBSETCHARSET: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const DBSETDBNAME: ::core::ffi::c_int = 14 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut pdo_dblib_datatypes: *mut zval = ::core::ptr::null::<zval>() as *mut zval;
 unsafe extern "C" fn dblib_fetch_error(
     mut dbh: *mut pdo_dbh_t,
@@ -1039,7 +1038,6 @@ unsafe extern "C" fn dblib_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
         dbh,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dblib_handle_last_id(
     mut dbh: *mut pdo_dbh_t,
     mut name: *const zend_string,

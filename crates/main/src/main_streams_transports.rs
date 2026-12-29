@@ -842,7 +842,6 @@ pub unsafe extern "C" fn _php_stream_xport_create(
     }
     return stream;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_bind(
     mut stream: *mut php_stream,
     mut name: *const ::core::ffi::c_char,
@@ -904,7 +903,6 @@ pub unsafe extern "C" fn php_stream_xport_bind(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_connect(
     mut stream: *mut php_stream,
     mut name: *const ::core::ffi::c_char,
@@ -977,7 +975,6 @@ pub unsafe extern "C" fn php_stream_xport_connect(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_listen(
     mut stream: *mut php_stream,
     mut backlog: ::core::ffi::c_int,

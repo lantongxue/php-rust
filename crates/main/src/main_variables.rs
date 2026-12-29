@@ -827,7 +827,6 @@ unsafe fn php_register_variable_quick(
     zend_hash_update_ind(ht, key as *mut zend_string, val as *mut zval);
     zend_string_release_ex(key as *mut zend_string, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_register_known_variable(
     mut var_name: *const ::core::ffi::c_char,
     mut var_name_len: size_t,

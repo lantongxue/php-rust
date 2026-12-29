@@ -186,7 +186,6 @@ pub static mut mbfl_encoding_utf7imap: mbfl_encoding = {
         cut: None,
     }
 };
-#[no_mangle]
 pub static vtbl_utf7imap_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf7imap,
@@ -206,7 +205,6 @@ pub static vtbl_utf7imap_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_utf7imap: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -226,7 +224,6 @@ pub static vtbl_wchar_utf7imap: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_utf7imap_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -630,7 +627,6 @@ static mbfl_utf7imap_base64_table: [::core::ffi::c_uchar; 65] = [
     0x2c as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf7imap(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

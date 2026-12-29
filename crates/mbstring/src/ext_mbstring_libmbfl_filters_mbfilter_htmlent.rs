@@ -493,7 +493,6 @@ pub static mut mbfl_encoding_html_ent: mbfl_encoding = {
         cut: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_html: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -513,7 +512,6 @@ pub static vtbl_wchar_html: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_html_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_html_ent,
@@ -538,7 +536,6 @@ pub static vtbl_html_wchar: mbfl_convert_vtbl = {
         ),
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_enc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -665,7 +662,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_enc(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_enc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -679,7 +675,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_enc_flush(
 }
 pub const html_enc_buffer_size: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 static html_entity_chars: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {
     (*filter).status = 0 as ::core::ffi::c_int;
     (*filter).opaque = if false {
@@ -754,7 +749,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_conv
         _emalloc((16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as size_t)
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_dec_dtor(mut filter: *mut mbfl_convert_filter) {
     (*filter).status = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present((*filter).opaque.is_null()) {
@@ -762,7 +756,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec_dtor(mut filter: *mut mbfl_conv
     }
     (*filter).opaque = NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_dec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -988,7 +981,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_dec_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -1026,7 +1018,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec_flush(
     }
     return err;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_dec_copy(
     mut src: *mut mbfl_convert_filter,
     mut dest: *mut mbfl_convert_filter,

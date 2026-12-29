@@ -614,7 +614,6 @@ pub unsafe extern "C" fn mbfl_convert_filter_new(
     );
     return filter;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_new2(
     mut vtbl: *const mbfl_convert_vtbl,
     mut output_function: output_function_t,
@@ -711,7 +710,6 @@ pub unsafe extern "C" fn mbfl_convert_filter_delete(mut filter: *mut mbfl_conver
     }
     _efree(filter as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_feed(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -723,7 +721,6 @@ pub unsafe extern "C" fn mbfl_convert_filter_feed(
     )
     .expect("non-null function pointer")(c, filter);
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_feed_string(
     mut filter: *mut mbfl_convert_filter,
     mut p: *mut ::core::ffi::c_uchar,
@@ -750,7 +747,6 @@ pub unsafe extern "C" fn mbfl_convert_filter_feed_string(
     }
     return p;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -758,7 +754,6 @@ pub unsafe extern "C" fn mbfl_convert_filter_flush(
         .expect("non-null function pointer")(filter);
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_reset(
     mut filter: *mut mbfl_convert_filter,
     mut from: *const mbfl_encoding,
@@ -793,7 +788,6 @@ pub unsafe extern "C" fn mbfl_convert_filter_copy(
     }
     *dest = *src;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_devcat(
     mut filter: *mut mbfl_convert_filter,
     mut src: *mut mbfl_memory_device,

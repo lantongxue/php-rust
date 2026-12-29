@@ -907,7 +907,6 @@ pub static mut msgpack_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn ps_srlzr_encode_msgpack() -> *mut zend_string {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -924,7 +923,6 @@ pub unsafe extern "C" fn ps_srlzr_encode_msgpack() -> *mut zend_string {
     smart_str_0(&raw mut buf);
     return buf.s;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_srlzr_decode_msgpack(
     mut val: *const ::core::ffi::c_char,
     mut vallen: size_t,

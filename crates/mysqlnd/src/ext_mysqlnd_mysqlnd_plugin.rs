@@ -245,7 +245,6 @@ pub unsafe extern "C" fn mysqlnd_plugin_subsystem_init() {
         true,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::core::ffi::c_int {
     let mut plugin_header: *mut st_mysqlnd_plugin_header =
         (*el).value.ptr as *mut st_mysqlnd_plugin_header;
@@ -267,7 +266,6 @@ pub unsafe extern "C" fn mysqlnd_plugin_subsystem_end() {
     );
     zend_hash_destroy(&raw mut mysqlnd_registered_plugins);
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_plugin_register() -> ::core::ffi::c_uint {
     return mysqlnd_plugin_register_ex(::core::ptr::null_mut::<st_mysqlnd_plugin_header>());
 }

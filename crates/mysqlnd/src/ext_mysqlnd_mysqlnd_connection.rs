@@ -1445,7 +1445,6 @@ pub static mut mysqlnd_out_of_memory: *const ::core::ffi::c_char =
 #[no_mangle]
 pub static mut mysqlnd_global_stats: *mut MYSQLND_STATS =
     ::core::ptr::null::<MYSQLND_STATS>() as *mut MYSQLND_STATS;
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mysqlnd_upsert_status_reset_pub(
     upsert_status: *mut MYSQLND_UPSERT_STATUS,
 ) {
@@ -1454,13 +1453,11 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_upsert_status_reset_pub(
     (*upsert_status).affected_rows = 0 as uint64_t;
     (*upsert_status).last_insert_id = 0 as uint64_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mysqlnd_upsert_status_set_affected_rows_to_error_pub(
     mut upsert_status: *mut MYSQLND_UPSERT_STATUS,
 ) {
     (*upsert_status).affected_rows = !(0 as ::core::ffi::c_int) as uint64_t;
 }
-#[no_mangle]
 pub static mut mysqlnd_mysqlnd_upsert_status_methods: st_mysqlnd_upsert_status_methods = {
     st_mysqlnd_upsert_status_methods {
         reset: Some(
@@ -1612,7 +1609,6 @@ unsafe extern "C" fn mysqlnd_mysqlnd_connection_state_set_pub(
     );
     (*state_struct).state = state;
 }
-#[no_mangle]
 pub static mut mysqlnd_mysqlnd_connection_state_methods: st_mysqlnd_connection_state_methods = {
     st_mysqlnd_connection_state_methods {
         get: Some(
@@ -2800,7 +2796,6 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_reap_query_pub(
     );
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_list_method_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
     query: *const ::core::ffi::c_char,
@@ -2865,7 +2860,6 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_sqlstate_pub(
         MYSQLND_SQLSTATE_NULL.as_ptr()
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_old_escape_string(
     mut newstr: *mut ::core::ffi::c_char,
     mut escapestr: *const ::core::ffi::c_char,
@@ -4438,7 +4432,6 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_get_client_api_capabilities_pub(
         0 as size_t
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_stmt_init_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> *mut MYSQLND_STMT {
@@ -4796,7 +4789,6 @@ pub static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods = {
         ),
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_stream_array_check_for_readiness(
     mut conn_array: *mut *mut MYSQLND,
 ) -> *mut *mut MYSQLND {

@@ -243,7 +243,6 @@ pub unsafe extern "C" fn php_add_tick_function(
         &raw mut tmp as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_remove_tick_function(
     mut func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,

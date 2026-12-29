@@ -3689,7 +3689,6 @@ static mut mysqlnd_plugin_charsets_plugin: st_mysqlnd_plugin_charsets = {
         },
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_charsets_plugin_register() {
     mysqlnd_plugin_register_ex(
         &raw mut mysqlnd_plugin_charsets_plugin as *mut st_mysqlnd_plugin_header,

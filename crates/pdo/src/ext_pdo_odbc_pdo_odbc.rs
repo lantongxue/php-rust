@@ -805,7 +805,6 @@ pub unsafe extern "C" fn zm_startup_pdo_odbc(
     );
     return php_pdo_register_driver_specific_ce(&raw const pdo_odbc_driver, pdo_odbc_ce);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_pdo_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -813,7 +812,6 @@ pub unsafe extern "C" fn zm_shutdown_pdo_odbc(
     php_pdo_unregister_driver(&raw const pdo_odbc_driver);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_pdo_odbc(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

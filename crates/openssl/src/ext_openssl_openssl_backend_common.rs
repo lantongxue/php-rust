@@ -1608,7 +1608,6 @@ pub unsafe extern "C" fn php_openssl_conf_get_string(
     ERR_pop_to_mark();
     return str;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_conf_get_number(
     mut conf: *mut CONF,
     mut group: *const ::core::ffi::c_char,
@@ -1620,7 +1619,6 @@ pub unsafe extern "C" fn php_openssl_conf_get_number(
     ERR_pop_to_mark();
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_add_oid_section(
     mut req: *mut php_x509_request,
 ) -> ::core::ffi::c_int {
@@ -2072,7 +2070,6 @@ pub unsafe extern "C" fn php_openssl_dispose_config(mut req: *mut php_x509_reque
     }
     php_openssl_release_evp_cipher((*req).priv_key_encrypt_cipher);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_load_rand_file(
     mut file: *const ::core::ffi::c_char,
     mut egdsocket: *mut ::core::ffi::c_int,
@@ -2106,7 +2103,6 @@ pub unsafe extern "C" fn php_openssl_load_rand_file(
     *seeded = 1 as ::core::ffi::c_int;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_write_rand_file(
     mut file: *const ::core::ffi::c_char,
     mut egdsocket: ::core::ffi::c_int,
@@ -3377,7 +3373,6 @@ pub unsafe extern "C" fn php_openssl_csr_make(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_csr_from_str(
     mut csr_str: *mut zend_string,
     mut arg_num: uint32_t,
@@ -4007,14 +4002,12 @@ pub unsafe extern "C" fn php_openssl_bio_new_file(
     }
     return bio;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_add_method_or_alias(
     mut name: *const OBJ_NAME,
     mut arg: *mut ::core::ffi::c_void,
 ) {
     add_next_index_string(arg as *mut zval, (*name).name as *mut ::core::ffi::c_char);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_add_method(
     mut name: *const OBJ_NAME,
     mut arg: *mut ::core::ffi::c_void,
@@ -4084,7 +4077,6 @@ pub unsafe extern "C" fn php_openssl_load_cipher_mode(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_validate_iv(
     mut piv: *mut *const ::core::ffi::c_char,
     mut piv_len: *mut size_t,

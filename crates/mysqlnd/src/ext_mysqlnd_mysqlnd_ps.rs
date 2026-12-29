@@ -1249,7 +1249,6 @@ use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-#[no_mangle]
 pub static mut mysqlnd_not_bound_as_blob: *const ::core::ffi::c_char =
     b"Can't send long data for non-string/non-binary data types\0" as *const u8
         as *const ::core::ffi::c_char;
@@ -4450,7 +4449,6 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_alloc_result_bind_pub(
         ::core::mem::size_of::<MYSQLND_RESULT_BIND>() as size_t,
     ) as *mut MYSQLND_RESULT_BIND;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_parameter_bind_pub(
     s: *mut MYSQLND_STMT,
     mut param_bind: *mut MYSQLND_PARAM_BIND,
@@ -4466,7 +4464,6 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_parameter_bind_pub(
             .expect("non-null function pointer")(param_bind as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_result_bind_pub(
     s: *mut MYSQLND_STMT,
     mut result_bind: *mut MYSQLND_RESULT_BIND,
@@ -4482,7 +4479,6 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_result_bind_pub(
             .expect("non-null function pointer")(result_bind as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
     st_mysqlnd_stmt_methods {
         prepare: Some(

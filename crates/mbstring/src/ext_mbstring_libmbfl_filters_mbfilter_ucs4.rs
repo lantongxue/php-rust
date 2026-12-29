@@ -256,7 +256,6 @@ pub static mut mbfl_encoding_ucs4le: mbfl_encoding = {
         cut: None,
     }
 };
-#[no_mangle]
 pub static vtbl_ucs4_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs4,
@@ -276,7 +275,6 @@ pub static vtbl_ucs4_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_ucs4: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -296,7 +294,6 @@ pub static vtbl_wchar_ucs4: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_ucs4be_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs4be,
@@ -316,7 +313,6 @@ pub static vtbl_ucs4be_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_ucs4be: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -336,7 +332,6 @@ pub static vtbl_wchar_ucs4be: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_ucs4le_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs4le,
@@ -356,7 +351,6 @@ pub static vtbl_ucs4le_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_ucs4le: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -376,7 +370,6 @@ pub static vtbl_wchar_ucs4le: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -447,7 +440,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_ucs4be_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -540,7 +532,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_ucs4be(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_ucs4le_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -575,7 +566,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4le_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_wchar_ucs4le(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

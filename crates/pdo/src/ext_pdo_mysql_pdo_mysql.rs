@@ -1578,7 +1578,6 @@ static mut pdo_mysql_reverse_api: MYSQLND_REVERSE_API = {
         ),
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Mysql_getWarningCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

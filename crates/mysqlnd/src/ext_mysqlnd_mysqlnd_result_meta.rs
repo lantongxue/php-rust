@@ -1504,11 +1504,9 @@ pub unsafe extern "C" fn mysqlnd_result_meta_init(
     DBG_INF_FMT(b"meta=%p\0" as *const u8 as *const ::core::ffi::c_char, ret);
     return ret;
 }
-#[no_mangle]
 pub extern "C" fn mysqlnd_result_metadata_get_methods() -> *mut st_mysqlnd_res_meta_methods {
     return &raw mut mysqlnd_mysqlnd_res_meta_methods;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _mysqlnd_plugin_get_plugin_result_metadata_data(
     mut meta: *const MYSQLND_RES_METADATA,
     mut plugin_id: ::core::ffi::c_uint,

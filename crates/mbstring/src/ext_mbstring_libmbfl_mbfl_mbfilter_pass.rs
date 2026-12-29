@@ -170,7 +170,6 @@ pub static vtbl_pass: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_pass(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

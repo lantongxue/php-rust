@@ -251,7 +251,6 @@ pub static mut mbfl_encoding_utf7: mbfl_encoding = {
         cut: None,
     }
 };
-#[no_mangle]
 pub static vtbl_utf7_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf7,
@@ -271,7 +270,6 @@ pub static vtbl_utf7_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_utf7: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -305,7 +303,6 @@ extern "C" fn decode_base64_char(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_
     }
     return -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_utf7_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -654,7 +651,6 @@ unsafe extern "C" fn mbfl_filt_conv_utf7_wchar_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf7(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -986,7 +982,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf7(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf7_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {

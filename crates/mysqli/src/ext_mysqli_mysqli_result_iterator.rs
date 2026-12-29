@@ -1134,7 +1134,6 @@ unsafe extern "C" fn php_mysqli_result_iterator_current_key(
     (*__z).value.lval = (*iterator).row_num as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub static php_mysqli_result_iterator_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(

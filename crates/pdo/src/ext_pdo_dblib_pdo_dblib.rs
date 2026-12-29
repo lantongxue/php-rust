@@ -947,7 +947,6 @@ pub unsafe extern "C" fn zm_startup_pdo_dblib(
     );
     return php_pdo_register_driver_specific_ce(&raw const pdo_dblib_driver, PdoDblib_ce);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -956,7 +955,6 @@ pub unsafe extern "C" fn zm_shutdown_pdo_dblib(
     dbexit();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_pdo_dblib(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

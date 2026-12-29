@@ -1021,7 +1021,6 @@ pub unsafe extern "C" fn mysqlnd_reverse_api_register_api(mut apiext: *const MYS
         apiext as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zval_to_mysqlnd(
     mut zv: *mut zval,
     client_api_capabilities: ::core::ffi::c_uint,

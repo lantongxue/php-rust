@@ -181,7 +181,6 @@ pub static mut mbfl_encoding_8bit: mbfl_encoding = {
         cut: None,
     }
 };
-#[no_mangle]
 pub static vtbl_8bit_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8bit,
@@ -201,7 +200,6 @@ pub static vtbl_8bit_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,

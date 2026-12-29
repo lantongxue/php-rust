@@ -222029,7 +222029,6 @@ pub static mut cp936_ucs_table: [::core::ffi::c_ushort; 24096] = [
     0x4d19 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4dae as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static cp936_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 24096]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
@@ -223473,7 +223472,6 @@ pub static mut cp936_pua_tbl2: [::core::ffi::c_ushort; 5] = [
     0xe813 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe814 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut cp936_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0xe815 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe816 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -251010,7 +251008,6 @@ static mbfl_gb2022_uni_ofst: [::core::ffi::c_ushort; 218] = [
 static mbfl_gb2022_uni_max: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 218]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut gb18030_2022_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
     0xe766 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe767 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -286659,7 +286656,6 @@ pub static mut uhc1_ucs_table: [::core::ffi::c_ushort; 13300] = [
     0xd3ff as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xd401 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static uhc1_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 13300]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;

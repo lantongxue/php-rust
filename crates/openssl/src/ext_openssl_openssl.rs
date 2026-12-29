@@ -2153,7 +2153,6 @@ static mut php_openssl_request_object_handlers: zend_object_handlers = _zend_obj
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_is_request_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_request_ce;
@@ -2759,7 +2758,6 @@ pub unsafe extern "C" fn zm_globals_ctor_openssl(
     (*openssl_globals_0).errors_mark = ::core::ptr::null_mut::<php_openssl_errors>();
     php_openssl_backend_init_libctx(&raw mut (*openssl_globals_0).ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_globals_dtor_openssl(
     mut openssl_globals_0: *mut zend_openssl_globals,
 ) {
@@ -2779,7 +2777,6 @@ pub unsafe extern "C" fn zm_globals_dtor_openssl(
     }
     php_openssl_backend_destroy_libctx(&raw mut (*openssl_globals_0).ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_openssl(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -2805,7 +2802,6 @@ pub unsafe extern "C" fn zm_info_openssl(mut zend_module: *mut zend_module_entry
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_openssl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2833,7 +2829,6 @@ pub unsafe extern "C" fn zm_shutdown_openssl(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_get_cert_locations(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2863,7 +2858,6 @@ pub unsafe extern "C" fn zif_openssl_get_cert_locations(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     php_openssl_set_cert_locations(return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_x509_export_to_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3074,7 +3068,6 @@ pub unsafe extern "C" fn zif_openssl_x509_export_to_file(
         X509_free(cert);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_spki_new(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3240,7 +3233,6 @@ pub unsafe extern "C" fn zif_openssl_spki_new(
         NETSCAPE_SPKI_free(spki);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_spki_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3382,7 +3374,6 @@ pub unsafe extern "C" fn zif_openssl_spki_verify(
         php_openssl_store_errors();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_spki_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3540,7 +3531,6 @@ pub unsafe extern "C" fn zif_openssl_spki_export(
         _efree(spkstr_cleaned as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_spki_export_challenge(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3674,7 +3664,6 @@ pub unsafe extern "C" fn zif_openssl_spki_export_challenge(
         NETSCAPE_SPKI_free(spki);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_x509_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3897,7 +3886,6 @@ pub unsafe extern "C" fn zif_openssl_x509_export(
         X509_free(cert);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_x509_fingerprint(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4089,7 +4077,6 @@ pub unsafe extern "C" fn zif_openssl_x509_fingerprint(
         X509_free(cert);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_x509_check_private_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4228,7 +4215,6 @@ pub unsafe extern "C" fn zif_openssl_x509_check_private_key(
         X509_free(cert);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_x509_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4371,7 +4357,6 @@ pub unsafe extern "C" fn zif_openssl_x509_verify(
     (*__z_2).value.lval = err as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_x509_parse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4882,7 +4867,6 @@ pub unsafe extern "C" fn zif_openssl_x509_parse(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_x509_checkpurpose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5146,7 +5130,6 @@ pub unsafe extern "C" fn zif_openssl_x509_checkpurpose(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_x509_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5270,7 +5253,6 @@ pub unsafe extern "C" fn zif_openssl_x509_read(
     );
     (*x509_cert_obj).x509 = obj_x509;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_x509_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5355,7 +5337,6 @@ pub unsafe extern "C" fn zif_openssl_x509_free(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkcs12_export_to_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5727,7 +5708,6 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export_to_file(
         X509_free(cert);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkcs12_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6105,7 +6085,6 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export(
         X509_free(cert);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkcs12_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6330,7 +6309,6 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_read(
         PKCS12_free(p12);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_csr_export_to_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6546,7 +6524,6 @@ pub unsafe extern "C" fn zif_openssl_csr_export_to_file(
         X509_REQ_free(csr);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_csr_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6763,7 +6740,6 @@ pub unsafe extern "C" fn zif_openssl_csr_export(
     }
     BIO_free(bio_out);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_csr_sign(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7387,7 +7363,6 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
     }
     php_openssl_dispose_config(&raw mut req);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_csr_new(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7578,7 +7553,6 @@ pub unsafe extern "C" fn zif_openssl_csr_new(
     }
     php_openssl_dispose_config(&raw mut req);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_csr_get_subject(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7731,7 +7705,6 @@ pub unsafe extern "C" fn zif_openssl_csr_get_subject(
         X509_REQ_free(csr);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_csr_get_public_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7876,7 +7849,6 @@ pub unsafe extern "C" fn zif_openssl_csr_get_public_key(
     }
     php_openssl_pkey_object_init(return_value, tpubkey, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkey_new(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8067,7 +8039,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_new(
     }
     php_openssl_dispose_config(&raw mut req);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkey_export_to_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8196,7 +8167,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_export_to_file(
     EVP_PKEY_free(key);
     php_openssl_dispose_config(&raw mut req);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkey_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8446,7 +8416,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_get_private(
     }
     php_openssl_pkey_object_init(return_value, pkey, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkey_get_details(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8513,7 +8482,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_get_details(
     );
     BIO_free(out);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_dh_compute_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8567,7 +8535,6 @@ pub unsafe extern "C" fn zif_openssl_dh_compute_key(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkey_derive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8647,7 +8614,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_derive(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pbkdf2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8764,7 +8730,6 @@ pub unsafe extern "C" fn zif_openssl_pbkdf2(
     }
     php_openssl_release_evp_md(digest);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkcs7_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9005,7 +8970,6 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_verify(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkcs7_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9315,7 +9279,6 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_encrypt(
     }
     php_openssl_release_evp_cipher(cipher);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkcs7_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9468,7 +9431,6 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_read(
         PKCS7_free(p7);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10004,7 +9966,6 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
         X509_free(cert);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_pkcs7_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10247,7 +10208,6 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_decrypt(
     }
     EVP_PKEY_free(key);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_cms_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10555,7 +10515,6 @@ pub unsafe extern "C" fn zif_openssl_cms_verify(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_cms_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11231,7 +11190,6 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
     }
     php_openssl_release_evp_cipher(cipher);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_cms_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11392,7 +11350,6 @@ pub unsafe extern "C" fn zif_openssl_cms_read(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_cms_sign(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12079,7 +12036,6 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
         X509_free(cert);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_cms_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12430,7 +12386,6 @@ unsafe fn php_openssl_set_rsa_padding_and_digest(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_private_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12543,7 +12498,6 @@ pub unsafe extern "C" fn zif_openssl_private_encrypt(
     EVP_PKEY_CTX_free(ctx);
     EVP_PKEY_free(pkey);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_private_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12669,7 +12623,6 @@ pub unsafe extern "C" fn zif_openssl_private_decrypt(
     EVP_PKEY_CTX_free(ctx);
     EVP_PKEY_free(pkey);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_public_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12790,7 +12743,6 @@ pub unsafe extern "C" fn zif_openssl_public_encrypt(
     EVP_PKEY_CTX_free(ctx);
     EVP_PKEY_free(pkey);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_public_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12908,7 +12860,6 @@ pub unsafe extern "C" fn zif_openssl_public_decrypt(
     EVP_PKEY_CTX_free(ctx);
     EVP_PKEY_free(pkey);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_error_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12989,7 +12940,6 @@ unsafe fn php_openssl_setup_rsa_padding(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_sign(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13317,7 +13267,6 @@ pub unsafe extern "C" fn zif_openssl_sign(
     php_openssl_release_evp_md(mdtype);
     EVP_PKEY_free(pkey);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13632,7 +13581,6 @@ pub unsafe extern "C" fn zif_openssl_verify(
     (*__z_4).value.lval = err as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_seal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14297,7 +14245,6 @@ pub unsafe extern "C" fn zif_openssl_seal(
     _efree(pkeys as *mut ::core::ffi::c_void);
     php_openssl_release_evp_cipher(cipher);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14571,7 +14518,6 @@ pub unsafe extern "C" fn zif_openssl_open(
     EVP_PKEY_free(pkey);
     php_openssl_release_evp_cipher(cipher);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_get_md_methods(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14587,7 +14533,6 @@ pub unsafe extern "C" fn zif_openssl_get_md_methods(
     }
     php_openssl_get_md_methods(return_value, aliases);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_get_cipher_methods(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14603,7 +14548,6 @@ pub unsafe extern "C" fn zif_openssl_get_cipher_methods(
     }
     php_openssl_get_cipher_methods(return_value, aliases);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_get_curve_names(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14791,7 +14735,6 @@ pub unsafe extern "C" fn zif_openssl_get_curve_names(
     }
     _efree(curves as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_digest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14893,7 +14836,6 @@ pub unsafe extern "C" fn zif_openssl_digest(
     EVP_MD_CTX_free(md_ctx);
     php_openssl_release_evp_md(mdtype);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14969,7 +14911,6 @@ pub unsafe extern "C" fn zif_openssl_encrypt(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15051,7 +14992,6 @@ pub unsafe extern "C" fn zif_openssl_decrypt(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_cipher_iv_length(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15081,7 +15021,6 @@ pub unsafe extern "C" fn zif_openssl_cipher_iv_length(
     (*__z).value.lval = ret;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_cipher_key_length(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15111,7 +15050,6 @@ pub unsafe extern "C" fn zif_openssl_cipher_key_length(
     (*__z).value.lval = ret;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_openssl_random_pseudo_bytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

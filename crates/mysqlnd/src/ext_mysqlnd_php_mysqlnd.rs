@@ -1064,7 +1064,6 @@ pub const ZEND_HASH_APPLY_KEEP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MYSQLND_NET_CMD_BUFFER_MIN_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_minfo_print_hash(mut values: *mut zval) {
     let mut values_entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1141,7 +1140,6 @@ unsafe fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) {
         _p = _p.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();

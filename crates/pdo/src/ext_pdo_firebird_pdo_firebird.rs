@@ -740,7 +740,6 @@ pub unsafe extern "C" fn zm_startup_pdo_firebird(
         PdoFirebird_ce,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_pdo_firebird(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -748,7 +747,6 @@ pub unsafe extern "C" fn zm_shutdown_pdo_firebird(
     php_pdo_unregister_driver(&raw const pdo_firebird_driver);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_pdo_firebird(mut zend_module: *mut zend_module_entry) {
     let mut version: [::core::ffi::c_char; 64] = [0; 64];
     let mut api_version: [::core::ffi::c_char; 8] = [0; 8];
@@ -777,7 +775,6 @@ pub unsafe extern "C" fn zm_info_pdo_firebird(mut zend_module: *mut zend_module_
     );
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Firebird_getApiVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -259,7 +259,6 @@ pub unsafe extern "C" fn mbfl_memory_device_init(
         64 as size_t
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_realloc(
     mut device: *mut mbfl_memory_device,
     mut initsz: size_t,
@@ -285,11 +284,9 @@ pub unsafe extern "C" fn mbfl_memory_device_clear(mut device: *mut mbfl_memory_d
     (*device).pos = 0 as size_t;
     (*device).length = (*device).pos;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_reset(mut device: *mut mbfl_memory_device) {
     (*device).pos = 0 as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_unput(mut device: *mut mbfl_memory_device) {
     if php_zend_type_core::value_is_positive((*device).pos) {
         (*device).pos = (*device).pos.wrapping_sub(1);
@@ -345,7 +342,6 @@ pub unsafe extern "C" fn mbfl_memory_device_output(
     *(*device).buffer.offset(fresh0 as isize) = c as ::core::ffi::c_uchar;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_strcat(
     mut device: *mut mbfl_memory_device,
     mut psrc: *const ::core::ffi::c_char,
@@ -401,7 +397,6 @@ pub unsafe extern "C" fn mbfl_memory_device_strncat(
     (*device).pos = (*device).pos.wrapping_add(len);
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_devcat(
     mut dest: *mut mbfl_memory_device,
     mut src: *mut mbfl_memory_device,
@@ -412,14 +407,12 @@ pub unsafe extern "C" fn mbfl_memory_device_devcat(
         (*src).pos,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_wchar_device_init(mut device: *mut mbfl_wchar_device) {
     (*device).buffer = ::core::ptr::null_mut::<::core::ffi::c_uint>();
     (*device).length = 0 as size_t;
     (*device).pos = 0 as size_t;
     (*device).allocsz = MBFL_MEMORY_DEVICE_ALLOC_SIZE as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_wchar_device_clear(mut device: *mut mbfl_wchar_device) {
     if php_zend_type_core::ptr_is_present((*device).buffer.is_null()) {
         _efree((*device).buffer as *mut ::core::ffi::c_void);
@@ -428,7 +421,6 @@ pub unsafe extern "C" fn mbfl_wchar_device_clear(mut device: *mut mbfl_wchar_dev
     (*device).pos = 0 as size_t;
     (*device).length = (*device).pos;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_wchar_device_output(
     mut c: ::core::ffi::c_int,
     mut data: *mut ::core::ffi::c_void,

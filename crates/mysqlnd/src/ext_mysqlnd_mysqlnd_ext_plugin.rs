@@ -1194,7 +1194,6 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_vio_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub static mysqlnd_plugin_area_getters: st_mysqlnd_plugin__plugin_area_getters = {
     st_mysqlnd_plugin__plugin_area_getters {
         get_connection_area: Some(

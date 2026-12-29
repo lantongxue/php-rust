@@ -687,7 +687,6 @@ pub static mut mbfl_encoding_utf8: mbfl_encoding = {
         ),
     }
 };
-#[no_mangle]
 pub static vtbl_utf8_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8,
@@ -707,7 +706,6 @@ pub static vtbl_utf8_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_utf8: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -848,7 +846,6 @@ pub static mut mbfl_encoding_utf8_sb: mbfl_encoding = {
         ),
     }
 };
-#[no_mangle]
 pub static vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_docomo,
@@ -868,7 +865,6 @@ pub static vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -888,7 +884,6 @@ pub static vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_utf8_kddi_a_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_kddi_a,
@@ -908,7 +903,6 @@ pub static vtbl_utf8_kddi_a_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -928,7 +922,6 @@ pub static vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_utf8_kddi_b_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_kddi_b,
@@ -948,7 +941,6 @@ pub static vtbl_utf8_kddi_b_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
@@ -968,7 +960,6 @@ pub static vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_utf8_sb_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_sb,
@@ -988,7 +979,6 @@ pub static vtbl_utf8_sb_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_wchar_utf8_sb: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,

@@ -2216,7 +2216,6 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_fetch_row_pub(
     *fetched_anything = php_zend_type_core::value_is_nonzero(FALSE);
     return PASS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
     conn: *mut MYSQLND_CONN_DATA,
     mut result: *mut MYSQLND_RES,
