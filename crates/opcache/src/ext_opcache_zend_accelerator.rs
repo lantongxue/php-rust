@@ -1420,7 +1420,7 @@ use php_zend_helpers::zend_arena_checkpoint;
 use php_zend_helpers::zend_arena_release;
 
 #[inline]
-pub(crate) unsafe extern "C" fn zend_accel_hash_is_full(mut accel_hash: *mut zend_accel_hash) -> bool {
+pub(crate) extern "C" fn zend_accel_hash_is_full(accel_hash: &mut zend_accel_hash) -> bool {
     if (*accel_hash).num_entries == (*accel_hash).max_num_entries {
         return true;
     } else {
@@ -3274,9 +3274,7 @@ unsafe extern "C" fn zend_accel_discard_script(mut persistent_script: *mut zend_
         .wasted_shared_memory
         .wrapping_add((*persistent_script).dynamic_members.memory_consumption as size_t);
     if (*smm_shared_globals).memory_exhausted {
-        let mut reason: zend_accel_restart_reason = (if zend_accel_hash_is_full(
-            &raw mut (*accel_shared_globals).hash,
-        ) as ::core::ffi::c_int
+        let mut reason: zend_accel_restart_reason = (if zend_accel_hash_is_full(&mut (*accel_shared_globals).hash) as ::core::ffi::c_int
             != 0
         {
             ACCEL_RESTART_HASH as ::core::ffi::c_int
@@ -3398,7 +3396,7 @@ unsafe extern "C" fn zend_accel_add_key(
     mut bucket: *mut zend_accel_hash_entry,
 ) {
     if zend_accel_hash_find(&raw mut (*accel_shared_globals).hash, key).is_null() {
-        if zend_accel_hash_is_full(&raw mut (*accel_shared_globals).hash) {
+        if zend_accel_hash_is_full(&mut (*accel_shared_globals).hash) {
             zend_accel_error(
                 ACCEL_LOG_DEBUG,
                 b"No more entries in hash table!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3544,7 +3542,7 @@ unsafe extern "C" fn cache_script_in_shared_memory(
             return existing_persistent_script;
         }
     }
-    if zend_accel_hash_is_full(&raw mut (*accel_shared_globals).hash) {
+    if zend_accel_hash_is_full(&mut (*accel_shared_globals).hash) {
         zend_accel_error(
             ACCEL_LOG_DEBUG,
             b"No more entries in hash table!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8036,7 +8034,7 @@ unsafe extern "C" fn preload_script_in_shared_memory(
     let mut bucket: *mut zend_accel_hash_entry = ::core::ptr::null_mut::<zend_accel_hash_entry>();
     let mut memory_used: uint32_t = 0;
     let mut checkpoint: uint32_t = 0;
-    if zend_accel_hash_is_full(&raw mut (*accel_shared_globals).hash) {
+    if zend_accel_hash_is_full(&mut (*accel_shared_globals).hash) {
         zend_accel_error_noreturn(
             ACCEL_LOG_FATAL,
             b"Not enough entries in hash table for preloading. Consider increasing the value for the opcache.max_accelerated_files directive in php.ini.\0"

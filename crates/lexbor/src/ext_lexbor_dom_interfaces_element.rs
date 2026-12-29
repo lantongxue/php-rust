@@ -780,11 +780,7 @@ pub unsafe extern "C" fn lxb_dom_element_create(
     if php_zend_type_core::ptr_is_absent(ns_data.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_element_t>();
     }
-    element = lxb_dom_document_create_interface(
-        document,
-        (*tag_data).tag_id,
-        (*ns_data).ns_id,
-    ) as *mut lxb_dom_element_t;
+    element = lxb_dom_document_create_interface(document, (*tag_data).tag_id, (*ns_data).ns_id) as *mut lxb_dom_element_t;
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_element_t>();
     }

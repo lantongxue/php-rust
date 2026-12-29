@@ -7317,7 +7317,7 @@ unsafe fn help603c_ex_uses_strict_types(execute_data: *mut zend_execute_data) ->
 }
 
 use self::helpa_zval_undef as help603c_zval_undef;
-pub(crate) unsafe fn help603c_zval_null(z: *mut zval) {
+pub(crate) unsafe fn help603c_zval_null(mut z: *mut zval) {
     (*z).u1.type_info = IS_NULL as u32;
 }
 use self::help603b_zval_long as help603c_zval_long;

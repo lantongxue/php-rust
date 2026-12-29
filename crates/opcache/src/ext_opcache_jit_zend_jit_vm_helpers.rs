@@ -206,7 +206,7 @@ pub(crate) unsafe fn rt_constant(opline: *const zend_op, node: znode_op) -> *mut
 /// ZVAL_UNDEF(z) / ZVAL_NULL(z): Z_TYPE_INFO_P(z) = type
 /// (zend_types.h:1099-1106). The value word is left
 /// untouched, exactly as upstream.
-pub(crate) unsafe fn zval_set_type_info(z: *mut zval, type_info: u32) {
+pub(crate) unsafe fn zval_set_type_info(mut z: *mut zval, type_info: u32) {
     (*z).u1.type_info = type_info;
 }
 
@@ -214,7 +214,7 @@ pub(crate) unsafe fn zval_set_type_info(z: *mut zval, type_info: u32) {
 
 /// GC_DELREF(obj) (zend_types.h:743,1401-1405):
 /// --refcount, return the new value.
-pub(crate) unsafe fn gc_delref(p: *mut c_void) -> u32 {
+pub(crate) unsafe fn gc_delref(mut p: *mut c_void) -> u32 {
     let refcount = p as *mut u32;
     debug_assert!(*refcount > 0);
     *refcount -= 1;
@@ -983,10 +983,7 @@ pub unsafe extern "C" fn zend_quick_get_constant_impl(
                 c"Undefined constant \"%s\"".as_ptr(),
                 ((*name_zv).value.ptr as *const u8).add(24) as *const c_char,
             );
-            zval_set_type_info(
-                ex_var(execute_data, (*opline).result.var),
-                IS_UNDEF as u32,
-            );
+            zval_set_type_info(ex_var(execute_data, (*opline).result.var), IS_UNDEF as u32);
         }
         // ENCODE_SPECIAL_CACHE_NUM(zend_hash_num_elements(
         // EG(zend_constants))): ((num << 1) | CACHE_SPECIAL);
@@ -1018,10 +1015,7 @@ pub unsafe extern "C" fn zend_quick_get_constant_impl(
                 );
                 *constant_flags &= !CONST_RECURSIVE; // CONST_UNPROTECT_RECURSION
                 if !eg_read_ptr(EG_EXCEPTION_OFFSET).is_null() {
-                    zval_set_type_info(
-                        ex_var(execute_data, (*opline).result.var),
-                        IS_UNDEF as u32,
-                    );
+                    zval_set_type_info(ex_var(execute_data, (*opline).result.var), IS_UNDEF as u32);
                     return ::core::ptr::null_mut();
                 }
             }

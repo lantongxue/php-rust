@@ -510,7 +510,7 @@ unsafe extern "C" fn _http_callback(
     (*http_req).ptr = req;
     (*http_req).self_0.u1.type_info = IS_UNDEF as uint32_t;
     (*http_req).data.u1.type_info = IS_UNDEF as uint32_t;
-    php_event_init_callback(&raw mut (*http_req).cb);
+    php_event_init_callback(&mut (*http_req).cb);
     (*http_req).internal = 1 as ::core::ffi::c_int != 0;
     if zval_get_type(&raw mut (*cb).data) as ::core::ffi::c_int == IS_UNDEF {
         argv[1 as ::core::ffi::c_int as usize].u1.type_info = IS_NULL as uint32_t;
@@ -646,7 +646,7 @@ unsafe extern "C" fn _http_default_callback(
     (*http_req).ptr = req;
     (*http_req).self_0.u1.type_info = IS_UNDEF as uint32_t;
     (*http_req).data.u1.type_info = IS_UNDEF as uint32_t;
-    php_event_init_callback(&raw mut (*http_req).cb);
+    php_event_init_callback(&mut (*http_req).cb);
     (*http_req).internal = 1 as ::core::ffi::c_int != 0;
     if zval_get_type(&raw mut (*http).data) as ::core::ffi::c_int == IS_UNDEF {
         argv[1 as ::core::ffi::c_int as usize].u1.type_info = IS_NULL as uint32_t;

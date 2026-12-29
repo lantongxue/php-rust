@@ -515,7 +515,7 @@ pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 pub const PHP_EVENT_SUN_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"unix:\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-pub(crate) unsafe extern "C" fn php_event_init_callback(mut cb: *mut php_event_callback_t) {
+pub(crate) extern "C" fn php_event_init_callback(cb: &mut php_event_callback_t) {
     (*cb).func_name.u1.type_info = IS_UNDEF as uint32_t;
     (*cb).fci_cache = empty_fcall_info_cache;
 }
@@ -991,7 +991,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent___construct(
             &raw mut fci_read.function_name,
         );
     } else {
-        php_event_init_callback(&raw mut (*bev).cb_read);
+        php_event_init_callback(&mut (*bev).cb_read);
         read_cb = None;
     }
     if fci_write.size != 0 as size_t {
@@ -1004,7 +1004,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent___construct(
             &raw mut fci_write.function_name,
         );
     } else {
-        php_event_init_callback(&raw mut (*bev).cb_write);
+        php_event_init_callback(&mut (*bev).cb_write);
         write_cb = None;
     }
     if fci_event.size != 0 as size_t {
@@ -1017,7 +1017,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent___construct(
             &raw mut fci_event.function_name,
         );
     } else {
-        php_event_init_callback(&raw mut (*bev).cb_event);
+        php_event_init_callback(&mut (*bev).cb_event);
         event_cb = None;
     }
     if !zarg.is_null() {

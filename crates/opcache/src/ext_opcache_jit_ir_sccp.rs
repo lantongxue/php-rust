@@ -1193,10 +1193,7 @@ unsafe fn ir_sccp_remove_unfeasible_merge_inputs(
                     i += 1;
                     continue;
                 } else if php_zend_type_core::value_is_one(new_merge_inputs) {
-                    set_optx(
-                        use_insn,
-                        ir_optx(IR_COPY as u32, (*use_insn).type_ as u32, 1),
-                    );
+                    set_optx(use_insn, ir_optx(IR_COPY as u32, (*use_insn).type_ as u32, 1));
                     (*use_insn).op1 = (*use_insn).op2;
                     (*use_insn).op2 = IR_UNUSED;
                     ir_bitqueue_add(worklist, use_ as u32);
@@ -3371,17 +3368,11 @@ unsafe fn ir_try_split_if(
                         make_nop(insn);
                         clear_uses(ctx, ref_);
 
-                        set_optx(
-                            if_false,
-                            ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1),
-                        );
+                        set_optx(if_false, ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1));
                         (*if_false).op1 = end1_ref;
                         (*if_false).op2 = IR_UNUSED;
 
-                        set_optx(
-                            if_true,
-                            ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1),
-                        );
+                        set_optx(if_true, ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1));
                         (*if_true).op1 = end2_ref;
                         (*if_true).op2 = IR_UNUSED;
 
@@ -3410,10 +3401,7 @@ unsafe fn ir_try_split_if(
                         make_nop(insn);
                         clear_uses(ctx, ref_);
 
-                        set_optx(
-                            if_false,
-                            ir_optx(IR_MERGE as u32, IR_VOID as u32, 2),
-                        );
+                        set_optx(if_false, ir_optx(IR_MERGE as u32, IR_VOID as u32, 2));
                         (*if_false).op1 = end1_ref;
                         (*if_false).op2 = end2_ref;
 
@@ -3573,17 +3561,11 @@ unsafe fn ir_try_split_if_cmp(
                             make_nop(insn);
                             clear_uses(ctx, ref_);
 
-                            set_optx(
-                                if_false,
-                                ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1),
-                            );
+                            set_optx(if_false, ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1));
                             (*if_false).op1 = end1_ref;
                             (*if_false).op2 = IR_UNUSED;
 
-                            set_optx(
-                                if_true,
-                                ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1),
-                            );
+                            set_optx(if_true, ir_optx(IR_BEGIN as u32, IR_VOID as u32, 1));
                             (*if_true).op1 = end2_ref;
                             (*if_true).op2 = IR_UNUSED;
 
@@ -3614,10 +3596,7 @@ unsafe fn ir_try_split_if_cmp(
                             make_nop(insn);
                             clear_uses(ctx, ref_);
 
-                            set_optx(
-                                if_false,
-                                ir_optx(IR_MERGE as u32, IR_VOID as u32, 2),
-                            );
+                            set_optx(if_false, ir_optx(IR_MERGE as u32, IR_VOID as u32, 2));
                             (*if_false).op1 = end1_ref;
                             (*if_false).op2 = end2_ref;
 
@@ -3669,10 +3648,7 @@ unsafe fn ir_try_split_if_cmp(
 
                         (*if_true).op1 = end2_ref;
 
-                        set_optx(
-                            if_false,
-                            ir_optx(IR_MERGE as u32, IR_VOID as u32, 2),
-                        );
+                        set_optx(if_false, ir_optx(IR_MERGE as u32, IR_VOID as u32, 2));
                         (*if_false).op1 = end1_ref;
                         (*if_false).op2 = ref_;
 
@@ -4165,15 +4141,9 @@ pub unsafe extern "C" fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueu
                     if ir_type_size[(*val_insn).type_ as usize]
                         == ir_type_size[(*insn).type_ as usize]
                     {
-                        set_optx(
-                            insn,
-                            ir_optx(IR_BITCAST as u32, (*insn).type_ as u32, 1),
-                        );
+                        set_optx(insn, ir_optx(IR_BITCAST as u32, (*insn).type_ as u32, 1));
                     } else {
-                        set_optx(
-                            insn,
-                            ir_optx(IR_TRUNC as u32, (*insn).type_ as u32, 1),
-                        );
+                        set_optx(insn, ir_optx(IR_TRUNC as u32, (*insn).type_ as u32, 1));
                     }
                     (*insn).op1 = val;
                     (*insn).op2 = IR_UNUSED;

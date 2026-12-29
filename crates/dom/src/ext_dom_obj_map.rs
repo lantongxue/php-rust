@@ -361,7 +361,7 @@ unsafe fn php_dom_is_cache_tag_stale_from_doc_ptr(
     mut cache_tag: *const php_libxml_cache_tag,
     mut doc_ptr: *const php_libxml_ref_obj,
 ) -> bool {
-    return php_libxml_is_cache_tag_stale(cache_tag, &raw const (*doc_ptr).cache_tag);
+    return php_libxml_is_cache_tag_stale(&*(cache_tag), &(*doc_ptr).cache_tag);
 }
 #[inline(always)]
 unsafe fn php_dom_is_cache_tag_stale_from_node(
@@ -415,9 +415,9 @@ unsafe fn php_dom_first_child_of_container_node(
     };
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn php_libxml_is_cache_tag_stale(
-    mut object_tag: *const php_libxml_cache_tag,
-    mut cache_tag: *const php_libxml_cache_tag,
+pub(crate) extern "C" fn php_libxml_is_cache_tag_stale(
+    object_tag: &php_libxml_cache_tag,
+    cache_tag: &php_libxml_cache_tag,
 ) -> bool {
     return (*cache_tag).modification_nr != (*object_tag).modification_nr;
 }

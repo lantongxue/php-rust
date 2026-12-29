@@ -773,11 +773,7 @@ pub unsafe extern "C" fn lxb_dom_document_create_text_node(
     mut len: size_t,
 ) -> *mut lxb_dom_text_t {
     let mut text: *mut lxb_dom_text_t = ::core::ptr::null_mut::<lxb_dom_text_t>();
-    text = lxb_dom_document_create_interface(
-        document,
-        LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t,
-        LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
-    ) as *mut lxb_dom_text_t;
+    text = lxb_dom_document_create_interface(document, LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t, LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t) as *mut lxb_dom_text_t;
     if php_zend_type_core::ptr_is_absent(text.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_text_t>();
     }
@@ -914,11 +910,7 @@ pub unsafe extern "C" fn lxb_dom_document_create_comment(
     let mut comment: *mut lxb_dom_comment_t = ::core::ptr::null_mut::<
         lxb_dom_comment_t,
     >();
-    comment = lxb_dom_document_create_interface(
-        document,
-        LXB_TAG__EM_COMMENT as ::core::ffi::c_int as lxb_tag_id_t,
-        LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
-    ) as *mut lxb_dom_comment_t;
+    comment = lxb_dom_document_create_interface(document, LXB_TAG__EM_COMMENT as ::core::ffi::c_int as lxb_tag_id_t, LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t) as *mut lxb_dom_comment_t;
     if php_zend_type_core::ptr_is_absent(comment.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_comment_t>();
     }

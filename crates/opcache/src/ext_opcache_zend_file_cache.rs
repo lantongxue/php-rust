@@ -6166,7 +6166,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
                 return script;
             }
         }
-        if zend_accel_hash_is_full(&raw mut (*accel_shared_globals).hash) {
+        if zend_accel_hash_is_full(&mut (*accel_shared_globals).hash) {
             zend_accel_error(
                 ACCEL_LOG_DEBUG,
                 b"No more entries in hash table!\0" as *const u8 as *const ::core::ffi::c_char,

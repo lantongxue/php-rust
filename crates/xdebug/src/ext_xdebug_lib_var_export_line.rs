@@ -265,7 +265,7 @@ pub const ZEND_INTERNAL_CLASS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_is_lazy;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
+pub(crate) extern "C" fn zend_lazy_object_initialized(obj: &zend_object) -> bool {
     return php_zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
 use php_zend_helpers::zend_string_release;
@@ -687,7 +687,7 @@ pub unsafe extern "C" fn xdebug_var_export_line(
                 as *mut zend_class_entry;
             if (*ce).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS
                 && php_zend_type_core::value_is_nonzero(zend_object_is_lazy((**struc).value.obj) as ::core::ffi::c_int)
-                && !zend_lazy_object_initialized((**struc).value.obj)
+                && !zend_lazy_object_initialized(&*((**struc).value.obj))
             {
                 xdebug_str_addl(
                     str,

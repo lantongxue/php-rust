@@ -1959,7 +1959,7 @@ pub fn ir_ntzl(num: u64) -> u32 {
     num.trailing_zeros()
 }
 
-pub(crate) unsafe fn set_optx(insn: *mut ir_insn, optx: u32) {
+pub(crate) unsafe fn set_optx(mut insn: *mut ir_insn, optx: u32) {
     (*insn).op = optx as u8;
     (*insn).type_ = (optx >> 8) as u8;
     (*insn).inputs_count = (optx >> 16) as u16;

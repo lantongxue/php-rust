@@ -1036,7 +1036,7 @@ unsafe fn zend_mark_reachable_blocks(
                 while (j_0 as uint32_t) < (*b_0).start.wrapping_add((*b_0).len) {
                     let mut opline: *mut zend_op =
                         (*op_array).opcodes.offset(j_0 as isize) as *mut zend_op;
-                    if zend_optimizer_is_loop_var_free(opline) {
+                    if zend_optimizer_is_loop_var_free(&*(opline)) {
                         let mut def_opline: *mut zend_op =
                             zend_optimizer_get_loop_var_def(op_array, opline);
                         if crate::zend_type_core::ptr_is_present(def_opline.is_null()) {
@@ -1493,7 +1493,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                 current_block_187 = 9974864727789713748;
             }
             ZEND_FREE | ZEND_FE_FREE => {
-                if crate::zend_type_core::value_is_nonzero(zend_optimizer_is_loop_var_free(opline) as ::core::ffi::c_int)
+                if crate::zend_type_core::value_is_nonzero(zend_optimizer_is_loop_var_free(&*(opline)) as ::core::ffi::c_int)
                     && ((*opline.offset(-(1 as ::core::ffi::c_int as isize))).opcode
                         as ::core::ffi::c_int
                         != ZEND_MATCH_ERROR

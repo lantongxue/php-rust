@@ -2229,10 +2229,7 @@ unsafe extern "C" fn dom_token_list_it_get_current_key(
         (*iter).data.value.obj as *mut zend_object,
     );
     dom_token_list_ensure_set_up_to_date(object);
-    if php_libxml_is_cache_tag_stale(
-        &raw mut (*object).cache_tag,
-        &raw mut (*iterator).cache_tag,
-    )
+    if php_libxml_is_cache_tag_stale(&(*object).cache_tag, &(*iterator).cache_tag)
     {
         (*iter).index = 0 as zend_ulong;
         let mut pos: HashPosition = 0;

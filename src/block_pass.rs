@@ -4331,7 +4331,7 @@ pub unsafe extern "C" fn zend_optimize_cfg(
                 while i < (*b).start.wrapping_add((*b).len) {
                     let mut opline: *mut zend_op =
                         (*op_array).opcodes.offset(i as isize) as *mut zend_op;
-                    if !zend_optimizer_is_loop_var_free(opline) {
+                    if !zend_optimizer_is_loop_var_free(&*(opline)) {
                         (*opline).opcode = ZEND_NOP as uint8_t;
                         (*opline).op1_type = IS_UNUSED as uint8_t;
                         (*opline).op1.num = -(1 as ::core::ffi::c_int) as uint32_t;

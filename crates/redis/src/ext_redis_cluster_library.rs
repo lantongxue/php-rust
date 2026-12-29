@@ -1215,12 +1215,12 @@ unsafe fn cluster_slot_slaves(
     return (*cluster_slot(&*(c), slot)).slaves;
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn cluster_node_is_master(
-    mut c: *const redisCluster,
-    mut node: *const redisClusterNode,
+pub(crate) extern "C" fn cluster_node_is_master(
+    c: &redisCluster,
+    node: &redisClusterNode,
 ) -> zend_bool {
     return php_zend_type_core::value_is_positive((*node).slots.count)
-        || (*c).master[(*node).slot as usize] == node as *mut redisClusterNode;
+        || (*c).master[(*node).slot as usize] == (node as *const redisClusterNode) as *mut redisClusterNode;
 }
 #[inline(always)]
 pub(crate) unsafe extern "C" fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
@@ -4012,7 +4012,7 @@ pub unsafe extern "C" fn cluster_reconnect(
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             node = (*_z_0).value.ptr as *const redisClusterNode;
-            if !(php_zend_type_core::ptr_is_absent(node.is_null()) || !cluster_node_is_master(c, node)) {
+            if !(php_zend_type_core::ptr_is_absent(node.is_null()) || !cluster_node_is_master(&*(c), &*(node))) {
                 let fresh9 = count;
                 count = count.wrapping_add(1);
                 let ref mut fresh10 = *socks.offset(fresh9 as isize);
