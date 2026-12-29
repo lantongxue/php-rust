@@ -1723,7 +1723,7 @@ pub unsafe fn zif_headers_sent(
         return;
     };
 }
-unsafe extern "C" fn php_head_apply_header_list_to_hash(
+unsafe fn php_head_apply_header_list_to_hash(
     mut data: *mut ::core::ffi::c_void,
     mut arg: *mut ::core::ffi::c_void,
 ) {

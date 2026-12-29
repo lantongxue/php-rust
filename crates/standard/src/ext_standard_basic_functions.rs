@@ -6180,7 +6180,7 @@ unsafe extern "C" fn user_shutdown_function_call(mut zv: *mut zval) -> ::core::f
     );
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn user_tick_function_call(mut tick_fe: *mut user_tick_function_entry) {
+unsafe fn user_tick_function_call(mut tick_fe: *mut user_tick_function_entry) {
     if !(*tick_fe).calling {
         (*tick_fe).calling = php_zend_type_core::value_is_nonzero(true_0);
         zend_call_known_fcc(
@@ -6200,7 +6200,7 @@ unsafe extern "C" fn run_user_tick_functions(
     zend_llist_apply(
         basic_globals.user_tick_functions,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut user_tick_function_entry, ()>,
+            php_zend_layout::OptRustFn1<*mut user_tick_function_entry, ()>,
             llist_apply_func_t,
         >(Some(
             user_tick_function_call,

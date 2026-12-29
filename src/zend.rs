@@ -1216,7 +1216,7 @@ pub static mut zend_ticks_function: php_zend_layout::OptExternFn1<::core::ffi::c
 pub static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> =
     None;
 #[no_mangle]
-pub static mut zend_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = Some(zend_error_cb_default);
+pub static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = Some(zend_error_cb_default);
 #[no_mangle]
 pub static mut zend_printf_to_smart_string: Option<
     unsafe extern "C" fn(*mut smart_string, *const ::core::ffi::c_char, ::core::ffi::VaList) -> (),
@@ -2156,9 +2156,9 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     virtual_cwd_startup();
     zend_startup_hrtime();
     zend_startup_extensions_mechanism();
-    zend_error_cb = (*utility_functions).error_function;
+    zend_error_cb = php_zend_helpers::transmute_const((*utility_functions).error_function);
     zend_printf = (*utility_functions).printf_function;
-    zend_write = (*utility_functions).write_function as zend_write_func_t;
+    zend_write = php_zend_helpers::transmute_const((*utility_functions).write_function);
     zend_fopen = (*utility_functions).fopen_function;
     if zend_fopen.is_none() {
         zend_fopen = Some(
@@ -3201,7 +3201,7 @@ pub unsafe extern "C" fn zend_emit_recorded_errors_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_emit_recorded_errors() {
+pub unsafe fn zend_emit_recorded_errors() {
     executor_globals.record_errors = false_0 != 0;
     zend_emit_recorded_errors_ex(executor_globals.num_errors, executor_globals.errors);
 }
@@ -4502,7 +4502,7 @@ pub fn zend_error_type_label(type_0: ::core::ffi::c_int) -> &'static str {
 
 // Default error callback (see step 10 above): print the PHP-style
 // message to stderr and return, like the CLI SAPI's php_error_cb.
-unsafe extern "C" fn zend_error_cb_default(
+unsafe fn zend_error_cb_default(
     type_0: ::core::ffi::c_int,
     error_filename: *mut zend_string,
     error_lineno: uint32_t,

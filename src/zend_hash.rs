@@ -3409,7 +3409,7 @@ pub unsafe fn _zend_hash_init_int(
     _zend_hash_finit_int(ht, nSize, pDestructor, persistent, false_0 != 0);
 }
 #[no_mangle]
-pub unsafe extern "C" fn _zend_hash_init(
+pub unsafe fn _zend_hash_init(
     mut ht: *mut HashTable,
     mut nSize: uint32_t,
     mut pDestructor: dtor_func_t,
@@ -7893,7 +7893,7 @@ pub unsafe extern "C" fn zend_hash_index_del(
     return FAILURE;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_hash_destroy(mut ht: *mut HashTable) {
+pub unsafe fn zend_hash_destroy(mut ht: *mut HashTable) {
     if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
         if crate::zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             if (*ht).pDestructor.is_some() {
@@ -11963,7 +11963,7 @@ pub unsafe extern "C" fn zend_hash_compare(
     return result;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_hash_minmax(
+pub unsafe fn zend_hash_minmax(
     mut ht: *const HashTable,
     mut compar: compare_func_t,
     mut flag: uint32_t,

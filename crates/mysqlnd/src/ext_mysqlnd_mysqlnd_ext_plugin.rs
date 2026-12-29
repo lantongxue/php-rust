@@ -1234,93 +1234,93 @@ pub static mysqlnd_plugin_area_getters: st_mysqlnd_plugin__plugin_area_getters =
         ),
     }
 };
-extern "C" fn _mysqlnd_object_factory_get_methods() -> *mut st_mysqlnd_object_factory_methods
+fn _mysqlnd_object_factory_get_methods() -> *mut st_mysqlnd_object_factory_methods
 {
     return &raw mut mysqlnd_mysqlnd_object_factory_methods;
 }
-unsafe extern "C" fn _mysqlnd_object_factory_set_methods(
+unsafe fn _mysqlnd_object_factory_set_methods(
     mut methods: *mut st_mysqlnd_object_factory_methods,
 ) {
     mysqlnd_mysqlnd_object_factory_methods = *methods;
 }
-unsafe extern "C" fn _mysqlnd_conn_get_methods() -> *mut st_mysqlnd_conn_methods {
+unsafe fn _mysqlnd_conn_get_methods() -> *mut st_mysqlnd_conn_methods {
     return mysqlnd_conn_methods;
 }
-unsafe extern "C" fn _mysqlnd_conn_set_methods(mut methods: *mut st_mysqlnd_conn_methods) {
+unsafe fn _mysqlnd_conn_set_methods(mut methods: *mut st_mysqlnd_conn_methods) {
     mysqlnd_conn_methods = methods;
 }
-unsafe extern "C" fn _mysqlnd_conn_data_get_methods() -> *mut st_mysqlnd_conn_data_methods {
+unsafe fn _mysqlnd_conn_data_get_methods() -> *mut st_mysqlnd_conn_data_methods {
     return mysqlnd_conn_data_methods;
 }
-unsafe extern "C" fn _mysqlnd_conn_data_set_methods(
+unsafe fn _mysqlnd_conn_data_set_methods(
     mut methods: *mut st_mysqlnd_conn_data_methods,
 ) {
     mysqlnd_conn_data_methods = methods;
 }
-extern "C" fn _mysqlnd_result_get_methods() -> *mut st_mysqlnd_res_methods {
+fn _mysqlnd_result_get_methods() -> *mut st_mysqlnd_res_methods {
     return &raw mut mysqlnd_mysqlnd_res_methods;
 }
-unsafe extern "C" fn _mysqlnd_result_set_methods(mut methods: *mut st_mysqlnd_res_methods) {
+unsafe fn _mysqlnd_result_set_methods(mut methods: *mut st_mysqlnd_res_methods) {
     mysqlnd_mysqlnd_res_methods = *methods;
 }
-extern "C" fn _mysqlnd_result_unbuffered_get_methods(
+fn _mysqlnd_result_unbuffered_get_methods(
 ) -> *mut st_mysqlnd_result_unbuffered_methods {
     return &raw mut mysqlnd_mysqlnd_result_unbuffered_methods;
 }
-unsafe extern "C" fn _mysqlnd_result_unbuffered_set_methods(
+unsafe fn _mysqlnd_result_unbuffered_set_methods(
     mut methods: *mut st_mysqlnd_result_unbuffered_methods,
 ) {
     mysqlnd_mysqlnd_result_unbuffered_methods = *methods;
 }
-extern "C" fn _mysqlnd_result_buffered_get_methods(
+fn _mysqlnd_result_buffered_get_methods(
 ) -> *mut st_mysqlnd_result_buffered_methods {
     return &raw mut mysqlnd_mysqlnd_result_buffered_methods;
 }
-unsafe extern "C" fn _mysqlnd_result_buffered_set_methods(
+unsafe fn _mysqlnd_result_buffered_set_methods(
     mut methods: *mut st_mysqlnd_result_buffered_methods,
 ) {
     mysqlnd_mysqlnd_result_buffered_methods = *methods;
 }
-unsafe extern "C" fn _mysqlnd_stmt_get_methods() -> *mut st_mysqlnd_stmt_methods {
+unsafe fn _mysqlnd_stmt_get_methods() -> *mut st_mysqlnd_stmt_methods {
     return mysqlnd_stmt_methods;
 }
-unsafe extern "C" fn _mysqlnd_stmt_set_methods(mut methods: *mut st_mysqlnd_stmt_methods) {
+unsafe fn _mysqlnd_stmt_set_methods(mut methods: *mut st_mysqlnd_stmt_methods) {
     mysqlnd_stmt_methods = methods;
 }
-extern "C" fn _mysqlnd_protocol_payload_decoder_factory_get_methods(
+fn _mysqlnd_protocol_payload_decoder_factory_get_methods(
 ) -> *mut st_mysqlnd_protocol_payload_decoder_factory_methods {
     return &raw mut mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods;
 }
-unsafe extern "C" fn _mysqlnd_protocol_payload_decoder_factory_set_methods(
+unsafe fn _mysqlnd_protocol_payload_decoder_factory_set_methods(
     mut methods: *mut st_mysqlnd_protocol_payload_decoder_factory_methods,
 ) {
     mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods = *methods;
 }
-extern "C" fn _mysqlnd_pfc_get_methods(
+fn _mysqlnd_pfc_get_methods(
 ) -> *mut st_mysqlnd_protocol_packet_frame_codec_methods {
     return &raw mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods;
 }
-unsafe extern "C" fn _mysqlnd_pfc_set_methods(
+unsafe fn _mysqlnd_pfc_set_methods(
     mut methods: *mut st_mysqlnd_protocol_packet_frame_codec_methods,
 ) {
     mysqlnd_mysqlnd_protocol_packet_frame_codec_methods = *methods;
 }
-extern "C" fn _mysqlnd_vio_get_methods() -> *mut st_mysqlnd_vio_methods {
+fn _mysqlnd_vio_get_methods() -> *mut st_mysqlnd_vio_methods {
     return &raw mut mysqlnd_mysqlnd_vio_methods;
 }
-unsafe extern "C" fn _mysqlnd_vio_set_methods(mut methods: *mut st_mysqlnd_vio_methods) {
+unsafe fn _mysqlnd_vio_set_methods(mut methods: *mut st_mysqlnd_vio_methods) {
     mysqlnd_mysqlnd_vio_methods = *methods;
 }
-extern "C" fn _mysqlnd_command_factory_get() -> *mut st_mysqlnd_command_methods {
+fn _mysqlnd_command_factory_get() -> *mut st_mysqlnd_command_methods {
     return &raw mut mysqlnd_mysqlnd_command_methods;
 }
-unsafe extern "C" fn _mysqlnd_command_factory_set(mut methods: *mut st_mysqlnd_command_methods) {
+unsafe fn _mysqlnd_command_factory_set(mut methods: *mut st_mysqlnd_command_methods) {
     mysqlnd_mysqlnd_command_methods = *methods;
 }
-extern "C" fn _mysqlnd_error_info_get_methods() -> *mut st_mysqlnd_error_info_methods {
+fn _mysqlnd_error_info_get_methods() -> *mut st_mysqlnd_error_info_methods {
     return &raw mut mysqlnd_mysqlnd_error_info_methods;
 }
-unsafe extern "C" fn _mysqlnd_error_info_set_methods(
+unsafe fn _mysqlnd_error_info_set_methods(
     mut methods: *mut st_mysqlnd_error_info_methods,
 ) {
     mysqlnd_mysqlnd_error_info_methods = *methods;

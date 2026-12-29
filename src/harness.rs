@@ -8574,7 +8574,7 @@ pub unsafe fn last_fatal_error() -> Option<(String, String, i32)> {
 /// echo, so errors interleave with script output in execution order
 /// (the default callback writes to real stderr, which would put every
 /// error before the script's output in the merged .phpt stream).
-unsafe extern "C" fn cli_error_cb(
+unsafe fn cli_error_cb(
     type_0: ::core::ffi::c_int,
     error_filename: *mut z::zend_string,
     error_lineno: u32,

@@ -173,7 +173,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
+    static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
@@ -1880,7 +1880,7 @@ pub static mut soap_globals: zend_soap_globals = _zend_soap_globals {
     ref_map: ::core::ptr::null::<HashTable>() as *mut HashTable,
     decode_depth: 0,
 };
-static mut old_error_handler: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
+static mut old_error_handler: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 extern "C" {
 }
 static mut soap_deps: [zend_module_dep; 4] = [
@@ -3952,7 +3952,7 @@ unsafe fn soap_create_typemap(
                         zend_gc_addref(&mut (*_gc).gc);
                     }
                     (*new_enc).to_xml = Some(
-                        to_xml_user
+                        php_zend_helpers::transmute_const(to_xml_user as *const ())
                            ,
                     )
                        ;
@@ -3982,7 +3982,7 @@ unsafe fn soap_create_typemap(
                         zend_gc_addref(&mut (*_gc_1).gc);
                     }
                     (*new_enc).to_zval = Some(
-                        to_zval_user
+                        php_zend_helpers::transmute_const(to_zval_user as *const ())
                            ,
                     )
                        ;
@@ -6825,7 +6825,7 @@ unsafe fn soap_real_error_handler(
         }
     };
 }
-pub unsafe extern "C" fn soap_error_handler(
+pub unsafe fn soap_error_handler(
     mut error_num: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     error_lineno: uint32_t,

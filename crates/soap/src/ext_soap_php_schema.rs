@@ -862,12 +862,12 @@ unsafe fn create_encoder(
         );
     }
     (*enc).to_xml = Some(
-        sdl_guess_convert_xml
+        php_zend_helpers::transmute_const(sdl_guess_convert_xml as *const ())
            ,
     )
        ;
     (*enc).to_zval = Some(
-        sdl_guess_convert_zval
+        php_zend_helpers::transmute_const(sdl_guess_convert_zval as *const ())
            ,
     );
     if php_zend_type_core::ptr_is_absent(enc_ptr.is_null()) {
@@ -1799,12 +1799,12 @@ unsafe fn schema_simpleType(
         }
         (*(*cur_type).encode).details.sdl_type = ptr;
         (*(*cur_type).encode).to_xml = Some(
-            sdl_guess_convert_xml
+            php_zend_helpers::transmute_const(sdl_guess_convert_xml as *const ())
                ,
         )
            ;
         (*(*cur_type).encode).to_zval = Some(
-            sdl_guess_convert_zval
+            php_zend_helpers::transmute_const(sdl_guess_convert_zval as *const ())
                ,
         )
            ;
@@ -7117,12 +7117,12 @@ unsafe fn schema_complexType(
         }
         (*(*cur_type).encode).details.sdl_type = ptr;
         (*(*cur_type).encode).to_xml = Some(
-            sdl_guess_convert_xml
+            php_zend_helpers::transmute_const(sdl_guess_convert_xml as *const ())
                ,
         )
            ;
         (*(*cur_type).encode).to_zval = Some(
-            sdl_guess_convert_zval
+            php_zend_helpers::transmute_const(sdl_guess_convert_zval as *const ())
                ,
         )
            ;

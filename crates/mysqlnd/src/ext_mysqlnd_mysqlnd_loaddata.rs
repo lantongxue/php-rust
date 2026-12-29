@@ -1022,7 +1022,7 @@ use php_zend_helpers::DBG_ERR_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-unsafe extern "C" fn mysqlnd_local_infile_init(
+unsafe fn mysqlnd_local_infile_init(
     mut ptr: *mut *mut ::core::ffi::c_void,
     filename: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -1072,7 +1072,7 @@ unsafe extern "C" fn mysqlnd_local_infile_init(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mysqlnd_local_infile_read(
+unsafe fn mysqlnd_local_infile_read(
     mut ptr: *mut ::core::ffi::c_void,
     mut buf: *mut zend_uchar,
     mut buf_len: ::core::ffi::c_uint,
@@ -1093,7 +1093,7 @@ unsafe extern "C" fn mysqlnd_local_infile_read(
     }
     return count;
 }
-unsafe extern "C" fn mysqlnd_local_infile_error(
+unsafe fn mysqlnd_local_infile_error(
     mut ptr: *mut ::core::ffi::c_void,
     mut error_buf: *mut ::core::ffi::c_char,
     mut error_buf_len: ::core::ffi::c_uint,
@@ -1125,7 +1125,7 @@ unsafe extern "C" fn mysqlnd_local_infile_error(
     );
     return 2000 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void) {
+unsafe fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void) {
     let mut info: *mut MYSQLND_INFILE_INFO = ptr as *mut MYSQLND_INFILE_INFO;
     if php_zend_type_core::ptr_is_present(info.is_null()) {
         if php_zend_type_core::ptr_is_present((*info).fd.is_null()) {
@@ -1138,7 +1138,7 @@ unsafe extern "C" fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void)
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {
+pub unsafe fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {
     (*conn).infile.local_infile_init = Some(
         mysqlnd_local_infile_init
            ,

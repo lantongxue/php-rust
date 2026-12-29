@@ -230,7 +230,7 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-unsafe extern "C" fn driver_report_read(
+unsafe fn driver_report_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -240,14 +240,14 @@ unsafe extern "C" fn driver_report_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn driver_report_write(
+unsafe fn driver_report_write(
     mut obj: *mut mysqli_object,
     mut value: *mut zval,
 ) -> zend_result {
     mysqli_globals.report_mode = (*value).value.lval;
     return SUCCESS;
 }
-unsafe extern "C" fn driver_client_version_read(
+unsafe fn driver_client_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -257,7 +257,7 @@ unsafe extern "C" fn driver_client_version_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn driver_client_info_read(
+unsafe fn driver_client_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -270,7 +270,7 @@ unsafe extern "C" fn driver_client_info_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn driver_driver_version_read(
+unsafe fn driver_driver_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,

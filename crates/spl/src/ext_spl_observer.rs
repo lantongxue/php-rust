@@ -1602,7 +1602,7 @@ unsafe fn spl_object_storage_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(obj);
 }
-unsafe extern "C" fn spl_object_storage_compare_info(
+unsafe fn spl_object_storage_compare_info(
     mut e1: *mut zval,
     mut e2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1641,7 +1641,7 @@ unsafe fn spl_object_storage_compare_objects(
         ))
         .storage,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
             compare_func_t,
         >(Some(
             spl_object_storage_compare_info

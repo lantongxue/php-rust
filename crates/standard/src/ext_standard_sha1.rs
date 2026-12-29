@@ -739,12 +739,12 @@ pub unsafe fn zif_sha1_file(
 }
 // Keep the Zend ABI at this boundary and use slices inside the algorithm.
 #[no_mangle]
-pub unsafe extern "C" fn PHP_SHA1InitArgs(context: *mut PHP_SHA1_CTX, _args: *mut HashTable) {
+pub unsafe fn PHP_SHA1InitArgs(context: *mut PHP_SHA1_CTX, _args: *mut HashTable) {
     // The caller provides writable storage, which may not be initialized yet.
     { context.write(PHP_SHA1_CTX::new()) };
 }
 #[no_mangle]
-pub unsafe extern "C" fn PHP_SHA1Update(
+pub unsafe fn PHP_SHA1Update(
     context: *mut PHP_SHA1_CTX,
     input: *const ::core::ffi::c_uchar,
     len: size_t,
@@ -756,7 +756,7 @@ pub unsafe extern "C" fn PHP_SHA1Update(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn PHP_SHA1Final(
+pub unsafe fn PHP_SHA1Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_SHA1_CTX,
 ) {

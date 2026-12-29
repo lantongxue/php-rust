@@ -1544,7 +1544,7 @@ unsafe fn ParseFile(
         }
     }
 }
-unsafe extern "C" fn AvifInfoInternalForwardRead(
+unsafe fn AvifInfoInternalForwardRead(
     mut stream: *mut ::core::ffi::c_void,
     mut num_bytes: size_t,
 ) -> *const uint8_t {
@@ -1557,7 +1557,7 @@ unsafe extern "C" fn AvifInfoInternalForwardRead(
     (*forward).data_size = (*forward).data_size.wrapping_sub(num_bytes);
     return data;
 }
-unsafe extern "C" fn AvifInfoInternalForwardSkip(
+unsafe fn AvifInfoInternalForwardSkip(
     mut stream: *mut ::core::ffi::c_void,
     mut num_bytes: size_t,
 ) {
@@ -1654,7 +1654,7 @@ pub unsafe fn AvifInfoIdentifyStream(
     return AvifInfoInternalConvertStatus(ParseFtyp(&raw mut internal_stream));
 }
 #[no_mangle]
-pub unsafe extern "C" fn AvifInfoGetFeaturesStream(
+pub unsafe fn AvifInfoGetFeaturesStream(
     mut stream: *mut ::core::ffi::c_void,
     mut read: read_stream_t,
     mut skip: skip_stream_t,

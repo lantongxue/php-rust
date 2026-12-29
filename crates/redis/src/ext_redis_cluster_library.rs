@@ -8312,7 +8312,7 @@ pub unsafe fn cluster_validate_args(
     }
     return retval;
 }
-unsafe extern "C" fn cluster_cmp_seeds(
+unsafe fn cluster_cmp_seeds(
     mut a: *const ::core::ffi::c_void,
     mut b: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -8323,7 +8323,7 @@ unsafe extern "C" fn cluster_cmp_seeds(
         &raw const (*zb).val as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn cluster_swap_seeds(
+unsafe fn cluster_swap_seeds(
     mut a: *mut ::core::ffi::c_void,
     mut b: *mut ::core::ffi::c_void,
 ) {

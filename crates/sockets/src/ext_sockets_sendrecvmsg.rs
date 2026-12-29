@@ -568,7 +568,7 @@ unsafe fn init_ancillary_registry() {
            ,
     );
     entry.to_array = Some(
-        to_zval_read_int
+        php_zend_helpers::transmute_const(to_zval_read_int as *const ())
            ,
     );
     key.cmsg_level = IPPROTO_IPV6 as ::core::ffi::c_int;
@@ -588,7 +588,7 @@ unsafe fn init_ancillary_registry() {
            ,
     );
     entry.to_array = Some(
-        to_zval_read_int
+        php_zend_helpers::transmute_const(to_zval_read_int as *const ())
            ,
     );
     key.cmsg_level = IPPROTO_IPV6 as ::core::ffi::c_int;

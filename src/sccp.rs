@@ -3938,7 +3938,7 @@ unsafe extern "C" fn sccp_mark_feasible_successors(
     }
     scdf_mark_edge_feasible(scdf, block_num, *(*block).successors.offset(s as isize));
 }
-unsafe extern "C" fn sccp_values_differ(
+unsafe fn sccp_values_differ(
     mut p1: *const ::core::ffi::c_void,
     mut p2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

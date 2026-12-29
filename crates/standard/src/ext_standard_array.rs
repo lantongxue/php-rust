@@ -4723,7 +4723,7 @@ pub unsafe fn zif_key(
         zend_hash_get_current_key_zval(array, return_value as *mut zval);
     }
 }
-unsafe extern "C" fn php_data_compare(
+unsafe fn php_data_compare(
     mut f: *const ::core::ffi::c_void,
     mut s: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -21226,7 +21226,7 @@ pub unsafe fn zif_array_udiff_uassoc(
 pub const MULTISORT_ORDER: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTISORT_TYPE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MULTISORT_LAST: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe extern "C" fn php_multisort_compare(
+pub unsafe fn php_multisort_compare(
     mut a: *const ::core::ffi::c_void,
     mut b: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

@@ -1211,7 +1211,7 @@ pub unsafe fn zim_mysqli_warning_next(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe extern "C" fn mysqli_warning_message(
+unsafe fn mysqli_warning_message(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1239,7 +1239,7 @@ unsafe extern "C" fn mysqli_warning_message(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn mysqli_warning_sqlstate(
+unsafe fn mysqli_warning_sqlstate(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1267,7 +1267,7 @@ unsafe extern "C" fn mysqli_warning_sqlstate(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn mysqli_warning_errno(
+unsafe fn mysqli_warning_errno(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,

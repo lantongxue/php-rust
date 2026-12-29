@@ -1586,7 +1586,7 @@ pub unsafe extern "C" fn ra_load_array(
     zval_ptr_dtor_nogc(&raw mut z_fun);
     return ra;
 }
-unsafe extern "C" fn ra_points_cmp(
+unsafe fn ra_points_cmp(
     mut v1: *const ::core::ffi::c_void,
     mut v2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

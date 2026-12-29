@@ -579,7 +579,7 @@ pub unsafe extern "C" fn zend_register_extension(
         zend_extension_flags |= ZEND_EXTENSIONS_HAVE_OP_ARRAY_PERSIST as uint32_t;
     }
 }
-unsafe extern "C" fn zend_extension_shutdown(mut extension: *mut zend_extension) {
+unsafe fn zend_extension_shutdown(mut extension: *mut zend_extension) {
     if (*extension).shutdown.is_some() {
         (*extension).shutdown.expect("non-null function pointer")(extension);
     }
@@ -630,7 +630,7 @@ pub unsafe fn zend_shutdown_extensions() {
     zend_llist_apply(
         &raw mut zend_extensions,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_extension, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
             llist_apply_func_t,
         >(Some(
             zend_extension_shutdown,
@@ -1023,7 +1023,7 @@ pub unsafe extern "C" fn zend_get_extension(
     }
     return ::core::ptr::null_mut::<zend_extension>();
 }
-unsafe extern "C" fn zend_extension_op_array_persist_calc_handler(
+unsafe fn zend_extension_op_array_persist_calc_handler(
     mut extension: *mut zend_extension,
     mut data: *mut zend_extension_persist_data,
 ) {
@@ -1035,7 +1035,7 @@ unsafe extern "C" fn zend_extension_op_array_persist_calc_handler(
         ));
     }
 }
-unsafe extern "C" fn zend_extension_op_array_persist_handler(
+unsafe fn zend_extension_op_array_persist_handler(
     mut extension: *mut zend_extension,
     mut data: *mut zend_extension_persist_data,
 ) {
@@ -1069,7 +1069,7 @@ pub unsafe extern "C" fn zend_extensions_op_array_persist_calc(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zend_extension, *mut zend_extension_persist_data, ()>,
+                php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_extension_persist_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_op_array_persist_calc_handler
@@ -1098,7 +1098,7 @@ pub unsafe extern "C" fn zend_extensions_op_array_persist(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zend_extension, *mut zend_extension_persist_data, ()>,
+                php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_extension_persist_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_op_array_persist_handler

@@ -136,7 +136,7 @@ extern "C" {
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_get_page_size() -> size_t;
     fn zend_call_destructors();
-    static mut zend_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
+    static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     static mut zend_stream_open_function:
         php_zend_layout::OptExternFn1<*mut zend_file_handle, zend_result>;
     static mut zend_resolve_path:
@@ -6686,7 +6686,7 @@ unsafe fn preload_try_resolve_constants(mut ce: *mut zend_class_entry) -> bool {
     }
     return ok as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(was_changed as ::core::ffi::c_int);
 }
-static mut orig_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
+static mut orig_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 unsafe extern "C" fn preload_error_cb(
     mut type_0: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
@@ -7079,7 +7079,7 @@ unsafe fn preload_link() {
                                     }
                                     orig_error_cb = zend_error_cb;
                                     zend_error_cb = Some(
-                                        preload_error_cb
+                                        php_zend_helpers::transmute_const(preload_error_cb as *const ())
                                            ,
                                     )
                                        ;

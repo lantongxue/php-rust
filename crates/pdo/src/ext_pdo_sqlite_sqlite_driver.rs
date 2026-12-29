@@ -2726,7 +2726,7 @@ unsafe extern "C" fn authorizer(
     );
     return authreturn;
 }
-unsafe extern "C" fn pdo_sqlite_handle_factory(
+unsafe fn pdo_sqlite_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
 ) -> ::core::ffi::c_int {

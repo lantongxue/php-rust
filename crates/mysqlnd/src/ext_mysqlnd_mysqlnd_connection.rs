@@ -1598,11 +1598,11 @@ unsafe extern "C" fn mysqlnd_mysqlnd_connection_state_set_pub(
 pub static mut mysqlnd_mysqlnd_connection_state_methods: st_mysqlnd_connection_state_methods = {
     st_mysqlnd_connection_state_methods {
         get: Some(
-            mysqlnd_mysqlnd_connection_state_get_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_connection_state_get_pub as *const ())
                ,
         ),
         set: Some(
-            mysqlnd_mysqlnd_connection_state_set_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_connection_state_set_pub as *const ())
                ,
         ),
     }

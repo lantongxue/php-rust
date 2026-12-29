@@ -5929,7 +5929,7 @@ unsafe fn zend_assign_op_overloaded_property(
     zval_ptr_dtor(&raw mut res);
     zend_object_release(object);
 }
-unsafe extern "C" fn zend_extension_statement_handler(
+unsafe fn zend_extension_statement_handler(
     mut extension: *const zend_extension,
     mut frame: *mut zend_execute_data,
 ) {
@@ -5941,7 +5941,7 @@ unsafe extern "C" fn zend_extension_statement_handler(
             .expect("non-null function pointer")(frame as *mut zend_execute_data);
     }
 }
-unsafe extern "C" fn zend_extension_fcall_begin_handler(
+unsafe fn zend_extension_fcall_begin_handler(
     mut extension: *const zend_extension,
     mut frame: *mut zend_execute_data,
 ) {
@@ -5953,7 +5953,7 @@ unsafe extern "C" fn zend_extension_fcall_begin_handler(
             .expect("non-null function pointer")(frame as *mut zend_execute_data);
     }
 }
-unsafe extern "C" fn zend_extension_fcall_end_handler(
+unsafe fn zend_extension_fcall_end_handler(
     mut extension: *const zend_extension,
     mut frame: *mut zend_execute_data,
 ) {
@@ -18446,7 +18446,7 @@ unsafe extern "C" fn ZEND_EXT_STMT_SPEC_HANDLER(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*const zend_extension, *mut zend_execute_data, ()>,
+                php_zend_layout::OptRustFn2<*const zend_extension, *mut zend_execute_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_statement_handler
@@ -18471,7 +18471,7 @@ unsafe extern "C" fn ZEND_EXT_FCALL_BEGIN_SPEC_HANDLER(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*const zend_extension, *mut zend_execute_data, ()>,
+                php_zend_layout::OptRustFn2<*const zend_extension, *mut zend_execute_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_fcall_begin_handler
@@ -18496,7 +18496,7 @@ unsafe extern "C" fn ZEND_EXT_FCALL_END_SPEC_HANDLER(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*const zend_extension, *mut zend_execute_data, ()>,
+                php_zend_layout::OptRustFn2<*const zend_extension, *mut zend_execute_data, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_fcall_end_handler

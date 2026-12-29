@@ -6119,7 +6119,7 @@ pub unsafe fn zif_get_resources(
         }
     };
 }
-unsafe extern "C" fn add_zendext_info(
+unsafe fn add_zendext_info(
     mut ext: *mut zend_extension,
     mut arg: *mut ::core::ffi::c_void,
 ) {
@@ -6156,7 +6156,7 @@ pub unsafe fn zif_get_loaded_extensions(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zend_extension, *mut ::core::ffi::c_void, ()>,
+                php_zend_layout::OptRustFn2<*mut zend_extension, *mut ::core::ffi::c_void, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 add_zendext_info

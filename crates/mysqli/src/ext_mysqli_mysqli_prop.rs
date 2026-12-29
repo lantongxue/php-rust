@@ -1075,7 +1075,7 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-unsafe extern "C" fn link_client_version_read(
+unsafe fn link_client_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1085,7 +1085,7 @@ unsafe extern "C" fn link_client_version_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_client_info_read(
+unsafe fn link_client_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1099,7 +1099,7 @@ unsafe extern "C" fn link_client_info_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_connect_errno_read(
+unsafe fn link_connect_errno_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1109,7 +1109,7 @@ unsafe extern "C" fn link_connect_errno_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_connect_error_read(
+unsafe fn link_connect_error_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1126,7 +1126,7 @@ unsafe extern "C" fn link_connect_error_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn link_affected_rows_read(
+unsafe fn link_affected_rows_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1171,7 +1171,7 @@ unsafe extern "C" fn link_affected_rows_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn link_error_list_read(
+unsafe fn link_error_list_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1262,7 +1262,7 @@ unsafe extern "C" fn link_error_list_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn link_errno_read(
+unsafe fn link_errno_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1315,7 +1315,7 @@ unsafe extern "C" fn link_errno_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_error_read(
+unsafe fn link_error_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1371,7 +1371,7 @@ unsafe extern "C" fn link_error_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_field_count_read(
+unsafe fn link_field_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1424,7 +1424,7 @@ unsafe extern "C" fn link_field_count_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_host_info_read(
+unsafe fn link_host_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1480,7 +1480,7 @@ unsafe extern "C" fn link_host_info_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_info_read(
+unsafe fn link_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1540,7 +1540,7 @@ unsafe extern "C" fn link_info_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn link_insert_id_read(
+unsafe fn link_insert_id_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1604,7 +1604,7 @@ unsafe extern "C" fn link_insert_id_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn link_protocol_version_read(
+unsafe fn link_protocol_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1657,7 +1657,7 @@ unsafe extern "C" fn link_protocol_version_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_server_info_read(
+unsafe fn link_server_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1713,7 +1713,7 @@ unsafe extern "C" fn link_server_info_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_server_version_read(
+unsafe fn link_server_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1766,7 +1766,7 @@ unsafe extern "C" fn link_server_version_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_sqlstate_read(
+unsafe fn link_sqlstate_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1822,7 +1822,7 @@ unsafe extern "C" fn link_sqlstate_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_thread_id_read(
+unsafe fn link_thread_id_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1875,7 +1875,7 @@ unsafe extern "C" fn link_thread_id_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn link_warning_count_read(
+unsafe fn link_warning_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1928,7 +1928,7 @@ unsafe extern "C" fn link_warning_count_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn result_type_read(
+unsafe fn result_type_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -1956,7 +1956,7 @@ unsafe extern "C" fn result_type_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn result_lengths_read(
+unsafe fn result_lengths_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2005,7 +2005,7 @@ unsafe extern "C" fn result_lengths_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn result_current_field_read(
+unsafe fn result_current_field_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2043,7 +2043,7 @@ unsafe extern "C" fn result_current_field_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn result_field_count_read(
+unsafe fn result_field_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2081,7 +2081,7 @@ unsafe extern "C" fn result_field_count_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn result_num_rows_read(
+unsafe fn result_num_rows_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2130,7 +2130,7 @@ unsafe extern "C" fn result_num_rows_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_id_read(
+unsafe fn stmt_id_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2154,7 +2154,7 @@ unsafe extern "C" fn stmt_id_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_affected_rows_read(
+unsafe fn stmt_affected_rows_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2199,7 +2199,7 @@ unsafe extern "C" fn stmt_affected_rows_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_error_list_read(
+unsafe fn stmt_error_list_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2292,7 +2292,7 @@ unsafe extern "C" fn stmt_error_list_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_insert_id_read(
+unsafe fn stmt_insert_id_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2343,7 +2343,7 @@ unsafe extern "C" fn stmt_insert_id_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_num_rows_read(
+unsafe fn stmt_num_rows_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2392,7 +2392,7 @@ unsafe extern "C" fn stmt_num_rows_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_param_count_read(
+unsafe fn stmt_param_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2432,7 +2432,7 @@ unsafe extern "C" fn stmt_param_count_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_field_count_read(
+unsafe fn stmt_field_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2472,7 +2472,7 @@ unsafe extern "C" fn stmt_field_count_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_errno_read(
+unsafe fn stmt_errno_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2510,7 +2510,7 @@ unsafe extern "C" fn stmt_errno_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_error_read(
+unsafe fn stmt_error_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
@@ -2551,7 +2551,7 @@ unsafe extern "C" fn stmt_error_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn stmt_sqlstate_read(
+unsafe fn stmt_sqlstate_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,

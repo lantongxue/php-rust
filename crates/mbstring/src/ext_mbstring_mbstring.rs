@@ -1003,10 +1003,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -3364,9 +3364,9 @@ pub unsafe fn zm_startup_mbstring(
         return FAILURE;
     }
     php_rfc1867_set_multibyte_callbacks(
-        Some(php_mb_encoding_translation),
+        Some(php_zend_helpers::transmute_const(php_mb_encoding_translation as *const ())),
         Some(
-            php_mb_gpc_get_detect_order
+            php_zend_helpers::transmute_const(php_mb_gpc_get_detect_order as *const ())
                ,
         ),
         Some(php_mb_gpc_set_input_encoding),

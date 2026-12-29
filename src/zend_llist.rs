@@ -583,7 +583,7 @@ pub unsafe extern "C" fn zend_llist_del_element(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_llist_destroy(mut l: *mut zend_llist) {
+pub unsafe fn zend_llist_destroy(mut l: *mut zend_llist) {
     let mut current: *mut zend_llist_element = (*l).head;
     let mut next: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     while crate::zend_type_core::ptr_is_present(current.is_null()) {
@@ -685,7 +685,7 @@ pub unsafe fn zend_llist_apply_with_del(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_llist_apply(mut l: *mut zend_llist, mut func: llist_apply_func_t) {
+pub unsafe fn zend_llist_apply(mut l: *mut zend_llist, mut func: llist_apply_func_t) {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     element = (*l).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
@@ -958,7 +958,7 @@ pub unsafe extern "C" fn zend_llist_sort(
     _efree(elements as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_llist_apply_with_argument(
+pub unsafe fn zend_llist_apply_with_argument(
     mut l: *mut zend_llist,
     mut func: llist_apply_with_arg_func_t,
     mut arg: *mut ::core::ffi::c_void,

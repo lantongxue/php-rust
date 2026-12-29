@@ -140,7 +140,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
+    static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
     fn zend_read_property(
@@ -822,8 +822,8 @@ pub static mut orig_set_time_limit_func: zif_handler = None;
 pub static mut orig_pcntl_exec_func: zif_handler = None;
 pub static mut orig_pcntl_fork_func: zif_handler = None;
 pub static mut orig_exit_func: zif_handler = None;
-pub static mut xdebug_old_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
-pub static mut xdebug_new_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
+pub static mut xdebug_old_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
+pub static mut xdebug_new_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 pub static mut old_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
 static mut xdebug_old_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> = None;
 static mut xdebug_old_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()> = None;
@@ -2613,7 +2613,7 @@ pub unsafe fn xdebug_base_post_deactivate() {
 pub unsafe fn xdebug_base_rshutdown() {
     xdebug_globals.globals.base.in_execution = false;
 }
-unsafe extern "C" fn xdebug_error_cb(
+unsafe fn xdebug_error_cb(
     mut orig_type: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     error_lineno: ::core::ffi::c_uint,
@@ -2663,7 +2663,7 @@ pub unsafe fn xdebug_base_use_original_error_cb() {
 pub unsafe fn xdebug_base_use_xdebug_error_cb() {
     zend_error_cb = xdebug_new_error_cb;
 }
-unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
+unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
     let mut code: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut message: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut file: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2796,7 +2796,7 @@ unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object
 }
 pub unsafe fn xdebug_base_use_xdebug_throw_exception_hook() {
     zend_throw_exception_hook = Some(
-        xdebug_throw_exception_hook,
+        php_zend_helpers::transmute_const(xdebug_throw_exception_hook as *const ()),
     );
 }
 pub unsafe fn zif_xdebug_set_time_limit(

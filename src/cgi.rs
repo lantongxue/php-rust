@@ -718,7 +718,7 @@ unsafe extern "C" fn cgi_import_environment_variables(
 /// cgi_php_load_env_var (cgi_main.c:655-664): register one
 /// FastCGI param into $_ENV/$_SERVER through the input filter
 /// (PARSE_ENV=4 when the target is $_ENV, else PARSE_SERVER=5; main/php_variables.h).
-unsafe extern "C" fn cgi_php_load_env_var(
+unsafe fn cgi_php_load_env_var(
     var: *const c_char,
     var_len: u32,
     val: *mut c_char,
@@ -1524,14 +1524,14 @@ pub unsafe fn zif_apache_request_headers_cgi(
         crate::main_fastcgi::fcgi_loadenv(
             request,
             Some(std::mem::transmute::<
-                unsafe extern "C" fn(
+                unsafe fn(
                     *const c_char,
                     u32,
                     *mut c_char,
                     u32,
                     *mut c_void,
                 ),
-                unsafe extern "C" fn(
+                unsafe fn(
                     *const c_char,
                     u32,
                     *mut c_char,

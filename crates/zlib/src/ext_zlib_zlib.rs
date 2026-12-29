@@ -4264,7 +4264,7 @@ unsafe extern "C" fn php_zlib_alloc(
 unsafe extern "C" fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
     _efree(address);
 }
-unsafe extern "C" fn php_zlib_output_conflict_check(
+unsafe fn php_zlib_output_conflict_check(
     mut handler_name: *const ::core::ffi::c_char,
     mut handler_name_len: size_t,
 ) -> zend_result {

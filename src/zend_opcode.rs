@@ -594,7 +594,7 @@ use php_zend_helpers::i_zval_ptr_dtor;
 
 use php_zend_helpers::gc_check_possible_root;
 
-unsafe extern "C" fn zend_extension_op_array_ctor_handler(
+unsafe fn zend_extension_op_array_ctor_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
 ) {
@@ -604,7 +604,7 @@ unsafe extern "C" fn zend_extension_op_array_ctor_handler(
             .expect("non-null function pointer")(op_array);
     }
 }
-unsafe extern "C" fn zend_extension_op_array_dtor_handler(
+unsafe fn zend_extension_op_array_dtor_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
 ) {
@@ -903,7 +903,7 @@ pub unsafe extern "C" fn init_op_array(
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut zend_extension, *mut zend_op_array, ()>,
+                php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_op_array, ()>,
                 llist_apply_with_arg_func_t,
             >(Some(
                 zend_extension_op_array_ctor_handler
@@ -1821,7 +1821,7 @@ pub unsafe extern "C" fn destroy_op_array(mut op_array: *mut zend_op_array) {
             zend_llist_apply_with_argument(
                 &raw mut zend_extensions,
                 ::core::mem::transmute::<
-                    php_zend_layout::OptExternFn2<*mut zend_extension, *mut zend_op_array, ()>,
+                    php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_op_array, ()>,
                     llist_apply_with_arg_func_t,
                 >(Some(
                     zend_extension_op_array_dtor_handler
@@ -1891,7 +1891,7 @@ unsafe fn zend_update_extended_stmts(mut op_array: *mut zend_op_array) {
         opline = opline.wrapping_offset(1);
     }
 }
-unsafe extern "C" fn zend_extension_op_array_handler(
+unsafe fn zend_extension_op_array_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
 ) {
@@ -2173,7 +2173,7 @@ fn keeps_op1_alive(opline: &mut zend_op) -> bool {
     }
     return false;
 }
-unsafe extern "C" fn cmp_live_range(
+unsafe fn cmp_live_range(
     mut a: *const zend_live_range,
     mut b: *const zend_live_range,
 ) -> ::core::ffi::c_int {
@@ -2530,7 +2530,7 @@ unsafe fn zend_calc_live_ranges(
                         as size_t,
                     ::core::mem::size_of::<zend_live_range>() as size_t,
                     ::core::mem::transmute::<
-                        php_zend_layout::OptExternFn2<*const zend_live_range, *const zend_live_range, ::core::ffi::c_int>,
+                        php_zend_layout::OptRustFn2<*const zend_live_range, *const zend_live_range, ::core::ffi::c_int>,
                         compare_func_t,
                     >(Some(
                         cmp_live_range
@@ -2577,7 +2577,7 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
             zend_llist_apply_with_argument(
                 &raw mut zend_extensions,
                 ::core::mem::transmute::<
-                    php_zend_layout::OptExternFn2<*mut zend_extension, *mut zend_op_array, ()>,
+                    php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_op_array, ()>,
                     llist_apply_with_arg_func_t,
                 >(Some(
                     zend_extension_op_array_handler

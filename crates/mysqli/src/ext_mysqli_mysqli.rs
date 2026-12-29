@@ -1510,11 +1510,11 @@ pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attr
 pub const CURSOR_TYPE_READ_ONLY: myslqnd_cursor_type = 1;
 pub const CURSOR_TYPE_NO_CURSOR: myslqnd_cursor_type = 0;
 pub type mysqli_write_t =
-    php_zend_layout::OptExternFn2<*mut mysqli_object, *mut zval, zend_result>;
+    php_zend_layout::OptRustFn2<*mut mysqli_object, *mut zval, zend_result>;
 pub type mysqli_property_entry = _mysqli_property_entry;
 pub type _mysqli_property_entry = php_zend_layout::MysqliPropertyEntry<zval, mysqli_object, zend_result>;
 pub type mysqli_read_t =
-    php_zend_layout::OptExternFn3<*mut mysqli_object, *mut zval, bool, zend_result>;
+    php_zend_layout::OptRustFn3<*mut mysqli_object, *mut zval, bool, zend_result>;
 pub type mysqli_prop_handler = _mysqli_prop_handler;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2079,7 +2079,7 @@ unsafe fn mysqli_warning_free_storage(mut object: *mut zend_object) {
     }
     mysqli_objects_free_storage(object);
 }
-unsafe extern "C" fn mysqli_read_na(
+unsafe fn mysqli_read_na(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,

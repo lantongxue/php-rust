@@ -3649,7 +3649,7 @@ unsafe extern "C" fn add_module_info(
     );
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn add_zendext_info(mut ext: *mut zend_extension) {
+unsafe fn add_zendext_info(mut ext: *mut zend_extension) {
     phpdbg_print(
         P_WRITE as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3944,7 +3944,7 @@ pub unsafe fn phpdbg_do_dl(
         zend_llist_apply(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut zend_extension, ()>,
+                php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
                 llist_apply_func_t,
             >(Some(add_zendext_info)),
         );

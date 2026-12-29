@@ -2993,7 +2993,7 @@ static firebird_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zen
         scanner: None,
     }
 });
-unsafe extern "C" fn pdo_firebird_handle_factory(
+unsafe fn pdo_firebird_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
 ) -> ::core::ffi::c_int {

@@ -1409,7 +1409,7 @@ static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_h
         scanner: None,
     }
 });
-unsafe extern "C" fn pdo_dblib_handle_factory(
+unsafe fn pdo_dblib_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
 ) -> ::core::ffi::c_int {

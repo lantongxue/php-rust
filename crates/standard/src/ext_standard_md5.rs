@@ -775,12 +775,12 @@ pub unsafe fn zif_md5_file(
 }
 // Keep the Zend ABI at the boundary; the algorithm only accepts slices.
 #[no_mangle]
-pub unsafe extern "C" fn PHP_MD5InitArgs(ctx: *mut PHP_MD5_CTX, _args: *mut HashTable) {
+pub unsafe fn PHP_MD5InitArgs(ctx: *mut PHP_MD5_CTX, _args: *mut HashTable) {
     // Context memory may not be initialized yet.
     { ctx.write(PHP_MD5_CTX::new()) };
 }
 #[no_mangle]
-pub unsafe extern "C" fn PHP_MD5Update(
+pub unsafe fn PHP_MD5Update(
     ctx: *mut PHP_MD5_CTX,
     data: *const ::core::ffi::c_void,
     size: size_t,
@@ -791,7 +791,7 @@ pub unsafe extern "C" fn PHP_MD5Update(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX) {
+pub unsafe fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX) {
     let digest = { (*ctx).finalize_and_clear() };
     // A C caller can give us uninitialized output storage.
     { result.cast::<[u8; 16]>().write(digest) };

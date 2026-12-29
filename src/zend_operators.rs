@@ -5860,7 +5860,7 @@ pub unsafe extern "C" fn zend_compare(
         }
     };
 }
-unsafe extern "C" fn hash_zval_identical_function(
+unsafe fn hash_zval_identical_function(
     mut z1: *mut zval,
     mut z2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -5900,7 +5900,7 @@ pub unsafe extern "C" fn zend_is_identical(
                     (*op1).value.arr as *mut HashTable,
                     (*op2).value.arr as *mut HashTable,
                     ::core::mem::transmute::<
-                        php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
+                        php_zend_layout::OptRustFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
                         compare_func_t,
                     >(
                         Some(
@@ -7361,7 +7361,7 @@ pub unsafe extern "C" fn zendi_smart_strcmp(
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn hash_zval_compare_function(
+unsafe fn hash_zval_compare_function(
     mut z1: *mut zval,
     mut z2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -7381,7 +7381,7 @@ pub unsafe extern "C" fn zend_compare_symbol_tables(
         ht1,
         ht2,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn2<*mut zval, *mut zval, ::core::ffi::c_int>,
             compare_func_t,
         >(
             Some(

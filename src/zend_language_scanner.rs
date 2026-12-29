@@ -931,7 +931,7 @@ unsafe extern "C" fn encoding_filter_script_to_intermediate(
         language_scanner_globals.script_encoding,
     );
 }
-unsafe extern "C" fn encoding_filter_intermediate_to_script(
+unsafe fn encoding_filter_intermediate_to_script(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
@@ -946,7 +946,7 @@ unsafe extern "C" fn encoding_filter_intermediate_to_script(
         zend_multibyte_encoding_utf8,
     );
 }
-unsafe extern "C" fn encoding_filter_intermediate_to_internal(
+unsafe fn encoding_filter_intermediate_to_internal(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,

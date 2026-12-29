@@ -1142,12 +1142,12 @@ pub static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_
 pub static mut zend_execute_internal: php_zend_layout::OptExternFn2<*mut zend_execute_data, *mut zval, ()> = None;
 #[no_mangle]
 pub static mut zend_autoload: php_zend_layout::OptExternFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry> = None;
-unsafe extern "C" fn zend_extension_activator(mut extension: *mut zend_extension) {
+unsafe fn zend_extension_activator(mut extension: *mut zend_extension) {
     if (*extension).activate.is_some() {
         (*extension).activate.expect("non-null function pointer")();
     }
 }
-unsafe extern "C" fn zend_extension_deactivator(mut extension: *mut zend_extension) {
+unsafe fn zend_extension_deactivator(mut extension: *mut zend_extension) {
     if (*extension).deactivate.is_some() {
         (*extension).deactivate.expect("non-null function pointer")();
     }
@@ -1196,7 +1196,7 @@ pub unsafe extern "C" fn init_executor() {
     zend_llist_apply(
         &raw mut zend_extensions,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_extension, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
             llist_apply_func_t,
         >(Some(
             zend_extension_activator,
@@ -1864,7 +1864,7 @@ pub unsafe extern "C" fn shutdown_executor() {
         zend_llist_apply(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut zend_extension, ()>,
+                php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
                 llist_apply_func_t,
             >(Some(
                 zend_extension_deactivator,

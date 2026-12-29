@@ -3583,7 +3583,7 @@ unsafe fn php_url_scanner_session_handler_impl(
         }
     };
 }
-unsafe extern "C" fn php_url_scanner_session_handler(
+unsafe fn php_url_scanner_session_handler(
     mut output: *mut ::core::ffi::c_char,
     mut output_len: size_t,
     mut handled_output: *mut *mut ::core::ffi::c_char,
@@ -3599,7 +3599,7 @@ unsafe extern "C" fn php_url_scanner_session_handler(
         php_zend_type_core::value_is_nonzero(true_0),
     );
 }
-unsafe extern "C" fn php_url_scanner_output_handler(
+unsafe fn php_url_scanner_output_handler(
     mut output: *mut ::core::ffi::c_char,
     mut output_len: size_t,
     mut handled_output: *mut *mut ::core::ffi::c_char,

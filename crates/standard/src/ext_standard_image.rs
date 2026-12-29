@@ -2217,7 +2217,7 @@ unsafe fn php_handle_webp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     (*result).bits = 8 as ::core::ffi::c_uint;
     return result;
 }
-unsafe extern "C" fn php_avif_stream_read(
+unsafe fn php_avif_stream_read(
     mut stream: *mut ::core::ffi::c_void,
     mut num_bytes: size_t,
 ) -> *const uint8_t {
@@ -2237,7 +2237,7 @@ unsafe extern "C" fn php_avif_stream_read(
     }
     return &raw mut (*avif_stream).buffer as *mut uint8_t;
 }
-unsafe extern "C" fn php_avif_stream_skip(
+unsafe fn php_avif_stream_skip(
     mut stream: *mut ::core::ffi::c_void,
     mut num_bytes: size_t,
 ) {
