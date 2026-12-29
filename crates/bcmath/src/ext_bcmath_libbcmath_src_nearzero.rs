@@ -4,7 +4,7 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-pub unsafe extern "C" fn bc_is_near_zero(mut num: bc_num, mut scale: size_t) -> bool {
+pub unsafe fn bc_is_near_zero(mut num: bc_num, mut scale: size_t) -> bool {
     if scale > (*num).n_scale {
         scale = (*num).n_scale;
     }

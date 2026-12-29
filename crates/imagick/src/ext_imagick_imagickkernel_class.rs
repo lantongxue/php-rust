@@ -587,7 +587,7 @@ unsafe fn createKernelZval(
     );
     (*intern_return).kernel_info = kernel_info;
 }
-pub unsafe extern "C" fn zim_ImagickKernel___construct(
+pub unsafe fn zim_ImagickKernel___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

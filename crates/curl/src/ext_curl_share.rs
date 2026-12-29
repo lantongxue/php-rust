@@ -1280,7 +1280,7 @@ static mut curl_share_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn curl_share_register_handlers() {
+pub unsafe fn curl_share_register_handlers() {
     (*curl_share_ce).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
            ,
@@ -1343,7 +1343,7 @@ unsafe extern "C" fn curl_share_persistent_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-pub unsafe extern "C" fn curl_share_persistent_register_handlers() {
+pub unsafe fn curl_share_persistent_register_handlers() {
     (*curl_share_persistent_ce).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
            ,

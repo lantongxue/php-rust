@@ -1210,7 +1210,7 @@ pub unsafe extern "C" fn php_imagick_progress_monitor(
     fclose(fp);
     return MagickTrue;
 }
-pub unsafe extern "C" fn php_imagick_cleanup_progress_callback(
+pub unsafe fn php_imagick_cleanup_progress_callback(
     mut progress_callback: *mut php_imagick_callback,
 ) {
     if php_zend_type_core::ptr_is_present(progress_callback.is_null()) {
@@ -1345,7 +1345,7 @@ pub unsafe extern "C" fn php_imagick_validate_map(
         ::core::ffi::CStr::from_ptr(map).to_bytes(),
     );
 }
-pub unsafe extern "C" fn php_imagick_zval_to_double_array(
+pub unsafe fn php_imagick_zval_to_double_array(
     mut param_array: *mut zval,
     mut num_elements: *mut zend_long,
 ) -> *mut ::core::ffi::c_double {
@@ -1390,7 +1390,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_double_array(
     }
     return double_array;
 }
-pub unsafe extern "C" fn php_imagick_zval_to_long_array(
+pub unsafe fn php_imagick_zval_to_long_array(
     mut param_array: *mut zval,
     mut num_elements: *mut zend_long,
 ) -> *mut zend_long {
@@ -1433,7 +1433,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_long_array(
     }
     return long_array;
 }
-pub unsafe extern "C" fn php_imagick_zval_to_char_array(
+pub unsafe fn php_imagick_zval_to_char_array(
     mut param_array: *mut zval,
     mut num_elements: *mut zend_long,
 ) -> *mut ::core::ffi::c_uchar {
@@ -1479,7 +1479,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_char_array(
     }
     return char_array;
 }
-pub unsafe extern "C" fn php_imagick_check_font(
+pub unsafe fn php_imagick_check_font(
     mut font: *mut ::core::ffi::c_char,
     mut font_len: ::core::ffi::c_int,
 ) -> zend_bool {
@@ -1510,7 +1510,7 @@ pub unsafe extern "C" fn php_imagick_check_font(
     }
     return retval;
 }
-pub unsafe extern "C" fn php_imagick_file_access_check(
+pub unsafe fn php_imagick_file_access_check(
     mut filename: *const ::core::ffi::c_char,
 ) -> php_imagick_rw_result_t {
     if strlen(filename) >= MAXPATHLEN as size_t {
@@ -1593,7 +1593,7 @@ unsafe fn s_rw_fail_to_exception(
         }
     };
 }
-pub unsafe extern "C" fn php_imagick_rw_fail_to_exception(
+pub unsafe fn php_imagick_rw_fail_to_exception(
     mut magick_wand: *mut MagickWand,
     mut rc: php_imagick_rw_result_t,
     mut filename: *const ::core::ffi::c_char,
@@ -1609,7 +1609,7 @@ pub unsafe extern "C" fn php_imagick_rw_fail_to_exception(
     }
     s_rw_fail_to_exception(rc, filename);
 }
-pub unsafe extern "C" fn php_imagick_imagickdraw_rw_fail_to_exception(
+pub unsafe fn php_imagick_imagickdraw_rw_fail_to_exception(
     mut drawing_wand: *mut DrawingWand,
     mut rc: php_imagick_rw_result_t,
     mut filename: *const ::core::ffi::c_char,
@@ -1907,7 +1907,7 @@ unsafe fn s_convert_exception(
     );
     MagickRelinquishMemory(description as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn php_imagick_convert_imagick_exception(
+pub unsafe fn php_imagick_convert_imagick_exception(
     mut magick_wand: *mut MagickWand,
     mut default_message: *const ::core::ffi::c_char,
 ) {
@@ -1924,7 +1924,7 @@ pub unsafe extern "C" fn php_imagick_convert_imagick_exception(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn php_imagick_convert_imagickdraw_exception(
+pub unsafe fn php_imagick_convert_imagickdraw_exception(
     mut drawing_wand: *mut DrawingWand,
     mut default_message: *const ::core::ffi::c_char,
 ) {
@@ -1941,7 +1941,7 @@ pub unsafe extern "C" fn php_imagick_convert_imagickdraw_exception(
         2 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn php_imagick_convert_imagickpixeliterator_exception(
+pub unsafe fn php_imagick_convert_imagickpixeliterator_exception(
     mut pixel_iterator: *mut PixelIterator,
     mut default_message: *const ::core::ffi::c_char,
 ) {
@@ -1958,7 +1958,7 @@ pub unsafe extern "C" fn php_imagick_convert_imagickpixeliterator_exception(
         3 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn php_imagick_convert_imagickpixel_exception(
+pub unsafe fn php_imagick_convert_imagickpixel_exception(
     mut pixel_wand: *mut PixelWand,
     mut default_message: *const ::core::ffi::c_char,
 ) {
@@ -1975,7 +1975,7 @@ pub unsafe extern "C" fn php_imagick_convert_imagickpixel_exception(
         4 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn php_imagick_zval_to_pixelwand(
+pub unsafe fn php_imagick_zval_to_pixelwand(
     mut param: *mut zval,
     mut caller: php_imagick_class_type_t,
     mut allocated: *mut zend_bool,
@@ -2047,7 +2047,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_pixelwand(
     }
     return pixel_wand;
 }
-pub unsafe extern "C" fn php_imagick_zval_to_opacity(
+pub unsafe fn php_imagick_zval_to_opacity(
     mut param: *mut zval,
     mut caller: php_imagick_class_type_t,
     mut allocated: *mut zend_bool,
@@ -2105,7 +2105,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_opacity(
     }
     return pixel_wand;
 }
-pub unsafe extern "C" fn php_imagick_set_locale() -> *mut ::core::ffi::c_char {
+pub unsafe fn php_imagick_set_locale() -> *mut ::core::ffi::c_char {
     let mut current_locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2123,7 +2123,7 @@ pub unsafe extern "C" fn php_imagick_set_locale() -> *mut ::core::ffi::c_char {
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe extern "C" fn php_imagick_restore_locale(
+pub unsafe fn php_imagick_restore_locale(
     mut old_locale: *const ::core::ffi::c_char,
 ) {
     if php_zend_type_core::ptr_is_absent(old_locale.is_null()) {
@@ -2134,12 +2134,12 @@ pub unsafe extern "C" fn php_imagick_restore_locale(
         setlocale(LC_NUMERIC, old_locale);
     }
 }
-pub unsafe extern "C" fn php_imagick_clone_pixelwand(
+pub unsafe fn php_imagick_clone_pixelwand(
     mut source: *mut PixelWand,
 ) -> *mut PixelWand {
     return ClonePixelWand(source);
 }
-pub unsafe extern "C" fn php_imagick_replace_magickwand(
+pub unsafe fn php_imagick_replace_magickwand(
     mut obj: *mut php_imagick_object,
     mut new_wand: *mut MagickWand,
 ) {
@@ -2150,7 +2150,7 @@ pub unsafe extern "C" fn php_imagick_replace_magickwand(
         (*obj).magick_wand = new_wand;
     };
 }
-pub unsafe extern "C" fn php_imagick_replace_drawingwand(
+pub unsafe fn php_imagick_replace_drawingwand(
     mut obj: *mut php_imagickdraw_object,
     mut new_wand: *mut DrawingWand,
 ) {
@@ -2161,7 +2161,7 @@ pub unsafe extern "C" fn php_imagick_replace_drawingwand(
         (*obj).drawing_wand = new_wand;
     };
 }
-pub unsafe extern "C" fn php_imagick_replace_pixelwand(
+pub unsafe fn php_imagick_replace_pixelwand(
     mut obj: *mut php_imagickpixel_object,
     mut new_wand: *mut PixelWand,
 ) {
@@ -2175,7 +2175,7 @@ pub unsafe extern "C" fn php_imagick_replace_pixelwand(
         (*obj).pixel_wand = new_wand;
     };
 }
-pub unsafe extern "C" fn php_imagick_ensure_not_empty(
+pub unsafe fn php_imagick_ensure_not_empty(
     mut magick_wand: *mut MagickWand,
 ) -> zend_bool {
     if MagickGetNumberImages(magick_wand) == 0 as size_t {
@@ -2188,7 +2188,7 @@ pub unsafe extern "C" fn php_imagick_ensure_not_empty(
     }
     return true;
 }
-pub unsafe extern "C" fn php_imagickpixel_ensure_not_null(
+pub unsafe fn php_imagickpixel_ensure_not_null(
     mut pixel_wand: *mut PixelWand,
 ) -> zend_bool {
     if php_zend_type_core::ptr_is_absent(pixel_wand.is_null()) {
@@ -2201,7 +2201,7 @@ pub unsafe extern "C" fn php_imagickpixel_ensure_not_null(
     }
     return true;
 }
-pub unsafe extern "C" fn php_imagick_initialize_constants() {
+pub unsafe fn php_imagick_initialize_constants() {
     zend_declare_class_constant_long(
         php_imagick_sc_entry,
         b"COLOR_BLACK\0" as *const u8 as *const ::core::ffi::c_char,

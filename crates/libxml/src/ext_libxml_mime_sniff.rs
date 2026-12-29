@@ -416,7 +416,7 @@ unsafe fn solely_contains_http_quoted_string_tokens(
         ::core::slice::from_raw_parts(start as *const ::core::ffi::c_uchar, len),
     );
 }
-pub unsafe extern "C" fn php_libxml_sniff_charset_from_string(
+pub unsafe fn php_libxml_sniff_charset_from_string(
     mut start: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> *mut zend_string {

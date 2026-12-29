@@ -968,7 +968,7 @@ pub unsafe extern "C" fn ps_srlzr_decode_msgpack(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_msgpack_serialize(
+pub unsafe fn php_msgpack_serialize(
     mut buf: *mut smart_str,
     mut val: *mut zval,
 ) {

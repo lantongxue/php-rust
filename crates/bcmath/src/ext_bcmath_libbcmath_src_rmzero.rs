@@ -4,7 +4,7 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-pub unsafe extern "C" fn _bc_rm_leading_zeros(mut num: bc_num) {
+pub unsafe fn _bc_rm_leading_zeros(mut num: bc_num) {
     while *(*num).n_value as ::core::ffi::c_int == 0 as ::core::ffi::c_int
         && (*num).n_len > 1 as size_t
     {
@@ -12,7 +12,7 @@ pub unsafe extern "C" fn _bc_rm_leading_zeros(mut num: bc_num) {
         (*num).n_len = (*num).n_len.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn bc_rm_trailing_zeros(mut num: bc_num) {
+pub unsafe fn bc_rm_trailing_zeros(mut num: bc_num) {
     if php_zend_type_core::value_is_zero((*num).n_scale) {
         return;
     }

@@ -29,7 +29,7 @@ pub const EXPO_IS_NEGATIVE: raise_mod_status = 3;
 pub const EXPO_HAS_FRACTIONAL: raise_mod_status = 2;
 pub const BASE_HAS_FRACTIONAL: raise_mod_status = 1;
 pub const OK: raise_mod_status = 0;
-pub unsafe extern "C" fn bc_raisemod(
+pub unsafe fn bc_raisemod(
     mut base: bc_num,
     mut expo: bc_num,
     mut mod_0: bc_num,

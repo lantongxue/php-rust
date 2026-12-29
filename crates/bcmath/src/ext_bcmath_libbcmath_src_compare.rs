@@ -20,7 +20,7 @@ pub const BCMATH_LEFT_GREATER: bcmath_compare_result = 1;
 pub const BCMATH_EQUAL: bcmath_compare_result = 0;
 pub type BC_VECTOR = uint64_t;
 #[inline]
-extern "C" fn bc_compare_get_result_val(
+fn bc_compare_get_result_val(
     mut left_abs_greater: bool,
     mut use_sign: bool,
     mut left_sign: sign,
@@ -43,7 +43,7 @@ extern "C" fn bc_compare_get_result_val(
         return BCMATH_LEFT_GREATER
     };
 }
-pub unsafe extern "C" fn _bc_do_compare(
+pub unsafe fn _bc_do_compare(
     mut n1: bc_num,
     mut n2: bc_num,
     mut scale: size_t,
@@ -163,7 +163,7 @@ pub unsafe extern "C" fn _bc_do_compare(
     }
     return BCMATH_EQUAL;
 }
-pub unsafe extern "C" fn bc_compare(
+pub unsafe fn bc_compare(
     mut n1: bc_num,
     mut n2: bc_num,
     mut scale: size_t,

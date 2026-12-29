@@ -314,7 +314,7 @@ unsafe fn php_json_scanner_copy_string(
         (*s).pstr = (*s).pstr.offset(len as isize);
     }
 }
-extern "C" fn php_json_hex_to_int(mut code: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
+fn php_json_hex_to_int(mut code: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
     return crate::json_core::hex_to_int(code);
 }
 unsafe fn php_json_ucs2_to_int_ex(
@@ -334,7 +334,7 @@ unsafe fn php_json_ucs2_to_int(
 ) -> ::core::ffi::c_int {
     return php_json_ucs2_to_int_ex(s, size, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn php_json_scanner_init(
+pub unsafe fn php_json_scanner_init(
     mut s: *mut php_json_scanner,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -345,7 +345,7 @@ pub unsafe extern "C" fn php_json_scanner_init(
     (*s).options = options;
     (*s).state = yycJS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int {
+pub unsafe fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int {
     let mut yych: php_json_ctype = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
     static yybm_JS: [::core::ffi::c_uchar; 256] = [

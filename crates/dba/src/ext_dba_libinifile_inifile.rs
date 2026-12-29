@@ -348,7 +348,7 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
 pub const PHP_STREAM_OPTION_TRUNCATE_API: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const PHP_STREAM_TRUNCATE_SUPPORTED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_STREAM_OPTION_RETURN_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub extern "C" fn inifile_version() -> *const ::core::ffi::c_char {
+pub fn inifile_version() -> *const ::core::ffi::c_char {
     return b"1.0, $Id: 4dc687ea6681ffc42006a5fa64ac97f828c52ce1 $\0" as *const u8
         as *const ::core::ffi::c_char;
 }
@@ -377,12 +377,12 @@ pub unsafe extern "C" fn inifile_val_free(mut val: *mut val_type) {
         ::core::mem::size_of::<val_type>() as size_t,
     );
 }
-pub unsafe extern "C" fn inifile_line_free(mut ln: *mut line_type) {
+pub unsafe fn inifile_line_free(mut ln: *mut line_type) {
     inifile_key_free(&raw mut (*ln).key);
     inifile_val_free(&raw mut (*ln).val);
     (*ln).pos = 0 as size_t;
 }
-pub unsafe extern "C" fn inifile_alloc(
+pub unsafe fn inifile_alloc(
     mut fp: *mut php_stream,
     mut readonly: ::core::ffi::c_int,
     mut persistent: ::core::ffi::c_int,
@@ -1125,7 +1125,7 @@ unsafe fn inifile_delete_replace_append(
     _php_stream_seek((*dba).fp, 0 as zend_off_t, 0 as ::core::ffi::c_int);
     return ret;
 }
-pub unsafe extern "C" fn inifile_delete(
+pub unsafe fn inifile_delete(
     mut dba: *mut inifile,
     mut key: *const key_type,
 ) -> ::core::ffi::c_int {
@@ -1165,7 +1165,7 @@ pub unsafe extern "C" fn inifile_replace(
         ::core::ptr::null_mut::<bool>(),
     );
 }
-pub unsafe extern "C" fn inifile_replace_ex(
+pub unsafe fn inifile_replace_ex(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut value: *const val_type,

@@ -3893,7 +3893,7 @@ pub unsafe extern "C" fn init_curl_handle_into_zval(
     init_curl_handle(ch);
     return ch;
 }
-pub unsafe extern "C" fn init_curl_handle(mut ch: *mut php_curl) {
+pub unsafe fn init_curl_handle(mut ch: *mut php_curl) {
     (*ch).to_free = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<_php_curl_free>() as size_t,
@@ -4389,7 +4389,7 @@ pub unsafe extern "C" fn _php_setup_easy_copy_handlers(
     (*ch).clone = (*source).clone;
     *(*source).clone = (*(*source).clone).wrapping_add(1);
 }
-pub unsafe extern "C" fn php_curl_get_long(mut zv: *mut zval) -> zend_long {
+pub unsafe fn php_curl_get_long(mut zv: *mut zval) -> zend_long {
     if (zval_get_type(zv) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
     {
         return (*zv).value.lval

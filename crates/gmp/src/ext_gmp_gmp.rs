@@ -935,7 +935,7 @@ static mut gmp_object_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn php_gmp_class_entry() -> *mut zend_class_entry {
+pub unsafe fn php_gmp_class_entry() -> *mut zend_class_entry {
     return gmp_ce;
 }
 pub const GMP_MAX_BASE: ::core::ffi::c_int = 62 as ::core::ffi::c_int;
@@ -6758,7 +6758,7 @@ pub unsafe extern "C" fn zif_gmp_random_range(
     );
     __gmpz_add(gmpnum_result, gmpnum_result as mpz_srcptr, gmpnum_min as mpz_srcptr);
 }
-extern "C" fn gmp_is_bit_index_valid(mut index: zend_long) -> bool {
+fn gmp_is_bit_index_valid(mut index: zend_long) -> bool {
     return crate::gmp_core::bit_index_valid(index, GMP_NUMB_BITS as zend_long);
 }
 pub unsafe extern "C" fn zif_gmp_setbit(

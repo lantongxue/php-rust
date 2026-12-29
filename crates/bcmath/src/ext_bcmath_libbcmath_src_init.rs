@@ -168,7 +168,7 @@ unsafe fn _bc_new_num_nonzeroed_ex_internal(
         .offset(::core::mem::size_of::<bc_struct>() as usize as isize);
     return temp;
 }
-pub unsafe extern "C" fn _bc_new_num_ex(
+pub unsafe fn _bc_new_num_ex(
     mut length: size_t,
     mut scale: size_t,
     mut persistent: bool,
@@ -181,14 +181,14 @@ pub unsafe extern "C" fn _bc_new_num_ex(
     );
     return temp;
 }
-pub unsafe extern "C" fn _bc_new_num_nonzeroed_ex(
+pub unsafe fn _bc_new_num_nonzeroed_ex(
     mut length: size_t,
     mut scale: size_t,
     mut persistent: bool,
 ) -> bc_num {
     return _bc_new_num_nonzeroed_ex_internal(length, scale, persistent);
 }
-pub unsafe extern "C" fn _bc_free_num_ex(mut num: *mut bc_num, mut persistent: bool) {
+pub unsafe fn _bc_free_num_ex(mut num: *mut bc_num, mut persistent: bool) {
     if php_zend_type_core::ptr_is_absent((*num).is_null()) {
         return;
     }
@@ -202,7 +202,7 @@ pub unsafe extern "C" fn _bc_free_num_ex(mut num: *mut bc_num, mut persistent: b
     }
     *num = ::core::ptr::null_mut::<bc_struct>();
 }
-pub unsafe extern "C" fn bc_init_numbers() {
+pub unsafe fn bc_init_numbers() {
     bcmath_globals._zero_ = _bc_new_num_ex(
         1 as size_t,
         0 as size_t,
@@ -223,7 +223,7 @@ pub unsafe extern "C" fn bc_init_numbers() {
     *(*bcmath_globals._two_).n_value.offset(0 as ::core::ffi::c_int as isize) = 2
         as ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn bc_force_free_number(mut num: *mut bc_num) {
+pub unsafe fn bc_force_free_number(mut num: *mut bc_num) {
     if true {
         free(*num as *mut ::core::ffi::c_void);
     } else {
@@ -231,7 +231,7 @@ pub unsafe extern "C" fn bc_force_free_number(mut num: *mut bc_num) {
     };
     *num = ::core::ptr::null_mut::<bc_struct>();
 }
-pub unsafe extern "C" fn bc_init_num(mut num: *mut bc_num) {
+pub unsafe fn bc_init_num(mut num: *mut bc_num) {
     *num = bc_copy_num(bcmath_globals._zero_);
 }
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;

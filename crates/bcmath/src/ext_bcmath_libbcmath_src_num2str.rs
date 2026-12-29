@@ -68,7 +68,7 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-pub unsafe extern "C" fn bc_num2str_ex(
+pub unsafe fn bc_num2str_ex(
     mut num: bc_num,
     mut scale: size_t,
 ) -> *mut zend_string {

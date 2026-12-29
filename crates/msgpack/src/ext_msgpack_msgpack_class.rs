@@ -2718,7 +2718,7 @@ unsafe extern "C" fn zim_msgpack_unpacker_reset(
     (*unpacker).error = 0 as ::core::ffi::c_int;
     msgpack_unserialize_init(&raw mut (*unpacker).mp);
 }
-pub unsafe extern "C" fn msgpack_init_class() {
+pub unsafe fn msgpack_init_class() {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),

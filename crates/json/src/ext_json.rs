@@ -613,7 +613,7 @@ unsafe extern "C" fn zm_info_json(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn php_json_encode_string(
+pub unsafe fn php_json_encode_string(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut options: ::core::ffi::c_int,
@@ -636,7 +636,7 @@ pub unsafe extern "C" fn php_json_encode_string(
     }
     return smart_str_extract(&raw mut buf);
 }
-pub unsafe extern "C" fn php_json_encode_ex(
+pub unsafe fn php_json_encode_ex(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut options: ::core::ffi::c_int,
@@ -654,7 +654,7 @@ pub unsafe extern "C" fn php_json_encode_ex(
     json_globals.error_code = encoder.error_code;
     return return_code;
 }
-pub unsafe extern "C" fn php_json_encode(
+pub unsafe fn php_json_encode(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut options: ::core::ffi::c_int,
@@ -666,13 +666,13 @@ pub unsafe extern "C" fn php_json_encode(
         json_globals.encode_max_depth as zend_long,
     );
 }
-extern "C" fn php_json_get_error_msg(
+fn php_json_get_error_msg(
     mut error_code: php_json_error_code,
 ) -> *const ::core::ffi::c_char {
     return crate::json_core::error_msg(error_code as ::core::ffi::c_uint).as_ptr()
         as *const ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn php_json_decode_ex(
+pub unsafe fn php_json_decode_ex(
     mut return_value: *mut zval,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -738,7 +738,7 @@ pub unsafe extern "C" fn php_json_decode_ex(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn php_json_validate_ex(
+pub unsafe fn php_json_validate_ex(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut options: zend_long,

@@ -11,12 +11,12 @@
 
 #![allow(non_camel_case_types, dead_code, non_snake_case)]
 
-pub unsafe extern "C" fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
+pub unsafe fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
     return (obj as *mut ::core::ffi::c_char)
         .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
 }
 
-pub unsafe extern "C" fn php_dom_follow_spec_doc_ref(
+pub unsafe fn php_dom_follow_spec_doc_ref(
     mut document: *const php_libxml_ref_obj,
 ) -> bool {
     return php_zend_type_core::ptr_is_present(document.is_null())
@@ -24,11 +24,11 @@ pub unsafe extern "C" fn php_dom_follow_spec_doc_ref(
             == PHP_LIBXML_CLASS_MODERN as ::core::ffi::c_int;
 }
 
-pub unsafe extern "C" fn php_dom_follow_spec_intern(mut intern: *const dom_object) -> bool {
+pub unsafe fn php_dom_follow_spec_intern(mut intern: *const dom_object) -> bool {
     return php_dom_follow_spec_doc_ref((*intern).document);
 }
 
-pub extern "C" fn dom_minimum_modification_nr_since_parsing(
+pub fn dom_minimum_modification_nr_since_parsing(
     doc_ptr: &mut php_libxml_ref_obj,
 ) -> size_t {
     return (if (*doc_ptr).class_type() as ::core::ffi::c_int
@@ -40,7 +40,7 @@ pub extern "C" fn dom_minimum_modification_nr_since_parsing(
     }) as size_t;
 }
 
-pub unsafe extern "C" fn php_dom_follow_spec_node(mut node: *const xmlNode) -> bool {
+pub unsafe fn php_dom_follow_spec_node(mut node: *const xmlNode) -> bool {
     let mut _private: *mut php_libxml_node_ptr = (*node)._private
         as *mut php_libxml_node_ptr;
     if php_zend_type_core::ptr_is_present(_private.is_null()) {
@@ -53,13 +53,13 @@ pub unsafe extern "C" fn php_dom_follow_spec_node(mut node: *const xmlNode) -> b
     return false_0 != 0;
 }
 
-pub extern "C" fn php_libxml_invalidate_cache_tag(
+pub fn php_libxml_invalidate_cache_tag(
     cache_tag: &mut php_libxml_cache_tag,
 ) {
     (*cache_tag).modification_nr = (*cache_tag).modification_nr.wrapping_add(1);
 }
 
-pub unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
+pub unsafe fn php_libxml_invalidate_node_list_cache(
     mut doc_ptr: *mut php_libxml_ref_obj,
 ) {
     if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
@@ -67,7 +67,7 @@ pub unsafe extern "C" fn php_libxml_invalidate_node_list_cache(
     }
 }
 
-pub unsafe extern "C" fn php_libxml_invalidate_node_list_cache_from_doc(
+pub unsafe fn php_libxml_invalidate_node_list_cache_from_doc(
     mut docp: xmlDocPtr,
 ) {
     if php_zend_type_core::ptr_is_present(docp.is_null()) && php_zend_type_core::ptr_is_present((*docp)._private.is_null()) {
@@ -81,7 +81,7 @@ pub unsafe extern "C" fn php_libxml_invalidate_node_list_cache_from_doc(
     }
 }
 
-pub unsafe extern "C" fn php_libxml_sanitize_parse_ctxt_options(mut ctxt: xmlParserCtxtPtr) {
+pub unsafe fn php_libxml_sanitize_parse_ctxt_options(mut ctxt: xmlParserCtxtPtr) {
     (*ctxt).loadsubset = 0 as ::core::ffi::c_int;
     (*ctxt).validate = 0 as ::core::ffi::c_int;
     (*ctxt).pedantic = 0 as ::core::ffi::c_int;
@@ -91,7 +91,7 @@ pub unsafe extern "C" fn php_libxml_sanitize_parse_ctxt_options(mut ctxt: xmlPar
     (*ctxt).options = 0 as ::core::ffi::c_int;
 }
 
-pub unsafe extern "C" fn php_dom_next_in_tree_order(
+pub unsafe fn php_dom_next_in_tree_order(
     mut nodep: *const xmlNode,
     mut basep: *const xmlNode,
 ) -> xmlNodePtr {
@@ -139,7 +139,7 @@ pub unsafe extern "C" fn php_dom_get_private_data(
     return (*(*intern).document).private_data as *mut php_dom_private_data;
 }
 
-pub unsafe extern "C" fn php_libxml_node_fetch_object(
+pub unsafe fn php_libxml_node_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_libxml_node_object {
     return (obj as *mut ::core::ffi::c_char)

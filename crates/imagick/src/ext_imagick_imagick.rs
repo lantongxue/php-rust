@@ -1207,13 +1207,13 @@ static mut imagickkernel_object_handlers: zend_object_handlers = _zend_object_ha
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn php_imagick_get_class_entry() -> *mut zend_class_entry {
+pub unsafe fn php_imagick_get_class_entry() -> *mut zend_class_entry {
     return php_imagick_sc_entry;
 }
-pub unsafe extern "C" fn php_imagickdraw_get_class_entry() -> *mut zend_class_entry {
+pub unsafe fn php_imagickdraw_get_class_entry() -> *mut zend_class_entry {
     return php_imagickdraw_sc_entry;
 }
-pub unsafe extern "C" fn php_imagickpixel_get_class_entry() -> *mut zend_class_entry {
+pub unsafe fn php_imagickpixel_get_class_entry() -> *mut zend_class_entry {
     return php_imagickpixel_sc_entry;
 }
 static mut php_imagick_functions: [zend_function_entry; 1] = [
@@ -2412,7 +2412,7 @@ pub static mut imagick_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub extern "C" fn get_module_imagick() -> *mut zend_module_entry {
+pub fn get_module_imagick() -> *mut zend_module_entry {
     return &raw mut imagick_module_entry;
 }
 pub const MagickLibVersion: ::core::ffi::c_int = 0x69c as ::core::ffi::c_int;

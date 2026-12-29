@@ -350,7 +350,7 @@ pub unsafe extern "C" fn cdb_make_start(
     }
     return _php_stream_tell((*c).fp) as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn cdb_make_addend(
+pub unsafe fn cdb_make_addend(
     mut c: *mut cdb_make,
     mut keylen: ::core::ffi::c_uint,
     mut datalen: ::core::ffi::c_uint,
@@ -452,7 +452,7 @@ pub unsafe extern "C" fn cdb_make_addend(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn cdb_make_addbegin(
+pub unsafe fn cdb_make_addbegin(
     mut c: *mut cdb_make,
     mut keylen: ::core::ffi::c_uint,
     mut datalen: ::core::ffi::c_uint,
@@ -670,7 +670,7 @@ pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c
     }
     return _php_stream_flush((*c).fp, 0 as ::core::ffi::c_int);
 }
-pub extern "C" fn cdb_make_version() -> *const ::core::ffi::c_char {
+pub fn cdb_make_version() -> *const ::core::ffi::c_char {
     return b"0.75, $Id: 570e3625b0cea5c29455cecf40fdfd491c0eb3c6 $\0" as *const u8
         as *const ::core::ffi::c_char;
 }

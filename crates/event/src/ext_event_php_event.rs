@@ -1463,7 +1463,7 @@ pub static mut event_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn php_event_get_exception_base(
+pub unsafe fn php_event_get_exception_base(
     mut root: ::core::ffi::c_int,
 ) -> *mut zend_class_entry {
     if root == 0 {
@@ -1471,7 +1471,7 @@ pub unsafe extern "C" fn php_event_get_exception_base(
     }
     return zend_ce_exception;
 }
-pub unsafe extern "C" fn php_event_get_exception() -> *mut zend_class_entry {
+pub unsafe fn php_event_get_exception() -> *mut zend_class_entry {
     return php_event_exception_ce;
 }
 unsafe extern "C" fn free_prop_handler(mut el: *mut zval) {

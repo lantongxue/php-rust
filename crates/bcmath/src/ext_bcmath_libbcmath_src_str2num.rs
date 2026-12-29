@@ -89,7 +89,7 @@ unsafe fn bc_skip_zero_reverse(
     }
     return scanner;
 }
-pub unsafe extern "C" fn bc_str2num(
+pub unsafe fn bc_str2num(
     mut num: *mut bc_num,
     mut str: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,

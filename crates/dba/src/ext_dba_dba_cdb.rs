@@ -630,7 +630,7 @@ pub extern "C" fn dba_delete_cdb(
 ) -> zend_result {
     return FAILURE;
 }
-pub unsafe extern "C" fn cdb_file_lseek(
+pub unsafe fn cdb_file_lseek(
     mut fp: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,

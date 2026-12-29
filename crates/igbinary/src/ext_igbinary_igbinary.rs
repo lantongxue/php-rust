@@ -1943,7 +1943,7 @@ pub unsafe extern "C" fn igbinary_serialize(
         ::core::ptr::null_mut::<igbinary_memory_manager>(),
     );
 }
-pub unsafe extern "C" fn igbinary_serialize_ex(
+pub unsafe fn igbinary_serialize_ex(
     mut ret: *mut *mut uint8_t,
     mut ret_len: *mut size_t,
     mut z: *mut zval,

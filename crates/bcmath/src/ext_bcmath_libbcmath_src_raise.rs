@@ -213,7 +213,7 @@ unsafe fn bc_standard_raise(
     _efree(buf as *mut ::core::ffi::c_void);
     return power;
 }
-pub unsafe extern "C" fn bc_raise(
+pub unsafe fn bc_raise(
     mut base: bc_num,
     mut exponent: ::core::ffi::c_long,
     mut result: *mut bc_num,
@@ -329,7 +329,7 @@ pub unsafe extern "C" fn bc_raise(
     }
     return BC_RAISE_STATUS_OK;
 }
-pub unsafe extern "C" fn bc_raise_bc_exponent(
+pub unsafe fn bc_raise_bc_exponent(
     mut base: bc_num,
     mut expo: bc_num,
     mut result: *mut bc_num,

@@ -439,7 +439,7 @@ unsafe fn php_libxml_parse_dimension(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn php_libxml_svg_image_handle(
+pub unsafe fn php_libxml_svg_image_handle(
     mut stream: *mut php_stream,
     mut result: *mut *mut php_gfxinfo,
 ) -> zend_result {
@@ -601,10 +601,10 @@ static svg_image_handler: php_zend_helpers::SyncStatic<php_image_handler> = php_
         ),
     }
 });
-pub unsafe extern "C" fn php_libxml_register_image_svg_handler() {
+pub unsafe fn php_libxml_register_image_svg_handler() {
     svg_image_type_id = php_image_register_handler(&raw const svg_image_handler as *const _);
 }
-pub unsafe extern "C" fn php_libxml_unregister_image_svg_handler() -> zend_result {
+pub unsafe fn php_libxml_unregister_image_svg_handler() -> zend_result {
     return php_image_unregister_handler(svg_image_type_id);
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

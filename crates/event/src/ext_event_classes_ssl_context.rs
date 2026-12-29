@@ -463,7 +463,7 @@ unsafe fn set_ciphers(
         );
     }
 }
-pub unsafe extern "C" fn _php_event_ssl_ctx_set_private_key(
+pub unsafe fn _php_event_ssl_ctx_set_private_key(
     mut ctx: *mut SSL_CTX,
     mut private_key: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -495,7 +495,7 @@ pub unsafe extern "C" fn _php_event_ssl_ctx_set_private_key(
     }
     return -(1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn _php_event_ssl_ctx_set_local_cert(
+pub unsafe fn _php_event_ssl_ctx_set_local_cert(
     mut ctx: *mut SSL_CTX,
     mut certfile: *const ::core::ffi::c_char,
     mut private_key: *const ::core::ffi::c_char,

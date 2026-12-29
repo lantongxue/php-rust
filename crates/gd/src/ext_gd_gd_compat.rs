@@ -12,7 +12,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_long;
-pub unsafe extern "C" fn overflow2(
+pub unsafe fn overflow2(
     mut a: ::core::ffi::c_int,
     mut b: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

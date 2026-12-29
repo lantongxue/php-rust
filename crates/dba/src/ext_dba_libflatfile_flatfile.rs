@@ -556,7 +556,7 @@ pub unsafe extern "C" fn flatfile_delete(
     _efree(buf as *mut ::core::ffi::c_void);
     return FAILURE as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn flatfile_findkey(
+pub unsafe fn flatfile_findkey(
     mut dba: *mut flatfile,
     mut key_datum: datum,
 ) -> ::core::ffi::c_int {
@@ -970,7 +970,7 @@ pub unsafe extern "C" fn flatfile_nextkey(mut dba: *mut flatfile) -> datum {
     res.dsize = 0 as size_t;
     return res;
 }
-pub extern "C" fn flatfile_version() -> *const ::core::ffi::c_char {
+pub fn flatfile_version() -> *const ::core::ffi::c_char {
     return b"1.0, $Id: a68fed7e38c4318d938b19f5644d9962fe0beb49 $\0" as *const u8
         as *const ::core::ffi::c_char;
 }

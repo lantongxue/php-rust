@@ -12,7 +12,7 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-pub unsafe extern "C" fn bc_divmod(
+pub unsafe fn bc_divmod(
     mut num1: bc_num,
     mut num2: bc_num,
     mut quot: *mut bc_num,
@@ -53,7 +53,7 @@ pub unsafe extern "C" fn bc_divmod(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn bc_modulo(
+pub unsafe fn bc_modulo(
     mut num1: bc_num,
     mut num2: bc_num,
     mut result: *mut bc_num,

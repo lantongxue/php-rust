@@ -1324,7 +1324,7 @@ unsafe fn _php_check_ignore(mut charset: *const ::core::ffi::c_char) -> bool {
         strlen(charset),
     ));
 }
-pub unsafe extern "C" fn php_iconv_string(
+pub unsafe fn php_iconv_string(
     mut in_p: *const ::core::ffi::c_char,
     mut in_len: size_t,
     mut out: *mut *mut zend_string,

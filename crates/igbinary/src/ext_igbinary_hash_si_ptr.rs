@@ -33,7 +33,7 @@ fn inline_hash_of_address(mut ptr: uintptr_t) -> uint32_t {
     return hash as uint32_t;
 }
 #[inline]
-extern "C" fn nextpow2(mut n: uint32_t) -> uint32_t {
+fn nextpow2(mut n: uint32_t) -> uint32_t {
     let mut m: uint32_t = 1 as uint32_t;
     while m < n {
         m = m << 1 as ::core::ffi::c_int;

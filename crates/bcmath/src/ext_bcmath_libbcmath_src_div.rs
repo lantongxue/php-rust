@@ -392,7 +392,7 @@ unsafe fn bc_divide_by_pow_10(
             .wrapping_sub(qend.offset_from(qptr) as ::core::ffi::c_long as size_t);
     };
 }
-pub unsafe extern "C" fn bc_divide(
+pub unsafe fn bc_divide(
     mut numerator: bc_num,
     mut divisor: bc_num,
     mut quot: *mut bc_num,

@@ -32,7 +32,7 @@ pub const PHP_ROUND_CEILING: zend_long = 5 as zend_long;
 pub const PHP_ROUND_FLOOR: zend_long = 6 as zend_long;
 pub const PHP_ROUND_TOWARD_ZERO: zend_long = 7 as zend_long;
 pub const PHP_ROUND_AWAY_FROM_ZERO: zend_long = 8 as zend_long;
-pub unsafe extern "C" fn bc_round(
+pub unsafe fn bc_round(
     mut num: bc_num,
     mut precision: zend_long,
     mut mode: zend_long,

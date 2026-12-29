@@ -5479,7 +5479,7 @@ unsafe fn exif_convert_any_format(
     }
     return 0 as ::core::ffi::c_int as ::core::ffi::c_double;
 }
-extern "C" fn exif_rewrite_tag_format_to_unsigned(
+fn exif_rewrite_tag_format_to_unsigned(
     mut format: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     match format {
@@ -5491,7 +5491,7 @@ extern "C" fn exif_rewrite_tag_format_to_unsigned(
     }
     return format;
 }
-extern "C" fn float_to_size_t(mut x: ::core::ffi::c_float) -> size_t {
+fn float_to_size_t(mut x: ::core::ffi::c_float) -> size_t {
     if x < 0.0f32 || php_zend_type_core::value_is_nonzero(x.is_nan() as i32) {
         return 0 as size_t
     } else if x > SIZE_MAX as ::core::ffi::c_float {
@@ -5500,7 +5500,7 @@ extern "C" fn float_to_size_t(mut x: ::core::ffi::c_float) -> size_t {
         return x as size_t
     };
 }
-extern "C" fn double_to_size_t(mut x: ::core::ffi::c_double) -> size_t {
+fn double_to_size_t(mut x: ::core::ffi::c_double) -> size_t {
     if x < 0.0f64 || php_zend_type_core::value_is_nonzero(x.is_nan() as i32) {
         return 0 as size_t
     } else if x > SIZE_MAX as ::core::ffi::c_double {
@@ -5594,7 +5594,7 @@ pub const FOUND_INTEROP: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const FOUND_WINXP: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << SECTION_WINXP;
 pub const FOUND_MAKERNOTE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << SECTION_MAKERNOTE;
-extern "C" fn exif_get_sectionname(
+fn exif_get_sectionname(
     mut section: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     match section {
@@ -5758,7 +5758,7 @@ unsafe extern "C" fn exif_error_docref(
     );
 }
 #[inline(always)]
-extern "C" fn ptr_offset_overflows(
+fn ptr_offset_overflows(
     mut ptr: *const ::core::ffi::c_char,
     mut offset: size_t,
 ) -> bool {

@@ -289,7 +289,7 @@ pub unsafe extern "C" fn cdb_hash(
 }
 #[no_mangle]
 pub extern "C" fn cdb_free(mut c: *mut cdb) {}
-pub unsafe extern "C" fn cdb_findstart(mut c: *mut cdb) {
+pub unsafe fn cdb_findstart(mut c: *mut cdb) {
     (*c).loop_0 = 0 as uint32;
 }
 #[no_mangle]
@@ -431,7 +431,7 @@ pub unsafe extern "C" fn cdb_find(
     cdb_findstart(c);
     return cdb_findnext(c, key, len);
 }
-pub extern "C" fn cdb_version() -> *const ::core::ffi::c_char {
+pub fn cdb_version() -> *const ::core::ffi::c_char {
     return b"0.75, $Id: e694d6a6eb12f2bbad27f8ec7ebf3788257532d9 $\0" as *const u8
         as *const ::core::ffi::c_char;
 }

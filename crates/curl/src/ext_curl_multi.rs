@@ -856,7 +856,7 @@ pub static mut curl_multi_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
 #[inline]
-extern "C" fn curl_multi_from_obj(obj: &mut zend_object) -> *mut php_curlm {
+fn curl_multi_from_obj(obj: &mut zend_object) -> *mut php_curlm {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
         .wrapping_offset(-(112 as ::core::ffi::c_ulong as isize)) as *mut php_curlm;
 }
@@ -2624,7 +2624,7 @@ static mut curl_multi_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn curl_multi_register_handlers() {
+pub unsafe fn curl_multi_register_handlers() {
     (*curl_multi_ce).c2rust_unnamed_0.create_object = Some(
         curl_multi_create_object
            ,

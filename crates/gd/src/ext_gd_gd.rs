@@ -1631,7 +1631,7 @@ fn php_gd_exgdimage_from_zobj_p(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(40 as ::core::ffi::c_ulong as isize)) as *mut php_gd_image_object;
 }
-pub unsafe extern "C" fn php_gd_libgdimageptr_from_zval_p(
+pub unsafe fn php_gd_libgdimageptr_from_zval_p(
     mut zp: *mut zval,
 ) -> *mut gdImageStruct {
     return (*php_gd_exgdimage_from_zobj_p((*zp).value.obj as *mut zend_object)).image
@@ -1669,7 +1669,7 @@ unsafe extern "C" fn php_gd_image_object_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(intern);
 }
-pub unsafe extern "C" fn php_gd_assign_libgdimageptr_as_extgdimage(
+pub unsafe fn php_gd_assign_libgdimageptr_as_extgdimage(
     mut val: *mut zval,
     mut image: gdImagePtr,
 ) {

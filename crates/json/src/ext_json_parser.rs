@@ -1903,7 +1903,7 @@ pub unsafe extern "C" fn php_json_parser_init(
         &raw const default_parser_methods as *const _,
     );
 }
-pub unsafe extern "C" fn php_json_parse(mut parser: *mut php_json_parser) -> ::core::ffi::c_int {
+pub unsafe fn php_json_parse(mut parser: *mut php_json_parser) -> ::core::ffi::c_int {
     return php_json_yyparse(parser);
 }
 #[no_mangle]

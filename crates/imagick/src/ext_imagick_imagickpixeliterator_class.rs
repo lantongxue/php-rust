@@ -270,7 +270,7 @@ extern "C" fn php_imagickpixeliterator_fetch_object(
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize))
         as *mut php_imagickpixeliterator_object;
 }
-pub unsafe extern "C" fn php_imagick_pixel_iterator_new(
+pub unsafe fn php_imagick_pixel_iterator_new(
     mut pixel_it: *mut PixelIterator,
     mut return_value: *mut zval,
 ) {

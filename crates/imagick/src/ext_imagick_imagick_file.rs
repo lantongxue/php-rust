@@ -701,7 +701,7 @@ unsafe fn php_imagick_read_image_using_php_streams(
     MagickSetLastIterator((*intern).magick_wand);
     return IMAGICK_RW_OK as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_imagick_safe_mode_check(
+pub unsafe fn php_imagick_safe_mode_check(
     mut filename: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
@@ -782,7 +782,7 @@ pub unsafe extern "C" fn php_imagick_write_file(
     }
     return IMAGICK_RW_OK;
 }
-pub unsafe extern "C" fn php_imagick_stream_handler(
+pub unsafe fn php_imagick_stream_handler(
     mut intern: *mut php_imagick_object,
     mut stream: *mut php_stream,
     mut type_0: ImagickOperationType,

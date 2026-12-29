@@ -950,7 +950,7 @@ unsafe fn php_bz2_bzdopen(
     }
     return bz;
 }
-pub unsafe extern "C" fn _php_stream_bz2open_from_BZFILE(
+pub unsafe fn _php_stream_bz2open_from_BZFILE(
     mut bz: *mut ::core::ffi::c_void,
     mut mode: *const ::core::ffi::c_char,
     mut innerstream: *mut php_stream,

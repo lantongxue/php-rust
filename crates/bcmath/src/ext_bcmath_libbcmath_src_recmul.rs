@@ -177,7 +177,7 @@ unsafe fn bc_standard_mul(
         _efree(n1_vector as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn bc_multiply(
+pub unsafe fn bc_multiply(
     mut n1: bc_num,
     mut n2: bc_num,
     mut scale: size_t,
@@ -228,7 +228,7 @@ pub unsafe extern "C" fn bc_multiply(
     }
     return prod;
 }
-pub unsafe extern "C" fn bc_multiply_vector(
+pub unsafe fn bc_multiply_vector(
     mut n1_vector: *const BC_VECTOR,
     mut n1_arr_size: size_t,
     mut n2_vector: *const BC_VECTOR,

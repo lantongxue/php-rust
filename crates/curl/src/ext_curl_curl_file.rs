@@ -476,7 +476,7 @@ pub static mut curl_CURLFile_class: *mut zend_class_entry = ::core::ptr::null::<
 pub static mut curl_CURLStringFile_class: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-unsafe extern "C" fn curlfile_ctor(
+unsafe fn curlfile_ctor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1032,7 +1032,7 @@ pub unsafe extern "C" fn zim_CURLStringFile___construct(
         );
     };
 }
-pub unsafe extern "C" fn curlfile_register_class() {
+pub unsafe fn curlfile_register_class() {
     curl_CURLFile_class = register_class_CURLFile();
     curl_CURLStringFile_class = register_class_CURLStringFile();
 }

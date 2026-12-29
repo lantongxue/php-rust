@@ -901,7 +901,7 @@ pub unsafe extern "C" fn ftp_close(mut ftp: *mut ftpbuf_t) {
     ftp_gc(ftp);
     _efree(ftp as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn ftp_gc(mut ftp: *mut ftpbuf_t) {
+pub unsafe fn ftp_gc(mut ftp: *mut ftpbuf_t) {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return;
     }
@@ -1160,7 +1160,7 @@ pub unsafe extern "C" fn ftp_login(
     }
     return (*ftp).resp == 230 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn ftp_reinit(mut ftp: *mut ftpbuf_t) -> bool {
+pub unsafe fn ftp_reinit(mut ftp: *mut ftpbuf_t) -> bool {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -1619,7 +1619,7 @@ pub unsafe extern "C" fn ftp_mlsd(
         path_len,
     );
 }
-pub unsafe extern "C" fn ftp_mlsd_parse_line(
+pub unsafe fn ftp_mlsd_parse_line(
     mut ht: *mut HashTable,
     mut input: *const ::core::ffi::c_char,
 ) -> zend_result {

@@ -432,7 +432,7 @@ pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 use php_zend_helpers::socket_from_obj;
 
-pub unsafe extern "C" fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
+pub unsafe fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
     let mut file_desc: php_socket_t = -(1 as php_socket_t);
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
@@ -563,7 +563,7 @@ pub unsafe extern "C" fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_
     }
     return file_desc;
 }
-pub unsafe extern "C" fn _php_event_getsockname(
+pub unsafe fn _php_event_getsockname(
     mut fd: ::core::ffi::c_int,
     mut pzaddr: *mut zval,
     mut pzport: *mut zval,
@@ -784,7 +784,7 @@ pub unsafe extern "C" fn _php_event_getsockname(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_event_call_or_break(
+pub unsafe fn php_event_call_or_break(
     mut base: *mut event_base,
     mut fci: *mut zend_fcall_info,
     mut fcc: *mut zend_fcall_info_cache,

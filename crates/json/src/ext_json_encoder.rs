@@ -505,7 +505,7 @@ unsafe fn php_json_pretty_print_indent(
     }
 }
 #[inline]
-extern "C" fn php_json_is_valid_double(mut d: ::core::ffi::c_double) -> bool {
+fn php_json_is_valid_double(mut d: ::core::ffi::c_double) -> bool {
     return crate::json_core::is_valid_double(d);
 }
 #[inline]
