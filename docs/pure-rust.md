@@ -5438,3 +5438,32 @@ standard offset 2880。php-test
   handler 表型改 Rust fn 型解锁 zim/zif extern、
   锚点型名义化分片、sys 声明去重隔离、src 核心
   依赖环拆解；standard offset 2120。php-test 不刷新。
+- 第 152 轮（2026-12-29，128 计划 handler/module 表型
+  Rust ABI）：b1 NominalZifHandler/ZifHandler 改
+  Option<unsafe fn>，zim/zif 定义 5,132 处剥 extern
+  "C"，多行 extern 声明 157+54 处改 use，intl 锚点型
+  handler cast helper 3 个（transmute 隔离登记），
+  opcache accel handler 3、closure/enum 内部 handler
+  同剥，zif_header_register_callback 跨 src 环保留
+  extern+wrapper 登记；首验失败如实保留（opcache 3、
+  intl 441/226/52、harness 26 逐波编译器引导修复，
+  validate 首跑 sync 竞态假失败 2 次、重验过），
+  `6415442b` offset2160 32 过/8 跳，构建 231s，
+  推送 seg4 SSL 失败核远端只续 seg4-5。b2 宽版
+  OptExternFn 全改 Rust fn 试做失败如实保留（lexbor-
+  html tokenizer 1,008 错误）整批回退，改窄版：
+  ZendModuleEntry 8 字段改 OptRustFn0/1/2，zm_*
+  定义 329+8 处剥 extern，globals ctor/dtor transmute
+  型同步，harness info_func 绑定改 Rust fn，
+  `0cb147b8` offset2200 39 过/1 跳，构建 59s。
+  度量拆分：extern "C" 17,512→12,017（-5,495 ABI
+  内化，不降 unsafe 本身不冒充），unsafe
+  27,383→27,395（+12 cast helper/wrapper 字面量），
+  *mut 285,687→285,275，transmute 1,166→1,169，
+  static mut 3,967、no_mangle 3,832、export_name 83
+  持平，forbid 15+64、crate 96，VPS 剩 11G。
+  尚未真正纯 Rust。下一轮：object handlers/
+  create_object/iterator 表型分片改 Rust fn（勿宽版
+  全别名）、锚点型名义化、sys 声明去重隔离、
+  src 依赖环拆解；standard offset 2240 起。
+  php-test 不刷新。
