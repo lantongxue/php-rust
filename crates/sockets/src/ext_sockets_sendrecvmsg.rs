@@ -705,7 +705,7 @@ pub unsafe extern "C" fn zif_socket_sendmsg(
     {
         return;
     }
-    if flags < INT_MIN as zend_long || flags > INT_MAX as zend_long {
+    if crate::sockets_core::int_out_of_bounds(flags, INT_MIN as zend_long, INT_MAX as zend_long) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between %d and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -796,7 +796,7 @@ pub unsafe extern "C" fn zif_socket_recvmsg(
     {
         return;
     }
-    if flags < INT_MIN as zend_long || flags > INT_MAX as zend_long {
+    if crate::sockets_core::int_out_of_bounds(flags, INT_MIN as zend_long, INT_MAX as zend_long) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between %d and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -917,7 +917,7 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
     {
         return;
     }
-    if level < INT_MIN as zend_long || level > INT_MAX as zend_long {
+    if crate::sockets_core::int_out_of_bounds(level, INT_MIN as zend_long, INT_MAX as zend_long) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between %d and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -926,7 +926,7 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
         );
         return;
     }
-    if type_0 < INT_MIN as zend_long || type_0 > INT_MAX as zend_long {
+    if crate::sockets_core::int_out_of_bounds(type_0, INT_MIN as zend_long, INT_MAX as zend_long) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between %d and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -935,7 +935,7 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
         );
         return;
     }
-    if n < INT_MIN as zend_long || n > INT_MAX as zend_long {
+    if crate::sockets_core::int_out_of_bounds(n, INT_MIN as zend_long, INT_MAX as zend_long) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between %d and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -944,7 +944,7 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(n) {
+    if !crate::sockets_core::length_valid(n) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8

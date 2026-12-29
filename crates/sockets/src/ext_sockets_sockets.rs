@@ -2240,7 +2240,7 @@ pub unsafe extern "C" fn zif_socket_create_listen(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(port) || port > USHRT_MAX as zend_long {
+    if !crate::sockets_core::port_valid(port) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between 0 and %u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3111,7 +3111,7 @@ pub unsafe extern "C" fn zif_socket_write(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(length) {
+    if !crate::sockets_core::length_valid(length) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -4446,11 +4446,10 @@ pub unsafe extern "C" fn zif_socket_create(
         );
         return;
     }
-    checktype = type_0;
-    checktype
-        &= !(SOCK_CLOEXEC as ::core::ffi::c_int | SOCK_NONBLOCK as ::core::ffi::c_int)
-            as zend_long;
-    if checktype > 10 as zend_long {
+    if !crate::sockets_core::socket_type_valid(
+        type_0,
+        (SOCK_CLOEXEC as ::core::ffi::c_int | SOCK_NONBLOCK as ::core::ffi::c_int) as zend_long,
+    ) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be one of SOCK_STREAM, SOCK_DGRAM, SOCK_SEQPACKET, SOCK_RAW, or SOCK_RDM optionally OR'ed with SOCK_CLOEXEC, SOCK_NONBLOCK\0"
@@ -5069,7 +5068,7 @@ pub unsafe extern "C" fn zif_socket_bind(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(objint) || objint > USHRT_MAX as zend_long {
+    if !crate::sockets_core::port_valid(objint) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 0 and %u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5701,7 +5700,7 @@ pub unsafe extern "C" fn zif_socket_send(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(len) {
+    if !crate::sockets_core::length_valid(len) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -6774,7 +6773,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(port) || port > USHRT_MAX as zend_long {
+    if !crate::sockets_core::port_valid(port) {
         zend_argument_value_error(
             6 as uint32_t,
             b"must be between 0 and %u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6782,7 +6781,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(len) {
+    if !crate::sockets_core::length_valid(len) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -9360,11 +9359,10 @@ pub unsafe extern "C" fn zif_socket_create_pair(
         );
         return;
     }
-    checktype = type_0;
-    checktype
-        &= !(SOCK_CLOEXEC as ::core::ffi::c_int | SOCK_NONBLOCK as ::core::ffi::c_int)
-            as zend_long;
-    if checktype > 10 as zend_long {
+    if !crate::sockets_core::socket_type_valid(
+        type_0,
+        (SOCK_CLOEXEC as ::core::ffi::c_int | SOCK_NONBLOCK as ::core::ffi::c_int) as zend_long,
+    ) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be one of SOCK_STREAM, SOCK_DGRAM, SOCK_SEQPACKET, SOCK_RAW, or SOCK_RDM optionally OR'ed with SOCK_CLOEXEC, SOCK_NONBLOCK\0"
@@ -10552,7 +10550,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                             );
                             return;
                         }
-                        if php_zend_type_core::value_is_negative(val) || val > INT_MAX as zend_long {
+                        if !crate::sockets_core::hint_value_valid(val) {
                             zend_argument_value_error(
                                 3 as uint32_t,
                                 b"\"ai_flags\" key must be between 0 and %d\0" as *const u8
@@ -10581,7 +10579,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                             );
                             return;
                         }
-                        if php_zend_type_core::value_is_negative(val_0) || val_0 > INT_MAX as zend_long {
+                        if !crate::sockets_core::hint_value_valid(val_0) {
                             zend_argument_value_error(
                                 3 as uint32_t,
                                 b"\"ai_socktype\" key must be between 0 and %d\0"
@@ -10610,7 +10608,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                             );
                             return;
                         }
-                        if php_zend_type_core::value_is_negative(val_1) || val_1 > INT_MAX as zend_long {
+                        if !crate::sockets_core::hint_value_valid(val_1) {
                             zend_argument_value_error(
                                 3 as uint32_t,
                                 b"\"ai_protocol\" key must be between 0 and %d\0"
