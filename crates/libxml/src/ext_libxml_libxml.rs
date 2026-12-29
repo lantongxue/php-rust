@@ -1,3 +1,5 @@
+use crate::ext_libxml_image_svg::php_libxml_register_image_svg_handler;
+use crate::ext_libxml_image_svg::php_libxml_unregister_image_svg_handler;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -471,8 +473,6 @@ extern "C" {
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn php_libxml_sniff_charset_from_stream(s: *const php_stream) -> *mut zend_string;
-    fn php_libxml_register_image_svg_handler();
-    fn php_libxml_unregister_image_svg_handler() -> zend_result;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

@@ -334,7 +334,6 @@ unsafe fn php_json_ucs2_to_int(
 ) -> ::core::ffi::c_int {
     return php_json_ucs2_to_int_ex(s, size, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_json_scanner_init(
     mut s: *mut php_json_scanner,
     mut str: *const ::core::ffi::c_char,
@@ -346,7 +345,6 @@ pub unsafe extern "C" fn php_json_scanner_init(
     (*s).options = options;
     (*s).state = yycJS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int {
     let mut yych: php_json_ctype = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;

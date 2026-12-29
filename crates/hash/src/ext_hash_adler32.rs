@@ -9,15 +9,15 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn php_hash_serialize(
-        context: *const php_hashcontext_object,
-        magic: *mut zend_long,
-        zv: *mut zval,
-    ) -> hash_spec_result;
     fn php_hash_unserialize(
         context: *mut php_hashcontext_object,
         magic: zend_long,
         zv: *const zval,
+    ) -> hash_spec_result;
+    fn php_hash_serialize(
+        context: *const php_hashcontext_object,
+        magic: *mut zend_long,
+        zv: *mut zval,
     ) -> hash_spec_result;
 }
 pub type size_t = usize;

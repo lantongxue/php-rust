@@ -7,6 +7,22 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    fn hash_si_ptr_set(h: *mut hash_si_ptr, key: uintptr_t, value: uint32_t);
+    fn hash_si_ptr_init(h: *mut hash_si_ptr, size: size_t) -> ::core::ffi::c_int;
+    fn hash_si_ptr_find_or_insert(
+        h: *mut hash_si_ptr,
+        key: uintptr_t,
+        value: uint32_t,
+    ) -> size_t;
+    fn hash_si_ptr_find(h: *const hash_si_ptr, key: uintptr_t) -> size_t;
+    fn hash_si_ptr_deinit(h: *mut hash_si_ptr);
+    fn hash_si_init(h: *mut hash_si, size: uint32_t) -> ::core::ffi::c_int;
+    fn hash_si_find_or_insert(
+        h: *mut hash_si,
+        key: *mut zend_string,
+        value: uint32_t,
+    ) -> hash_si_result;
+    fn hash_si_deinit(h: *mut hash_si);
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -309,22 +325,6 @@ extern "C" {
     static mut php_ce_incomplete_class: *mut zend_class_entry;
     fn php_lookup_class_name(object: *mut zend_object) -> *mut zend_string;
     fn php_store_class_name(object: *mut zval, name: *mut zend_string);
-    fn hash_si_init(h: *mut hash_si, size: uint32_t) -> ::core::ffi::c_int;
-    fn hash_si_deinit(h: *mut hash_si);
-    fn hash_si_find_or_insert(
-        h: *mut hash_si,
-        key: *mut zend_string,
-        value: uint32_t,
-    ) -> hash_si_result;
-    fn hash_si_ptr_init(h: *mut hash_si_ptr, size: size_t) -> ::core::ffi::c_int;
-    fn hash_si_ptr_deinit(h: *mut hash_si_ptr);
-    fn hash_si_ptr_find_or_insert(
-        h: *mut hash_si_ptr,
-        key: uintptr_t,
-        value: uint32_t,
-    ) -> size_t;
-    fn hash_si_ptr_find(h: *const hash_si_ptr, key: uintptr_t) -> size_t;
-    fn hash_si_ptr_set(h: *mut hash_si_ptr, key: uintptr_t, value: uint32_t);
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;

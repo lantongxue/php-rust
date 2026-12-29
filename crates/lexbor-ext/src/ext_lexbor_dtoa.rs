@@ -1,3 +1,4 @@
+use crate::ext_lexbor_diyfp::lexbor_cached_power_bin;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -14,10 +15,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_cached_power_bin(
-        exp: ::core::ffi::c_int,
-        dec_exp: *mut ::core::ffi::c_int,
-    ) -> lexbor_diyfp_t;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -606,7 +603,6 @@ unsafe fn lexbor_prettify(
     );
     return size.wrapping_add(length as size_t).wrapping_add(2 as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_dtoa(
     mut value: ::core::ffi::c_double,
     mut begin: *mut lxb_char_t,

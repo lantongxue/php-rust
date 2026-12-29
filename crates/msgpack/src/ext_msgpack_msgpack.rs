@@ -1,3 +1,29 @@
+use crate::ext_msgpack_msgpack_class::msgpack_init_class;
+use crate::ext_msgpack_msgpack_convert::msgpack_convert_template;
+use crate::ext_msgpack_msgpack_pack::msgpack_serialize_var_init;
+use crate::ext_msgpack_msgpack_pack::msgpack_serialize_var_destroy;
+use crate::ext_msgpack_msgpack_pack::msgpack_serialize_zval;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_var_init;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_var_destroy;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_uint8;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_uint16;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_uint32;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_uint64;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_int8;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_int16;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_int32;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_int64;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_float;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_double;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_nil;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_true;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_false;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_str;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_ext;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_array;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_array_item;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_map;
+use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_map_item;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
@@ -141,118 +167,6 @@ extern "C" {
         decode: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, zend_result>,
     ) -> zend_result;
     static mut ps_globals: zend_ps_globals;
-    fn msgpack_serialize_var_init(var_hash: *mut msgpack_serialize_data_t);
-    fn msgpack_serialize_var_destroy(var_hash: *mut msgpack_serialize_data_t);
-    fn msgpack_serialize_zval(
-        buf: *mut smart_str,
-        val: *mut zval,
-        var_hash: *mut HashTable,
-    );
-    fn msgpack_unserialize_var_init(var_hashx: *mut msgpack_var_hash);
-    fn msgpack_unserialize_var_destroy(var_hashx: *mut msgpack_var_hash, err: zend_bool);
-    fn msgpack_unserialize_uint8(
-        unpack: *mut msgpack_unpack_data,
-        data: uint8_t,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_uint16(
-        unpack: *mut msgpack_unpack_data,
-        data: uint16_t,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_uint32(
-        unpack: *mut msgpack_unpack_data,
-        data: uint32_t,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_uint64(
-        unpack: *mut msgpack_unpack_data,
-        data: uint64_t,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_int8(
-        unpack: *mut msgpack_unpack_data,
-        data: int8_t,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_int16(
-        unpack: *mut msgpack_unpack_data,
-        data: int16_t,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_int32(
-        unpack: *mut msgpack_unpack_data,
-        data: int32_t,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_int64(
-        unpack: *mut msgpack_unpack_data,
-        data: int64_t,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_float(
-        unpack: *mut msgpack_unpack_data,
-        data: ::core::ffi::c_float,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_double(
-        unpack: *mut msgpack_unpack_data,
-        data: ::core::ffi::c_double,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_nil(
-        unpack: *mut msgpack_unpack_data,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_true(
-        unpack: *mut msgpack_unpack_data,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_false(
-        unpack: *mut msgpack_unpack_data,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_str(
-        unpack: *mut msgpack_unpack_data,
-        base: *const ::core::ffi::c_char,
-        data: *const ::core::ffi::c_char,
-        len: ::core::ffi::c_uint,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_ext(
-        unpack: *mut msgpack_unpack_data,
-        base: *const ::core::ffi::c_char,
-        data: *const ::core::ffi::c_char,
-        len: ::core::ffi::c_uint,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_array(
-        unpack: *mut msgpack_unpack_data,
-        count: ::core::ffi::c_uint,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_array_item(
-        unpack: *mut msgpack_unpack_data,
-        container: *mut *mut zval,
-        obj: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_map(
-        unpack: *mut msgpack_unpack_data,
-        count: ::core::ffi::c_uint,
-        obj: *mut *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_unserialize_map_item(
-        unpack: *mut msgpack_unpack_data,
-        container: *mut *mut zval,
-        key: *mut zval,
-        val: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn msgpack_init_class();
-    fn msgpack_convert_template(
-        return_value: *mut zval,
-        tpl: *mut zval,
-        value: *mut zval,
-    ) -> ::core::ffi::c_int;
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;
@@ -621,7 +535,6 @@ unsafe fn apc_register_serializer(
 }
 use php_zend_helpers::smart_str_0;
 
-#[no_mangle]
 pub static mut msgpack_globals: zend_msgpack_globals = _zend_msgpack_globals {
     error_display: false,
     php_only: false,

@@ -1,3 +1,4 @@
+use crate::ext_msgpack_msgpack::msgpack_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -168,7 +169,6 @@ extern "C" {
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
     fn zend_get_executed_scope() -> *mut zend_class_entry;
-    static mut msgpack_globals: zend_msgpack_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -991,7 +991,6 @@ pub unsafe extern "C" fn msgpack_convert_array(
         return SUCCESS as ::core::ffi::c_int;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_convert_object(
     mut return_value: *mut zval,
     mut tpl: *mut zval,
@@ -1782,7 +1781,6 @@ pub unsafe extern "C" fn msgpack_convert_object(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_convert_template(
     mut return_value: *mut zval,
     mut tpl: *mut zval,

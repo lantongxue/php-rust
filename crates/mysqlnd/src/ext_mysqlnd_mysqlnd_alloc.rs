@@ -1,4 +1,7 @@
+use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_read_header_name;
+use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_read_body_name;
 extern "C" {
+    static mut mysqlnd_globals: zend_mysqlnd_globals;
 
 
 
@@ -50,10 +53,7 @@ extern "C" {
     fn __zend_calloc(nmemb: size_t, len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
     fn zend_memory_usage(real_usage: bool) -> size_t;
-    static mysqlnd_read_header_name: [::core::ffi::c_char; 0];
-    static mysqlnd_read_body_name: [::core::ffi::c_char; 0];
     static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }

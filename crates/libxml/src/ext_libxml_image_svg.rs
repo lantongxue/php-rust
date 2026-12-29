@@ -603,11 +603,9 @@ static svg_image_handler: php_zend_helpers::SyncStatic<php_image_handler> = php_
         ),
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn php_libxml_register_image_svg_handler() {
     svg_image_type_id = php_image_register_handler(&raw const svg_image_handler as *const _);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_libxml_unregister_image_svg_handler() -> zend_result {
     return php_image_unregister_handler(svg_image_type_id);
 }

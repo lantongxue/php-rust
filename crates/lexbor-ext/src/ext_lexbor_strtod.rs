@@ -1,8 +1,5 @@
+use crate::ext_lexbor_diyfp::lexbor_cached_power_dec;
 extern "C" {
-    fn lexbor_cached_power_dec(
-        exp: ::core::ffi::c_int,
-        dec_exp: *mut ::core::ffi::c_int,
-    ) -> lexbor_diyfp_t;
 }
 pub type __int64_t = i64;
 pub type __uint64_t = u64;

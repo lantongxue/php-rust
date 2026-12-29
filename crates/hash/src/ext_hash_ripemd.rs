@@ -9,27 +9,27 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn php_hash_unserialize(
+        context: *mut php_hashcontext_object,
+        magic: zend_long,
+        zv: *const zval,
+    ) -> hash_spec_result;
+    fn php_hash_serialize(
+        context: *const php_hashcontext_object,
+        magic: *mut zend_long,
+        zv: *mut zval,
+    ) -> hash_spec_result;
+    fn php_hash_copy(
+        ops: *const ::core::ffi::c_void,
+        orig_context: *const ::core::ffi::c_void,
+        dest_context: *mut ::core::ffi::c_void,
+    ) -> zend_result;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
-    fn php_hash_copy(
-        ops: *const ::core::ffi::c_void,
-        orig_context: *const ::core::ffi::c_void,
-        dest_context: *mut ::core::ffi::c_void,
-    ) -> zend_result;
-    fn php_hash_serialize(
-        context: *const php_hashcontext_object,
-        magic: *mut zend_long,
-        zv: *mut zval,
-    ) -> hash_spec_result;
-    fn php_hash_unserialize(
-        context: *mut php_hashcontext_object,
-        magic: zend_long,
-        zv: *const zval,
-    ) -> hash_spec_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -221,8 +221,8 @@ pub type PHP_RIPEMD128_CTX = php_hash_algorithms::ripemd::Ripemd128Context;
 pub type PHP_RIPEMD160_CTX = php_hash_algorithms::ripemd::Ripemd160Context;
 pub type PHP_RIPEMD256_CTX = php_hash_algorithms::ripemd::Ripemd256Context;
 pub type PHP_RIPEMD320_CTX = php_hash_algorithms::ripemd::Ripemd320Context;
-
 #[no_mangle]
+
 pub static php_hash_ripemd128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],
@@ -298,8 +298,8 @@ pub unsafe extern "C" fn PHP_RIPEMD128Final(
     // Zend reserves 16 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-
 #[no_mangle]
+
 pub static php_hash_ripemd160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],
@@ -375,8 +375,8 @@ pub unsafe extern "C" fn PHP_RIPEMD160Final(
     // Zend reserves 20 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-
 #[no_mangle]
+
 pub static php_hash_ripemd256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],
@@ -452,8 +452,8 @@ pub unsafe extern "C" fn PHP_RIPEMD256Final(
     // Zend reserves 32 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-
 #[no_mangle]
+
 pub static php_hash_ripemd320_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],

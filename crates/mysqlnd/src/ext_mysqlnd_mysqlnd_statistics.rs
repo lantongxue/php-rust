@@ -201,7 +201,6 @@ use php_zend_helpers::zend_safe_address_guarded;
 
 use php_zend_helpers::DBG_ENTER;
 
-#[no_mangle]
 pub static mysqlnd_stats_values_names: php_zend_helpers::SyncStatic<[MYSQLND_STRING; 163]> = php_zend_helpers::SyncStatic([
         st_mysqlnd_string {
             s: b"bytes_sent\0" as *const u8 as *const ::core::ffi::c_char
@@ -1179,7 +1178,6 @@ pub static mysqlnd_stats_values_names: php_zend_helpers::SyncStatic<[MYSQLND_STR
                 .wrapping_sub(1 as size_t),
         },
     ]);
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_fill_stats_hash(
     stats: *const MYSQLND_STATS,
     mut names: *const MYSQLND_STRING,

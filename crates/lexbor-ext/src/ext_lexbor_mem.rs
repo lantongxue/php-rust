@@ -68,12 +68,10 @@ extern "C" fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
         size
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_create() -> *mut lexbor_mem_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_mem_t>() as size_t)
         as *mut lexbor_mem_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_init(
     mut mem: *mut lexbor_mem_t,
     mut min_chunk_size: size_t,
@@ -93,7 +91,6 @@ pub unsafe extern "C" fn lexbor_mem_init(
     (*mem).chunk_first = (*mem).chunk;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_clean(mut mem: *mut lexbor_mem_t) {
     let mut prev: *mut lexbor_mem_chunk_t = ::core::ptr::null_mut::<
         lexbor_mem_chunk_t,
@@ -117,7 +114,6 @@ pub unsafe extern "C" fn lexbor_mem_clean(mut mem: *mut lexbor_mem_t) {
     (*mem).chunk = (*mem).chunk_first;
     (*mem).chunk_length = 1 as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_destroy(
     mut mem: *mut lexbor_mem_t,
     mut destroy_self: bool,
@@ -145,7 +141,6 @@ pub unsafe extern "C" fn lexbor_mem_destroy(
     }
     return mem;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_chunk_init(
     mut mem: *mut lexbor_mem_t,
     mut chunk: *mut lexbor_mem_chunk_t,
@@ -167,7 +162,6 @@ pub unsafe extern "C" fn lexbor_mem_chunk_init(
     ) as *mut uint8_t;
     return (*chunk).data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_chunk_make(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,
@@ -184,7 +178,6 @@ pub unsafe extern "C" fn lexbor_mem_chunk_make(
     }
     return chunk;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_chunk_destroy(
     mut mem: *mut lexbor_mem_t,
     mut chunk: *mut lexbor_mem_chunk_t,
@@ -202,7 +195,6 @@ pub unsafe extern "C" fn lexbor_mem_chunk_destroy(
     }
     return chunk;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_alloc(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,

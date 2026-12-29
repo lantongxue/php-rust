@@ -50,7 +50,6 @@ unsafe extern "C" fn mysqlnd_read_buffer_free(mut buffer: *mut *mut MYSQLND_READ
         *buffer = ::core::ptr::null_mut::<MYSQLND_READ_BUFFER>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_create_read_buffer(count: size_t) -> *mut MYSQLND_READ_BUFFER {
     let mut ret: *mut MYSQLND_READ_BUFFER = mysqlnd_allocator
         .m_emalloc

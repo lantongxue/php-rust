@@ -1,3 +1,4 @@
+use crate::ext_msgpack_msgpack::msgpack_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -138,7 +139,6 @@ extern "C" {
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     static mut php_ce_incomplete_class: *mut zend_class_entry;
     fn php_lookup_class_name(object: *mut zend_object) -> *mut zend_string;
-    static mut msgpack_globals: zend_msgpack_globals;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
@@ -612,7 +612,6 @@ unsafe fn msgpack_var_add(
     zend_hash_str_add(var_hash, p, len as size_t, &raw mut zv);
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_serialize_var_init(
     mut var_hash: *mut msgpack_serialize_data_t,
 ) {
@@ -701,7 +700,6 @@ pub unsafe extern "C" fn msgpack_serialize_var_init(
     }
     msgpack_globals.serialize.level = msgpack_globals.serialize.level.wrapping_add(1);
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_serialize_var_destroy(
     mut var_hash: *mut msgpack_serialize_data_t,
 ) {
@@ -1598,7 +1596,6 @@ unsafe extern "C" fn msgpack_serialize_object(
     );
     zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_serialize_zval(
     mut buf: *mut smart_str,
     mut val: *mut zval,

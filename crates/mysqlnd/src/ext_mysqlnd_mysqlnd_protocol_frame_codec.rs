@@ -1,4 +1,8 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
+use crate::ext_mysqlnd_mysqlnd_read_buffer::mysqlnd_create_read_buffer;
 extern "C" {
+    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
+    static mut mysqlnd_globals: zend_mysqlnd_globals;
 
 
 
@@ -11,10 +15,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
-    static mysqlnd_server_gone: *const ::core::ffi::c_char;
-    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
-    fn mysqlnd_create_read_buffer(count: size_t) -> *mut MYSQLND_READ_BUFFER;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
     fn compress(
         dest: *mut Bytef,

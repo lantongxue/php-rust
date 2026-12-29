@@ -21,15 +21,15 @@ extern "C" {
 
 
     fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
-    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
-    static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods;
+    static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods;
     static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbuffered_methods;
     static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffered_methods;
+    static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods;
     static mut mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods:
         st_mysqlnd_protocol_payload_decoder_factory_methods;
     static mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods:
         st_mysqlnd_protocol_packet_frame_codec_methods;
-    static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods;
+    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     static mut mysqlnd_mysqlnd_error_info_methods: st_mysqlnd_error_info_methods;
     static mut mysqlnd_mysqlnd_command_methods: st_mysqlnd_command_methods;
 }

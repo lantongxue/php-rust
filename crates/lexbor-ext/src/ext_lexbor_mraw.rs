@@ -1,3 +1,16 @@
+use crate::ext_lexbor_bst::lexbor_bst_create;
+use crate::ext_lexbor_bst::lexbor_bst_init;
+use crate::ext_lexbor_bst::lexbor_bst_clean;
+use crate::ext_lexbor_bst::lexbor_bst_destroy;
+use crate::ext_lexbor_bst::lexbor_bst_insert;
+use crate::ext_lexbor_bst::lexbor_bst_remove_close;
+use crate::ext_lexbor_mem::lexbor_mem_create;
+use crate::ext_lexbor_mem::lexbor_mem_init;
+use crate::ext_lexbor_mem::lexbor_mem_clean;
+use crate::ext_lexbor_mem::lexbor_mem_destroy;
+use crate::ext_lexbor_mem::lexbor_mem_chunk_init;
+use crate::ext_lexbor_mem::lexbor_mem_chunk_make;
+use crate::ext_lexbor_mem::lexbor_mem_chunk_destroy;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -15,46 +28,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_mem_create() -> *mut lexbor_mem_t;
-    fn lexbor_mem_init(mem: *mut lexbor_mem_t, min_chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_mem_clean(mem: *mut lexbor_mem_t);
-    fn lexbor_mem_destroy(
-        mem: *mut lexbor_mem_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_mem_t;
-    fn lexbor_mem_chunk_init(
-        mem: *mut lexbor_mem_t,
-        chunk: *mut lexbor_mem_chunk_t,
-        length: size_t,
-    ) -> *mut uint8_t;
-    fn lexbor_mem_chunk_make(
-        mem: *mut lexbor_mem_t,
-        length: size_t,
-    ) -> *mut lexbor_mem_chunk_t;
-    fn lexbor_mem_chunk_destroy(
-        mem: *mut lexbor_mem_t,
-        chunk: *mut lexbor_mem_chunk_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_mem_chunk_t;
-    fn lexbor_bst_create() -> *mut lexbor_bst_t;
-    fn lexbor_bst_init(bst: *mut lexbor_bst_t, size: size_t) -> lxb_status_t;
-    fn lexbor_bst_clean(bst: *mut lexbor_bst_t);
-    fn lexbor_bst_destroy(
-        bst: *mut lexbor_bst_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_bst_t;
-    fn lexbor_bst_insert(
-        bst: *mut lexbor_bst_t,
-        scope: *mut *mut lexbor_bst_entry_t,
-        size: size_t,
-        value: *mut ::core::ffi::c_void,
-    ) -> *mut lexbor_bst_entry_t;
-    fn lexbor_bst_remove_close(
-        bst: *mut lexbor_bst_t,
-        root: *mut *mut lexbor_bst_entry_t,
-        size: size_t,
-        found_size: *mut size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -563,7 +536,6 @@ unsafe fn lexbor_mraw_realloc_tail(
     (*chunk).length = (*chunk).size;
     return NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mraw_realloc(
     mut mraw: *mut lexbor_mraw_t,
     mut data: *mut ::core::ffi::c_void,

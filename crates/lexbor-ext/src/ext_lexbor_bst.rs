@@ -72,12 +72,10 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_create() -> *mut lexbor_bst_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_bst_t>() as size_t)
         as *mut lexbor_bst_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_init(
     mut bst: *mut lexbor_bst_t,
     mut size: size_t,
@@ -102,7 +100,6 @@ pub unsafe extern "C" fn lexbor_bst_init(
     (*bst).tree_length = 0 as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_clean(mut bst: *mut lexbor_bst_t) {
     if php_zend_type_core::ptr_is_present(bst.is_null()) {
         lexbor_dobject_clean((*bst).dobject);
@@ -110,7 +107,6 @@ pub unsafe extern "C" fn lexbor_bst_clean(mut bst: *mut lexbor_bst_t) {
         (*bst).tree_length = 0 as size_t;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_destroy(
     mut bst: *mut lexbor_bst_t,
     mut self_destroy: bool,
@@ -137,7 +133,6 @@ pub unsafe extern "C" fn lexbor_bst_entry_make(
     (*bst).tree_length = (*bst).tree_length.wrapping_add(1);
     return new_entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_insert(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut *mut lexbor_bst_entry_t,
@@ -273,7 +268,6 @@ pub unsafe extern "C" fn lexbor_bst_remove(
     }
     return NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_remove_close(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut *mut lexbor_bst_entry_t,

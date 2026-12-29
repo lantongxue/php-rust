@@ -256,7 +256,6 @@ pub unsafe extern "C" fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::c
     }
     return ZEND_HASH_APPLY_REMOVE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_plugin_subsystem_end() {
     zend_hash_apply(
         &raw mut mysqlnd_registered_plugins,
@@ -298,7 +297,6 @@ pub unsafe extern "C" fn mysqlnd_plugin_register_ex(
     mysqlnd_plugins_counter = mysqlnd_plugins_counter.wrapping_add(1);
     return fresh0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_plugin_find(
     name: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
@@ -309,7 +307,6 @@ pub unsafe extern "C" fn mysqlnd_plugin_find(
     }
     return NULL_0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_plugin_apply_with_argument(
     mut apply_func: apply_func_arg_t,
     mut argument: *mut ::core::ffi::c_void,

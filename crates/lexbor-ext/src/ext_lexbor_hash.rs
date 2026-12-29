@@ -1,3 +1,5 @@
+use crate::ext_lexbor_str::lexbor_str_res_map_uppercase;
+use crate::ext_lexbor_str::lexbor_str_data_nupcmp_right;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -47,18 +49,12 @@ extern "C" {
         sec: *const lxb_char_t,
         size: size_t,
     ) -> bool;
-    fn lexbor_str_data_nupcmp_right(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
     fn lexbor_str_data_ncmp(
         first: *const lxb_char_t,
         sec: *const lxb_char_t,
         size: size_t,
     ) -> bool;
     static lexbor_str_res_map_lowercase: [lxb_char_t; 256];
-    static lexbor_str_res_map_uppercase: [lxb_char_t; 256];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

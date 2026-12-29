@@ -1,4 +1,5 @@
 extern "C" {
+    fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
 
 
 
@@ -127,7 +128,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     fn gettimeofday(__tv: *mut timeval, __tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
-    fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
     fn localtime(__timer: *const time_t) -> *mut tm;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

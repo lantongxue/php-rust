@@ -9,21 +9,21 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn php_hash_copy(
-        ops: *const ::core::ffi::c_void,
-        orig_context: *const ::core::ffi::c_void,
-        dest_context: *mut ::core::ffi::c_void,
-    ) -> zend_result;
-    fn php_hash_serialize_spec(
-        context: *const php_hashcontext_object,
-        zv: *mut zval,
-        spec: *const ::core::ffi::c_char,
-    ) -> hash_spec_result;
     fn php_hash_unserialize_spec(
         hash: *mut php_hashcontext_object,
         zv: *const zval,
         spec: *const ::core::ffi::c_char,
     ) -> hash_spec_result;
+    fn php_hash_serialize_spec(
+        context: *const php_hashcontext_object,
+        zv: *mut zval,
+        spec: *const ::core::ffi::c_char,
+    ) -> hash_spec_result;
+    fn php_hash_copy(
+        ops: *const ::core::ffi::c_void,
+        orig_context: *const ::core::ffi::c_void,
+        dest_context: *mut ::core::ffi::c_void,
+    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use crate::ext_lexbor_memory::lexbor_memory_setup;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -53,12 +54,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn lexbor_memory_setup(
-        new_malloc: lexbor_memory_malloc_f,
-        new_realloc: lexbor_memory_realloc_f,
-        new_calloc: lexbor_memory_calloc_f,
-        new_free: lexbor_memory_free_f,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

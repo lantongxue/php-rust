@@ -1,3 +1,4 @@
+use crate::ext_msgpack_msgpack::msgpack_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -138,7 +139,6 @@ extern "C" {
         ce: *mut zend_class_entry,
         name: *mut zend_string,
     ) -> *mut zend_object;
-    static mut msgpack_globals: zend_msgpack_globals;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;
@@ -1079,7 +1079,6 @@ unsafe extern "C" fn msgpack_unserialize_class(
     }
     return ce;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_var_init(
     mut var_hashx: *mut msgpack_var_hash,
 ) {
@@ -1088,7 +1087,6 @@ pub unsafe extern "C" fn msgpack_unserialize_var_init(
     (*var_hashx).last_dtor = NULL_0;
     (*var_hashx).first_dtor = (*var_hashx).last_dtor;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_var_destroy(
     mut var_hashx: *mut msgpack_var_hash,
     mut err: zend_bool,
@@ -1128,7 +1126,6 @@ pub unsafe extern "C" fn msgpack_unserialize_var_destroy(
         var_hash = next as *mut var_entries;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_uint8(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint8_t,
@@ -1146,7 +1143,6 @@ pub unsafe extern "C" fn msgpack_unserialize_uint8(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_uint16(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint16_t,
@@ -1164,7 +1160,6 @@ pub unsafe extern "C" fn msgpack_unserialize_uint16(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_uint32(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint32_t,
@@ -1205,7 +1200,6 @@ unsafe fn print_u64_to_buf(
     }
     return buf;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_uint64(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint64_t,
@@ -1280,7 +1274,6 @@ pub unsafe extern "C" fn msgpack_unserialize_uint64(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_int8(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int8_t,
@@ -1298,7 +1291,6 @@ pub unsafe extern "C" fn msgpack_unserialize_int8(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_int16(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int16_t,
@@ -1316,7 +1308,6 @@ pub unsafe extern "C" fn msgpack_unserialize_int16(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_int32(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int32_t,
@@ -1334,7 +1325,6 @@ pub unsafe extern "C" fn msgpack_unserialize_int32(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_int64(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int64_t,
@@ -1352,7 +1342,6 @@ pub unsafe extern "C" fn msgpack_unserialize_int64(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_float(
     mut unpack: *mut msgpack_unpack_data,
     mut data: ::core::ffi::c_float,
@@ -1370,7 +1359,6 @@ pub unsafe extern "C" fn msgpack_unserialize_float(
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_double(
     mut unpack: *mut msgpack_unpack_data,
     mut data: ::core::ffi::c_double,
@@ -1388,7 +1376,6 @@ pub unsafe extern "C" fn msgpack_unserialize_double(
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_nil(
     mut unpack: *mut msgpack_unpack_data,
     mut obj: *mut *mut zval,
@@ -1403,7 +1390,6 @@ pub unsafe extern "C" fn msgpack_unserialize_nil(
     (**obj).u1.type_info = IS_NULL as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_true(
     mut unpack: *mut msgpack_unpack_data,
     mut obj: *mut *mut zval,
@@ -1422,7 +1408,6 @@ pub unsafe extern "C" fn msgpack_unserialize_true(
     }) as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_false(
     mut unpack: *mut msgpack_unpack_data,
     mut obj: *mut *mut zval,
@@ -1441,7 +1426,6 @@ pub unsafe extern "C" fn msgpack_unserialize_false(
     }) as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_str(
     mut unpack: *mut msgpack_unpack_data,
     mut base: *const ::core::ffi::c_char,
@@ -1476,7 +1460,6 @@ pub unsafe extern "C" fn msgpack_unserialize_str(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_ext(
     mut unpack: *mut msgpack_unpack_data,
     mut base: *const ::core::ffi::c_char,
@@ -1497,7 +1480,6 @@ pub unsafe extern "C" fn msgpack_unserialize_ext(
     (**obj).u1.type_info = IS_NULL as uint32_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_array(
     mut unpack: *mut msgpack_unpack_data,
     mut count: ::core::ffi::c_uint,
@@ -1556,7 +1538,6 @@ pub unsafe extern "C" fn msgpack_unserialize_array(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_array_item(
     mut unpack: *mut msgpack_unpack_data,
     mut container: *mut *mut zval,
@@ -1601,7 +1582,6 @@ pub unsafe extern "C" fn msgpack_unserialize_array_item(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_map(
     mut unpack: *mut msgpack_unpack_data,
     mut count: ::core::ffi::c_uint,
@@ -1644,7 +1624,6 @@ pub unsafe extern "C" fn msgpack_unserialize_map(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_unserialize_map_item(
     mut unpack: *mut msgpack_unpack_data,
     mut container: *mut *mut zval,

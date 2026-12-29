@@ -1,3 +1,8 @@
+use crate::ext_lexbor_mem::lexbor_mem_create;
+use crate::ext_lexbor_mem::lexbor_mem_init;
+use crate::ext_lexbor_mem::lexbor_mem_clean;
+use crate::ext_lexbor_mem::lexbor_mem_destroy;
+use crate::ext_lexbor_mem::lexbor_mem_alloc;
 extern "C" {
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -6,17 +11,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_mem_create() -> *mut lexbor_mem_t;
-    fn lexbor_mem_init(mem: *mut lexbor_mem_t, min_chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_mem_clean(mem: *mut lexbor_mem_t);
-    fn lexbor_mem_destroy(
-        mem: *mut lexbor_mem_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_mem_t;
-    fn lexbor_mem_alloc(
-        mem: *mut lexbor_mem_t,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_array_create() -> *mut lexbor_array_t;
     fn lexbor_array_init(array: *mut lexbor_array_t, size: size_t) -> lxb_status_t;
     fn lexbor_array_clean(array: *mut lexbor_array_t);

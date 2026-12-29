@@ -1,9 +1,9 @@
 extern "C" {
+    fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
     fn strcasecmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -3499,7 +3499,6 @@ pub unsafe extern "C" fn mysqlnd_find_charset_nr(
     }
     return ::core::ptr::null::<MYSQLND_CHARSET>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_find_charset_name(
     name: *const ::core::ffi::c_char,
 ) -> *const MYSQLND_CHARSET {

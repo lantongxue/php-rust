@@ -1,3 +1,4 @@
+use crate::ext_lexbor_mraw::lexbor_mraw_realloc;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -29,11 +30,6 @@ extern "C" {
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_realloc(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-        new_size: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
@@ -877,7 +873,6 @@ pub static lexbor_str_res_map_lowercase: [lxb_char_t; 256] = [
     0xfe as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
 ];
-#[no_mangle]
 pub static lexbor_str_res_map_uppercase: [lxb_char_t; 256] = [
     0 as ::core::ffi::c_int as lxb_char_t,
     0x1 as ::core::ffi::c_int as lxb_char_t,
@@ -3265,7 +3260,6 @@ pub unsafe extern "C" fn lexbor_str_data_nlocmp_right(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_data_nupcmp_right(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,

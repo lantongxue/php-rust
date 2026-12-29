@@ -1,4 +1,22 @@
+use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_subsystem_end;
+use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_values_names;
 extern "C" {
+    fn mysqlnd_vio_init(
+        persistent: bool,
+        object_factory: *mut st_mysqlnd_object_factory_methods,
+        stats: *mut MYSQLND_STATS,
+        error_info: *mut MYSQLND_ERROR_INFO,
+    ) -> *mut MYSQLND_VIO;
+    fn mysqlnd_upsert_status_init(upsert_status: *mut MYSQLND_UPSERT_STATUS);
+    fn mysqlnd_stats_init(
+        stats: *mut *mut MYSQLND_STATS,
+        statistic_count: size_t,
+        persistent: bool,
+    );
+    fn mysqlnd_stats_end(stats: *mut MYSQLND_STATS, persistent: bool);
+    fn mysqlnd_reverse_api_init();
+    fn mysqlnd_reverse_api_end();
+    fn mysqlnd_register_builtin_authentication_plugins();
 
 
 
@@ -8,44 +26,26 @@ extern "C" {
         conn: *mut MYSQLND_CONN_DATA,
         persistent: bool,
     ) -> *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY;
-    fn mysqlnd_debug_trace_plugin_register();
+    fn mysqlnd_plugin_subsystem_init();
     fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
+    static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
     fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
-    static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
-    static mysqlnd_stats_values_names: [MYSQLND_STRING; 0];
-    fn mysqlnd_vio_init(
-        persistent: bool,
-        object_factory: *mut st_mysqlnd_object_factory_methods,
-        stats: *mut MYSQLND_STATS,
-        error_info: *mut MYSQLND_ERROR_INFO,
-    ) -> *mut MYSQLND_VIO;
     fn mysqlnd_pfc_init(
         persistent: bool,
         object_factory: *mut st_mysqlnd_object_factory_methods,
         stats: *mut MYSQLND_STATS,
         error_info: *mut MYSQLND_ERROR_INFO,
     ) -> *mut MYSQLND_PFC;
-    fn mysqlnd_upsert_status_init(upsert_status: *mut MYSQLND_UPSERT_STATUS);
-    fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool);
-    fn mysqlnd_connection_state_init(state: *mut st_mysqlnd_connection_state);
-    fn _mysqlnd_init_ps_subsystem();
-    fn mysqlnd_plugin_subsystem_init();
-    fn mysqlnd_plugin_subsystem_end();
-    fn mysqlnd_register_builtin_authentication_plugins();
-    static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods;
-    static mut mysqlnd_mysqlnd_conn_data_methods: st_mysqlnd_conn_data_methods;
     static mut mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods:
         st_mysqlnd_protocol_payload_decoder_factory_methods;
-    fn mysqlnd_stats_init(
-        stats: *mut *mut MYSQLND_STATS,
-        statistic_count: size_t,
-        persistent: bool,
-    );
-    fn mysqlnd_stats_end(stats: *mut MYSQLND_STATS, persistent: bool);
-    fn mysqlnd_reverse_api_init();
-    fn mysqlnd_reverse_api_end();
+    static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods;
+    static mut mysqlnd_mysqlnd_conn_data_methods: st_mysqlnd_conn_data_methods;
+    fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool);
+    fn mysqlnd_debug_trace_plugin_register();
+    fn mysqlnd_connection_state_init(state: *mut st_mysqlnd_connection_state);
+    fn _mysqlnd_init_ps_subsystem();
+    static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
-    static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1211,7 +1211,6 @@ static mut mysqlnd_plugin_core: st_mysqlnd_plugin_core = {
         },
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_library_end() {
     if mysqlnd_library_initted as ::core::ffi::c_int == TRUE {
         mysqlnd_plugin_subsystem_end();

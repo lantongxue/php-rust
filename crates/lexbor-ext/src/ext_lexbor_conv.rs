@@ -1,9 +1,5 @@
+use crate::ext_lexbor_dtoa::lexbor_dtoa;
 extern "C" {
-    fn lexbor_dtoa(
-        value: ::core::ffi::c_double,
-        begin: *mut lxb_char_t,
-        len: size_t,
-    ) -> size_t;
     fn lexbor_strtod_internal(
         start: *const lxb_char_t,
         length: size_t,

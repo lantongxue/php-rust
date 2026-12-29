@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_hash_murmur_pmurhash128::PMurHash128x86_Result;
+use crate::ext_hash_murmur_pmurhash128::PMurHash128x86_Process;
+use crate::ext_hash_murmur_pmurhash128::PMurHash128x64_Result;
+use crate::ext_hash_murmur_pmurhash128::PMurHash128x64_Process;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -9,6 +13,16 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn php_hash_unserialize(
+        context: *mut php_hashcontext_object,
+        magic: zend_long,
+        zv: *const zval,
+    ) -> hash_spec_result;
+    fn php_hash_serialize(
+        context: *const php_hashcontext_object,
+        magic: *mut zend_long,
+        zv: *mut zval,
+    ) -> hash_spec_result;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -29,40 +43,6 @@ extern "C" {
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
-    );
-    fn php_hash_serialize(
-        context: *const php_hashcontext_object,
-        magic: *mut zend_long,
-        zv: *mut zval,
-    ) -> hash_spec_result;
-    fn php_hash_unserialize(
-        context: *mut php_hashcontext_object,
-        magic: zend_long,
-        zv: *const zval,
-    ) -> hash_spec_result;
-    fn PMurHash128x64_Process(
-        ph: *mut uint64_t,
-        pcarry: *mut uint64_t,
-        key: *const ::core::ffi::c_void,
-        len: ::core::ffi::c_int,
-    );
-    fn PMurHash128x64_Result(
-        ph: *const uint64_t,
-        pcarry: *const uint64_t,
-        total_length: uint32_t,
-        out: *mut uint64_t,
-    );
-    fn PMurHash128x86_Process(
-        ph: *mut uint32_t,
-        pcarry: *mut uint32_t,
-        key: *const ::core::ffi::c_void,
-        len: ::core::ffi::c_int,
-    );
-    fn PMurHash128x86_Result(
-        ph: *const uint32_t,
-        pcarry: *const uint32_t,
-        total_length: uint32_t,
-        out: *mut uint32_t,
     );
 }
 pub type size_t = usize;
@@ -272,8 +252,8 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 use php_zend_helpers::zval_get_type;
 
 use php_zend_helpers::zend_hash_str_find_deref;
-
 #[no_mangle]
+
 pub static php_hash_murmur3a_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
             is_crypto: [0; 1],

@@ -1,4 +1,7 @@
+use crate::ext_mysqlnd_mysqlnd_ps_codec::mysqlnd_ps_fetch_functions;
+use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_empty_string;
 extern "C" {
+    fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
 
 
 
@@ -27,9 +30,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mysqlnd_empty_string: *const ::core::ffi::c_char;
-    fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
-    static mut mysqlnd_ps_fetch_functions: [st_mysqlnd_perm_bind; 256];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

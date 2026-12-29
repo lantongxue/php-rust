@@ -1,3 +1,6 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
+use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_field_length;
+use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_store_length;
 extern "C" {
 
 
@@ -55,12 +58,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_mysqlnd_net_field_length(
-        packet: *mut *const zend_uchar,
-        remaining_size: size_t,
-    ) -> zend_ulong;
-    fn php_mysqlnd_net_store_length(packet: *mut zend_uchar, length: uint64_t) -> *mut zend_uchar;
-    static mysqlnd_out_of_memory: *const ::core::ffi::c_char;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type __int8_t = i8;
@@ -1092,7 +1089,6 @@ use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-#[no_mangle]
 pub static mut mysqlnd_ps_fetch_functions: [st_mysqlnd_perm_bind; 256] = [st_mysqlnd_perm_bind {
     func: None,
     pack_len: 0,
@@ -1157,7 +1153,6 @@ unsafe fn ps_fetch_is_length_too_short(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,

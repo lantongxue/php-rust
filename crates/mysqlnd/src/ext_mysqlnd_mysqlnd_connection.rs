@@ -1,4 +1,58 @@
+use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
+use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_find;
+use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_values_names;
+use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_fill_stats_hash;
 extern "C" {
+    fn mysqlnd_vio_free(
+        vio: *mut MYSQLND_VIO,
+        stats: *mut MYSQLND_STATS,
+        error_info: *mut MYSQLND_ERROR_INFO,
+    );
+    fn mysqlnd_stats_end(stats: *mut MYSQLND_STATS, persistent: bool);
+    fn mysqlnd_run_authentication(
+        conn: *mut MYSQLND_CONN_DATA,
+        user: *const ::core::ffi::c_char,
+        passwd: *const ::core::ffi::c_char,
+        passwd_len: size_t,
+        db: *const ::core::ffi::c_char,
+        db_len: size_t,
+        auth_plugin_data: MYSQLND_STRING,
+        auth_protocol: *const ::core::ffi::c_char,
+        charset_no: ::core::ffi::c_uint,
+        session_options: *const MYSQLND_SESSION_OPTIONS,
+        mysql_flags: zend_ulong,
+        silent: bool,
+        is_change_user: bool,
+    ) -> enum_func_status;
+    fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -> *mut MYSQLND_RES;
+    fn mysqlnd_query_read_result_set_header(
+        conn: *mut MYSQLND_CONN_DATA,
+        stmt: *mut MYSQLND_STMT,
+    ) -> enum_func_status;
+    fn mysqlnd_protocol_payload_decoder_factory_free(
+        payload_decoder_factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
+    );
+    static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
+    fn mysqlnd_pfc_free(
+        pfc: *mut MYSQLND_PFC,
+        stats: *mut MYSQLND_STATS,
+        error_info: *mut MYSQLND_ERROR_INFO,
+    );
+    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
+    fn mysqlnd_local_infile_default(conn: *mut MYSQLND_CONN_DATA);
+    static mut mysqlnd_globals: zend_mysqlnd_globals;
+    fn mysqlnd_cset_escape_slashes(
+        cset: *const MYSQLND_CHARSET,
+        newstr: *mut ::core::ffi::c_char,
+        escapestr: *const ::core::ffi::c_char,
+        escapestr_len: size_t,
+    ) -> zend_ulong;
+    fn mysqlnd_cset_escape_quotes(
+        charset: *const MYSQLND_CHARSET,
+        newstr: *mut ::core::ffi::c_char,
+        escapestr: *const ::core::ffi::c_char,
+        escapestr_len: size_t,
+    ) -> zend_ulong;
 
 
 
@@ -122,66 +176,7 @@ extern "C" {
         ret: *mut *mut ::core::ffi::c_void,
         show_err: ::core::ffi::c_int,
     ) -> zend_result;
-    fn mysqlnd_protocol_payload_decoder_factory_free(
-        payload_decoder_factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
-    );
-    fn mysqlnd_plugin_find(name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_void;
-    fn mysqlnd_find_charset_name(charsetname: *const ::core::ffi::c_char)
-        -> *const MYSQLND_CHARSET;
-    fn mysqlnd_local_infile_default(conn: *mut MYSQLND_CONN_DATA);
-    static mysqlnd_stats_values_names: [MYSQLND_STRING; 0];
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
-    fn mysqlnd_vio_free(
-        vio: *mut MYSQLND_VIO,
-        stats: *mut MYSQLND_STATS,
-        error_info: *mut MYSQLND_ERROR_INFO,
-    );
-    fn mysqlnd_pfc_free(
-        pfc: *mut MYSQLND_PFC,
-        stats: *mut MYSQLND_STATS,
-        error_info: *mut MYSQLND_ERROR_INFO,
-    );
-    fn mysqlnd_run_authentication(
-        conn: *mut MYSQLND_CONN_DATA,
-        user: *const ::core::ffi::c_char,
-        passwd: *const ::core::ffi::c_char,
-        passwd_len: size_t,
-        db: *const ::core::ffi::c_char,
-        db_len: size_t,
-        auth_plugin_data: MYSQLND_STRING,
-        auth_protocol: *const ::core::ffi::c_char,
-        charset_no: ::core::ffi::c_uint,
-        session_options: *const MYSQLND_SESSION_OPTIONS,
-        mysql_flags: zend_ulong,
-        silent: bool,
-        is_change_user: bool,
-    ) -> enum_func_status;
-    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
-    fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -> *mut MYSQLND_RES;
-    fn mysqlnd_query_read_result_set_header(
-        conn: *mut MYSQLND_CONN_DATA,
-        stmt: *mut MYSQLND_STMT,
-    ) -> enum_func_status;
-    fn mysqlnd_stats_end(stats: *mut MYSQLND_STATS, persistent: bool);
-    fn mysqlnd_fill_stats_hash(
-        stats: *const MYSQLND_STATS,
-        names: *const MYSQLND_STRING,
-        return_value: *mut zval,
-    );
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
-    fn mysqlnd_cset_escape_quotes(
-        charset: *const MYSQLND_CHARSET,
-        newstr: *mut ::core::ffi::c_char,
-        escapestr: *const ::core::ffi::c_char,
-        escapestr_len: size_t,
-    ) -> zend_ulong;
-    fn mysqlnd_cset_escape_slashes(
-        cset: *const MYSQLND_CHARSET,
-        newstr: *mut ::core::ffi::c_char,
-        escapestr: *const ::core::ffi::c_char,
-        escapestr_len: size_t,
-    ) -> zend_ulong;
-    static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn _php_emit_fd_setsize_warning(max_fd: ::core::ffi::c_int);
@@ -1432,14 +1427,11 @@ use php_zend_helpers::DBG_ERR_FMT;
 use php_zend_helpers::DBG_ENTER;
 
 pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
-#[no_mangle]
 pub static mut mysqlnd_server_gone: *const ::core::ffi::c_char =
     b"MySQL server has gone away\0" as *const u8 as *const ::core::ffi::c_char;
-#[no_mangle]
 pub static mut mysqlnd_out_of_sync: *const ::core::ffi::c_char =
     b"Commands out of sync; you can't run this command now\0" as *const u8
         as *const ::core::ffi::c_char;
-#[no_mangle]
 pub static mut mysqlnd_out_of_memory: *const ::core::ffi::c_char =
     b"Out of memory\0" as *const u8 as *const ::core::ffi::c_char;
 #[no_mangle]

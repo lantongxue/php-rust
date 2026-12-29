@@ -78,7 +78,6 @@ pub unsafe extern "C" fn lexbor_free(
     lexbor_memory_free.expect("non-null function pointer")(dst);
     return NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_memory_setup(
     mut new_malloc: lexbor_memory_malloc_f,
     mut new_realloc: lexbor_memory_realloc_f,

@@ -50,8 +50,8 @@ pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
 use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn hash_si_init(
     mut h: *mut hash_si,
     mut size: uint32_t,

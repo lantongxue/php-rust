@@ -1,4 +1,20 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 extern "C" {
+    fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;
+    fn mysqlnd_connect_run_authentication(
+        conn: *mut MYSQLND_CONN_DATA,
+        user: *const ::core::ffi::c_char,
+        passwd: *const ::core::ffi::c_char,
+        db: *const ::core::ffi::c_char,
+        db_len: size_t,
+        passwd_len: size_t,
+        authentication_plugin_data: MYSQLND_STRING,
+        authentication_protocol: *const ::core::ffi::c_char,
+        charset_no: ::core::ffi::c_uint,
+        server_capabilities: size_t,
+        session_options: *const MYSQLND_SESSION_OPTIONS,
+        mysql_flags: zend_ulong,
+    ) -> enum_func_status;
 
 
 
@@ -58,22 +74,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;
-    static mysqlnd_server_gone: *const ::core::ffi::c_char;
-    fn mysqlnd_connect_run_authentication(
-        conn: *mut MYSQLND_CONN_DATA,
-        user: *const ::core::ffi::c_char,
-        passwd: *const ::core::ffi::c_char,
-        db: *const ::core::ffi::c_char,
-        db_len: size_t,
-        passwd_len: size_t,
-        authentication_plugin_data: MYSQLND_STRING,
-        authentication_protocol: *const ::core::ffi::c_char,
-        charset_no: ::core::ffi::c_uint,
-        server_capabilities: size_t,
-        session_options: *const MYSQLND_SESSION_OPTIONS,
-        mysql_flags: zend_ulong,
-    ) -> enum_func_status;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

@@ -1,4 +1,26 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
+use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_rowp_read_binary_protocol;
+use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_rowp_read_text_protocol;
 extern "C" {
+    fn mysqlnd_result_meta_init(
+        result: *mut MYSQLND_RES,
+        field_count: ::core::ffi::c_uint,
+    ) -> *mut MYSQLND_RES_METADATA;
+    static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
+    fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
+    fn mysqlnd_mempool_save_state(pool: *mut MYSQLND_MEMORY_POOL);
+    fn mysqlnd_mempool_restore_state(pool: *mut MYSQLND_MEMORY_POOL);
+    fn mysqlnd_mempool_destroy(pool: *mut MYSQLND_MEMORY_POOL);
+    fn mysqlnd_mempool_create(arena_size: size_t) -> *mut MYSQLND_MEMORY_POOL;
+    fn mysqlnd_handle_local_infile(
+        conn: *mut MYSQLND_CONN_DATA,
+        filename: *const ::core::ffi::c_char,
+        is_warning: *mut bool,
+    ) -> enum_func_status;
+    static mut mysqlnd_globals: zend_mysqlnd_globals;
+    fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool);
+    fn mysqlnd_error_info_free_contents(info: *mut MYSQLND_ERROR_INFO);
 
 
 
@@ -22,44 +44,8 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_mysqlnd_rowp_read_binary_protocol(
-        row_buffer: *mut MYSQLND_ROW_BUFFER,
-        fields: *mut zval,
-        field_count: ::core::ffi::c_uint,
-        fields_metadata: *const MYSQLND_FIELD,
-        as_int_or_float: bool,
-        stats: *mut MYSQLND_STATS,
-    ) -> enum_func_status;
-    fn php_mysqlnd_rowp_read_text_protocol(
-        row_buffer: *mut MYSQLND_ROW_BUFFER,
-        fields: *mut zval,
-        field_count: ::core::ffi::c_uint,
-        fields_metadata: *const MYSQLND_FIELD,
-        as_int_or_float: bool,
-        stats: *mut MYSQLND_STATS,
-    ) -> enum_func_status;
-    fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
     static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
-    fn mysqlnd_mempool_create(arena_size: size_t) -> *mut MYSQLND_MEMORY_POOL;
-    fn mysqlnd_mempool_destroy(pool: *mut MYSQLND_MEMORY_POOL);
-    fn mysqlnd_mempool_save_state(pool: *mut MYSQLND_MEMORY_POOL);
-    fn mysqlnd_mempool_restore_state(pool: *mut MYSQLND_MEMORY_POOL);
-    static mysqlnd_out_of_sync: *const ::core::ffi::c_char;
-    static mysqlnd_out_of_memory: *const ::core::ffi::c_char;
-    fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool);
-    fn mysqlnd_error_info_free_contents(info: *mut MYSQLND_ERROR_INFO);
-    fn mysqlnd_handle_local_infile(
-        conn: *mut MYSQLND_CONN_DATA,
-        filename: *const ::core::ffi::c_char,
-        is_warning: *mut bool,
-    ) -> enum_func_status;
-    fn mysqlnd_result_meta_init(
-        result: *mut MYSQLND_RES,
-        field_count: ::core::ffi::c_uint,
-    ) -> *mut MYSQLND_RES_METADATA;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
-    static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

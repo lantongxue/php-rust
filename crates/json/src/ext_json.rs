@@ -9,6 +9,39 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn php_json_yyparse(parser: *mut php_json_parser) -> ::core::ffi::c_int;
+    fn php_json_parser_init_ex(
+        parser: *mut php_json_parser,
+        return_value: *mut zval,
+        str: *const ::core::ffi::c_char,
+        str_len: size_t,
+        options: ::core::ffi::c_int,
+        max_depth: ::core::ffi::c_int,
+        methods: *const php_json_parser_methods,
+    );
+    fn php_json_parser_init(
+        parser: *mut php_json_parser,
+        return_value: *mut zval,
+        str: *const ::core::ffi::c_char,
+        str_len: size_t,
+        options: ::core::ffi::c_int,
+        max_depth: ::core::ffi::c_int,
+    );
+    fn php_json_parser_error_code(parser: *const php_json_parser) -> php_json_error_code;
+    fn php_json_get_validate_methods() -> *const php_json_parser_methods;
+    fn php_json_escape_string(
+        buf: *mut smart_str,
+        s: *const ::core::ffi::c_char,
+        len: size_t,
+        options: ::core::ffi::c_int,
+        encoder: *mut php_json_encoder,
+    ) -> zend_result;
+    fn php_json_encode_zval(
+        buf: *mut smart_str,
+        val: *mut zval,
+        options: ::core::ffi::c_int,
+        encoder: *mut php_json_encoder,
+    ) -> zend_result;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -125,39 +158,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_json_encode_zval(
-        buf: *mut smart_str,
-        val: *mut zval,
-        options: ::core::ffi::c_int,
-        encoder: *mut php_json_encoder,
-    ) -> zend_result;
-    fn php_json_escape_string(
-        buf: *mut smart_str,
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        options: ::core::ffi::c_int,
-        encoder: *mut php_json_encoder,
-    ) -> zend_result;
-    fn php_json_parser_init_ex(
-        parser: *mut php_json_parser,
-        return_value: *mut zval,
-        str: *const ::core::ffi::c_char,
-        str_len: size_t,
-        options: ::core::ffi::c_int,
-        max_depth: ::core::ffi::c_int,
-        methods: *const php_json_parser_methods,
-    );
-    fn php_json_parser_init(
-        parser: *mut php_json_parser,
-        return_value: *mut zval,
-        str: *const ::core::ffi::c_char,
-        str_len: size_t,
-        options: ::core::ffi::c_int,
-        max_depth: ::core::ffi::c_int,
-    );
-    fn php_json_parser_error_code(parser: *const php_json_parser) -> php_json_error_code;
-    fn php_json_yyparse(parser: *mut php_json_parser) -> ::core::ffi::c_int;
-    fn php_json_get_validate_methods() -> *const php_json_parser_methods;
     static mut zend_ce_exception: *mut zend_class_entry;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
