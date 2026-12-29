@@ -315,7 +315,7 @@ pub const UINTPTR_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ff
 pub const ZEND_MAX_ALLOWED_STACK_SIZE_UNCHECKED: zend_long = -1 as zend_long;
 pub const ZEND_MAX_ALLOWED_STACK_SIZE_DETECT: zend_long = 0 as zend_long;
 #[inline]
-unsafe fn zend_call_stack_limit(
+fn zend_call_stack_limit(
     mut base: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut reserved_size: size_t,
@@ -323,13 +323,13 @@ unsafe fn zend_call_stack_limit(
     if (size > base as size_t) {
         return ::core::ptr::null_mut::<::core::ffi::c_void>();
     }
-    base = (base as *mut int8_t).offset(-(size as isize)) as *mut ::core::ffi::c_void;
+    base = (base as *mut int8_t).wrapping_offset(-(size as isize)) as *mut ::core::ffi::c_void;
     if ((18446744073709551615 as uintptr_t).wrapping_sub(base as uintptr_t)
         < reserved_size as uintptr_t)
     {
         return UINTPTR_MAX as *mut ::core::ffi::c_void;
     }
-    return (base as *mut int8_t).offset(reserved_size as isize) as *mut ::core::ffi::c_void;
+    return (base as *mut int8_t).wrapping_offset(reserved_size as isize) as *mut ::core::ffi::c_void;
 }
 #[inline]
 extern "C" fn zend_call_stack_default_size() -> size_t {
