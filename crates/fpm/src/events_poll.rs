@@ -2,7 +2,16 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm_events::fpm_event_fire;
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    static mut fpm_globals: fpm_globals_s;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -15,16 +24,7 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn fpm_event_fire(ev: *mut fpm_event_s);
     fn getpid() -> __pid_t;
-    static mut fpm_globals: fpm_globals_s;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     fn poll(
         __fds: *mut pollfd,
         __nfds: nfds_t,
@@ -84,7 +84,6 @@ static mut pollfds: *mut pollfd = ::core::ptr::null::<pollfd>() as *mut pollfd;
 static mut active_pollfds: *mut pollfd = ::core::ptr::null::<pollfd>() as *mut pollfd;
 static mut npollfds: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut next_free_slot: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub extern "C" fn fpm_event_poll_module() -> *mut fpm_event_module_s {
     return &raw mut poll_module;
 }

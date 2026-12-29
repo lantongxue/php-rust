@@ -1,3 +1,4 @@
+use crate::ext_event_php_event::php_event_ssl_data_index;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type ssl_st = php_zend_layout::SslSt;
@@ -134,7 +135,6 @@ extern "C" {
         idx: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
     fn SSL_get_ex_data_X509_STORE_CTX_idx() -> ::core::ffi::c_int;
-    static mut php_event_ssl_data_index: ::core::ffi::c_int;
     fn X509_STORE_CTX_get_ex_data(
         ctx: *const X509_STORE_CTX,
         idx: ::core::ffi::c_int,
@@ -463,7 +463,6 @@ unsafe fn set_ciphers(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_event_ssl_ctx_set_private_key(
     mut ctx: *mut SSL_CTX,
     mut private_key: *const ::core::ffi::c_char,
@@ -496,7 +495,6 @@ pub unsafe extern "C" fn _php_event_ssl_ctx_set_private_key(
     }
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_event_ssl_ctx_set_local_cert(
     mut ctx: *mut SSL_CTX,
     mut certfile: *const ::core::ffi::c_char,
@@ -910,7 +908,6 @@ unsafe fn get_ssl_method(mut in_method: zend_long) -> *mut SSL_METHOD {
     }
     return method;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventSslContext___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1068,7 +1065,6 @@ pub unsafe extern "C" fn zim_EventSslContext___construct(
         ::core::mem::size_of::<*mut SSL_CTX>() as ::core::ffi::c_uint,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventSslContext_setMinProtoVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1119,7 +1115,6 @@ pub unsafe extern "C" fn zim_EventSslContext_setMinProtoVersion(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventSslContext_setMaxProtoVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

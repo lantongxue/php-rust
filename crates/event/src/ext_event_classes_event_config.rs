@@ -1,3 +1,4 @@
+use crate::ext_event_php_event::php_event_get_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_config = php_zend_layout::EventConfig;
@@ -27,7 +28,6 @@ extern "C" {
         max_callbacks: ::core::ffi::c_int,
         min_priority: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_event_get_exception() -> *mut zend_class_entry;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
@@ -205,7 +205,6 @@ use php_zend_helpers::zval_get_type;
 
 use php_zend_helpers::php_event_config_fetch_object;
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventConfig___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -247,7 +246,6 @@ pub unsafe extern "C" fn zim_EventConfig___construct(
     };
     (*cfg).ptr = event_config_new();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventConfig___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -259,7 +257,6 @@ pub unsafe extern "C" fn zim_EventConfig___sleep(
             as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventConfig___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -271,7 +268,6 @@ pub unsafe extern "C" fn zim_EventConfig___wakeup(
             as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventConfig_avoidMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -308,7 +304,6 @@ pub unsafe extern "C" fn zim_EventConfig_avoidMethod(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventConfig_requireFeatures(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -341,7 +336,6 @@ pub unsafe extern "C" fn zim_EventConfig_requireFeatures(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventConfig_setMaxDispatchInterval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -393,7 +387,6 @@ pub unsafe extern "C" fn zim_EventConfig_setMaxDispatchInterval(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventConfig_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

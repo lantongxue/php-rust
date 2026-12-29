@@ -1,3 +1,176 @@
+use crate::ext_event_classes_base::zim_EventBase___construct;
+use crate::ext_event_classes_base::zim_EventBase___sleep;
+use crate::ext_event_classes_base::zim_EventBase___wakeup;
+use crate::ext_event_classes_base::zim_EventBase_free;
+use crate::ext_event_classes_base::zim_EventBase_getMethod;
+use crate::ext_event_classes_base::zim_EventBase_getFeatures;
+use crate::ext_event_classes_base::zim_EventBase_priorityInit;
+use crate::ext_event_classes_base::zim_EventBase_loop;
+use crate::ext_event_classes_base::zim_EventBase_dispatch;
+use crate::ext_event_classes_base::zim_EventBase_exit;
+use crate::ext_event_classes_base::zim_EventBase_stop;
+use crate::ext_event_classes_base::zim_EventBase_set;
+use crate::ext_event_classes_base::zim_EventBase_gotStop;
+use crate::ext_event_classes_base::zim_EventBase_gotExit;
+use crate::ext_event_classes_base::zim_EventBase_getTimeOfDayCached;
+use crate::ext_event_classes_base::zim_EventBase_updateCacheTime;
+use crate::ext_event_classes_base::zim_EventBase_reInit;
+use crate::ext_event_classes_base::zim_EventBase_resume;
+use crate::ext_event_classes_buffer::zim_EventBuffer___construct;
+use crate::ext_event_classes_buffer::zim_EventBuffer_freeze;
+use crate::ext_event_classes_buffer::zim_EventBuffer_unfreeze;
+use crate::ext_event_classes_buffer::zim_EventBuffer_lock;
+use crate::ext_event_classes_buffer::zim_EventBuffer_unlock;
+use crate::ext_event_classes_buffer::zim_EventBuffer_enableLocking;
+use crate::ext_event_classes_buffer::zim_EventBuffer_add;
+use crate::ext_event_classes_buffer::zim_EventBuffer_read;
+use crate::ext_event_classes_buffer::zim_EventBuffer_addBuffer;
+use crate::ext_event_classes_buffer::zim_EventBuffer_appendFrom;
+use crate::ext_event_classes_buffer::zim_EventBuffer_expand;
+use crate::ext_event_classes_buffer::zim_EventBuffer_prepend;
+use crate::ext_event_classes_buffer::zim_EventBuffer_prependBuffer;
+use crate::ext_event_classes_buffer::zim_EventBuffer_drain;
+use crate::ext_event_classes_buffer::zim_EventBuffer_copyout;
+use crate::ext_event_classes_buffer::zim_EventBuffer_readLine;
+use crate::ext_event_classes_buffer::zim_EventBuffer_search;
+use crate::ext_event_classes_buffer::zim_EventBuffer_searchEol;
+use crate::ext_event_classes_buffer::zim_EventBuffer_pullup;
+use crate::ext_event_classes_buffer::zim_EventBuffer_write;
+use crate::ext_event_classes_buffer::zim_EventBuffer_readFrom;
+use crate::ext_event_classes_buffer::zim_EventBuffer_substr;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent___construct;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_free;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_close;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_createPair;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_connect;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_connectHost;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_getDnsErrorString;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_setCallbacks;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_enable;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_disable;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_getEnabled;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_getInput;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_getOutput;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_setWatermark;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_write;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_writeBuffer;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_read;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_readBuffer;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_setPriority;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_setTimeouts;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_createSslFilter;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_sslSocket;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_sslError;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_sslRenegotiate;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_sslGetCipherInfo;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_sslGetCipherName;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_sslGetCipherVersion;
+use crate::ext_event_classes_buffer_event::zim_EventBufferEvent_sslGetProtocol;
+use crate::ext_event_classes_dns::zim_EventDnsBase___construct;
+use crate::ext_event_classes_dns::zim_EventDnsBase_parseResolvConf;
+use crate::ext_event_classes_dns::zim_EventDnsBase_addNameserverIp;
+use crate::ext_event_classes_dns::zim_EventDnsBase_loadHosts;
+use crate::ext_event_classes_dns::zim_EventDnsBase_clearSearch;
+use crate::ext_event_classes_dns::zim_EventDnsBase_addSearch;
+use crate::ext_event_classes_dns::zim_EventDnsBase_setSearchNdots;
+use crate::ext_event_classes_dns::zim_EventDnsBase_setOption;
+use crate::ext_event_classes_dns::zim_EventDnsBase_countNameservers;
+use crate::ext_event_classes_event::zim_Event___construct;
+use crate::ext_event_classes_event::zim_Event_free;
+use crate::ext_event_classes_event::zim_Event_set;
+use crate::ext_event_classes_event::zim_Event_getSupportedMethods;
+use crate::ext_event_classes_event::zim_Event_add;
+use crate::ext_event_classes_event::zim_Event_del;
+use crate::ext_event_classes_event::zim_Event_removeTimer;
+use crate::ext_event_classes_event::zim_Event_setPriority;
+use crate::ext_event_classes_event::zim_Event_pending;
+use crate::ext_event_classes_event::zim_Event_timer;
+use crate::ext_event_classes_event::zim_Event_setTimer;
+use crate::ext_event_classes_event::zim_Event_signal;
+use crate::ext_event_classes_event_config::zim_EventConfig___construct;
+use crate::ext_event_classes_event_config::zim_EventConfig___sleep;
+use crate::ext_event_classes_event_config::zim_EventConfig___wakeup;
+use crate::ext_event_classes_event_config::zim_EventConfig_avoidMethod;
+use crate::ext_event_classes_event_config::zim_EventConfig_requireFeatures;
+use crate::ext_event_classes_event_config::zim_EventConfig_setMaxDispatchInterval;
+use crate::ext_event_classes_event_config::zim_EventConfig_setFlags;
+use crate::ext_event_classes_event_util::zim_EventUtil___construct;
+use crate::ext_event_classes_event_util::zim_EventUtil_getLastSocketErrno;
+use crate::ext_event_classes_event_util::zim_EventUtil_getLastSocketError;
+use crate::ext_event_classes_event_util::zim_EventUtil_sslRandPoll;
+use crate::ext_event_classes_event_util::zim_EventUtil_getSocketName;
+use crate::ext_event_classes_event_util::zim_EventUtil_setSocketOption;
+use crate::ext_event_classes_event_util::zim_EventUtil_getSocketFd;
+use crate::ext_event_classes_event_util::zim_EventUtil_createSocket;
+use crate::ext_event_classes_http::zim_EventHttp___sleep;
+use crate::ext_event_classes_http::zim_EventHttp___wakeup;
+use crate::ext_event_classes_http::zim_EventHttp___construct;
+use crate::ext_event_classes_http::zim_EventHttp_accept;
+use crate::ext_event_classes_http::zim_EventHttp_bind;
+use crate::ext_event_classes_http::zim_EventHttp_setCallback;
+use crate::ext_event_classes_http::zim_EventHttp_setDefaultCallback;
+use crate::ext_event_classes_http::zim_EventHttp_setAllowedMethods;
+use crate::ext_event_classes_http::zim_EventHttp_setMaxBodySize;
+use crate::ext_event_classes_http::zim_EventHttp_setMaxHeadersSize;
+use crate::ext_event_classes_http::zim_EventHttp_setTimeout;
+use crate::ext_event_classes_http::zim_EventHttp_addServerAlias;
+use crate::ext_event_classes_http::zim_EventHttp_removeServerAlias;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection___construct;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection___sleep;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection___wakeup;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_getBase;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_getPeer;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_setLocalAddress;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_setLocalPort;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_setTimeout;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_setMaxHeadersSize;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_setMaxBodySize;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_setRetries;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_makeRequest;
+use crate::ext_event_classes_http_connection::zim_EventHttpConnection_setCloseCallback;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest___sleep;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest___wakeup;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest___construct;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_free;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getCommand;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getHost;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getUri;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getResponseCode;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getInputHeaders;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getOutputHeaders;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getInputBuffer;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getOutputBuffer;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getBufferEvent;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_getConnection;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_closeConnection;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_sendError;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_sendReply;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_sendReplyChunk;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_sendReplyEnd;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_sendReplyStart;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_cancel;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_addHeader;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_clearHeaders;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_removeHeader;
+use crate::ext_event_classes_http_request::zim_EventHttpRequest_findHeader;
+use crate::ext_event_classes_listener::zim_EventListener___construct;
+use crate::ext_event_classes_listener::zim_EventListener___sleep;
+use crate::ext_event_classes_listener::zim_EventListener___wakeup;
+use crate::ext_event_classes_listener::zim_EventListener_free;
+use crate::ext_event_classes_listener::zim_EventListener_enable;
+use crate::ext_event_classes_listener::zim_EventListener_disable;
+use crate::ext_event_classes_listener::zim_EventListener_setCallback;
+use crate::ext_event_classes_listener::zim_EventListener_setErrorCallback;
+use crate::ext_event_classes_listener::zim_EventListener_getBase;
+use crate::ext_event_classes_listener::zim_EventListener_getSocketName;
+use crate::ext_event_classes_ssl_context::zim_EventSslContext___construct;
+use crate::ext_event_classes_ssl_context::zim_EventSslContext_setMinProtoVersion;
+use crate::ext_event_classes_ssl_context::zim_EventSslContext_setMaxProtoVersion;
+use crate::ext_event_src_pe::event_property_entries;
+use crate::ext_event_src_pe::event_bevent_property_entries;
+use crate::ext_event_src_pe::event_buffer_property_entries;
+use crate::ext_event_src_pe::event_listener_property_entries;
+use crate::ext_event_src_pe::event_ssl_context_property_entries;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -28,6 +201,7 @@ pub struct stack_st_void {
     _private: [u8; 0],
 }
 extern "C" {
+    fn _php_event_free_http_cb(cb: *mut php_event_http_cb_t);
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -228,643 +402,7 @@ extern "C" {
         settings: *const OPENSSL_INIT_SETTINGS,
     ) -> ::core::ffi::c_int;
     static mut zend_ce_exception: *mut zend_class_entry;
-    static event_property_entries: [php_event_property_entry_t; 0];
-    static event_bevent_property_entries: [php_event_property_entry_t; 0];
-    static event_buffer_property_entries: [php_event_property_entry_t; 0];
-    static event_listener_property_entries: [php_event_property_entry_t; 0];
-    static event_ssl_context_property_entries: [php_event_property_entry_t; 0];
-    fn _php_event_free_http_cb(cb: *mut php_event_http_cb_t);
     static mut spl_ce_RuntimeException: *mut zend_class_entry;
-    fn zim_EventConfig___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventConfig___sleep(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventConfig___wakeup(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventConfig_avoidMethod(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventConfig_requireFeatures(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventConfig_setMaxDispatchInterval(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventConfig_setFlags(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase___sleep(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase___wakeup(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_getMethod(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_getFeatures(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_priorityInit(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_loop(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_EventBase_dispatch(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_exit(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_EventBase_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_EventBase_stop(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_EventBase_gotStop(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_gotExit(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_getTimeOfDayCached(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_reInit(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_free(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_EventBase_updateCacheTime(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBase_resume(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Event___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Event_free(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Event_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Event_getSupportedMethods(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Event_add(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Event_del(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Event_setPriority(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Event_pending(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Event_removeTimer(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Event_timer(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Event_setTimer(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Event_signal(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_EventDnsBase___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventDnsBase_parseResolvConf(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventDnsBase_addNameserverIp(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventDnsBase_loadHosts(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventDnsBase_clearSearch(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventDnsBase_addSearch(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventDnsBase_setSearchNdots(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventDnsBase_setOption(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventDnsBase_countNameservers(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection___sleep(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection___wakeup(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_getBase(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_getPeer(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_setLocalAddress(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_setLocalPort(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_setTimeout(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_setMaxHeadersSize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_setMaxBodySize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_setRetries(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_makeRequest(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpConnection_setCloseCallback(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp___sleep(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp___wakeup(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp_accept(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp_bind(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_EventHttp_setCallback(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp_setDefaultCallback(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp_setAllowedMethods(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp_setMaxBodySize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp_setMaxHeadersSize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp_setTimeout(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp_addServerAlias(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttp_removeServerAlias(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest___sleep(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest___wakeup(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_free(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getCommand(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getHost(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getUri(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getResponseCode(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getInputHeaders(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getOutputHeaders(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getInputBuffer(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getOutputBuffer(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getBufferEvent(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_getConnection(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_closeConnection(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_sendError(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_sendReply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_sendReplyChunk(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_sendReplyEnd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_sendReplyStart(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_cancel(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_addHeader(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_clearHeaders(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_removeHeader(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventHttpRequest_findHeader(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener___sleep(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener___wakeup(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener_free(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener_enable(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener_disable(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener_setCallback(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener_setErrorCallback(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener_getBase(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventListener_getSocketName(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventUtil___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventUtil_getLastSocketErrno(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventUtil_getLastSocketError(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventUtil_sslRandPoll(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventUtil_getSocketName(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventUtil_getSocketFd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventUtil_setSocketOption(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventUtil_createSocket(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_freeze(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_unfreeze(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_lock(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_unlock(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_enableLocking(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_add(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_read(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_addBuffer(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_appendFrom(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_expand(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_prepend(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_prependBuffer(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_drain(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_copyout(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_readLine(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_search(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_searchEol(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_pullup(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_write(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_readFrom(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBuffer_substr(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_free(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_close(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_connect(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_connectHost(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_getDnsErrorString(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_setCallbacks(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_enable(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_disable(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_getEnabled(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_getInput(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_getOutput(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_setWatermark(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_write(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_writeBuffer(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_read(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_readBuffer(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_createPair(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_setPriority(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_setTimeouts(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_createSslFilter(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_sslSocket(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_sslError(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_sslRenegotiate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_sslGetCipherInfo(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_sslGetCipherName(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_sslGetCipherVersion(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventBufferEvent_sslGetProtocol(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventSslContext___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventSslContext_setMinProtoVersion(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_EventSslContext_setMaxProtoVersion(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1349,48 +887,39 @@ pub const OPENSSL_INIT_ADD_ALL_DIGESTS: ::core::ffi::c_long = 0x8 as ::core::ffi
 pub const SSL_RECEIVED_SHUTDOWN: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const OPENSSL_INIT_LOAD_SSL_STRINGS: ::core::ffi::c_long = 0x200000
     as ::core::ffi::c_long;
-#[no_mangle]
 pub static mut php_event_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_base_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_config_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_bevent_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_buffer_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
 pub static mut php_event_util_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_dns_base_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
 pub static mut php_event_listener_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_http_conn_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
 pub static mut php_event_http_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_http_req_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_ssl_context_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1541,7 +1070,6 @@ static mut event_ssl_context_properties: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub static mut php_event_ssl_data_index: ::core::ffi::c_int = 0;
 static mut event_event_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
@@ -1943,7 +1471,6 @@ pub unsafe extern "C" fn php_event_get_exception_base(
     }
     return zend_ce_exception;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_event_get_exception() -> *mut zend_class_entry {
     return php_event_exception_ce;
 }

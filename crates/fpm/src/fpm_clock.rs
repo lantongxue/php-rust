@@ -3,11 +3,6 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 extern "C" {
-    fn gettimeofday(
-        __tv: *mut timeval,
-        __tz: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn clock_gettime(__clock_id: clockid_t, __tp: *mut timespec) -> ::core::ffi::c_int;
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
@@ -15,6 +10,11 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
+    fn gettimeofday(
+        __tv: *mut timeval,
+        __tz: *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    fn clock_gettime(__clock_id: clockid_t, __tp: *mut timespec) -> ::core::ffi::c_int;
 }
 pub type __time_t = ::core::ffi::c_long;
 pub type __suseconds_t = ::core::ffi::c_long;
@@ -31,7 +31,6 @@ pub const ZLOG_NOTICE: C2RustUnnamed = 2;
 pub const ZLOG_DEBUG: C2RustUnnamed = 1;
 pub const CLOCK_MONOTONIC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 static mut monotonic_works: ::core::ffi::c_int = 0;
-#[no_mangle]
 pub unsafe extern "C" fn fpm_clock_init() -> ::core::ffi::c_int {
     let mut ts: timespec = timespec { tv_sec: 0, tv_nsec: 0 };
     monotonic_works = 0 as ::core::ffi::c_int;

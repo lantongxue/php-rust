@@ -1,4 +1,10 @@
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
 extern "C" {
+    fn mbfl_filt_conv_illegal_output(
+        c: ::core::ffi::c_int,
+        filter: *mut mbfl_convert_filter,
+    ) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
     fn _safe_erealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
@@ -11,12 +17,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn mbfl_filt_conv_illegal_output(
-        c: ::core::ffi::c_int,
-        filter: *mut mbfl_convert_filter,
-    ) -> ::core::ffi::c_int;
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
-    fn mb_illegal_output(bad_cp: uint32_t, fn_0: mb_from_wchar_fn, buf: *mut mb_convert_buf);
 }
 pub type size_t = usize;
 pub type __uint16_t = u16;

@@ -5,6 +5,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm_cleanup::fpm_cleanup_add;
+use crate::zlog::zlog_set_level;
 pub type sockaddr_x25 = php_zend_layout::SockaddrX25;
 pub type sockaddr_ns = php_zend_layout::SockaddrNs;
 pub type sockaddr_iso = php_zend_layout::SockaddrIso;
@@ -20,6 +22,33 @@ pub struct fpm_child_s {
     _private: [u8; 0],
 }
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
+    fn fpm_unix_set_socket_permissions(
+        wp: *mut fpm_worker_pool_s,
+        path: *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn fpm_unix_resolve_socket_permissions(
+        wp: *mut fpm_worker_pool_s,
+    ) -> ::core::ffi::c_int;
+    fn fpm_scoreboard_update(
+        idle: ::core::ffi::c_int,
+        active: ::core::ffi::c_int,
+        lq: ::core::ffi::c_int,
+        lq_len: ::core::ffi::c_int,
+        requests: ::core::ffi::c_int,
+        max_children_reached: ::core::ffi::c_int,
+        slow_rq: ::core::ffi::c_int,
+        memory_max: size_t,
+        action: ::core::ffi::c_int,
+        scoreboard: *mut fpm_scoreboard_s,
+    );
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -128,14 +157,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn unlink(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn zlog_set_level(new_value: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     fn _safe_erealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
@@ -153,31 +174,6 @@ extern "C" {
         _: size_t,
         _: *const ::core::ffi::c_char,
         ...
-    ) -> ::core::ffi::c_int;
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn fpm_scoreboard_update(
-        idle: ::core::ffi::c_int,
-        active: ::core::ffi::c_int,
-        lq: ::core::ffi::c_int,
-        lq_len: ::core::ffi::c_int,
-        requests: ::core::ffi::c_int,
-        max_children_reached: ::core::ffi::c_int,
-        slow_rq: ::core::ffi::c_int,
-        memory_max: size_t,
-        action: ::core::ffi::c_int,
-        scoreboard: *mut fpm_scoreboard_s,
-    );
-    fn fpm_unix_resolve_socket_permissions(
-        wp: *mut fpm_worker_pool_s,
-    ) -> ::core::ffi::c_int;
-    fn fpm_unix_set_socket_permissions(
-        wp: *mut fpm_worker_pool_s,
-        path: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn fpm_cleanup_add(
-        type_0: ::core::ffi::c_int,
-        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-        _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
@@ -870,7 +866,6 @@ unsafe fn fpm_sockets_get_listening_socket(
     );
     return sock;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_sockets_domain_from_address(
     mut address: *mut ::core::ffi::c_char,
 ) -> fpm_address_domain {
@@ -1090,7 +1085,6 @@ unsafe extern "C" fn fpm_socket_af_unix_listening_socket(
         ::core::mem::size_of::<sockaddr_un>() as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_sockets_init_main() -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_uint = 0;
     let mut lq_len: ::core::ffi::c_uint = 0;

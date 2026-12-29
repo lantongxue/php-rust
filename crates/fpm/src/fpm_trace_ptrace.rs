@@ -3,8 +3,6 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 extern "C" {
-    fn ptrace(__request: __ptrace_request, ...) -> ::core::ffi::c_long;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
@@ -12,6 +10,8 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
+    fn ptrace(__request: __ptrace_request, ...) -> ::core::ffi::c_long;
+    fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type __pid_t = ::core::ffi::c_int;
 pub type pid_t = __pid_t;
@@ -83,12 +83,10 @@ pub unsafe extern "C" fn fpm_trace_signal(mut pid: pid_t) -> ::core::ffi::c_int 
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_trace_ready(mut pid: pid_t) -> ::core::ffi::c_int {
     traced_pid = pid;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_trace_close(mut pid: pid_t) -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_long
         > ptrace(
@@ -111,7 +109,6 @@ pub unsafe extern "C" fn fpm_trace_close(mut pid: pid_t) -> ::core::ffi::c_int {
     traced_pid = 0 as ::core::ffi::c_int as pid_t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_trace_get_long(
     mut addr: ::core::ffi::c_long,
     mut data: *mut ::core::ffi::c_long,

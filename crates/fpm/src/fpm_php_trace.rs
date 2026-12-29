@@ -5,6 +5,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm_trace::fpm_trace_get_strz;
+use crate::fpm_trace_ptrace::fpm_trace_ready;
+use crate::fpm_trace_ptrace::fpm_trace_close;
+use crate::fpm_trace_ptrace::fpm_trace_get_long;
+use crate::zlog::zlog_print_time;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -14,6 +19,26 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    fn fpm_scoreboard_update(
+        idle: ::core::ffi::c_int,
+        active: ::core::ffi::c_int,
+        lq: ::core::ffi::c_int,
+        lq_len: ::core::ffi::c_int,
+        requests: ::core::ffi::c_int,
+        max_children_reached: ::core::ffi::c_int,
+        slow_rq: ::core::ffi::c_int,
+        memory_max: size_t,
+        action: ::core::ffi::c_int,
+        scoreboard: *mut fpm_scoreboard_s,
+    );
+    fn fpm_pctl_kill(pid: pid_t, how: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -35,42 +60,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     static mut sapi_globals: sapi_globals_struct;
-    fn fpm_trace_ready(pid: pid_t) -> ::core::ffi::c_int;
-    fn fpm_trace_close(pid: pid_t) -> ::core::ffi::c_int;
-    fn fpm_trace_get_long(
-        addr: ::core::ffi::c_long,
-        data: *mut ::core::ffi::c_long,
-    ) -> ::core::ffi::c_int;
-    fn fpm_trace_get_strz(
-        buf: *mut ::core::ffi::c_char,
-        sz: size_t,
-        addr: ::core::ffi::c_long,
-    ) -> ::core::ffi::c_int;
-    fn fpm_scoreboard_update(
-        idle: ::core::ffi::c_int,
-        active: ::core::ffi::c_int,
-        lq: ::core::ffi::c_int,
-        lq_len: ::core::ffi::c_int,
-        requests: ::core::ffi::c_int,
-        max_children_reached: ::core::ffi::c_int,
-        slow_rq: ::core::ffi::c_int,
-        memory_max: size_t,
-        action: ::core::ffi::c_int,
-        scoreboard: *mut fpm_scoreboard_s,
-    );
-    fn zlog_print_time(
-        tv: *mut timeval,
-        timebuf: *mut ::core::ffi::c_char,
-        timebuf_len: size_t,
-    ) -> size_t;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn fpm_pctl_kill(pid: pid_t, how: ::core::ffi::c_int) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

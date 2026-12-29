@@ -2,7 +2,46 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm_cleanup::fpm_cleanup_add;
+use crate::fpm_events::fpm_event_fire;
+use crate::fpm_events::fpm_event_set;
+use crate::fpm_events::fpm_event_add;
+use crate::fpm_events::fpm_event_del;
+use crate::fpm_process_ctl::fpm_pctl;
+use crate::fpm_process_ctl::fpm_pctl_can_spawn_children;
+use crate::fpm_process_ctl::fpm_pctl_child_exited;
+use crate::fpm_process_ctl::fpm_pctl_on_socket_accept;
+use crate::fpm_signals::fpm_signal_names;
+use crate::fpm_signals::fpm_signals_child_block;
+use crate::fpm_signals::fpm_signals_unblock;
+use crate::zlog::zlog_stream_close;
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
+    fn fpm_unix_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
+    fn fpm_stdio_prepare_pipes(child: *mut fpm_child_s) -> ::core::ffi::c_int;
+    fn fpm_stdio_parent_use_pipes(child: *mut fpm_child_s) -> ::core::ffi::c_int;
+    fn fpm_stdio_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
+    fn fpm_stdio_discard_pipes(child: *mut fpm_child_s) -> ::core::ffi::c_int;
+    fn fpm_stdio_child_use_pipes(child: *mut fpm_child_s);
+    fn fpm_status_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
+    fn fpm_signals_init_child() -> ::core::ffi::c_int;
+    fn fpm_scoreboard_proc_free(child: *mut fpm_child_s);
+    fn fpm_scoreboard_proc_alloc(child: *mut fpm_child_s) -> ::core::ffi::c_int;
+    fn fpm_scoreboard_free(wp: *mut fpm_worker_pool_s);
+    fn fpm_scoreboard_child_use(child: *mut fpm_child_s, pid: pid_t);
+    fn fpm_php_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
+    fn fpm_log_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
+    static mut fpm_globals: fpm_globals_s;
+    static mut fpm_global_config: fpm_global_config_s;
+    fn fpm_env_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
+    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn exit(__status: ::core::ffi::c_int) -> !;
@@ -20,7 +59,6 @@ extern "C" {
         __stat_loc: *mut ::core::ffi::c_int,
         __options: ::core::ffi::c_int,
     ) -> __pid_t;
-    static mut fpm_globals: fpm_globals_s;
     fn __errno_location() -> *mut ::core::ffi::c_int;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
@@ -28,66 +66,11 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    static mut fpm_global_config: fpm_global_config_s;
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn fpm_event_fire(ev: *mut fpm_event_s);
-    fn fpm_event_set(
-        ev: *mut fpm_event_s,
-        fd: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        callback: php_zend_layout::OptExternFn3<*mut fpm_event_s, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>,
-        arg: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn fpm_event_add(
-        ev: *mut fpm_event_s,
-        timeout: ::core::ffi::c_ulong,
-    ) -> ::core::ffi::c_int;
-    fn fpm_event_del(ev: *mut fpm_event_s) -> ::core::ffi::c_int;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zlog_stream_close(stream: *mut zlog_stream) -> zlog_bool;
-    fn fpm_scoreboard_free(wp: *mut fpm_worker_pool_s);
-    fn fpm_scoreboard_child_use(child: *mut fpm_child_s, pid: pid_t);
-    fn fpm_scoreboard_proc_free(child: *mut fpm_child_s);
-    fn fpm_scoreboard_proc_alloc(child: *mut fpm_child_s) -> ::core::ffi::c_int;
-    fn fpm_signals_init_child() -> ::core::ffi::c_int;
-    fn fpm_signals_child_block() -> ::core::ffi::c_int;
-    fn fpm_signals_unblock() -> ::core::ffi::c_int;
-    static mut fpm_signal_names: [*const ::core::ffi::c_char; 66];
     fn fcntl(
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn fpm_pctl(new_state: ::core::ffi::c_int, action: ::core::ffi::c_int);
-    fn fpm_pctl_can_spawn_children() -> ::core::ffi::c_int;
-    fn fpm_pctl_on_socket_accept(
-        ev: *mut fpm_event_s,
-        which: ::core::ffi::c_short,
-        arg: *mut ::core::ffi::c_void,
-    );
-    fn fpm_pctl_child_exited() -> ::core::ffi::c_int;
-    fn fpm_php_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
-    fn fpm_cleanup_add(
-        type_0: ::core::ffi::c_int,
-        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-        _: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn fpm_stdio_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
-    fn fpm_stdio_prepare_pipes(child: *mut fpm_child_s) -> ::core::ffi::c_int;
-    fn fpm_stdio_child_use_pipes(child: *mut fpm_child_s);
-    fn fpm_stdio_parent_use_pipes(child: *mut fpm_child_s) -> ::core::ffi::c_int;
-    fn fpm_stdio_discard_pipes(child: *mut fpm_child_s) -> ::core::ffi::c_int;
-    fn fpm_unix_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
-    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    fn fpm_status_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
-    fn fpm_log_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
-    fn fpm_env_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;
@@ -381,7 +364,6 @@ pub unsafe extern "C" fn fpm_children_free(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_children_bury() {
     let mut status: ::core::ffi::c_int = 0;
     let mut pid: pid_t = 0;
@@ -794,7 +776,6 @@ pub unsafe extern "C" fn fpm_children_create_initial(
         1 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_children_init_main() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_threshold)
         && php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_interval)

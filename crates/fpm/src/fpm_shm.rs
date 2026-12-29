@@ -3,6 +3,13 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
     fn mmap(
         __addr: *mut ::core::ffi::c_void,
         __len: size_t,
@@ -14,13 +21,6 @@ extern "C" {
     fn munmap(__addr: *mut ::core::ffi::c_void, __len: size_t) -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
     fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type __off_t = ::core::ffi::c_long;
 pub type size_t = usize;
@@ -40,7 +40,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 static mut fpm_shm_size: size_t = 0 as size_t;
-#[no_mangle]
 pub unsafe extern "C" fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut mem: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
@@ -79,7 +78,6 @@ pub unsafe extern "C" fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_
     fpm_shm_size = fpm_shm_size.wrapping_add(size);
     return mem;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_shm_free(
     mut mem: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -109,7 +107,6 @@ pub unsafe extern "C" fn fpm_shm_free(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_shm_get_size_allocated() -> size_t {
     return fpm_shm_size;
 }

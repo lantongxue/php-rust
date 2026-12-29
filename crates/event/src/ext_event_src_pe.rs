@@ -1,3 +1,6 @@
+use crate::ext_event_classes_ssl_context::_php_event_ssl_ctx_set_private_key;
+use crate::ext_event_classes_ssl_context::_php_event_ssl_ctx_set_local_cert;
+use crate::ext_event_php_event::php_event_buffer_ce;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event = php_zend_layout::Event;
@@ -72,16 +75,6 @@ extern "C" {
         bev: *mut bufferevent,
         allow_dirty_shutdown: ::core::ffi::c_int,
     );
-    static mut php_event_buffer_ce: *mut zend_class_entry;
-    fn _php_event_ssl_ctx_set_private_key(
-        ctx: *mut SSL_CTX,
-        private_key: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn _php_event_ssl_ctx_set_local_cert(
-        ctx: *mut SSL_CTX,
-        certfile: *const ::core::ffi::c_char,
-        private_key: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -758,7 +751,6 @@ unsafe extern "C" fn event_ssl_context_local_pk_prop_read(
     }
     return retval;
 }
-#[no_mangle]
 pub static event_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 3]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"pending\0" as *const u8 as *const ::core::ffi::c_char,
@@ -796,7 +788,6 @@ pub static event_property_entries: php_zend_helpers::SyncStatic<[php_event_prope
             get_ptr_ptr_func: None,
         },
     ]);
-#[no_mangle]
 pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 6]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"priority\0" as *const u8 as *const ::core::ffi::c_char,
@@ -874,7 +865,6 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             get_ptr_ptr_func: None,
         },
     ]);
-#[no_mangle]
 pub static event_buffer_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 3]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"length\0" as *const u8 as *const ::core::ffi::c_char,
@@ -906,7 +896,6 @@ pub static event_buffer_property_entries: php_zend_helpers::SyncStatic<[php_even
             get_ptr_ptr_func: None,
         },
     ]);
-#[no_mangle]
 pub static event_listener_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 2]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"fd\0" as *const u8 as *const ::core::ffi::c_char,
@@ -927,7 +916,6 @@ pub static event_listener_property_entries: php_zend_helpers::SyncStatic<[php_ev
             get_ptr_ptr_func: None,
         },
     ]);
-#[no_mangle]
 pub static event_ssl_context_property_entries: php_zend_helpers::SyncStatic<[php_event_property_entry_t; 3]> = php_zend_helpers::SyncStatic([
         _php_event_property_entry_t {
             name: b"local_cert\0" as *const u8 as *const ::core::ffi::c_char,

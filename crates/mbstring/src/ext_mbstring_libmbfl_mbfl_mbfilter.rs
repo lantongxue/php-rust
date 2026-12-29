@@ -1,10 +1,20 @@
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_init;
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn mbfl_string_init(string: *mut mbfl_string);
+    fn mbfl_memory_device_result(
+        device: *mut mbfl_memory_device,
+        result: *mut mbfl_string,
+    ) -> *mut mbfl_string;
+    fn mbfl_memory_device_output(
+        c: ::core::ffi::c_int,
+        data: *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    fn mbfl_memory_device_clear(device: *mut mbfl_memory_device);
+    fn mbfl_filter_output_null(
+        c: ::core::ffi::c_int,
+        data: *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    static mbfl_encoding_wchar: mbfl_encoding;
     fn mbfl_convert_filter_new(
         from: *const mbfl_encoding,
         to: *const mbfl_encoding,
@@ -14,22 +24,12 @@ extern "C" {
     ) -> *mut mbfl_convert_filter;
     fn mbfl_convert_filter_delete(filter: *mut mbfl_convert_filter);
     fn mbfl_convert_filter_copy(src: *mut mbfl_convert_filter, dist: *mut mbfl_convert_filter);
-    fn mbfl_string_init(string: *mut mbfl_string);
-    fn mbfl_memory_device_init(device: *mut mbfl_memory_device, initsz: size_t, allocsz: size_t);
-    fn mbfl_memory_device_clear(device: *mut mbfl_memory_device);
-    fn mbfl_memory_device_result(
-        device: *mut mbfl_memory_device,
-        result: *mut mbfl_string,
-    ) -> *mut mbfl_string;
-    fn mbfl_memory_device_output(
-        c: ::core::ffi::c_int,
-        data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn mbfl_filter_output_null(
-        c: ::core::ffi::c_int,
-        data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    static mbfl_encoding_wchar: mbfl_encoding;
+    fn memcpy(
+        __dest: *mut ::core::ffi::c_void,
+        __src: *const ::core::ffi::c_void,
+        __n: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

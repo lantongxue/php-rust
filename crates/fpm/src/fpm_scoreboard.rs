@@ -2,7 +2,17 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm_shm::fpm_shm_alloc;
+use crate::fpm_shm::fpm_shm_free;
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
@@ -17,16 +27,6 @@ extern "C" {
     ) -> size_t;
     fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
     fn getpid() -> __pid_t;
-    fn fpm_shm_alloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn fpm_shm_free(mem: *mut ::core::ffi::c_void, size: size_t) -> ::core::ffi::c_int;
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     fn time(__timer: *mut time_t) -> time_t;
     fn sched_yield() -> ::core::ffi::c_int;
 }
@@ -1003,7 +1003,6 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_alloc(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_scoreboard_get_tick() -> ::core::ffi::c_float {
     return fpm_scoreboard_tick;
 }

@@ -5,6 +5,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm_cleanup::fpm_cleanups_run;
+use crate::fpm_clock::fpm_clock_init;
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 #[repr(C)]
@@ -12,6 +14,16 @@ pub struct fpm_child_s {
     _private: [u8; 0],
 }
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
+    static mut fpm_globals: fpm_globals_s;
+    static mut fpm_global_config: fpm_global_config_s;
     fn strtoul(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -76,18 +88,6 @@ extern "C" {
         __group: __gid_t,
     ) -> ::core::ffi::c_int;
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    static mut fpm_globals: fpm_globals_s;
-    fn fpm_cleanups_run(type_0: ::core::ffi::c_int);
-    static mut fpm_global_config: fpm_global_config_s;
-    fn fpm_clock_init() -> ::core::ffi::c_int;
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

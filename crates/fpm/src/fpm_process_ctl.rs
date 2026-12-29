@@ -2,39 +2,15 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm_cleanup::fpm_cleanup_add;
+use crate::fpm_cleanup::fpm_cleanups_run;
+use crate::fpm_conf::fpm_conf_unlink_pid;
+use crate::fpm_events::fpm_event_set;
+use crate::fpm_events::fpm_event_add;
+use crate::fpm_signals::fpm_signal_names;
+use crate::fpm_signals::fpm_signals_block;
+use crate::fpm_stdio::fpm_stdio_restore_original_stderr;
 extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn exit(__status: ::core::ffi::c_int) -> !;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn kill(__pid: __pid_t, __sig: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn execvp(
-        __file: *const ::core::ffi::c_char,
-        __argv: *const *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn getpid() -> __pid_t;
-    static mut fpm_globals: fpm_globals_s;
-    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    static mut fpm_global_config: fpm_global_config_s;
-    fn fpm_conf_unlink_pid() -> ::core::ffi::c_int;
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn fpm_children_make(
-        wp: *mut fpm_worker_pool_s,
-        in_event_loop: ::core::ffi::c_int,
-        nb_to_spawn: ::core::ffi::c_int,
-        is_debug: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn fpm_event_set(
-        ev: *mut fpm_event_s,
-        fd: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        callback: php_zend_layout::OptExternFn3<*mut fpm_event_s, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>,
-        arg: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn fpm_event_add(
-        ev: *mut fpm_event_s,
-        timeout: ::core::ffi::c_ulong,
-    ) -> ::core::ffi::c_int;
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
@@ -42,7 +18,12 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    fn fpm_scoreboard_update_begin(scoreboard: *mut fpm_scoreboard_s);
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
+    fn fpm_socket_get_listening_queue(
+        sock: ::core::ffi::c_int,
+        cur_lq: *mut ::core::ffi::c_uint,
+        max_lq: *mut ::core::ffi::c_uint,
+    ) -> ::core::ffi::c_int;
     fn fpm_scoreboard_update_commit(
         idle: ::core::ffi::c_int,
         active: ::core::ffi::c_int,
@@ -55,6 +36,7 @@ extern "C" {
         action: ::core::ffi::c_int,
         scoreboard: *mut fpm_scoreboard_s,
     );
+    fn fpm_scoreboard_update_begin(scoreboard: *mut fpm_scoreboard_s);
     fn fpm_scoreboard_update(
         idle: ::core::ffi::c_int,
         active: ::core::ffi::c_int,
@@ -67,6 +49,11 @@ extern "C" {
         action: ::core::ffi::c_int,
         scoreboard: *mut fpm_scoreboard_s,
     );
+    fn fpm_request_last_activity(
+        child: *mut fpm_child_s,
+        tv: *mut timeval,
+    ) -> ::core::ffi::c_int;
+    fn fpm_request_is_idle(child: *mut fpm_child_s) -> ::core::ffi::c_int;
     fn fpm_request_check_timed_out(
         child: *mut fpm_child_s,
         tv: *mut timeval,
@@ -74,27 +61,25 @@ extern "C" {
         slowlog_timeout: ::core::ffi::c_int,
         track_finished: ::core::ffi::c_int,
     );
-    fn fpm_request_is_idle(child: *mut fpm_child_s) -> ::core::ffi::c_int;
-    fn fpm_request_last_activity(
-        child: *mut fpm_child_s,
-        tv: *mut timeval,
+    static mut fpm_globals: fpm_globals_s;
+    static mut fpm_global_config: fpm_global_config_s;
+    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
+    fn fpm_children_make(
+        wp: *mut fpm_worker_pool_s,
+        in_event_loop: ::core::ffi::c_int,
+        nb_to_spawn: ::core::ffi::c_int,
+        is_debug: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn fpm_signals_block() -> ::core::ffi::c_int;
-    static mut fpm_signal_names: [*const ::core::ffi::c_char; 66];
-    fn fpm_cleanup_add(
-        type_0: ::core::ffi::c_int,
-        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-        _: *mut ::core::ffi::c_void,
+    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
+    fn free(__ptr: *mut ::core::ffi::c_void);
+    fn exit(__status: ::core::ffi::c_int) -> !;
+    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
+    fn kill(__pid: __pid_t, __sig: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    fn execvp(
+        __file: *const ::core::ffi::c_char,
+        __argv: *const *mut ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn fpm_cleanups_run(type_0: ::core::ffi::c_int);
-    fn fpm_socket_get_listening_queue(
-        sock: ::core::ffi::c_int,
-        cur_lq: *mut ::core::ffi::c_uint,
-        max_lq: *mut ::core::ffi::c_uint,
-    ) -> ::core::ffi::c_int;
-    fn fpm_stdio_restore_original_stderr(
-        close_after_restore: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
+    fn getpid() -> __pid_t;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;
@@ -578,7 +563,6 @@ unsafe fn fpm_pctl_action_next() {
     fpm_signal_sent = sig;
     fpm_pctl_timeout_set(timeout);
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_pctl(
     mut new_state: ::core::ffi::c_int,
     mut action: ::core::ffi::c_int,
@@ -665,12 +649,10 @@ pub unsafe extern "C" fn fpm_pctl(
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_pctl_can_spawn_children() -> ::core::ffi::c_int {
     return (fpm_state == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int)
         as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
     if fpm_state == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
@@ -683,7 +665,6 @@ pub unsafe extern "C" fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_pctl_init_main() -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;
     saved_argc = fpm_globals.argc;
@@ -978,7 +959,6 @@ unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut time
         wp = (*wp).next;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_pctl_heartbeat(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
@@ -1028,7 +1008,6 @@ pub unsafe extern "C" fn fpm_pctl_heartbeat(
     );
     fpm_event_add(&raw mut heartbeat, fpm_globals.heartbeat as ::core::ffi::c_ulong);
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
@@ -1073,7 +1052,6 @@ pub unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
         FPM_IDLE_SERVER_MAINTENANCE_HEARTBEAT as ::core::ffi::c_ulong,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_pctl_on_socket_accept(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,

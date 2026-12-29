@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm_cleanup::fpm_cleanup_add;
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 #[repr(C)]
@@ -12,6 +13,8 @@ pub struct fpm_child_s {
     _private: [u8; 0],
 }
 extern "C" {
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
+    static mut fpm_globals: fpm_globals_s;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
@@ -45,13 +48,6 @@ extern "C" {
     ) -> size_t;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut environ: *mut *mut ::core::ffi::c_char;
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    static mut fpm_globals: fpm_globals_s;
-    fn fpm_cleanup_add(
-        type_0: ::core::ffi::c_int,
-        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-        _: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

@@ -1,4 +1,11 @@
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
 extern "C" {
+    fn mbfl_filt_conv_illegal_output(
+        c: ::core::ffi::c_int,
+        filter: *mut mbfl_convert_filter,
+    ) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -21,13 +28,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn mbfl_filt_conv_illegal_output(
-        c: ::core::ffi::c_int,
-        filter: *mut mbfl_convert_filter,
-    ) -> ::core::ffi::c_int;
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
-    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
-    fn mb_illegal_output(bad_cp: uint32_t, fn_0: mb_from_wchar_fn, buf: *mut mb_convert_buf);
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -273,7 +273,6 @@ unsafe fn mbfl_bisec_srch(
     }
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_bisec_srch2(
     mut w: ::core::ffi::c_int,
     mut tbl: *const ::core::ffi::c_ushort,
@@ -2010,7 +2009,6 @@ extern "C" fn convert_emoji_cp(mut cp: ::core::ffi::c_int) -> ::core::ffi::c_int
     }
     return cp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfilter_sjis_emoji_kddi2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
@@ -13249,7 +13247,6 @@ unsafe extern "C" fn mb_wchar_to_sjismac(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfilter_sjis_emoji_docomo2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
@@ -13287,7 +13284,6 @@ pub unsafe extern "C" fn mbfilter_sjis_emoji_docomo2unicode(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfilter_sjis_emoji_sb2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,

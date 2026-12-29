@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm_cleanup::fpm_cleanup_add;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -20,6 +21,16 @@ pub struct fpm_child_s {
     _private: [u8; 0],
 }
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    fn fpm_worker_pool_free_limit_extensions(
+        limit_extensions_0: *mut *mut ::core::ffi::c_char,
+    );
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -95,21 +106,6 @@ extern "C" {
     );
     fn fcgi_terminate();
     fn fcgi_set_allowed_clients(ip: *mut ::core::ffi::c_char);
-    fn fpm_worker_pool_free_limit_extensions(
-        limit_extensions_0: *mut *mut ::core::ffi::c_char,
-    );
-    fn fpm_cleanup_add(
-        type_0: ::core::ffi::c_int,
-        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-        _: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -494,7 +490,6 @@ pub const FPM_PHP_INI_ALTERING_ERROR: ::core::ffi::c_int = -(1 as ::core::ffi::c
 pub const FPM_PHP_INI_APPLIED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FPM_PHP_INI_EXTENSION_FAILED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const FPM_PHP_INI_EXTENSION_LOADED: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn fpm_php_apply_defines_ex(
     mut kv: *mut key_value_s,
     mut mode: ::core::ffi::c_int,
@@ -628,11 +623,9 @@ unsafe extern "C" fn fpm_php_cleanup(
         fpm_worker_pool_free_limit_extensions(limit_extensions);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_php_soft_quit() {
     fcgi_terminate();
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_php_init_main() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int
         > fpm_cleanup_add(
@@ -664,7 +657,6 @@ pub unsafe extern "C" fn fpm_php_init_child(
     php_child_init();
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_php_limit_extensions(
     mut path: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {

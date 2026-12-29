@@ -1,3 +1,4 @@
+use crate::ext_event_php_event::php_event_get_exception;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -116,7 +117,6 @@ extern "C" {
         len: size_t,
     ) -> *const ::core::ffi::c_char;
     fn event_base_loopbreak(_: *mut event_base) -> ::core::ffi::c_int;
-    fn php_event_get_exception() -> *mut zend_class_entry;
     static mut zend_ce_exception: *mut zend_class_entry;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
@@ -437,7 +437,6 @@ pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 use php_zend_helpers::socket_from_obj;
 
-#[no_mangle]
 pub unsafe extern "C" fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
     let mut file_desc: php_socket_t = -(1 as php_socket_t);
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -569,7 +568,6 @@ pub unsafe extern "C" fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_
     }
     return file_desc;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_event_getsockname(
     mut fd: ::core::ffi::c_int,
     mut pzaddr: *mut zval,
@@ -791,7 +789,6 @@ pub unsafe extern "C" fn _php_event_getsockname(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_event_call_or_break(
     mut base: *mut event_base,
     mut fci: *mut zend_fcall_info,

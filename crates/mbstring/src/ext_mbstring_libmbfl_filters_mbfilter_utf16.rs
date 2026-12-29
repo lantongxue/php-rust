@@ -1,3 +1,4 @@
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, __m256i, _mm256_alignr_epi8, _mm256_and_si256, _mm256_castsi256_si128,
@@ -26,6 +27,12 @@ pub type __m128i_u = __m128i;
 pub type __m256i_u = __m256i;
 
 extern "C" {
+    fn mbfl_filt_conv_illegal_output(
+        c: ::core::ffi::c_int,
+        filter: *mut mbfl_convert_filter,
+    ) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -48,13 +55,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn mbfl_filt_conv_illegal_output(
-        c: ::core::ffi::c_int,
-        filter: *mut mbfl_convert_filter,
-    ) -> ::core::ffi::c_int;
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
-    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
-    fn mb_illegal_output(bad_cp: uint32_t, fn_0: mb_from_wchar_fn, buf: *mut mb_convert_buf);
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -333,7 +333,6 @@ unsafe extern "C" fn mb_wchar_to_utf16le(
 ) {
     wchar_to_utf16le_ptr.expect("non-null function pointer")(in_0, len, buf, end);
 }
-#[no_mangle]
 pub unsafe extern "C" fn init_convert_utf16() {
     #[cfg(target_arch = "x86_64")]
     if std::arch::is_x86_feature_detected!("avx2") {

@@ -2,19 +2,19 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm_children::fpm_children_init_main;
+use crate::fpm_cleanup::fpm_cleanups_run;
+use crate::fpm_conf::fpm_conf_write_pid;
+use crate::fpm_events::fpm_event_loop;
+use crate::fpm_php::fpm_php_init_main;
+use crate::fpm_process_ctl::fpm_pctl;
+use crate::fpm_process_ctl::fpm_pctl_init_main;
+use crate::fpm_signals::fpm_signals_init_main;
+use crate::fpm_sockets::fpm_sockets_init_main;
+use crate::fpm_stdio::fpm_stdio_init_main;
+use crate::fpm_stdio::fpm_stdio_init_final;
+use crate::fpm_worker_pool::fpm_worker_pool_init_main;
 extern "C" {
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn fpm_conf_init_main(
-        test_conf: ::core::ffi::c_int,
-        force_daemon: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn fpm_conf_write_pid() -> ::core::ffi::c_int;
-    fn fpm_worker_pool_init_main() -> ::core::ffi::c_int;
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn fpm_children_create_initial(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
-    fn fpm_children_init_main() -> ::core::ffi::c_int;
-    fn fpm_event_loop(err: ::core::ffi::c_int);
-    fn fpm_event_init_main() -> ::core::ffi::c_int;
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
@@ -22,17 +22,17 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    fn fpm_scoreboard_init_main() -> ::core::ffi::c_int;
-    fn fpm_signals_init_main() -> ::core::ffi::c_int;
-    fn fpm_env_init_main() -> ::core::ffi::c_int;
-    fn fpm_cleanups_run(type_0: ::core::ffi::c_int);
-    fn fpm_php_init_main() -> ::core::ffi::c_int;
-    fn fpm_sockets_init_main() -> ::core::ffi::c_int;
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn fpm_unix_init_main() -> ::core::ffi::c_int;
-    fn fpm_pctl(new_state: ::core::ffi::c_int, action: ::core::ffi::c_int);
-    fn fpm_pctl_init_main() -> ::core::ffi::c_int;
-    fn fpm_stdio_init_main() -> ::core::ffi::c_int;
-    fn fpm_stdio_init_final() -> ::core::ffi::c_int;
+    fn fpm_scoreboard_init_main() -> ::core::ffi::c_int;
+    fn fpm_event_init_main() -> ::core::ffi::c_int;
+    fn fpm_env_init_main() -> ::core::ffi::c_int;
+    fn fpm_conf_init_main(
+        test_conf: ::core::ffi::c_int,
+        force_daemon: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn fpm_children_create_initial(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
+    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;
@@ -144,7 +144,6 @@ pub static mut fpm_globals: fpm_globals_s = fpm_globals_s {
     force_stderr: 0 as ::core::ffi::c_int,
     send_config_pipe: [0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int],
 };
-#[no_mangle]
 pub unsafe extern "C" fn fpm_init(
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut ::core::ffi::c_char,

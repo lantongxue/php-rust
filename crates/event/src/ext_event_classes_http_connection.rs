@@ -1,3 +1,10 @@
+use crate::ext_event_php_event::php_event_base_ce;
+use crate::ext_event_php_event::php_event_dns_base_ce;
+use crate::ext_event_php_event::php_event_http_req_ce;
+use crate::ext_event_php_event::php_event_ssl_context_ce;
+use crate::ext_event_php_event::php_event_ssl_data_index;
+use crate::ext_event_php_event::php_event_get_exception;
+use crate::ext_event_src_util::php_event_call_or_break;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
@@ -128,25 +135,12 @@ extern "C" {
         idx: ::core::ffi::c_int,
         data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn php_event_get_exception() -> *mut zend_class_entry;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    fn php_event_call_or_break(
-        base: *mut event_base,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        cleanup_cb: php_event_break_loop_cleanup,
-        cleanup_data: *mut ::core::ffi::c_void,
-    );
-    static mut php_event_ssl_data_index: ::core::ffi::c_int;
-    static mut php_event_base_ce: *mut zend_class_entry;
-    static mut php_event_ssl_context_ce: *mut zend_class_entry;
-    static mut php_event_dns_base_ce: *mut zend_class_entry;
-    static mut php_event_http_req_ce: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -528,7 +522,6 @@ unsafe extern "C" fn _conn_close_cb(
             as *mut zval,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -669,7 +662,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection___construct(
     }
     (*evcon).data_closecb.u1.type_info = IS_UNDEF as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -681,7 +673,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection___sleep(
             as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -693,7 +684,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection___wakeup(
             as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_getBase(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -765,7 +755,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection_getBase(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_getPeer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -819,7 +808,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection_getPeer(
     (*__z_0).value.lval = port as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_setLocalAddress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -854,7 +842,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setLocalAddress(
     };
     evhttp_connection_set_local_address((*evcon).conn, address);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_setLocalPort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -885,7 +872,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setLocalPort(
     };
     evhttp_connection_set_local_port((*evcon).conn, port as uint16_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_setTimeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -916,7 +902,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setTimeout(
     };
     evhttp_connection_set_timeout((*evcon).conn, timeout as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_setMaxHeadersSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -947,7 +932,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setMaxHeadersSize(
     };
     evhttp_connection_set_max_headers_size((*evcon).conn, max_size as ssize_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_setMaxBodySize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -978,7 +962,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setMaxBodySize(
     };
     evhttp_connection_set_max_body_size((*evcon).conn, max_size as ssize_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_setRetries(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1009,7 +992,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setRetries(
     };
     evhttp_connection_set_retries((*evcon).conn, retries as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_makeRequest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1077,7 +1059,6 @@ pub unsafe extern "C" fn zim_EventHttpConnection_makeRequest(
     (*http_req).internal = 1 as ::core::ffi::c_int != 0;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventHttpConnection_setCloseCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

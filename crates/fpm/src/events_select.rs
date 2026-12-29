@@ -2,17 +2,8 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm_events::fpm_event_fire;
 extern "C" {
-    fn select(
-        __nfds: ::core::ffi::c_int,
-        __readfds: *mut fd_set,
-        __writefds: *mut fd_set,
-        __exceptfds: *mut fd_set,
-        __timeout: *mut timeval,
-    ) -> ::core::ffi::c_int;
-    fn fpm_event_fire(ev: *mut fpm_event_s);
-    fn getpid() -> __pid_t;
-    static mut fpm_globals: fpm_globals_s;
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
@@ -20,6 +11,15 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
+    static mut fpm_globals: fpm_globals_s;
+    fn select(
+        __nfds: ::core::ffi::c_int,
+        __readfds: *mut fd_set,
+        __writefds: *mut fd_set,
+        __exceptfds: *mut fd_set,
+        __timeout: *mut timeval,
+    ) -> ::core::ffi::c_int;
+    fn getpid() -> __pid_t;
     fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type __pid_t = ::core::ffi::c_int;
@@ -71,7 +71,6 @@ static mut select_module: fpm_event_module_s = {
     }
 };
 static mut fds: fd_set = fd_set { fds_bits: [0; 16] };
-#[no_mangle]
 pub extern "C" fn fpm_event_select_module() -> *mut fpm_event_module_s {
     return &raw mut select_module;
 }

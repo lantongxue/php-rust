@@ -2,7 +2,17 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm_cleanup::fpm_cleanup_add;
 extern "C" {
+    fn fpm_worker_pool_config_free(
+        wpc: *mut fpm_worker_pool_config_s,
+    ) -> ::core::ffi::c_int;
+    fn fpm_unix_free_socket_permissions(
+        wp: *mut fpm_worker_pool_s,
+    ) -> ::core::ffi::c_int;
+    fn fpm_scoreboard_free(wp: *mut fpm_worker_pool_s);
+    static mut fpm_globals: fpm_globals_s;
+    fn fpm_children_free(child: *mut fpm_child_s) -> ::core::ffi::c_int;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
@@ -11,20 +21,6 @@ extern "C" {
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn getpid() -> __pid_t;
-    static mut fpm_globals: fpm_globals_s;
-    fn fpm_worker_pool_config_free(
-        wpc: *mut fpm_worker_pool_config_s,
-    ) -> ::core::ffi::c_int;
-    fn fpm_children_free(child: *mut fpm_child_s) -> ::core::ffi::c_int;
-    fn fpm_scoreboard_free(wp: *mut fpm_worker_pool_s);
-    fn fpm_cleanup_add(
-        type_0: ::core::ffi::c_int,
-        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-        _: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn fpm_unix_free_socket_permissions(
-        wp: *mut fpm_worker_pool_s,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;
@@ -167,7 +163,6 @@ pub unsafe extern "C" fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s {
     (*ret).log_fd = -(1 as ::core::ffi::c_int);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_worker_pool_init_main() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int
         > fpm_cleanup_add(

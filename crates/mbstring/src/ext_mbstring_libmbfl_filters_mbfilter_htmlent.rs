@@ -1,4 +1,6 @@
+use crate::ext_mbstring_libmbfl_filters_html_entities::mbfl_html_entity_list;
 extern "C" {
+    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -62,8 +64,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
-    static mbfl_html_entity_list: [mbfl_html_entity_entry; 0];
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

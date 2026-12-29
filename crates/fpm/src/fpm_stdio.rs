@@ -5,8 +5,36 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm_events::fpm_event_set;
+use crate::fpm_events::fpm_event_add;
+use crate::fpm_events::fpm_event_del;
+use crate::zlog::zlog_set_launched;
+use crate::zlog::zlog_set_fd;
+use crate::zlog::zlog_stream_set_decorating;
+use crate::zlog::zlog_stream_set_is_stdout;
+use crate::zlog::zlog_stream_set_child_pid;
+use crate::zlog::zlog_stream_set_msg_quoting;
+use crate::zlog::zlog_stream_set_msg_prefix;
+use crate::zlog::zlog_stream_set_msg_suffix;
+use crate::zlog::zlog_stream_str;
+use crate::zlog::zlog_stream_finish;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 extern "C" {
+    fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
+    fn zlog_stream_init_ex(
+        stream: *mut zlog_stream,
+        flags: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+    );
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    static mut fpm_globals: fpm_globals_s;
+    static mut fpm_global_config: fpm_global_config_s;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn memcmp(
         __s1: *const ::core::ffi::c_void,
@@ -53,61 +81,6 @@ extern "C" {
         _: ::core::ffi::c_int,
     );
     fn php_closelog();
-    static mut fpm_globals: fpm_globals_s;
-    static mut fpm_global_config: fpm_global_config_s;
-    fn zlog_set_fd(
-        new_fd: ::core::ffi::c_int,
-        is_stderr: zlog_bool,
-    ) -> ::core::ffi::c_int;
-    fn zlog_set_launched();
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zlog_stream_init_ex(
-        stream: *mut zlog_stream,
-        flags: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-    );
-    fn zlog_stream_set_decorating(stream: *mut zlog_stream, decorate: zlog_bool);
-    fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
-    fn zlog_stream_set_is_stdout(stream: *mut zlog_stream, is_stdout: zlog_bool);
-    fn zlog_stream_set_child_pid(
-        stream: *mut zlog_stream,
-        child_pid: ::core::ffi::c_int,
-    );
-    fn zlog_stream_set_msg_quoting(stream: *mut zlog_stream, quote: zlog_bool);
-    fn zlog_stream_set_msg_prefix(
-        stream: *mut zlog_stream,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> zlog_bool;
-    fn zlog_stream_set_msg_suffix(
-        stream: *mut zlog_stream,
-        suffix: *const ::core::ffi::c_char,
-        final_suffix: *const ::core::ffi::c_char,
-    ) -> zlog_bool;
-    fn zlog_stream_str(
-        stream: *mut zlog_stream,
-        str: *const ::core::ffi::c_char,
-        str_len: size_t,
-    ) -> ssize_t;
-    fn zlog_stream_finish(stream: *mut zlog_stream) -> zlog_bool;
-    fn fpm_event_set(
-        ev: *mut fpm_event_s,
-        fd: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        callback: php_zend_layout::OptExternFn3<*mut fpm_event_s, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>,
-        arg: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn fpm_event_add(
-        ev: *mut fpm_event_s,
-        timeout: ::core::ffi::c_ulong,
-    ) -> ::core::ffi::c_int;
-    fn fpm_event_del(ev: *mut fpm_event_s) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;
@@ -185,7 +158,6 @@ use crate::fpm_signals::fd_set_blocked as fd_set_blocked;
 static mut fd_stderr_original: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut fd_stdout: [::core::ffi::c_int; 2] = [0; 2];
 static mut fd_stderr: [::core::ffi::c_int; 2] = [0; 2];
-#[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_init_main() -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = open(
         b"/dev/null\0" as *const u8 as *const ::core::ffi::c_char,
@@ -225,7 +197,6 @@ unsafe fn fpm_use_error_log() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_init_final() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int > fpm_stdio_redirect_stderr_to_error_log()
         || 0 as ::core::ffi::c_int > fpm_stdio_redirect_stderr_to_dev_null_for_syslog()
@@ -235,7 +206,6 @@ pub unsafe extern "C" fn fpm_stdio_init_final() -> ::core::ffi::c_int {
     zlog_set_launched();
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int {
     zlog_ex(
         b"fpm_stdio_save_original_stderr\0" as *const u8 as *const ::core::ffi::c_char,
@@ -257,7 +227,6 @@ pub unsafe extern "C" fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int 
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_restore_original_stderr(
     mut close_after_restore: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -286,7 +255,6 @@ pub unsafe extern "C" fn fpm_stdio_restore_original_stderr(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int {
     if fpm_use_error_log() != 0 {
         if fpm_globals.error_log_fd > 0 as ::core::ffi::c_int
@@ -329,7 +297,6 @@ pub unsafe extern "C" fn fpm_stdio_init_child(
     return 0 as ::core::ffi::c_int;
 }
 pub const FPM_STDIO_CMD_FLUSH: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"\0fscf\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_flush_child() -> ::core::ffi::c_int {
     return write(
         STDERR_FILENO,

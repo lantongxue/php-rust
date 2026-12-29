@@ -5,8 +5,34 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::events_epoll::fpm_event_epoll_module;
+use crate::events_kqueue::fpm_event_kqueue_module;
+use crate::events_poll::fpm_event_poll_module;
+use crate::events_port::fpm_event_port_module;
+use crate::events_select::fpm_event_select_module;
+use crate::fpm_children::fpm_children_bury;
+use crate::fpm_cleanup::fpm_cleanup_add;
+use crate::fpm_process_ctl::fpm_pctl;
+use crate::fpm_process_ctl::fpm_pctl_heartbeat;
+use crate::fpm_process_ctl::fpm_pctl_perform_idle_server_maintenance_heartbeat;
+use crate::fpm_shm::fpm_shm_get_size_allocated;
+use crate::fpm_signals::fpm_signals_get_fd;
+use crate::fpm_stdio::fpm_stdio_restore_original_stderr;
+use crate::fpm_stdio::fpm_stdio_redirect_stderr_to_error_log;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
+    fn fpm_stdio_open_error_log(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    fn fpm_log_open(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    static mut fpm_globals: fpm_globals_s;
+    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
@@ -25,46 +51,6 @@ extern "C" {
     ) -> ssize_t;
     fn getpid() -> __pid_t;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    static mut fpm_globals: fpm_globals_s;
-    fn fpm_children_bury();
-    fn fpm_pctl(new_state: ::core::ffi::c_int, action: ::core::ffi::c_int);
-    fn fpm_pctl_heartbeat(
-        ev: *mut fpm_event_s,
-        which: ::core::ffi::c_short,
-        arg: *mut ::core::ffi::c_void,
-    );
-    fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
-        ev: *mut fpm_event_s,
-        which: ::core::ffi::c_short,
-        arg: *mut ::core::ffi::c_void,
-    );
-    fn fpm_cleanup_add(
-        type_0: ::core::ffi::c_int,
-        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-        _: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn fpm_shm_get_size_allocated() -> size_t;
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn fpm_stdio_open_error_log(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_stdio_restore_original_stderr(
-        close_after_restore: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int;
-    fn fpm_signals_get_fd() -> ::core::ffi::c_int;
-    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    fn fpm_event_select_module() -> *mut fpm_event_module_s;
-    fn fpm_log_open(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_event_poll_module() -> *mut fpm_event_module_s;
-    fn fpm_event_epoll_module() -> *mut fpm_event_module_s;
-    fn fpm_event_port_module() -> *mut fpm_event_module_s;
-    fn fpm_event_kqueue_module() -> *mut fpm_event_module_s;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;
@@ -523,7 +509,6 @@ pub unsafe extern "C" fn fpm_event_mechanism_name() -> *const ::core::ffi::c_cha
         ::core::ptr::null::<::core::ffi::c_char>()
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_event_support_edge_trigger() -> ::core::ffi::c_int {
     return if php_zend_type_core::ptr_is_present(module.is_null()) {
         (*module).support_edge_trigger
@@ -601,7 +586,6 @@ pub unsafe extern "C" fn fpm_event_init_main() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
     static mut signal_fd_event: fpm_event_s = fpm_event_s {
         fd: 0,
@@ -777,7 +761,6 @@ pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_event_fire(mut ev: *mut fpm_event_s) {
     if php_zend_type_core::ptr_is_absent(ev.is_null()) || (*ev).callback.is_none() {
         return;
@@ -785,7 +768,6 @@ pub unsafe extern "C" fn fpm_event_fire(mut ev: *mut fpm_event_s) {
     Some((*ev).callback.expect("non-null function pointer"))
         .expect("non-null function pointer")(ev, (*ev).which, (*ev).arg);
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_event_set(
     mut ev: *mut fpm_event_s,
     mut fd: ::core::ffi::c_int,
@@ -807,7 +789,6 @@ pub unsafe extern "C" fn fpm_event_set(
     (*ev).flags = flags;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_event_add(
     mut ev: *mut fpm_event_s,
     mut frequency: ::core::ffi::c_ulong,
@@ -852,7 +833,6 @@ pub unsafe extern "C" fn fpm_event_add(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_event_del(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
     if (*ev).index >= 0 as ::core::ffi::c_int
         && fpm_event_queue_del(&raw mut fpm_event_queue_fd, ev)

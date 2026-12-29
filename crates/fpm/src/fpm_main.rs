@@ -5,6 +5,16 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm::fpm_init;
+use crate::fpm_php::fpm_php_apply_defines_ex;
+use crate::fpm_php::fpm_php_limit_extensions;
+use crate::fpm_signals::fpm_signals_init_mask;
+use crate::fpm_signals::fpm_signals_block;
+use crate::fpm_status::fpm_status_export_to_zval;
+use crate::fpm_stdio::fpm_stdio_flush_child;
+use crate::zlog::zlog_set_external_logger;
+use crate::zlog::vzlog;
+use crate::zlog::zlog_msg_ex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -16,6 +26,23 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    fn fpm_status_handle_request() -> ::core::ffi::c_int;
+    fn fpm_run(max_requests: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
+    fn fpm_request_reading_headers();
+    fn fpm_request_info();
+    fn fpm_request_finished();
+    fn fpm_request_executing();
+    fn fpm_request_end();
+    fn fpm_request_accepting();
+    fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
+    static mut fpm_globals: fpm_globals_s;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -390,60 +417,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn fcgi_flush(req: *mut fcgi_request, end: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn fcgi_end(req: *mut fcgi_request) -> ::core::ffi::c_int;
-    fn fpm_run(max_requests: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_init(
-        argc: ::core::ffi::c_int,
-        argv: *mut *mut ::core::ffi::c_char,
-        config: *mut ::core::ffi::c_char,
-        prefix: *mut ::core::ffi::c_char,
-        pid: *mut ::core::ffi::c_char,
-        test_conf: ::core::ffi::c_int,
-        run_as_root: ::core::ffi::c_int,
-        force_daemon: ::core::ffi::c_int,
-        force_stderr: ::core::ffi::c_int,
-    ) -> fpm_init_return_status;
-    static mut fpm_globals: fpm_globals_s;
-    fn fpm_request_accepting();
-    fn fpm_request_reading_headers();
-    fn fpm_request_info();
-    fn fpm_request_executing();
-    fn fpm_request_end();
-    fn fpm_request_finished();
-    fn fpm_status_export_to_zval(status: *mut zval) -> ::core::ffi::c_int;
-    fn fpm_status_handle_request() -> ::core::ffi::c_int;
-    fn fpm_signals_init_mask() -> ::core::ffi::c_int;
-    fn fpm_signals_block() -> ::core::ffi::c_int;
-    fn fpm_stdio_flush_child() -> ::core::ffi::c_int;
-    fn fpm_php_apply_defines_ex(
-        kv: *mut key_value_s,
-        mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn fpm_php_limit_extensions(path: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn zlog_set_external_logger(
-        logger: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()>,
-    );
-    fn vzlog(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        args: ::core::ffi::VaList,
-    );
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zlog_msg_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        prefix: *const ::core::ffi::c_char,
-        msg: *const ::core::ffi::c_char,
-    );
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

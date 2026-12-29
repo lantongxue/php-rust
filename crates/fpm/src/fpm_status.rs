@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm_scoreboard::fpm_scoreboard_get_tick;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -16,6 +17,29 @@ pub struct fpm_child_s {
 }
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
+    fn fpm_scoreboard_free_copy(scoreboard: *mut fpm_scoreboard_s);
+    fn fpm_scoreboard_copy(
+        scoreboard: *mut fpm_scoreboard_s,
+        copy_procs: ::core::ffi::c_int,
+    ) -> *mut fpm_scoreboard_s;
+    fn fpm_request_get_stage_name(
+        stage: ::core::ffi::c_int,
+    ) -> *const ::core::ffi::c_char;
+    fn fpm_request_executing();
+    fn fpm_php_is_key_in_table(
+        table: *mut zend_string,
+        key: *const ::core::ffi::c_char,
+        key_len: size_t,
+    ) -> bool;
+    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -105,17 +129,6 @@ extern "C" {
         duplicate: bool,
         replace: bool,
     ) -> ::core::ffi::c_int;
-    fn fpm_request_executing();
-    fn fpm_request_get_stage_name(
-        stage: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_char;
-    fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
-    fn fpm_scoreboard_copy(
-        scoreboard: *mut fpm_scoreboard_s,
-        copy_procs: ::core::ffi::c_int,
-    ) -> *mut fpm_scoreboard_s;
-    fn fpm_scoreboard_free_copy(scoreboard: *mut fpm_scoreboard_s);
-    fn fpm_scoreboard_get_tick() -> ::core::ffi::c_float;
     fn time(__timer: *mut time_t) -> time_t;
     fn strftime(
         __s: *mut ::core::ffi::c_char,
@@ -124,19 +137,6 @@ extern "C" {
         __tp: *const tm,
     ) -> size_t;
     fn localtime(__timer: *const time_t) -> *mut tm;
-    fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn fpm_php_is_key_in_table(
-        table: *mut zend_string,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-    ) -> bool;
     fn php_escape_html_entities_ex(
         old: *const ::core::ffi::c_uchar,
         oldlen: size_t,
@@ -544,7 +544,6 @@ unsafe fn fpm_status_escape(
     }
     return str as *mut ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_status_export_to_zval(
     mut status: *mut zval,
 ) -> ::core::ffi::c_int {

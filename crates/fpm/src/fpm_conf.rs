@@ -5,6 +5,14 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm_cleanup::fpm_cleanup_add;
+use crate::fpm_events::fpm_event_support_edge_trigger;
+use crate::fpm_sockets::fpm_sockets_domain_from_address;
+use crate::fpm_stdio::fpm_stdio_save_original_stderr;
+use crate::zlog::zlog_get_level_name;
+use crate::zlog::zlog_set_level;
+use crate::zlog::zlog_set_limit;
+use crate::zlog::zlog_set_buffering;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
@@ -13,6 +21,23 @@ pub struct fpm_child_s {
     _private: [u8; 0],
 }
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    fn fpm_worker_pool_free(wp: *mut fpm_worker_pool_s);
+    fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s;
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
+    fn fpm_unix_test_config(wp: *mut fpm_worker_pool_s) -> bool;
+    fn fpm_stdio_open_error_log(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
+    fn fpm_log_open(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    static mut fpm_globals: fpm_globals_s;
+    fn fpm_event_pre_init(mechanism: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
+    fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -150,38 +175,7 @@ extern "C" {
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
-    static mut fpm_globals: fpm_globals_s;
-    fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s;
-    fn fpm_worker_pool_free(wp: *mut fpm_worker_pool_s);
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn fpm_event_pre_init(mechanism: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char;
-    fn fpm_event_support_edge_trigger() -> ::core::ffi::c_int;
-    fn fpm_stdio_open_error_log(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn fpm_cleanup_add(
-        type_0: ::core::ffi::c_int,
-        cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-        _: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn fpm_sockets_domain_from_address(
-        addr: *mut ::core::ffi::c_char,
-    ) -> fpm_address_domain;
-    fn fpm_unix_test_config(wp: *mut fpm_worker_pool_s) -> bool;
-    fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn fpm_log_open(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn zlog_set_level(new_value: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn zlog_set_limit(new_value: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn zlog_set_buffering(buffering: zlog_bool) -> ::core::ffi::c_int;
-    fn zlog_get_level_name(log_level: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -3061,7 +3055,6 @@ unsafe extern "C" fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_conf_unlink_pid() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(fpm_global_config.pid_file.is_null()) {
         if 0 as ::core::ffi::c_int > unlink(fpm_global_config.pid_file) {
@@ -3078,7 +3071,6 @@ pub unsafe extern "C" fn fpm_conf_unlink_pid() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_conf_write_pid() -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present(fpm_global_config.pid_file.is_null()) {

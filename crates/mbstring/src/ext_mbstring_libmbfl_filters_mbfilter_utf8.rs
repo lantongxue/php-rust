@@ -1,4 +1,31 @@
+use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfl_bisec_srch2;
+use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_kddi2unicode;
+use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_docomo2unicode;
+use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_sb2unicode;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
 extern "C" {
+    fn mbfl_filt_conv_sjis_mobile_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_illegal_output(
+        c: ::core::ffi::c_int,
+        filter: *mut mbfl_convert_filter,
+    ) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
+    fn mbfilter_unicode2sjis_emoji_sb(
+        c: ::core::ffi::c_int,
+        s1: *mut ::core::ffi::c_int,
+        filter: *mut mbfl_convert_filter,
+    ) -> ::core::ffi::c_int;
+    fn mbfilter_unicode2sjis_emoji_kddi_sjis(
+        c: ::core::ffi::c_int,
+        s1: *mut ::core::ffi::c_int,
+        filter: *mut mbfl_convert_filter,
+    ) -> ::core::ffi::c_int;
+    fn mbfilter_unicode2sjis_emoji_docomo(
+        c: ::core::ffi::c_int,
+        s1: *mut ::core::ffi::c_int,
+        filter: *mut mbfl_convert_filter,
+    ) -> ::core::ffi::c_int;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -21,46 +48,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn mbfl_filt_conv_illegal_output(
-        c: ::core::ffi::c_int,
-        filter: *mut mbfl_convert_filter,
-    ) -> ::core::ffi::c_int;
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
-    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
-    fn mb_illegal_output(bad_cp: uint32_t, fn_0: mb_from_wchar_fn, buf: *mut mb_convert_buf);
-    fn mbfl_bisec_srch2(
-        w: ::core::ffi::c_int,
-        tbl: *const ::core::ffi::c_ushort,
-        n: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn mbfl_filt_conv_sjis_mobile_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
-    fn mbfilter_sjis_emoji_docomo2unicode(
-        s: ::core::ffi::c_int,
-        snd: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn mbfilter_sjis_emoji_kddi2unicode(
-        s: ::core::ffi::c_int,
-        snd: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn mbfilter_sjis_emoji_sb2unicode(
-        s: ::core::ffi::c_int,
-        snd: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn mbfilter_unicode2sjis_emoji_docomo(
-        c: ::core::ffi::c_int,
-        s1: *mut ::core::ffi::c_int,
-        filter: *mut mbfl_convert_filter,
-    ) -> ::core::ffi::c_int;
-    fn mbfilter_unicode2sjis_emoji_kddi_sjis(
-        c: ::core::ffi::c_int,
-        s1: *mut ::core::ffi::c_int,
-        filter: *mut mbfl_convert_filter,
-    ) -> ::core::ffi::c_int;
-    fn mbfilter_unicode2sjis_emoji_sb(
-        c: ::core::ffi::c_int,
-        s1: *mut ::core::ffi::c_int,
-        filter: *mut mbfl_convert_filter,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

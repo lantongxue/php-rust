@@ -1,4 +1,6 @@
 extern "C" {
+    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
     fn memcmp(
         __s1: *const ::core::ffi::c_void,
         __s2: *const ::core::ffi::c_void,
@@ -16,8 +18,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
-    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -169,8 +169,8 @@ use php_zend_helpers::mb_convert_buf_add2;
 use php_zend_helpers::mb_convert_buf_add3;
 
 use php_zend_helpers::mb_convert_buf_add4;
-
 #[no_mangle]
+
 pub static mbfl_encoding_uuencode: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_uuencode,

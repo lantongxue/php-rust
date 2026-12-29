@@ -1,3 +1,5 @@
+use crate::ext_event_src_util::php_event_zval_to_fd;
+use crate::ext_event_src_util::_php_event_getsockname;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -81,12 +83,6 @@ extern "C" {
         message: *const ::core::ffi::c_char,
         code: zend_long,
     ) -> *mut zend_object;
-    fn php_event_zval_to_fd(pfd: *mut zval) -> php_socket_t;
-    fn _php_event_getsockname(
-        fd: ::core::ffi::c_int,
-        pzaddr: *mut zval,
-        pzport: *mut zval,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -291,7 +287,6 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::socket_from_obj;
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventUtil___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -303,7 +298,6 @@ pub unsafe extern "C" fn zim_EventUtil___construct(
         0 as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventUtil_getLastSocketErrno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -332,7 +326,6 @@ pub unsafe extern "C" fn zim_EventUtil_getLastSocketErrno(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventUtil_getLastSocketError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -373,7 +366,6 @@ pub unsafe extern "C" fn zim_EventUtil_getLastSocketError(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventUtil_sslRandPoll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -381,7 +373,6 @@ pub unsafe extern "C" fn zim_EventUtil_sslRandPoll(
     (*return_value).u1.type_info = (if RAND_poll() != 0 { IS_TRUE } else { IS_FALSE })
         as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventUtil_getSocketName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -411,7 +402,6 @@ pub unsafe extern "C" fn zim_EventUtil_getSocketName(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventUtil_setSocketOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -586,7 +576,6 @@ pub unsafe extern "C" fn zim_EventUtil_setSocketOption(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventUtil_getSocketFd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -608,7 +597,6 @@ pub unsafe extern "C" fn zim_EventUtil_getSocketFd(
     }) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventUtil_createSocket(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

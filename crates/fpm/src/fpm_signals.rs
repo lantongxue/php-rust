@@ -2,7 +2,16 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm_php::fpm_php_soft_quit;
 extern "C" {
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    static mut fpm_globals: fpm_globals_s;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -48,16 +57,7 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    static mut fpm_globals: fpm_globals_s;
     fn zend_signal_init();
-    fn fpm_php_soft_quit();
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -144,7 +144,6 @@ pub const __SIGRTMAX: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 static mut sp: [::core::ffi::c_int; 2] = [0; 2];
 static mut block_sigset: sigset_t = __sigset_t { __val: [0; 16] };
 static mut child_block_sigset: sigset_t = __sigset_t { __val: [0; 16] };
-#[no_mangle]
 pub static mut fpm_signal_names: [*const ::core::ffi::c_char; 66] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"SIGHUP\0" as *const u8 as *const ::core::ffi::c_char,
@@ -314,7 +313,6 @@ unsafe extern "C" fn sig_handler(mut signo: ::core::ffi::c_int) {
     });
     *__errno_location() = saved_errno;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_signals_init_main() -> ::core::ffi::c_int {
     let mut act: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 {
@@ -477,11 +475,9 @@ pub unsafe extern "C" fn fpm_signals_init_child() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_signals_get_fd() -> ::core::ffi::c_int {
     return sp[0 as ::core::ffi::c_int as usize];
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_signals_init_mask() -> ::core::ffi::c_int {
     static init_signal_array: [::core::ffi::c_int; 3] = [SIGUSR1, SIGUSR2, SIGCHLD];
     let mut size: size_t = (::core::mem::size_of::<[::core::ffi::c_int; 3]>() as size_t)
@@ -544,7 +540,6 @@ pub unsafe extern "C" fn fpm_signals_init_mask() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_signals_block() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int
         > sigprocmask(
@@ -563,7 +558,6 @@ pub unsafe extern "C" fn fpm_signals_block() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_signals_child_block() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int
         > sigprocmask(
@@ -582,7 +576,6 @@ pub unsafe extern "C" fn fpm_signals_child_block() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_signals_unblock() -> ::core::ffi::c_int {
     let mut all_signals: sigset_t = __sigset_t { __val: [0; 16] };
     sigfillset(&raw mut all_signals);

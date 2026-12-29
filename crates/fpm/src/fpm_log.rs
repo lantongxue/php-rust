@@ -5,6 +5,13 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm_scoreboard::fpm_scoreboard_get_tick;
+use crate::zlog::zlog_stream_start;
+use crate::zlog::zlog_stream_format;
+use crate::zlog::zlog_stream_str;
+use crate::zlog::zlog_stream_char;
+use crate::zlog::zlog_stream_finish;
+use crate::zlog::zlog_stream_is_over_limit;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -16,6 +23,28 @@ pub struct fpm_child_s {
 }
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
+    fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
+    fn zlog_stream_init_ex(
+        stream: *mut zlog_stream,
+        flags: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+    );
+    fn zlog_ex(
+        function: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+        flags: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
+    fn fpm_scoreboard_proc_release(proc_0: *mut fpm_scoreboard_proc_s);
+    fn fpm_scoreboard_proc_acquire(
+        scoreboard: *mut fpm_scoreboard_s,
+        child_index: ::core::ffi::c_int,
+        nohang: ::core::ffi::c_int,
+    ) -> *mut fpm_scoreboard_proc_s;
+    fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
+    fn fpm_pctl_kill_all(signo: ::core::ffi::c_int);
     fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -72,49 +101,12 @@ extern "C" {
         __tp: *const tm,
     ) -> size_t;
     fn localtime(__timer: *const time_t) -> *mut tm;
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
-    fn fpm_scoreboard_proc_acquire(
-        scoreboard: *mut fpm_scoreboard_s,
-        child_index: ::core::ffi::c_int,
-        nohang: ::core::ffi::c_int,
-    ) -> *mut fpm_scoreboard_proc_s;
-    fn fpm_scoreboard_proc_release(proc_0: *mut fpm_scoreboard_proc_s);
-    fn fpm_scoreboard_get_tick() -> ::core::ffi::c_float;
-    fn fpm_pctl_kill_all(signo: ::core::ffi::c_int);
     fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char;
     fn fcgi_getenv(
         req: *mut fcgi_request,
         var: *const ::core::ffi::c_char,
         var_len: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zlog_stream_init_ex(
-        stream: *mut zlog_stream,
-        flags: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-    );
-    fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
-    fn zlog_stream_start(stream: *mut zlog_stream);
-    fn zlog_stream_format(
-        stream: *mut zlog_stream,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ssize_t;
-    fn zlog_stream_str(
-        stream: *mut zlog_stream,
-        str: *const ::core::ffi::c_char,
-        str_len: size_t,
-    ) -> ssize_t;
-    fn zlog_stream_char(stream: *mut zlog_stream, c: ::core::ffi::c_char) -> ssize_t;
-    fn zlog_stream_finish(stream: *mut zlog_stream) -> zlog_bool;
-    fn zlog_stream_is_over_limit(stream: *mut zlog_stream) -> zlog_bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

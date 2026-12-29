@@ -2,18 +2,8 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm_events::fpm_event_fire;
 extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn fpm_event_fire(ev: *mut fpm_event_s);
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn getpid() -> __pid_t;
-    static mut fpm_globals: fpm_globals_s;
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
@@ -21,6 +11,16 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
+    static mut fpm_globals: fpm_globals_s;
+    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
+    fn free(__ptr: *mut ::core::ffi::c_void);
+    fn memset(
+        __s: *mut ::core::ffi::c_void,
+        __c: ::core::ffi::c_int,
+        __n: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    fn getpid() -> __pid_t;
     fn epoll_create(__size: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn epoll_ctl(
         __epfd: ::core::ffi::c_int,
@@ -124,7 +124,6 @@ static mut epollfds: *mut epoll_event = ::core::ptr::null::<epoll_event>()
     as *mut epoll_event;
 static mut nepollfds: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut epollfd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-#[no_mangle]
 pub extern "C" fn fpm_event_epoll_module() -> *mut fpm_event_module_s {
     return &raw mut epoll_module;
 }

@@ -11,7 +11,6 @@ pub type fpm_event_module_s = php_zend_layout::FpmEventModuleS<fpm_event_queue_s
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-#[no_mangle]
 pub extern "C" fn fpm_event_port_module() -> *mut fpm_event_module_s {
     return ::core::ptr::null_mut::<fpm_event_module_s>();
 }

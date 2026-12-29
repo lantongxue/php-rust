@@ -1,3 +1,8 @@
+use crate::ext_event_php_event::php_event_base_ce;
+use crate::ext_event_php_event::php_event_get_exception;
+use crate::ext_event_src_util::php_event_zval_to_fd;
+use crate::ext_event_src_util::_php_event_getsockname;
+use crate::ext_event_src_util::php_event_call_or_break;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
@@ -135,7 +140,6 @@ extern "C" {
         lev: *mut evconnlistener,
         errorcb: evconnlistener_errorcb,
     );
-    fn php_event_get_exception() -> *mut zend_class_entry;
     static mut zend_ce_exception: *mut zend_class_entry;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
@@ -143,20 +147,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    fn php_event_zval_to_fd(pfd: *mut zval) -> php_socket_t;
-    fn _php_event_getsockname(
-        fd: ::core::ffi::c_int,
-        pzaddr: *mut zval,
-        pzport: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn php_event_call_or_break(
-        base: *mut event_base,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        cleanup_cb: php_event_break_loop_cleanup,
-        cleanup_data: *mut ::core::ffi::c_void,
-    );
-    static mut php_event_base_ce: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -839,7 +829,6 @@ unsafe extern "C" fn listener_error_cb(
             as *mut zval,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -992,7 +981,6 @@ pub unsafe extern "C" fn zim_EventListener___construct(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1004,7 +992,6 @@ pub unsafe extern "C" fn zim_EventListener___sleep(
             as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1016,7 +1003,6 @@ pub unsafe extern "C" fn zim_EventListener___wakeup(
             as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1053,7 +1039,6 @@ pub unsafe extern "C" fn zim_EventListener_free(
         php_event_unbind_base_obj(&raw mut (*l).base_obj);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener_enable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1100,7 +1085,6 @@ pub unsafe extern "C" fn zim_EventListener_enable(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener_disable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1147,7 +1131,6 @@ pub unsafe extern "C" fn zim_EventListener_disable(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener_setCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1222,7 +1205,6 @@ pub unsafe extern "C" fn zim_EventListener_setCallback(
     php_event_replace_callback(&raw mut (*l).cb, &raw mut fci.function_name);
     php_event_replace_zval(&raw mut (*l).data, zarg);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener_setErrorCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1301,7 +1283,6 @@ pub unsafe extern "C" fn zim_EventListener_setErrorCallback(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener_getBase(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1352,7 +1333,6 @@ pub unsafe extern "C" fn zim_EventListener_getBase(
     (*b).base = evconnlistener_get_base((*l).listener);
     (*b).internal = 1 as ::core::ffi::c_int != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EventListener_getSocketName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
