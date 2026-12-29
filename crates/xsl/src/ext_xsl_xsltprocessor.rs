@@ -2247,12 +2247,14 @@ unsafe fn xsl_create_parameter_key(
     mut namespace: *const zend_string,
     mut name: *mut zend_string,
 ) -> *mut zend_string {
-    if php_zend_type_core::value_is_zero((*namespace).len) {
+    let key_kind = crate::xsl_core::parameter_key_kind(
+        php_zend_type_core::value_is_zero((*namespace).len),
+        ::core::slice::from_raw_parts(&raw const (*name).val as *const u8, (*name).len),
+    );
+    if key_kind == 0 {
         return zend_string_copy(name as *mut zend_string) as *mut zend_string;
     }
-    if *(&raw mut (*name).val as *mut ::core::ffi::c_char)
-        .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '{' as i32
-    {
+    if key_kind == 1 {
         zend_argument_value_error(
             arg_num,
             b"must not use clark notation when argument #1 ($namespace) is not empty\0"
@@ -2260,11 +2262,7 @@ unsafe fn xsl_create_parameter_key(
         );
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if *(&raw mut (*name).val as *mut ::core::ffi::c_char)
-        .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != ':' as i32
-        && !strchr(&raw mut (*name).val as *mut ::core::ffi::c_char, ':' as i32)
-            .is_null()
-    {
+    if key_kind == 2 {
         zend_argument_value_error(
             arg_num,
             b"must not be a QName when argument #1 ($namespace) is not empty\0"
