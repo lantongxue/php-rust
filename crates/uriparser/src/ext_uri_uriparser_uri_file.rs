@@ -1,19 +1,9 @@
 use crate::ext_uri_uriparser_uri_escape::uriEscapeExA;
+use php_zend_helpers::sys::{memcpy, strlen, strncmp};
 use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExA;
 use crate::ext_uri_uriparser_uri_escape::uriEscapeExW;
 use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExW;
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn wcsncmp(
         __s1: *const wchar_t,
         __s2: *const wchar_t,

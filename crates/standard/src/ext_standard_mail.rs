@@ -1,4 +1,5 @@
 use crate::ext_standard_exec::php_escape_shell_cmd;
+use php_zend_helpers::sys::{strcmp, strerror, strlen};
 use crate::ext_standard_string::php_trim;
 use crate::ext_standard_string::php_basename;
 use php_c2rust_main::main_php_syslog::php_syslog;
@@ -68,12 +69,6 @@ extern "C" {
         __modes: *const ::core::ffi::c_char,
     ) -> *mut FILE;
     fn time(__timer: *mut time_t) -> time_t;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn strsignal(__sig: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,

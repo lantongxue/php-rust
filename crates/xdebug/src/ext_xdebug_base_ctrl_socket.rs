@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_arg_dtor;
+use php_zend_helpers::sys::{close, free, getpid, malloc, memcpy, memset, read, strcmp, strdup, strerror, strlen, write};
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_parse;
 use crate::ext_xdebug_lib_compat::xdebug_get_pid;
 use crate::ext_xdebug_lib_log::xdebug_log_ex;
@@ -47,20 +48,6 @@ extern "C" {
         __exceptfds: *mut fd_set,
         __timeout: *mut timeval,
     ) -> ::core::ffi::c_int;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn read(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __nbytes: size_t,
-    ) -> ssize_t;
-    fn write(
-        __fd: ::core::ffi::c_int,
-        __buf: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ssize_t;
-    fn getpid() -> __pid_t;
     fn socket(
         __domain: ::core::ffi::c_int,
         __type: ::core::ffi::c_int,
@@ -77,23 +64,6 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn ap_php_snprintf(

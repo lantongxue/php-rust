@@ -1,4 +1,5 @@
 use crate::ext_uri_uriparser_uri_common::uriConstPwdA;
+use php_zend_helpers::sys::{memcmp};
 use crate::ext_uri_uriparser_uri_common::uriConstParentA;
 extern "C" {
     fn uriFreeUriMembersMmA(
@@ -39,11 +40,6 @@ extern "C" {
     static uriConstPwdW: *const wchar_t;
     static uriConstParentW: *const wchar_t;
     static mut defaultMemoryManager: UriMemoryManager;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

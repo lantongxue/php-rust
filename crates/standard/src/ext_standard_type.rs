@@ -9,7 +9,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
@@ -380,6 +379,7 @@ pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{strlen};
 
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

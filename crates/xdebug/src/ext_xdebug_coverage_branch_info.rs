@@ -1,4 +1,5 @@
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_file_ctor;
+use php_zend_helpers::sys::{calloc, free, malloc, realloc, strlen};
 use crate::ext_xdebug_coverage_code_coverage::xdebug_code_coverage_start_of_function;
 use crate::ext_xdebug_coverage_code_coverage::xdebug_code_coverage_end_of_function;
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
@@ -34,14 +35,6 @@ extern "C" {
     fn xdebug_coverage_function_ctor(
         function_name: *mut ::core::ffi::c_char,
     ) -> *mut xdebug_coverage_function;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn realloc(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

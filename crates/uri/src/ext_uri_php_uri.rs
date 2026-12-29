@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_uri_php_uri_common::php_uri_property_read_helper;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_uri_php_uri_common::php_uri_property_write_str_helper;
 use crate::ext_uri_php_uri_common::php_uri_property_write_str_or_null_helper;
 use crate::ext_uri_php_uri_common::php_uri_property_write_long_or_null_helper;
@@ -35,17 +36,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_throw_error(

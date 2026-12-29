@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_standard_string::php_addslashes;
+use php_zend_helpers::sys::{close, isatty, strchr, strerror, strlen};
 use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
 use php_c2rust_main::main_network::php_socket_strerror;
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
@@ -95,10 +96,6 @@ extern "C" {
         __exceptfds: *mut fd_set,
         __timeout: *mut timeval,
     ) -> ::core::ffi::c_int;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -179,8 +176,6 @@ extern "C" {
     fn _emalloc_640() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
     fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;

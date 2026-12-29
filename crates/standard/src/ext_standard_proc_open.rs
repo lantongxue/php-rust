@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_socket_error_str;
+use php_zend_helpers::sys::{close, memset, strerror, strlen};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
@@ -51,13 +52,6 @@ extern "C" {
         persistent_id: *const ::core::ffi::c_char,
         zero_position: bool,
     ) -> *mut php_stream;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
@@ -139,7 +133,6 @@ extern "C" {
     fn _efree_112(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn pipe(__pipedes: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn dup(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut environ: *mut *mut ::core::ffi::c_char;

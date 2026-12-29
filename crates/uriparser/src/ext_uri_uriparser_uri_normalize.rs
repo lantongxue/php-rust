@@ -1,4 +1,5 @@
 use crate::ext_uri_uriparser_uri_common::uriHexdigToIntA;
+use php_zend_helpers::sys::{memcpy, memmove};
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExA;
 use crate::ext_uri_uriparser_uri_common::uriHexdigToIntW;
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
@@ -30,16 +31,6 @@ extern "C" {
         memory: *mut UriMemoryManager,
     ) -> UriBool;
     static mut defaultMemoryManager: UriMemoryManager;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

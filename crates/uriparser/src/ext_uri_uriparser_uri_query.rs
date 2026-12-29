@@ -1,16 +1,11 @@
 use crate::ext_uri_uriparser_uri_escape::uriEscapeExA;
+use php_zend_helpers::sys::{memcpy, strlen};
 use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExA;
 use crate::ext_uri_uriparser_uri_escape::uriEscapeExW;
 use crate::ext_uri_uriparser_uri_escape::uriUnescapeInPlaceExW;
 extern "C" {
     fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
     static mut defaultMemoryManager: UriMemoryManager;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn wcslen(__s: *const wchar_t) -> ::core::ffi::c_ulong;
 }
 pub type UriBool = ::core::ffi::c_int;

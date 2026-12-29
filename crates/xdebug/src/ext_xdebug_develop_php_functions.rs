@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use php_zend_helpers::sys::{free};
 use crate::ext_xdebug_develop_stack::xdebug_get_printable_stack;
 use crate::ext_xdebug_lib_lib::xdebug_llist_string_dtor;
 use crate::ext_xdebug_lib_llist::xdebug_llist_alloc;
@@ -26,7 +27,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn printf(__format: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_get_parameters_array_ex(

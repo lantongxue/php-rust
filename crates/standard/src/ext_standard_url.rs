@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_zend_helpers::sys::{strchr, strlen};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, _mm_add_epi8, _mm_and_si128, _mm_cmpeq_epi8, _mm_cmpgt_epi8, _mm_cmplt_epi8,
@@ -49,9 +50,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn add_assoc_stringl_ex(
         arg: *mut zval,

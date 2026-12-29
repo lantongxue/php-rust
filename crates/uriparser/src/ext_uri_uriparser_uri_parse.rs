@@ -1,4 +1,5 @@
 use crate::ext_uri_uriparser_uri_common::uriSafeToPointToA;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
 use crate::ext_uri_uriparser_uri_parse_base::uriWriteQuadToDoubleByte;
@@ -19,17 +20,6 @@ extern "C" {
     fn uriFixEmptyTrailSegmentW(uri: *mut UriUriW, memory: *mut UriMemoryManager);
     fn uriFixEmptyTrailSegmentA(uri: *mut UriUriA, memory: *mut UriMemoryManager);
     static mut defaultMemoryManager: UriMemoryManager;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn wcslen(__s: *const wchar_t) -> ::core::ffi::c_ulong;
 }
 pub type UriBool = ::core::ffi::c_int;

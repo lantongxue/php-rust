@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams_filter::_php_get_stream_filters_hash;
+use php_zend_helpers::sys::{memcpy, memset, strlen, strrchr};
 use php_c2rust_main::main_streams_filter::php_stream_filter_register_factory_volatile;
 use php_c2rust_main::main_streams_filter::php_stream_bucket_new;
 use php_c2rust_main::main_streams_filter::php_stream_bucket_make_writeable;
@@ -65,21 +66,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_parse_parameters(
         num_args: uint32_t,

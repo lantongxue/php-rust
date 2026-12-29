@@ -1,4 +1,5 @@
 use crate::ext_standard_file::php_bc_fgetcsv_empty_line;
+use php_zend_helpers::sys::{memchr, memcmp, memcpy, strlen};
 use crate::ext_standard_html::php_next_utf8_char;
 use crate::ext_standard_scanf::php_sscanf_internal;
 use crate::ext_standard_strnatcmp::strnatcmp_ex;
@@ -89,26 +90,10 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut basic_globals: php_basic_globals;
     fn mblen(__s: *const ::core::ffi::c_char, __n: size_t) -> ::core::ffi::c_int;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strcoll(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_type_error(format: *const ::core::ffi::c_char, ...);
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn zend_wrong_param_count();

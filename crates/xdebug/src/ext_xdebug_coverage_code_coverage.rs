@@ -1,4 +1,5 @@
 use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
+use php_zend_helpers::sys::{free, malloc, memcpy, memset, realloc, strdup, strlen};
 use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_add_path_for_level;
 use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_get_path_for_level;
 use crate::ext_xdebug_coverage_branch_info::xdebug_path_new;
@@ -80,24 +81,6 @@ extern "C" {
         branch_info: *mut xdebug_branch_info,
     );
     fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn realloc(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,

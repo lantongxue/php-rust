@@ -1,13 +1,9 @@
 use crate::ext_uri_uriparser_uri_common::uriHasHostA;
+use php_zend_helpers::sys::{memcpy};
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExA;
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
 extern "C" {
     fn uriHasHostW(uri: *const UriUriW) -> UriBool;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

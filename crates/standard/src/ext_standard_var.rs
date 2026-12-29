@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_standard_incomplete_class::php_ce_incomplete_class;
+use php_zend_helpers::sys::{memcpy, strlen};
 use crate::ext_standard_incomplete_class::php_lookup_class_name;
 use crate::ext_standard_string::php_str_to_str;
 use crate::ext_standard_string::php_addcslashes_str;
@@ -53,12 +54,6 @@ extern "C" {
     fn php_var_unserialize_get_max_depth(d: php_unserialize_data_t) -> zend_long;
     fn php_var_unserialize_get_cur_depth(d: php_unserialize_data_t) -> zend_long;
     fn php_var_unserialize_get_allowed_classes(d: php_unserialize_data_t) -> *mut HashTable;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_get_recursion_guard(zobj: *mut zend_object) -> *mut uint32_t;
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;

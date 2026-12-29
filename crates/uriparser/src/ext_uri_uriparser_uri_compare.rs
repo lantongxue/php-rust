@@ -1,13 +1,9 @@
 use crate::ext_uri_uriparser_uri_common::uriHasHostA;
+use php_zend_helpers::sys::{memcmp};
 extern "C" {
     fn uriRangeEqualsW(a: *const UriTextRangeW, b: *const UriTextRangeW) -> bool;
     fn uriRangeEqualsA(a: *const UriTextRangeA, b: *const UriTextRangeA) -> bool;
     fn uriHasHostW(uri: *const UriUriW) -> UriBool;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

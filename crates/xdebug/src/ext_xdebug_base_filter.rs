@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use php_zend_helpers::sys::{strdup, strlen, strncasecmp};
 use crate::ext_xdebug_lib_llist::xdebug_llist_empty;
 use crate::ext_xdebug_lib_log::xdebug_log_ex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -9,13 +10,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_parse_parameters(
         num_args: uint32_t,

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
+use php_zend_helpers::sys::{memset};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init_append;
 use php_c2rust_lexbor::ext_lexbor_url::lxb_url_serialize_host_ipv4;
 use php_c2rust_lexbor::ext_lexbor_url::lxb_url_serialize_host_ipv6;
@@ -119,11 +120,6 @@ extern "C" {
     ) -> *mut lxb_unicode_idna_t;
     fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
     fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_update_property_ex(
         scope: *const zend_class_entry,
         object: *mut zend_object,

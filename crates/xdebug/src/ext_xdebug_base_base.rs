@@ -1,4 +1,5 @@
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_setup;
+use php_zend_helpers::sys::{free, malloc, memset, realloc, strcmp, strdup, strlen, strncmp, strstr};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_teardown;
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_compile_file;
 use crate::ext_xdebug_debugger_com::xdebug_debug_init_if_requested_at_startup;
@@ -99,32 +100,6 @@ extern "C" {
         lineno: ::core::ffi::c_int,
     );
     fn xdebug_control_socket_dispatch();
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn realloc(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
