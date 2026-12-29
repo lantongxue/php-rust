@@ -19,10 +19,10 @@
 /// signatures cannot be expressed generically and stay inline.
 /// Bare (non-optional) counterpart, e.g. INIT_ARRAY element type.
 pub type ExternFn0<R> = unsafe extern "C" fn() -> R;
-pub type ExternFn1<A, R> = unsafe extern "C" fn(A) -> R;
-pub type ExternFn2<A, B, R> = unsafe extern "C" fn(A, B) -> R;
-pub type ExternFn3<A, B, C, R> = unsafe extern "C" fn(A, B, C) -> R;
-pub type ExternFn4<A, B, C, D, R> = unsafe extern "C" fn(A, B, C, D) -> R;
+pub type RustFn1<A, R> = unsafe fn(A) -> R;
+pub type RustFn2<A, B, R> = unsafe fn(A, B) -> R;
+pub type RustFn3<A, B, C, R> = unsafe fn(A, B, C) -> R;
+pub type RustFn4<A, B, C, D, R> = unsafe fn(A, B, C, D) -> R;
 /// Rust-ABI optional fn pointer (round 152: internal tables only).
 pub type OptRustFn0<R> = Option<unsafe fn() -> R>;
 pub type OptRustFn1<A, R> = Option<unsafe fn(A) -> R>;

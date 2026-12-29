@@ -5501,3 +5501,36 @@ standard offset 2880。php-test
   剩余锚点型（zend_test/phpdbg globals、unnamed）、
   sys 声明去重隔离、src 依赖环拆解回收包装；
   standard offset 2440 起。php-test 不刷新。
+- 第 154 轮（2026-12-30，VM handler 表 + OptExternFn
+  全面清零四批）：b1 NominalVmOpcodeHandler/
+  UserOpcodeHandlerT 改 OptRustFn，ZEND_* handler
+  定义 1,018 处 + xdebug user opcode handler 32 处
+  剥 extern，`89c9103a` offset2480 双边同 18 过/
+  14 失败/8 跳 Rust 独有失败 0。b2 dba/standard/
+  dom OptExternFn 字段 607 处改 OptRustFn，
+  `c1271ecc` offset2520 37 过/3 跳。b3 其余
+  crates+src OptExternFn 字段 763 处改 OptRustFn，
+  逐波剥定义/包装 sys 回调（gd/gmp/openssl/snmp/
+  pdo/intl/event/fpm/phpdbg/src 等），增量假绿与
+  sync 竞态、validate 重编暴露 date/mbstring 等
+  潜在锚点错误均如实保留逐波修复，Cargo.lock
+  同步 VPS 再生版，`b120575d` offset2560 37 过/
+  3 跳。b4 zend-layout typedef 554 处 OptExternFn
+  改 OptRustFn（OptExternFn 全树清零），lexbor/
+  lexbor-html/opcache/dom/mbstring/hash/redis/
+  pdo/src 等赋值定义逐波剥 extern、sys 回调
+  transmute_const 隔离包装，push seg1 HTTP 502
+  核远端未变只续推，`b29494b6` offset2600
+  37 过/3 跳 Rust 独有失败 0，php -m 79 行差
+  仅 PECL。度量拆分：extern "C" 9,964→6,549
+  （-3,415 ABI 内化，不降 unsafe 本身不冒充），
+  unsafe 27,825→27,395（-430，剥 extern 定义
+  同步去掉 unsafe extern 字面量），transmute
+  2,841→4,618（+1,777 transmute_const 隔离
+  包装，登记待 src 核心抽取回收），*mut
+  285,422→267,652，static mut 3,967、no_mangle
+  3,832、export_name 83，forbid 15+64、crate 96，
+  VPS 剩 12G。尚未真正纯 Rust。下一轮：sys
+  声明去重隔离（按库分片）、剩余锚点型、src
+  依赖环拆解回收包装、dl 217 登记集成；
+  standard offset 2640 起。php-test 不刷新。
