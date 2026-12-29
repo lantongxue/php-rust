@@ -131,7 +131,7 @@ pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 pub type _mbfl_string = php_zend_layout::MbflString<mbfl_encoding>;
 pub type mbfl_string = _mbfl_string;
-pub unsafe extern "C" fn mbfl_string_init_set(
+pub unsafe fn mbfl_string_init_set(
     mut string: *mut mbfl_string,
     mut encoding: *const mbfl_encoding,
 ) {
@@ -143,7 +143,7 @@ pub unsafe extern "C" fn mbfl_string_init_set(
 pub unsafe extern "C" fn mbfl_string_init(mut string: *mut mbfl_string) {
     mbfl_string_init_set(string, &raw const mbfl_encoding_pass);
 }
-pub unsafe extern "C" fn mbfl_string_clear(mut string: *mut mbfl_string) {
+pub unsafe fn mbfl_string_clear(mut string: *mut mbfl_string) {
     if php_zend_type_core::ptr_is_present((*string).val.is_null()) {
         _efree((*string).val as *mut ::core::ffi::c_void);
     }

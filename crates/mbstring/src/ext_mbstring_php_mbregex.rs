@@ -864,7 +864,7 @@ unsafe fn _php_mb_regex_globals_ctor(
     (*pglobals).regex_default_syntax = &raw mut OnigSyntaxRuby;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
+pub unsafe fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
     let mut pglobals: *mut zend_mb_regex_globals = (if true {
         __zend_malloc(::core::mem::size_of::<zend_mb_regex_globals>() as size_t)
     } else if false {
@@ -973,7 +973,7 @@ pub unsafe extern "C" fn zm_startup_mb_regex(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_mb_regex(
+pub unsafe fn zm_shutdown_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1236,13 +1236,13 @@ pub unsafe extern "C" fn php_mb_regex_set_default_mbctype(
     (*mbstring_globals.mb_regex_globals).default_mbctype = mbctype;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_mb_regex_get_mbctype() -> *const ::core::ffi::c_char {
+pub unsafe fn php_mb_regex_get_mbctype() -> *const ::core::ffi::c_char {
     return _php_mb_regex_mbctype2name((*mbstring_globals.mb_regex_globals).current_mbctype);
 }
-pub unsafe extern "C" fn php_mb_regex_get_mbctype_encoding() -> *const mbfl_encoding {
+pub unsafe fn php_mb_regex_get_mbctype_encoding() -> *const mbfl_encoding {
     return (*mbstring_globals.mb_regex_globals).current_mbctype_mbfl_encoding;
 }
-pub unsafe extern "C" fn php_mb_regex_get_default_mbctype() -> *const ::core::ffi::c_char {
+pub unsafe fn php_mb_regex_get_default_mbctype() -> *const ::core::ffi::c_char {
     return _php_mb_regex_mbctype2name((*mbstring_globals.mb_regex_globals).default_mbctype);
 }
 unsafe fn php_mbregex_compile_pattern(

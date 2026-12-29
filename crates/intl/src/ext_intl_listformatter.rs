@@ -351,7 +351,7 @@ static mut CLASS_INTLLISTFORMATTER_METHODS: [zend_function_entry; 5] = [
 ];
 
 /// listformatter_register_class()
-pub unsafe extern "C" fn listformatter_register_class() {
+pub unsafe fn listformatter_register_class() {
     let ce = register_internal_class(
         b"IntlListFormatter\0",
         &raw const CLASS_INTLLISTFORMATTER_METHODS as *const zend_function_entry,

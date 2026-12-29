@@ -437,7 +437,7 @@ unsafe extern "C" fn rb_count_elements(
     SUCCESS
 }
 
-pub unsafe extern "C" fn zif_resourcebundle_get(
+pub unsafe fn zif_resourcebundle_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

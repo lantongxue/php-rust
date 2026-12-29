@@ -289,7 +289,7 @@ pub static vtbl_wchar_utf7: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-extern "C" fn decode_base64_char(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uint {
+fn decode_base64_char(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uint {
     if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
         return (c as ::core::ffi::c_int - 65 as ::core::ffi::c_int) as ::core::ffi::c_uint;
     } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {

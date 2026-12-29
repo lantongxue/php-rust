@@ -970,7 +970,7 @@ unsafe fn phar_find_eocd(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe extern "C" fn phar_parse_zipfile(
+pub unsafe fn phar_parse_zipfile(
     mut fp: *mut php_stream,
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -3867,7 +3867,7 @@ pub unsafe extern "C" fn phar_parse_zipfile(
         return FAILURE as ::core::ffi::c_int;
     };
 }
-pub unsafe extern "C" fn phar_open_or_create_zip(
+pub unsafe fn phar_open_or_create_zip(
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
     mut alias: *mut ::core::ffi::c_char,
@@ -5345,7 +5345,7 @@ unsafe fn phar_zip_applysignature(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phar_zip_flush(
+pub unsafe fn phar_zip_flush(
     mut phar: *mut phar_archive_data,
     mut user_stub: *mut zend_string,
     mut is_default_stub: bool,

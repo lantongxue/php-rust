@@ -928,7 +928,7 @@ unsafe fn XXH_read32(mut memPtr: *const ::core::ffi::c_void) -> xxh_u32 {
     return val;
 }
 pub const XXH_CPU_LITTLE_ENDIAN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-extern "C" fn XXH_swap32(mut x: xxh_u32) -> xxh_u32 {
+fn XXH_swap32(mut x: xxh_u32) -> xxh_u32 {
     return x << 24 as ::core::ffi::c_int & 0xff000000 as xxh_u32
         | x << 8 as ::core::ffi::c_int & 0xff0000 as xxh_u32
         | x >> 8 as ::core::ffi::c_int & 0xff00 as xxh_u32
@@ -956,7 +956,7 @@ unsafe fn XXH_read64(mut memPtr: *const ::core::ffi::c_void) -> xxh_u64 {
     );
     return val;
 }
-extern "C" fn XXH_swap64(mut x: xxh_u64) -> xxh_u64 {
+fn XXH_swap64(mut x: xxh_u64) -> xxh_u64 {
     return ((x << 56 as ::core::ffi::c_int) as ::core::ffi::c_ulonglong
         & 0xff00000000000000 as ::core::ffi::c_ulonglong
         | (x << 40 as ::core::ffi::c_int) as ::core::ffi::c_ulonglong
@@ -1182,7 +1182,7 @@ static mut XXH3_kSecret: [xxh_u8; 192] = [
     0x40 as ::core::ffi::c_int as xxh_u8,
     0x7e as ::core::ffi::c_int as xxh_u8,
 ];
-extern "C" fn XXH_mult64to128(
+fn XXH_mult64to128(
     mut lhs: xxh_u64,
     mut rhs: xxh_u64,
 ) -> XXH_NAMESPACEXXH128_hash_t {

@@ -1041,7 +1041,7 @@ pub unsafe extern "C" fn php_hash_fetch_ops(mut algo: *mut zend_string) -> *cons
     zend_string_release(lower as *mut zend_string);
     return ops;
 }
-pub unsafe extern "C" fn php_hash_register_algo(
+pub unsafe fn php_hash_register_algo(
     mut algo: *const ::core::ffi::c_char,
     mut ops: *const php_hash_ops,
 ) {
@@ -1069,7 +1069,7 @@ pub unsafe extern "C" fn php_hash_copy(
     return SUCCESS;
 }
 #[inline]
-extern "C" fn align_to(mut pos: size_t, mut alignment: size_t) -> size_t {
+fn align_to(mut pos: size_t, mut alignment: size_t) -> size_t {
     let mut offset: size_t = pos & alignment.wrapping_sub(1 as size_t);
     return pos.wrapping_add(
         (if php_zend_type_core::value_is_nonzero(offset) {

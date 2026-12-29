@@ -232,7 +232,7 @@ unsafe fn register_class_normalizer() -> *mut zend_class_entry {
 }
 
 /// normalizer_register_Normalizer_class()
-pub unsafe extern "C" fn normalizer_register_Normalizer_class() {
+pub unsafe fn normalizer_register_Normalizer_class() {
     Normalizer_ce_ptr = register_class_normalizer();
     (*Normalizer_ce_ptr).create_object = None;
 }

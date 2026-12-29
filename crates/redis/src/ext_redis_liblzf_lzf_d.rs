@@ -8,7 +8,7 @@ extern "C" {
 }
 pub type size_t = usize;
 pub type u8_0 = ::core::ffi::c_uchar;
-pub unsafe extern "C" fn lzf_decompress(
+pub unsafe fn lzf_decompress(
     in_data: *const ::core::ffi::c_void,
     mut in_len: ::core::ffi::c_uint,
     mut out_data: *mut ::core::ffi::c_void,

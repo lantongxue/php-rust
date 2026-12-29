@@ -821,7 +821,7 @@ pub unsafe extern "C" fn create_redis_array_object(
     (*obj).std.handlers = &raw mut redis_array_object_handlers;
     return &raw mut (*obj).std;
 }
-pub unsafe extern "C" fn zm_startup_redis_array(
+pub unsafe fn zm_startup_redis_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -834,7 +834,7 @@ pub unsafe extern "C" fn zm_startup_redis_array(
     redis_array_init_object_handlers();
     return SUCCESS;
 }
-pub unsafe extern "C" fn redis_array_get(mut id: *mut zval) -> *mut RedisArray {
+pub unsafe fn redis_array_get(mut id: *mut zval) -> *mut RedisArray {
     let mut obj: *mut redis_array_object = ::core::ptr::null_mut::<redis_array_object>();
     if zval_get_type(id) as ::core::ffi::c_int == IS_OBJECT {
         obj = (phpredis_zval_object(id) as *mut ::core::ffi::c_char)

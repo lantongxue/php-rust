@@ -2228,7 +2228,7 @@ unsafe fn cluster_reset_multi(mut c: *mut redisCluster) {
     (*(*c).flags).watching = false;
     (*(*c).flags).mode = ATOMIC as ::core::ffi::c_short;
 }
-pub unsafe extern "C" fn cluster_process_cmd(
+pub unsafe fn cluster_process_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -2308,7 +2308,7 @@ pub unsafe extern "C" fn cluster_process_cmd(
     resp_cb.expect("non-null function pointer")(execute_data, return_value, c, ctx);
     redis_cmd_ctx_free(ctx);
 }
-pub unsafe extern "C" fn cluster_process_kw_cmd(
+pub unsafe fn cluster_process_kw_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -2404,7 +2404,7 @@ unsafe fn redis_cluster_init_object_handlers() {
     );
     RedisCluster_handlers.clone_obj = None;
 }
-pub unsafe extern "C" fn zm_startup_redis_cluster(
+pub unsafe fn zm_startup_redis_cluster(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

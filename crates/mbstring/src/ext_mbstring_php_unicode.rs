@@ -480,7 +480,7 @@ pub unsafe extern "C" fn php_unicode_is_prop(
     return result;
 }
 #[inline]
-extern "C" fn mph_hash(
+fn mph_hash(
     mut d: ::core::ffi::c_uint,
     mut x: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_uint {

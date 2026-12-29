@@ -231,7 +231,7 @@ unsafe fn register_class_collator() -> *mut zend_class_entry {
 }
 
 /// collator_register_Collator_symbols()
-pub unsafe extern "C" fn collator_register_Collator_symbols(module_number: ::core::ffi::c_int) {
+pub unsafe fn collator_register_Collator_symbols(module_number: ::core::ffi::c_int) {
     // register_collator_symbols(module_number)
     extern "C" {
         fn zend_register_long_constant(

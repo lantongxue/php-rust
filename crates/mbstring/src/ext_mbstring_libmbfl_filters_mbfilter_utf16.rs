@@ -333,7 +333,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le(
 ) {
     wchar_to_utf16le_ptr.expect("non-null function pointer")(in_0, len, buf, end);
 }
-pub unsafe extern "C" fn init_convert_utf16() {
+pub unsafe fn init_convert_utf16() {
     #[cfg(target_arch = "x86_64")]
     if std::arch::is_x86_feature_detected!("avx2") {
         utf16be_to_wchar_ptr = Some(

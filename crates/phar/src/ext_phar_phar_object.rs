@@ -11716,7 +11716,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_decompress(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn phar_object_init() {
+pub unsafe fn phar_object_init() {
     phar_ce_PharException = register_class_PharException(zend_ce_exception);
     phar_ce_archive = register_class_Phar(
         spl_ce_RecursiveDirectoryIterator,

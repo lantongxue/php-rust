@@ -2486,7 +2486,7 @@ unsafe fn redis_sock_throw_exception(mut redis_sock: *mut RedisSock) {
     zend_throw_exception(redis_exception_ce, errmsg, 0 as zend_long);
     _efree(errmsg as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn redis_sock_get(
+pub unsafe fn redis_sock_get(
     mut id: *mut zval,
     mut no_throw: ::core::ffi::c_int,
 ) -> *mut RedisSock {
@@ -2504,7 +2504,7 @@ pub unsafe extern "C" fn redis_sock_get(
     }
     return redis_sock;
 }
-pub unsafe extern "C" fn redis_sock_get_connected(
+pub unsafe fn redis_sock_get_connected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) -> *mut RedisSock {
@@ -2935,7 +2935,7 @@ unsafe fn redis_bless_scan_register() {
            ,
     );
 }
-pub unsafe extern "C" fn redis_bless_scan_init(
+pub unsafe fn redis_bless_scan_init(
     mut dst: *mut zval,
     mut client: *mut zval,
     mut cluster: zend_bool,
@@ -3298,7 +3298,7 @@ pub unsafe extern "C" fn zm_startup_redis(
     }
     return SUCCESS;
 }
-extern "C" fn get_available_serializers() -> *const ::core::ffi::c_char {
+fn get_available_serializers() -> *const ::core::ffi::c_char {
     return b"php, json, igbinary, msgpack\0" as *const u8 as *const ::core::ffi::c_char;
 }
 pub unsafe extern "C" fn zm_info_redis(mut zend_module: *mut zend_module_entry) {
@@ -3531,7 +3531,7 @@ pub unsafe extern "C" fn zim_Redis_pconnect(
         return;
     };
 }
-pub unsafe extern "C" fn redis_connect(
+pub unsafe fn redis_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut persistent: ::core::ffi::c_int,
@@ -5202,7 +5202,7 @@ pub unsafe extern "C" fn zim_Redis_discard(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn redis_sock_read_multibulk_multi_reply(
+pub unsafe fn redis_sock_read_multibulk_multi_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
@@ -5450,7 +5450,7 @@ pub unsafe extern "C" fn zim_Redis_exec(
         }
     };
 }
-pub unsafe extern "C" fn redis_response_enqueued(
+pub unsafe fn redis_response_enqueued(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
     let mut resp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -5582,7 +5582,7 @@ unsafe fn read_multi_reply_items(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn redis_sock_read_multibulk_multi_reply_loop(
+pub unsafe fn redis_sock_read_multibulk_multi_reply_loop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
@@ -6558,7 +6558,7 @@ unsafe fn redis_build_scan_cmd(
     }
     return cmd;
 }
-pub unsafe extern "C" fn generic_scan_cmd(
+pub unsafe fn generic_scan_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: REDIS_SCAN_TYPE,

@@ -1118,7 +1118,7 @@ unsafe fn register_class_transliterator() -> *mut zend_class_entry {
 }
 
 /// transliterator_register_Transliterator_class()
-pub unsafe extern "C" fn transliterator_register_Transliterator_class() {
+pub unsafe fn transliterator_register_Transliterator_class() {
     Transliterator_ce_ptr = register_class_transliterator();
     (*Transliterator_ce_ptr).create_object = Some(transliterator_object_create);
     (*Transliterator_ce_ptr).default_object_handlers =

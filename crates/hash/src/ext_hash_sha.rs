@@ -656,7 +656,7 @@ unsafe fn SHA256Transform(
     );
 }
 #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
-extern "C" fn SHA256Transform(state: *mut uint32_t, block: *const ::core::ffi::c_uchar) {
+fn SHA256Transform(state: *mut uint32_t, block: *const ::core::ffi::c_uchar) {
     // These private callers supply a full block and the context's eight words.
     {
         php_hash_algorithms::sha256::compress(&mut *state.cast::<[u32; 8]>(), &*block.cast::<[u8; 64]>());

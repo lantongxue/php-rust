@@ -815,7 +815,7 @@ pub unsafe extern "C" fn mbfl_no2encoding(
     }
     return ::core::ptr::null::<mbfl_encoding>();
 }
-pub unsafe extern "C" fn mbfl_no_encoding2name(
+pub unsafe fn mbfl_no_encoding2name(
     mut no_encoding: mbfl_no_encoding,
 ) -> *const ::core::ffi::c_char {
     let mut encoding: *const mbfl_encoding = mbfl_no2encoding(no_encoding);

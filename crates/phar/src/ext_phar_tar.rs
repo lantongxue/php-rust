@@ -613,7 +613,7 @@ unsafe fn phar_tar_number(
     }
     return num;
 }
-extern "C" fn phar_tar_type_has_data(mut typeflag: ::core::ffi::c_char) -> bool {
+fn phar_tar_type_has_data(mut typeflag: ::core::ffi::c_char) -> bool {
     match typeflag as ::core::ffi::c_int {
         TAR_LINK | TAR_SYMLINK | TAR_CHAR | TAR_BLOCK | TAR_DIR | TAR_FIFO => {
             return false_0 != 0;
@@ -706,7 +706,7 @@ unsafe fn phar_tar_checksum(
     }
     return sum;
 }
-pub unsafe extern "C" fn phar_is_tar(
+pub unsafe fn phar_is_tar(
     mut buf: *mut ::core::ffi::c_char,
     mut fname: *mut ::core::ffi::c_char,
 ) -> bool {
@@ -763,7 +763,7 @@ pub unsafe extern "C" fn phar_is_tar(
     }
     return is_tar;
 }
-pub unsafe extern "C" fn phar_open_or_create_tar(
+pub unsafe fn phar_open_or_create_tar(
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
     mut alias: *mut ::core::ffi::c_char,
@@ -897,7 +897,7 @@ unsafe fn phar_tar_process_metadata(
     _php_stream_seek(fp, save as zend_off_t, 0 as ::core::ffi::c_int);
     return SUCCESS;
 }
-pub unsafe extern "C" fn phar_parse_tarfile(
+pub unsafe fn phar_parse_tarfile(
     mut fp: *mut php_stream,
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -2396,7 +2396,7 @@ unsafe extern "C" fn phar_tar_setupmetadata(
     }
     return phar_tar_setmetadata(&raw mut (*entry).metadata_tracker, metadata, error);
 }
-pub unsafe extern "C" fn phar_tar_flush(
+pub unsafe fn phar_tar_flush(
     mut phar: *mut phar_archive_data,
     mut user_stub: *mut zend_string,
     mut is_default_stub: bool,

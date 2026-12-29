@@ -771,7 +771,7 @@ unsafe fn convert_hash_item_utf16_to_utf8(
         zend_hash_index_update(hash, hash_index, &raw mut znew_val);
     }
 }
-pub unsafe extern "C" fn collator_convert_hash_from_utf8_to_utf16(
+pub unsafe fn collator_convert_hash_from_utf8_to_utf16(
     hash: *mut zend_array,
     status: *mut UErrorCode,
 ) {
@@ -780,7 +780,7 @@ pub unsafe extern "C" fn collator_convert_hash_from_utf8_to_utf16(
         *status <= 0
     });
 }
-pub unsafe extern "C" fn collator_convert_hash_from_utf16_to_utf8(
+pub unsafe fn collator_convert_hash_from_utf16_to_utf8(
     hash: *mut zend_array,
     status: *mut UErrorCode,
 ) {
@@ -790,7 +790,7 @@ pub unsafe extern "C" fn collator_convert_hash_from_utf16_to_utf8(
     });
 }
 
-pub unsafe extern "C" fn collator_convert_zstr_utf16_to_utf8(
+pub unsafe fn collator_convert_zstr_utf16_to_utf8(
     utf16_zval: *mut zval,
     rv: *mut zval,
 ) -> *mut zval {
@@ -815,7 +815,7 @@ pub unsafe extern "C" fn collator_convert_zstr_utf16_to_utf8(
     rv
 }
 
-pub unsafe extern "C" fn collator_convert_zstr_utf8_to_utf16(
+pub unsafe fn collator_convert_zstr_utf8_to_utf16(
     utf8_str: *mut zend_string,
 ) -> *mut zend_string {
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -831,7 +831,7 @@ pub unsafe extern "C" fn collator_convert_zstr_utf8_to_utf16(
     zstr
 }
 
-pub unsafe extern "C" fn collator_convert_object_to_string(
+pub unsafe fn collator_convert_object_to_string(
     obj: *mut zval,
     rv: *mut zval,
 ) -> *mut zval {
@@ -875,7 +875,7 @@ pub unsafe extern "C" fn collator_convert_object_to_string(
     zstr
 }
 
-pub unsafe extern "C" fn collator_convert_string_to_number_if_possible(
+pub unsafe fn collator_convert_string_to_number_if_possible(
     str_: *mut zval,
     rv: *mut zval,
 ) -> *mut zval {
@@ -906,7 +906,7 @@ pub unsafe extern "C" fn collator_convert_string_to_number_if_possible(
     rv
 }
 
-pub unsafe extern "C" fn collator_convert_string_to_number(
+pub unsafe fn collator_convert_string_to_number(
     str_: *mut zval,
     rv: *mut zval,
 ) -> *mut zval {
@@ -919,7 +919,7 @@ pub unsafe extern "C" fn collator_convert_string_to_number(
     num
 }
 
-pub unsafe extern "C" fn collator_convert_string_to_double(
+pub unsafe fn collator_convert_string_to_double(
     str_: *mut zval,
     rv: *mut zval,
 ) -> *mut zval {
@@ -930,7 +930,7 @@ pub unsafe extern "C" fn collator_convert_string_to_double(
     num
 }
 
-pub unsafe extern "C" fn collator_zval_to_string(arg: *mut zval) -> *mut zend_string {
+pub unsafe fn collator_zval_to_string(arg: *mut zval) -> *mut zend_string {
     if (*arg).u1 & 0xff == IS_STRING {
         return zstr_copy((*arg).value.str_0);
     }
@@ -940,7 +940,7 @@ pub unsafe extern "C" fn collator_zval_to_string(arg: *mut zval) -> *mut zend_st
     utf16_str
 }
 
-pub unsafe extern "C" fn collator_normalize_sort_argument(
+pub unsafe fn collator_normalize_sort_argument(
     arg: *mut zval,
     rv: *mut zval,
 ) -> *mut zval {

@@ -125,7 +125,7 @@ pub type flush_function_t = php_zend_layout::FlushFunctionT;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
-pub unsafe extern "C" fn mbfl_filter_output_pipe(
+pub unsafe fn mbfl_filter_output_pipe(
     mut c: ::core::ffi::c_int,
     mut data: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

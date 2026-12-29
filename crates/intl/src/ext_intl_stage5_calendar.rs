@@ -300,7 +300,7 @@ unsafe extern "C" fn calendar_get_debug_info(
 }
 
 /// calendar_register_IntlCalendar_class()
-pub unsafe extern "C" fn calendar_register_IntlCalendar_class() {
+pub unsafe fn calendar_register_IntlCalendar_class() {
     let ce = register_internal_class(
         b"IntlCalendar\0",
         &raw const CLASS_INTLCALENDAR_METHODS as *const zend_function_entry,

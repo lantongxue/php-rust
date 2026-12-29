@@ -215,7 +215,7 @@ unsafe extern "C" fn MSG4(
     X4 = _mm_add_epi32(X4, s1_128_high(X4));
     return X4;
 }
-pub unsafe extern "C" fn SHA256_Transform_sse2(
+pub unsafe fn SHA256_Transform_sse2(
     mut state: *mut uint32_t,
     mut block: *const uint8_t,
     mut W: *mut uint32_t,

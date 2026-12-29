@@ -27,7 +27,7 @@ pub unsafe extern "C" fn Keccak_HashInitialize(
 ) -> HashReturn {
     (*instance).initialize(rate, capacity, hashbitlen, delimitedSuffix)
 }
-pub unsafe extern "C" fn Keccak_HashUpdate(
+pub unsafe fn Keccak_HashUpdate(
     mut instance: *mut Keccak_HashInstance,
     mut data: *const BitSequence,
     mut databitlen: DataLength,
@@ -40,14 +40,14 @@ pub unsafe extern "C" fn Keccak_HashUpdate(
     };
     (*instance).update(input, databitlen)
 }
-pub unsafe extern "C" fn Keccak_HashFinal(
+pub unsafe fn Keccak_HashFinal(
     mut instance: *mut Keccak_HashInstance,
     mut hashval: *mut BitSequence,
 ) -> HashReturn {
     let len = ((*instance).fixed_output_length / 8) as usize;
     (*instance).finalize(::core::slice::from_raw_parts_mut(hashval, len))
 }
-pub unsafe extern "C" fn Keccak_HashSqueeze(
+pub unsafe fn Keccak_HashSqueeze(
     mut instance: *mut Keccak_HashInstance,
     mut data: *mut BitSequence,
     mut databitlen: DataLength,

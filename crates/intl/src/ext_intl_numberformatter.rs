@@ -1059,7 +1059,7 @@ static mut CLASS_NUMBERFORMATTER_METHODS: [zend_function_entry; 18] = [
 ];
 
 /// formatter_register_class()
-pub unsafe extern "C" fn formatter_register_class() {
+pub unsafe fn formatter_register_class() {
     let ce = register_internal_class(
         b"NumberFormatter\0",
         &raw const CLASS_NUMBERFORMATTER_METHODS as *const zend_function_entry,

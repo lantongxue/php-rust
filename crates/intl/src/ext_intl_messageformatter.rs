@@ -2384,7 +2384,7 @@ static mut CLASS_MESSAGEFORMATTER_METHODS: [zend_function_entry; 12] = [
 ];
 
 /// msgformat_register_class()
-pub unsafe extern "C" fn msgformat_register_class() {
+pub unsafe fn msgformat_register_class() {
     let ce = register_internal_class(
         b"MessageFormatter\0",
         &raw const CLASS_MESSAGEFORMATTER_METHODS as *const zend_function_entry,

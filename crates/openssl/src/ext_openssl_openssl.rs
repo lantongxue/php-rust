@@ -1957,7 +1957,7 @@ static mut php_openssl_certificate_object_handlers: zend_object_handlers = _zend
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn php_openssl_is_certificate_ce(mut val: *mut zval) -> bool {
+pub unsafe fn php_openssl_is_certificate_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_certificate_ce;
 }
@@ -2020,7 +2020,7 @@ static mut php_openssl_request_object_handlers: zend_object_handlers = _zend_obj
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn php_openssl_is_request_ce(mut val: *mut zval) -> bool {
+pub unsafe fn php_openssl_is_request_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_request_ce;
 }
@@ -2083,7 +2083,7 @@ static mut php_openssl_pkey_object_handlers: zend_object_handlers = _zend_object
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn php_openssl_is_pkey_ce(mut val: *mut zval) -> bool {
+pub unsafe fn php_openssl_is_pkey_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_pkey_ce;
 }
@@ -2214,7 +2214,7 @@ pub unsafe extern "C" fn php_openssl_store_errors() {
         }
     };
 }
-pub unsafe extern "C" fn php_openssl_errors_set_mark() {
+pub unsafe fn php_openssl_errors_set_mark() {
     if php_zend_type_core::ptr_is_absent(openssl_globals.errors.is_null()) {
         return;
     }
@@ -2234,7 +2234,7 @@ pub unsafe extern "C" fn php_openssl_errors_set_mark() {
         ::core::mem::size_of::<php_openssl_errors>() as size_t,
     );
 }
-pub unsafe extern "C" fn php_openssl_errors_restore_mark() {
+pub unsafe fn php_openssl_errors_restore_mark() {
     if php_zend_type_core::ptr_is_absent(openssl_globals.errors.is_null()) {
         return;
     }
@@ -2279,7 +2279,7 @@ unsafe extern "C" fn php_openssl_check_path_error(
         );
     };
 }
-pub unsafe extern "C" fn php_openssl_check_path_ex(
+pub unsafe fn php_openssl_check_path_ex(
     mut file_path: *const ::core::ffi::c_char,
     mut file_path_len: size_t,
     mut real_path: *mut ::core::ffi::c_char,
@@ -2383,12 +2383,12 @@ pub unsafe extern "C" fn php_openssl_check_path_ex(
     return false_0 != 0;
 }
 static mut ssl_stream_data_index: ::core::ffi::c_int = 0;
-pub unsafe extern "C" fn php_openssl_get_stream_from_ssl_handle(
+pub unsafe fn php_openssl_get_stream_from_ssl_handle(
     mut ssl: *const SSL,
 ) -> *mut php_stream {
     return SSL_get_ex_data(ssl, ssl_stream_data_index) as *mut php_stream;
 }
-pub unsafe extern "C" fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int {
+pub unsafe fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int {
     return ssl_stream_data_index;
 }
 unsafe extern "C" fn OnUpdateLibCtx(
@@ -15010,7 +15010,7 @@ extern "C" fn ossl_check_X509_type(mut ptr: *mut X509) -> *mut X509 {
     return ptr;
 }
 #[inline]
-extern "C" fn ossl_check_X509_CRL_sk_type(
+fn ossl_check_X509_CRL_sk_type(
     mut sk: *mut stack_st_X509_CRL,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
@@ -15022,7 +15022,7 @@ unsafe fn ossl_check_X509_CRL_freefunc_type(
     return ::core::mem::transmute::<sk_X509_CRL_freefunc, OPENSSL_sk_freefunc>(fr);
 }
 #[inline]
-extern "C" fn ossl_check_const_X509_CRL_sk_type(
+fn ossl_check_const_X509_CRL_sk_type(
     mut sk: *const stack_st_X509_CRL,
 ) -> *const OPENSSL_STACK {
     return sk as *const OPENSSL_STACK;

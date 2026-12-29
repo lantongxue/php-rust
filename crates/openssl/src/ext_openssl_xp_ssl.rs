@@ -2633,7 +2633,7 @@ unsafe fn php_openssl_set_local_cert(
     return SUCCESS;
 }
 #[inline]
-extern "C" fn php_openssl_get_min_proto_version_flag(
+fn php_openssl_get_min_proto_version_flag(
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut ver: ::core::ffi::c_int = 0;
@@ -2647,7 +2647,7 @@ extern "C" fn php_openssl_get_min_proto_version_flag(
     return PHP_OPENSSL_MAX_PROTO_VERSION;
 }
 #[inline]
-extern "C" fn php_openssl_get_max_proto_version_flag(
+fn php_openssl_get_max_proto_version_flag(
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut ver: ::core::ffi::c_int = 0;
@@ -2661,7 +2661,7 @@ extern "C" fn php_openssl_get_max_proto_version_flag(
     return STREAM_CRYPTO_METHOD_TLSv1_3;
 }
 #[inline]
-extern "C" fn php_openssl_map_proto_version(
+fn php_openssl_map_proto_version(
     mut flag: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     match flag {
@@ -2672,17 +2672,17 @@ extern "C" fn php_openssl_map_proto_version(
         _ => return TLS1_2_VERSION,
     };
 }
-extern "C" fn php_openssl_get_min_proto_version(
+fn php_openssl_get_min_proto_version(
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return php_openssl_map_proto_version(php_openssl_get_min_proto_version_flag(flags));
 }
-extern "C" fn php_openssl_get_max_proto_version(
+fn php_openssl_get_max_proto_version(
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return php_openssl_map_proto_version(php_openssl_get_max_proto_version_flag(flags));
 }
-extern "C" fn php_openssl_get_proto_version_flags(
+fn php_openssl_get_proto_version_flags(
     mut flags: ::core::ffi::c_int,
     mut min: ::core::ffi::c_int,
     mut max: ::core::ffi::c_int,
@@ -4612,7 +4612,7 @@ unsafe fn php_openssl_sockop_io(
         return nr_bytes_0 as ssize_t;
     };
 }
-extern "C" fn php_openssl_subtract_timeval(
+fn php_openssl_subtract_timeval(
     mut a: timeval,
     mut b: timeval,
 ) -> timeval {
@@ -4625,7 +4625,7 @@ extern "C" fn php_openssl_subtract_timeval(
     }
     return difference;
 }
-extern "C" fn php_openssl_compare_timeval(
+fn php_openssl_compare_timeval(
     mut a: timeval,
     mut b: timeval,
 ) -> ::core::ffi::c_int {

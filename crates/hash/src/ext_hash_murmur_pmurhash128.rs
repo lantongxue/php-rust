@@ -20,7 +20,7 @@ pub type uint16_t = __uint16_t;
 pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 
-pub unsafe extern "C" fn PMurHash128x86_Result(
+pub unsafe fn PMurHash128x86_Result(
     ph: *const uint32_t,
     pcarry: *const uint32_t,
     total_length: uint32_t,
@@ -32,7 +32,7 @@ pub unsafe extern "C" fn PMurHash128x86_Result(
     ::core::ptr::copy_nonoverlapping(result.as_ptr(), out, 4);
 }
 
-pub unsafe extern "C" fn PMurHash128x86_Process(
+pub unsafe fn PMurHash128x86_Process(
     ph: *mut uint32_t,
     pcarry: *mut uint32_t,
     key: *const ::core::ffi::c_void,
@@ -48,7 +48,7 @@ pub unsafe extern "C" fn PMurHash128x86_Process(
     php_hash_algorithms::murmur128::process_x86(h, carry, input);
 }
 
-pub unsafe extern "C" fn PMurHash128x86(
+pub unsafe fn PMurHash128x86(
     key: *const ::core::ffi::c_void,
     len: ::core::ffi::c_int,
     seed: uint32_t,
@@ -60,7 +60,7 @@ pub unsafe extern "C" fn PMurHash128x86(
     PMurHash128x86_Result(h.as_ptr(), carry.as_ptr(), len as uint32_t, out as *mut uint32_t);
 }
 
-pub unsafe extern "C" fn PMurHash128x64_Result(
+pub unsafe fn PMurHash128x64_Result(
     ph: *const uint64_t,
     pcarry: *const uint64_t,
     total_length: uint32_t,
@@ -72,7 +72,7 @@ pub unsafe extern "C" fn PMurHash128x64_Result(
     ::core::ptr::copy_nonoverlapping(result.as_ptr(), out, 2);
 }
 
-pub unsafe extern "C" fn PMurHash128x64_Process(
+pub unsafe fn PMurHash128x64_Process(
     ph: *mut uint64_t,
     pcarry: *mut uint64_t,
     key: *const ::core::ffi::c_void,
@@ -88,7 +88,7 @@ pub unsafe extern "C" fn PMurHash128x64_Process(
     php_hash_algorithms::murmur128::process_x64(h, carry, input);
 }
 
-pub unsafe extern "C" fn PMurHash128x64(
+pub unsafe fn PMurHash128x64(
     key: *const ::core::ffi::c_void,
     len: ::core::ffi::c_int,
     seed: uint32_t,

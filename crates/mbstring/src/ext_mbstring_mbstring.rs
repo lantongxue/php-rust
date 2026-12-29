@@ -1774,7 +1774,7 @@ pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_LONG: ::core::ffi::c_int = 2 as ::core:
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_ENTITY: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8_0: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn mbfl_is_error(mut len: size_t) -> ::core::ffi::c_int {
+fn mbfl_is_error(mut len: size_t) -> ::core::ffi::c_int {
     return (len >= -(16 as ::core::ffi::c_int) as size_t) as ::core::ffi::c_int;
 }
 pub const MBFL_ERROR_NOT_FOUND: size_t = -(1 as ::core::ffi::c_int) as size_t;
@@ -4089,7 +4089,7 @@ pub unsafe extern "C" fn zif_mb_detect_order(
     };
 }
 #[inline]
-extern "C" fn php_mb_check_code_point(mut cp: zend_long) -> bool {
+fn php_mb_check_code_point(mut cp: zend_long) -> bool {
     if php_zend_type_core::value_is_negative(cp) || cp >= 0x110000 as zend_long {
         return php_zend_type_core::value_is_nonzero(false_0);
     }
@@ -5134,7 +5134,7 @@ unsafe fn mb_fast_strlen_utf8(
     return len;
 }
 #[cfg(not(target_arch = "x86_64"))]
-extern "C" fn mb_fast_strlen_utf8(p: *mut ::core::ffi::c_uchar, len: size_t) -> size_t {
+fn mb_fast_strlen_utf8(p: *mut ::core::ffi::c_uchar, len: size_t) -> size_t {
     // The caller has already checked the UTF-8 validity flag.
     let bytes = std::slice::from_raw_parts(p, len);
     bytes.iter().filter(|&&byte| byte & 0xc0 != 0x80).count()
@@ -5280,7 +5280,7 @@ pub unsafe extern "C" fn zif_mb_strlen(
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
 #[inline]
-extern "C" fn php_mb_is_no_encoding_utf8(mut no_enc: mbfl_no_encoding) -> bool {
+fn php_mb_is_no_encoding_utf8(mut no_enc: mbfl_no_encoding) -> bool {
     return no_enc as ::core::ffi::c_int >= mbfl_no_encoding_utf8 as ::core::ffi::c_int
         && no_enc as ::core::ffi::c_int <= mbfl_no_encoding_utf8_sb as ::core::ffi::c_int;
 }
@@ -8039,7 +8039,7 @@ pub unsafe extern "C" fn zif_mb_strimwidth(
         }) as uint32_t;
 }
 #[inline]
-extern "C" fn php_mb_is_unsupported_no_encoding(mut no_enc: mbfl_no_encoding) -> bool {
+fn php_mb_is_unsupported_no_encoding(mut no_enc: mbfl_no_encoding) -> bool {
     return no_enc as ::core::ffi::c_int >= mbfl_no_encoding_invalid as ::core::ffi::c_int
         && no_enc as ::core::ffi::c_int <= mbfl_no_encoding_qprint as ::core::ffi::c_int
         || no_enc as ::core::ffi::c_int >= mbfl_no_encoding_utf7 as ::core::ffi::c_int
@@ -8049,7 +8049,7 @@ extern "C" fn php_mb_is_unsupported_no_encoding(mut no_enc: mbfl_no_encoding) ->
         || no_enc as ::core::ffi::c_int >= mbfl_no_encoding_cp50220 as ::core::ffi::c_int
             && no_enc as ::core::ffi::c_int <= mbfl_no_encoding_cp50222 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_mb_convert_encoding_ex(
+pub unsafe fn php_mb_convert_encoding_ex(
     mut input: *const ::core::ffi::c_char,
     mut length: size_t,
     mut to_encoding: *const mbfl_encoding,
@@ -8070,7 +8070,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_ex(
         .wrapping_add(num_errors as size_t);
     return result;
 }
-pub unsafe extern "C" fn php_mb_convert_encoding(
+pub unsafe fn php_mb_convert_encoding(
     mut input: *const ::core::ffi::c_char,
     mut length: size_t,
     mut to_encoding: *const mbfl_encoding,
@@ -8111,7 +8111,7 @@ unsafe fn mb_check_stack_limit() -> bool {
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
+pub unsafe fn php_mb_convert_encoding_recursive(
     mut input: *mut HashTable,
     mut to_encoding: *const mbfl_encoding,
     mut from_encodings: *mut *const mbfl_encoding,
@@ -15176,7 +15176,7 @@ pub unsafe extern "C" fn php_mb_mbchar_bytes(
     }
     return 1 as size_t;
 }
-pub unsafe extern "C" fn php_mb_safe_strrchr(
+pub unsafe fn php_mb_safe_strrchr(
     mut s: *const ::core::ffi::c_char,
     mut c: ::core::ffi::c_uint,
     mut nbytes: size_t,
@@ -15220,7 +15220,7 @@ pub unsafe extern "C" fn php_mb_safe_strrchr(
     }
     return last;
 }
-pub unsafe extern "C" fn php_mb_stripos(
+pub unsafe fn php_mb_stripos(
     mut mode: bool,
     mut haystack: *mut zend_string,
     mut needle: *mut zend_string,

@@ -147,7 +147,7 @@ static mbfl_language_ptr_table: php_zend_helpers::SyncStatic<[*const mbfl_langua
         ::core::ptr::null::<mbfl_language>(),
     ]
 });
-pub unsafe extern "C" fn mbfl_name2language(
+pub unsafe fn mbfl_name2language(
     mut name: *const ::core::ffi::c_char,
 ) -> *const mbfl_language {
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();
@@ -222,7 +222,7 @@ pub unsafe extern "C" fn mbfl_no2language(
     }
     return ::core::ptr::null::<mbfl_language>();
 }
-pub unsafe extern "C" fn mbfl_name2no_language(
+pub unsafe fn mbfl_name2no_language(
     mut name: *const ::core::ffi::c_char,
 ) -> mbfl_no_language {
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();
@@ -233,7 +233,7 @@ pub unsafe extern "C" fn mbfl_name2no_language(
         return (*language).no_language;
     };
 }
-pub unsafe extern "C" fn mbfl_no_language2name(
+pub unsafe fn mbfl_no_language2name(
     mut no_language: mbfl_no_language,
 ) -> *const ::core::ffi::c_char {
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();

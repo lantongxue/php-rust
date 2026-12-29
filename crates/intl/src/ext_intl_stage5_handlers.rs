@@ -221,7 +221,7 @@ unsafe extern "C" fn timezone_get_debug_info(
 }
 
 /// timezone_register_IntlTimeZone_class()
-pub unsafe extern "C" fn timezone_register_IntlTimeZone_class() {
+pub unsafe fn timezone_register_IntlTimeZone_class() {
     let ce = register_internal_class(
         b"IntlTimeZone\0",
         &raw const CLASS_INTLTIMEZONE_METHODS as *const zend_function_entry,
@@ -1510,7 +1510,7 @@ unsafe extern "C" fn intliterator_get_iterator(
 
 /// intl_register_common_symbols (IntlIterator part; constants
 /// already registered in stage 1).
-pub unsafe extern "C" fn intl_register_intliterator_class() {
+pub unsafe fn intl_register_intliterator_class() {
     // register_class_IntlIterator(zend_ce_iterator)
     let mut ce: zend_class_entry = ::core::mem::zeroed();
     ce.name = interned(b"IntlIterator\0");

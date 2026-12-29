@@ -458,7 +458,7 @@ unsafe fn register_class_locale() -> *mut zend_class_entry {
 }
 
 /// locale_register_Locale_class()
-pub unsafe extern "C" fn locale_register_Locale_class() {
+pub unsafe fn locale_register_Locale_class() {
     Locale_ce_ptr = register_class_locale();
     (*Locale_ce_ptr).create_object = None;
 }

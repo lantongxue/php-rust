@@ -567,7 +567,7 @@ pub static php_stream_phar_wrapper: php_zend_helpers::SyncStatic<php_stream_wrap
         is_url: 0 as ::core::ffi::c_int,
     }
 });
-pub unsafe extern "C" fn phar_parse_url(
+pub unsafe fn phar_parse_url(
     mut wrapper: *mut php_stream_wrapper,
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1376,7 +1376,7 @@ unsafe extern "C" fn phar_stream_flush(
         return EOF
     };
 }
-pub unsafe extern "C" fn phar_dostat(
+pub unsafe fn phar_dostat(
     mut phar: *mut phar_archive_data,
     mut data: *mut phar_entry_info,
     mut ssb: *mut php_stream_statbuf,

@@ -453,7 +453,7 @@ unsafe extern "C" fn mb_uuencode_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-extern "C" fn uuencode_six_bits(mut bits: ::core::ffi::c_uint) -> ::core::ffi::c_uchar {
+fn uuencode_six_bits(mut bits: ::core::ffi::c_uint) -> ::core::ffi::c_uchar {
     if bits == 0 as ::core::ffi::c_uint {
         return '`' as i32 as ::core::ffi::c_uchar;
     } else {

@@ -9,7 +9,7 @@ pub const pcr_err_up_dir: phar_path_check_result = 3;
 pub const pcr_err_double_slash: phar_path_check_result = 2;
 pub const pcr_is_ok: phar_path_check_result = 1;
 pub const pcr_use_query: phar_path_check_result = 0;
-pub unsafe extern "C" fn phar_path_check(
+pub unsafe fn phar_path_check(
     mut s: *mut *mut ::core::ffi::c_char,
     mut len: *mut size_t,
     mut error: *mut *const ::core::ffi::c_char,
