@@ -1,3 +1,4 @@
+use php_c2rust_pcre::ext_pcre::pcre_globals;
 use crate::ext_opcache_zend_accelerator_blacklist::accel_blacklist;
 use crate::ext_opcache_zend_accelerator_blacklist::zend_accel_blacklist_init;
 use crate::ext_opcache_zend_accelerator_blacklist::zend_accel_blacklist_shutdown;
@@ -369,7 +370,6 @@ extern "C" {
     fn php_request_startup() -> zend_result;
     fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);
     static mut zend_system_id: [::core::ffi::c_char; 32];
-    static mut pcre_globals: zend_pcre_globals;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,

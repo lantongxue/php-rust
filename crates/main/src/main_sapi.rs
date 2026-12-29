@@ -11,6 +11,9 @@
 //! these now carry the real C behaviour. The php/php-cgi bins
 //! do not call them (harness path unchanged).
 
+use php_c2rust_lexbor_ext::ext_lexbor_php_lexbor::lexbor_module_entry;
+use php_c2rust_opcache::ext_opcache_zend_accelerator_module::opcache_module_entry;
+use php_c2rust_pcre::ext_pcre::pcre_module_entry;
 use crate::main_content_types::php_setup_sapi_content_types;
 use crate::main_rfc1867::destroy_uploaded_files_hash;
 use ::core::ffi::{c_char, c_int, c_void};
@@ -18,6 +21,7 @@ use php_c2rust_opcache::ext_opcache_zend_accelerator::{sapi_globals_struct, sapi
 use crate::zend_alloc_shim_generated::{sapi_globals, sapi_module};
 
 extern "C" {
+    static mut uri_module_entry: ::core::ffi::c_void;
     fn php_register_extensions(modules: *mut *mut c_void, count: c_int) -> c_int;
     fn _zend_hash_init(
         ht: *mut HashTable,
@@ -40,7 +44,6 @@ extern "C" {
     static mut date_module_entry: ::core::ffi::c_void;
     static mut libxml_module_entry: ::core::ffi::c_void;
     static mut openssl_module_entry: ::core::ffi::c_void;
-    static mut pcre_module_entry: ::core::ffi::c_void;
     static mut sqlite3_module_entry: ::core::ffi::c_void;
     static mut php_zlib_module_entry: ::core::ffi::c_void;
     static mut bcmath_module_entry: ::core::ffi::c_void;
@@ -49,7 +52,6 @@ extern "C" {
     static mut ctype_module_entry: ::core::ffi::c_void;
     static mut curl_module_entry: ::core::ffi::c_void;
     static mut dba_module_entry: ::core::ffi::c_void;
-    static mut lexbor_module_entry: ::core::ffi::c_void;
     static mut dom_module_entry: ::core::ffi::c_void;
     static mut enchant_module_entry: ::core::ffi::c_void;
     static mut mbstring_module_entry: ::core::ffi::c_void;
@@ -71,7 +73,6 @@ extern "C" {
     static mut mysqlnd_module_entry: ::core::ffi::c_void;
     static mut mysqli_module_entry: ::core::ffi::c_void;
     static mut odbc_module_entry: ::core::ffi::c_void;
-    static mut opcache_module_entry: ::core::ffi::c_void;
     static mut pcntl_module_entry: ::core::ffi::c_void;
     static mut pdo_module_entry: ::core::ffi::c_void;
     static mut pdo_dblib_module_entry: ::core::ffi::c_void;
@@ -98,7 +99,6 @@ extern "C" {
     static mut sysvshm_module_entry: ::core::ffi::c_void;
     static mut tidy_module_entry: ::core::ffi::c_void;
     static mut tokenizer_module_entry: ::core::ffi::c_void;
-    static mut uri_module_entry: ::core::ffi::c_void;
     static mut xml_module_entry: ::core::ffi::c_void;
     static mut xmlreader_module_entry: ::core::ffi::c_void;
     static mut xmlwriter_module_entry: ::core::ffi::c_void;

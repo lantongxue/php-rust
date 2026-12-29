@@ -1,5 +1,78 @@
+use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_int64_to_data;
+use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_dec_to_hex;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_create;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_plog::lexbor_plog_init;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_char_to_two_hex_value;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init_append;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_check_size;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_append_one;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_append_lowercase;
 use crate::ext_lexbor_encoding_decode::lxb_encoding_decode_valid_utf_8_single_reverse;
 extern "C" {
+    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
+    fn lxb_unicode_idna_init(idna: *mut lxb_unicode_idna_t) -> lxb_status_t;
+    fn lxb_unicode_idna_destroy(
+        idna: *mut lxb_unicode_idna_t,
+        self_destroy: bool,
+    ) -> *mut lxb_unicode_idna_t;
+    fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
+    fn lxb_encoding_decode_valid_utf_8_single(
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
+    static lexbor_str_res_map_num: [lxb_char_t; 256];
+    static lexbor_str_res_map_hex: [lxb_char_t; 256];
+    static lexbor_str_res_alphanumeric_character: [size_t; 256];
+    static lexbor_str_res_alpha_character: [size_t; 256];
+    fn lexbor_str_realloc(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        new_size: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_str_init(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_str_destroy(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        destroy_obj: bool,
+    ) -> *mut lexbor_str_t;
+    fn lexbor_str_data_ncasecmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_str_append(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_realloc(
+        dst: *mut ::core::ffi::c_void,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_plog_destroy(
+        plog: *mut lexbor_plog_t,
+        self_destroy: bool,
+    ) -> *mut lexbor_plog_t;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
     fn lxb_unicode_idna_to_unicode(
         idna: *mut lxb_unicode_idna_t,
         data: *const lxb_char_t,
@@ -41,117 +114,10 @@ extern "C" {
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_create() -> *mut lexbor_mraw_t;
-    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_mraw_destroy(
-        mraw: *mut lexbor_mraw_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_mraw_t;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_init_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    fn lexbor_str_realloc(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        new_size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_check_size(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        plus_len: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_append_one(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: lxb_char_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_append_lowercase(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_plog_init(
-        plog: *mut lexbor_plog_t,
-        init_size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_plog_destroy(
-        plog: *mut lexbor_plog_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_plog_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
-    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lxb_encoding_decode_valid_utf_8_single(
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
-    fn lxb_unicode_idna_init(idna: *mut lxb_unicode_idna_t) -> lxb_status_t;
-    fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
-    fn lxb_unicode_idna_destroy(
-        idna: *mut lxb_unicode_idna_t,
-        self_destroy: bool,
-    ) -> *mut lxb_unicode_idna_t;
-    static lexbor_str_res_alphanumeric_character: [size_t; 256];
-    static lexbor_str_res_alpha_character: [size_t; 256];
-    static mut lexbor_str_res_char_to_two_hex_value: [*const ::core::ffi::c_char; 257];
-    static lexbor_str_res_map_num: [lxb_char_t; 256];
-    static lexbor_str_res_map_hex: [lxb_char_t; 256];
-    fn lexbor_conv_int64_to_data(
-        num: int64_t,
-        buf: *mut lxb_char_t,
-        len: size_t,
-    ) -> size_t;
-    fn lexbor_conv_dec_to_hex(
-        number: uint32_t,
-        out: *mut lxb_char_t,
-        length: size_t,
-        upper: bool,
-    ) -> size_t;
 }
 pub type __int8_t = i8;
 pub type __uint8_t = u8;
@@ -7389,7 +7355,6 @@ pub unsafe extern "C" fn lxb_url_serialize_host_unicode(
             as lxb_unicode_idna_flag_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_url_serialize_host_ipv4(
     mut ipv4: uint32_t,
     mut cb: lexbor_serialize_cb_f,
@@ -7451,7 +7416,6 @@ pub unsafe extern "C" fn lxb_url_serialize_host_ipv4(
         ctx,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_url_serialize_host_ipv6(
     mut ipv6: *const uint16_t,
     mut cb: lexbor_serialize_cb_f,

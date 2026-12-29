@@ -1,3 +1,6 @@
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_statistics::_mysqlnd_get_client_stats;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use crate::ext_mysqli_mysqli::mysqli_link_class_entry;
 use crate::ext_mysqli_mysqli::mysqli_stmt_class_entry;
@@ -11,6 +14,32 @@ use crate::ext_mysqli_mysqli_exception::php_mysqli_throw_sql_exception;
 use crate::ext_mysqli_mysqli_report::php_mysqli_report_error;
 use crate::ext_mysqli_mysqli_report::php_mysqli_report_index;
 extern "C" {
+    fn mysqlnd_poll(
+        r_array: *mut *mut MYSQLND,
+        e_array: *mut *mut MYSQLND,
+        dont_poll: *mut *mut *mut MYSQLND,
+        sec: ::core::ffi::c_long,
+        usec: ::core::ffi::c_long,
+        desc_num: *mut ::core::ffi::c_int,
+    ) -> enum_func_status;
+    fn mysqlnd_connection_init(
+        client_flags: size_t,
+        persistent: bool,
+        object_factory: *mut st_mysqlnd_object_factory_methods,
+    ) -> *mut MYSQLND;
+    fn mysqlnd_connection_connect(
+        conn: *mut MYSQLND,
+        host: *const ::core::ffi::c_char,
+        user: *const ::core::ffi::c_char,
+        passwd: *const ::core::ffi::c_char,
+        passwd_len: ::core::ffi::c_uint,
+        db: *const ::core::ffi::c_char,
+        db_len: ::core::ffi::c_uint,
+        port: ::core::ffi::c_uint,
+        socket_or_pipe: *const ::core::ffi::c_char,
+        mysql_flags: ::core::ffi::c_uint,
+        client_api_flags: ::core::ffi::c_uint,
+    ) -> *mut MYSQLND;
     fn php_mysqli_fetch_into_hash_aux(
         return_value: *mut zval,
         result: *mut MYSQLND_RES,
@@ -181,35 +210,6 @@ extern "C" {
     fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_add_ref(p: *mut zval);
-    fn mysqlnd_connection_init(
-        client_flags: size_t,
-        persistent: bool,
-        object_factory: *mut st_mysqlnd_object_factory_methods,
-    ) -> *mut MYSQLND;
-    fn mysqlnd_connection_connect(
-        conn: *mut MYSQLND,
-        host: *const ::core::ffi::c_char,
-        user: *const ::core::ffi::c_char,
-        passwd: *const ::core::ffi::c_char,
-        passwd_len: ::core::ffi::c_uint,
-        db: *const ::core::ffi::c_char,
-        db_len: ::core::ffi::c_uint,
-        port: ::core::ffi::c_uint,
-        socket_or_pipe: *const ::core::ffi::c_char,
-        mysql_flags: ::core::ffi::c_uint,
-        client_api_flags: ::core::ffi::c_uint,
-    ) -> *mut MYSQLND;
-    fn mysqlnd_poll(
-        r_array: *mut *mut MYSQLND,
-        e_array: *mut *mut MYSQLND,
-        dont_poll: *mut *mut *mut MYSQLND,
-        sec: ::core::ffi::c_long,
-        usec: ::core::ffi::c_long,
-        desc_num: *mut ::core::ffi::c_int,
-    ) -> enum_func_status;
-    fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong;
-    static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
-    fn _mysqlnd_get_client_stats(stats: *mut MYSQLND_STATS, return_value: *mut zval);
     static zend_empty_array: HashTable;
     fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;

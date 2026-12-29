@@ -6,6 +6,11 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp_end;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp_contain;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp_end;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp_contain;
+use crate::ext_lexbor_tag::lxb_tag_data_by_name;
 use crate::ext_lexbor_ns::lxb_ns_append;
 use crate::ext_lexbor_ns::lxb_ns_data_by_id;
 use crate::ext_lexbor_ns::lxb_ns_prefix_data_by_id;
@@ -14,6 +19,60 @@ use crate::ext_lexbor_tag::lxb_tag_append;
 use crate::ext_lexbor_tag::lxb_tag_data_by_id;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 extern "C" {
+    fn lxb_ns_prefix_append(
+        hash: *mut lexbor_hash_t,
+        prefix: *const lxb_char_t,
+        length: size_t,
+    ) -> *const lxb_ns_prefix_data_t;
+    fn lxb_dom_element_attr_by_id(
+        element: *mut lxb_dom_element_t,
+        attr_id: lxb_dom_attr_id_t,
+    ) -> *mut lxb_dom_attr_t;
+    fn lxb_dom_document_import_node(
+        doc: *mut lxb_dom_document_t,
+        node: *mut lxb_dom_node_t,
+        deep: bool,
+    ) -> *mut lxb_dom_node_t;
+    fn lxb_dom_attr_qualified_name(
+        attr: *mut lxb_dom_attr_t,
+        len: *mut size_t,
+    ) -> *const lxb_char_t;
+    fn lxb_dom_attr_local_name_append(
+        hash: *mut lexbor_hash_t,
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_dom_attr_data_t;
+    fn lxb_dom_attr_data_by_local_name(
+        hash: *mut lexbor_hash_t,
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *const lxb_dom_attr_data_t;
+    fn lxb_dom_attr_data_by_id(
+        hash: *mut lexbor_hash_t,
+        attr_id: lxb_dom_attr_id_t,
+    ) -> *const lxb_dom_attr_data_t;
+    fn lexbor_str_data_ncmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_str_data_ncasecmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_push(
+        array: *mut lexbor_array_t,
+        value: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
     fn lxb_dom_element_tag_name(
         element: *mut lxb_dom_element_t,
         len: *mut size_t,
@@ -45,91 +104,10 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_push(
-        array: *mut lexbor_array_t,
-        value: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_data_ncasecmp_end(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncasecmp_contain(
-        where_0: *const lxb_char_t,
-        where_size: size_t,
-        what: *const lxb_char_t,
-        what_size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncmp_end(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncmp_contain(
-        where_0: *const lxb_char_t,
-        where_size: size_t,
-        what: *const lxb_char_t,
-        what_size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lxb_ns_prefix_append(
-        hash: *mut lexbor_hash_t,
-        prefix: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_ns_prefix_data_t;
-    fn lxb_dom_document_import_node(
-        doc: *mut lxb_dom_document_t,
-        node: *mut lxb_dom_node_t,
-        deep: bool,
-    ) -> *mut lxb_dom_node_t;
-    fn lxb_dom_attr_data_by_id(
-        hash: *mut lexbor_hash_t,
-        attr_id: lxb_dom_attr_id_t,
-    ) -> *const lxb_dom_attr_data_t;
-    fn lxb_dom_attr_data_by_local_name(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_dom_attr_data_t;
-    fn lxb_dom_attr_qualified_name(
-        attr: *mut lxb_dom_attr_t,
-        len: *mut size_t,
-    ) -> *const lxb_char_t;
-    fn lxb_tag_data_by_name(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        len: size_t,
-    ) -> *const lxb_tag_data_t;
-    fn lxb_dom_element_attr_by_id(
-        element: *mut lxb_dom_element_t,
-        attr_id: lxb_dom_attr_id_t,
-    ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_local_name_append(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_dom_attr_data_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

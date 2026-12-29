@@ -1,5 +1,10 @@
+use php_c2rust_pcre::ext_pcre::pcre_globals;
 use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
 extern "C" {
+    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
+    fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
 
 
@@ -88,11 +93,6 @@ extern "C" {
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
-    fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    static mut pcre_globals: zend_pcre_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

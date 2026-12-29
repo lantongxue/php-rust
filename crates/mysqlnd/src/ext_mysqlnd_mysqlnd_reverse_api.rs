@@ -1011,7 +1011,6 @@ pub unsafe extern "C" fn mysqlnd_reverse_api_end() {
 pub extern "C" fn mysqlnd_reverse_api_get_api_list() -> *mut HashTable {
     return &raw mut mysqlnd_api_ext_ht;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqlnd_reverse_api_register_api(mut apiext: *const MYSQLND_REVERSE_API) {
     zend_hash_str_add_ptr(
         &raw mut mysqlnd_api_ext_ht,

@@ -1,3 +1,6 @@
+use php_c2rust_standard::ext_standard_ftp_fopen_wrapper::php_stream_ftp_wrapper;
+use php_c2rust_standard::ext_standard_http_fopen_wrapper::php_stream_http_wrapper;
+use php_c2rust_standard::ext_standard_md5::make_digest_ex;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_main::php_verror;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
@@ -982,13 +985,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn make_digest_ex(
-        md5str: *mut ::core::ffi::c_char,
-        digest: *const ::core::ffi::c_uchar,
-        len: size_t,
-    );
-    static php_stream_http_wrapper: php_stream_wrapper;
-    static php_stream_ftp_wrapper: php_stream_wrapper;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

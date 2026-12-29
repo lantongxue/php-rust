@@ -9,13 +9,13 @@
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
+    fn lxb_dom_document_fragment_interface_destroy(
+        document_fragment: *mut lxb_dom_document_fragment_t,
+    ) -> *mut lxb_dom_document_fragment_t;
     fn lexbor_mraw_calloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_document_fragment_interface_destroy(
-        document_fragment: *mut lxb_dom_document_fragment_t,
-    ) -> *mut lxb_dom_document_fragment_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

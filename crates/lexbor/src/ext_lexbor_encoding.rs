@@ -1,5 +1,13 @@
 use crate::ext_lexbor_encoding_res::lxb_encoding_res_shs_entities;
 extern "C" {
+    fn lxb_encoding_encode_iso_2022_jp_eof(
+        ctx: *mut lxb_encoding_encode_t,
+    ) -> lxb_status_t;
+    fn lexbor_shs_entry_get_lower_static(
+        root: *const lexbor_shs_entry_t,
+        key: *const lxb_char_t,
+        key_len: size_t,
+    ) -> *const lexbor_shs_entry_t;
     static lxb_encoding_res_map: [lxb_encoding_data_t; 43];
     fn lxb_encoding_encode_iso_2022_jp_eof_single(
         ctx: *mut lxb_encoding_encode_t,
@@ -16,14 +24,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_shs_entry_get_lower_static(
-        root: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        key_len: size_t,
-    ) -> *const lexbor_shs_entry_t;
-    fn lxb_encoding_encode_iso_2022_jp_eof(
-        ctx: *mut lxb_encoding_encode_t,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

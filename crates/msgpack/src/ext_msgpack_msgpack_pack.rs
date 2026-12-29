@@ -1,3 +1,5 @@
+use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
+use php_c2rust_standard::ext_standard_incomplete_class::php_lookup_class_name;
 use crate::ext_msgpack_msgpack::msgpack_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -137,8 +139,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    static mut php_ce_incomplete_class: *mut zend_class_entry;
-    fn php_lookup_class_name(object: *mut zend_object) -> *mut zend_string;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,

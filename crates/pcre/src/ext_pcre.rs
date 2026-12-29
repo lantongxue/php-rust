@@ -25,6 +25,7 @@ pub struct php_unserialize_data { _private: [u8; 0] }
 pub struct php_serialize_data { _private: [u8; 0] }
 
 extern "C" {
+    static mut basic_globals: php_basic_globals;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -383,7 +384,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static mut basic_globals: php_basic_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1030,7 +1030,6 @@ pub const PREG_JIT: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::cor
 pub const PCRE_CACHE_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 pub static mut php_pcre_version: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
-#[no_mangle]
 pub static mut pcre_globals: zend_pcre_globals = _zend_pcre_globals {
     pcre_cache: _zend_array {
         gc: _zend_refcounted_h {
@@ -7300,7 +7299,6 @@ pub unsafe extern "C" fn zif_preg_last_error_msg(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub static mut pcre_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
 extern "C" {
@@ -56,7 +57,6 @@ extern "C" {
     fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
-    static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

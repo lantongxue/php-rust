@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_md5::make_digest_ex;
 use crate::ext_openssl_openssl::php_openssl_is_certificate_ce;
 use crate::ext_openssl_openssl::php_openssl_is_pkey_ce;
 use crate::ext_openssl_openssl::php_openssl_errors_set_mark;
@@ -483,11 +484,6 @@ extern "C" {
         message: *const ::core::ffi::c_char,
         code: zend_long,
     ) -> *mut zend_object;
-    fn make_digest_ex(
-        md5str: *mut ::core::ffi::c_char,
-        digest: *const ::core::ffi::c_uchar,
-        len: size_t,
-    );
     fn php_base64_encode_ex(
         _: *const ::core::ffi::c_uchar,
         _: size_t,

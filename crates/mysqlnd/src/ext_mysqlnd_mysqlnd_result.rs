@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_rowp_read_binary_protocol;
@@ -44,7 +45,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

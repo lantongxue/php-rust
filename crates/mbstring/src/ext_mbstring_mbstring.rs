@@ -1,3 +1,7 @@
+use php_c2rust_standard::ext_standard_exec::php_escape_shell_cmd;
+use php_c2rust_standard::ext_standard_mail::php_mail_build_headers;
+use php_c2rust_standard::ext_standard_mail::php_mail;
+use php_c2rust_standard::ext_standard_string::php_trim;
 use php_c2rust_main::main_main::php_get_internal_encoding;
 use php_c2rust_main::main_main::php_get_input_encoding;
 use php_c2rust_main::main_main::php_get_output_encoding;
@@ -63,6 +67,10 @@ pub type __m128i_u = __m128i;
 pub type __m256i_u = __m256i;
 
 extern "C" {
+    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
+    fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
     fn zm_info_mb_regex(zend_module: *mut zend_module_entry);
     fn zm_deactivate_mb_regex(
         type_0: ::core::ffi::c_int,
@@ -521,21 +529,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn sapi_read_standard_form_data();
     static mbfl_encoding_utf8: mbfl_encoding;
-    fn php_trim(
-        str: *mut zend_string,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-        mode: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn php_mail_build_headers(headers: *mut HashTable) -> *mut zend_string;
-    fn php_mail(
-        to: *const ::core::ffi::c_char,
-        subject: *const ::core::ffi::c_char,
-        message: *const ::core::ffi::c_char,
-        headers: *const ::core::ffi::c_char,
-        extra_cmd: *const ::core::ffi::c_char,
-    ) -> bool;
-    fn php_escape_shell_cmd(unescaped_cmd: *const zend_string) -> *mut zend_string;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
@@ -567,10 +560,6 @@ extern "C" {
         _: *mut pcre2_match_data_8,
         _: *mut pcre2_match_context_8,
     ) -> ::core::ffi::c_int;
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
-    fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }

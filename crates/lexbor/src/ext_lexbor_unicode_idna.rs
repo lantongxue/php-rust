@@ -2,17 +2,27 @@ use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_length;
 use crate::ext_lexbor_punycode::lxb_punycode_encode_cp;
 use crate::ext_lexbor_punycode::lxb_punycode_decode_cp;
 extern "C" {
+    fn lxb_encoding_encode_utf_8_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_decode_valid_utf_8_single(
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lexbor_realloc(
+        dst: *mut ::core::ffi::c_void,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lxb_unicode_normalizer_init(
         uc: *mut lxb_unicode_normalizer_t,
         form: lxb_unicode_form_t,
@@ -44,16 +54,6 @@ extern "C" {
         entry: *const lxb_unicode_idna_entry_t,
         out_length: *mut size_t,
     ) -> *const lxb_codepoint_t;
-    fn lxb_encoding_encode_utf_8_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_decode_valid_utf_8_single(
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

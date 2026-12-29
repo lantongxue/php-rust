@@ -1,3 +1,5 @@
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
 
@@ -44,8 +46,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
-    fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

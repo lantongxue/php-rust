@@ -115,8 +115,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 use php_lexbor_helpers::lxb_dom_document_owner;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn lxb_dom_text_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_text_t {

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 use crate::ext_pdo_pgsql_pgsql_sql_parser::pdo_pgsql_scanner;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -259,12 +260,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_addcslashes_str(
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-    ) -> *mut zend_string;
     fn poll(
         __fds: *mut pollfd,
         __nfds: nfds_t,

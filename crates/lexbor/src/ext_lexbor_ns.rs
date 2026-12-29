@@ -12,17 +12,17 @@ extern "C" {
         key: *const lxb_char_t,
         key_len: size_t,
     ) -> *const lexbor_shs_entry_t;
-    static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t;
     static mut lexbor_hash_search_lower: *const lexbor_hash_search_t;
-    fn lexbor_hash_insert(
-        hash: *mut lexbor_hash_t,
-        insert: *const lexbor_hash_insert_t,
-        key: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_hash_search(
         hash: *mut lexbor_hash_t,
         search: *const lexbor_hash_search_t,
+        key: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t;
+    fn lexbor_hash_insert(
+        hash: *mut lexbor_hash_t,
+        insert: *const lexbor_hash_insert_t,
         key: *const lxb_char_t,
         length: size_t,
     ) -> *mut ::core::ffi::c_void;
@@ -371,7 +371,6 @@ pub unsafe extern "C" fn lxb_ns_data_by_id(
     return (&raw const lxb_ns_res_data as *const lxb_ns_data_t).offset(ns_id as isize)
         as *const lxb_ns_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_ns_data_by_link(
     mut hash: *mut lexbor_hash_t,
     mut link: *const lxb_char_t,

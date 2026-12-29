@@ -1,3 +1,6 @@
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_reverse_api::mysqlnd_reverse_api_register_api;
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_mysqli_mysqli_api::zif_mysqli_affected_rows;
 use crate::ext_mysqli_mysqli_api::zif_mysqli_autocommit;
@@ -372,7 +375,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -399,10 +401,8 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
     fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
     static mut zend_ce_aggregate: *mut zend_class_entry;
     fn zend_create_internal_iterator_zval(return_value: *mut zval, obj: *mut zval) -> zend_result;
-    fn mysqlnd_reverse_api_register_api(apiext: *const MYSQLND_REVERSE_API);
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

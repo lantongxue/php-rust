@@ -1,6 +1,9 @@
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 extern "C" {
+    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
+    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
+    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
     fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;
 
@@ -30,9 +33,6 @@ extern "C" {
     fn zend_strndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
-    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
-    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
-    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

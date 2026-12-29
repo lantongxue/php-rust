@@ -1,9 +1,28 @@
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use crate::ext_pdo_mysql_mysql_sql_parser::pdo_mysql_scanner;
 use crate::ext_pdo_mysql_pdo_mysql::pdo_mysql_globals;
 use crate::ext_pdo_pdo::php_pdo_parse_data_source;
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 extern "C" {
+    fn mysqlnd_connection_init(
+        client_flags: size_t,
+        persistent: bool,
+        object_factory: *mut st_mysqlnd_object_factory_methods,
+    ) -> *mut MYSQLND;
+    fn mysqlnd_connection_connect(
+        conn: *mut MYSQLND,
+        host: *const ::core::ffi::c_char,
+        user: *const ::core::ffi::c_char,
+        passwd: *const ::core::ffi::c_char,
+        passwd_len: ::core::ffi::c_uint,
+        db: *const ::core::ffi::c_char,
+        db_len: ::core::ffi::c_uint,
+        port: ::core::ffi::c_uint,
+        socket_or_pipe: *const ::core::ffi::c_char,
+        mysql_flags: ::core::ffi::c_uint,
+        client_api_flags: ::core::ffi::c_uint,
+    ) -> *mut MYSQLND;
     fn pdo_parse_params(
         stmt: *mut pdo_stmt_t,
         inquery: *mut zend_string,
@@ -120,25 +139,6 @@ extern "C" {
     fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_u64_to_str(num: uint64_t) -> *mut zend_string;
-    fn mysqlnd_connection_init(
-        client_flags: size_t,
-        persistent: bool,
-        object_factory: *mut st_mysqlnd_object_factory_methods,
-    ) -> *mut MYSQLND;
-    fn mysqlnd_connection_connect(
-        conn: *mut MYSQLND,
-        host: *const ::core::ffi::c_char,
-        user: *const ::core::ffi::c_char,
-        passwd: *const ::core::ffi::c_char,
-        passwd_len: ::core::ffi::c_uint,
-        db: *const ::core::ffi::c_char,
-        db_len: ::core::ffi::c_uint,
-        port: ::core::ffi::c_uint,
-        socket_or_pipe: *const ::core::ffi::c_char,
-        mysql_flags: ::core::ffi::c_uint,
-        client_api_flags: ::core::ffi::c_uint,
-    ) -> *mut MYSQLND;
-    fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

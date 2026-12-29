@@ -1,3 +1,6 @@
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_debug::mysqlnd_debug;
 use crate::ext_mysqli_mysqli::mysqli_link_class_entry;
 use crate::ext_mysqli_mysqli::mysqli_stmt_class_entry;
 use crate::ext_mysqli_mysqli::mysqli_result_class_entry;
@@ -8,6 +11,11 @@ use crate::ext_mysqli_mysqli_nonapi::mysqli_common_connect;
 use crate::ext_mysqli_mysqli_report::php_mysqli_report_error;
 use crate::ext_mysqli_mysqli_report::php_mysqli_report_index;
 extern "C" {
+    fn mysqlnd_connection_init(
+        client_flags: size_t,
+        persistent: bool,
+        object_factory: *mut st_mysqlnd_object_factory_methods,
+    ) -> *mut MYSQLND;
     fn php_clear_stmt_bind(stmt: *mut MY_STMT);
     fn php_clear_mysql(_: *mut MY_MYSQL);
     static mut mysqli_globals: zend_mysqli_globals;
@@ -163,14 +171,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn mysqlnd_connection_init(
-        client_flags: size_t,
-        persistent: bool,
-        object_factory: *mut st_mysqlnd_object_factory_methods,
-    ) -> *mut MYSQLND;
-    fn mysqlnd_debug(mode: *const ::core::ffi::c_char);
-    fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
-    fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong;
     fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;

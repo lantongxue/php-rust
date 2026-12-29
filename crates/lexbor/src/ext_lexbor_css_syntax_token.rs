@@ -6,9 +6,45 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
+use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_dec_to_hex;
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
+use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_copy_cb;
 use crate::ext_lexbor_css_log::lxb_css_log_format;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_token;
 extern "C" {
+    fn lexbor_str_realloc(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        new_size: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_str_init(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_str_append(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_shs_entry_get_lower_static(
+        root: *const lexbor_shs_entry_t,
+        key: *const lxb_char_t,
+        key_len: size_t,
+    ) -> *const lexbor_shs_entry_t;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_dobject_free(
+        dobject: *mut lexbor_dobject_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -19,63 +55,10 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_shs_entry_get_lower_static(
-        root: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        key_len: size_t,
-    ) -> *const lexbor_shs_entry_t;
-    fn lexbor_conv_float_to_data(
-        num: ::core::ffi::c_double,
-        buf: *mut lxb_char_t,
-        len: size_t,
-    ) -> size_t;
-    fn lexbor_conv_dec_to_hex(
-        number: uint32_t,
-        out: *mut lxb_char_t,
-        length: size_t,
-        upper: bool,
-    ) -> size_t;
-    fn lexbor_serialize_length_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_serialize_copy_cb(
-        data: *const lxb_char_t,
-        length: size_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_free(
-        dobject: *mut lexbor_dobject_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_realloc(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        new_size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

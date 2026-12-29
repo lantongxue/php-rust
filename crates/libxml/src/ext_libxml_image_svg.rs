@@ -1,3 +1,5 @@
+use php_c2rust_standard::ext_standard_image::php_image_register_handler;
+use php_c2rust_standard::ext_standard_image::php_image_unregister_handler;
 use php_c2rust_main::main_streams::_php_stream_getc;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -93,10 +95,6 @@ extern "C" {
     static mut xmlFree: xmlFreeFunc;
     fn __xmlDoValidityCheckingDefaultValue() -> *mut ::core::ffi::c_int;
     fn __xmlLoadExtDtdDefaultValue() -> *mut ::core::ffi::c_int;
-    fn php_image_register_handler(
-        handler: *const php_image_handler,
-    ) -> ::core::ffi::c_int;
-    fn php_image_unregister_handler(image_type: ::core::ffi::c_int) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

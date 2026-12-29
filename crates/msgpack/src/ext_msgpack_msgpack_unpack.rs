@@ -1,3 +1,5 @@
+use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
+use php_c2rust_standard::ext_standard_incomplete_class::php_store_class_name;
 use crate::ext_msgpack_msgpack::msgpack_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -133,8 +135,6 @@ extern "C" {
     fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
     fn zend_objects_store_del(object: *mut zend_object);
     static mut core_globals: _php_core_globals;
-    static mut php_ce_incomplete_class: *mut zend_class_entry;
-    fn php_store_class_name(object: *mut zval, name: *mut zend_string);
     fn zend_enum_get_case(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_subsystem_end;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_values_names;
 extern "C" {
@@ -44,7 +45,6 @@ extern "C" {
     fn mysqlnd_debug_trace_plugin_register();
     fn mysqlnd_connection_state_init(state: *mut st_mysqlnd_connection_state);
     fn _mysqlnd_init_ps_subsystem();
-    static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

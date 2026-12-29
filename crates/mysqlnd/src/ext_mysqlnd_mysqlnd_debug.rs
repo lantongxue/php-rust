@@ -1613,7 +1613,6 @@ pub unsafe extern "C" fn mysqlnd_debug_init(
     (*ret).skip_functions = skip_functions as *mut *const ::core::ffi::c_char;
     return ret;
 }
-#[no_mangle]
 pub extern "C" fn mysqlnd_debug(mut mode: *const ::core::ffi::c_char) {}
 static mut mysqlnd_plugin_trace_log_plugin: st_mysqlnd_plugin_trace_log = {
     st_mysqlnd_plugin_trace_log {

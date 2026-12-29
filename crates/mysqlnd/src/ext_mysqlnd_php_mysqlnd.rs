@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_library_end;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_apply_with_argument;
@@ -79,7 +80,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

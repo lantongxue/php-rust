@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 use php_c2rust_main::main_streams::_php_stream_set_option;
 use php_c2rust_main::main_streams::php_stream_context_set;
 use php_c2rust_main::main_streams::php_stream_context_alloc;
@@ -128,7 +129,6 @@ extern "C" {
         __optval: *const ::core::ffi::c_void,
         __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
-    static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

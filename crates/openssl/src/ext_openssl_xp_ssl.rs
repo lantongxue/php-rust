@@ -1,3 +1,6 @@
+use php_c2rust_uri::ext_uri_php_uri::php_uri_parse;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_host;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_free;
 use php_c2rust_main::main_network::php_network_accept_incoming;
 use php_c2rust_main::main_network::php_socket_strerror;
 use php_c2rust_main::main_network::php_set_sock_blocking;
@@ -271,18 +274,6 @@ extern "C" {
         __timeout: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
-    fn php_uri_parse(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        silent: bool,
-    ) -> *mut php_uri_internal;
-    fn php_uri_get_host(
-        internal_uri: *const php_uri_internal,
-        read_mode: php_uri_component_read_mode,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn php_uri_free(internal_uri: *mut php_uri_internal);
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;

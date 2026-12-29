@@ -1240,7 +1240,6 @@ pub unsafe extern "C" fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persis
         _efree(stats as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn _mysqlnd_get_client_stats(
     mut stats_ptr: *mut MYSQLND_STATS,
     mut return_value: *mut zval,

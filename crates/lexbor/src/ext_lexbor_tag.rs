@@ -7,21 +7,6 @@
     unused_mut
 )]
 extern "C" {
-    static mut lexbor_hash_insert_raw: *const lexbor_hash_insert_t;
-    static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t;
-    static mut lexbor_hash_search_lower: *const lexbor_hash_search_t;
-    fn lexbor_hash_insert(
-        hash: *mut lexbor_hash_t,
-        insert: *const lexbor_hash_insert_t,
-        key: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_hash_search(
-        hash: *mut lexbor_hash_t,
-        search: *const lexbor_hash_search_t,
-        key: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_shs_entry_get_static(
         tree: *const lexbor_shs_entry_t,
         key: *const lxb_char_t,
@@ -32,6 +17,21 @@ extern "C" {
         key: *const lxb_char_t,
         key_len: size_t,
     ) -> *const lexbor_shs_entry_t;
+    static mut lexbor_hash_search_lower: *const lexbor_hash_search_t;
+    fn lexbor_hash_search(
+        hash: *mut lexbor_hash_t,
+        search: *const lexbor_hash_search_t,
+        key: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    static mut lexbor_hash_insert_raw: *const lexbor_hash_insert_t;
+    static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t;
+    fn lexbor_hash_insert(
+        hash: *mut lexbor_hash_t,
+        insert: *const lexbor_hash_insert_t,
+        key: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2964,7 +2964,6 @@ pub unsafe extern "C" fn lxb_tag_data_by_id(
     return (&raw const lxb_tag_res_data_default as *const lxb_tag_data_t)
         .offset(tag_id as isize) as *const lxb_tag_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_tag_data_by_name(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,

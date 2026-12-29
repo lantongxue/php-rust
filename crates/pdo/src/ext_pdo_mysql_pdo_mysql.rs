@@ -1,3 +1,5 @@
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_reverse_api::mysqlnd_reverse_api_register_api;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 extern "C" {
     fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
@@ -107,8 +109,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
-    fn mysqlnd_reverse_api_register_api(apiext: *const MYSQLND_REVERSE_API);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

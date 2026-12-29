@@ -6,6 +6,13 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_create;
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_init;
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_clean;
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_create;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_clean;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
 use crate::ext_lexbor_dom_interface::lxb_dom_interface_destroy;
 use crate::ext_lexbor_dom_interfaces_cdata_section::lxb_dom_cdata_section_interface_create;
 use crate::ext_lexbor_dom_interfaces_element::lxb_dom_element_create;
@@ -14,6 +21,44 @@ use crate::ext_lexbor_dom_interfaces_processing_instruction::lxb_dom_processing_
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
+    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
+    fn lxb_dom_processing_instruction_interface_destroy(
+        processing_instruction: *mut lxb_dom_processing_instruction_t,
+    ) -> *mut lxb_dom_processing_instruction_t;
+    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
+    fn lxb_dom_node_insert_child(to: *mut lxb_dom_node_t, node: *mut lxb_dom_node_t);
+    fn lxb_dom_document_fragment_interface_create(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_document_fragment_t;
+    fn lxb_dom_cdata_section_interface_destroy(
+        cdata_section: *mut lxb_dom_cdata_section_t,
+    ) -> *mut lxb_dom_cdata_section_t;
+    fn lexbor_str_init(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_str_destroy(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        destroy_obj: bool,
+    ) -> *mut lexbor_str_t;
+    fn lexbor_str_append(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lxb_dom_interface_create(
         document: *mut lxb_dom_document_t,
         tag_id: lxb_tag_id_t,
@@ -34,65 +79,10 @@ extern "C" {
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_create() -> *mut lexbor_mraw_t;
-    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_mraw_clean(mraw: *mut lexbor_mraw_t);
-    fn lexbor_mraw_destroy(
-        mraw: *mut lexbor_mraw_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_mraw_t;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_hash_create() -> *mut lexbor_hash_t;
-    fn lexbor_hash_init(
-        hash: *mut lexbor_hash_t,
-        table_size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_hash_clean(hash: *mut lexbor_hash_t);
-    fn lexbor_hash_destroy(
-        hash: *mut lexbor_hash_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_hash_t;
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    fn lexbor_str_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_insert_child(to: *mut lxb_dom_node_t, node: *mut lxb_dom_node_t);
-    fn lxb_dom_document_fragment_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_document_fragment_t;
-    fn lxb_dom_cdata_section_interface_destroy(
-        cdata_section: *mut lxb_dom_cdata_section_t,
-    ) -> *mut lxb_dom_cdata_section_t;
-    fn lxb_dom_processing_instruction_interface_destroy(
-        processing_instruction: *mut lxb_dom_processing_instruction_t,
-    ) -> *mut lxb_dom_processing_instruction_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

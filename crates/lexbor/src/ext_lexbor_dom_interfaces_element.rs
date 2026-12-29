@@ -20,6 +20,50 @@ use crate::ext_lexbor_tag::lxb_tag_data_by_id;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
+    static mut lexbor_hash_insert_upper: *const lexbor_hash_insert_t;
+    fn lxb_tag_append_lower(
+        hash: *mut lexbor_hash_t,
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *const lxb_tag_data_t;
+    fn lxb_ns_prefix_append(
+        hash: *mut lexbor_hash_t,
+        prefix: *const lxb_char_t,
+        length: size_t,
+    ) -> *const lxb_ns_prefix_data_t;
+    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
+    fn lxb_dom_attr_interface_destroy(attr: *mut lxb_dom_attr_t) -> *mut lxb_dom_attr_t;
+    fn lxb_dom_attr_interface_create(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_attr_t;
+    fn lxb_dom_attr_data_by_local_name(
+        hash: *mut lexbor_hash_t,
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *const lxb_dom_attr_data_t;
+    fn lexbor_str_init(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_str_append(
+        str: *mut lexbor_str_t,
+        mraw: *mut lexbor_mraw_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_char_t;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_hash_insert(
+        hash: *mut lexbor_hash_t,
+        insert: *const lexbor_hash_insert_t,
+        key: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lxb_dom_node_interface_copy(
         dst: *mut lxb_dom_node_t,
         src: *const lxb_dom_node_t,
@@ -83,50 +127,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    static mut lexbor_hash_insert_upper: *const lexbor_hash_insert_t;
-    fn lexbor_hash_insert(
-        hash: *mut lexbor_hash_t,
-        insert: *const lexbor_hash_insert_t,
-        key: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_ns_prefix_append(
-        hash: *mut lexbor_hash_t,
-        prefix: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_ns_prefix_data_t;
-    fn lxb_dom_attr_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_interface_destroy(attr: *mut lxb_dom_attr_t) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_data_by_local_name(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_dom_attr_data_t;
-    fn lxb_tag_append_lower(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_tag_data_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1429,7 +1429,6 @@ pub static mut mysqlnd_out_of_sync: *const ::core::ffi::c_char =
         as *const ::core::ffi::c_char;
 pub static mut mysqlnd_out_of_memory: *const ::core::ffi::c_char =
     b"Out of memory\0" as *const u8 as *const ::core::ffi::c_char;
-#[no_mangle]
 pub static mut mysqlnd_global_stats: *mut MYSQLND_STATS =
     ::core::ptr::null::<MYSQLND_STATS>() as *mut MYSQLND_STATS;
 pub unsafe extern "C" fn mysqlnd_mysqlnd_upsert_status_reset_pub(
@@ -3254,11 +3253,9 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_info_pub(
 ) -> *const ::core::ffi::c_char {
     return (*conn).last_message.s;
 }
-#[no_mangle]
 pub extern "C" fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char {
     return b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char;
 }
-#[no_mangle]
 pub extern "C" fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong {
     return MYSQLND_VERSION_ID as ::core::ffi::c_ulong;
 }

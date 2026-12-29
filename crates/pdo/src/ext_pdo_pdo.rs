@@ -1,3 +1,4 @@
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use crate::ext_pdo_pdo_dbh::pdo_dbh_init;
 use crate::ext_pdo_pdo_dbh::php_pdo_pdbh_dtor;
 use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_fini_error_table;
@@ -130,7 +131,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

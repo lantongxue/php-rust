@@ -1,4 +1,20 @@
 extern "C" {
+    fn lxb_encoding_encode_utf_8_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_decode_utf_8_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_utf_8(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
     fn lxb_encoding_encode_x_user_defined_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
@@ -886,22 +902,6 @@ extern "C" {
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_utf_8_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_decode_utf_8(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_utf_8_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

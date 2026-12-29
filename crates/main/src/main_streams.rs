@@ -65,6 +65,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 use crate::zend_API::VaListImpl;
 
 extern "C" {
+    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn qsort(
@@ -307,7 +308,6 @@ extern "C" {
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
