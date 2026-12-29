@@ -193,7 +193,7 @@ pub static vtbl_wchar_7bit: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_7bit: mbfl_encoding = {
+pub static mbfl_encoding_7bit: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_7bit,
         name: b"7bit\0" as *const u8 as *const ::core::ffi::c_char,
@@ -215,7 +215,7 @@ pub static mut mbfl_encoding_7bit: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 pub unsafe extern "C" fn mbfl_filt_conv_7bit_any(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

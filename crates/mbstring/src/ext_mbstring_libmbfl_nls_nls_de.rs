@@ -112,12 +112,12 @@ pub const mbfl_no_language_neutral: mbfl_no_language = 0;
 pub const mbfl_no_language_invalid: mbfl_no_language = -1;
 pub type _mbfl_language = php_zend_layout::MbflLanguage<mbfl_no_language, mbfl_no_encoding>;
 pub type mbfl_language = _mbfl_language;
-static mut mbfl_language_german_aliases: [*const ::core::ffi::c_char; 2] = [
+static mbfl_language_german_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"Deutsch\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_language_german: mbfl_language = {
+pub static mbfl_language_german: php_zend_helpers::SyncStatic<mbfl_language> = php_zend_helpers::SyncStatic({
     _mbfl_language {
         no_language: mbfl_no_language_german,
         name: b"German\0" as *const u8 as *const ::core::ffi::c_char,
@@ -127,5 +127,5 @@ pub static mut mbfl_language_german: mbfl_language = {
         mail_header_encoding: mbfl_no_encoding_qprint,
         mail_body_encoding: mbfl_no_encoding_8bit,
     }
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

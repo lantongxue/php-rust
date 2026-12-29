@@ -656,12 +656,12 @@ static mbfl_sb2uni_pua: [[::core::ffi::c_ushort; 3]; 6] = [
         0xe501 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut mbfl_encoding_utf8_aliases: [*const ::core::ffi::c_char; 2] = [
+static mbfl_encoding_utf8_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"utf8\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_utf8: mbfl_encoding = {
+pub static mbfl_encoding_utf8: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8,
         name: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char,
@@ -685,7 +685,7 @@ pub static mut mbfl_encoding_utf8: mbfl_encoding = {
                ,
         ),
     }
-};
+});
 pub static vtbl_utf8_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8,
@@ -724,24 +724,24 @@ pub static vtbl_wchar_utf8: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut mbfl_encoding_utf8_docomo_aliases: [*const ::core::ffi::c_char; 3] = [
+static mbfl_encoding_utf8_docomo_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"UTF-8-DOCOMO\0" as *const u8 as *const ::core::ffi::c_char,
     b"UTF8-DOCOMO\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut mbfl_encoding_utf8_kddi_b_aliases: [*const ::core::ffi::c_char; 4] = [
+]);
+static mbfl_encoding_utf8_kddi_b_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"UTF-8-Mobile#KDDI\0" as *const u8 as *const ::core::ffi::c_char,
     b"UTF-8-KDDI\0" as *const u8 as *const ::core::ffi::c_char,
     b"UTF8-KDDI\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut mbfl_encoding_utf8_sb_aliases: [*const ::core::ffi::c_char; 3] = [
+]);
+static mbfl_encoding_utf8_sb_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"UTF-8-SOFTBANK\0" as *const u8 as *const ::core::ffi::c_char,
     b"UTF8-SOFTBANK\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_utf8_docomo: mbfl_encoding = {
+pub static mbfl_encoding_utf8_docomo: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8_docomo,
         name: b"UTF-8-Mobile#DOCOMO\0" as *const u8 as *const ::core::ffi::c_char,
@@ -765,9 +765,9 @@ pub static mut mbfl_encoding_utf8_docomo: mbfl_encoding = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_utf8_kddi_a: mbfl_encoding = {
+pub static mbfl_encoding_utf8_kddi_a: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8_kddi_a,
         name: b"UTF-8-Mobile#KDDI-A\0" as *const u8 as *const ::core::ffi::c_char,
@@ -792,9 +792,9 @@ pub static mut mbfl_encoding_utf8_kddi_a: mbfl_encoding = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_utf8_kddi_b: mbfl_encoding = {
+pub static mbfl_encoding_utf8_kddi_b: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8_kddi_b,
         name: b"UTF-8-Mobile#KDDI-B\0" as *const u8 as *const ::core::ffi::c_char,
@@ -818,9 +818,9 @@ pub static mut mbfl_encoding_utf8_kddi_b: mbfl_encoding = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_utf8_sb: mbfl_encoding = {
+pub static mbfl_encoding_utf8_sb: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf8_sb,
         name: b"UTF-8-Mobile#SOFTBANK\0" as *const u8 as *const ::core::ffi::c_char,
@@ -844,7 +844,7 @@ pub static mut mbfl_encoding_utf8_sb: mbfl_encoding = {
                ,
         ),
     }
-};
+});
 pub static vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf8_docomo,

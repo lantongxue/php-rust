@@ -152,12 +152,12 @@ use php_zend_helpers::mb_convert_buf_add2;
 
 use php_zend_helpers::mb_convert_buf_add3;
 
-static mut mbfl_encoding_qprint_aliases: [*const ::core::ffi::c_char; 2] = [
+static mbfl_encoding_qprint_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"qprint\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_qprint: mbfl_encoding = {
+pub static mbfl_encoding_qprint: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_qprint,
         name: b"Quoted-Printable\0" as *const u8 as *const ::core::ffi::c_char,
@@ -178,7 +178,7 @@ pub static mut mbfl_encoding_qprint: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 #[no_mangle]
 pub static vtbl_8bit_qprint: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {

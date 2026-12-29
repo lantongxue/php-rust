@@ -9643,7 +9643,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022kr(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_jis_wchar: mbfl_convert_vtbl = {
+static vtbl_jis_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_jis,
         to: mbfl_no_encoding_wchar,
@@ -9662,7 +9662,7 @@ static mut vtbl_jis_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_jis: mbfl_convert_vtbl = {
+static vtbl_wchar_jis: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_jis,
@@ -9682,7 +9682,7 @@ static mut vtbl_wchar_jis: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_jis: mbfl_encoding = {
+pub static mbfl_encoding_jis: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_jis,
         name: b"JIS\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9706,8 +9706,8 @@ pub static mut mbfl_encoding_jis: mbfl_encoding = {
         ),
         cut: None,
     }
-};
-static mut vtbl_2022jp_wchar: mbfl_convert_vtbl = {
+});
+static vtbl_2022jp_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022jp,
         to: mbfl_no_encoding_wchar,
@@ -9726,7 +9726,7 @@ static mut vtbl_2022jp_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_2022jp: mbfl_convert_vtbl = {
+static vtbl_wchar_2022jp: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jp,
@@ -9746,7 +9746,7 @@ static mut vtbl_wchar_2022jp: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022jp: mbfl_encoding = {
+pub static mbfl_encoding_2022jp: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022jp,
         name: b"ISO-2022-JP\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9770,12 +9770,12 @@ pub static mut mbfl_encoding_2022jp: mbfl_encoding = {
         ),
         cut: None,
     }
-};
-static mut mbfl_encoding_2022jp_kddi_aliases: [*const ::core::ffi::c_char; 2] = [
+});
+static mbfl_encoding_2022jp_kddi_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"ISO-2022-JP-KDDI\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_2022jp_kddi_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_2022jp_kddi_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022jp_kddi,
         to: mbfl_no_encoding_wchar,
@@ -9794,7 +9794,7 @@ static mut vtbl_2022jp_kddi_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_2022jp_kddi: mbfl_convert_vtbl = {
+static vtbl_wchar_2022jp_kddi: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jp_kddi,
@@ -9814,7 +9814,7 @@ static mut vtbl_wchar_2022jp_kddi: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022jp_kddi: mbfl_encoding = {
+pub static mbfl_encoding_2022jp_kddi: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022jp_kddi,
         name: b"ISO-2022-JP-MOBILE#KDDI\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9835,8 +9835,8 @@ pub static mut mbfl_encoding_2022jp_kddi: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_2022jp_2004_wchar: mbfl_convert_vtbl = {
+});
+static vtbl_2022jp_2004_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022jp_2004,
         to: mbfl_no_encoding_wchar,
@@ -9855,7 +9855,7 @@ static mut vtbl_2022jp_2004_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_2022jp_2004: mbfl_convert_vtbl = {
+static vtbl_wchar_2022jp_2004: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jp_2004,
@@ -9875,7 +9875,7 @@ static mut vtbl_wchar_2022jp_2004: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022jp_2004: mbfl_encoding = {
+pub static mbfl_encoding_2022jp_2004: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022jp_2004,
         name: b"ISO-2022-JP-2004\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9897,14 +9897,14 @@ pub static mut mbfl_encoding_2022jp_2004: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut cp50220_aliases: [*const ::core::ffi::c_char; 4] = [
+});
+static cp50220_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"cp50220raw\0" as *const u8 as *const ::core::ffi::c_char,
     b"cp50220-raw\0" as *const u8 as *const ::core::ffi::c_char,
     b"JIS-ms\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_cp50220_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_cp50220_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp50220,
         to: mbfl_no_encoding_wchar,
@@ -9923,7 +9923,7 @@ static mut vtbl_cp50220_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp50220: mbfl_convert_vtbl = {
+static vtbl_wchar_cp50220: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp50220,
@@ -9942,7 +9942,7 @@ static mut vtbl_wchar_cp50220: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_cp50221_wchar: mbfl_convert_vtbl = {
+static vtbl_cp50221_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp50221,
         to: mbfl_no_encoding_wchar,
@@ -9961,7 +9961,7 @@ static mut vtbl_cp50221_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp50221: mbfl_convert_vtbl = {
+static vtbl_wchar_cp50221: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp50221,
@@ -9980,7 +9980,7 @@ static mut vtbl_wchar_cp50221: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_cp50222_wchar: mbfl_convert_vtbl = {
+static vtbl_cp50222_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp50222,
         to: mbfl_no_encoding_wchar,
@@ -9999,7 +9999,7 @@ static mut vtbl_cp50222_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp50222: mbfl_convert_vtbl = {
+static vtbl_wchar_cp50222: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp50222,
@@ -10019,7 +10019,7 @@ static mut vtbl_wchar_cp50222: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp50220: mbfl_encoding = {
+pub static mbfl_encoding_cp50220: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp50220,
         name: b"CP50220\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10040,9 +10040,9 @@ pub static mut mbfl_encoding_cp50220: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_cp50221: mbfl_encoding = {
+pub static mbfl_encoding_cp50221: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp50221,
         name: b"CP50221\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10064,9 +10064,9 @@ pub static mut mbfl_encoding_cp50221: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_cp50222: mbfl_encoding = {
+pub static mbfl_encoding_cp50222: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp50222,
         name: b"CP50222\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10088,12 +10088,12 @@ pub static mut mbfl_encoding_cp50222: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut mbfl_encoding_2022jpms_aliases: [*const ::core::ffi::c_char; 2] = [
+});
+static mbfl_encoding_2022jpms_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"ISO2022JPMS\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_2022jpms_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_2022jpms_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022jpms,
         to: mbfl_no_encoding_wchar,
@@ -10112,7 +10112,7 @@ static mut vtbl_2022jpms_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_2022jpms: mbfl_convert_vtbl = {
+static vtbl_wchar_2022jpms: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jpms,
@@ -10132,7 +10132,7 @@ static mut vtbl_wchar_2022jpms: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022jpms: mbfl_encoding = {
+pub static mbfl_encoding_2022jpms: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022jpms,
         name: b"ISO-2022-JP-MS\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10153,8 +10153,8 @@ pub static mut mbfl_encoding_2022jpms: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_wchar_2022kr: mbfl_convert_vtbl = {
+});
+static vtbl_wchar_2022kr: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022kr,
@@ -10173,7 +10173,7 @@ static mut vtbl_wchar_2022kr: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_2022kr_wchar: mbfl_convert_vtbl = {
+static vtbl_2022kr_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_2022kr,
         to: mbfl_no_encoding_wchar,
@@ -10193,7 +10193,7 @@ static mut vtbl_2022kr_wchar: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_2022kr: mbfl_encoding = {
+pub static mbfl_encoding_2022kr: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_2022kr,
         name: b"ISO-2022-KR\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10215,7 +10215,7 @@ pub static mut mbfl_encoding_2022kr: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mbfl_filt_conv_sjis_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -13644,7 +13644,7 @@ unsafe extern "C" fn mbfl_filt_conv_sjis_mobile_wchar(
     match (*filter).status {
         0 => {
             if c >= 0 as ::core::ffi::c_int && c < 0x80 as ::core::ffi::c_int {
-                if (*filter).from == &raw const mbfl_encoding_sjis_sb
+                if (*filter).from == &raw const mbfl_encoding_sjis_sb as *const _
                     && c == 0x1b as ::core::ffi::c_int
                 {
                     (*filter).cache = c;
@@ -13744,7 +13744,7 @@ unsafe extern "C" fn mbfl_filt_conv_sjis_mobile_wchar(
                         w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min) as usize]
                             as ::core::ffi::c_int;
                     }
-                    if (*filter).from == &raw const mbfl_encoding_sjis_docomo
+                    if (*filter).from == &raw const mbfl_encoding_sjis_docomo as *const _
                         && s >= mb_tbl_code2uni_docomo1_min
                         && s <= mb_tbl_code2uni_docomo1_max
                     {
@@ -13762,7 +13762,7 @@ unsafe extern "C" fn mbfl_filt_conv_sjis_mobile_wchar(
                                 return -(1 as ::core::ffi::c_int);
                             }
                         }
-                    } else if (*filter).from == &raw const mbfl_encoding_sjis_kddi
+                    } else if (*filter).from == &raw const mbfl_encoding_sjis_kddi as *const _
                         && s >= mb_tbl_code2uni_kddi1_min
                         && s <= mb_tbl_code2uni_kddi2_max
                     {
@@ -13780,7 +13780,7 @@ unsafe extern "C" fn mbfl_filt_conv_sjis_mobile_wchar(
                                 return -(1 as ::core::ffi::c_int);
                             }
                         }
-                    } else if (*filter).from == &raw const mbfl_encoding_sjis_sb
+                    } else if (*filter).from == &raw const mbfl_encoding_sjis_sb as *const _
                         && s >= mb_tbl_code2uni_sb1_min
                         && s <= mb_tbl_code2uni_sb3_max
                     {
@@ -14060,11 +14060,11 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_sjis_mobile(
             s1 = 0 as ::core::ffi::c_int;
         }
     }
-    if (*filter).to == &raw const mbfl_encoding_sjis_docomo
+    if (*filter).to == &raw const mbfl_encoding_sjis_docomo as *const _
         && mbfilter_unicode2sjis_emoji_docomo(c, &raw mut s1, filter) != 0
-        || (*filter).to == &raw const mbfl_encoding_sjis_kddi
+        || (*filter).to == &raw const mbfl_encoding_sjis_kddi as *const _
             && mbfilter_unicode2sjis_emoji_kddi_sjis(c, &raw mut s1, filter) != 0
-        || (*filter).to == &raw const mbfl_encoding_sjis_sb
+        || (*filter).to == &raw const mbfl_encoding_sjis_sb as *const _
             && mbfilter_unicode2sjis_emoji_sb(c, &raw mut s1, filter) != 0
     {
         s1 = (s1 / 94 as ::core::ffi::c_int + 0x21 as ::core::ffi::c_int)
@@ -18046,12 +18046,12 @@ static mblen_table_sjis_mobile: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut mbfl_encoding_sjis_aliases: [*const ::core::ffi::c_char; 3] = [
+static mbfl_encoding_sjis_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"x-sjis\0" as *const u8 as *const ::core::ffi::c_char,
     b"SHIFT-JIS\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_sjis_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_sjis_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis,
         to: mbfl_no_encoding_wchar,
@@ -18070,7 +18070,7 @@ static mut vtbl_sjis_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis: mbfl_convert_vtbl = {
+static vtbl_wchar_sjis: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis,
@@ -18090,7 +18090,7 @@ static mut vtbl_wchar_sjis: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis: mbfl_encoding = {
+pub static mbfl_encoding_sjis: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis,
         name: b"SJIS\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18111,13 +18111,13 @@ pub static mut mbfl_encoding_sjis: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut mbfl_encoding_sjis_mac_aliases: [*const ::core::ffi::c_char; 3] = [
+});
+static mbfl_encoding_sjis_mac_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"MacJapanese\0" as *const u8 as *const ::core::ffi::c_char,
     b"x-Mac-Japanese\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_sjis_mac_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_sjis_mac_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis_mac,
         to: mbfl_no_encoding_wchar,
@@ -18136,7 +18136,7 @@ static mut vtbl_sjis_mac_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis_mac: mbfl_convert_vtbl = {
+static vtbl_wchar_sjis_mac: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_mac,
@@ -18156,7 +18156,7 @@ static mut vtbl_wchar_sjis_mac: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis_mac: mbfl_encoding = {
+pub static mbfl_encoding_sjis_mac: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis_mac,
         name: b"SJIS-mac\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18177,26 +18177,26 @@ pub static mut mbfl_encoding_sjis_mac: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut mbfl_encoding_sjis_docomo_aliases: [*const ::core::ffi::c_char; 4] = [
+});
+static mbfl_encoding_sjis_docomo_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"SJIS-DOCOMO\0" as *const u8 as *const ::core::ffi::c_char,
     b"shift_jis-imode\0" as *const u8 as *const ::core::ffi::c_char,
     b"x-sjis-emoji-docomo\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut mbfl_encoding_sjis_kddi_aliases: [*const ::core::ffi::c_char; 4] = [
+]);
+static mbfl_encoding_sjis_kddi_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"SJIS-KDDI\0" as *const u8 as *const ::core::ffi::c_char,
     b"shift_jis-kddi\0" as *const u8 as *const ::core::ffi::c_char,
     b"x-sjis-emoji-kddi\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut mbfl_encoding_sjis_sb_aliases: [*const ::core::ffi::c_char; 4] = [
+]);
+static mbfl_encoding_sjis_sb_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"SJIS-SOFTBANK\0" as *const u8 as *const ::core::ffi::c_char,
     b"shift_jis-softbank\0" as *const u8 as *const ::core::ffi::c_char,
     b"x-sjis-emoji-softbank\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_sjis_docomo_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_sjis_docomo_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis_docomo,
         to: mbfl_no_encoding_wchar,
@@ -18215,7 +18215,7 @@ static mut vtbl_sjis_docomo_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis_docomo: mbfl_convert_vtbl = {
+static vtbl_wchar_sjis_docomo: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_docomo,
@@ -18235,7 +18235,7 @@ static mut vtbl_wchar_sjis_docomo: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis_docomo: mbfl_encoding = {
+pub static mbfl_encoding_sjis_docomo: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis_docomo,
         name: b"SJIS-Mobile#DOCOMO\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18256,8 +18256,8 @@ pub static mut mbfl_encoding_sjis_docomo: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_sjis_kddi_wchar: mbfl_convert_vtbl = {
+});
+static vtbl_sjis_kddi_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis_kddi,
         to: mbfl_no_encoding_wchar,
@@ -18276,7 +18276,7 @@ static mut vtbl_sjis_kddi_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis_kddi: mbfl_convert_vtbl = {
+static vtbl_wchar_sjis_kddi: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_kddi,
@@ -18296,7 +18296,7 @@ static mut vtbl_wchar_sjis_kddi: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis_kddi: mbfl_encoding = {
+pub static mbfl_encoding_sjis_kddi: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis_kddi,
         name: b"SJIS-Mobile#KDDI\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18317,8 +18317,8 @@ pub static mut mbfl_encoding_sjis_kddi: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_sjis_sb_wchar: mbfl_convert_vtbl = {
+});
+static vtbl_sjis_sb_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis_sb,
         to: mbfl_no_encoding_wchar,
@@ -18337,7 +18337,7 @@ static mut vtbl_sjis_sb_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis_sb: mbfl_convert_vtbl = {
+static vtbl_wchar_sjis_sb: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_sb,
@@ -18357,7 +18357,7 @@ static mut vtbl_wchar_sjis_sb: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis_sb: mbfl_encoding = {
+pub static mbfl_encoding_sjis_sb: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis_sb,
         name: b"SJIS-Mobile#SOFTBANK\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18378,13 +18378,13 @@ pub static mut mbfl_encoding_sjis_sb: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut mbfl_encoding_sjis2004_aliases: [*const ::core::ffi::c_char; 3] = [
+});
+static mbfl_encoding_sjis2004_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"SJIS2004\0" as *const u8 as *const ::core::ffi::c_char,
     b"Shift_JIS-2004\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_sjis2004_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_sjis2004_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjis2004,
         to: mbfl_no_encoding_wchar,
@@ -18403,7 +18403,7 @@ static mut vtbl_sjis2004_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjis2004: mbfl_convert_vtbl = {
+static vtbl_wchar_sjis2004: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis2004,
@@ -18423,7 +18423,7 @@ static mut vtbl_wchar_sjis2004: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjis2004: mbfl_encoding = {
+pub static mbfl_encoding_sjis2004: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjis2004,
         name: b"SJIS-2004\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18444,7 +18444,7 @@ pub static mut mbfl_encoding_sjis2004: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 static mblen_table_sjiswin: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -18703,18 +18703,18 @@ static mblen_table_sjiswin: [::core::ffi::c_uchar; 256] = [
     2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut mbfl_encoding_cp932_aliases: [*const ::core::ffi::c_char; 4] = [
+static mbfl_encoding_cp932_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"MS932\0" as *const u8 as *const ::core::ffi::c_char,
     b"Windows-31J\0" as *const u8 as *const ::core::ffi::c_char,
     b"MS_Kanji\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut mbfl_encoding_sjiswin_aliases: [*const ::core::ffi::c_char; 3] = [
+]);
+static mbfl_encoding_sjiswin_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"SJIS-ms\0" as *const u8 as *const ::core::ffi::c_char,
     b"SJIS-open\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_cp932_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_cp932_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp932,
         to: mbfl_no_encoding_wchar,
@@ -18733,7 +18733,7 @@ static mut vtbl_cp932_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp932: mbfl_convert_vtbl = {
+static vtbl_wchar_cp932: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp932,
@@ -18753,7 +18753,7 @@ static mut vtbl_wchar_cp932: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp932: mbfl_encoding = {
+pub static mbfl_encoding_cp932: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp932,
         name: b"CP932\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18774,8 +18774,8 @@ pub static mut mbfl_encoding_cp932: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_sjiswin_wchar: mbfl_convert_vtbl = {
+});
+static vtbl_sjiswin_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_sjiswin,
         to: mbfl_no_encoding_wchar,
@@ -18794,7 +18794,7 @@ static mut vtbl_sjiswin_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_sjiswin: mbfl_convert_vtbl = {
+static vtbl_wchar_sjiswin: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjiswin,
@@ -18814,7 +18814,7 @@ static mut vtbl_wchar_sjiswin: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_sjiswin: mbfl_encoding = {
+pub static mbfl_encoding_sjiswin: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_sjiswin,
         name: b"SJIS-win\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18835,7 +18835,7 @@ pub static mut mbfl_encoding_sjiswin: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mbfl_filt_conv_eucjp_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -23056,14 +23056,14 @@ static mblen_table_eucjp: [::core::ffi::c_uchar; 256] = [
     2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut mbfl_encoding_euc_jp_aliases: [*const ::core::ffi::c_char; 5] = [
+static mbfl_encoding_euc_jp_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 5]> = php_zend_helpers::SyncStatic([
     b"EUC\0" as *const u8 as *const ::core::ffi::c_char,
     b"EUC_JP\0" as *const u8 as *const ::core::ffi::c_char,
     b"eucJP\0" as *const u8 as *const ::core::ffi::c_char,
     b"x-euc-jp\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_eucjp_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_eucjp_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_euc_jp,
         to: mbfl_no_encoding_wchar,
@@ -23082,7 +23082,7 @@ static mut vtbl_eucjp_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_eucjp: mbfl_convert_vtbl = {
+static vtbl_wchar_eucjp: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_jp,
@@ -23102,7 +23102,7 @@ static mut vtbl_wchar_eucjp: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_euc_jp: mbfl_encoding = {
+pub static mbfl_encoding_euc_jp: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_euc_jp,
         name: b"EUC-JP\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23123,12 +23123,12 @@ pub static mut mbfl_encoding_euc_jp: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut mbfl_encoding_eucjp2004_aliases: [*const ::core::ffi::c_char; 2] = [
+});
+static mbfl_encoding_eucjp2004_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"EUC_JP-2004\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_eucjp2004_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_eucjp2004_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_eucjp2004,
         to: mbfl_no_encoding_wchar,
@@ -23147,7 +23147,7 @@ static mut vtbl_eucjp2004_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_eucjp2004: mbfl_convert_vtbl = {
+static vtbl_wchar_eucjp2004: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_eucjp2004,
@@ -23167,7 +23167,7 @@ static mut vtbl_wchar_eucjp2004: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_eucjp2004: mbfl_encoding = {
+pub static mbfl_encoding_eucjp2004: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_eucjp2004,
         name: b"EUC-JP-2004\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23188,13 +23188,13 @@ pub static mut mbfl_encoding_eucjp2004: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut mbfl_encoding_eucjp_win_aliases: [*const ::core::ffi::c_char; 3] = [
+});
+static mbfl_encoding_eucjp_win_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"eucJP-open\0" as *const u8 as *const ::core::ffi::c_char,
     b"eucJP-ms\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_eucjpwin_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_eucjpwin_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_eucjp_win,
         to: mbfl_no_encoding_wchar,
@@ -23213,7 +23213,7 @@ static mut vtbl_eucjpwin_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_eucjpwin: mbfl_convert_vtbl = {
+static vtbl_wchar_eucjpwin: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_eucjp_win,
@@ -23233,7 +23233,7 @@ static mut vtbl_wchar_eucjpwin: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_eucjp_win: mbfl_encoding = {
+pub static mbfl_encoding_eucjp_win: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_eucjp_win,
         name: b"eucJP-win\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23254,12 +23254,12 @@ pub static mut mbfl_encoding_eucjp_win: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut mbfl_encoding_cp51932_aliases: [*const ::core::ffi::c_char; 2] = [
+});
+static mbfl_encoding_cp51932_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"cp51932\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_cp51932_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_cp51932_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp51932,
         to: mbfl_no_encoding_wchar,
@@ -23278,7 +23278,7 @@ static mut vtbl_cp51932_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp51932: mbfl_convert_vtbl = {
+static vtbl_wchar_cp51932: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp51932,
@@ -23298,7 +23298,7 @@ static mut vtbl_wchar_cp51932: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp51932: mbfl_encoding = {
+pub static mbfl_encoding_cp51932: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp51932,
         name: b"CP51932\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23319,7 +23319,7 @@ pub static mut mbfl_encoding_cp51932: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 static mblen_table_euccn: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -23578,15 +23578,15 @@ static mblen_table_euccn: [::core::ffi::c_uchar; 256] = [
     2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut mbfl_encoding_euc_cn_aliases: [*const ::core::ffi::c_char; 6] = [
+static mbfl_encoding_euc_cn_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 6]> = php_zend_helpers::SyncStatic([
     b"CN-GB\0" as *const u8 as *const ::core::ffi::c_char,
     b"EUC_CN\0" as *const u8 as *const ::core::ffi::c_char,
     b"eucCN\0" as *const u8 as *const ::core::ffi::c_char,
     b"x-euc-cn\0" as *const u8 as *const ::core::ffi::c_char,
     b"gb2312\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_euccn_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_euccn_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_euc_cn,
         to: mbfl_no_encoding_wchar,
@@ -23605,7 +23605,7 @@ static mut vtbl_euccn_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_euccn: mbfl_convert_vtbl = {
+static vtbl_wchar_euccn: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_cn,
@@ -23625,7 +23625,7 @@ static mut vtbl_wchar_euccn: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_euc_cn: mbfl_encoding = {
+pub static mbfl_encoding_euc_cn: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_euc_cn,
         name: b"EUC-CN\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23646,14 +23646,14 @@ pub static mut mbfl_encoding_euc_cn: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut mbfl_encoding_euc_tw_aliases: [*const ::core::ffi::c_char; 4] = [
+});
+static mbfl_encoding_euc_tw_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"EUC_TW\0" as *const u8 as *const ::core::ffi::c_char,
     b"eucTW\0" as *const u8 as *const ::core::ffi::c_char,
     b"x-euc-tw\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_euctw_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_euctw_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_euc_tw,
         to: mbfl_no_encoding_wchar,
@@ -23672,7 +23672,7 @@ static mut vtbl_euctw_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_euctw: mbfl_convert_vtbl = {
+static vtbl_wchar_euctw: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_tw,
@@ -23692,7 +23692,7 @@ static mut vtbl_wchar_euctw: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_euc_tw: mbfl_encoding = {
+pub static mbfl_encoding_euc_tw: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_euc_tw,
         name: b"EUC-TW\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23713,14 +23713,14 @@ pub static mut mbfl_encoding_euc_tw: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut mbfl_encoding_euc_kr_aliases: [*const ::core::ffi::c_char; 4] = [
+});
+static mbfl_encoding_euc_kr_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"EUC_KR\0" as *const u8 as *const ::core::ffi::c_char,
     b"eucKR\0" as *const u8 as *const ::core::ffi::c_char,
     b"x-euc-kr\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_euckr_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_euckr_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_euc_kr,
         to: mbfl_no_encoding_wchar,
@@ -23739,7 +23739,7 @@ static mut vtbl_euckr_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_euckr: mbfl_convert_vtbl = {
+static vtbl_wchar_euckr: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_kr,
@@ -23759,7 +23759,7 @@ static mut vtbl_wchar_euckr: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_euc_kr: mbfl_encoding = {
+pub static mbfl_encoding_euc_kr: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_euc_kr,
         name: b"EUC-KR\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23780,7 +23780,7 @@ pub static mut mbfl_encoding_euc_kr: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 static mblen_table_81_to_fe: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -24039,11 +24039,11 @@ static mblen_table_81_to_fe: [::core::ffi::c_uchar; 256] = [
     2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut mbfl_encoding_uhc_aliases: [*const ::core::ffi::c_char; 2] = [
+static mbfl_encoding_uhc_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"CP949\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_uhc_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_uhc_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_uhc,
         to: mbfl_no_encoding_wchar,
@@ -24062,7 +24062,7 @@ static mut vtbl_uhc_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_uhc: mbfl_convert_vtbl = {
+static vtbl_wchar_uhc: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_uhc,
@@ -24082,7 +24082,7 @@ static mut vtbl_wchar_uhc: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_uhc: mbfl_encoding = {
+pub static mbfl_encoding_uhc: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_uhc,
         name: b"UHC\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24103,7 +24103,7 @@ pub static mut mbfl_encoding_uhc: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mbfl_filt_conv_gb18030_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -26656,12 +26656,12 @@ unsafe extern "C" fn mb_cut_gb18030(
         ) as *mut zend_string;
     };
 }
-static mut mbfl_encoding_gb18030_aliases: [*const ::core::ffi::c_char; 3] = [
+static mbfl_encoding_gb18030_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"gb-18030\0" as *const u8 as *const ::core::ffi::c_char,
     b"gb-18030-2000\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_gb18030_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_gb18030_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_gb18030,
         to: mbfl_no_encoding_wchar,
@@ -26680,7 +26680,7 @@ static mut vtbl_gb18030_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_gb18030: mbfl_convert_vtbl = {
+static vtbl_wchar_gb18030: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_gb18030,
@@ -26700,7 +26700,7 @@ static mut vtbl_wchar_gb18030: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_gb18030: mbfl_encoding = {
+pub static mbfl_encoding_gb18030: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_gb18030,
         name: b"GB18030\0" as *const u8 as *const ::core::ffi::c_char,
@@ -26724,13 +26724,13 @@ pub static mut mbfl_encoding_gb18030: mbfl_encoding = {
                ,
         ),
     }
-};
-static mut mbfl_encoding_cp936_aliases: [*const ::core::ffi::c_char; 3] = [
+});
+static mbfl_encoding_cp936_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"CP-936\0" as *const u8 as *const ::core::ffi::c_char,
     b"GBK\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_cp936_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_cp936_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp936,
         to: mbfl_no_encoding_wchar,
@@ -26749,7 +26749,7 @@ static mut vtbl_cp936_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp936: mbfl_convert_vtbl = {
+static vtbl_wchar_cp936: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp936,
@@ -26769,7 +26769,7 @@ static mut vtbl_wchar_cp936: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp936: mbfl_encoding = {
+pub static mbfl_encoding_cp936: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp936,
         name: b"CP936\0" as *const u8 as *const ::core::ffi::c_char,
@@ -26790,9 +26790,9 @@ pub static mut mbfl_encoding_cp936: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_gb18030_2022: mbfl_encoding = {
+pub static mbfl_encoding_gb18030_2022: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_gb18030_2022,
         name: b"GB18030-2022\0" as *const u8 as *const ::core::ffi::c_char,
@@ -26817,7 +26817,7 @@ pub static mut mbfl_encoding_gb18030_2022: mbfl_encoding = {
                ,
         ),
     }
-};
+});
 static cp950_pua_tbl: [[::core::ffi::c_ushort; 4]; 5] = [
     [
         0xe000 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -27738,13 +27738,13 @@ unsafe extern "C" fn mb_wchar_to_cp950(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut mbfl_encoding_big5_aliases: [*const ::core::ffi::c_char; 4] = [
+static mbfl_encoding_big5_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"CN-BIG5\0" as *const u8 as *const ::core::ffi::c_char,
     b"BIG-FIVE\0" as *const u8 as *const ::core::ffi::c_char,
     b"BIGFIVE\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_big5_wchar: mbfl_convert_vtbl = {
+]);
+static vtbl_big5_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_big5,
         to: mbfl_no_encoding_wchar,
@@ -27763,7 +27763,7 @@ static mut vtbl_big5_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_big5: mbfl_convert_vtbl = {
+static vtbl_wchar_big5: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_big5,
@@ -27783,7 +27783,7 @@ static mut vtbl_wchar_big5: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_big5: mbfl_encoding = {
+pub static mbfl_encoding_big5: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_big5,
         name: b"BIG-5\0" as *const u8 as *const ::core::ffi::c_char,
@@ -27804,8 +27804,8 @@ pub static mut mbfl_encoding_big5: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_cp950_wchar: mbfl_convert_vtbl = {
+});
+static vtbl_cp950_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp950,
         to: mbfl_no_encoding_wchar,
@@ -27824,7 +27824,7 @@ static mut vtbl_cp950_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp950: mbfl_convert_vtbl = {
+static vtbl_wchar_cp950: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp950,
@@ -27844,7 +27844,7 @@ static mut vtbl_wchar_cp950: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp950: mbfl_encoding = {
+pub static mbfl_encoding_cp950: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp950,
         name: b"CP950\0" as *const u8 as *const ::core::ffi::c_char,
@@ -27866,7 +27866,7 @@ pub static mut mbfl_encoding_cp950: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mbfl_filt_conv_hz_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -28596,7 +28596,7 @@ unsafe extern "C" fn mb_wchar_to_hz(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_hz_wchar: mbfl_convert_vtbl = {
+static vtbl_hz_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_hz,
         to: mbfl_no_encoding_wchar,
@@ -28615,7 +28615,7 @@ static mut vtbl_hz_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_hz: mbfl_convert_vtbl = {
+static vtbl_wchar_hz: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_hz,
@@ -28635,7 +28635,7 @@ static mut vtbl_wchar_hz: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_hz: mbfl_encoding = {
+pub static mbfl_encoding_hz: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_hz,
         name: b"HZ\0" as *const u8 as *const ::core::ffi::c_char,
@@ -28657,8 +28657,8 @@ pub static mut mbfl_encoding_hz: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-pub static mut jisx0208_ucs_table: [::core::ffi::c_ushort; 7808] = [
+});
+pub static jisx0208_ucs_table: [::core::ffi::c_ushort; 7808] = [
     0x3000 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3001 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3002 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -36471,7 +36471,7 @@ pub static mut jisx0208_ucs_table: [::core::ffi::c_ushort; 7808] = [
 pub static jisx0208_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 7808]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-pub static mut jisx0212_ucs_table: [::core::ffi::c_ushort; 7211] = [
+pub static jisx0212_ucs_table: [::core::ffi::c_ushort; 7211] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -43687,7 +43687,7 @@ pub static mut jisx0212_ucs_table: [::core::ffi::c_ushort; 7211] = [
 pub static jisx0212_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 7211]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-pub static mut ucs_a1_jis_table: [::core::ffi::c_ushort; 1120] = [
+pub static ucs_a1_jis_table: [::core::ffi::c_ushort; 1120] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -44814,7 +44814,7 @@ pub static ucs_a1_jis_table_max: ::core::ffi::c_int = (0 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1120]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_a2_jis_table: [::core::ffi::c_ushort; 4352] = [
+pub static ucs_a2_jis_table: [::core::ffi::c_ushort; 4352] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -49173,7 +49173,7 @@ pub static ucs_a2_jis_table_max: ::core::ffi::c_int = (0x2000 as usize).wrapping
         (::core::mem::size_of::<[::core::ffi::c_ushort; 4352]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_i_jis_table: [::core::ffi::c_ushort; 20992] = [
+pub static ucs_i_jis_table: [::core::ffi::c_ushort; 20992] = [
     0x306c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x437a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xb0a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -70172,7 +70172,7 @@ pub static ucs_i_jis_table_max: ::core::ffi::c_int = (0x4e00 as usize).wrapping_
         (::core::mem::size_of::<[::core::ffi::c_ushort; 20992]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_r_jis_table: [::core::ffi::c_ushort; 230] = [
+pub static ucs_r_jis_table: [::core::ffi::c_ushort; 230] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x212a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -107050,7 +107050,7 @@ static uni2jis_tbl_range: [[::core::ffi::c_int; 2]; 5] = [
     [0xff00 as ::core::ffi::c_int, 0xffe5 as ::core::ffi::c_int],
     [0xfa0f as ::core::ffi::c_int, 0xfa6a as ::core::ffi::c_int],
 ];
-static mut uni2jis_tbl: [*const ::core::ffi::c_ushort; 5] = {
+static uni2jis_tbl: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_ushort; 5]> = php_zend_helpers::SyncStatic({
     [
         &raw const ucs_a1_jisx0213_table as *const ::core::ffi::c_ushort,
         &raw const ucs_hk_jisx0213_table as *const ::core::ffi::c_ushort,
@@ -107058,7 +107058,7 @@ static mut uni2jis_tbl: [*const ::core::ffi::c_ushort; 5] = {
         &raw const ucs_r_jisx0213_table as *const ::core::ffi::c_ushort,
         &raw const ucs_r2_jisx0213_table as *const ::core::ffi::c_ushort,
     ]
-};
+});
 static uni2jis_tbl_len: ::core::ffi::c_int = (::core::mem::size_of::<[[::core::ffi::c_int; 2]; 5]>() as usize)
         .wrapping_div(
             (::core::mem::size_of::<::core::ffi::c_int>() as usize).wrapping_mul(2 as usize),
@@ -146687,7 +146687,7 @@ static ucs_r2_big5_table_max: ::core::ffi::c_int = (0xfe00 as usize).wrapping_ad
         (::core::mem::size_of::<[::core::ffi::c_ushort; 486]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut cp932ext1_ucs_table: [::core::ffi::c_ushort; 94] = [
+pub static cp932ext1_ucs_table: [::core::ffi::c_ushort; 94] = [
     0x2460 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2461 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2462 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -146791,7 +146791,7 @@ pub static cp932ext1_ucs_table_max: ::core::ffi::c_int = (((13 as ::core::ffi::c
             (::core::mem::size_of::<[::core::ffi::c_ushort; 94]>() as usize)
                 .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
         ) as ::core::ffi::c_int;
-pub static mut cp932ext1_ucs_table_paired_sorted: [[::core::ffi::c_ushort; 2]; 84] = [
+pub static cp932ext1_ucs_table_paired_sorted: [[::core::ffi::c_ushort; 2]; 84] = [
     [
         0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         30 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -147129,7 +147129,7 @@ pub static mut cp932ext1_ucs_table_paired_sorted: [[::core::ffi::c_ushort; 2]; 8
         66 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-pub static mut cp932ext2_ucs_table: [::core::ffi::c_ushort; 376] = [
+pub static cp932ext2_ucs_table: [::core::ffi::c_ushort; 376] = [
     0x7e8a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x891c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x9348 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -147515,7 +147515,7 @@ pub static cp932ext2_ucs_table_max: ::core::ffi::c_int = (((89 as ::core::ffi::c
             (::core::mem::size_of::<[::core::ffi::c_ushort; 376]>() as usize)
                 .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
         ) as ::core::ffi::c_int;
-pub static mut cp932ext3_ucs_table: [::core::ffi::c_ushort; 388] = [
+pub static cp932ext3_ucs_table: [::core::ffi::c_ushort; 388] = [
     0x2170 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2171 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2172 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -147913,7 +147913,7 @@ pub static cp932ext3_ucs_table_max: ::core::ffi::c_int = (((115 as ::core::ffi::
             (::core::mem::size_of::<[::core::ffi::c_ushort; 388]>() as usize)
                 .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
         ) as ::core::ffi::c_int;
-pub static mut cp932ext3_ucs_table_paired_sorted: [[::core::ffi::c_ushort; 2]; 388] = [
+pub static cp932ext3_ucs_table_paired_sorted: [[::core::ffi::c_ushort; 2]; 388] = [
     [
         0x2116 as ::core::ffi::c_int as ::core::ffi::c_ushort,
         25 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -197903,7 +197903,7 @@ static ucs_r_cns11643_table_max: ::core::ffi::c_int = (0xfe00 as usize).wrapping
         (::core::mem::size_of::<[::core::ffi::c_uint; 486]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_uint>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut cp936_ucs_table: [::core::ffi::c_ushort; 24096] = [
+pub static cp936_ucs_table: [::core::ffi::c_ushort; 24096] = [
     0x4e02 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4e04 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4e05 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -222004,7 +222004,7 @@ pub static mut cp936_ucs_table: [::core::ffi::c_ushort; 24096] = [
 pub static cp936_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 24096]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-pub static mut cp936_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
+pub static cp936_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
     0xe766 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe767 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe768 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -223435,14 +223435,14 @@ pub static mut cp936_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
     0xe80f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-pub static mut cp936_pua_tbl2: [::core::ffi::c_ushort; 5] = [
+pub static cp936_pua_tbl2: [::core::ffi::c_ushort; 5] = [
     0xe810 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe811 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe812 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe813 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe814 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-pub static mut cp936_pua_tbl3: [::core::ffi::c_ushort; 81] = [
+pub static cp936_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0xe815 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe816 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe817 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -223525,7 +223525,7 @@ pub static mut cp936_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0xe863 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe864 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-pub static mut ucs_a1_cp936_table: [::core::ffi::c_ushort; 1106] = [
+pub static ucs_a1_cp936_table: [::core::ffi::c_ushort; 1106] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -224638,7 +224638,7 @@ pub static ucs_a1_cp936_table_max: ::core::ffi::c_int = (0 as usize).wrapping_ad
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1106]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_a2_cp936_table: [::core::ffi::c_ushort; 1603] = [
+pub static ucs_a2_cp936_table: [::core::ffi::c_ushort; 1603] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -226248,7 +226248,7 @@ pub static ucs_a2_cp936_table_max: ::core::ffi::c_int = (0x2000 as usize).wrappi
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1603]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_a3_cp936_table: [::core::ffi::c_ushort; 982] = [
+pub static ucs_a3_cp936_table: [::core::ffi::c_ushort; 982] = [
     0xa1a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1a2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1a3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -227237,7 +227237,7 @@ pub static ucs_a3_cp936_table_max: ::core::ffi::c_int = (0x3000 as usize).wrappi
         (::core::mem::size_of::<[::core::ffi::c_ushort; 982]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_i_cp936_table: [::core::ffi::c_ushort; 20992] = [
+pub static ucs_i_cp936_table: [::core::ffi::c_ushort; 20992] = [
     0xd2bb as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xb6a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x8140 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248544,7 +248544,7 @@ static ucs_ci_cp936_table: [::core::ffi::c_ushort; 304] = [
 ];
 pub static mut ucs_ci_cp936_table_min: ::core::ffi::c_int = 0xf900 as ::core::ffi::c_int;
 pub static mut ucs_ci_cp936_table_max: ::core::ffi::c_int = 0xfa2f as ::core::ffi::c_int;
-pub static mut ucs_ci_s_cp936_table: [::core::ffi::c_ushort; 30] = [
+pub static ucs_ci_s_cp936_table: [::core::ffi::c_ushort; 30] = [
     0xfe40 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfe41 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfe42 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248576,7 +248576,7 @@ pub static mut ucs_ci_s_cp936_table: [::core::ffi::c_ushort; 30] = [
     0xfe4e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfe4f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-pub static mut ucs_cf_cp936_table: [::core::ffi::c_ushort; 32] = [
+pub static ucs_cf_cp936_table: [::core::ffi::c_ushort; 32] = [
     0xa955 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa6f2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248615,7 +248615,7 @@ pub static ucs_cf_cp936_table_max: ::core::ffi::c_int = (0xfe30 as usize).wrappi
         (::core::mem::size_of::<[::core::ffi::c_ushort; 32]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_sfv_cp936_table: [::core::ffi::c_ushort; 32] = [
+pub static ucs_sfv_cp936_table: [::core::ffi::c_ushort; 32] = [
     0xa96f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa970 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa971 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248654,7 +248654,7 @@ pub static ucs_sfv_cp936_table_max: ::core::ffi::c_int = (0xfe50 as usize).wrapp
         (::core::mem::size_of::<[::core::ffi::c_ushort; 32]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_hff_s_cp936_table: [::core::ffi::c_ushort; 6] = [
+pub static ucs_hff_s_cp936_table: [::core::ffi::c_ushort; 6] = [
     0xa1e9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1ea as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa956 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -250954,7 +250954,7 @@ static mbfl_gb2022_uni_ofst: [::core::ffi::c_ushort; 218] = [
 static mbfl_gb2022_uni_max: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 218]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-pub static mut gb18030_2022_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
+pub static gb18030_2022_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
     0xe766 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe767 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe768 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -252385,7 +252385,7 @@ pub static mut gb18030_2022_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
     0xe80f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-pub static mut ucs_i_gb2312_table: [::core::ffi::c_ushort; 20904] = [
+pub static ucs_i_gb2312_table: [::core::ffi::c_ushort; 20904] = [
     0xd2bb as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xb6a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x8140 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -273296,7 +273296,7 @@ pub static ucs_i_gb2312_table_max: ::core::ffi::c_int = (0x4e00 as usize).wrappi
         (::core::mem::size_of::<[::core::ffi::c_ushort; 20904]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut uhc1_ucs_table: [::core::ffi::c_ushort; 13300] = [
+pub static uhc1_ucs_table: [::core::ffi::c_ushort; 13300] = [
     0xac02 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xac03 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xac05 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -286601,7 +286601,7 @@ pub static mut uhc1_ucs_table: [::core::ffi::c_ushort; 13300] = [
 pub static uhc1_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 13300]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-pub static mut uhc3_ucs_table: [::core::ffi::c_ushort; 5170] = [
+pub static uhc3_ucs_table: [::core::ffi::c_ushort; 5170] = [
     0xd408 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xd41d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xd440 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -291776,7 +291776,7 @@ pub static mut uhc3_ucs_table: [::core::ffi::c_ushort; 5170] = [
 pub static uhc3_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 5170]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-pub static mut ucs_a1_uhc_table: [::core::ffi::c_ushort; 1106] = [
+pub static ucs_a1_uhc_table: [::core::ffi::c_ushort; 1106] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -292889,7 +292889,7 @@ pub static ucs_a1_uhc_table_max: ::core::ffi::c_int = (0 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1106]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_a2_uhc_table: [::core::ffi::c_ushort; 1646] = [
+pub static ucs_a2_uhc_table: [::core::ffi::c_ushort; 1646] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -294542,7 +294542,7 @@ pub static ucs_a2_uhc_table_max: ::core::ffi::c_int = (0x2000 as usize).wrapping
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1646]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_a3_uhc_table: [::core::ffi::c_ushort; 1246] = [
+pub static ucs_a3_uhc_table: [::core::ffi::c_ushort; 1246] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -295795,7 +295795,7 @@ pub static ucs_a3_uhc_table_max: ::core::ffi::c_int = (0x2f00 as usize).wrapping
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1246]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_i_uhc_table: [::core::ffi::c_ushort; 21149] = [
+pub static ucs_i_uhc_table: [::core::ffi::c_ushort; 21149] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -316951,7 +316951,7 @@ pub static ucs_i_uhc_table_max: ::core::ffi::c_int = (0x4d00 as usize).wrapping_
         (::core::mem::size_of::<[::core::ffi::c_ushort; 21149]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_s_uhc_table: [::core::ffi::c_ushort; 11428] = [
+pub static ucs_s_uhc_table: [::core::ffi::c_ushort; 11428] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -328386,7 +328386,7 @@ pub static ucs_s_uhc_table_max: ::core::ffi::c_int = (0xab00 as usize).wrapping_
         (::core::mem::size_of::<[::core::ffi::c_ushort; 11428]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_r1_uhc_table: [::core::ffi::c_ushort; 524] = [
+pub static ucs_r1_uhc_table: [::core::ffi::c_ushort; 524] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -328917,7 +328917,7 @@ pub static ucs_r1_uhc_table_max: ::core::ffi::c_int = (0xf800 as usize).wrapping
         (::core::mem::size_of::<[::core::ffi::c_ushort; 524]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-pub static mut ucs_r2_uhc_table: [::core::ffi::c_ushort; 231] = [
+pub static ucs_r2_uhc_table: [::core::ffi::c_ushort; 231] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa3a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa3a2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329990,7 +329990,7 @@ static code_ofst_tbl: [[::core::ffi::c_ushort; 2]; 8] = [
         0x20a5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut code_map: [*const ::core::ffi::c_ushort; 8] = {
+static code_map: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_ushort; 8]> = php_zend_helpers::SyncStatic({
     [
         &raw const sjis_mac2wchar1 as *const ::core::ffi::c_ushort,
         &raw const sjis_mac2wchar2 as *const ::core::ffi::c_ushort,
@@ -330001,7 +330001,7 @@ static mut code_map: [*const ::core::ffi::c_ushort; 8] = {
         &raw const sjis_mac2wchar7 as *const ::core::ffi::c_ushort,
         &raw const sjis_mac2wchar8 as *const ::core::ffi::c_ushort,
     ]
-};
+});
 static code_tbl_m: [[::core::ffi::c_ushort; 6]; 12] = [
     [
         0x340 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330322,7 +330322,7 @@ static wchar2sjis_mac_r_map_len: ::core::ffi::c_int = (::core::mem::size_of::<[[
         .wrapping_div(
             (2 as usize).wrapping_mul(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
         ) as ::core::ffi::c_int;
-static mut wchar2sjis_mac_code_map: [*const ::core::ffi::c_ushort; 5] = {
+static wchar2sjis_mac_code_map: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_ushort; 5]> = php_zend_helpers::SyncStatic({
     [
         &raw const wchar2sjis_mac4 as *const ::core::ffi::c_ushort,
         &raw const wchar2sjis_mac7 as *const ::core::ffi::c_ushort,
@@ -330330,7 +330330,7 @@ static mut wchar2sjis_mac_code_map: [*const ::core::ffi::c_ushort; 5] = {
         &raw const wchar2sjis_mac9 as *const ::core::ffi::c_ushort,
         &raw const wchar2sjis_mac10 as *const ::core::ffi::c_ushort,
     ]
-};
+});
 static wchar2sjis_mac_wchar_tbl: [[::core::ffi::c_ushort; 2]; 24] = [
     [
         0x2109 as ::core::ffi::c_int as ::core::ffi::c_ushort,

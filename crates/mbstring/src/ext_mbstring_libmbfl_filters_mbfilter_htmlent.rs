@@ -465,13 +465,13 @@ static htmlentitifieds: [::core::ffi::c_int; 256] = [
     1 as ::core::ffi::c_int,
     1 as ::core::ffi::c_int,
 ];
-static mut mbfl_encoding_html_ent_aliases: [*const ::core::ffi::c_char; 3] = [
+static mbfl_encoding_html_ent_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"HTML\0" as *const u8 as *const ::core::ffi::c_char,
     b"html\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_html_ent: mbfl_encoding = {
+pub static mbfl_encoding_html_ent: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_html_ent,
         name: b"HTML-ENTITIES\0" as *const u8 as *const ::core::ffi::c_char,
@@ -492,7 +492,7 @@ pub static mut mbfl_encoding_html_ent: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 pub static vtbl_wchar_html: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,

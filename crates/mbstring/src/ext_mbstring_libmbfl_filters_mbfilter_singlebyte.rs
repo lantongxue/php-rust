@@ -248,7 +248,7 @@ unsafe fn mbfl_conv_reverselookup_table(
     }
     return 0 as ::core::ffi::c_int;
 }
-static mut ascii_aliases: [*const ::core::ffi::c_char; 12] = [
+static ascii_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 12]> = php_zend_helpers::SyncStatic([
     b"ANSI_X3.4-1968\0" as *const u8 as *const ::core::ffi::c_char,
     b"iso-ir-6\0" as *const u8 as *const ::core::ffi::c_char,
     b"ANSI_X3.4-1986\0" as *const u8 as *const ::core::ffi::c_char,
@@ -261,8 +261,8 @@ static mut ascii_aliases: [*const ::core::ffi::c_char; 12] = [
     b"cp367\0" as *const u8 as *const ::core::ffi::c_char,
     b"csASCII\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut vtbl_wchar_ascii: mbfl_convert_vtbl = {
+]);
+static vtbl_wchar_ascii: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ascii,
@@ -282,7 +282,7 @@ static mut vtbl_wchar_ascii: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_ascii: mbfl_encoding = {
+pub static mbfl_encoding_ascii: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_ascii,
         name: b"ASCII\0" as *const u8 as *const ::core::ffi::c_char,
@@ -303,8 +303,8 @@ pub static mut mbfl_encoding_ascii: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_ascii_wchar: mbfl_convert_vtbl = {
+});
+static vtbl_ascii_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ascii,
         to: mbfl_no_encoding_wchar,
@@ -443,13 +443,13 @@ unsafe extern "C" fn mb_wchar_to_ascii(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut iso8859_1_aliases: [*const ::core::ffi::c_char; 3] = [
+static iso8859_1_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-1\0" as *const u8 as *const ::core::ffi::c_char,
     b"latin1\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_8859_1: mbfl_encoding = {
+pub static mbfl_encoding_8859_1: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_1,
         name: b"ISO-8859-1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -470,8 +470,8 @@ pub static mut mbfl_encoding_8859_1: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_wchar_8859_1: mbfl_convert_vtbl = {
+});
+static vtbl_wchar_8859_1: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_1,
@@ -490,7 +490,7 @@ static mut vtbl_wchar_8859_1: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_8859_1_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_1_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_1,
         to: mbfl_no_encoding_wchar,
@@ -613,11 +613,11 @@ unsafe extern "C" fn mb_wchar_to_8859_1(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut iso8859_2_aliases: [*const ::core::ffi::c_char; 3] = [
+static iso8859_2_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-2\0" as *const u8 as *const ::core::ffi::c_char,
     b"latin2\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_2_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x104 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -717,7 +717,7 @@ static iso8859_2_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x2d9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_2: mbfl_encoding = {
+pub static mbfl_encoding_8859_2: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_2,
         name: b"ISO-8859-2\0" as *const u8 as *const ::core::ffi::c_char,
@@ -738,7 +738,7 @@ pub static mut mbfl_encoding_8859_2: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_wchar_to_8859_2(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -812,7 +812,7 @@ unsafe extern "C" fn mb_wchar_to_8859_2(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_wchar_8859_2: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_2: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_2,
@@ -831,7 +831,7 @@ static mut vtbl_wchar_8859_2: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_8859_2_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_2_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_2,
         to: mbfl_no_encoding_wchar,
@@ -903,11 +903,11 @@ unsafe extern "C" fn mb_8859_2_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut iso8859_3_aliases: [*const ::core::ffi::c_char; 3] = [
+static iso8859_3_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-3\0" as *const u8 as *const ::core::ffi::c_char,
     b"latin3\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_3_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x126 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -1048,7 +1048,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_3(
         &raw const iso8859_3_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_3_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_3_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_3,
         to: mbfl_no_encoding_wchar,
@@ -1079,7 +1079,7 @@ unsafe extern "C" fn mbfl_filt_conv_8859_3_wchar(
     );
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_3: mbfl_encoding = {
+pub static mbfl_encoding_8859_3: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_3,
         name: b"ISO-8859-3\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1100,7 +1100,7 @@ pub static mut mbfl_encoding_8859_3: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_wchar_to_8859_3(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -1174,7 +1174,7 @@ unsafe extern "C" fn mb_wchar_to_8859_3(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_wchar_8859_3: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_3: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_3,
@@ -1193,11 +1193,11 @@ static mut vtbl_wchar_8859_3: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut iso8859_4_aliases: [*const ::core::ffi::c_char; 3] = [
+static iso8859_4_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-4\0" as *const u8 as *const ::core::ffi::c_char,
     b"latin4\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_4_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x104 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -1297,7 +1297,7 @@ static iso8859_4_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x2d9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_4: mbfl_encoding = {
+pub static mbfl_encoding_8859_4: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_4,
         name: b"ISO-8859-4\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1318,7 +1318,7 @@ pub static mut mbfl_encoding_8859_4: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_wchar_to_8859_4(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -1434,7 +1434,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_4(
         &raw const iso8859_4_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_4_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_4_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_4,
         to: mbfl_no_encoding_wchar,
@@ -1453,7 +1453,7 @@ static mut vtbl_8859_4_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_8859_4: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_4: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_4,
@@ -1483,11 +1483,11 @@ unsafe extern "C" fn mbfl_filt_conv_8859_4_wchar(
         &raw const iso8859_4_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut iso8859_5_aliases: [*const ::core::ffi::c_char; 3] = [
+static iso8859_5_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-5\0" as *const u8 as *const ::core::ffi::c_char,
     b"cyrillic\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_5_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x401 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -1586,7 +1586,7 @@ static iso8859_5_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x45e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x45f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut vtbl_wchar_8859_5: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_5: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_5,
@@ -1658,7 +1658,7 @@ unsafe extern "C" fn mbfl_filt_conv_8859_5_wchar(
         &raw const iso8859_5_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_5_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_5_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_5,
         to: mbfl_no_encoding_wchar,
@@ -1751,7 +1751,7 @@ unsafe extern "C" fn mb_wchar_to_8859_5(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_5: mbfl_encoding = {
+pub static mbfl_encoding_8859_5: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_5,
         name: b"ISO-8859-5\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1772,12 +1772,12 @@ pub static mut mbfl_encoding_8859_5: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut iso8859_6_aliases: [*const ::core::ffi::c_char; 3] = [
+});
+static iso8859_6_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-6\0" as *const u8 as *const ::core::ffi::c_char,
     b"arabic\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_6_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -1960,7 +1960,7 @@ unsafe extern "C" fn mb_wchar_to_8859_6(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut vtbl_8859_6_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_6_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_6,
         to: mbfl_no_encoding_wchar,
@@ -1991,7 +1991,7 @@ unsafe extern "C" fn mbfl_filt_conv_8859_6_wchar(
     );
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_6: mbfl_encoding = {
+pub static mbfl_encoding_8859_6: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_6,
         name: b"ISO-8859-6\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2012,8 +2012,8 @@ pub static mut mbfl_encoding_8859_6: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_wchar_8859_6: mbfl_convert_vtbl = {
+});
+static vtbl_wchar_8859_6: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_6,
@@ -2063,11 +2063,11 @@ unsafe extern "C" fn mb_8859_6_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut iso8859_7_aliases: [*const ::core::ffi::c_char; 3] = [
+static iso8859_7_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-7\0" as *const u8 as *const ::core::ffi::c_char,
     b"greek\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_7_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2018 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -2167,7 +2167,7 @@ static iso8859_7_ucs_table: [::core::ffi::c_ushort; 96] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_7: mbfl_encoding = {
+pub static mbfl_encoding_8859_7: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_7,
         name: b"ISO-8859-7\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2188,7 +2188,7 @@ pub static mut mbfl_encoding_8859_7: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_wchar_to_8859_7(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -2304,7 +2304,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_7(
         &raw const iso8859_7_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_7_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_7_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_7,
         to: mbfl_no_encoding_wchar,
@@ -2323,7 +2323,7 @@ static mut vtbl_8859_7_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_8859_7: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_7: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_7,
@@ -2353,11 +2353,11 @@ unsafe extern "C" fn mbfl_filt_conv_8859_7_wchar(
         &raw const iso8859_7_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut iso8859_8_aliases: [*const ::core::ffi::c_char; 3] = [
+static iso8859_8_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-8\0" as *const u8 as *const ::core::ffi::c_char,
     b"hebrew\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_8_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -2487,7 +2487,7 @@ unsafe extern "C" fn mb_8859_8_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_8: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_8: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_8,
@@ -2517,7 +2517,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_8(
         &raw const iso8859_8_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_8_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_8_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_8,
         to: mbfl_no_encoding_wchar,
@@ -2621,7 +2621,7 @@ unsafe extern "C" fn mb_wchar_to_8859_8(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_8: mbfl_encoding = {
+pub static mbfl_encoding_8859_8: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_8,
         name: b"ISO-8859-8\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2642,12 +2642,12 @@ pub static mut mbfl_encoding_8859_8: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut iso8859_9_aliases: [*const ::core::ffi::c_char; 3] = [
+});
+static iso8859_9_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-9\0" as *const u8 as *const ::core::ffi::c_char,
     b"latin5\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_9_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -2747,7 +2747,7 @@ static iso8859_9_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_9: mbfl_encoding = {
+pub static mbfl_encoding_8859_9: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_9,
         name: b"ISO-8859-9\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2768,7 +2768,7 @@ pub static mut mbfl_encoding_8859_9: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_wchar_to_8859_9(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -2873,7 +2873,7 @@ unsafe extern "C" fn mb_8859_9_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_8859_9_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_9_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_9,
         to: mbfl_no_encoding_wchar,
@@ -2892,7 +2892,7 @@ static mut vtbl_8859_9_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_8859_9: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_9: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_9,
@@ -2933,11 +2933,11 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_9(
         &raw const iso8859_9_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut iso8859_10_aliases: [*const ::core::ffi::c_char; 3] = [
+static iso8859_10_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-10\0" as *const u8 as *const ::core::ffi::c_char,
     b"latin6\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_10_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x104 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3037,7 +3037,7 @@ static iso8859_10_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x138 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_10: mbfl_encoding = {
+pub static mbfl_encoding_8859_10: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_10,
         name: b"ISO-8859-10\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3058,7 +3058,7 @@ pub static mut mbfl_encoding_8859_10: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_8859_10_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
@@ -3091,7 +3091,7 @@ unsafe extern "C" fn mb_8859_10_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_10: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_10: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_10,
@@ -3121,7 +3121,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_10(
         &raw const iso8859_10_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_10_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_10_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_10,
         to: mbfl_no_encoding_wchar,
@@ -3224,10 +3224,10 @@ unsafe extern "C" fn mb_wchar_to_8859_10(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut iso8859_13_aliases: [*const ::core::ffi::c_char; 2] = [
+static iso8859_13_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"ISO8859-13\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_13_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x201d as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3400,7 +3400,7 @@ unsafe extern "C" fn mb_wchar_to_8859_13(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_13: mbfl_encoding = {
+pub static mbfl_encoding_8859_13: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_13,
         name: b"ISO-8859-13\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3421,7 +3421,7 @@ pub static mut mbfl_encoding_8859_13: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_8859_13_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
@@ -3454,7 +3454,7 @@ unsafe extern "C" fn mb_8859_13_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_13: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_13: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_13,
@@ -3484,7 +3484,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_13(
         &raw const iso8859_13_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_13_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_13_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_13,
         to: mbfl_no_encoding_wchar,
@@ -3514,11 +3514,11 @@ unsafe extern "C" fn mbfl_filt_conv_8859_13_wchar(
         &raw const iso8859_13_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut iso8859_14_aliases: [*const ::core::ffi::c_char; 3] = [
+static iso8859_14_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-14\0" as *const u8 as *const ::core::ffi::c_char,
     b"latin8\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_14_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1e02 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3649,7 +3649,7 @@ unsafe extern "C" fn mb_8859_14_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_14: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_14: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_14,
@@ -3679,7 +3679,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_14(
         &raw const iso8859_14_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_14_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_14_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_14,
         to: mbfl_no_encoding_wchar,
@@ -3783,7 +3783,7 @@ unsafe extern "C" fn mb_wchar_to_8859_14(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_14: mbfl_encoding = {
+pub static mbfl_encoding_8859_14: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_14,
         name: b"ISO-8859-14\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3804,11 +3804,11 @@ pub static mut mbfl_encoding_8859_14: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut iso8859_15_aliases: [*const ::core::ffi::c_char; 2] = [
+});
+static iso8859_15_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"ISO8859-15\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_15_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -3908,7 +3908,7 @@ static iso8859_15_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_8859_15: mbfl_encoding = {
+pub static mbfl_encoding_8859_15: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_15,
         name: b"ISO-8859-15\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3929,7 +3929,7 @@ pub static mut mbfl_encoding_8859_15: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_8859_15_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
@@ -3962,7 +3962,7 @@ unsafe extern "C" fn mb_8859_15_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_15: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_15: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_15,
@@ -3992,7 +3992,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_15(
         &raw const iso8859_15_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_15_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_15_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_15,
         to: mbfl_no_encoding_wchar,
@@ -4095,10 +4095,10 @@ unsafe extern "C" fn mb_wchar_to_8859_15(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut iso8859_16_aliases: [*const ::core::ffi::c_char; 2] = [
+static iso8859_16_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"ISO8859-16\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static iso8859_16_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x104 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4271,7 +4271,7 @@ unsafe extern "C" fn mb_wchar_to_8859_16(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_8859_16: mbfl_encoding = {
+pub static mbfl_encoding_8859_16: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8859_16,
         name: b"ISO-8859-16\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4292,7 +4292,7 @@ pub static mut mbfl_encoding_8859_16: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_8859_16_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
@@ -4325,7 +4325,7 @@ unsafe extern "C" fn mb_8859_16_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_8859_16: mbfl_convert_vtbl = {
+static vtbl_wchar_8859_16: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_8859_16,
@@ -4355,7 +4355,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_8859_16(
         &raw const iso8859_16_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_8859_16_wchar: mbfl_convert_vtbl = {
+static vtbl_8859_16_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8859_16,
         to: mbfl_no_encoding_wchar,
@@ -4385,12 +4385,12 @@ unsafe extern "C" fn mbfl_filt_conv_8859_16_wchar(
         &raw const iso8859_16_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut cp1251_aliases: [*const ::core::ffi::c_char; 4] = [
+static cp1251_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"CP1251\0" as *const u8 as *const ::core::ffi::c_char,
     b"CP-1251\0" as *const u8 as *const ::core::ffi::c_char,
     b"WINDOWS-1251\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static cp1251_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x402 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x403 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4595,7 +4595,7 @@ unsafe extern "C" fn mb_wchar_to_cp1251(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_cp1251: mbfl_encoding = {
+pub static mbfl_encoding_cp1251: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp1251,
         name: b"Windows-1251\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4616,8 +4616,8 @@ pub static mut mbfl_encoding_cp1251: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_wchar_cp1251: mbfl_convert_vtbl = {
+});
+static vtbl_wchar_cp1251: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp1251,
@@ -4689,7 +4689,7 @@ unsafe extern "C" fn mbfl_filt_conv_cp1251_wchar(
         &raw const cp1251_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_cp1251_wchar: mbfl_convert_vtbl = {
+static vtbl_cp1251_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp1251,
         to: mbfl_no_encoding_wchar,
@@ -4708,10 +4708,10 @@ static mut vtbl_cp1251_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut cp1252_aliases: [*const ::core::ffi::c_char; 2] = [
+static cp1252_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"cp1252\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static cp1252_ucs_table: [::core::ffi::c_ushort; 32] = [
     0x20ac as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x81 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -4746,7 +4746,7 @@ static cp1252_ucs_table: [::core::ffi::c_ushort; 32] = [
     0x17e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x178 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut vtbl_cp1252_wchar: mbfl_convert_vtbl = {
+static vtbl_cp1252_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp1252,
         to: mbfl_no_encoding_wchar,
@@ -4765,7 +4765,7 @@ static mut vtbl_cp1252_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp1252: mbfl_convert_vtbl = {
+static vtbl_wchar_cp1252: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp1252,
@@ -4785,7 +4785,7 @@ static mut vtbl_wchar_cp1252: mbfl_convert_vtbl = {
     }
 };
 #[no_mangle]
-pub static mut mbfl_encoding_cp1252: mbfl_encoding = {
+pub static mbfl_encoding_cp1252: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp1252,
         name: b"Windows-1252\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4806,7 +4806,7 @@ pub static mut mbfl_encoding_cp1252: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mbfl_filt_conv_wchar_cp1252(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -5020,12 +5020,12 @@ unsafe extern "C" fn mb_wchar_to_cp1252(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-static mut cp1254_aliases: [*const ::core::ffi::c_char; 4] = [
+static cp1254_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"CP1254\0" as *const u8 as *const ::core::ffi::c_char,
     b"CP-1254\0" as *const u8 as *const ::core::ffi::c_char,
     b"WINDOWS-1254\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static cp1254_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x20ac as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5157,7 +5157,7 @@ static cp1254_ucs_table: [::core::ffi::c_ushort; 128] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_cp1254: mbfl_encoding = {
+pub static mbfl_encoding_cp1254: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp1254,
         name: b"Windows-1254\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5178,7 +5178,7 @@ pub static mut mbfl_encoding_cp1254: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_wchar_to_cp1254(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -5294,7 +5294,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_cp1254(
         &raw const cp1254_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_cp1254_wchar: mbfl_convert_vtbl = {
+static vtbl_cp1254_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp1254,
         to: mbfl_no_encoding_wchar,
@@ -5313,7 +5313,7 @@ static mut vtbl_cp1254_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_cp1254: mbfl_convert_vtbl = {
+static vtbl_wchar_cp1254: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp1254,
@@ -5343,12 +5343,12 @@ unsafe extern "C" fn mbfl_filt_conv_cp1254_wchar(
         &raw const cp1254_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut cp866_aliases: [*const ::core::ffi::c_char; 4] = [
+static cp866_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"CP-866\0" as *const u8 as *const ::core::ffi::c_char,
     b"IBM866\0" as *const u8 as *const ::core::ffi::c_char,
     b"IBM-866\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static cp866_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x410 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x411 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5510,7 +5510,7 @@ unsafe extern "C" fn mb_cp866_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_cp866: mbfl_convert_vtbl = {
+static vtbl_wchar_cp866: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp866,
@@ -5540,7 +5540,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_cp866(
         &raw const cp866_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_cp866_wchar: mbfl_convert_vtbl = {
+static vtbl_cp866_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp866,
         to: mbfl_no_encoding_wchar,
@@ -5644,7 +5644,7 @@ unsafe extern "C" fn mb_wchar_to_cp866(
     (*buf).limit = limit;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_cp866: mbfl_encoding = {
+pub static mbfl_encoding_cp866: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp866,
         name: b"CP866\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5665,13 +5665,13 @@ pub static mut mbfl_encoding_cp866: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut cp850_aliases: [*const ::core::ffi::c_char; 4] = [
+});
+static cp850_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"CP-850\0" as *const u8 as *const ::core::ffi::c_char,
     b"IBM850\0" as *const u8 as *const ::core::ffi::c_char,
     b"IBM-850\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static cp850_ucs_table: [::core::ffi::c_ushort; 128] = [
     0xc7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfc as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -5803,7 +5803,7 @@ static cp850_ucs_table: [::core::ffi::c_ushort; 128] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_cp850: mbfl_encoding = {
+pub static mbfl_encoding_cp850: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_cp850,
         name: b"CP850\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5824,7 +5824,7 @@ pub static mut mbfl_encoding_cp850: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_wchar_to_cp850(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -5929,7 +5929,7 @@ unsafe extern "C" fn mb_cp850_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_cp850_wchar: mbfl_convert_vtbl = {
+static vtbl_cp850_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_cp850,
         to: mbfl_no_encoding_wchar,
@@ -5970,7 +5970,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_cp850(
         &raw const cp850_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_wchar_cp850: mbfl_convert_vtbl = {
+static vtbl_wchar_cp850: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp850,
@@ -5989,10 +5989,10 @@ static mut vtbl_wchar_cp850: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut koi8r_aliases: [*const ::core::ffi::c_char; 2] = [
+static koi8r_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"KOI8R\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static koi8r_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x2500 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2502 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -6155,7 +6155,7 @@ unsafe extern "C" fn mb_koi8r_to_wchar(
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_koi8r: mbfl_encoding = {
+pub static mbfl_encoding_koi8r: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_koi8r,
         name: b"KOI8-R\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6176,7 +6176,7 @@ pub static mut mbfl_encoding_koi8r: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_wchar_to_koi8r(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -6261,7 +6261,7 @@ unsafe extern "C" fn mbfl_filt_conv_koi8r_wchar(
         &raw const koi8r_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_koi8r_wchar: mbfl_convert_vtbl = {
+static vtbl_koi8r_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_koi8r,
         to: mbfl_no_encoding_wchar,
@@ -6280,7 +6280,7 @@ static mut vtbl_koi8r_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_koi8r: mbfl_convert_vtbl = {
+static vtbl_wchar_koi8r: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_koi8r,
@@ -6310,10 +6310,10 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_koi8r(
         &raw const koi8r_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut koi8u_aliases: [*const ::core::ffi::c_char; 2] = [
+static koi8u_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"KOI8U\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static koi8u_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x2500 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2502 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -6445,7 +6445,7 @@ static koi8u_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x42a as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_koi8u: mbfl_encoding = {
+pub static mbfl_encoding_koi8u: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_koi8u,
         name: b"KOI8-U\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6466,7 +6466,7 @@ pub static mut mbfl_encoding_koi8u: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 unsafe extern "C" fn mb_wchar_to_koi8u(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -6571,7 +6571,7 @@ unsafe extern "C" fn mb_koi8u_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-static mut vtbl_wchar_koi8u: mbfl_convert_vtbl = {
+static vtbl_wchar_koi8u: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_koi8u,
@@ -6601,7 +6601,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_koi8u(
         &raw const koi8u_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut vtbl_koi8u_wchar: mbfl_convert_vtbl = {
+static vtbl_koi8u_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_koi8u,
         to: mbfl_no_encoding_wchar,
@@ -6631,12 +6631,12 @@ unsafe extern "C" fn mbfl_filt_conv_koi8u_wchar(
         &raw const koi8u_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-static mut armscii8_aliases: [*const ::core::ffi::c_char; 4] = [
+static armscii8_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"ArmSCII8\0" as *const u8 as *const ::core::ffi::c_char,
     b"ARMSCII-8\0" as *const u8 as *const ::core::ffi::c_char,
     b"ARMSCII8\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 static armscii8_ucs_table: [::core::ffi::c_ushort; 96] = [
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -6746,7 +6746,7 @@ static ucs_armscii8_table: [::core::ffi::c_uchar; 8] = [
     0x2f as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
 #[no_mangle]
-pub static mut mbfl_encoding_armscii8: mbfl_encoding = {
+pub static mbfl_encoding_armscii8: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_armscii8,
         name: b"ArmSCII-8\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6767,8 +6767,8 @@ pub static mut mbfl_encoding_armscii8: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
-static mut vtbl_armscii8_wchar: mbfl_convert_vtbl = {
+});
+static vtbl_armscii8_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_armscii8,
         to: mbfl_no_encoding_wchar,
@@ -6787,7 +6787,7 @@ static mut vtbl_armscii8_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-static mut vtbl_wchar_armscii8: mbfl_convert_vtbl = {
+static vtbl_wchar_armscii8: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_armscii8,

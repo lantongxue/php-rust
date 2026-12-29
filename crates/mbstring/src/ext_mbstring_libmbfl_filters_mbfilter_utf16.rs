@@ -374,12 +374,12 @@ pub unsafe extern "C" fn init_convert_utf16() {
         );
     };
 }
-static mut mbfl_encoding_utf16_aliases: [*const ::core::ffi::c_char; 2] = [
+static mbfl_encoding_utf16_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"utf16\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_utf16: mbfl_encoding = {
+pub static mbfl_encoding_utf16: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf16,
         name: b"UTF-16\0" as *const u8 as *const ::core::ffi::c_char,
@@ -403,9 +403,9 @@ pub static mut mbfl_encoding_utf16: mbfl_encoding = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_utf16be: mbfl_encoding = {
+pub static mbfl_encoding_utf16be: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf16be,
         name: b"UTF-16BE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -430,9 +430,9 @@ pub static mut mbfl_encoding_utf16be: mbfl_encoding = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_utf16le: mbfl_encoding = {
+pub static mbfl_encoding_utf16le: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf16le,
         name: b"UTF-16LE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -457,7 +457,7 @@ pub static mut mbfl_encoding_utf16le: mbfl_encoding = {
                ,
         ),
     }
-};
+});
 pub static vtbl_utf16_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf16,

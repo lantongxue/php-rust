@@ -1863,50 +1863,50 @@ pub static mut mbstring_globals: zend_mbstring_globals = _zend_mbstring_globals 
     http_input_set: false,
     regex_retry_limit: 0,
 };
-static mut php_mb_default_identify_list_ja: [mbfl_no_encoding; 5] = [
+static php_mb_default_identify_list_ja: [mbfl_no_encoding; 5] = [
     mbfl_no_encoding_ascii,
     mbfl_no_encoding_jis,
     mbfl_no_encoding_utf8,
     mbfl_no_encoding_euc_jp,
     mbfl_no_encoding_sjis,
 ];
-static mut php_mb_default_identify_list_cn: [mbfl_no_encoding; 4] = [
+static php_mb_default_identify_list_cn: [mbfl_no_encoding; 4] = [
     mbfl_no_encoding_ascii,
     mbfl_no_encoding_utf8,
     mbfl_no_encoding_euc_cn,
     mbfl_no_encoding_cp936,
 ];
-static mut php_mb_default_identify_list_tw_hk: [mbfl_no_encoding; 4] = [
+static php_mb_default_identify_list_tw_hk: [mbfl_no_encoding; 4] = [
     mbfl_no_encoding_ascii,
     mbfl_no_encoding_utf8,
     mbfl_no_encoding_euc_tw,
     mbfl_no_encoding_big5,
 ];
-static mut php_mb_default_identify_list_kr: [mbfl_no_encoding; 4] = [
+static php_mb_default_identify_list_kr: [mbfl_no_encoding; 4] = [
     mbfl_no_encoding_ascii,
     mbfl_no_encoding_utf8,
     mbfl_no_encoding_euc_kr,
     mbfl_no_encoding_uhc,
 ];
-static mut php_mb_default_identify_list_ru: [mbfl_no_encoding; 5] = [
+static php_mb_default_identify_list_ru: [mbfl_no_encoding; 5] = [
     mbfl_no_encoding_ascii,
     mbfl_no_encoding_utf8,
     mbfl_no_encoding_koi8r,
     mbfl_no_encoding_cp1251,
     mbfl_no_encoding_cp866,
 ];
-static mut php_mb_default_identify_list_hy: [mbfl_no_encoding; 3] = [
+static php_mb_default_identify_list_hy: [mbfl_no_encoding; 3] = [
     mbfl_no_encoding_ascii,
     mbfl_no_encoding_utf8,
     mbfl_no_encoding_armscii8,
 ];
-static mut php_mb_default_identify_list_tr: [mbfl_no_encoding; 4] = [
+static php_mb_default_identify_list_tr: [mbfl_no_encoding; 4] = [
     mbfl_no_encoding_ascii,
     mbfl_no_encoding_utf8,
     mbfl_no_encoding_cp1254,
     mbfl_no_encoding_8859_9,
 ];
-static mut php_mb_default_identify_list_ua: [mbfl_no_encoding; 3] = [
+static php_mb_default_identify_list_ua: [mbfl_no_encoding; 3] = [
     mbfl_no_encoding_ascii,
     mbfl_no_encoding_utf8,
     mbfl_no_encoding_koi8u,
@@ -1918,7 +1918,7 @@ static mut php_mb_default_identify_list: [php_mb_nls_ident_list; 9] = [_php_mb_n
     list: ::core::ptr::null::<mbfl_no_encoding>(),
     list_size: 0,
 }; 9];
-static mut mbstring_deps: [zend_module_dep; 2] = [
+static mbstring_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"pcre\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1931,7 +1931,7 @@ static mut mbstring_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut mbstring_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {

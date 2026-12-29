@@ -6,7 +6,7 @@ pub struct _mbfl_html_entity_entry {
 }
 pub type mbfl_html_entity_entry = _mbfl_html_entity_entry;
 #[no_mangle]
-pub static mut mbfl_html_entity_list: [mbfl_html_entity_entry; 253] = [
+pub static mbfl_html_entity_list: php_zend_helpers::SyncStatic<[mbfl_html_entity_entry; 253]> = php_zend_helpers::SyncStatic([
     _mbfl_html_entity_entry {
         name: b"quot\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         code: 34 as ::core::ffi::c_int,
@@ -1019,5 +1019,5 @@ pub static mut mbfl_html_entity_list: [mbfl_html_entity_entry; 253] = [
         name: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
         code: -(1 as ::core::ffi::c_int),
     },
-];
+]);
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

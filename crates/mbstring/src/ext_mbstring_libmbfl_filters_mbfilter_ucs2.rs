@@ -154,22 +154,22 @@ use php_zend_helpers::mb_convert_buf_ensure;
 
 use php_zend_helpers::mb_convert_buf_add2;
 
-static mut mbfl_encoding_ucs2_aliases: [*const ::core::ffi::c_char; 4] = [
+static mbfl_encoding_ucs2_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"ISO-10646-UCS-2\0" as *const u8 as *const ::core::ffi::c_char,
     b"UCS2\0" as *const u8 as *const ::core::ffi::c_char,
     b"UNICODE\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut mbfl_encoding_ucs2be_aliases: [*const ::core::ffi::c_char; 2] = [
+]);
+static mbfl_encoding_ucs2be_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"byte2be\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
-static mut mbfl_encoding_ucs2le_aliases: [*const ::core::ffi::c_char; 2] = [
+]);
+static mbfl_encoding_ucs2le_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"byte2le\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_ucs2: mbfl_encoding = {
+pub static mbfl_encoding_ucs2: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_ucs2,
         name: b"UCS-2\0" as *const u8 as *const ::core::ffi::c_char,
@@ -190,9 +190,9 @@ pub static mut mbfl_encoding_ucs2: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_ucs2be: mbfl_encoding = {
+pub static mbfl_encoding_ucs2be: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_ucs2be,
         name: b"UCS-2BE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -213,9 +213,9 @@ pub static mut mbfl_encoding_ucs2be: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_ucs2le: mbfl_encoding = {
+pub static mbfl_encoding_ucs2le: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_ucs2le,
         name: b"UCS-2LE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -236,7 +236,7 @@ pub static mut mbfl_encoding_ucs2le: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 pub static vtbl_ucs2_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_ucs2,

@@ -222,12 +222,12 @@ static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x2f as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-static mut mbfl_encoding_utf7_aliases: [*const ::core::ffi::c_char; 2] = [
+static mbfl_encoding_utf7_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"utf7\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_utf7: mbfl_encoding = {
+pub static mbfl_encoding_utf7: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf7,
         name: b"UTF-7\0" as *const u8 as *const ::core::ffi::c_char,
@@ -250,7 +250,7 @@ pub static mut mbfl_encoding_utf7: mbfl_encoding = {
         ),
         cut: None,
     }
-};
+});
 pub static vtbl_utf7_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf7,

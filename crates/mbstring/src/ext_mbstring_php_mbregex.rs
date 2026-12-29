@@ -1052,7 +1052,7 @@ pub unsafe extern "C" fn zm_info_mb_regex(mut zend_module: *mut zend_module_entr
     );
     php_info_print_table_end();
 }
-static mut enc_name_map: [php_mb_regex_enc_name_map_t; 29] = {
+static enc_name_map: php_zend_helpers::SyncStatic<[php_mb_regex_enc_name_map_t; 29]> = php_zend_helpers::SyncStatic({
     [
         _php_mb_regex_enc_name_map_t {
             names: b"EUC-JP\0EUCJP\0X-EUC-JP\0UJIS\0EUCJP\0EUCJP-WIN\0\0" as *const u8
@@ -1176,7 +1176,7 @@ static mut enc_name_map: [php_mb_regex_enc_name_map_t; 29] = {
             code: ONIG_ENCODING_UNDEF,
         },
     ]
-};
+});
 unsafe fn _php_mb_regex_name2mbctype(
     mut pname: *const ::core::ffi::c_char,
 ) -> OnigEncoding {

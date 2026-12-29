@@ -180,7 +180,7 @@ unsafe extern "C" fn mb_convert_buf_add4(
     return out;
 }
 #[no_mangle]
-pub static mut mbfl_encoding_base64: mbfl_encoding = {
+pub static mbfl_encoding_base64: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_base64,
         name: b"BASE64\0" as *const u8 as *const ::core::ffi::c_char,
@@ -202,7 +202,7 @@ pub static mut mbfl_encoding_base64: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 #[no_mangle]
 pub static vtbl_8bit_b64: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {

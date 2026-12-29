@@ -154,12 +154,12 @@ use php_zend_helpers::mb_convert_buf_ensure;
 
 use php_zend_helpers::mb_convert_buf_add;
 
-static mut mbfl_encoding_8bit_aliases: [*const ::core::ffi::c_char; 2] = [
+static mbfl_encoding_8bit_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"binary\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_8bit: mbfl_encoding = {
+pub static mbfl_encoding_8bit: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_8bit,
         name: b"8bit\0" as *const u8 as *const ::core::ffi::c_char,
@@ -180,7 +180,7 @@ pub static mut mbfl_encoding_8bit: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 pub static vtbl_8bit_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8bit,

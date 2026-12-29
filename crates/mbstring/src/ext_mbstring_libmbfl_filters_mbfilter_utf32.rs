@@ -153,12 +153,12 @@ pub type mbfl_convert_filter = _mbfl_convert_filter;
 use php_zend_helpers::mb_convert_buf_ensure;
 
 use crate::ext_mbstring_libmbfl_filters_mbfilter_ucs4::mb_convert_buf_add4 as mb_convert_buf_add4;
-static mut mbfl_encoding_utf32_aliases: [*const ::core::ffi::c_char; 2] = [
+static mbfl_encoding_utf32_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"utf32\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 #[no_mangle]
-pub static mut mbfl_encoding_utf32: mbfl_encoding = {
+pub static mbfl_encoding_utf32: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf32,
         name: b"UTF-32\0" as *const u8 as *const ::core::ffi::c_char,
@@ -179,9 +179,9 @@ pub static mut mbfl_encoding_utf32: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_utf32be: mbfl_encoding = {
+pub static mbfl_encoding_utf32be: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf32be,
         name: b"UTF-32BE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -203,9 +203,9 @@ pub static mut mbfl_encoding_utf32be: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 #[no_mangle]
-pub static mut mbfl_encoding_utf32le: mbfl_encoding = {
+pub static mbfl_encoding_utf32le: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {
         no_encoding: mbfl_no_encoding_utf32le,
         name: b"UTF-32LE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -227,7 +227,7 @@ pub static mut mbfl_encoding_utf32le: mbfl_encoding = {
         check: None,
         cut: None,
     }
-};
+});
 pub static vtbl_utf32_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_utf32,
