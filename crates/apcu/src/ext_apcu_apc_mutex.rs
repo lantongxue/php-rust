@@ -90,7 +90,7 @@ static mut apc_mutex_ready: zend_bool = false;
 static mut apc_mutex_attr: pthread_mutexattr_t = pthread_mutexattr_t {
     __size: [0; 4],
 };
-pub unsafe extern "C" fn apc_mutex_init() -> zend_bool {
+pub unsafe fn apc_mutex_init() -> zend_bool {
     if apc_mutex_ready {
         return true;
     }
@@ -107,7 +107,7 @@ pub unsafe extern "C" fn apc_mutex_init() -> zend_bool {
     }
     return true;
 }
-pub unsafe extern "C" fn apc_mutex_cleanup() {
+pub unsafe fn apc_mutex_cleanup() {
     if !apc_mutex_ready {
         return;
     }
@@ -147,7 +147,7 @@ pub unsafe extern "C" fn apc_mutex_unlock(mut lock: *mut apc_mutex_t) -> zend_bo
     }
     return true;
 }
-pub unsafe extern "C" fn apc_mutex_destroy(mut lock: *mut apc_mutex_t) {
+pub unsafe fn apc_mutex_destroy(mut lock: *mut apc_mutex_t) {
     pthread_mutex_destroy(lock as *mut pthread_mutex_t);
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

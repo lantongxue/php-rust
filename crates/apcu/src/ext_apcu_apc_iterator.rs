@@ -664,7 +664,7 @@ pub static mut apc_iterator_object_handlers: zend_object_handlers = _zend_object
     compare: None,
     get_properties_for: None,
 };
-pub unsafe extern "C" fn apc_iterator_get_ce() -> *mut zend_class_entry {
+pub unsafe fn apc_iterator_get_ce() -> *mut zend_class_entry {
     return apc_iterator_ce;
 }
 unsafe fn apc_iterator_item_ctor(
@@ -1255,7 +1255,7 @@ unsafe fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
         );
     }
 }
-pub unsafe extern "C" fn apc_iterator_obj_init(
+pub unsafe fn apc_iterator_obj_init(
     mut iterator: *mut apc_iterator_t,
     mut search: *mut zval,
     mut format: zend_long,
@@ -1908,7 +1908,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalCount(
     (*__z).value.lval = (*iterator).count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn apc_iterator_init(
+pub unsafe fn apc_iterator_init(
     mut module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -2200,12 +2200,12 @@ pub unsafe extern "C" fn apc_iterator_init(
         as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub extern "C" fn apc_iterator_shutdown(
+pub fn apc_iterator_shutdown(
     mut module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn apc_iterator_delete(mut zobj: *mut zval) -> ::core::ffi::c_int {
+pub unsafe fn apc_iterator_delete(mut zobj: *mut zval) -> ::core::ffi::c_int {
     let mut iterator: *mut apc_iterator_t = ::core::ptr::null_mut::<apc_iterator_t>();
     let mut ce: *mut zend_class_entry = (*(*zobj).value.obj).ce as *mut zend_class_entry;
     let mut item: *mut apc_iterator_item_t = ::core::ptr::null_mut::<

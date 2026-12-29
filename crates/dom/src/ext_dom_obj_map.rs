@@ -932,7 +932,7 @@ unsafe extern "C" fn dom_map_get_null_item(
 ) {
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-pub unsafe extern "C" fn php_dom_get_nodelist_length(
+pub unsafe fn php_dom_get_nodelist_length(
     mut obj: *mut dom_object,
 ) -> zend_long {
     let mut objmap: *mut dom_nnodemap_object = (*obj).ptr as *mut dom_nnodemap_object;

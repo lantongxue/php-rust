@@ -405,7 +405,7 @@ pub unsafe extern "C" fn magic_load(
     }
     return file_apprentice(ms, magicfile, FILE_LOAD);
 }
-pub unsafe extern "C" fn magic_compile(
+pub unsafe fn magic_compile(
     mut ms: *mut magic_set,
     mut magicfile: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -414,7 +414,7 @@ pub unsafe extern "C" fn magic_compile(
     }
     return file_apprentice(ms, magicfile, FILE_COMPILE);
 }
-pub unsafe extern "C" fn magic_check(
+pub unsafe fn magic_check(
     mut ms: *mut magic_set,
     mut magicfile: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -423,7 +423,7 @@ pub unsafe extern "C" fn magic_check(
     }
     return file_apprentice(ms, magicfile, FILE_CHECK);
 }
-pub unsafe extern "C" fn magic_list(
+pub unsafe fn magic_list(
     mut ms: *mut magic_set,
     mut magicfile: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -432,7 +432,7 @@ pub unsafe extern "C" fn magic_list(
     }
     return file_apprentice(ms, magicfile, FILE_LIST);
 }
-pub unsafe extern "C" fn magic_descriptor(
+pub unsafe fn magic_descriptor(
     mut ms: *mut magic_set,
     mut fd: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
@@ -445,7 +445,7 @@ pub unsafe extern "C" fn magic_descriptor(
         ::core::ptr::null_mut::<php_stream>(),
     );
 }
-pub unsafe extern "C" fn magic_file(
+pub unsafe fn magic_file(
     mut ms: *mut magic_set,
     mut inname: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
@@ -996,10 +996,10 @@ pub unsafe extern "C" fn magic_setflags(
     (*ms).flags = flags;
     return 0 as ::core::ffi::c_int;
 }
-pub extern "C" fn magic_version() -> ::core::ffi::c_int {
+pub fn magic_version() -> ::core::ffi::c_int {
     return MAGIC_VERSION;
 }
-pub unsafe extern "C" fn magic_setparam(
+pub unsafe fn magic_setparam(
     mut ms: *mut magic_set,
     mut param: ::core::ffi::c_int,
     mut val: *const ::core::ffi::c_void,
@@ -1055,7 +1055,7 @@ pub unsafe extern "C" fn magic_setparam(
         }
     };
 }
-pub unsafe extern "C" fn magic_getparam(
+pub unsafe fn magic_getparam(
     mut ms: *mut magic_set,
     mut param: ::core::ffi::c_int,
     mut val: *mut ::core::ffi::c_void,

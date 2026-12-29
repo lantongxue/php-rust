@@ -957,7 +957,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe extern "C" fn dom_node_concatenated_name_helper(
+pub unsafe fn dom_node_concatenated_name_helper(
     mut name_len: size_t,
     mut name: *const ::core::ffi::c_char,
     mut prefix_len: size_t,
@@ -985,7 +985,7 @@ pub unsafe extern "C" fn dom_node_concatenated_name_helper(
     );
     return str;
 }
-pub unsafe extern "C" fn dom_node_get_node_name_attribute_or_element(
+pub unsafe fn dom_node_get_node_name_attribute_or_element(
     mut nodep: *const xmlNode,
     mut uppercase: bool,
 ) -> *mut zend_string {
@@ -1010,7 +1010,7 @@ pub unsafe extern "C" fn dom_node_get_node_name_attribute_or_element(
     }
     return ret;
 }
-pub unsafe extern "C" fn php_dom_is_node_connected(mut node: *const xmlNode) -> bool {
+pub unsafe fn php_dom_is_node_connected(mut node: *const xmlNode) -> bool {
     loop {
         if (*node).type_0 as ::core::ffi::c_uint
             == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1992,7 +1992,7 @@ unsafe fn dom_set_document_ref_obj_single(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn dom_set_document_ref_pointers_attr(
+pub unsafe fn dom_set_document_ref_pointers_attr(
     mut attr: xmlAttrPtr,
     mut document: *mut php_libxml_ref_obj,
 ) {
@@ -2021,7 +2021,7 @@ unsafe fn dom_set_document_ref_pointers_node(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn dom_set_document_ref_pointers(
+pub unsafe fn dom_set_document_ref_pointers(
     mut node: xmlNodePtr,
     mut document: *mut php_libxml_ref_obj,
 ) {
@@ -4234,7 +4234,7 @@ pub unsafe extern "C" fn zim_Dom_Node_lookupPrefix(
 ) {
     dom_node_lookup_prefix(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn dom_locate_a_namespace(
+pub unsafe fn dom_locate_a_namespace(
     mut node: *const xmlNode,
     mut prefix: *const zend_string,
 ) -> *const ::core::ffi::c_char {
@@ -5939,7 +5939,7 @@ unsafe fn dom_get_namednodemap_ce(mut modern: bool) -> *mut zend_class_entry {
     };
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn dom_get_nodelist_ce(mut modern: bool) -> *mut zend_class_entry {
+pub(crate) unsafe fn dom_get_nodelist_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_nodelist_class_entry
     } else {

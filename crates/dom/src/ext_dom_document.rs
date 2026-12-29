@@ -3204,7 +3204,7 @@ unsafe fn libxml_fixup_name_and_content_outer(
         }
     }
 }
-pub unsafe extern "C" fn php_dom_adopt_node(
+pub unsafe fn php_dom_adopt_node(
     mut nodep: xmlNodePtr,
     mut dom_object_new_document: *mut dom_object,
     mut new_document: xmlDocPtr,
@@ -3446,7 +3446,7 @@ pub unsafe extern "C" fn zim_DOMDocument___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn dom_get_valid_file_path(
+pub unsafe fn dom_get_valid_file_path(
     mut source: *const ::core::ffi::c_char,
     mut resolved_path: *mut ::core::ffi::c_char,
     mut resolved_path_len: ::core::ffi::c_int,
@@ -3499,7 +3499,7 @@ pub unsafe extern "C" fn dom_get_valid_file_path(
     xmlFreeURI(uri as xmlURIPtr);
     return file_dest;
 }
-pub unsafe extern "C" fn dom_document_parser(
+pub unsafe fn dom_document_parser(
     mut id: *mut zval,
     mut mode: dom_load_mode,
     mut source: *const ::core::ffi::c_char,

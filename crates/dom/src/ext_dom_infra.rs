@@ -114,7 +114,7 @@ use php_zend_helpers::zend_string_truncate;
 
 pub static mut ascii_whitespace: *const ::core::ffi::c_char = b"\t\n\x0C\r \0"
     as *const u8 as *const ::core::ffi::c_char;
-pub unsafe extern "C" fn dom_strip_and_collapse_ascii_whitespace(
+pub unsafe fn dom_strip_and_collapse_ascii_whitespace(
     mut input: *mut zend_string,
 ) -> *mut zend_string {
     if input == zend_empty_string {

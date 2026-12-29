@@ -1360,7 +1360,7 @@ fn php_period_obj_from_obj(mut obj: *mut zend_object) -> *mut php_period_obj {
 pub const PHP_DATE_INIT_CTOR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_DATE_INIT_FORMAT: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn php_date_llabs(mut i: int64_t) -> uint64_t {
+fn php_date_llabs(mut i: int64_t) -> uint64_t {
     return if php_zend_type_core::value_is_nonnegative(i) {
         i as uint64_t
     } else {
@@ -1470,7 +1470,7 @@ static mut date_ce_date_malformed_period_string_exception: *mut zend_class_entry
 pub unsafe extern "C" fn php_date_get_date_ce() -> *mut zend_class_entry {
     return date_ce_date;
 }
-pub unsafe extern "C" fn php_date_get_immutable_ce() -> *mut zend_class_entry {
+pub unsafe fn php_date_get_immutable_ce() -> *mut zend_class_entry {
     return date_ce_immutable;
 }
 #[no_mangle]
@@ -1481,10 +1481,10 @@ pub unsafe extern "C" fn php_date_get_interface_ce() -> *mut zend_class_entry {
 pub unsafe extern "C" fn php_date_get_timezone_ce() -> *mut zend_class_entry {
     return date_ce_timezone;
 }
-pub unsafe extern "C" fn php_date_get_interval_ce() -> *mut zend_class_entry {
+pub unsafe fn php_date_get_interval_ce() -> *mut zend_class_entry {
     return date_ce_interval;
 }
-pub unsafe extern "C" fn php_date_get_period_ce() -> *mut zend_class_entry {
+pub unsafe fn php_date_get_period_ce() -> *mut zend_class_entry {
     return date_ce_period;
 }
 static mut date_object_handlers_date: zend_object_handlers = _zend_object_handlers {
@@ -2183,7 +2183,7 @@ static day_short_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char
     b"Fri\0" as *const u8 as *const ::core::ffi::c_char,
     b"Sat\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-extern "C" fn english_suffix(mut number: timelib_sll) -> *const ::core::ffi::c_char {
+fn english_suffix(mut number: timelib_sll) -> *const ::core::ffi::c_char {
     if number >= 10 as timelib_sll && number <= 19 as timelib_sll {
         return b"th\0" as *const u8 as *const ::core::ffi::c_char;
     } else {
@@ -3462,14 +3462,14 @@ pub unsafe extern "C" fn zif_idate(
     (*__z_1).value.lval = ret as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn php_date_set_tzdb(mut tzdb: *mut timelib_tzdb) {
+pub unsafe fn php_date_set_tzdb(mut tzdb: *mut timelib_tzdb) {
     let mut builtin: *const timelib_tzdb = timelib_builtin_db();
     if php_version_compare((*tzdb).version, (*builtin).version) > 0 as ::core::ffi::c_int {
         php_date_global_timezone_db = tzdb;
         php_date_global_timezone_db_enabled = 1 as ::core::ffi::c_int;
     }
 }
-pub unsafe extern "C" fn php_parse_date(
+pub unsafe fn php_parse_date(
     mut string: *const ::core::ffi::c_char,
     mut now: *mut zend_long,
 ) -> zend_long {
@@ -3679,7 +3679,7 @@ pub unsafe extern "C" fn zif_strtotime(
     (*__z_1).value.lval = ts;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn php_mktime(
+pub unsafe fn php_mktime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut gmt: bool,
@@ -4191,7 +4191,7 @@ pub unsafe extern "C" fn zif_checkdate(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn php_strftime(
+pub unsafe fn php_strftime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut gmt: bool,
@@ -6040,7 +6040,7 @@ unsafe fn add_common_properties(mut myht: *mut HashTable, mut zobj: *mut zend_ob
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn php_date_instantiate(
+pub unsafe fn php_date_instantiate(
     mut pce: *mut zend_class_entry,
     mut object: *mut zval,
 ) -> *mut zval {
@@ -6080,7 +6080,7 @@ unsafe fn php_date_get_current_time_with_fraction(
     *sec = tp.tv_sec as time_t;
     *usec = tp.tv_usec as suseconds_t;
 }
-pub unsafe extern "C" fn php_date_initialize(
+pub unsafe fn php_date_initialize(
     mut dateobj: *mut php_date_obj,
     mut time_str: *const ::core::ffi::c_char,
     mut time_str_len: size_t,
@@ -6255,7 +6255,7 @@ pub unsafe extern "C" fn php_date_initialize(
     timelib_time_dtor(now);
     return true;
 }
-pub unsafe extern "C" fn php_date_initialize_from_ts_long(
+pub unsafe fn php_date_initialize_from_ts_long(
     mut dateobj: *mut php_date_obj,
     mut sec: zend_long,
     mut usec: ::core::ffi::c_int,
@@ -6266,7 +6266,7 @@ pub unsafe extern "C" fn php_date_initialize_from_ts_long(
     timelib_update_ts((*dateobj).time, ::core::ptr::null_mut::<timelib_tzinfo>());
     php_date_set_time_fraction(&mut *((*dateobj).time), usec);
 }
-pub unsafe extern "C" fn php_date_initialize_from_ts_double(
+pub unsafe fn php_date_initialize_from_ts_double(
     mut dateobj: *mut php_date_obj,
     mut ts: ::core::ffi::c_double,
 ) -> bool {

@@ -69,7 +69,7 @@ static mut apc_lock_ready: zend_bool = false;
 static mut apc_lock_attr: pthread_rwlockattr_t = pthread_rwlockattr_t {
     __size: [0; 8],
 };
-pub unsafe extern "C" fn apc_lock_init() -> zend_bool {
+pub unsafe fn apc_lock_init() -> zend_bool {
     if apc_lock_ready {
         return true;
     }
@@ -86,14 +86,14 @@ pub unsafe extern "C" fn apc_lock_init() -> zend_bool {
     }
     return true;
 }
-pub unsafe extern "C" fn apc_lock_cleanup() {
+pub unsafe fn apc_lock_cleanup() {
     if !apc_lock_ready {
         return;
     }
     apc_lock_ready = false;
     pthread_rwlockattr_destroy(&raw mut apc_lock_attr);
 }
-pub unsafe extern "C" fn apc_lock_create(mut lock: *mut apc_lock_t) -> zend_bool {
+pub unsafe fn apc_lock_create(mut lock: *mut apc_lock_t) -> zend_bool {
     return pthread_rwlock_init(lock as *mut pthread_rwlock_t, &raw mut apc_lock_attr)
         == SUCCESS as ::core::ffi::c_int;
 }
@@ -107,18 +107,18 @@ unsafe fn apc_lock_wlock_impl(mut lock: *mut apc_lock_t) -> zend_bool {
     return pthread_rwlock_wrlock(lock as *mut pthread_rwlock_t)
         == 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn apc_lock_wunlock(mut lock: *mut apc_lock_t) -> zend_bool {
+pub unsafe fn apc_lock_wunlock(mut lock: *mut apc_lock_t) -> zend_bool {
     pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
     return true;
 }
-pub unsafe extern "C" fn apc_lock_runlock(mut lock: *mut apc_lock_t) -> zend_bool {
+pub unsafe fn apc_lock_runlock(mut lock: *mut apc_lock_t) -> zend_bool {
     pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
     return true;
 }
-pub unsafe extern "C" fn apc_lock_destroy(mut lock: *mut apc_lock_t) {
+pub unsafe fn apc_lock_destroy(mut lock: *mut apc_lock_t) {
     pthread_rwlock_destroy(lock as *mut pthread_rwlock_t);
 }
-pub unsafe extern "C" fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
+pub unsafe fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
     zend_signal_globals.depth += 1;
     if apc_lock_wlock_impl(lock) {
         return true;
@@ -135,7 +135,7 @@ pub unsafe extern "C" fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool 
     );
     return false;
 }
-pub unsafe extern "C" fn apc_lock_rlock(mut lock: *mut apc_lock_t) -> zend_bool {
+pub unsafe fn apc_lock_rlock(mut lock: *mut apc_lock_t) -> zend_bool {
     zend_signal_globals.depth += 1;
     if apc_lock_rlock_impl(lock) {
         return true;

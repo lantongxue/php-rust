@@ -127,14 +127,14 @@ pub const TIMELIB_ERROR_EMPTY_POSIX_STRING: ::core::ffi::c_int = 0x9 as ::core::
 pub const TIMELIB_TZINFO_PHP: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const TIMELIB_TZINFO_ZONEINFO: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn timelib_conv_int_unsigned(mut value: uint32_t) -> uint32_t {
+fn timelib_conv_int_unsigned(mut value: uint32_t) -> uint32_t {
     return ((value & 0xff as uint32_t) << 24 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff00 as uint32_t) << 8 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff0000 as uint32_t) >> 8 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff000000 as uint32_t) >> 24 as ::core::ffi::c_int);
 }
 #[inline]
-extern "C" fn timelib_conv_int64_unsigned(mut value: uint64_t) -> uint64_t {
+fn timelib_conv_int64_unsigned(mut value: uint64_t) -> uint64_t {
     return ((value & 0xff as uint64_t) << 56 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff00 as uint64_t) << 40 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff0000 as uint64_t) << 24 as ::core::ffi::c_int)
@@ -2570,7 +2570,7 @@ unsafe fn format_offset_type(
     );
     return tmp;
 }
-pub unsafe extern "C" fn timelib_dump_tzinfo(mut tz: *mut timelib_tzinfo) {
+pub unsafe fn timelib_dump_tzinfo(mut tz: *mut timelib_tzinfo) {
     let mut i: uint32_t = 0;
     let mut date_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut trans_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2744,14 +2744,14 @@ unsafe fn seek_to_tz_position(
 pub extern "C" fn timelib_builtin_db() -> *const timelib_tzdb {
     return &raw const timezonedb_builtin as *const _;
 }
-pub unsafe extern "C" fn timelib_timezone_identifiers_list(
+pub unsafe fn timelib_timezone_identifiers_list(
     mut tzdb: *const timelib_tzdb,
     mut count: *mut ::core::ffi::c_int,
 ) -> *const timelib_tzdb_index_entry {
     *count = (*tzdb).index_size;
     return (*tzdb).index;
 }
-pub unsafe extern "C" fn timelib_timezone_id_is_valid(
+pub unsafe fn timelib_timezone_id_is_valid(
     mut timezone: *const ::core::ffi::c_char,
     mut tzdb: *const timelib_tzdb,
 ) -> ::core::ffi::c_int {
@@ -2933,7 +2933,7 @@ pub unsafe extern "C" fn timelib_tzinfo_dtor(mut tz: *mut timelib_tzinfo) {
     }
     tz = ::core::ptr::null_mut::<timelib_tzinfo>();
 }
-pub unsafe extern "C" fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *mut timelib_tzinfo {
+pub unsafe fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *mut timelib_tzinfo {
     let mut tmp: *mut timelib_tzinfo = timelib_tzinfo_ctor((*tz).name);
     (*tmp)._bit32.ttisgmtcnt = (*tz)._bit32.ttisgmtcnt;
     (*tmp)._bit32.ttisstdcnt = (*tz)._bit32.ttisstdcnt;
@@ -3985,7 +3985,7 @@ pub unsafe extern "C" fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *m
     }
     return tmp;
 }
-pub unsafe extern "C" fn timelib_fetch_timezone_offset(
+pub unsafe fn timelib_fetch_timezone_offset(
     mut tz: *mut timelib_tzinfo,
     mut ts: timelib_sll,
     mut transition_time: *mut timelib_sll,
@@ -4063,7 +4063,7 @@ unsafe fn fetch_leaptime_offset(
     }
     return ::core::ptr::null_mut::<tlinfo>();
 }
-pub unsafe extern "C" fn timelib_timestamp_is_in_dst(
+pub unsafe fn timelib_timestamp_is_in_dst(
     mut ts: timelib_sll,
     mut tz: *mut timelib_tzinfo,
 ) -> ::core::ffi::c_int {
@@ -4112,7 +4112,7 @@ pub unsafe extern "C" fn timelib_get_time_zone_info(
     };
     return tmp;
 }
-pub unsafe extern "C" fn timelib_get_time_zone_offset_info(
+pub unsafe fn timelib_get_time_zone_offset_info(
     mut ts: timelib_sll,
     mut tz: *mut timelib_tzinfo,
     mut offset: *mut int32_t,
@@ -4157,7 +4157,7 @@ pub unsafe extern "C" fn timelib_get_current_offset(mut t: *mut timelib_time) ->
         _ => return 0 as timelib_sll,
     };
 }
-pub unsafe extern "C" fn timelib_same_timezone(
+pub unsafe fn timelib_same_timezone(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,
 ) -> ::core::ffi::c_int {

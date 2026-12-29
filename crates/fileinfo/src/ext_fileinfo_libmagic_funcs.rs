@@ -446,7 +446,7 @@ pub const COND_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const EVENT_HAD_ERR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 #[used]
 static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: funcs.c,v 1.142 2023/07/30 14:41:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn file_copystr(
+pub unsafe fn file_copystr(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,
     mut width: size_t,
@@ -502,7 +502,7 @@ unsafe fn file_checkfield(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn file_checkfmt(
+pub unsafe fn file_checkfmt(
     mut msg: *mut ::core::ffi::c_char,
     mut mlen: size_t,
     mut fmt: *const ::core::ffi::c_char,
@@ -576,7 +576,7 @@ pub unsafe extern "C" fn file_checkfmt(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn file_vprintf(
+pub unsafe fn file_vprintf(
     mut ms: *mut magic_set,
     mut fmt: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,
@@ -718,14 +718,14 @@ pub unsafe extern "C" fn file_oomem(mut ms: *mut magic_set, mut len: size_t) {
         len,
     );
 }
-pub unsafe extern "C" fn file_badseek(mut ms: *mut magic_set) {
+pub unsafe fn file_badseek(mut ms: *mut magic_set) {
     file_error(
         ms,
         *__errno_location(),
         b"error seeking\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn file_badread(mut ms: *mut magic_set) {
+pub unsafe fn file_badread(mut ms: *mut magic_set) {
     file_error(
         ms,
         *__errno_location(),
@@ -770,7 +770,7 @@ unsafe fn checkdone(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn file_default(
+pub unsafe fn file_default(
     mut ms: *mut magic_set,
     mut nb: size_t,
 ) -> ::core::ffi::c_int {
@@ -1240,7 +1240,7 @@ pub unsafe extern "C" fn file_getbuffer(
     *np = '\0' as i32 as ::core::ffi::c_char;
     return (*ms).o.pbuf;
 }
-pub unsafe extern "C" fn file_check_mem(
+pub unsafe fn file_check_mem(
     mut ms: *mut magic_set,
     mut level: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
@@ -1563,7 +1563,7 @@ pub unsafe extern "C" fn file_printable(
     *ptr = '\0' as i32 as ::core::ffi::c_char;
     return buf;
 }
-pub unsafe extern "C" fn file_parse_guid(
+pub unsafe fn file_parse_guid(
     mut s: *const ::core::ffi::c_char,
     mut guid: *mut uint64_t,
 ) -> ::core::ffi::c_int {
@@ -1598,7 +1598,7 @@ pub unsafe extern "C" fn file_parse_guid(
         -(1 as ::core::ffi::c_int)
     };
 }
-pub unsafe extern "C" fn file_print_guid(
+pub unsafe fn file_print_guid(
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut guid: *const uint64_t,
@@ -1622,12 +1622,12 @@ pub unsafe extern "C" fn file_print_guid(
         (*g).data4[7 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn file_clear_closexec(
+pub unsafe fn file_clear_closexec(
     mut fd: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return fcntl(fd, F_SETFD, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn file_strtrim(
+pub unsafe fn file_strtrim(
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut last: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

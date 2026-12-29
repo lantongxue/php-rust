@@ -59,7 +59,7 @@ pub const DAYS_PER_YEAR: ::core::ffi::c_int = 365 as ::core::ffi::c_int;
 pub const DAYS_PER_ERA: ::core::ffi::c_int = 146097 as ::core::ffi::c_int;
 pub const YEARS_PER_ERA: ::core::ffi::c_int = 400 as ::core::ffi::c_int;
 pub const HINNANT_EPOCH_SHIFT: ::core::ffi::c_int = 719468 as ::core::ffi::c_int;
-pub unsafe extern "C" fn timelib_date_from_epoch_days(
+pub unsafe fn timelib_date_from_epoch_days(
     mut epoch_days: timelib_sll,
     mut y: *mut timelib_sll,
     mut m: *mut timelib_sll,
@@ -112,7 +112,7 @@ pub unsafe extern "C" fn timelib_date_from_epoch_days(
     ) as timelib_sll;
     *y += (*m <= 2 as timelib_sll) as ::core::ffi::c_int as timelib_sll;
 }
-pub unsafe extern "C" fn timelib_unixtime2date(
+pub unsafe fn timelib_unixtime2date(
     mut ts: timelib_sll,
     mut y: *mut timelib_sll,
     mut m: *mut timelib_sll,
@@ -272,7 +272,7 @@ pub unsafe extern "C" fn timelib_set_timezone(
     (*t).have_zone = 1 as ::core::ffi::c_uint;
     (*t).zone_type = TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint;
 }
-pub unsafe extern "C" fn timelib_apply_localtime(
+pub unsafe fn timelib_apply_localtime(
     mut t: *mut timelib_time,
     mut localtime: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {

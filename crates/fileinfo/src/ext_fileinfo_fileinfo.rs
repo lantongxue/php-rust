@@ -685,7 +685,7 @@ pub static mut finfo_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
 #[inline]
-extern "C" fn php_finfo_fetch_object(
+fn php_finfo_fetch_object(
     obj: &mut zend_object,
 ) -> *mut finfo_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)

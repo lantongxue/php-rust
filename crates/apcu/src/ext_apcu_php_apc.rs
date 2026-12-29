@@ -849,7 +849,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 15] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 15];
-pub unsafe extern "C" fn apc_is_enabled() -> zend_bool {
+pub unsafe fn apc_is_enabled() -> zend_bool {
     return apcu_globals.enabled;
 }
 unsafe extern "C" fn zm_info_apcu(mut zend_module: *mut zend_module_entry) {
@@ -1633,7 +1633,7 @@ pub unsafe extern "C" fn zif_apcu_sma_info(
     );
     apc_sma_free_info(&raw mut apc_sma, info);
 }
-pub unsafe extern "C" fn php_apc_update(
+pub unsafe fn php_apc_update(
     mut key: *mut zend_string,
     mut updater: apc_cache_atomic_updater_t,
     mut data: *mut ::core::ffi::c_void,
@@ -3357,7 +3357,7 @@ pub static mut apcu_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub extern "C" fn get_module_apcu() -> *mut zend_module_entry {
+pub fn get_module_apcu() -> *mut zend_module_entry {
     return &raw mut apcu_module_entry;
 }
 use php_zend_helpers::smart_str_falloc;

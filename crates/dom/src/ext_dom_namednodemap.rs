@@ -361,7 +361,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe extern "C" fn php_dom_get_namednodemap_length(
+pub unsafe fn php_dom_get_namednodemap_length(
     mut obj: *mut dom_object,
 ) -> zend_long {
     let mut objmap: *mut dom_nnodemap_object = (*obj).ptr as *mut dom_nnodemap_object;

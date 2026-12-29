@@ -58,19 +58,19 @@ pub const JSON_NUMBER: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const JSON_OBJECT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const JSON_STRING: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const JSON_ARRAYN: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-extern "C" fn json_isspace(uc: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
+fn json_isspace(uc: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
     match uc as ::core::ffi::c_int {
         32 | 10 | 13 | 9 => return 1 as ::core::ffi::c_int,
         _ => return 0 as ::core::ffi::c_int,
     };
 }
-extern "C" fn json_isdigit(mut uc: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
+fn json_isdigit(mut uc: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
     match uc as ::core::ffi::c_int {
         48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => return 1 as ::core::ffi::c_int,
         _ => return 0 as ::core::ffi::c_int,
     };
 }
-extern "C" fn json_isxdigit(mut uc: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
+fn json_isxdigit(mut uc: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
     if json_isdigit(uc) != 0 {
         return 1 as ::core::ffi::c_int;
     }

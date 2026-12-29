@@ -399,7 +399,7 @@ unsafe fn php_dom_iterator_get_nnmap(
     );
     return (*nnmap).ptr as *mut dom_nnodemap_object;
 }
-pub unsafe extern "C" fn create_notation(
+pub unsafe fn create_notation(
     mut name: *const xmlChar,
     mut ExternalID: *const xmlChar,
     mut SystemID: *const xmlChar,
@@ -419,7 +419,7 @@ pub unsafe extern "C" fn create_notation(
     (*ret).SystemID = xmlStrdup(SystemID);
     return ret as xmlNodePtr;
 }
-pub unsafe extern "C" fn php_dom_libxml_hash_iter(
+pub unsafe fn php_dom_libxml_hash_iter(
     mut ht: *mut xmlHashTable,
     mut index: ::core::ffi::c_int,
 ) -> *mut xmlNode {

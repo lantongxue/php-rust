@@ -621,7 +621,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_html_ns(
         *php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token,
     );
 }
-pub unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns(
+pub unsafe fn php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
 ) -> xmlNsPtr {
     return php_dom_libxml_ns_mapper_ensure_cached_ns(
@@ -720,7 +720,7 @@ unsafe fn dom_create_owned_ns(
     (*ns).href = &raw mut (*uri).val as *mut ::core::ffi::c_char as *mut xmlChar;
     return ns;
 }
-pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns(
+pub unsafe fn php_dom_libxml_ns_mapper_get_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut prefix: *mut zend_string,
     mut uri: *mut zend_string,
@@ -867,7 +867,7 @@ pub unsafe extern "C" fn php_dom_get_ns_mapper(
        )(object))
         .ns_mapper;
 }
-pub unsafe extern "C" fn php_dom_ns_compat_mark_attribute(
+pub unsafe fn php_dom_ns_compat_mark_attribute(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
     mut ns: xmlNsPtr,
@@ -887,7 +887,7 @@ pub unsafe extern "C" fn php_dom_ns_compat_mark_attribute(
     }
     return xmlSetNsProp(node, xmlns_ns, name, (*ns).href);
 }
-pub unsafe extern "C" fn php_dom_ns_compat_mark_attribute_list(
+pub unsafe fn php_dom_ns_compat_mark_attribute_list(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
 ) {
@@ -919,7 +919,7 @@ pub unsafe extern "C" fn php_dom_ns_compat_mark_attribute_list(
     }
     (*node).nsDef = ::core::ptr::null_mut::<xmlNs>();
 }
-pub unsafe extern "C" fn php_dom_ns_is_fast_ex(
+pub unsafe fn php_dom_ns_is_fast_ex(
     mut ns: xmlNsPtr,
     mut magic_token: *const php_dom_ns_magic_token,
 ) -> bool {
@@ -950,7 +950,7 @@ pub unsafe extern "C" fn php_dom_ns_is_fast(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn php_dom_ns_is_html_and_document_is_html(
+pub unsafe fn php_dom_ns_is_html_and_document_is_html(
     mut nodep: *const xmlNode,
 ) -> bool {
     return php_zend_type_core::ptr_is_present((*nodep).doc.is_null())
@@ -961,7 +961,7 @@ pub unsafe extern "C" fn php_dom_ns_is_html_and_document_is_html(
             *php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token,
         ) as ::core::ffi::c_int != 0;
 }
-pub unsafe extern "C" fn php_dom_reconcile_attribute_namespace_after_insertion(
+pub unsafe fn php_dom_reconcile_attribute_namespace_after_insertion(
     mut attrp: xmlAttrPtr,
 ) {
     if php_zend_type_core::ptr_is_present((*attrp).ns.is_null()) {
@@ -1040,7 +1040,7 @@ unsafe fn php_dom_libxml_reconcile_modern_single_element_node(
         attr = (*attr).next as xmlAttrPtr;
     }
 }
-pub unsafe extern "C" fn php_dom_libxml_reconcile_modern(
+pub unsafe fn php_dom_libxml_reconcile_modern(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
 ) {
@@ -1241,7 +1241,7 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns(
     zend_hash_destroy(&raw mut tmp_prefix_to_ns_table);
     return in_scope_ns;
 }
-pub unsafe extern "C" fn php_dom_get_in_scope_ns_legacy(
+pub unsafe fn php_dom_get_in_scope_ns_legacy(
     mut node: *const xmlNode,
 ) -> php_dom_in_scope_ns {
     let mut in_scope_ns: php_dom_in_scope_ns = php_dom_in_scope_ns {
@@ -1259,7 +1259,7 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns_legacy(
     }
     return in_scope_ns;
 }
-pub unsafe extern "C" fn php_dom_in_scope_ns_destroy(
+pub unsafe fn php_dom_in_scope_ns_destroy(
     mut in_scope_ns: *mut php_dom_in_scope_ns,
 ) {
     if (*in_scope_ns).origin_is_ns_compat {
@@ -1406,7 +1406,7 @@ unsafe fn dom_relink_ns_decls_element(
         }
     }
 }
-pub unsafe extern "C" fn dom_relink_ns_decls(
+pub unsafe fn dom_relink_ns_decls(
     mut links: *mut HashTable,
     mut root: xmlNodePtr,
 ) {
@@ -1421,7 +1421,7 @@ pub unsafe extern "C" fn dom_relink_ns_decls(
         );
     }
 }
-pub unsafe extern "C" fn dom_unlink_ns_decls(mut links: *mut HashTable) {
+pub unsafe fn dom_unlink_ns_decls(mut links: *mut HashTable) {
     let mut __ht: *const HashTable = links;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed

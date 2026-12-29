@@ -671,7 +671,7 @@ static sym_name: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 101]>
     b"<COMMENT>\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ]);
-pub unsafe extern "C" fn yy_escape(
+pub unsafe fn yy_escape(
     mut buf: *mut ::core::ffi::c_char,
     mut ch: ::core::ffi::c_uchar,
 ) -> size_t {
@@ -779,7 +779,7 @@ pub unsafe extern "C" fn yy_escape(
         return 1 as size_t;
     };
 }
-pub unsafe extern "C" fn yy_escape_char(
+pub unsafe fn yy_escape_char(
     mut buf: *mut ::core::ffi::c_char,
     mut ch: ::core::ffi::c_uchar,
 ) -> *const ::core::ffi::c_char {
@@ -787,7 +787,7 @@ pub unsafe extern "C" fn yy_escape_char(
     *buf.offset(len as isize) = 0 as ::core::ffi::c_char;
     return buf;
 }
-pub unsafe extern "C" fn yy_escape_string(
+pub unsafe fn yy_escape_string(
     mut buf: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut str: *const ::core::ffi::c_uchar,
@@ -817,7 +817,7 @@ pub unsafe extern "C" fn yy_escape_string(
     *buf.offset(pos as isize) = 0 as ::core::ffi::c_char;
     return buf;
 }
-unsafe extern "C" fn get_skip_sym() -> ::core::ffi::c_int {
+unsafe fn get_skip_sym() -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut buf: [::core::ffi::c_char; 64] = [0; 64];
     let mut ch: ::core::ffi::c_int = 0;
@@ -9978,7 +9978,7 @@ unsafe extern "C" fn get_skip_sym() -> ::core::ffi::c_int {
     }
     return ret;
 }
-unsafe extern "C" fn skip_EOL(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn skip_EOL(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     if sym != YY_EOL {
         yy_error_sym(
             b"<EOL> expected, got\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9988,7 +9988,7 @@ unsafe extern "C" fn skip_EOL(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int
     sym = get_skip_sym();
     return sym;
 }
-unsafe extern "C" fn skip_WS(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn skip_WS(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     if sym != YY_WS {
         yy_error_sym(
             b"<WS> expected, got\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9998,7 +9998,7 @@ unsafe extern "C" fn skip_WS(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int 
     sym = get_skip_sym();
     return sym;
 }
-unsafe extern "C" fn skip_ONE_LINE_COMMENT(
+unsafe fn skip_ONE_LINE_COMMENT(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if sym != YY_ONE_LINE_COMMENT {
@@ -10011,7 +10011,7 @@ unsafe extern "C" fn skip_ONE_LINE_COMMENT(
     sym = get_skip_sym();
     return sym;
 }
-unsafe extern "C" fn skip_COMMENT(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn skip_COMMENT(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     if sym != YY_COMMENT {
         yy_error_sym(
             b"<COMMENT> expected, got\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10021,7 +10021,7 @@ unsafe extern "C" fn skip_COMMENT(mut sym: ::core::ffi::c_int) -> ::core::ffi::c
     sym = get_skip_sym();
     return sym;
 }
-unsafe extern "C" fn get_sym() -> ::core::ffi::c_int {
+unsafe fn get_sym() -> ::core::ffi::c_int {
     let mut sym: ::core::ffi::c_int = 0;
     sym = get_skip_sym();
     while sym == YY_EOL || sym == YY_WS || sym == YY_ONE_LINE_COMMENT
@@ -10039,7 +10039,7 @@ unsafe extern "C" fn get_sym() -> ::core::ffi::c_int {
     }
     return sym;
 }
-unsafe extern "C" fn check_nested_declarator_start(
+unsafe fn check_nested_declarator_start(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if sym != YY__LPAREN {
@@ -10082,7 +10082,7 @@ unsafe extern "C" fn check_nested_declarator_start(
     }
     return sym;
 }
-unsafe extern "C" fn check_type_name_start(
+unsafe fn check_type_name_start(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if sym == YY_ID
@@ -10193,14 +10193,14 @@ unsafe extern "C" fn check_type_name_start(
     }
     return sym;
 }
-unsafe extern "C" fn check_ID(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn check_ID(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     if sym != YY_ID {
         return -(1 as ::core::ffi::c_int);
     }
     sym = get_sym();
     return sym;
 }
-unsafe extern "C" fn synpred_1(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn synpred_1(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10219,7 +10219,7 @@ unsafe extern "C" fn synpred_1(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_in
     ffi_globals.line = save_line;
     return ret;
 }
-unsafe extern "C" fn synpred_2(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn synpred_2(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10239,7 +10239,7 @@ unsafe extern "C" fn synpred_2(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_in
     return ret;
 }
 use self::synpred_2 as synpred_3;
-unsafe extern "C" fn _synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn _synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     if sym != YY__LPAREN {
         return -(1 as ::core::ffi::c_int);
     }
@@ -10250,7 +10250,7 @@ unsafe extern "C" fn _synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_i
     }
     return sym;
 }
-unsafe extern "C" fn synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10269,7 +10269,7 @@ unsafe extern "C" fn synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_in
     return ret;
 }
 use self::_synpred_4 as _synpred_5;
-unsafe extern "C" fn synpred_5(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn synpred_5(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10288,7 +10288,7 @@ unsafe extern "C" fn synpred_5(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_in
     return ret;
 }
 use self::_synpred_4 as _synpred_6;
-unsafe extern "C" fn synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10306,7 +10306,7 @@ unsafe extern "C" fn synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_in
     ffi_globals.line = save_line;
     return ret;
 }
-unsafe extern "C" fn parse_declarations(
+unsafe fn parse_declarations(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     while { const __S: &[u8; 14] = b"\x82\xFF\xFF\xFF\xFFG\xF0\x0F\0\0\0\x02\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
@@ -10417,7 +10417,7 @@ unsafe extern "C" fn parse_declarations(
     }
     return sym;
 }
-unsafe extern "C" fn parse_declaration_specifiers(
+unsafe fn parse_declaration_specifiers(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -10587,7 +10587,7 @@ unsafe extern "C" fn parse_declaration_specifiers(
     }
     return sym;
 }
-unsafe extern "C" fn parse_specifier_qualifier_list(
+unsafe fn parse_specifier_qualifier_list(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -10628,7 +10628,7 @@ unsafe extern "C" fn parse_specifier_qualifier_list(
     }
     return sym;
 }
-unsafe extern "C" fn parse_type_qualifier_list(
+unsafe fn parse_type_qualifier_list(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -10655,7 +10655,7 @@ unsafe extern "C" fn parse_type_qualifier_list(
     }
     return sym;
 }
-unsafe extern "C" fn parse_type_qualifier(
+unsafe fn parse_type_qualifier(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -10678,7 +10678,7 @@ unsafe extern "C" fn parse_type_qualifier(
     }
     return sym;
 }
-unsafe extern "C" fn parse_type_specifier(
+unsafe fn parse_type_specifier(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -10885,7 +10885,7 @@ unsafe extern "C" fn parse_type_specifier(
     }
     return sym;
 }
-unsafe extern "C" fn parse_struct_or_union_specifier(
+unsafe fn parse_struct_or_union_specifier(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -10923,7 +10923,7 @@ unsafe extern "C" fn parse_struct_or_union_specifier(
     }
     return sym;
 }
-unsafe extern "C" fn parse_struct_contents(
+unsafe fn parse_struct_contents(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -11014,7 +11014,7 @@ unsafe extern "C" fn parse_struct_contents(
     zend_ffi_adjust_struct_size(dcl);
     return sym;
 }
-unsafe extern "C" fn parse_struct_declaration(
+unsafe fn parse_struct_declaration(
     mut sym: ::core::ffi::c_int,
     mut struct_dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -11053,7 +11053,7 @@ unsafe extern "C" fn parse_struct_declaration(
     }
     return sym;
 }
-unsafe extern "C" fn parse_struct_declarator(
+unsafe fn parse_struct_declarator(
     mut sym: ::core::ffi::c_int,
     mut struct_dcl: *mut zend_ffi_dcl,
     mut field_dcl: *mut zend_ffi_dcl,
@@ -11107,7 +11107,7 @@ unsafe extern "C" fn parse_struct_declarator(
     }
     return sym;
 }
-unsafe extern "C" fn parse_enum_specifier(
+unsafe fn parse_enum_specifier(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -11178,7 +11178,7 @@ unsafe extern "C" fn parse_enum_specifier(
     }
     return sym;
 }
-unsafe extern "C" fn parse_enumerator_list(
+unsafe fn parse_enumerator_list(
     mut sym: ::core::ffi::c_int,
     mut enum_dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -11244,7 +11244,7 @@ unsafe extern "C" fn parse_enumerator_list(
     }
     return sym;
 }
-unsafe extern "C" fn parse_enumerator(
+unsafe fn parse_enumerator(
     mut sym: ::core::ffi::c_int,
     mut enum_dcl: *mut zend_ffi_dcl,
     mut min: *mut int64_t,
@@ -11267,7 +11267,7 @@ unsafe extern "C" fn parse_enumerator(
     zend_ffi_add_enum_val(enum_dcl, name, name_len, &raw mut val, min, max, last);
     return sym;
 }
-unsafe extern "C" fn parse_declarator(
+unsafe fn parse_declarator(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
     mut name: *mut *const ::core::ffi::c_char,
@@ -11313,7 +11313,7 @@ unsafe extern "C" fn parse_declarator(
     }
     return sym;
 }
-unsafe extern "C" fn parse_abstract_declarator(
+unsafe fn parse_abstract_declarator(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -11353,7 +11353,7 @@ unsafe extern "C" fn parse_abstract_declarator(
     }
     return sym;
 }
-unsafe extern "C" fn parse_parameter_declarator(
+unsafe fn parse_parameter_declarator(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
     mut name: *mut *const ::core::ffi::c_char,
@@ -11401,7 +11401,7 @@ unsafe extern "C" fn parse_parameter_declarator(
     }
     return sym;
 }
-unsafe extern "C" fn parse_pointer(
+unsafe fn parse_pointer(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -11425,7 +11425,7 @@ unsafe extern "C" fn parse_pointer(
     }
     return sym;
 }
-unsafe extern "C" fn parse_array_or_function_declarators(
+unsafe fn parse_array_or_function_declarators(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
     mut nested_dcl: *mut zend_ffi_dcl,
@@ -11704,7 +11704,7 @@ unsafe extern "C" fn parse_array_or_function_declarators(
     }
     return sym;
 }
-unsafe extern "C" fn parse_parameter_declaration(
+unsafe fn parse_parameter_declaration(
     mut sym: ::core::ffi::c_int,
     mut args: *mut *mut HashTable,
 ) -> ::core::ffi::c_int {
@@ -11732,7 +11732,7 @@ unsafe extern "C" fn parse_parameter_declaration(
     ffi_globals.allow_vla = old_allow_vla;
     return sym;
 }
-unsafe extern "C" fn parse_type_name(
+unsafe fn parse_type_name(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -11740,7 +11740,7 @@ unsafe extern "C" fn parse_type_name(
     sym = parse_abstract_declarator(sym, dcl);
     return sym;
 }
-unsafe extern "C" fn parse_attributes(
+unsafe fn parse_attributes(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -11872,7 +11872,7 @@ unsafe extern "C" fn parse_attributes(
     }
     return sym;
 }
-unsafe extern "C" fn parse_attrib(
+unsafe fn parse_attrib(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
@@ -11935,7 +11935,7 @@ unsafe extern "C" fn parse_attrib(
     }
     return sym;
 }
-unsafe extern "C" fn parse_initializer(
+unsafe fn parse_initializer(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut current_block: u64;
@@ -12030,7 +12030,7 @@ unsafe extern "C" fn parse_initializer(
     }
     return sym;
 }
-unsafe extern "C" fn parse_designation(
+unsafe fn parse_designation(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut name: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -12074,7 +12074,7 @@ unsafe extern "C" fn parse_designation(
     sym = get_sym();
     return sym;
 }
-unsafe extern "C" fn parse_expr_list(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
+unsafe fn parse_expr_list(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut dummy: zend_ffi_val = _zend_ffi_val {
         kind: ZEND_FFI_VAL_EMPTY,
         c2rust_unnamed: C2RustUnnamed_15 { u64_0: 0 },
@@ -12086,7 +12086,7 @@ unsafe extern "C" fn parse_expr_list(mut sym: ::core::ffi::c_int) -> ::core::ffi
     }
     return sym;
 }
-unsafe extern "C" fn parse_expression(
+unsafe fn parse_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12097,7 +12097,7 @@ unsafe extern "C" fn parse_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_assignment_expression(
+unsafe fn parse_assignment_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12105,7 +12105,7 @@ unsafe extern "C" fn parse_assignment_expression(
     return sym;
 }
 use self::parse_assignment_expression as parse_constant_expression;
-unsafe extern "C" fn parse_conditional_expression(
+unsafe fn parse_conditional_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12133,7 +12133,7 @@ unsafe extern "C" fn parse_conditional_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_logical_or_expression(
+unsafe fn parse_logical_or_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12149,7 +12149,7 @@ unsafe extern "C" fn parse_logical_or_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_logical_and_expression(
+unsafe fn parse_logical_and_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12165,7 +12165,7 @@ unsafe extern "C" fn parse_logical_and_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_inclusive_or_expression(
+unsafe fn parse_inclusive_or_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12181,7 +12181,7 @@ unsafe extern "C" fn parse_inclusive_or_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_exclusive_or_expression(
+unsafe fn parse_exclusive_or_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12197,7 +12197,7 @@ unsafe extern "C" fn parse_exclusive_or_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_and_expression(
+unsafe fn parse_and_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12213,7 +12213,7 @@ unsafe extern "C" fn parse_and_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_equality_expression(
+unsafe fn parse_equality_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12235,7 +12235,7 @@ unsafe extern "C" fn parse_equality_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_relational_expression(
+unsafe fn parse_relational_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12267,7 +12267,7 @@ unsafe extern "C" fn parse_relational_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_shift_expression(
+unsafe fn parse_shift_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12289,7 +12289,7 @@ unsafe extern "C" fn parse_shift_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_additive_expression(
+unsafe fn parse_additive_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12311,7 +12311,7 @@ unsafe extern "C" fn parse_additive_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_multiplicative_expression(
+unsafe fn parse_multiplicative_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12337,7 +12337,7 @@ unsafe extern "C" fn parse_multiplicative_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_cast_expression(
+unsafe fn parse_cast_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12367,7 +12367,7 @@ unsafe extern "C" fn parse_cast_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_unary_expression(
+unsafe fn parse_unary_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12587,7 +12587,7 @@ unsafe extern "C" fn parse_unary_expression(
     }
     return sym;
 }
-unsafe extern "C" fn parse_ID(
+unsafe fn parse_ID(
     mut sym: ::core::ffi::c_int,
     mut name: *mut *const ::core::ffi::c_char,
     mut name_len: *mut size_t,
@@ -12604,7 +12604,7 @@ unsafe extern "C" fn parse_ID(
     sym = get_sym();
     return sym;
 }
-unsafe extern "C" fn parse_OCTNUMBER(
+unsafe fn parse_OCTNUMBER(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12623,7 +12623,7 @@ unsafe extern "C" fn parse_OCTNUMBER(
     sym = get_sym();
     return sym;
 }
-unsafe extern "C" fn parse_DECNUMBER(
+unsafe fn parse_DECNUMBER(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12642,7 +12642,7 @@ unsafe extern "C" fn parse_DECNUMBER(
     sym = get_sym();
     return sym;
 }
-unsafe extern "C" fn parse_HEXNUMBER(
+unsafe fn parse_HEXNUMBER(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12663,7 +12663,7 @@ unsafe extern "C" fn parse_HEXNUMBER(
     sym = get_sym();
     return sym;
 }
-unsafe extern "C" fn parse_FLOATNUMBER(
+unsafe fn parse_FLOATNUMBER(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12681,7 +12681,7 @@ unsafe extern "C" fn parse_FLOATNUMBER(
     sym = get_sym();
     return sym;
 }
-unsafe extern "C" fn parse_STRING(
+unsafe fn parse_STRING(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12699,7 +12699,7 @@ unsafe extern "C" fn parse_STRING(
     sym = get_sym();
     return sym;
 }
-unsafe extern "C" fn parse_CHARACTER(
+unsafe fn parse_CHARACTER(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
@@ -12730,7 +12730,7 @@ unsafe extern "C" fn parse() {
         );
     }
 }
-pub unsafe extern "C" fn zend_ffi_parse_decl(
+pub unsafe fn zend_ffi_parse_decl(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_result {
@@ -12793,14 +12793,14 @@ pub unsafe extern "C" fn zend_ffi_parse_type(
         return FAILURE;
     };
 }
-unsafe extern "C" fn yy_error(mut msg: *const ::core::ffi::c_char) {
+unsafe fn yy_error(mut msg: *const ::core::ffi::c_char) {
     zend_ffi_parser_error(
         b"%s at line %d\0" as *const u8 as *const ::core::ffi::c_char,
         msg,
         ffi_globals.line,
     );
 }
-unsafe extern "C" fn yy_error_sym(
+unsafe fn yy_error_sym(
     mut msg: *const ::core::ffi::c_char,
     mut sym: ::core::ffi::c_int,
 ) {
@@ -12811,7 +12811,7 @@ unsafe extern "C" fn yy_error_sym(
         ffi_globals.line,
     );
 }
-unsafe extern "C" fn yy_error_str(
+unsafe fn yy_error_str(
     mut msg: *const ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
 ) {

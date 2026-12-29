@@ -552,7 +552,7 @@ unsafe fn dom_fragment_common_hierarchy_check_part(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn php_dom_fragment_insertion_hierarchy_check_pre_insertion(
+pub unsafe fn php_dom_fragment_insertion_hierarchy_check_pre_insertion(
     mut parent: xmlNodePtr,
     mut node: xmlNodePtr,
     mut child: xmlNodePtr,
@@ -588,7 +588,7 @@ pub unsafe extern "C" fn php_dom_fragment_insertion_hierarchy_check_pre_insertio
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn php_dom_fragment_insertion_hierarchy_check_replace(
+pub unsafe fn php_dom_fragment_insertion_hierarchy_check_replace(
     mut parent: xmlNodePtr,
     mut node: xmlNodePtr,
     mut child: xmlNodePtr,
@@ -626,7 +626,7 @@ pub unsafe extern "C" fn php_dom_fragment_insertion_hierarchy_check_replace(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn php_dom_pre_insert_is_parent_invalid(
+pub unsafe fn php_dom_pre_insert_is_parent_invalid(
     mut parent: xmlNodePtr,
 ) -> bool {
     return (*parent).type_0 as ::core::ffi::c_uint
@@ -793,7 +793,7 @@ unsafe fn dom_free_node_after_zval_single_node_creation(
         child = next;
     }
 }
-pub unsafe extern "C" fn dom_zvals_to_single_node(
+pub unsafe fn dom_zvals_to_single_node(
     mut document: *mut php_libxml_ref_obj,
     mut contextNode: *mut xmlNode,
     mut nodes: *mut zval,
@@ -1042,7 +1042,7 @@ unsafe fn dom_insert_node_list_unchecked(
         }
     };
 }
-pub unsafe extern "C" fn php_dom_pre_insert(
+pub unsafe fn php_dom_pre_insert(
     mut document: *mut php_libxml_ref_obj,
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,
@@ -1065,7 +1065,7 @@ pub unsafe extern "C" fn php_dom_pre_insert(
         return false_0 != 0;
     };
 }
-pub unsafe extern "C" fn php_dom_pre_insert_is_valid_before_adopt(
+pub unsafe fn php_dom_pre_insert_is_valid_before_adopt(
     mut document: *mut php_libxml_ref_obj,
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,
@@ -1079,14 +1079,14 @@ pub unsafe extern "C" fn php_dom_pre_insert_is_valid_before_adopt(
         (*node).doc as xmlDocPtr,
     );
 }
-pub unsafe extern "C" fn php_dom_node_append(
+pub unsafe fn php_dom_node_append(
     mut document: *mut php_libxml_ref_obj,
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,
 ) {
     php_dom_pre_insert(document, node, parent, ::core::ptr::null_mut::<xmlNode>());
 }
-pub unsafe extern "C" fn dom_parent_node_append(
+pub unsafe fn dom_parent_node_append(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
@@ -1113,7 +1113,7 @@ pub unsafe extern "C" fn dom_parent_node_append(
     }
     php_dom_node_append((*context).document, node, parentNode as xmlNodePtr);
 }
-pub unsafe extern "C" fn dom_parent_node_prepend(
+pub unsafe fn dom_parent_node_prepend(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
@@ -1149,7 +1149,7 @@ pub unsafe extern "C" fn dom_parent_node_prepend(
         (*parentNode).children as xmlNodePtr,
     );
 }
-pub unsafe extern "C" fn dom_parent_node_after(
+pub unsafe fn dom_parent_node_after(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
@@ -1184,7 +1184,7 @@ pub unsafe extern "C" fn dom_parent_node_after(
     ) as xmlNodePtr;
     php_dom_pre_insert((*context).document, fragment, parentNode, viable_next_sibling);
 }
-pub unsafe extern "C" fn dom_parent_node_before(
+pub unsafe fn dom_parent_node_before(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
@@ -1249,7 +1249,7 @@ unsafe fn dom_child_removal_preconditions(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_child_node_remove(mut context: *mut dom_object) {
+pub unsafe fn dom_child_node_remove(mut context: *mut dom_object) {
     let mut child: *mut xmlNode = dom_object_get_node(context) as *mut xmlNode;
     if (dom_child_removal_preconditions(child, context) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int)
@@ -1259,7 +1259,7 @@ pub unsafe extern "C" fn dom_child_node_remove(mut context: *mut dom_object) {
     php_libxml_invalidate_node_list_cache((*context).document);
     xmlUnlinkNode(child as xmlNodePtr);
 }
-pub unsafe extern "C" fn dom_child_replace_with(
+pub unsafe fn dom_child_replace_with(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
@@ -1321,7 +1321,7 @@ pub unsafe extern "C" fn dom_child_replace_with(
         dom_insert_node_list_cleanup(node);
     };
 }
-pub unsafe extern "C" fn dom_parent_node_replace_children(
+pub unsafe fn dom_parent_node_replace_children(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,

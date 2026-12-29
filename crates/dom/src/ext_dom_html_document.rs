@@ -1237,7 +1237,7 @@ unsafe fn dom_decoding_encoding_ctx_init(
         LXB_ENCODING_REPLACEMENT_BUFFER_LEN as size_t,
     );
 }
-extern "C" fn dom_lexbor_tokenizer_error_code_to_string(
+fn dom_lexbor_tokenizer_error_code_to_string(
     mut id: lxb_html_tokenizer_error_id_t,
 ) -> *const ::core::ffi::c_char {
     match id as ::core::ffi::c_uint {
@@ -1410,7 +1410,7 @@ extern "C" fn dom_lexbor_tokenizer_error_code_to_string(
         _ => return b"unknown error\0" as *const u8 as *const ::core::ffi::c_char,
     };
 }
-extern "C" fn dom_lexbor_tree_error_code_to_string(
+fn dom_lexbor_tree_error_code_to_string(
     mut id: lxb_html_tree_error_id_t,
 ) -> *const ::core::ffi::c_char {
     match id as ::core::ffi::c_uint {
@@ -1553,7 +1553,7 @@ extern "C" fn dom_lexbor_tree_error_code_to_string(
         _ => return b"unknown error\0" as *const u8 as *const ::core::ffi::c_char,
     };
 }
-extern "C" fn dom_lexbor_libxml2_bridge_status_code_to_string(
+fn dom_lexbor_libxml2_bridge_status_code_to_string(
     mut status: lexbor_libxml2_bridge_status,
 ) -> *const ::core::ffi::c_char {
     match status as ::core::ffi::c_uint {
@@ -3599,7 +3599,7 @@ unsafe fn dom_html_document_element_read_raw(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-pub unsafe extern "C" fn dom_html_document_element_read_helper(
+pub unsafe fn dom_html_document_element_read_helper(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
     mut accept: php_zend_layout::OptExternFn1<*const xmlChar, bool>,

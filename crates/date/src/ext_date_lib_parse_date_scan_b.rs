@@ -966,7 +966,7 @@ unsafe extern "C" fn timelib_set_relative(
         _ => {}
     };
 }
-pub unsafe extern "C" fn timelib_scan_b(
+pub unsafe fn timelib_scan_b(
     mut s: *mut Scanner,
     mut tz_get_wrapper: timelib_tz_get_wrapper,
     mut entry: ::core::ffi::c_int,

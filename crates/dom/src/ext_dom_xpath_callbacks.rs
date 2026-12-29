@@ -696,7 +696,7 @@ unsafe extern "C" fn xpath_callbacks_entry_dtor(mut zv: *mut zval) {
     zend_fcc_dtor(fcc);
     _efree(fcc as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn php_dom_xpath_callback_ns_ctor(
+pub unsafe fn php_dom_xpath_callback_ns_ctor(
     mut ns: *mut php_dom_xpath_callback_ns,
 ) {
     _zend_hash_init(
@@ -707,19 +707,19 @@ pub unsafe extern "C" fn php_dom_xpath_callback_ns_ctor(
     );
     (*ns).mode = PHP_DOM_REG_FUNC_MODE_NONE;
 }
-pub unsafe extern "C" fn php_dom_xpath_callback_ns_dtor(
+pub unsafe fn php_dom_xpath_callback_ns_dtor(
     mut ns: *mut php_dom_xpath_callback_ns,
 ) {
     zend_hash_destroy(&raw mut (*ns).functions);
 }
-pub unsafe extern "C" fn php_dom_xpath_callbacks_ctor(
+pub unsafe fn php_dom_xpath_callbacks_ctor(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
     (*registry).php_ns = ::core::ptr::null_mut::<php_dom_xpath_callback_ns>();
     (*registry).namespaces = ::core::ptr::null_mut::<HashTable>();
     (*registry).node_list = ::core::ptr::null_mut::<HashTable>();
 }
-pub unsafe extern "C" fn php_dom_xpath_callbacks_clean_node_list(
+pub unsafe fn php_dom_xpath_callbacks_clean_node_list(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
     if php_zend_type_core::ptr_is_present((*registry).node_list.is_null()) {
@@ -816,7 +816,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_clean_argument_stack(
         i = i.wrapping_add(1);
     }
 }
-pub unsafe extern "C" fn php_dom_xpath_callbacks_dtor(
+pub unsafe fn php_dom_xpath_callbacks_dtor(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
     if php_zend_type_core::ptr_is_present((*registry).php_ns.is_null()) {
@@ -967,7 +967,7 @@ unsafe fn php_dom_xpath_callback_ns_get_gc(
         _p = _p.offset(1);
     }
 }
-pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc(
+pub unsafe fn php_dom_xpath_callbacks_get_gc(
     mut registry: *mut php_dom_xpath_callbacks,
     mut gc_buffer: *mut zend_get_gc_buffer,
 ) {
@@ -1003,7 +1003,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc(
         }
     }
 }
-pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc_for_whole_object(
+pub unsafe fn php_dom_xpath_callbacks_get_gc_for_whole_object(
     mut registry: *mut php_dom_xpath_callbacks,
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
@@ -1079,7 +1079,7 @@ unsafe fn php_dom_xpath_is_callback_name_valid_and_throw(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn php_dom_xpath_callbacks_delayed_lib_registration(
+pub unsafe fn php_dom_xpath_callbacks_delayed_lib_registration(
     mut registry: *const php_dom_xpath_callbacks,
     mut ctxt: *mut ::core::ffi::c_void,
     mut register_func: php_dom_xpath_callbacks_register_func_ctx,

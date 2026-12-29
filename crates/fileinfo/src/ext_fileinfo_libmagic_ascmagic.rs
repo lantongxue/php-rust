@@ -206,7 +206,7 @@ pub unsafe extern "C" fn file_ascmagic(
     _efree(ubuf as *mut ::core::ffi::c_void);
     return rv;
 }
-pub unsafe extern "C" fn file_ascmagic_with_encoding(
+pub unsafe fn file_ascmagic_with_encoding(
     mut ms: *mut magic_set,
     mut b: *const buffer,
     mut ubuf: *mut file_unichar_t,

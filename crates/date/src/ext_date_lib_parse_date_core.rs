@@ -9679,7 +9679,7 @@ pub unsafe extern "C" fn timelib_parse_from_format(
         &raw const default_format_config as *const _,
     );
 }
-pub unsafe extern "C" fn timelib_parse_from_format_with_map(
+pub unsafe fn timelib_parse_from_format_with_map(
     mut format: *const ::core::ffi::c_char,
     mut string: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -11828,7 +11828,7 @@ pub unsafe extern "C" fn timelib_fill_holes(
         _ => {}
     };
 }
-pub unsafe extern "C" fn timelib_timezone_id_from_abbr(
+pub unsafe fn timelib_timezone_id_from_abbr(
     mut abbr: *const ::core::ffi::c_char,
     mut gmtoffset: timelib_long,
     mut isdst: ::core::ffi::c_int,
@@ -11848,7 +11848,7 @@ pub unsafe extern "C" fn timelib_timezone_id_from_abbr(
         _ => return (*tp).full_tz_name,
     };
 }
-pub extern "C" fn timelib_timezone_abbreviations_list() -> *const timelib_tz_lookup_table {
+pub fn timelib_timezone_abbreviations_list() -> *const timelib_tz_lookup_table {
     return &raw const timelib_timezone_lookup as *const timelib_tz_lookup_table;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

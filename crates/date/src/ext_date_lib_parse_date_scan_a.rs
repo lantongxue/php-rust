@@ -58436,7 +58436,7 @@ unsafe fn timelib_scan_a(
         }
     };
 }
-pub unsafe extern "C" fn timelib_scan(
+pub unsafe fn timelib_scan(
     mut s: *mut Scanner,
     mut tz_get_wrapper: timelib_tz_get_wrapper,
 ) -> ::core::ffi::c_int {

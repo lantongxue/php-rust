@@ -324,7 +324,7 @@ pub unsafe extern "C" fn zim_DOMEntityReference___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn dom_entity_reference_fetch_and_sync_declaration(
+pub unsafe fn dom_entity_reference_fetch_and_sync_declaration(
     mut reference: xmlNodePtr,
 ) -> xmlEntityPtr {
     let mut entity: xmlEntityPtr = xmlGetDocEntity((*reference).doc, (*reference).name);

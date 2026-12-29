@@ -1068,7 +1068,7 @@ unsafe fn dom_query_closest(
     dom_selector_cleanup(&raw mut parser, &raw mut selectors, list);
     return ret;
 }
-pub unsafe extern "C" fn dom_parent_node_query_selector(
+pub unsafe fn dom_parent_node_query_selector(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
     mut return_value: *mut zval,
@@ -1093,7 +1093,7 @@ pub unsafe extern "C" fn dom_parent_node_query_selector(
         php_dom_create_object(result, return_value, intern);
     };
 }
-pub unsafe extern "C" fn dom_parent_node_query_selector_all(
+pub unsafe fn dom_parent_node_query_selector_all(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
     mut return_value: *mut zval,
@@ -1138,7 +1138,7 @@ pub unsafe extern "C" fn dom_parent_node_query_selector_all(
         (*mapptr).handler = &raw const php_dom_obj_map_nodeset;
     };
 }
-pub unsafe extern "C" fn dom_element_matches(
+pub unsafe fn dom_element_matches(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
     mut return_value: *mut zval,
@@ -1165,7 +1165,7 @@ pub unsafe extern "C" fn dom_element_matches(
         return;
     };
 }
-pub unsafe extern "C" fn dom_element_closest(
+pub unsafe fn dom_element_closest(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
     mut return_value: *mut zval,

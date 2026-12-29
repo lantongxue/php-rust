@@ -601,7 +601,7 @@ pub unsafe extern "C" fn file_magwarn(
     va = args.clone();
     file_vmagwarn(f, va.clone());
 }
-pub unsafe extern "C" fn file_fmtvarint(
+pub unsafe fn file_fmtvarint(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,
     mut us: *const ::core::ffi::c_uchar,
@@ -615,7 +615,7 @@ pub unsafe extern "C" fn file_fmtvarint(
     );
     return buf;
 }
-pub unsafe extern "C" fn file_fmtdatetime(
+pub unsafe fn file_fmtdatetime(
     mut buf: *mut ::core::ffi::c_char,
     mut bsize: size_t,
     mut v: uint64_t,
@@ -678,7 +678,7 @@ pub unsafe extern "C" fn file_fmtdatetime(
     );
     return buf;
 }
-pub unsafe extern "C" fn file_fmtdate(
+pub unsafe fn file_fmtdate(
     mut buf: *mut ::core::ffi::c_char,
     mut bsize: size_t,
     mut v: uint16_t,
@@ -723,7 +723,7 @@ pub unsafe extern "C" fn file_fmtdate(
         return buf
     };
 }
-pub unsafe extern "C" fn file_fmttime(
+pub unsafe fn file_fmttime(
     mut buf: *mut ::core::ffi::c_char,
     mut bsize: size_t,
     mut v: uint16_t,
@@ -768,7 +768,7 @@ pub unsafe extern "C" fn file_fmttime(
         return buf
     };
 }
-pub unsafe extern "C" fn file_fmtnum(
+pub unsafe fn file_fmtnum(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,
     mut us: *const ::core::ffi::c_char,

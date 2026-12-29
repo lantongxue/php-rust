@@ -372,7 +372,7 @@ unsafe fn apc_persist_compute_offset(
         as *mut ::core::ffi::c_void;
 }
 #[inline]
-extern "C" fn apc_shr3(mut index: zend_ulong) -> zend_ulong {
+fn apc_shr3(mut index: zend_ulong) -> zend_ulong {
     return index >> 3 as ::core::ffi::c_int
         | index << SIZEOF_ZEND_LONG * 8 as ::core::ffi::c_int - 3 as ::core::ffi::c_int;
 }
@@ -1656,7 +1656,7 @@ unsafe fn apc_unpersist_zval_impl(
         _ => return,
     };
 }
-pub unsafe extern "C" fn apc_unpersist(
+pub unsafe fn apc_unpersist(
     mut dst: *mut zval,
     mut entry: *const apc_cache_entry_t,
     mut serializer: *mut apc_serializer_t,

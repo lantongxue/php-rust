@@ -456,7 +456,7 @@ pub unsafe extern "C" fn dom_attr_specified_read(
     (*retval).u1.type_info = IS_TRUE as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_attr_value_will_change(
+pub unsafe fn dom_attr_value_will_change(
     mut obj: *mut dom_object,
     mut attrp: xmlAttrPtr,
 ) {
@@ -558,7 +558,7 @@ pub unsafe extern "C" fn zim_DOMAttr_isId(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn dom_compare_value(
+pub unsafe fn dom_compare_value(
     mut attr: *const xmlAttr,
     mut value: *const xmlChar,
 ) -> bool {
@@ -588,7 +588,7 @@ pub(crate) unsafe extern "C" fn dom_mark_document_cache_as_modified_since_parsin
     }
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn dom_mark_ids_modified(mut doc_ptr: *mut php_libxml_ref_obj) {
+pub(crate) unsafe fn dom_mark_ids_modified(mut doc_ptr: *mut php_libxml_ref_obj) {
     dom_mark_document_cache_as_modified_since_parsing(doc_ptr);
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

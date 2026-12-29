@@ -339,7 +339,7 @@ unsafe fn sma_deallocate(
     link_free_block_at_start(smaheader, cur);
     return size;
 }
-pub unsafe extern "C" fn apc_sma_init(
+pub unsafe fn apc_sma_init(
     mut sma: *mut apc_sma_t,
     mut data: *mut *mut ::core::ffi::c_void,
     mut expunge: apc_sma_expunge_f,
@@ -440,7 +440,7 @@ pub unsafe extern "C" fn apc_sma_init(
         as size_t;
     (*last).prev_size = (*empty).size;
 }
-pub unsafe extern "C" fn apc_sma_detach(mut sma: *mut apc_sma_t) {
+pub unsafe fn apc_sma_detach(mut sma: *mut apc_sma_t) {
     '_c2rust_label: {
         if (*sma).initialized {} else {
             __assert_fail(
@@ -767,7 +767,7 @@ pub unsafe extern "C" fn apc_sma_free_info(
 pub unsafe extern "C" fn apc_sma_get_avail_mem(mut sma: *mut apc_sma_t) -> size_t {
     return (*((*sma).shmaddr as *mut sma_header_t)).avail;
 }
-pub unsafe extern "C" fn apc_sma_check_avail(
+pub unsafe fn apc_sma_check_avail(
     mut sma: *mut apc_sma_t,
     mut size: size_t,
 ) -> zend_bool {
@@ -782,7 +782,7 @@ pub unsafe extern "C" fn apc_sma_check_avail(
             .wrapping_add(ZEND_MM_ALIGNMENT)
             .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK;
 }
-pub unsafe extern "C" fn apc_sma_check_avail_contiguous(
+pub unsafe fn apc_sma_check_avail_contiguous(
     mut sma: *mut apc_sma_t,
     mut size: size_t,
 ) -> zend_bool {

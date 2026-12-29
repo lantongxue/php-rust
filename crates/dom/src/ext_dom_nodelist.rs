@@ -402,7 +402,7 @@ use php_zend_helpers::zend_dval_to_lval_safe;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe extern "C" fn dom_nodelist_iter_start_first_child(
+pub unsafe fn dom_nodelist_iter_start_first_child(
     mut nodep: xmlNodePtr,
 ) -> xmlNodePtr {
     if (*nodep).type_0 as ::core::ffi::c_uint

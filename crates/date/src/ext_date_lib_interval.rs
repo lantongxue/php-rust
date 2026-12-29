@@ -234,7 +234,7 @@ pub unsafe extern "C" fn timelib_diff(
     timelib_do_rel_normalize(if php_zend_type_core::value_is_nonzero((*rt).invert) { one } else { two }, rt);
     return rt;
 }
-pub unsafe extern "C" fn timelib_diff_days(
+pub unsafe fn timelib_diff_days(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,
 ) -> ::core::ffi::c_int {

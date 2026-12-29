@@ -37,7 +37,7 @@ static mdays: [::core::ffi::c_int; 12] = [
     30 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
 ];
-extern "C" fn cdf_getdays(mut year: ::core::ffi::c_int) -> ::core::ffi::c_int {
+fn cdf_getdays(mut year: ::core::ffi::c_int) -> ::core::ffi::c_int {
     let mut days: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut y: ::core::ffi::c_int = 0;
     y = CDF_BASE_YEAR;
@@ -100,7 +100,7 @@ fn cdf_getmonth(
     }
     return m as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn cdf_timestamp_to_timespec(
+pub unsafe fn cdf_timestamp_to_timespec(
     mut ts: *mut timespec,
     mut t: cdf_timestamp_t,
 ) -> ::core::ffi::c_int {
@@ -147,7 +147,7 @@ pub unsafe extern "C" fn cdf_timestamp_to_timespec(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub extern "C" fn cdf_timespec_to_timestamp(
+pub fn cdf_timespec_to_timestamp(
     mut t: *mut cdf_timestamp_t,
     mut ts: *const timespec,
 ) -> ::core::ffi::c_int {
@@ -155,7 +155,7 @@ pub extern "C" fn cdf_timespec_to_timestamp(
     &raw mut ts;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn cdf_ctime(
+pub unsafe fn cdf_ctime(
     mut sec: *const time_t,
     mut buf: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {

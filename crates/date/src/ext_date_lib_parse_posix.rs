@@ -247,7 +247,7 @@ unsafe fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
 unsafe fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_trans_info) {
     _efree(ts as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) {
+pub unsafe fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) {
     if php_zend_type_core::ptr_is_present((*ps).std.is_null()) {
         _efree((*ps).std as *mut ::core::ffi::c_void);
     }
@@ -262,7 +262,7 @@ pub unsafe extern "C" fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) 
     }
     _efree(ps as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn timelib_parse_posix_str(
+pub unsafe fn timelib_parse_posix_str(
     mut posix: *const ::core::ffi::c_char,
 ) -> *mut timelib_posix_str {
     let mut tmp: *mut timelib_posix_str = _ecalloc(
@@ -430,11 +430,11 @@ unsafe fn calc_transition(
     }
     return 0 as timelib_sll;
 }
-extern "C" fn count_leap_years(mut y: timelib_sll) -> timelib_sll {
+fn count_leap_years(mut y: timelib_sll) -> timelib_sll {
     y -= 1;
     return y / 4 as timelib_sll - y / 100 as timelib_sll + y / 400 as timelib_sll;
 }
-pub extern "C" fn timelib_ts_at_start_of_year(mut year: timelib_sll) -> timelib_sll {
+pub fn timelib_ts_at_start_of_year(mut year: timelib_sll) -> timelib_sll {
     let mut epoch_leap_years: timelib_sll = count_leap_years(1970 as timelib_sll);
     let mut current_leap_years: timelib_sll = count_leap_years(year);
     return SECS_PER_DAY as timelib_sll
@@ -475,7 +475,7 @@ pub unsafe extern "C" fn timelib_get_transitions_for_year(
     }
     (*transitions).count = (*transitions).count.wrapping_add(2 as size_t);
 }
-pub unsafe extern "C" fn timelib_fetch_posix_timezone_offset(
+pub unsafe fn timelib_fetch_posix_timezone_offset(
     mut tz: *mut timelib_tzinfo,
     mut ts: timelib_sll,
     mut transition_time: *mut timelib_sll,

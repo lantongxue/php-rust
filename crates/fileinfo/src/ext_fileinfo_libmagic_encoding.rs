@@ -914,7 +914,7 @@ static mut accept_ranges: [accept_range; 16] = [
     accept_range { lo: 0, hi: 0 },
     accept_range { lo: 0, hi: 0 },
 ];
-pub unsafe extern "C" fn file_looks_utf8(
+pub unsafe fn file_looks_utf8(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,

@@ -1831,7 +1831,7 @@ unsafe fn cvt_id3(mut ms: *mut magic_set, mut v: uint32_t) -> uint32_t {
     }
     return v;
 }
-extern "C" fn cvt_flip(
+fn cvt_flip(
     mut type_0: ::core::ffi::c_int,
     mut flip: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

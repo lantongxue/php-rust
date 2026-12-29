@@ -636,7 +636,7 @@ unsafe extern "C" fn check_options_validity(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn dom_mark_namespaces_as_attributes_too(
+pub unsafe fn dom_mark_namespaces_as_attributes_too(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut doc: xmlDocPtr,
 ) {
@@ -867,7 +867,7 @@ unsafe fn load_from_helper(
     dom_set_xml_class((*intern).document);
     dom_document_convert_to_modern((*intern).document, lxml_doc);
 }
-pub unsafe extern "C" fn dom_document_convert_to_modern(
+pub unsafe fn dom_document_convert_to_modern(
     mut document: *mut php_libxml_ref_obj,
     mut lxml_doc: xmlDocPtr,
 ) {
@@ -1066,7 +1066,7 @@ static php_new_dom_default_document_handlers: php_zend_helpers::SyncStatic<php_l
         ),
     }
 });
-pub unsafe extern "C" fn dom_set_xml_class(mut document: *mut php_libxml_ref_obj) {
+pub unsafe fn dom_set_xml_class(mut document: *mut php_libxml_ref_obj) {
     (*document).set_class_type(PHP_LIBXML_CLASS_MODERN as php_libxml_class_type);
     (*document).handlers = &raw const php_new_dom_default_document_handlers as *const _;
 }

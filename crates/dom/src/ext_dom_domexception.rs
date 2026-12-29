@@ -184,7 +184,7 @@ pub const HIERARCHY_REQUEST_ERR: dom_exception_code = 3;
 pub const DOMSTRING_SIZE_ERR: dom_exception_code = 2;
 pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
-pub unsafe extern "C" fn php_dom_throw_error_with_message(
+pub unsafe fn php_dom_throw_error_with_message(
     mut error_code: dom_exception_code,
     mut error_message: *const ::core::ffi::c_char,
     mut strict_error: bool,
@@ -199,7 +199,7 @@ pub unsafe extern "C" fn php_dom_throw_error_with_message(
         php_libxml_issue_error(E_WARNING, error_message);
     };
 }
-pub unsafe extern "C" fn php_dom_throw_error(
+pub unsafe fn php_dom_throw_error(
     mut error_code: dom_exception_code,
     mut strict_error: bool,
 ) {

@@ -1280,7 +1280,7 @@ pub unsafe extern "C" fn dom_html5_serialize(
     }
     return dom_html5_serialize_node(ctx, children as *const xmlNode, node);
 }
-pub unsafe extern "C" fn dom_html5_serialize_outer(
+pub unsafe fn dom_html5_serialize_outer(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {

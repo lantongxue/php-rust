@@ -568,7 +568,7 @@ unsafe fn apc_register_signal(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn apc_set_signals() {
+pub unsafe fn apc_set_signals() {
     if apc_signal_info.installed == 0 as ::core::ffi::c_int {
         if apcu_globals.coredump_unmap {
             apc_register_signal(
@@ -651,7 +651,7 @@ pub unsafe extern "C" fn apc_set_signals() {
         }
     }
 }
-pub unsafe extern "C" fn apc_shutdown_signals() {
+pub unsafe fn apc_shutdown_signals() {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if apc_signal_info.installed > 0 as ::core::ffi::c_int {
         i = 0 as ::core::ffi::c_int;

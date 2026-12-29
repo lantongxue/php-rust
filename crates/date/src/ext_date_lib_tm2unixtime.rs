@@ -255,7 +255,7 @@ unsafe fn do_adjust_for_weekday(mut time: *mut timelib_time) {
     }
     (*time).relative.have_weekday_relative = 0 as ::core::ffi::c_uint;
 }
-pub unsafe extern "C" fn timelib_do_rel_normalize(
+pub unsafe fn timelib_do_rel_normalize(
     mut base: *mut timelib_time,
     mut rt: *mut timelib_rel_time,
 ) {
@@ -274,7 +274,7 @@ pub unsafe extern "C" fn timelib_do_rel_normalize(
     );
     do_range_limit(0 as timelib_sll, 12 as timelib_sll, 12 as timelib_sll, &mut (*rt).m, &mut (*rt).y);
 }
-pub unsafe extern "C" fn timelib_do_normalize(mut time: *mut timelib_time) {
+pub unsafe fn timelib_do_normalize(mut time: *mut timelib_time) {
     if (*time).us != TIMELIB_UNSET as timelib_sll {
         do_range_limit(0 as timelib_sll, 1000000 as timelib_sll, 1000000 as timelib_sll, &mut (*time).us, &mut (*time).s);
     }
@@ -497,7 +497,7 @@ unsafe fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut timelib_tz
     (*tz).sse += adjustment;
     timelib_set_timezone(tz, tzi);
 }
-pub unsafe extern "C" fn timelib_epoch_days_from_time(mut time: *mut timelib_time) -> timelib_sll {
+pub unsafe fn timelib_epoch_days_from_time(mut time: *mut timelib_time) -> timelib_sll {
     let mut y: timelib_sll = (*time).y;
     let mut era: timelib_sll = 0;
     let mut year_of_era: timelib_sll = 0;

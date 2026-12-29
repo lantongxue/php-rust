@@ -1193,7 +1193,7 @@ unsafe fn get_type(
     }
     return (*p).type_0;
 }
-extern "C" fn maxoff_t() -> off_t {
+fn maxoff_t() -> off_t {
     if ::core::mem::size_of::<off_t>() as usize
         == ::core::mem::size_of::<::core::ffi::c_int>() as usize
     {
@@ -1777,7 +1777,7 @@ unsafe fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
     }
     return if php_zend_type_core::value_is_zero(rv) { 1 as size_t } else { rv };
 }
-extern "C" fn typesize(mut type_0: ::core::ffi::c_int) -> size_t {
+fn typesize(mut type_0: ::core::ffi::c_int) -> size_t {
     match type_0 {
         FILE_BYTE => return 1 as size_t,
         FILE_SHORT
@@ -1986,7 +1986,7 @@ unsafe fn apprentice_magic_strength_1(mut m: *const magic) -> ssize_t {
     return val;
 }
 pub const MULT: ::core::ffi::c_uint = 10 as ::core::ffi::c_uint;
-pub unsafe extern "C" fn file_magic_strength(
+pub unsafe fn file_magic_strength(
     mut m: *const magic,
     mut nmagic: size_t,
 ) -> size_t {
@@ -3204,7 +3204,7 @@ unsafe fn string_modifier_check(
     }
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn get_op(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
+fn get_op(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
     match c as ::core::ffi::c_int {
         38 => return FILE_OPAND,
         124 => return FILE_OPOR,
@@ -5309,7 +5309,7 @@ unsafe fn hextoint(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
     return -(1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn file_showstr(
+pub unsafe fn file_showstr(
     mut fp: *mut FILE,
     mut s: *const ::core::ffi::c_char,
     mut len_0: size_t,
@@ -6171,7 +6171,7 @@ unsafe fn byteswap(mut magic: *mut magic, mut nmagic: uint32_t) {
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole2 as swap2;
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole4 as swap4;
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole8 as swap8;
-pub unsafe extern "C" fn file_varint2uintmax_t(
+pub unsafe fn file_varint2uintmax_t(
     mut us: *const ::core::ffi::c_uchar,
     mut t: ::core::ffi::c_int,
     mut l: *mut size_t,
@@ -6239,7 +6239,7 @@ unsafe fn bs1(mut m: *mut magic) {
         (*m)._u._mask = swap8((*m)._u._mask);
     };
 }
-pub unsafe extern "C" fn file_pstring_length_size(
+pub unsafe fn file_pstring_length_size(
     mut ms: *mut magic_set,
     mut m: *const magic,
 ) -> size_t {
@@ -6259,7 +6259,7 @@ pub unsafe extern "C" fn file_pstring_length_size(
         }
     };
 }
-pub unsafe extern "C" fn file_pstring_get_length(
+pub unsafe fn file_pstring_get_length(
     mut ms: *mut magic_set,
     mut m_0: *const magic,
     mut ss: *const ::core::ffi::c_char,
@@ -6321,7 +6321,7 @@ pub unsafe extern "C" fn file_pstring_get_length(
     }
     return len_0;
 }
-pub unsafe extern "C" fn file_magicfind(
+pub unsafe fn file_magicfind(
     mut ms: *mut magic_set,
     mut name: *const ::core::ffi::c_char,
     mut v: *mut mlist,

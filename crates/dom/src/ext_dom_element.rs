@@ -1005,7 +1005,7 @@ pub unsafe extern "C" fn dom_element_class_name_write(
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn dom_get_prop_checked_offset(
+pub unsafe fn dom_get_prop_checked_offset(
     mut obj: *mut dom_object,
     mut offset: uint32_t,
     mut name: *const ::core::ffi::c_char,
@@ -1013,7 +1013,7 @@ pub unsafe extern "C" fn dom_get_prop_checked_offset(
     return (&raw mut (*obj).std.properties_table as *mut zval).offset(offset as isize)
         as *mut zval;
 }
-pub unsafe extern "C" fn dom_element_class_list_zval(
+pub unsafe fn dom_element_class_list_zval(
     mut obj: *mut dom_object,
 ) -> *mut zval {
     return dom_get_prop_checked_offset(
@@ -5827,7 +5827,7 @@ pub unsafe extern "C" fn zim_Dom_Element_rename(
 pub const DOM_XHTML_NS_URI: [::core::ffi::c_char; 29] = { const __S: &[u8; 29] = b"http://www.w3.org/1999/xhtml\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-pub(crate) unsafe extern "C" fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
+pub(crate) unsafe fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_attr_class_entry
     } else {

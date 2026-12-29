@@ -648,7 +648,7 @@ unsafe fn dom_add_token(mut ht: *mut HashTable, mut token: *mut zend_string) {
     }) as uint32_t;
     zend_hash_add(ht, token as *mut zend_string, &raw mut zv);
 }
-pub unsafe extern "C" fn dom_ordered_set_parser(
+pub unsafe fn dom_ordered_set_parser(
     mut token_set: *mut HashTable,
     mut position: *const ::core::ffi::c_char,
     mut to_lowercase: bool,
@@ -669,7 +669,7 @@ pub unsafe extern "C" fn dom_ordered_set_parser(
         position = position.offset(strspn(position, ascii_whitespace) as isize);
     }
 }
-pub unsafe extern "C" fn dom_ordered_set_all_contained(
+pub unsafe fn dom_ordered_set_all_contained(
     mut token_set: *mut HashTable,
     mut value: *const ::core::ffi::c_char,
     mut to_lowercase: bool,
@@ -1134,7 +1134,7 @@ unsafe fn dom_token_list_ensure_set_up_to_date(
         xmlFree.expect("non-null function pointer")(value as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn dom_token_list_ctor(
+pub unsafe fn dom_token_list_ctor(
     mut intern: *mut dom_token_list_object,
     mut element_obj: *mut dom_object,
 ) {

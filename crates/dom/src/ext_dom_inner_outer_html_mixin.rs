@@ -1776,7 +1776,7 @@ unsafe fn dom_parse_fragment_ex(
         )
     };
 }
-pub unsafe extern "C" fn dom_parse_fragment(
+pub unsafe fn dom_parse_fragment(
     mut obj: *mut dom_object,
     mut context_node: xmlNodePtr,
     mut input: *const zend_string,

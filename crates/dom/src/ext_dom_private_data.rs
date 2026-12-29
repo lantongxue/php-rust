@@ -334,7 +334,7 @@ unsafe extern "C" fn php_dom_libxml_private_data_ns_hook(
         node as *const xmlNode,
     );
 }
-pub unsafe extern "C" fn php_dom_libxml_private_data_header(
+pub unsafe fn php_dom_libxml_private_data_header(
     mut private_data: *mut php_dom_private_data,
 ) -> *mut php_libxml_private_data_header {
     return if php_zend_type_core::ptr_is_absent(private_data.is_null()) {
@@ -343,7 +343,7 @@ pub unsafe extern "C" fn php_dom_libxml_private_data_header(
         &raw mut (*private_data).header
     };
 }
-pub unsafe extern "C" fn php_dom_ns_mapper_from_private(
+pub unsafe fn php_dom_ns_mapper_from_private(
     mut private_data: *mut php_dom_private_data,
 ) -> *mut php_dom_libxml_ns_mapper {
     return if php_zend_type_core::ptr_is_absent(private_data.is_null()) {
@@ -481,7 +481,7 @@ pub unsafe extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_d
     (*private_data).template_fragments = ::core::ptr::null_mut::<HashTable>();
     return private_data;
 }
-pub unsafe extern "C" fn php_dom_private_data_destroy(
+pub unsafe fn php_dom_private_data_destroy(
     mut data: *mut php_dom_private_data,
 ) {
     zend_hash_destroy(&raw mut (*data).ns_mapper.uri_to_prefix_map);
@@ -591,7 +591,7 @@ pub unsafe extern "C" fn php_dom_private_data_destroy(
     }
     _efree(data as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn php_dom_remove_templated_content_in_subtree(
+pub unsafe fn php_dom_remove_templated_content_in_subtree(
     mut private_data: *mut php_dom_private_data,
     mut base: xmlNodePtr,
 ) {
@@ -623,7 +623,7 @@ unsafe fn php_dom_free_templated_content(
     php_dom_remove_templated_content_in_subtree(private_data, base);
     xmlFreeNode(base);
 }
-pub unsafe extern "C" fn php_dom_add_templated_content(
+pub unsafe fn php_dom_add_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,
     mut fragment: xmlNodePtr,
@@ -715,7 +715,7 @@ pub unsafe extern "C" fn php_dom_add_templated_content(
         fragment as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn php_dom_retrieve_templated_content(
+pub unsafe fn php_dom_retrieve_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,
 ) -> xmlNodePtr {
@@ -728,7 +728,7 @@ pub unsafe extern "C" fn php_dom_retrieve_templated_content(
             as zend_ulong,
     ) as xmlNodePtr;
 }
-pub unsafe extern "C" fn php_dom_ensure_templated_content(
+pub unsafe fn php_dom_ensure_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: xmlNodePtr,
 ) -> xmlNodePtr {
@@ -750,7 +750,7 @@ pub unsafe extern "C" fn php_dom_ensure_templated_content(
     }
     return result;
 }
-pub unsafe extern "C" fn php_dom_remove_templated_content(
+pub unsafe fn php_dom_remove_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,
 ) {
@@ -768,7 +768,7 @@ pub unsafe extern "C" fn php_dom_remove_templated_content(
         }
     }
 }
-pub unsafe extern "C" fn php_dom_get_template_count(
+pub unsafe fn php_dom_get_template_count(
     mut private_data: *const php_dom_private_data,
 ) -> uint32_t {
     if php_zend_type_core::ptr_is_present((*private_data).template_fragments.is_null()) {
@@ -777,7 +777,7 @@ pub unsafe extern "C" fn php_dom_get_template_count(
         return 0 as uint32_t
     };
 }
-pub unsafe extern "C" fn dom_add_element_ns_hook(
+pub unsafe fn dom_add_element_ns_hook(
     mut private_data: *mut php_dom_private_data,
     mut element: xmlNodePtr,
 ) {

@@ -81,7 +81,7 @@ pub static mut timelib_error_messages: [*const ::core::ffi::c_char; 10] = [
     b"The embedded POSIX string is not valid\0" as *const u8 as *const ::core::ffi::c_char,
     b"The embedded POSIX string is empty\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-pub unsafe extern "C" fn timelib_get_error_message(
+pub unsafe fn timelib_get_error_message(
     mut error_code: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     let mut entries: ::core::ffi::c_int =
@@ -178,7 +178,7 @@ pub unsafe extern "C" fn timelib_rel_time_clone(
     );
     return tmp;
 }
-pub unsafe extern "C" fn timelib_time_tz_abbr_update(
+pub unsafe fn timelib_time_tz_abbr_update(
     mut tm: *mut timelib_time,
     mut tz_abbr: *const ::core::ffi::c_char,
 ) {
@@ -239,7 +239,7 @@ pub unsafe extern "C" fn timelib_time_offset_dtor(mut t: *mut timelib_time_offse
         t = ::core::ptr::null_mut::<timelib_time_offset>();
     }
 }
-pub unsafe extern "C" fn timelib_get_tz_abbr_ptr(
+pub unsafe fn timelib_get_tz_abbr_ptr(
     mut t: *mut timelib_time,
 ) -> *mut ::core::ffi::c_char {
     if php_zend_type_core::value_is_zero((*t).sse_uptodate) {
@@ -284,7 +284,7 @@ pub unsafe extern "C" fn timelib_date_to_int(
     }
     return (*d).sse as timelib_long;
 }
-pub unsafe extern "C" fn timelib_decimal_hour_to_hms(
+pub unsafe fn timelib_decimal_hour_to_hms(
     mut h: ::core::ffi::c_double,
     mut hour: *mut ::core::ffi::c_int,
     mut min: *mut ::core::ffi::c_int,
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn timelib_decimal_hour_to_hms(
         *hour = 0 as ::core::ffi::c_int - *hour;
     }
 }
-pub unsafe extern "C" fn timelib_hms_to_decimal_hour(
+pub unsafe fn timelib_hms_to_decimal_hour(
     mut hour: ::core::ffi::c_int,
     mut min: ::core::ffi::c_int,
     mut sec: ::core::ffi::c_int,
@@ -322,7 +322,7 @@ pub unsafe extern "C" fn timelib_hms_to_decimal_hour(
             - sec as ::core::ffi::c_double / 3600 as ::core::ffi::c_int as ::core::ffi::c_double;
     };
 }
-pub unsafe extern "C" fn timelib_hmsf_to_decimal_hour(
+pub unsafe fn timelib_hmsf_to_decimal_hour(
     mut hour: ::core::ffi::c_int,
     mut min: ::core::ffi::c_int,
     mut sec: ::core::ffi::c_int,
@@ -343,7 +343,7 @@ pub unsafe extern "C" fn timelib_hmsf_to_decimal_hour(
                 / 3600000000 as ::core::ffi::c_longlong as ::core::ffi::c_double;
     };
 }
-pub extern "C" fn timelib_hms_to_seconds(
+pub fn timelib_hms_to_seconds(
     mut h: timelib_sll,
     mut m: timelib_sll,
     mut s: timelib_sll,
@@ -642,7 +642,7 @@ pub unsafe extern "C" fn timelib_strcasecmp(
     }
     return len1.wrapping_sub(len2) as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn timelib_strncasecmp(
+pub unsafe fn timelib_strncasecmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -684,7 +684,7 @@ pub unsafe extern "C" fn timelib_strncasecmp(
         .wrapping_sub((if length < len2 { length } else { len2 }))
         as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn timelib_dump_date(
+pub unsafe fn timelib_dump_date(
     mut d: *mut timelib_time,
     mut options: ::core::ffi::c_int,
 ) {
@@ -824,7 +824,7 @@ pub unsafe extern "C" fn timelib_dump_date(
     }
     printf(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-pub unsafe extern "C" fn timelib_dump_rel_time(mut d: *mut timelib_rel_time) {
+pub unsafe fn timelib_dump_rel_time(mut d: *mut timelib_rel_time) {
     printf(
         b"%3lldY %3lldM %3lldD / %3lldH %3lldM %3lldS (days: %lld)%s\0" as *const u8
             as *const ::core::ffi::c_char,

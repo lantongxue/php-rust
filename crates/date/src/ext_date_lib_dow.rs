@@ -51,7 +51,7 @@ pub unsafe extern "C" fn timelib_day_of_week(
 ) -> timelib_sll {
     return timelib_day_of_week_ex(y, m, d, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn timelib_iso_day_of_week(
+pub unsafe fn timelib_iso_day_of_week(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,
@@ -141,7 +141,7 @@ pub unsafe extern "C" fn timelib_days_in_month(
 ) -> timelib_sll {
     return crate::date_core::days_in_month(y, m);
 }
-pub unsafe extern "C" fn timelib_isoweek_from_date(
+pub unsafe fn timelib_isoweek_from_date(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,
@@ -206,7 +206,7 @@ pub unsafe extern "C" fn timelib_isoweek_from_date(
         }
     }
 }
-pub unsafe extern "C" fn timelib_isodate_from_date(
+pub unsafe fn timelib_isodate_from_date(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,
@@ -234,7 +234,7 @@ pub unsafe extern "C" fn timelib_daynr_from_weeknr(
         });
     return day + (iw - 1 as timelib_sll) * 7 as timelib_sll + id;
 }
-pub unsafe extern "C" fn timelib_date_from_isodate(
+pub unsafe fn timelib_date_from_isodate(
     mut iy: timelib_sll,
     mut iw: timelib_sll,
     mut id: timelib_sll,

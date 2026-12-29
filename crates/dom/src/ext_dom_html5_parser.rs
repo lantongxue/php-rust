@@ -1122,7 +1122,7 @@ unsafe fn lexbor_libxml2_bridge_work_list_item_push(
     (*item).in_template = in_template;
     return true_0 != 0;
 }
-extern "C" fn sanitize_line_nr(mut line: size_t) -> ::core::ffi::c_ushort {
+fn sanitize_line_nr(mut line: size_t) -> ::core::ffi::c_ushort {
     if line > USHRT_MAX as size_t {
         return USHRT_MAX as ::core::ffi::c_ushort;
     }
