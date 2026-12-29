@@ -497,7 +497,7 @@ pub(crate) unsafe extern "C" fn zend_safe_addmult(
     mut message: *const ::core::ffi::c_char,
 ) -> size_t {
     let mut overflow: bool = false;
-    let mut ret: size_t = zend_safe_address(nmemb, size, offset, &raw mut overflow);
+    let mut ret: size_t = zend_safe_address(nmemb, size, offset, &mut overflow);
     if overflow {
         zend_error_noreturn(
             E_ERROR,

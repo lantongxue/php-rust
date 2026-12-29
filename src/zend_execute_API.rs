@@ -1361,7 +1361,7 @@ pub unsafe extern "C" fn shutdown_destructors() {
     {
         let mut symbols: uint32_t = 0;
         loop {
-            symbols = zend_hash_num_elements(&raw mut executor_globals.symbol_table);
+            symbols = zend_hash_num_elements(&executor_globals.symbol_table);
             zend_hash_reverse_apply(
                 &raw mut executor_globals.symbol_table,
                 ::core::mem::transmute::<
@@ -1373,7 +1373,7 @@ pub unsafe extern "C" fn shutdown_destructors() {
             );
             if !crate::zend_type_core::shutdown_destructors_repeat(
                 symbols,
-                zend_hash_num_elements(&raw mut executor_globals.symbol_table),
+                zend_hash_num_elements(&executor_globals.symbol_table),
             ) {
                 break;
             }
@@ -1777,13 +1777,13 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             }
             _idx_1 = _idx_1.wrapping_sub(1);
         }
-        if zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int
+        if zval_get_type(&raw const executor_globals.user_error_handler) as ::core::ffi::c_int
             != IS_UNDEF
         {
             zval_ptr_dtor(&raw mut executor_globals.user_error_handler);
             executor_globals.user_error_handler.u1.type_info = IS_UNDEF as uint32_t;
         }
-        if zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int
+        if zval_get_type(&raw const executor_globals.user_exception_handler) as ::core::ffi::c_int
             != IS_UNDEF
         {
             zval_ptr_dtor(&raw mut executor_globals.user_exception_handler);
@@ -2915,7 +2915,7 @@ pub unsafe extern "C" fn zend_call_function(
                         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                     })
                         as *mut zend_reference;
-                    zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                    zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                     let mut _z1_0: *mut zval = &raw mut (*_ref).val;
                     let mut _z2_0: *const zval = arg;
@@ -3192,7 +3192,7 @@ pub unsafe extern "C" fn zend_call_function(
                             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                         })
                             as *mut zend_reference;
-                        zend_gc_set_refcount(&raw mut (*_ref_0).gc, 1 as uint32_t);
+                        zend_gc_set_refcount(&mut (*_ref_0).gc, 1 as uint32_t);
                         (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
                         let mut _z1_2: *mut zval = &raw mut (*_ref_0).val;
                         let mut _z2_2: *const zval = arg_0;
@@ -3545,11 +3545,11 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
     let mut ce_cache: uint32_t = 0 as uint32_t;
     if crate::zend_type_core::lookup_cache_usable(
         zstr_has_ce_cache(name),
-        zend_gc_refcount(&raw mut (*name).gc),
+        zend_gc_refcount(&*(&(*name).gc)),
         ::core::mem::size_of::<*mut ::core::ffi::c_void>(),
         compiler_globals.map_ptr_last,
     ) {
-        ce_cache = zend_gc_refcount(&raw mut (*name).gc);
+        ce_cache = zend_gc_refcount(&*(&(*name).gc));
         ce = *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(ce_cache as isize)
             as *mut *mut ::core::ffi::c_void as *mut *mut zend_class_entry);
         if crate::zend_type_core::ptr_is_present(ce.is_null()) {
@@ -3862,7 +3862,7 @@ pub unsafe extern "C" fn zend_get_called_scope(
 ) -> *mut zend_class_entry {
     while crate::zend_type_core::ptr_is_present(ex.is_null()) {
         match crate::zend_type_core::called_scope_decision(
-            zval_get_type(&raw mut (*ex).This) as ::core::ffi::c_int,
+            zval_get_type(&raw const (*ex).This) as ::core::ffi::c_int,
             crate::zend_type_core::ptr_is_present((*ex).This.value.ce.is_null()),
             crate::zend_type_core::ptr_is_absent((*ex).func.is_null()),
             if crate::zend_type_core::ptr_is_absent((*ex).func.is_null()) {
@@ -3892,7 +3892,7 @@ pub unsafe extern "C" fn zend_get_called_scope(
 pub unsafe extern "C" fn zend_get_this_object(mut ex: *mut zend_execute_data) -> *mut zend_object {
     while crate::zend_type_core::ptr_is_present(ex.is_null()) {
         match crate::zend_type_core::this_object_decision(
-            zval_get_type(&raw mut (*ex).This) as ::core::ffi::c_int,
+            zval_get_type(&raw const (*ex).This) as ::core::ffi::c_int,
             crate::zend_type_core::ptr_is_absent((*ex).func.is_null()),
             if crate::zend_type_core::ptr_is_absent((*ex).func.is_null()) {
                 0 as ::core::ffi::c_int
@@ -4059,7 +4059,7 @@ pub unsafe extern "C" fn zend_eval_stringl(
             );
         }
         executor_globals.bailout = __orig_bailout;
-        if zval_get_type(&raw mut local_retval) as ::core::ffi::c_int != IS_UNDEF {
+        if zval_get_type(&raw const local_retval) as ::core::ffi::c_int != IS_UNDEF {
             if crate::zend_type_core::ptr_is_present(retval_ptr.is_null()) {
                 let mut _z1: *mut zval = retval_ptr;
                 let mut _z2: *const zval = &raw mut local_retval;

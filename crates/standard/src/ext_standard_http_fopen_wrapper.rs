@@ -2013,7 +2013,7 @@ unsafe fn php_stream_url_wrap_http_ex(
                         (*tmp).len,
                         false,
                     ) as *mut zend_string;
-                } else if zend_gc_refcount(&raw mut (*tmp).gc) > 1 as uint32_t {
+                } else if zend_gc_refcount(&(*tmp).gc) > 1 as uint32_t {
                     zend_gc_delref(&raw mut (*tmp).gc);
                     tmp = zend_string_init(
                         &raw mut (*tmp).val as *mut ::core::ffi::c_char,

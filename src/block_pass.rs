@@ -1070,24 +1070,18 @@ unsafe fn zend_optimize_block(
                         *opt_count = (*opt_count).wrapping_add(1);
                     }
                 } else if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
-                    && zval_get_type(
-                        (*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval) as ::core::ffi::c_int
                         != IS_DOUBLE
                 {
                     if last_op == opline.offset(-(1 as ::core::ffi::c_int as isize)) {
                         let mut l: size_t = 0;
                         let mut old_len: size_t = 0;
-                        if zval_get_type(
-                            (*op_array).literals.offset((*opline).op1.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        if zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             != IS_STRING
                         {
-                            if zval_get_type(
-                                (*op_array).literals.offset((*opline).op1.constant as isize)
-                                    as *mut zval,
-                            ) as ::core::ffi::c_int
+                            if zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize)
+                                    as *mut zval) as ::core::ffi::c_int
                                 != IS_STRING
                             {
                                 _convert_to_string(
@@ -1096,20 +1090,16 @@ unsafe fn zend_optimize_block(
                                 );
                             }
                         }
-                        if zval_get_type(
-                            (*op_array)
+                        if zval_get_type((*op_array)
                                 .literals
                                 .offset((*last_op).op1.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                                as *mut zval) as ::core::ffi::c_int
                             != IS_STRING
                         {
-                            if zval_get_type(
-                                (*op_array)
+                            if zval_get_type((*op_array)
                                     .literals
                                     .offset((*last_op).op1.constant as isize)
-                                    as *mut zval,
-                            ) as ::core::ffi::c_int
+                                    as *mut zval) as ::core::ffi::c_int
                                 != IS_STRING
                             {
                                 _convert_to_string(
@@ -1472,23 +1462,17 @@ unsafe fn zend_optimize_block(
                 {
                     current_block = 13364955594635188212;
                 } else if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
-                    && (zval_get_type(
-                        (*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && (zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval) as ::core::ffi::c_int
                         == IS_FALSE
-                        || zval_get_type(
-                            (*op_array).literals.offset((*opline).op1.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        || zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             == IS_TRUE)
                 {
                     (*opline).opcode = (if ((*opline).opcode as ::core::ffi::c_int
                         != ZEND_IS_NOT_EQUAL)
                         as ::core::ffi::c_int
-                        == (zval_get_type(
-                            (*op_array).literals.offset((*opline).op1.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        == (zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             == IS_TRUE) as ::core::ffi::c_int
                     {
                         ZEND_BOOL
@@ -1502,23 +1486,17 @@ unsafe fn zend_optimize_block(
                     *opt_count = (*opt_count).wrapping_add(1);
                     current_block = 12717666219052991185;
                 } else if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                    && (zval_get_type(
-                        (*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && (zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int
                         == IS_FALSE
-                        || zval_get_type(
-                            (*op_array).literals.offset((*opline).op2.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        || zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             == IS_TRUE)
                 {
                     (*opline).opcode = (if ((*opline).opcode as ::core::ffi::c_int
                         != ZEND_IS_NOT_EQUAL)
                         as ::core::ffi::c_int
-                        == (zval_get_type(
-                            (*op_array).literals.offset((*opline).op2.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        == (zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             == IS_TRUE) as ::core::ffi::c_int
                     {
                         ZEND_BOOL
@@ -1548,22 +1526,16 @@ unsafe fn zend_optimize_block(
                 {
                     current_block = 13364955594635188212;
                 } else if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
-                    && (zval_get_type(
-                        (*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && (zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval) as ::core::ffi::c_int
                         <= IS_TRUE
-                        && zval_get_type(
-                            (*op_array).literals.offset((*opline).op1.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        && zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             >= IS_NULL)
                 {
                     (*opline).opcode = ZEND_TYPE_CHECK as uint8_t;
                     (*opline).extended_value = ((1 as ::core::ffi::c_int)
-                        << zval_get_type(
-                            (*op_array).literals.offset((*opline).op1.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int)
+                        << zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int)
                         as uint32_t;
                     (*opline).op1_type = (*opline).op2_type;
                     (*opline).op1 = (*opline).op2;
@@ -1572,22 +1544,16 @@ unsafe fn zend_optimize_block(
                     *opt_count = (*opt_count).wrapping_add(1);
                     current_block = 9497109352828989567;
                 } else if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                    && (zval_get_type(
-                        (*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && (zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int
                         <= IS_TRUE
-                        && zval_get_type(
-                            (*op_array).literals.offset((*opline).op2.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        && zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             >= IS_NULL)
                 {
                     (*opline).opcode = ZEND_TYPE_CHECK as uint8_t;
                     (*opline).extended_value = ((1 as ::core::ffi::c_int)
-                        << zval_get_type(
-                            (*op_array).literals.offset((*opline).op2.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int)
+                        << zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int)
                         as uint32_t;
                     (*opline).op2_type = IS_UNUSED as uint8_t;
                     (*opline).op2.num = -(1 as ::core::ffi::c_int) as uint32_t;
@@ -1825,16 +1791,12 @@ unsafe fn zend_optimize_block(
                         {
                             let mut l_0: size_t = 0;
                             let mut old_len_0: size_t = 0;
-                            if zval_get_type(
-                                (*op_array).literals.offset((*opline).op2.constant as isize)
-                                    as *mut zval,
-                            ) as ::core::ffi::c_int
+                            if zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                    as *mut zval) as ::core::ffi::c_int
                                 != IS_STRING
                             {
-                                if zval_get_type(
-                                    (*op_array).literals.offset((*opline).op2.constant as isize)
-                                        as *mut zval,
-                                ) as ::core::ffi::c_int
+                                if zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                        as *mut zval) as ::core::ffi::c_int
                                     != IS_STRING
                                 {
                                     _convert_to_string(
@@ -1843,16 +1805,12 @@ unsafe fn zend_optimize_block(
                                     );
                                 }
                             }
-                            if zval_get_type(
-                                (*op_array).literals.offset((*src).op2.constant as isize)
-                                    as *mut zval,
-                            ) as ::core::ffi::c_int
+                            if zval_get_type((*op_array).literals.offset((*src).op2.constant as isize)
+                                    as *mut zval) as ::core::ffi::c_int
                                 != IS_STRING
                             {
-                                if zval_get_type(
-                                    (*op_array).literals.offset((*src).op2.constant as isize)
-                                        as *mut zval,
-                                ) as ::core::ffi::c_int
+                                if zval_get_type((*op_array).literals.offset((*src).op2.constant as isize)
+                                        as *mut zval) as ::core::ffi::c_int
                                     != IS_STRING
                                 {
                                     _convert_to_string(
@@ -2057,10 +2015,8 @@ unsafe fn zend_optimize_block(
                         }
                     }
                     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
-                        && zval_get_type(
-                            (*op_array).literals.offset((*opline).op1.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        && zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             == IS_STRING
                         && (*(*(*op_array).literals.offset((*opline).op1.constant as isize))
                             .value
@@ -2083,10 +2039,8 @@ unsafe fn zend_optimize_block(
                         (*opline).op2.var = 0 as uint32_t;
                         *opt_count = (*opt_count).wrapping_add(1);
                     } else if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                        && zval_get_type(
-                            (*op_array).literals.offset((*opline).op2.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        && zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             == IS_STRING
                         && (*(*(*op_array).literals.offset((*opline).op2.constant as isize))
                             .value

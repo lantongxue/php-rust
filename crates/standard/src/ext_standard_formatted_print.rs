@@ -1527,7 +1527,7 @@ unsafe fn php_formatted_print_get_array(
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut n: ::core::ffi::c_int = 0;
-    n = zend_hash_num_elements(array) as ::core::ffi::c_int;
+    n = zend_hash_num_elements(&*(array)) as ::core::ffi::c_int;
     args = _safe_emalloc(
         n as size_t,
         ::core::mem::size_of::<zval>() as size_t,

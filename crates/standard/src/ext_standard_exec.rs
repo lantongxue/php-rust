@@ -1114,7 +1114,7 @@ unsafe fn php_exec_ex(
             }
             let mut __zv_2: *mut zval = ret_array;
             let mut _arr_2: *mut zend_array = (*__zv_2).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr_2).gc) > 1 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_refcount(&(*_arr_2).gc) > 1 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {

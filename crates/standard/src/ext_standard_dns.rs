@@ -5425,7 +5425,7 @@ pub unsafe extern "C" fn zif_dns_get_mx(
     }
     __res_nclose(handle as res_state);
     _php_dns_free_res(handle);
-    (*return_value).u1.type_info = (if zend_hash_num_elements((*mx_list).value.arr) != 0 as uint32_t
+    (*return_value).u1.type_info = (if zend_hash_num_elements(&*((*mx_list).value.arr)) != 0 as uint32_t
     {
         IS_TRUE
     } else {

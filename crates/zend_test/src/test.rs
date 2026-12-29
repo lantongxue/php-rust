@@ -5998,7 +5998,7 @@ unsafe extern "C" fn zif_zend_test_fill_packed_array(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                     {
                         let mut __arr: *mut zend_array = zend_array_dup(_arr)
                             as *mut zend_array;

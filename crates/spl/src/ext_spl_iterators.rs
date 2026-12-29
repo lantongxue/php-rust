@@ -1110,9 +1110,7 @@ unsafe extern "C" fn spl_recursive_it_dtor(mut _iter: *mut zend_object_iterator)
     let mut sub_iter: *mut zend_object_iterator = ::core::ptr::null_mut::<zend_object_iterator>();
     if php_zend_type_core::ptr_is_present((*object).iterators.is_null()) {
         while (*object).level > 0 as ::core::ffi::c_int {
-            if !(zval_get_type(
-                &raw mut (*(*object).iterators.offset((*object).level as isize)).zobject,
-            ) as ::core::ffi::c_int
+            if !(zval_get_type(&raw mut (*(*object).iterators.offset((*object).level as isize)).zobject) as ::core::ffi::c_int
                 == IS_UNDEF)
             {
                 sub_iter = (*(*object).iterators.offset((*object).level as isize)).iterator;
@@ -4162,9 +4160,7 @@ pub unsafe extern "C" fn zim_RecursiveCallbackFilterIterator_getChildren(
         b"getchildren\0" as *const u8 as *const ::core::ffi::c_char,
         (&raw mut params as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval,
     );
-    if zval_get_type(
-        (&raw mut params as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval,
-    ) as ::core::ffi::c_int
+    if zval_get_type((&raw mut params as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int
         == IS_UNDEF
     {
         return;
@@ -4396,7 +4392,7 @@ pub unsafe extern "C" fn zim_RegexIterator_accept(
                 -(1 as ::core::ffi::c_int) as zend_long,
                 (*intern).u.regex.preg_flags,
             );
-            count = zend_hash_num_elements((*intern).current.data.value.arr) as size_t;
+            count = zend_hash_num_elements(&*((*intern).current.data.value.arr)) as size_t;
             (*return_value).u1.type_info = (if count > 1 as size_t {
                 IS_TRUE
             } else {
@@ -4818,7 +4814,7 @@ pub unsafe extern "C" fn zim_RecursiveRegexIterator_accept(
         return;
     } else if zval_get_type(&raw mut (*intern).current.data) as ::core::ffi::c_int == IS_ARRAY {
         (*return_value).u1.type_info =
-            (if zend_hash_num_elements((*intern).current.data.value.arr) > 0 as uint32_t {
+            (if zend_hash_num_elements(&*((*intern).current.data.value.arr)) > 0 as uint32_t {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -5925,7 +5921,7 @@ pub unsafe extern "C" fn zim_CachingIterator_count(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_hash_num_elements((*intern).u.caching.zcache.value.arr) as zend_long;
+    (*__z).value.lval = zend_hash_num_elements(&*((*intern).u.caching.zcache.value.arr)) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -7092,7 +7088,7 @@ pub unsafe extern "C" fn zif_iterator_count(
         return;
     }
     if zval_get_type(obj) as ::core::ffi::c_int == IS_ARRAY {
-        count = zend_hash_num_elements((*obj).value.arr) as zend_long;
+        count = zend_hash_num_elements(&*((*obj).value.arr)) as zend_long;
     } else if spl_iterator_apply(
         obj,
         Some(

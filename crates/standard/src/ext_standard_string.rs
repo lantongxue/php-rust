@@ -3174,7 +3174,7 @@ pub unsafe extern "C" fn php_implode(
     let mut strings: *mut C2RustUnnamed_16 = ::core::ptr::null_mut::<C2RustUnnamed_16>();
     let mut ptr: *mut C2RustUnnamed_16 = ::core::ptr::null_mut::<C2RustUnnamed_16>();
     let mut use_heap: bool = false;
-    numelems = zend_hash_num_elements(pieces);
+    numelems = zend_hash_num_elements(&*(pieces));
     if php_zend_type_core::value_is_zero(numelems) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
@@ -9088,7 +9088,7 @@ unsafe fn php_strtr_array_ex(
         let mut key_used: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         _zend_hash_init(
             &raw mut str_hash,
-            zend_hash_num_elements(pats),
+            zend_hash_num_elements(&*(pats)),
             None,
             false,
         );
@@ -9767,7 +9767,7 @@ unsafe fn php_strtr_array(
     mut from_ht: *mut HashTable,
 ) {
     let mut current_block: u64;
-    if zend_hash_num_elements(from_ht) < 1 as uint32_t {
+    if zend_hash_num_elements(&*(from_ht)) < 1 as uint32_t {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = str;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -9780,7 +9780,7 @@ unsafe fn php_strtr_array(
         return;
     }
     zend_gc_try_addref(&raw mut (*from_ht).gc);
-    if zend_hash_num_elements(from_ht) == 1 as uint32_t {
+    if zend_hash_num_elements(&*(from_ht)) == 1 as uint32_t {
         let mut num_key: zend_long = 0;
         let mut str_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();

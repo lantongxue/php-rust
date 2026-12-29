@@ -934,8 +934,8 @@ unsafe fn set_value(
             == PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int
     {
         if zval_get_type(value) as ::core::ffi::c_int != zval_get_type(new) as ::core::ffi::c_int
-            || zend_hash_num_elements((*new).value.arr)
-                != zend_hash_num_elements((*value).value.arr)
+            || zend_hash_num_elements(&*((*new).value.arr))
+                != zend_hash_num_elements(&*((*value).value.arr))
         {
             zval_ptr_dtor_nogc(value as *mut zval);
             let mut _z1_0: *mut zval = value;
@@ -1147,7 +1147,7 @@ unsafe fn ct_eval_binary_op(
 #[inline]
 unsafe fn ct_eval_bool_cast(mut result: *mut zval, mut op: *mut zval) -> zend_result {
     if zval_get_type(op) as ::core::ffi::c_int == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int {
-        if zend_hash_num_elements((*op).value.arr) == 0 as uint32_t {
+        if zend_hash_num_elements(&*((*op).value.arr)) == 0 as uint32_t {
             return FAILURE;
         }
         (*result).u1.type_info = IS_TRUE as uint32_t;
@@ -1310,7 +1310,7 @@ unsafe fn ct_eval_isset_isempty(
         == SUCCESS as ::core::ffi::c_int
     {
         (*result).u1.type_info =
-            (if zval_get_type(&raw mut zv) as ::core::ffi::c_int == 2 as ::core::ffi::c_int {
+            (if zval_get_type(&raw const zv) as ::core::ffi::c_int == 2 as ::core::ffi::c_int {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -1410,7 +1410,7 @@ unsafe fn ct_eval_add_array_elem(
     if crate::zend_type_core::ptr_is_absent(key.is_null()) {
         let mut __zv: *mut zval = result;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_refcount(&*(&(*_arr).gc)) > 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -1436,7 +1436,7 @@ unsafe fn ct_eval_add_array_elem(
         IS_NULL => {
             let mut __zv_0: *mut zval = result;
             let mut _arr_0: *mut zend_array = (*__zv_0).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr_0).gc) > 1 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_refcount(&*(&(*_arr_0).gc)) > 1 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -1455,7 +1455,7 @@ unsafe fn ct_eval_add_array_elem(
         IS_FALSE => {
             let mut __zv_1: *mut zval = result;
             let mut _arr_1: *mut zend_array = (*__zv_1).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr_1).gc) > 1 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_refcount(&*(&(*_arr_1).gc)) > 1 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -1474,7 +1474,7 @@ unsafe fn ct_eval_add_array_elem(
         IS_TRUE => {
             let mut __zv_2: *mut zval = result;
             let mut _arr_2: *mut zend_array = (*__zv_2).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr_2).gc) > 1 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_refcount(&*(&(*_arr_2).gc)) > 1 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -1493,7 +1493,7 @@ unsafe fn ct_eval_add_array_elem(
         IS_LONG => {
             let mut __zv_3: *mut zval = result;
             let mut _arr_3: *mut zend_array = (*__zv_3).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr_3).gc) > 1 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_refcount(&*(&(*_arr_3).gc)) > 1 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -1516,7 +1516,7 @@ unsafe fn ct_eval_add_array_elem(
             }
             let mut __zv_4: *mut zval = result;
             let mut _arr_4: *mut zend_array = (*__zv_4).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr_4).gc) > 1 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_refcount(&*(&(*_arr_4).gc)) > 1 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -1535,7 +1535,7 @@ unsafe fn ct_eval_add_array_elem(
         IS_STRING => {
             let mut __zv_5: *mut zval = result;
             let mut _arr_5: *mut zend_array = (*__zv_5).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr_5).gc) > 1 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_refcount(&*(&(*_arr_5).gc)) > 1 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -1571,7 +1571,7 @@ unsafe fn ct_eval_add_array_unpack(
     }
     let mut __zv: *mut zval = result;
     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_refcount(&*(&(*_arr).gc)) > 1 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2024,15 +2024,10 @@ unsafe extern "C" fn can_ct_eval_func_call(
                 && zval_get_type(*args.offset(1 as ::core::ffi::c_int as isize))
                     as ::core::ffi::c_int
                     == IS_LONG
-                && zend_safe_address(
-                    (*(**args.offset(0 as ::core::ffi::c_int as isize))
+                && zend_safe_address((*(**args.offset(0 as ::core::ffi::c_int as isize))
                         .value
                         .str_0)
-                        .len,
-                    (**args.offset(1 as ::core::ffi::c_int as isize)).value.lval as size_t,
-                    0 as size_t,
-                    &raw mut overflow,
-                ) < (64 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t
+                        .len, (**args.offset(1 as ::core::ffi::c_int as isize)).value.lval as size_t, 0 as size_t, &mut overflow) < (64 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t
                 && !overflow;
         }
         return false_0 != 0;
@@ -2327,7 +2322,7 @@ unsafe extern "C" fn sccp_visit_instr(
                     }
                 }
                 if crate::zend_type_core::ptr_is_absent(op2.is_null())
-                    && zval_get_type(&raw mut zv) as ::core::ffi::c_int
+                    && zval_get_type(&raw const zv) as ::core::ffi::c_int
                         == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
                 {
                     if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
@@ -2640,7 +2635,7 @@ unsafe extern "C" fn sccp_visit_instr(
                 }
                 if crate::zend_type_core::ptr_is_present(op1.is_null()) {
                     if crate::zend_type_core::ptr_is_absent(op2.is_null())
-                        && zval_get_type(&raw mut zv) as ::core::ffi::c_int
+                        && zval_get_type(&raw const zv) as ::core::ffi::c_int
                             == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
                     {
                         if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
@@ -3216,7 +3211,7 @@ unsafe extern "C" fn sccp_visit_instr(
                 return;
             }
             if zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY
-                && zend_hash_num_elements((*op1).value.arr) == 0 as uint32_t
+                && zend_hash_num_elements(&*((*op1).value.arr)) == 0 as uint32_t
             {
                 zv.u1.type_info = IS_NULL as uint32_t;
                 if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
@@ -3232,7 +3227,7 @@ unsafe extern "C" fn sccp_visit_instr(
             }
             if zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY {
                 let mut __z_0: *mut zval = &raw mut zv;
-                (*__z_0).value.lval = zend_hash_num_elements((*op1).value.arr) as zend_long;
+                (*__z_0).value.lval = zend_hash_num_elements(&*((*op1).value.arr)) as zend_long;
                 (*__z_0).u1.type_info = IS_LONG as uint32_t;
                 if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
                     set_value(scdf, ctx, (*ssa_op).result_def, &raw mut zv);
@@ -3511,9 +3506,7 @@ unsafe extern "C" fn sccp_visit_instr(
                     .literals
                     .offset((*(*call_0).caller_init_opline).op2.constant as isize);
                 if !((*ssa_op).result_def < 0 as ::core::ffi::c_int
-                    || zval_get_type(
-                        (*ctx).values.offset((*ssa_op).result_def as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    || zval_get_type((*ctx).values.offset((*ssa_op).result_def as isize) as *mut zval) as ::core::ffi::c_int
                         == BOT as ::core::ffi::c_int)
                 {
                     if (*call_0).num_args > 3 as ::core::ffi::c_int
@@ -3571,9 +3564,7 @@ unsafe extern "C" fn sccp_visit_instr(
                             }
                             i += 1;
                         }
-                        if zval_get_type(
-                            (*ctx).values.offset((*ssa_op).result_def as isize) as *mut zval
-                        ) as ::core::ffi::c_int
+                        if zval_get_type((*ctx).values.offset((*ssa_op).result_def as isize) as *mut zval) as ::core::ffi::c_int
                             == TOP as ::core::ffi::c_int
                         {
                             if ct_eval_func_call(
@@ -3857,7 +3848,7 @@ unsafe extern "C" fn sccp_mark_feasible_successors(
                 );
                 return;
             }
-            s = (zval_get_type(&raw mut zv) as ::core::ffi::c_int == IS_TRUE) as ::core::ffi::c_int;
+            s = (zval_get_type(&raw const zv) as ::core::ffi::c_int == IS_TRUE) as ::core::ffi::c_int;
         }
         ZEND_JMPNZ | ZEND_JMPNZ_EX | ZEND_JMP_SET => {
             if ct_eval_bool_cast(&raw mut zv, op1) as ::core::ffi::c_int
@@ -3875,7 +3866,7 @@ unsafe extern "C" fn sccp_mark_feasible_successors(
                 );
                 return;
             }
-            s = (zval_get_type(&raw mut zv) as ::core::ffi::c_int == IS_FALSE)
+            s = (zval_get_type(&raw const zv) as ::core::ffi::c_int == IS_FALSE)
                 as ::core::ffi::c_int;
         }
         ZEND_COALESCE => {
@@ -3888,7 +3879,7 @@ unsafe extern "C" fn sccp_mark_feasible_successors(
             if zval_get_type(op1) as ::core::ffi::c_int != IS_ARRAY
                 || zval_get_type(op1) as ::core::ffi::c_int
                     == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
-                    && zend_hash_num_elements((*op1).value.arr) == 0 as uint32_t
+                    && zend_hash_num_elements(&*((*op1).value.arr)) == 0 as uint32_t
             {
                 scdf_mark_edge_feasible(
                     scdf,
@@ -3902,7 +3893,7 @@ unsafe extern "C" fn sccp_mark_feasible_successors(
                 );
                 return;
             }
-            s = (zend_hash_num_elements((*op1).value.arr) != 0 as uint32_t) as ::core::ffi::c_int;
+            s = (zend_hash_num_elements(&*((*op1).value.arr)) != 0 as uint32_t) as ::core::ffi::c_int;
         }
         ZEND_SWITCH_LONG | ZEND_SWITCH_STRING | ZEND_MATCH => {
             let mut strict_comparison: bool = (*opline).opcode as ::core::ffi::c_int == ZEND_MATCH;

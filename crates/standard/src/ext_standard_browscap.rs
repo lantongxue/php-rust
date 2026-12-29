@@ -1089,7 +1089,7 @@ unsafe fn browscap_intern_str_ci(
         ));
         alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
     }) as *mut zend_string;
-    zend_gc_set_refcount(&raw mut (*lcname).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*lcname).gc, 1 as uint32_t);
     (*lcname).gc.u.type_info = GC_STRING as uint32_t;
     (*lcname).h = 0 as zend_ulong;
     (*lcname).len = (*str).len;
@@ -2391,7 +2391,7 @@ unsafe fn browser_reg_compare(
         ));
         alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
     }) as *mut zend_string;
-    zend_gc_set_refcount(&raw mut (*pattern_lc).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*pattern_lc).gc, 1 as uint32_t);
     (*pattern_lc).gc.u.type_info = GC_STRING as uint32_t;
     (*pattern_lc).h = 0 as zend_ulong;
     (*pattern_lc).len = (*(*entry).pattern).len;
@@ -2604,10 +2604,8 @@ pub unsafe extern "C" fn zif_get_browser(
     }
     if php_zend_type_core::ptr_is_absent(agent_name.is_null()) {
         let mut http_user_agent: *mut zval = ::core::ptr::null_mut::<zval>();
-        if zval_get_type(
-            (&raw mut core_globals.http_globals as *mut zval)
-                .offset(3 as ::core::ffi::c_int as isize) as *mut zval,
-        ) as ::core::ffi::c_int
+        if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+                .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int
             == IS_ARRAY
             || zend_is_auto_global(
                 *zend_known_strings

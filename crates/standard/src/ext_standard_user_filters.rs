@@ -1110,7 +1110,7 @@ unsafe extern "C" fn userfilter_filter(
         } else {
             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
         }) as *mut zend_reference;
-        zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+        zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
         let mut _z1: *mut zval = &raw mut (*_ref).val;
         let mut _z2: *const zval = __zv;

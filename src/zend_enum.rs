@@ -2884,7 +2884,7 @@ unsafe fn create_enum_case_ast(
     }) as *mut ::core::ffi::c_char;
     let mut ref_0: *mut zend_ast_ref = p as *mut zend_ast_ref;
     p = p.offset(::core::mem::size_of::<zend_ast_ref>() as usize as isize);
-    zend_gc_set_refcount(&raw mut (*ref_0).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*ref_0).gc, 1 as uint32_t);
     (*ref_0).gc.u.type_info = (GC_CONSTANT_AST | GC_PERSISTENT | GC_IMMUTABLE) as uint32_t;
     let mut ast: *mut zend_ast = p as *mut zend_ast;
     p = p.offset(zend_ast_size(3 as uint32_t) as isize);
@@ -3031,7 +3031,7 @@ pub unsafe extern "C" fn zend_enum_add_case_cstr(
 unsafe fn zend_enum_case_from_class_constant(
     mut c: *mut zend_class_constant,
 ) -> *mut zend_object {
-    if zval_get_type(&raw mut (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+    if zval_get_type(&raw const (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
         if zval_update_constant_ex(&raw mut (*c).value, (*c).ce) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {

@@ -1749,7 +1749,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                         } else {
                             2 as ::core::ffi::c_int
                         }) as uint32_t)
-                            .wrapping_add(zend_hash_num_elements(jumptable_0))
+                            .wrapping_add(zend_hash_num_elements(&*(jumptable_0)))
                             as ::core::ffi::c_int;
                     (*block).successors = zend_arena_calloc(
                         arena,

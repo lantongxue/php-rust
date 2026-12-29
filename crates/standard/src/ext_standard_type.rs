@@ -556,7 +556,7 @@ unsafe fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut current_block_1: u64;
-    if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(array as *const HashTable)) == 0 as uint32_t {
         current_block_1 = 16668937799742929182;
     } else {
         current_block_1 = 14916268686031723178;

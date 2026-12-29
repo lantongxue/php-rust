@@ -2090,7 +2090,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
             {
                 ret = FAILURE;
             } else if (*ast).attr as ::core::ffi::c_int
-                == zval_get_type(&raw mut op1) as ::core::ffi::c_int
+                == zval_get_type(&raw const op1) as ::core::ffi::c_int
             {
                 let mut _z1_1: *mut zval = result;
                 let mut _z2_1: *const zval = &raw mut op1;
@@ -2265,7 +2265,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 != 0
             {
                 ret = FAILURE;
-            } else if zval_get_type(&raw mut op1) as ::core::ffi::c_int > IS_NULL {
+            } else if zval_get_type(&raw const op1) as ::core::ffi::c_int > IS_NULL {
                 *result = op1;
             } else if (zend_ast_evaluate_ex(
                 result,
@@ -2458,7 +2458,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                     (*result).u1.type_info = IS_NULL as uint32_t;
                     return SUCCESS;
                 }
-                if zval_get_type(&raw mut op1) as ::core::ffi::c_int == IS_OBJECT {
+                if zval_get_type(&raw const op1) as ::core::ffi::c_int == IS_OBJECT {
                     zval_ptr_dtor_nogc(&raw mut op1);
                     zend_throw_error(
                         ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2567,9 +2567,9 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
             {
                 return FAILURE;
             }
-            if (zval_get_type(&raw mut op2) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
+            if (zval_get_type(&raw const op2) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
             {
-                zend_invalid_class_constant_type_error(zval_get_type(&raw mut op2));
+                zend_invalid_class_constant_type_error(zval_get_type(&raw const op2));
                 zval_ptr_dtor_nogc(&raw mut op2);
                 return FAILURE;
             }
@@ -3190,7 +3190,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 return SUCCESS;
             }
             if (*ast).kind as ::core::ffi::c_int == ZEND_AST_NULLSAFE_PROP as ::core::ffi::c_int
-                && zval_get_type(&raw mut op1) as ::core::ffi::c_int == IS_NULL
+                && zval_get_type(&raw const op1) as ::core::ffi::c_int == IS_NULL
             {
                 *short_circuited_ptr = true_0 != 0;
                 (*result).u1.type_info = IS_NULL as uint32_t;
@@ -3216,7 +3216,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 zval_ptr_dtor_nogc(&raw mut op2);
                 return FAILURE;
             }
-            if zval_get_type(&raw mut op1) as ::core::ffi::c_int != IS_OBJECT {
+            if zval_get_type(&raw const op1) as ::core::ffi::c_int != IS_OBJECT {
                 zend_wrong_property_read(&raw mut op1, &raw mut op2);
                 zval_ptr_dtor_nogc(&raw mut op1);
                 zval_ptr_dtor_nogc(&raw mut op2);
@@ -3519,7 +3519,7 @@ pub unsafe extern "C" fn zend_ast_copy(mut ast: *mut zend_ast) -> *mut zend_ast_
             .offset(::core::mem::size_of::<zend_ast_ref>() as usize as isize)
             as *mut zend_ast as *mut ::core::ffi::c_void,
     );
-    zend_gc_set_refcount(&raw mut (*ref_0).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*ref_0).gc, 1 as uint32_t);
     (*ref_0).gc.u.type_info = GC_CONSTANT_AST as uint32_t;
     return ref_0;
 }

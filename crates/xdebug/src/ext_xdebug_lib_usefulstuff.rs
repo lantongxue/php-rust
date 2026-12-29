@@ -1106,10 +1106,8 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
                         0 as ::core::ffi::c_int,
                     );
                     if php_zend_type_core::ptr_is_present(sess_name.is_null())
-                        && zval_get_type(
-                            (&raw mut core_globals.http_globals as *mut zval)
-                                .offset(2 as ::core::ffi::c_int as isize) as *mut zval,
-                        ) as ::core::ffi::c_int == IS_ARRAY
+                        && zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+                                .offset(2 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
                         && {
                             data_0 = zend_hash_str_find(
                                 core_globals
@@ -1168,10 +1166,8 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
                         ::core::ffi::c_char,
                     >();
                     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
-                    if zval_get_type(
-                        (&raw mut core_globals.http_globals as *mut zval)
-                            .offset(3 as ::core::ffi::c_int as isize) as *mut zval,
-                    ) as ::core::ffi::c_int == IS_ARRAY
+                    if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+                            .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
                     {
                         match *format as ::core::ffi::c_int {
                             72 => {

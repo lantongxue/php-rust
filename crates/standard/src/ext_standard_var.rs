@@ -999,7 +999,7 @@ unsafe extern "C" fn php_var_dump_object_prefix(
 ) -> *const ::core::ffi::c_char {
     // pure-Rust line: prefix decision in forbid var_core.
     return crate::var_core::var_dump_object_prefix(
-        zend_object_is_lazy(obj),
+        zend_object_is_lazy(&*(obj)),
         &|| zend_object_is_lazy_proxy(&*(obj)),
     )
     .as_ptr() as *const ::core::ffi::c_char;
@@ -1103,7 +1103,7 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                     zend_gc_addref(&raw mut (*myht).gc);
                     (*myht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*myht).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
                 }
-                count = zend_hash_num_elements(myht);
+                count = zend_hash_num_elements(&*(myht));
                 php_printf(
                     crate::var_core::var_dump_array_format().as_ptr() as *const ::core::ffi::c_char,
                     crate::var_core::var_dump_ref_prefix(php_zend_type_core::value_is_nonzero(is_ref)).as_ptr()
@@ -1629,7 +1629,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                 zend_gc_addref(&raw mut (*myht).gc);
                 (*myht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*myht).gc.u.type_info).with_bits_set(1 << 5).bits();
             }
-            count = zend_hash_num_elements(myht);
+            count = zend_hash_num_elements(&*(myht));
             packed = crate::var_core::debug_packed_prefix(
                 php_zend_type_core::flags_any_set((*myht).u.flags, HASH_FLAG_PACKED as uint32_t),
             )
@@ -2731,7 +2731,7 @@ unsafe fn php_add_var_hash(
         } else if !in_rcn_array
             && zval_refcount_p(var) == 1 as uint32_t
             && ((*(*var).value.obj).properties.is_null()
-                || zend_gc_refcount(&raw mut (*(*(*var).value.obj).properties).gc) == 1 as uint32_t)
+                || zend_gc_refcount(&(*(*(*var).value.obj).properties).gc) == 1 as uint32_t)
             && (*(*(*var).value.obj).ce).__serialize.is_null()
             && zend_hash_find_known_hash(
                 &raw mut (*(*(*var).value.obj).ce).function_table,
@@ -3069,7 +3069,7 @@ unsafe fn php_var_serialize_get_sleep_props(
     let mut retval: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
     _zend_hash_init(
         ht,
-        zend_hash_num_elements(sleep_retval),
+        zend_hash_num_elements(&*(sleep_retval)),
         Some(zval_ptr_dtor),
         false,
     );
@@ -3341,10 +3341,10 @@ unsafe fn php_var_serialize_class(
             buf,
             struc,
             &raw mut props,
-            zend_hash_num_elements(&raw mut props),
+            zend_hash_num_elements(&props),
             false,
             var_hash,
-            zend_gc_refcount(&raw mut props.gc) > 1 as uint32_t,
+            zend_gc_refcount(&props.gc) > 1 as uint32_t,
         );
     }
     zend_hash_destroy(&raw mut props);
@@ -3596,7 +3596,7 @@ unsafe extern "C" fn php_var_serialize_intern(
                     php_var_serialize_class_name(buf, &raw mut obj);
                     smart_str_append_unsigned(
                         buf,
-                        zend_hash_num_elements(retval.value.arr) as zend_ulong,
+                        zend_hash_num_elements(&*(retval.value.arr)) as zend_ulong,
                     );
                     smart_str_appendl(
                         buf,
@@ -3851,7 +3851,7 @@ unsafe extern "C" fn php_var_serialize_intern(
                             zend_std_get_properties
                                ,
                         )
-                    && !zend_object_is_lazy((*struc).value.obj)
+                    && !zend_object_is_lazy(&*((*struc).value.obj))
                 {
                     let mut obj_0: *mut zend_object = (*struc).value.obj as *mut zend_object;
                     let mut ce_0: *mut zend_class_entry = (*obj_0).ce as *mut zend_class_entry;
@@ -3936,7 +3936,7 @@ unsafe extern "C" fn php_var_serialize_intern(
                     count,
                     incomplete_class,
                     var_hash,
-                    zend_gc_refcount(&raw mut (*myht).gc) > 1 as uint32_t,
+                    zend_gc_refcount(&(*myht).gc) > 1 as uint32_t,
                 );
                 if php_zend_type_core::ptr_is_present(myht.is_null()) {
                     zend_array_release(myht as *mut zend_array);
@@ -3960,7 +3960,7 @@ unsafe extern "C" fn php_var_serialize_intern(
                     crate::var_core::serialize_array_rcn(
                         is_root,
                         in_rcn_array,
-                        &|| zend_gc_refcount(&raw mut (*myht).gc) > 1 as uint32_t,
+                        &|| zend_gc_refcount(&(*myht).gc) > 1 as uint32_t,
                     ),
                 );
                 return;
@@ -4304,7 +4304,7 @@ pub unsafe extern "C" fn php_unserialize_with_options(
                 _zend_hash_init(
                     class_hash,
                     if zval_get_type(classes) as ::core::ffi::c_int == 7 as ::core::ffi::c_int {
-                        zend_hash_num_elements((*classes).value.arr)
+                        zend_hash_num_elements(&*((*classes).value.arr))
                     } else {
                         0 as uint32_t
                     },

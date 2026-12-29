@@ -838,7 +838,7 @@ unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
                     *(&raw mut (*(*op).value.str_0).val as *mut u8)
                 },
             },
-            IS_ARRAY => IsTrueInput::Array(zend_hash_num_elements((*op).value.arr)),
+            IS_ARRAY => IsTrueInput::Array(zend_hash_num_elements(&*((*op).value.arr))),
             IS_OBJECT => IsTrueInput::Object,
             IS_RESOURCE => IsTrueInput::Resource((*(*op).value.res).handle),
             IS_REFERENCE => IsTrueInput::Reference,
@@ -1485,13 +1485,13 @@ unsafe fn spl_object_storage_debug_info(mut obj: *mut zend_object) -> *mut HashT
         .get_properties
         .expect("non-null function pointer")(obj);
     debug_info = if false {
-        if zend_hash_num_elements(props).wrapping_add(1 as uint32_t) <= HT_MIN_SIZE as uint32_t {
+        if zend_hash_num_elements(&*(props)).wrapping_add(1 as uint32_t) <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
         } else {
-            _zend_new_array(zend_hash_num_elements(props).wrapping_add(1 as uint32_t))
+            _zend_new_array(zend_hash_num_elements(&*(props)).wrapping_add(1 as uint32_t))
         }
     } else {
-        _zend_new_array(zend_hash_num_elements(props).wrapping_add(1 as uint32_t))
+        _zend_new_array(zend_hash_num_elements(&*(props)).wrapping_add(1 as uint32_t))
     };
     zend_hash_copy(
         debug_info,
@@ -2209,7 +2209,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_addAll(
     other = spl_object_storage_from_obj((*obj).value.obj as *mut zend_object);
     spl_object_storage_addall(intern, other);
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_hash_num_elements(&raw mut (*intern).storage) as zend_long;
+    (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -2252,7 +2252,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_removeAll(
     zend_hash_internal_pointer_reset_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     (*intern).index = 0 as zend_long;
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_hash_num_elements(&raw mut (*intern).storage) as zend_long;
+    (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -2312,7 +2312,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_removeAllExcept(
     zend_hash_internal_pointer_reset_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     (*intern).index = 0 as zend_long;
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_hash_num_elements(&raw mut (*intern).storage) as zend_long;
+    (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -2420,7 +2420,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_count(
         return;
     }
     let mut __z_0: *mut zval = return_value;
-    (*__z_0).value.lval = zend_hash_num_elements(&raw mut (*intern).storage) as zend_long;
+    (*__z_0).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -2658,7 +2658,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_seek(
         return;
     }
     if php_zend_type_core::value_is_negative(position)
-        || position >= zend_hash_num_elements(&raw mut (*intern).storage) as zend_long
+        || position >= zend_hash_num_elements(&(*intern).storage) as zend_long
     {
         zend_throw_exception_ex(
             spl_ce_OutOfBoundsException,
@@ -2745,7 +2745,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_serialize(
         2 as size_t,
     );
     let mut __z: *mut zval = &raw mut flags;
-    (*__z).value.lval = zend_hash_num_elements(&raw mut (*intern).storage) as zend_long;
+    (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     php_var_serialize(&raw mut buf, &raw mut flags, &raw mut var_hash);
     zend_hash_internal_pointer_reset_ex(&raw mut (*intern).storage, &raw mut pos);
@@ -3048,18 +3048,18 @@ pub unsafe extern "C" fn zim_SplObjectStorage___serialize(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     let mut __arr_0: *mut zend_array = if false {
-        if (2 as uint32_t).wrapping_mul(zend_hash_num_elements(&raw mut (*intern).storage))
+        if (2 as uint32_t).wrapping_mul(zend_hash_num_elements(&(*intern).storage))
             <= 8 as uint32_t
         {
             _zend_new_array_0() as *mut zend_array
         } else {
             _zend_new_array(
-                (2 as uint32_t).wrapping_mul(zend_hash_num_elements(&raw mut (*intern).storage)),
+                (2 as uint32_t).wrapping_mul(zend_hash_num_elements(&(*intern).storage)),
             ) as *mut zend_array
         }
     } else {
         _zend_new_array(
-            (2 as uint32_t).wrapping_mul(zend_hash_num_elements(&raw mut (*intern).storage)),
+            (2 as uint32_t).wrapping_mul(zend_hash_num_elements(&(*intern).storage)),
         ) as *mut zend_array
     };
     let mut __z_0: *mut zval = &raw mut tmp;
@@ -3145,7 +3145,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___unserialize(
         );
         return;
     }
-    if zend_hash_num_elements((*storage_zv).value.arr).wrapping_rem(2 as uint32_t) != 0 as uint32_t
+    if zend_hash_num_elements(&*((*storage_zv).value.arr)).wrapping_rem(2 as uint32_t) != 0 as uint32_t
     {
         zend_throw_exception(
             spl_ce_UnexpectedValueException,
@@ -3520,7 +3520,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_countIterators(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_hash_num_elements(&raw mut (*intern).storage) as zend_long;
+    (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -3631,7 +3631,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_valid(
     {
         return;
     }
-    if zend_hash_num_elements(&raw mut (*intern).storage) == 0 {
+    if zend_hash_num_elements(&(*intern).storage) == 0 {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3686,7 +3686,7 @@ unsafe fn spl_multiple_iterator_get_all(
     };
     let mut valid: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut num_elements: ::core::ffi::c_int = 0;
-    num_elements = zend_hash_num_elements(&raw mut (*intern).storage) as ::core::ffi::c_int;
+    num_elements = zend_hash_num_elements(&(*intern).storage) as ::core::ffi::c_int;
     if num_elements < 1 as ::core::ffi::c_int {
         zend_throw_exception_ex(
             spl_ce_RuntimeException,

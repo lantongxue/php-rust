@@ -481,12 +481,10 @@ unsafe extern "C" fn add_arguments(
     if sent_variables > 0 as ::core::ffi::c_int
         && (*(*fse).var.offset((sent_variables - 1 as ::core::ffi::c_int) as isize))
             .is_variadic != 0
-        && zval_get_type(
-            &raw mut (*(*fse)
+        && zval_get_type(&raw mut (*(*fse)
                 .var
                 .offset((sent_variables - 1 as ::core::ffi::c_int) as isize))
-                .data,
-        ) as ::core::ffi::c_int == IS_UNDEF
+                .data) as ::core::ffi::c_int == IS_UNDEF
     {
         sent_variables -= 1;
     }

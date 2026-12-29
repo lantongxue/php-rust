@@ -1214,14 +1214,14 @@ unsafe fn spl_dllist_object_get_debug_info(mut obj: *mut zend_object) -> *mut Ha
     let mut debug_info: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut properties: *mut HashTable = zend_std_get_properties_ex(&raw mut (*intern).std);
     debug_info = if false {
-        if zend_hash_num_elements(properties).wrapping_add(2 as uint32_t) <= HT_MIN_SIZE as uint32_t
+        if zend_hash_num_elements(&*(properties)).wrapping_add(2 as uint32_t) <= HT_MIN_SIZE as uint32_t
         {
             _zend_new_array_0()
         } else {
-            _zend_new_array(zend_hash_num_elements(properties).wrapping_add(2 as uint32_t))
+            _zend_new_array(zend_hash_num_elements(&*(properties)).wrapping_add(2 as uint32_t))
         }
     } else {
-        _zend_new_array(zend_hash_num_elements(properties).wrapping_add(2 as uint32_t))
+        _zend_new_array(zend_hash_num_elements(&*(properties)).wrapping_add(2 as uint32_t))
     };
     zend_hash_copy(
         debug_info,

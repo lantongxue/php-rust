@@ -1481,14 +1481,14 @@ unsafe fn spl_heap_object_get_debug_info(
     let mut debug_info: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut properties: *mut HashTable = zend_std_get_properties_ex(&raw mut (*intern).std);
     debug_info = if false {
-        if zend_hash_num_elements(properties).wrapping_add(3 as uint32_t) <= HT_MIN_SIZE as uint32_t
+        if zend_hash_num_elements(&*(properties)).wrapping_add(3 as uint32_t) <= HT_MIN_SIZE as uint32_t
         {
             _zend_new_array_0()
         } else {
-            _zend_new_array(zend_hash_num_elements(properties).wrapping_add(3 as uint32_t))
+            _zend_new_array(zend_hash_num_elements(&*(properties)).wrapping_add(3 as uint32_t))
         }
     } else {
-        _zend_new_array(zend_hash_num_elements(properties).wrapping_add(3 as uint32_t))
+        _zend_new_array(zend_hash_num_elements(&*(properties)).wrapping_add(3 as uint32_t))
     };
     zend_hash_copy(
         debug_info,
@@ -2707,7 +2707,7 @@ unsafe fn spl_heap_unserialize_internal_state(
             let mut val: *mut zval = _z;
             if is_pqueue {
                 if zval_get_type(val) as ::core::ffi::c_int != IS_ARRAY
-                    || zend_hash_num_elements((*val).value.arr) != 2 as uint32_t
+                    || zend_hash_num_elements(&*((*val).value.arr)) != 2 as uint32_t
                 {
                     return FAILURE;
                 }
@@ -2920,7 +2920,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
         }
         return;
     }
-    if zend_hash_num_elements(data) != 2 as uint32_t {
+    if zend_hash_num_elements(&*(data)) != 2 as uint32_t {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -3074,7 +3074,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
     {
         return;
     }
-    if zend_hash_num_elements(data) != 2 as uint32_t {
+    if zend_hash_num_elements(&*(data)) != 2 as uint32_t {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,

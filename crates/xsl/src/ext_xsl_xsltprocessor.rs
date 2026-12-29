@@ -1573,7 +1573,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
     let mut clone_lxml_obj: *mut php_libxml_node_object = php_libxml_node_fetch_object(
         clone_zv.value.obj as *mut zend_object,
     );
-    if zend_gc_refcount(&raw mut (*clone).gc) > 1 as uint32_t
+    if zend_gc_refcount(&(*clone).gc) > 1 as uint32_t
         || (*(*clone_lxml_obj).document).refcount > 1 as ::core::ffi::c_uint
     {
         zend_object_release(clone);

@@ -875,7 +875,7 @@ unsafe fn php_array_to_envp(mut environment: *const HashTable) -> php_process_en
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_process_env>() as size_t,
     );
-    let mut cnt: uint32_t = zend_hash_num_elements(environment);
+    let mut cnt: uint32_t = zend_hash_num_elements(&*(environment));
     if php_zend_type_core::value_is_zero(cnt) {
         env.envarray = _ecalloc(
             1 as size_t,
@@ -1702,7 +1702,7 @@ unsafe fn get_command_from_array(
 unsafe fn alloc_descriptor_array(
     mut descriptorspec: *const HashTable,
 ) -> *mut descriptorspec_item {
-    let mut ndescriptors: uint32_t = zend_hash_num_elements(descriptorspec);
+    let mut ndescriptors: uint32_t = zend_hash_num_elements(&*(descriptorspec));
     return _ecalloc(
         ndescriptors as size_t,
         ::core::mem::size_of::<descriptorspec_item>() as size_t,
@@ -2454,7 +2454,7 @@ pub unsafe extern "C" fn zif_proc_open(
         ::core::mem::size_of::<php_process_env>() as size_t,
     );
     if php_zend_type_core::ptr_is_present(command_ht.is_null()) {
-        let mut num_elems: uint32_t = zend_hash_num_elements(command_ht);
+        let mut num_elems: uint32_t = zend_hash_num_elements(&*(command_ht));
         if (php_zend_type_core::value_is_zero(num_elems)) {
             zend_argument_must_not_be_empty_error(1 as uint32_t);
             return;

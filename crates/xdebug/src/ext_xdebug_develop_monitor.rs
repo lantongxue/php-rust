@@ -511,7 +511,7 @@ pub unsafe extern "C" fn zif_xdebug_start_function_monitor(
         xdebug_hash_destroy(xdebug_globals.globals.develop.functions_to_monitor);
     }
     xdebug_globals.globals.develop.functions_to_monitor = xdebug_hash_alloc(
-        zend_hash_num_elements(functions_to_monitor).wrapping_add(1 as uint32_t)
+        zend_hash_num_elements(&*(functions_to_monitor)).wrapping_add(1 as uint32_t)
             as ::core::ffi::c_int,
         ::core::mem::transmute::<
             php_zend_layout::OptExternFn1<*mut ::core::ffi::c_char, ()>,

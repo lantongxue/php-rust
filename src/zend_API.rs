@@ -984,7 +984,7 @@ use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
 pub(crate) unsafe extern "C" fn zval_set_refcount_p(mut pz: *mut zval, mut rc: uint32_t) -> uint32_t {
-    return zend_gc_set_refcount(&raw mut (*(*pz).value.counted).gc, rc);
+    return zend_gc_set_refcount(&mut (*(*pz).value.counted).gc, rc);
 }
 use php_zend_helpers::zval_addref_p;
 
@@ -2490,7 +2490,7 @@ unsafe fn zend_parse_arg_impl(
                 let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
                 if crate::zend_type_core::parse_arg_separate_dup(
                     zval_get_type(_zv) as ::core::ffi::c_int,
-                    zend_gc_refcount(&raw mut (*_arr).gc),
+                    zend_gc_refcount(&*(&(*_arr).gc)),
                 ) {
                     let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                     let mut __z: *mut zval = __zv;
@@ -3213,13 +3213,13 @@ pub unsafe extern "C" fn zend_separate_class_constants_table(
     ) as *mut HashTable;
     _zend_hash_init(
         constants_table,
-        zend_hash_num_elements(&raw mut (*class_type).constants_table),
+        zend_hash_num_elements(&(*class_type).constants_table),
         None,
         false,
     );
     zend_hash_extend(
         constants_table,
-        zend_hash_num_elements(&raw mut (*class_type).constants_table),
+        zend_hash_num_elements(&(*class_type).constants_table),
         false,
     );
     let mut __ht: *const HashTable = &raw mut (*class_type).constants_table;
@@ -3241,7 +3241,7 @@ pub unsafe extern "C" fn zend_separate_class_constants_table(
             key = (*_p).key as *mut zend_string;
             c = (*_z).value.ptr as *mut zend_class_constant;
             if (*c).ce == class_type {
-                if zval_get_type(&raw mut (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST
+                if zval_get_type(&raw const (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST
                     || crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags, ZEND_ACC_DEPRECATED as uint32_t)
                 {
                     new_c = zend_arena_alloc(
@@ -3259,7 +3259,7 @@ pub unsafe extern "C" fn zend_separate_class_constants_table(
                 if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
-            } else if zval_get_type(&raw mut (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+            } else if zval_get_type(&raw const (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
                 c = zend_hash_find_ptr(zend_class_constants_table((*c).ce), key as *mut zend_string)
                     as *mut zend_class_constant;
             }
@@ -3455,14 +3455,14 @@ pub unsafe extern "C" fn zend_update_class_constants(
                 name = (*_p).key as *mut zend_string;
                 val = _z;
                 c = (*val).value.ptr as *mut zend_class_constant;
-                if zval_get_type(&raw mut (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+                if zval_get_type(&raw const (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
                     if (*c).ce != class_type {
                         c = zend_hash_find_ptr(
                             zend_class_constants_table((*c).ce),
                             name as *mut zend_string,
                         ) as *mut zend_class_constant;
                         (*val).value.ptr = c as *mut ::core::ffi::c_void;
-                        if zval_get_type(&raw mut (*c).value) as ::core::ffi::c_int
+                        if zval_get_type(&raw const (*c).value) as ::core::ffi::c_int
                             != IS_CONSTANT_AST
                         {
                             current_block_40 = 1608152415753874203;
@@ -4118,7 +4118,7 @@ pub unsafe extern "C" fn object_init_with_constructor(
             (*arg).u1.type_info = IS_UNDEF as uint32_t;
             return FAILURE;
         }
-        if (crate::zend_type_core::ptr_is_present(named_params.is_null()) && zend_hash_num_elements(named_params) != 0 as uint32_t)
+        if (crate::zend_type_core::ptr_is_present(named_params.is_null()) && zend_hash_num_elements(&*(named_params)) != 0 as uint32_t)
         {
             let mut __ht: *const HashTable = named_params;
             let mut __h: zend_ulong = 0;
@@ -4187,7 +4187,7 @@ pub unsafe extern "C" fn object_init_with_constructor(
         params,
         named_params,
     );
-    if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF {
+    if zval_get_type(&raw const retval) as ::core::ffi::c_int == IS_UNDEF {
         zend_object_store_ctor_failed(obj);
         zval_ptr_dtor(arg as *mut zval);
         (*arg).u1.type_info = IS_UNDEF as uint32_t;
@@ -7249,7 +7249,7 @@ pub unsafe extern "C" fn zend_post_deactivate_modules() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_next_free_module() -> ::core::ffi::c_int {
-    return zend_hash_num_elements(&raw mut module_registry) as ::core::ffi::c_int;
+    return zend_hash_num_elements(&module_registry) as ::core::ffi::c_int;
 }
 unsafe extern "C" fn do_register_internal_class(
     mut orig_class_entry: *mut zend_class_entry,
@@ -7281,13 +7281,13 @@ unsafe extern "C" fn do_register_internal_class(
     // the harness's repeated registration. This covers every
     // internal class, not just the date ones.
     if zstr_has_ce_cache((*class_entry).name as *const zend_string)
-        && (zend_gc_refcount(&raw mut (*(*class_entry).name).gc)
+        && (zend_gc_refcount(&*(&(*(*class_entry).name).gc))
             .wrapping_sub(1 as uint32_t) as usize)
             .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
             < compiler_globals.map_ptr_last
     {
         *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-            .offset(zend_gc_refcount(&raw mut (*(*class_entry).name).gc) as isize)
+            .offset(zend_gc_refcount(&*(&(*(*class_entry).name).gc)) as isize)
             as *mut *mut ::core::ffi::c_void as *mut *mut zend_class_entry) = class_entry;
     }
     (*class_entry).ce_flags = (*orig_class_entry).ce_flags
@@ -7582,7 +7582,7 @@ pub unsafe extern "C" fn zend_set_hash_symbol(
             } else {
                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
             }) as *mut zend_reference;
-            zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+            zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
             (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
             let mut _z1: *mut zval = &raw mut (*_ref).val;
             let mut _z2: *const zval = __zv;
@@ -7994,7 +7994,7 @@ unsafe fn zend_is_callable_check_class(
         ));
         alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
     }) as *mut zend_string;
-    zend_gc_set_refcount(&raw mut (*lcname).gc, 1 as uint32_t);
+    zend_gc_set_refcount(&mut (*lcname).gc, 1 as uint32_t);
     (*lcname).gc.u.type_info = GC_STRING as uint32_t;
     (*lcname).h = 0 as zend_ulong;
     (*lcname).len = name_len;
@@ -8530,7 +8530,7 @@ unsafe fn zend_is_callable_check_func(
                 ));
                 alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
             }) as *mut zend_string;
-            zend_gc_set_refcount(&raw mut (*lmname_0).gc, 1 as uint32_t);
+            zend_gc_set_refcount(&mut (*lmname_0).gc, 1 as uint32_t);
             (*lmname_0).gc.u.type_info = GC_STRING as uint32_t;
             (*lmname_0).h = 0 as zend_ulong;
             (*lmname_0).len = (*(*callable).value.str_0).len.wrapping_sub(1 as size_t);
@@ -8914,7 +8914,7 @@ unsafe fn zend_is_callable_check_func(
                     ));
                     alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
                 }) as *mut zend_string;
-                zend_gc_set_refcount(&raw mut (*lmname_0).gc, 1 as uint32_t);
+                zend_gc_set_refcount(&mut (*lmname_0).gc, 1 as uint32_t);
                 (*lmname_0).gc.u.type_info = GC_STRING as uint32_t;
                 (*lmname_0).h = 0 as zend_ulong;
                 (*lmname_0).len = (*(*callable).value.str_0).len;
@@ -8977,14 +8977,14 @@ unsafe fn zend_is_callable_check_func(
         ) as *mut zend_string;
         if crate::zend_type_core::value_is_nonzero(zstr_has_ce_cache(cname) as ::core::ffi::c_int)
             && !(if false
-                || ((zend_gc_refcount(&raw mut (*cname).gc).wrapping_sub(1 as uint32_t) as usize)
+                || ((zend_gc_refcount(&*(&(*cname).gc)).wrapping_sub(1 as uint32_t) as usize)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                     < compiler_globals.map_ptr_last) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
             {
                 *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                    .offset(zend_gc_refcount(&raw mut (*cname).gc) as isize)
+                    .offset(zend_gc_refcount(&*(&(*cname).gc)) as isize)
                     as *mut *mut ::core::ffi::c_void
                     as *mut *mut zend_class_entry)
             } else {
@@ -8993,14 +8993,14 @@ unsafe fn zend_is_callable_check_func(
             .is_null()
         {
             (*fcc).calling_scope = if false
-                || ((zend_gc_refcount(&raw mut (*cname).gc).wrapping_sub(1 as uint32_t) as usize)
+                || ((zend_gc_refcount(&*(&(*cname).gc)).wrapping_sub(1 as uint32_t) as usize)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                     < compiler_globals.map_ptr_last) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
             {
                 *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                    .offset(zend_gc_refcount(&raw mut (*cname).gc) as isize)
+                    .offset(zend_gc_refcount(&*(&(*cname).gc)) as isize)
                     as *mut *mut ::core::ffi::c_void
                     as *mut *mut zend_class_entry)
             } else {
@@ -9354,7 +9354,7 @@ pub unsafe extern "C" fn zend_is_callable_at_frame(
                 break;
             }
             IS_ARRAY => {
-                if zend_hash_num_elements((*callable).value.arr) != 2 as uint32_t {
+                if zend_hash_num_elements(&*((*callable).value.arr)) != 2 as uint32_t {
                     if crate::zend_type_core::ptr_is_present(error.is_null()) {
                         *error = _estrdup(
                             b"array callback must have exactly two members\0" as *const u8
@@ -9661,7 +9661,7 @@ pub unsafe extern "C" fn zend_fcall_info_args_ex(
     if zval_get_type(args) as ::core::ffi::c_int != IS_ARRAY {
         return FAILURE;
     }
-    (*fci).param_count = zend_hash_num_elements((*args).value.arr);
+    (*fci).param_count = zend_hash_num_elements(&*((*args).value.arr));
     params = _erealloc(
         (*fci).params as *mut ::core::ffi::c_void,
         ((*fci).param_count as size_t).wrapping_mul(::core::mem::size_of::<zval>() as size_t),
@@ -9761,7 +9761,7 @@ pub unsafe extern "C" fn zend_fcall_info_args_ex(
                 } else {
                     _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                 }) as *mut zend_reference;
-                zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                 (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                 let mut _z1: *mut zval = &raw mut (*_ref).val;
                 let mut _z2: *const zval = arg;
@@ -9895,7 +9895,7 @@ pub unsafe extern "C" fn zend_fcall_info_call(
         zend_fcall_info_args(fci, args);
     }
     result = zend_call_function(fci, fcc);
-    if crate::zend_type_core::ptr_is_absent(retval_ptr.is_null()) && zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_UNDEF {
+    if crate::zend_type_core::ptr_is_absent(retval_ptr.is_null()) && zval_get_type(&raw const retval) as ::core::ffi::c_int != IS_UNDEF {
         zval_ptr_dtor(&raw mut retval);
     }
     if crate::zend_type_core::ptr_is_present(args.is_null()) {
@@ -12404,7 +12404,7 @@ pub unsafe extern "C" fn zend_get_callable_name_ex(
             IS_ARRAY => {
                 let mut method: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut obj: *mut zval = ::core::ptr::null_mut::<zval>();
-                if zend_hash_num_elements((*callable).value.arr as *const HashTable) == 2 {
+                if zend_hash_num_elements(&*((*callable).value.arr as *const HashTable)) == 2 {
                     obj = zend_hash_index_find_deref(
                         (*callable).value.arr as *const HashTable,
                         0,

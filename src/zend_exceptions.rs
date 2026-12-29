@@ -1262,7 +1262,7 @@ pub unsafe extern "C" fn zend_throw_exception_internal(mut exception: *mut zend_
         }
         if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             if crate::zend_type_core::throw_internal_user_handler(
-                zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int
+                zval_get_type(&raw const executor_globals.user_exception_handler) as ::core::ffi::c_int
                     != IS_UNDEF,
                 zend_is_unwind_exit(executor_globals.exception),
                 zend_is_graceful_exit(executor_globals.exception),
@@ -2445,7 +2445,7 @@ pub unsafe extern "C" fn zim_Exception___toString(
         fcc.calling_scope = (*(*exception).value.obj).ce as *mut zend_class_entry;
         zend_call_function(&raw mut fci, &raw mut fcc);
         if !crate::zend_type_core::exception_trace_is_string(
-            zval_get_type(&raw mut trace) as ::core::ffi::c_int,
+            zval_get_type(&raw const trace) as ::core::ffi::c_int,
         ) {
             zval_ptr_dtor(&raw mut trace);
             trace.u1.type_info = IS_UNDEF as uint32_t;
@@ -2469,8 +2469,8 @@ pub unsafe extern "C" fn zim_Exception___toString(
             message = real_message;
         }
         let mut tmp_trace: *mut zend_string = if crate::zend_type_core::exception_trace_usable(
-            zval_get_type(&raw mut trace) as ::core::ffi::c_int,
-            if zval_get_type(&raw mut trace) as ::core::ffi::c_int == IS_STRING {
+            zval_get_type(&raw const trace) as ::core::ffi::c_int,
+            if zval_get_type(&raw const trace) as ::core::ffi::c_int == IS_STRING {
                 (*trace.value.str_0).len
             } else {
                 0
@@ -2908,12 +2908,12 @@ pub unsafe extern "C" fn zend_exception_error(
             crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
         ) {
             if crate::zend_type_core::exception_unwrap_reference(
-                zval_get_type(&raw mut tmp) as ::core::ffi::c_int,
+                zval_get_type(&raw const tmp) as ::core::ffi::c_int,
             ) {
                 zend_unwrap_reference(&raw mut tmp);
             }
             if !crate::zend_type_core::exception_tostring_is_string(
-                zval_get_type(&raw mut tmp) as ::core::ffi::c_int,
+                zval_get_type(&raw const tmp) as ::core::ffi::c_int,
             ) {
                 zend_error(
                     E_WARNING,

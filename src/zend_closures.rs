@@ -901,7 +901,7 @@ unsafe fn zend_valid_closure_binding(
         );
         return false;
     } else if !is_fake_closure
-        && !(zval_get_type(&raw mut (*closure).this_ptr) as ::core::ffi::c_int == IS_UNDEF)
+        && !(zval_get_type(&raw const (*closure).this_ptr) as ::core::ffi::c_int == IS_UNDEF)
         && crate::zend_type_core::flags_any_set((*func).common.fn_flags, ZEND_ACC_USES_THIS as uint32_t)
     {
         zend_error(
@@ -1352,8 +1352,8 @@ pub unsafe extern "C" fn zim_Closure_call(
             _efree(fake_closure as *mut ::core::ffi::c_void);
         }
     }
-    if zval_get_type(&raw mut closure_result) as ::core::ffi::c_int != IS_UNDEF {
-        if zval_get_type(&raw mut closure_result) as ::core::ffi::c_int == IS_REFERENCE {
+    if zval_get_type(&raw const closure_result) as ::core::ffi::c_int != IS_UNDEF {
+        if zval_get_type(&raw const closure_result) as ::core::ffi::c_int == IS_REFERENCE {
             zend_unwrap_reference(&raw mut closure_result);
         }
         let mut _z1: *mut zval = return_value;
@@ -1598,7 +1598,7 @@ unsafe extern "C" fn zend_closure_call_magic(
                 .This
                 .u2
                 .num_args
-                .wrapping_add(zend_hash_num_elements((*execute_data).extra_named_params))
+                .wrapping_add(zend_hash_num_elements(&*((*execute_data).extra_named_params)))
                 <= 8 as uint32_t
             {
                 _zend_new_array_0() as *mut zend_array
@@ -1608,7 +1608,7 @@ unsafe extern "C" fn zend_closure_call_magic(
                         .This
                         .u2
                         .num_args
-                        .wrapping_add(zend_hash_num_elements((*execute_data).extra_named_params)),
+                        .wrapping_add(zend_hash_num_elements(&*((*execute_data).extra_named_params))),
                 ) as *mut zend_array
             }
         } else {
@@ -1617,7 +1617,7 @@ unsafe extern "C" fn zend_closure_call_magic(
                     .This
                     .u2
                     .num_args
-                    .wrapping_add(zend_hash_num_elements((*execute_data).extra_named_params)),
+                    .wrapping_add(zend_hash_num_elements(&*((*execute_data).extra_named_params))),
             ) as *mut zend_array
         };
         let mut __z_0: *mut zval = fci.params.offset(1 as ::core::ffi::c_int as isize) as *mut zval;
@@ -1756,12 +1756,12 @@ unsafe extern "C" fn zend_closure_compare(
     {
         return ZEND_UNCOMPARABLE;
     }
-    if zval_get_type(&raw mut (*lhs).this_ptr) as ::core::ffi::c_int
-        != zval_get_type(&raw mut (*rhs).this_ptr) as ::core::ffi::c_int
+    if zval_get_type(&raw const (*lhs).this_ptr) as ::core::ffi::c_int
+        != zval_get_type(&raw const (*rhs).this_ptr) as ::core::ffi::c_int
     {
         return ZEND_UNCOMPARABLE;
     }
-    if zval_get_type(&raw mut (*lhs).this_ptr) as ::core::ffi::c_int == IS_OBJECT
+    if zval_get_type(&raw const (*lhs).this_ptr) as ::core::ffi::c_int == IS_OBJECT
         && (*lhs).this_ptr.value.obj != (*rhs).this_ptr.value.obj
     {
         return ZEND_UNCOMPARABLE;
@@ -1825,7 +1825,7 @@ unsafe extern "C" fn zend_closure_free_storage(mut object: *mut zend_object) {
     } else if (*closure).func.type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
         zend_string_release((*closure).func.common.function_name as *mut zend_string);
     }
-    if zval_get_type(&raw mut (*closure).this_ptr) as ::core::ffi::c_int != IS_UNDEF {
+    if zval_get_type(&raw const (*closure).this_ptr) as ::core::ffi::c_int != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*closure).this_ptr);
     }
 }
@@ -1934,7 +1934,7 @@ unsafe extern "C" fn zend_closure_get_closure(
     let mut closure: *mut zend_closure = obj as *mut zend_closure;
     *fptr_ptr = &raw mut (*closure).func;
     *ce_ptr = (*closure).called_scope;
-    if zval_get_type(&raw mut (*closure).this_ptr) as ::core::ffi::c_int != IS_UNDEF {
+    if zval_get_type(&raw const (*closure).this_ptr) as ::core::ffi::c_int != IS_UNDEF {
         *obj_ptr = (*closure).this_ptr.value.obj as *mut zend_object;
     } else {
         *obj_ptr = ::core::ptr::null_mut::<zend_object>();
@@ -2115,7 +2115,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
             }
             _p = _p.offset(1);
         }
-        if zend_hash_num_elements(val.value.arr) != 0 {
+        if zend_hash_num_elements(&*(val.value.arr)) != 0 {
             zend_hash_update(
                 debug_info,
                 *zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize),
@@ -2125,7 +2125,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
             zval_ptr_dtor(&raw mut val);
         }
     }
-    if zval_get_type(&raw mut (*closure).this_ptr) as ::core::ffi::c_int != IS_UNDEF {
+    if zval_get_type(&raw const (*closure).this_ptr) as ::core::ffi::c_int != IS_UNDEF {
         zval_addref_p(&raw mut (*closure).this_ptr);
         zend_hash_update(
             debug_info,
@@ -2224,12 +2224,12 @@ unsafe extern "C" fn zend_closure_get_gc(
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
     let mut closure: *mut zend_closure = obj as *mut zend_closure;
-    *table = if zval_get_type(&raw mut (*closure).this_ptr) as ::core::ffi::c_int != IS_NULL {
+    *table = if zval_get_type(&raw const (*closure).this_ptr) as ::core::ffi::c_int != IS_NULL {
         &raw mut (*closure).this_ptr
     } else {
         ::core::ptr::null_mut::<zval>()
     };
-    *n = if zval_get_type(&raw mut (*closure).this_ptr) as ::core::ffi::c_int != IS_NULL {
+    *n = if zval_get_type(&raw const (*closure).this_ptr) as ::core::ffi::c_int != IS_NULL {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -2305,7 +2305,7 @@ pub unsafe extern "C" fn zend_create_fake_closure(
     zend_create_closure_ex(res, func, scope, called_scope, this_ptr, true_0 != 0);
     closure = (*res).value.obj as *mut zend_closure;
     (*closure).func.common.fn_flags |= ZEND_ACC_FAKE_CLOSURE as uint32_t;
-    if zval_get_type(&raw mut (*closure).this_ptr) as ::core::ffi::c_int != IS_OBJECT {
+    if zval_get_type(&raw const (*closure).this_ptr) as ::core::ffi::c_int != IS_OBJECT {
         (*closure).std.gc.u.type_info = crate::zend_type_core::TypeInfo::new((*closure).std.gc.u.type_info).with_gc_flags_set(1 << 4).bits();
     }
 }

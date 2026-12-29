@@ -686,7 +686,7 @@ pub unsafe extern "C" fn xdebug_var_export_line(
             let mut ce: *mut zend_class_entry = (*(**struc).value.obj).ce
                 as *mut zend_class_entry;
             if (*ce).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS
-                && php_zend_type_core::value_is_nonzero(zend_object_is_lazy((**struc).value.obj) as ::core::ffi::c_int)
+                && php_zend_type_core::value_is_nonzero(zend_object_is_lazy(&*((**struc).value.obj)) as ::core::ffi::c_int)
                 && !zend_lazy_object_initialized(&*((**struc).value.obj))
             {
                 xdebug_str_addl(

@@ -681,8 +681,7 @@ unsafe fn is_allocation_def(
             }
             ZEND_QM_ASSIGN => {
                 if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
-                    && zval_get_type(
-                        (if (*op_array).fn_flags
+                    && zval_get_type((if (*op_array).fn_flags
                             & ((1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int) as uint32_t
                             != 0
                         {
@@ -691,8 +690,7 @@ unsafe fn is_allocation_def(
                                 as *mut zval
                         } else {
                             (*op_array).literals.offset((*opline).op1.constant as isize)
-                        }),
-                    ) as ::core::ffi::c_int
+                        }),) as ::core::ffi::c_int
                         == IS_ARRAY
                 {
                     return true;
@@ -716,8 +714,7 @@ unsafe fn is_allocation_def(
         match (*opline).opcode as ::core::ffi::c_int {
             ZEND_ASSIGN => {
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                    && zval_get_type(
-                        (if (*op_array).fn_flags
+                    && zval_get_type((if (*op_array).fn_flags
                             & ((1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int) as uint32_t
                             != 0
                         {
@@ -726,8 +723,7 @@ unsafe fn is_allocation_def(
                                 as *mut zval
                         } else {
                             (*op_array).literals.offset((*opline).op2.constant as isize)
-                        }),
-                    ) as ::core::ffi::c_int
+                        }),) as ::core::ffi::c_int
                         == IS_ARRAY
                 {
                     return true;

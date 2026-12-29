@@ -1890,7 +1890,7 @@ pub unsafe extern "C" fn zif_glob(
         }
         php_globfree(&raw mut globbuf);
         if php_zend_type_core::value_is_nonzero(basedir_limit as ::core::ffi::c_int)
-            && zend_hash_num_elements((*return_value).value.arr) == 0
+            && zend_hash_num_elements(&*((*return_value).value.arr)) == 0
         {
             zend_array_destroy((*return_value).value.arr as *mut HashTable);
             (*return_value).u1.type_info = IS_FALSE as uint32_t;

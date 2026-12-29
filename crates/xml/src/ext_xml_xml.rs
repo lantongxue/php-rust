@@ -1788,7 +1788,7 @@ unsafe fn xml_add_to_info(
     }
     let mut __zv: *mut zval = &raw mut (*(*parser).info.value.ref_0).val;
     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
@@ -1861,7 +1861,7 @@ unsafe fn xml_get_separated_data(mut parser: *mut xml_parser) -> *mut zval {
     {
         let mut __zv: *mut zval = &raw mut (*(*parser).data.value.ref_0).val;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
@@ -1886,7 +1886,7 @@ unsafe fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
         {
             let mut __zv: *mut zval = zv;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+            if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
             {
                 let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                 let mut __z: *mut zval = __zv;
@@ -2497,7 +2497,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
                         let mut __zv: *mut zval = curtag;
                         let mut _arr: *mut zend_array = (*__zv).value.arr
                             as *mut zend_array;
-                        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                        if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                         {
                             let mut __arr: *mut zend_array = zend_array_dup(_arr)
                                 as *mut zend_array;

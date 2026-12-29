@@ -3142,7 +3142,7 @@ unsafe fn uri_unserialize(
         );
         return;
     }
-    if zend_hash_num_elements(data) != 2 as uint32_t {
+    if zend_hash_num_elements(&*(data)) != 2 as uint32_t {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -3163,7 +3163,7 @@ unsafe fn uri_unserialize(
         );
         return;
     }
-    if zend_hash_num_elements((*arr).value.arr) != 1 as uint32_t {
+    if zend_hash_num_elements(&*((*arr).value.arr)) != 1 as uint32_t {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -3223,7 +3223,7 @@ unsafe fn uri_unserialize(
         );
         return;
     }
-    if zend_hash_num_elements((*arr).value.arr) > 0 as uint32_t {
+    if zend_hash_num_elements(&*((*arr).value.arr)) > 0 as uint32_t {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,

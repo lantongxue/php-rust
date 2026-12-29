@@ -1673,7 +1673,7 @@ unsafe fn unserialize_allowed_class(
     if php_zend_type_core::ptr_is_absent(classes.is_null()) {
         return 1 as ::core::ffi::c_int;
     }
-    if zend_hash_num_elements(classes) == 0 {
+    if zend_hash_num_elements(&*(classes)) == 0 {
         return 0 as ::core::ffi::c_int;
     }
     return zend_hash_exists(classes, lcname as *mut zend_string) as ::core::ffi::c_int;
@@ -1892,7 +1892,7 @@ unsafe fn is_property_visibility_changed(
     mut ce: *mut zend_class_entry,
     mut key: *mut zval,
 ) -> ::core::ffi::c_int {
-    if zend_hash_num_elements(&raw mut (*ce).properties_info) > 0 as uint32_t {
+    if zend_hash_num_elements(&(*ce).properties_info) > 0 as uint32_t {
         let mut existing_propinfo: *mut zend_property_info =
             ::core::ptr::null_mut::<zend_property_info>();
         let mut unmangled_class: *const ::core::ffi::c_char =
@@ -2551,12 +2551,12 @@ unsafe fn object_common(
     ht = (*(*(*rval).value.obj).handlers)
         .get_properties
         .expect("non-null function pointer")((*rval).value.obj as *mut zend_object);
-    if elements >= (HT_MAX_SIZE as uint32_t).wrapping_sub(zend_hash_num_elements(ht)) as zend_long {
+    if elements >= (HT_MAX_SIZE as uint32_t).wrapping_sub(zend_hash_num_elements(&*(ht))) as zend_long {
         return 0 as ::core::ffi::c_int;
     }
     if (zend_hash_fextend(
         ht,
-        (zend_hash_num_elements(ht) as zend_long + elements) as uint32_t,
+        (zend_hash_num_elements(&*(ht)) as zend_long + elements) as uint32_t,
         (*ht).u.flags & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
             != 0 as uint32_t,
     ) as ::core::ffi::c_int
@@ -3047,7 +3047,7 @@ unsafe fn php_var_unserialize_internal(
                                     && php_zend_type_core::value_is_nonzero(zstr_has_ce_cache(class_name) as ::core::ffi::c_int)
                                 {
                                     ce = if false
-                                        || ((zend_gc_refcount(&raw mut (*class_name).gc)
+                                        || ((zend_gc_refcount(&(*class_name).gc)
                                             .wrapping_sub(1 as uint32_t)
                                             as usize)
                                             .wrapping_div(::core::mem::size_of::<
@@ -3062,7 +3062,7 @@ unsafe fn php_var_unserialize_internal(
                                     {
                                         *((compiler_globals.map_ptr_base
                                             as *mut ::core::ffi::c_char)
-                                            .offset(zend_gc_refcount(&raw mut (*class_name).gc)
+                                            .offset(zend_gc_refcount(&(*class_name).gc)
                                                 as isize)
                                             as *mut *mut ::core::ffi::c_void
                                             as *mut *mut zend_class_entry)
@@ -3112,7 +3112,7 @@ unsafe fn php_var_unserialize_internal(
                                                     != 0
                                             {
                                                 ce = if false
-                                                    || ((zend_gc_refcount(&raw mut (*class_name).gc)
+                                                    || ((zend_gc_refcount(&(*class_name).gc)
                                                         .wrapping_sub(1 as uint32_t)
                                                         as usize)
                                                         .wrapping_div(::core::mem::size_of::<
@@ -3127,9 +3127,7 @@ unsafe fn php_var_unserialize_internal(
                                                 {
                                                     *((compiler_globals.map_ptr_base
                                                         as *mut ::core::ffi::c_char)
-                                                        .offset(zend_gc_refcount(
-                                                            &raw mut (*class_name).gc,
-                                                        )
+                                                        .offset(zend_gc_refcount(&(*class_name).gc)
                                                             as isize)
                                                         as *mut *mut ::core::ffi::c_void
                                                         as *mut *mut zend_class_entry)
@@ -3936,7 +3934,7 @@ unsafe fn php_var_unserialize_internal(
                                     _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                                 })
                                     as *mut zend_reference;
-                                zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                                zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                                 (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                                 let mut _z1: *mut zval = &raw mut (*_ref).val;
                                 let mut _z2: *const zval = rval_ref;

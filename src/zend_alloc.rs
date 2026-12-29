@@ -4587,7 +4587,7 @@ pub unsafe extern "C" fn _safe_emalloc(
     let mut __size: size_t = size;
     let mut __offset: size_t = offset;
     let mut overflow: bool = false;
-    actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
+    actual_size = zend_safe_address(__nmemb, __size, __offset, &mut overflow);
     if overflow {
         // Round 19: explicit integer args (see zend_mm_delayed_error).
         let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
@@ -4614,7 +4614,7 @@ pub unsafe extern "C" fn _safe_malloc(
     let mut __size: size_t = size;
     let mut __offset: size_t = offset;
     let mut overflow: bool = false;
-    actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
+    actual_size = zend_safe_address(__nmemb, __size, __offset, &mut overflow);
     if overflow {
         // Round 19: explicit integer args (see zend_mm_delayed_error).
         let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
@@ -4646,7 +4646,7 @@ pub unsafe extern "C" fn _safe_erealloc(
     let mut __size: size_t = size;
     let mut __offset: size_t = offset;
     let mut overflow: bool = false;
-    actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
+    actual_size = zend_safe_address(__nmemb, __size, __offset, &mut overflow);
     if overflow {
         // Round 19: explicit integer args (see zend_mm_delayed_error).
         let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
@@ -4674,7 +4674,7 @@ pub unsafe extern "C" fn _safe_realloc(
     let mut __size: size_t = size;
     let mut __offset: size_t = offset;
     let mut overflow: bool = false;
-    actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
+    actual_size = zend_safe_address(__nmemb, __size, __offset, &mut overflow);
     if overflow {
         // Round 19: explicit integer args (see zend_mm_delayed_error).
         let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
@@ -4705,7 +4705,7 @@ pub unsafe extern "C" fn _ecalloc(
     let mut __size: size_t = size;
     let mut __offset: size_t = 0 as size_t;
     let mut overflow: bool = false;
-    actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
+    actual_size = zend_safe_address(__nmemb, __size, __offset, &mut overflow);
     if overflow {
         // Round 19: explicit integer args (see zend_mm_delayed_error).
         let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
@@ -5934,7 +5934,7 @@ pub unsafe extern "C" fn __zend_calloc(
     let mut __size: size_t = len;
     let mut __offset: size_t = 0 as size_t;
     let mut overflow: bool = false;
-    actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
+    actual_size = zend_safe_address(__nmemb, __size, __offset, &mut overflow);
     if overflow {
         // Round 19: explicit integer args (see zend_mm_delayed_error).
         let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];

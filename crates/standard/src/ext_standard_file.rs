@@ -2413,7 +2413,7 @@ pub unsafe extern "C" fn zif_file_put_contents(
             current_block_227 = 12415516730874320927;
         }
         IS_ARRAY => {
-            if zend_hash_num_elements((*data).value.arr) != 0 {
+            if zend_hash_num_elements(&*((*data).value.arr)) != 0 {
                 let mut bytes_written: ssize_t = 0;
                 let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut __ht: *const HashTable = (*data).value.arr;
@@ -7487,7 +7487,7 @@ pub unsafe extern "C" fn php_fputcsv(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    count = zend_hash_num_elements((*fields).value.arr);
+    count = zend_hash_num_elements(&*((*fields).value.arr));
     let mut __ht: *const HashTable = (*fields).value.arr;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(

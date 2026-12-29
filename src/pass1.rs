@@ -607,20 +607,14 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
         match (*opline).opcode as ::core::ffi::c_int {
             ZEND_CONCAT | ZEND_FAST_CONCAT => {
                 if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
-                    && zval_get_type(
-                        (*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval) as ::core::ffi::c_int
                         != IS_STRING
                 {
-                    if (zval_get_type(
-                        (*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int)
+                    if (zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval) as ::core::ffi::c_int)
                         < IS_ARRAY
                     {
-                        if zval_get_type(
-                            (*op_array).literals.offset((*opline).op1.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        if zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             != IS_STRING
                         {
                             _convert_to_string(
@@ -631,20 +625,14 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                     }
                 }
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                    && zval_get_type(
-                        (*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int
                         != IS_STRING
                 {
-                    if (zval_get_type(
-                        (*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int)
+                    if (zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int)
                         < IS_ARRAY
                     {
-                        if zval_get_type(
-                            (*op_array).literals.offset((*opline).op2.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        if zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             != IS_STRING
                         {
                             _convert_to_string(
@@ -682,20 +670,14 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
             ZEND_ASSIGN_OP => {
                 if (*opline).extended_value == ZEND_CONCAT as uint32_t
                     && (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                    && zval_get_type(
-                        (*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int
                         != IS_STRING
                 {
-                    if (zval_get_type(
-                        (*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int)
+                    if (zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int)
                         < IS_ARRAY
                     {
-                        if zval_get_type(
-                            (*op_array).literals.offset((*opline).op2.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        if zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             != IS_STRING
                         {
                             _convert_to_string(
@@ -735,9 +717,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
             }
             ZEND_FETCH_CONSTANT => {
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                    && zval_get_type(
-                        (*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int
                         == IS_STRING
                     && zend_string_equals_cstr(
                         (*(*op_array).literals.offset((*opline).op2.constant as isize))
@@ -793,9 +773,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                     executor_globals.current_execute_data =
                         orig_execute_data as *mut _zend_execute_data;
                 } else if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                    && zval_get_type(
-                        (*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int
                         == IS_STRING
                 {
                     if !zend_optimizer_get_persistent_constant(
@@ -823,7 +801,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                     match current_block_253 {
                         15712984148872257586 => {}
                         _ => {
-                            if !(zval_get_type(&raw mut result) as ::core::ffi::c_int
+                            if !(zval_get_type(&raw const result) as ::core::ffi::c_int
                                 == IS_CONSTANT_AST)
                             {
                                 replace_by_const_or_qm_assign(op_array, opline, &raw mut result);
@@ -856,7 +834,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                                 &raw mut result,
                                 1 as ::core::ffi::c_int,
                             )
-                            || zval_get_type(&raw mut result) as ::core::ffi::c_int
+                            || zval_get_type(&raw const result) as ::core::ffi::c_int
                                 == IS_CONSTANT_AST
                         {
                             current_block_253 = 15712984148872257586;
@@ -936,12 +914,10 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                             }
                             if (*init_opline).opcode as ::core::ffi::c_int != ZEND_INIT_FCALL
                                 || (*init_opline).op2_type as ::core::ffi::c_int != IS_CONST
-                                || zval_get_type(
-                                    (*op_array)
+                                || zval_get_type((*op_array)
                                         .literals
                                         .offset((*init_opline).op2.constant as isize)
-                                        as *mut zval,
-                                ) as ::core::ffi::c_int
+                                        as *mut zval) as ::core::ffi::c_int
                                     != IS_STRING
                             {
                                 collect_constants = false;
@@ -974,12 +950,10 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                                             .wrapping_sub(1 as size_t),
                                     ) == 0
                                 {
-                                    if zval_get_type(
-                                        (*op_array)
+                                    if zval_get_type((*op_array)
                                             .literals
                                             .offset((*send1_opline).op1.constant as isize)
-                                            as *mut zval,
-                                    ) as ::core::ffi::c_int
+                                            as *mut zval) as ::core::ffi::c_int
                                         == IS_STRING
                                         && crate::zend_type_core::ptr_is_present(send2_opline.is_null())
                                     {
@@ -1088,12 +1062,10 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                                     15712984148872257586 => {}
                                     _ => {
                                         if crate::zend_type_core::ptr_is_absent(send2_opline.is_null())
-                                            && zval_get_type(
-                                                (*op_array)
+                                            && zval_get_type((*op_array)
                                                     .literals
                                                     .offset((*send1_opline).op1.constant as isize)
-                                                    as *mut zval,
-                                            )
+                                                    as *mut zval)
                                                 as ::core::ffi::c_int
                                                 == IS_STRING
                                             && zend_optimizer_eval_special_func_call(
@@ -1207,13 +1179,9 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
             }
             ZEND_DECLARE_CONST => {
                 if crate::zend_type_core::value_is_nonzero(collect_constants as ::core::ffi::c_int)
-                    && zval_get_type(
-                        (*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && zval_get_type((*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval) as ::core::ffi::c_int
                         == IS_STRING
-                    && zval_get_type(
-                        (*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval
-                    ) as ::core::ffi::c_int
+                    && zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int
                         != IS_CONSTANT_AST
                 {
                     zend_optimizer_collect_constant(

@@ -4361,10 +4361,8 @@ unsafe fn php_zlib_output_encoding() -> ::core::ffi::c_int {
         if !executor_globals.active {
             return 0 as ::core::ffi::c_int;
         }
-        if (zval_get_type(
-            (&raw mut core_globals.http_globals as *mut zval)
-                .offset(3 as ::core::ffi::c_int as isize) as *mut zval,
-        ) as ::core::ffi::c_int == IS_ARRAY
+        if (zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+                .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
             || zend_is_auto_global(
                 *zend_known_strings
                     .offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
@@ -14195,9 +14193,9 @@ unsafe fn zlib_create_dictionary_string(
                 let mut dictionary: *mut HashTable = (*option_buffer).value.arr
                     as *mut HashTable;
                 let mut result: bool = true;
-                if zend_hash_num_elements(dictionary) > 0 as uint32_t {
+                if zend_hash_num_elements(&*(dictionary)) > 0 as uint32_t {
                     let mut strings: *mut *mut zend_string = _safe_emalloc(
-                        zend_hash_num_elements(dictionary) as size_t,
+                        zend_hash_num_elements(&*(dictionary)) as size_t,
                         ::core::mem::size_of::<*mut zend_string>() as size_t,
                         0 as size_t,
                     ) as *mut *mut zend_string;

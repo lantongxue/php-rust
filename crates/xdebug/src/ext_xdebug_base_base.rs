@@ -1324,7 +1324,7 @@ unsafe fn collect_params_internal(
         let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut i_0: ::core::ffi::c_int = (*fse).varc as ::core::ffi::c_int;
         (*fse).varc = ((*fse).varc as uint32_t)
-            .wrapping_add(zend_hash_num_elements((*zdata).extra_named_params))
+            .wrapping_add(zend_hash_num_elements(&*((*zdata).extra_named_params)))
             as ::core::ffi::c_ushort as ::core::ffi::c_ushort;
         (*fse).var = realloc(
             (*fse).var as *mut ::core::ffi::c_void,
@@ -1534,7 +1534,7 @@ unsafe extern "C" fn collect_params(
         let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut i_0: ::core::ffi::c_int = (*fse).varc as ::core::ffi::c_int;
         (*fse).varc = ((*fse).varc as uint32_t)
-            .wrapping_add(zend_hash_num_elements((*zdata).extra_named_params))
+            .wrapping_add(zend_hash_num_elements(&*((*zdata).extra_named_params)))
             as ::core::ffi::c_ushort as ::core::ffi::c_ushort;
         (*fse).var = realloc(
             (*fse).var as *mut ::core::ffi::c_void,

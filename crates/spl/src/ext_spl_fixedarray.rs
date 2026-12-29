@@ -2026,7 +2026,7 @@ unsafe extern "C" fn spl_fixedarray_object_get_properties_for(
     };
     let size: zend_long = (*intern).array.size;
     if php_zend_type_core::value_is_zero(size)
-        && (php_zend_type_core::ptr_is_absent(source_properties.is_null()) || zend_hash_num_elements(source_properties) == 0)
+        && (php_zend_type_core::ptr_is_absent(source_properties.is_null()) || zend_hash_num_elements(&*(source_properties)) == 0)
     {
         return ::core::ptr::null_mut::<HashTable>();
     }
@@ -2053,7 +2053,7 @@ unsafe extern "C" fn spl_fixedarray_object_get_properties_for(
             i += 1;
         }
     }
-    if php_zend_type_core::ptr_is_present(source_properties.is_null()) && zend_hash_num_elements(source_properties) > 0 as uint32_t {
+    if php_zend_type_core::ptr_is_present(source_properties.is_null()) && zend_hash_num_elements(&*(source_properties)) > 0 as uint32_t {
         let mut nkey: zend_long = 0;
         let mut skey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2522,7 +2522,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
         && !spl_fixedarray_resize_in_progress(&(*intern).array))
     {
         let mut index: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-        let mut size: ::core::ffi::c_int = zend_hash_num_elements(intern_ht) as ::core::ffi::c_int;
+        let mut size: ::core::ffi::c_int = zend_hash_num_elements(&*(intern_ht)) as ::core::ffi::c_int;
         if (spl_fixedarray_init(&raw mut (*intern).array, size as zend_long) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -2584,7 +2584,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
         return;
     }
     let mut ht: *mut HashTable = zend_std_get_properties(&raw mut (*intern).std);
-    let mut num_properties: uint32_t = zend_hash_num_elements(ht);
+    let mut num_properties: uint32_t = zend_hash_num_elements(&*(ht));
     let mut __arr: *mut zend_array = if false {
         if ((*intern).array.size + num_properties as zend_long) as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -2691,7 +2691,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
     if (php_zend_type_core::value_is_zero((*intern).array.size)
         && !spl_fixedarray_resize_in_progress(&(*intern).array))
     {
-        size = zend_hash_num_elements(data) as zend_long;
+        size = zend_hash_num_elements(&*(data)) as zend_long;
         if (spl_fixedarray_init_non_empty_struct(&raw mut (*intern).array, size)
             as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -2927,7 +2927,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
     {
         return;
     }
-    num = zend_hash_num_elements((*data).value.arr) as ::core::ffi::c_int;
+    num = zend_hash_num_elements(&*((*data).value.arr)) as ::core::ffi::c_int;
     if num > 0 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero(save_indexes as ::core::ffi::c_int) {
         let mut element: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut str_index: *mut zend_string = ::core::ptr::null_mut::<zend_string>();

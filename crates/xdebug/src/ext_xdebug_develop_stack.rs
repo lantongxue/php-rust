@@ -988,12 +988,10 @@ pub unsafe extern "C" fn xdebug_log_stack(
         if sent_variables > 0 as ::core::ffi::c_int
             && (*(*fse).var.offset((sent_variables - 1 as ::core::ffi::c_int) as isize))
                 .is_variadic != 0
-            && zval_get_type(
-                &raw mut (*(*fse)
+            && zval_get_type(&raw mut (*(*fse)
                     .var
                     .offset((sent_variables - 1 as ::core::ffi::c_int) as isize))
-                    .data,
-            ) as ::core::ffi::c_int == IS_UNDEF
+                    .data) as ::core::ffi::c_int == IS_UNDEF
         {
             sent_variables -= 1;
         }
@@ -1380,12 +1378,10 @@ unsafe fn zval_from_stack_add_frame_parameters(
     if sent_variables > 0 as ::core::ffi::c_int
         && (*(*fse).var.offset((sent_variables - 1 as ::core::ffi::c_int) as isize))
             .is_variadic != 0
-        && zval_get_type(
-            &raw mut (*(*fse)
+        && zval_get_type(&raw mut (*(*fse)
                 .var
                 .offset((sent_variables - 1 as ::core::ffi::c_int) as isize))
-                .data,
-        ) as ::core::ffi::c_int == IS_UNDEF
+                .data) as ::core::ffi::c_int == IS_UNDEF
     {
         sent_variables -= 1;
     }
@@ -2320,12 +2316,10 @@ pub unsafe extern "C" fn xdebug_append_printable_stack(
         if sent_variables > 0 as ::core::ffi::c_int
             && (*(*fse).var.offset((sent_variables - 1 as ::core::ffi::c_int) as isize))
                 .is_variadic != 0
-            && zval_get_type(
-                &raw mut (*(*fse)
+            && zval_get_type(&raw mut (*(*fse)
                     .var
                     .offset((sent_variables - 1 as ::core::ffi::c_int) as isize))
-                    .data,
-            ) as ::core::ffi::c_int == IS_UNDEF
+                    .data) as ::core::ffi::c_int == IS_UNDEF
         {
             sent_variables -= 1;
         }

@@ -4074,7 +4074,7 @@ unsafe fn php_zip_add_from_pattern(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if php_zend_type_core::ptr_is_present(options.is_null()) && zend_hash_num_elements(options) > 0 as uint32_t
+    if php_zend_type_core::ptr_is_present(options.is_null()) && zend_hash_num_elements(&*(options)) > 0 as uint32_t
         && php_zip_parse_options(options, &raw mut opts) < 0 as ::core::ffi::c_int
     {
         return;
@@ -6800,7 +6800,7 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
             return;
         }
     } else if php_zend_type_core::ptr_is_present(files_ht.is_null()) {
-        nelems = zend_hash_num_elements(files_ht);
+        nelems = zend_hash_num_elements(&*(files_ht));
         if php_zend_type_core::value_is_zero(nelems) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;

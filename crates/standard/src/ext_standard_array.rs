@@ -2543,7 +2543,7 @@ pub unsafe extern "C" fn zif_krsort(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -2677,7 +2677,7 @@ pub unsafe extern "C" fn zif_ksort(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -2782,7 +2782,7 @@ pub unsafe extern "C" fn php_count_recursive(mut ht: *mut HashTable) -> zend_lon
         }
         (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
     }
-    cnt = zend_hash_num_elements(ht) as zend_long;
+    cnt = zend_hash_num_elements(&*(ht)) as zend_long;
     let mut __ht: *const HashTable = ht;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(
@@ -2934,7 +2934,7 @@ pub unsafe extern "C" fn zif_count(
     match zval_get_type(array) as ::core::ffi::c_int {
         IS_ARRAY => {
             if mode != PHP_COUNT_RECURSIVE as zend_long {
-                cnt = zend_hash_num_elements((*array).value.arr) as zend_long;
+                cnt = zend_hash_num_elements(&*((*array).value.arr)) as zend_long;
             } else {
                 cnt = php_count_recursive((*array).value.arr as *mut HashTable);
                 if (php_zend_type_core::value_is_negative(cnt)) {
@@ -3046,7 +3046,7 @@ unsafe fn php_natsort(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -3170,7 +3170,7 @@ pub unsafe extern "C" fn zif_asort(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -3304,7 +3304,7 @@ pub unsafe extern "C" fn zif_arsort(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -3438,7 +3438,7 @@ pub unsafe extern "C" fn zif_sort(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -3572,7 +3572,7 @@ pub unsafe extern "C" fn zif_rsort(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -3897,7 +3897,7 @@ unsafe fn php_usort(
         return;
     }
     arr = (*array).value.arr as *mut zend_array;
-    if zend_hash_num_elements(arr) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(arr)) == 0 as uint32_t {
         basic_globals.user_compare_fci = old_user_compare_fci;
         basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -4131,7 +4131,7 @@ unsafe fn get_ht_for_iap(mut zv: *mut zval, mut separate: bool) -> *mut HashTabl
     let mut zobj: *mut zend_object = (*zv).value.obj as *mut zend_object;
     if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
-        && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
+        && (zend_gc_refcount(&(*(*zobj).properties).gc) > 1 as uint32_t)
     {
         if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
@@ -4260,7 +4260,7 @@ pub unsafe extern "C" fn zif_end(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -4295,7 +4295,7 @@ pub unsafe extern "C" fn zif_end(
         return;
     }
     let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(true_0));
-    if zend_hash_num_elements(array) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(array)) == 0 as uint32_t {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4362,7 +4362,7 @@ pub unsafe extern "C" fn zif_prev(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -4397,7 +4397,7 @@ pub unsafe extern "C" fn zif_prev(
         return;
     }
     let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(true_0));
-    if zend_hash_num_elements(array) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(array)) == 0 as uint32_t {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4464,7 +4464,7 @@ pub unsafe extern "C" fn zif_next(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -4499,7 +4499,7 @@ pub unsafe extern "C" fn zif_next(
         return;
     }
     let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(true_0));
-    if zend_hash_num_elements(array) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(array)) == 0 as uint32_t {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4566,7 +4566,7 @@ pub unsafe extern "C" fn zif_reset(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -4601,7 +4601,7 @@ pub unsafe extern "C" fn zif_reset(
         return;
     }
     let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(true_0));
-    if zend_hash_num_elements(array) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(array)) == 0 as uint32_t {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5444,7 +5444,7 @@ unsafe fn php_array_walk(
         zend_call_stack_size_error();
         return FAILURE;
     }
-    if zend_hash_num_elements(target_hash) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(target_hash)) == 0 as uint32_t {
         return result;
     }
     args[1 as ::core::ffi::c_int as usize].u1.type_info = IS_UNDEF as uint32_t;
@@ -5620,7 +5620,7 @@ unsafe fn php_array_walk(
                             _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                         })
                             as *mut zend_reference;
-                        zend_gc_set_refcount(&raw mut (*_ref).gc, 1 as uint32_t);
+                        zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
                         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                         let mut _z1_0: *mut zval = &raw mut (*_ref).val;
                         let mut _z2_0: *const zval = zv;
@@ -5735,7 +5735,7 @@ unsafe fn php_array_walk(
                         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                     })
                         as *mut zend_reference;
-                    zend_gc_set_refcount(&raw mut (*_ref_0).gc, 1 as uint32_t);
+                    zend_gc_set_refcount(&mut (*_ref_0).gc, 1 as uint32_t);
                     (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
                     let mut _z1_1: *mut zval = &raw mut (*_ref_0).val;
                     let mut _z2_1: *const zval = __zv;
@@ -5777,7 +5777,7 @@ unsafe fn php_array_walk(
                     }
                     let mut __zv_0: *mut zval = zv;
                     let mut _arr: *mut zend_array = (*__zv_0).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -5828,10 +5828,8 @@ unsafe fn php_array_walk(
                             as *mut zval,
                     );
                 }
-                if zval_get_type(
-                    (&raw mut args as *mut zval).offset(1 as ::core::ffi::c_int as isize)
-                        as *mut zval,
-                ) as ::core::ffi::c_int
+                if zval_get_type((&raw mut args as *mut zval).offset(1 as ::core::ffi::c_int as isize)
+                        as *mut zval) as ::core::ffi::c_int
                     != IS_UNDEF
                 {
                     zval_ptr_dtor(
@@ -5952,7 +5950,7 @@ pub unsafe extern "C" fn zif_array_walk(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -6135,7 +6133,7 @@ pub unsafe extern "C" fn zif_array_walk_recursive(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -7140,7 +7138,7 @@ unsafe fn php_extract_ref_if_exists(
                                             )
                                         })
                                             as *mut zend_reference;
-                                        zend_gc_set_refcount(&raw mut (*_ref).gc, 2 as uint32_t);
+                                        zend_gc_set_refcount(&mut (*_ref).gc, 2 as uint32_t);
                                         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                                         let mut _z1: *mut zval = &raw mut (*_ref).val;
                                         let mut _z2: *const zval = _z_0;
@@ -7509,7 +7507,7 @@ unsafe fn php_extract_ref_overwrite(
                                     _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                                 })
                                     as *mut zend_reference;
-                                zend_gc_set_refcount(&raw mut (*_ref).gc, 2 as uint32_t);
+                                zend_gc_set_refcount(&mut (*_ref).gc, 2 as uint32_t);
                                 (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                                 let mut _z1: *mut zval = &raw mut (*_ref).val;
                                 let mut _z2: *const zval = _z_0;
@@ -7676,7 +7674,7 @@ unsafe fn php_extract_ref_overwrite(
                                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                             })
                                 as *mut zend_reference;
-                            zend_gc_set_refcount(&raw mut (*_ref_0).gc, 2 as uint32_t);
+                            zend_gc_set_refcount(&mut (*_ref_0).gc, 2 as uint32_t);
                             (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
                             let mut _z1_1: *mut zval = &raw mut (*_ref_0).val;
                             let mut _z2_1: *const zval = _z_1;
@@ -8040,7 +8038,7 @@ unsafe fn php_extract_ref_prefix_if_exists(
                                     _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                                 })
                                     as *mut zend_reference;
-                                zend_gc_set_refcount(&raw mut (*_ref).gc, 2 as uint32_t);
+                                zend_gc_set_refcount(&mut (*_ref).gc, 2 as uint32_t);
                                 (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                                 let mut _z1: *mut zval = &raw mut (*_ref).val;
                                 let mut _z2: *const zval = _z_0;
@@ -8265,7 +8263,7 @@ unsafe fn php_extract_ref_prefix_if_exists(
                                             )
                                         })
                                             as *mut zend_reference;
-                                        zend_gc_set_refcount(&raw mut (*_ref_0).gc, 2 as uint32_t);
+                                        zend_gc_set_refcount(&mut (*_ref_0).gc, 2 as uint32_t);
                                         (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
                                         let mut _z1_0: *mut zval = &raw mut (*_ref_0).val;
                                         let mut _z2_0: *const zval = _z_1;
@@ -8697,7 +8695,7 @@ unsafe fn php_extract_ref_prefix_same(
                                         _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                                     })
                                         as *mut zend_reference;
-                                    zend_gc_set_refcount(&raw mut (*_ref).gc, 2 as uint32_t);
+                                    zend_gc_set_refcount(&mut (*_ref).gc, 2 as uint32_t);
                                     (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                                     let mut _z1: *mut zval = &raw mut (*_ref).val;
                                     let mut _z2: *const zval = _z_0;
@@ -8869,7 +8867,7 @@ unsafe fn php_extract_ref_prefix_same(
                                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                             })
                                 as *mut zend_reference;
-                            zend_gc_set_refcount(&raw mut (*_ref_1).gc, 2 as uint32_t);
+                            zend_gc_set_refcount(&mut (*_ref_1).gc, 2 as uint32_t);
                             (*_ref_1).gc.u.type_info = GC_REFERENCE as uint32_t;
                             let mut _z1_1: *mut zval = &raw mut (*_ref_1).val;
                             let mut _z2_1: *const zval = _z_2;
@@ -9090,7 +9088,7 @@ unsafe fn php_extract_ref_prefix_same(
                                             )
                                         })
                                             as *mut zend_reference;
-                                        zend_gc_set_refcount(&raw mut (*_ref_0).gc, 2 as uint32_t);
+                                        zend_gc_set_refcount(&mut (*_ref_0).gc, 2 as uint32_t);
                                         (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
                                         let mut _z1_0: *mut zval = &raw mut (*_ref_0).val;
                                         let mut _z2_0: *const zval = _z_1;
@@ -9607,7 +9605,7 @@ unsafe fn php_extract_ref_prefix_all(
                                     _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                                 })
                                     as *mut zend_reference;
-                                zend_gc_set_refcount(&raw mut (*_ref).gc, 2 as uint32_t);
+                                zend_gc_set_refcount(&mut (*_ref).gc, 2 as uint32_t);
                                 (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                                 let mut _z1: *mut zval = &raw mut (*_ref).val;
                                 let mut _z2: *const zval = _z_0;
@@ -10106,7 +10104,7 @@ unsafe fn php_extract_ref_prefix_invalid(
                                 _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                             })
                                 as *mut zend_reference;
-                            zend_gc_set_refcount(&raw mut (*_ref).gc, 2 as uint32_t);
+                            zend_gc_set_refcount(&mut (*_ref).gc, 2 as uint32_t);
                             (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                             let mut _z1: *mut zval = &raw mut (*_ref).val;
                             let mut _z2: *const zval = _z_0;
@@ -10582,7 +10580,7 @@ unsafe fn php_extract_ref_skip(
                                             )
                                         })
                                             as *mut zend_reference;
-                                        zend_gc_set_refcount(&raw mut (*_ref).gc, 2 as uint32_t);
+                                        zend_gc_set_refcount(&mut (*_ref).gc, 2 as uint32_t);
                                         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
                                         let mut _z1: *mut zval = &raw mut (*_ref).val;
                                         let mut _z2: *const zval = _z_0;
@@ -10742,7 +10740,7 @@ unsafe fn php_extract_ref_skip(
                                     _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
                                 })
                                     as *mut zend_reference;
-                                zend_gc_set_refcount(&raw mut (*_ref_0).gc, 2 as uint32_t);
+                                zend_gc_set_refcount(&mut (*_ref_0).gc, 2 as uint32_t);
                                 (*_ref_0).gc.u.type_info = GC_REFERENCE as uint32_t;
                                 let mut _z1_0: *mut zval = &raw mut (*_ref_0).val;
                                 let mut _z2_0: *const zval = _z_1;
@@ -11025,7 +11023,7 @@ pub unsafe extern "C" fn zif_extract(
     if php_zend_type_core::value_is_nonzero(extract_refs) {
         let mut __zv_2: *mut zval = var_array_param;
         let mut _arr_2: *mut zend_array = (*__zv_2).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr_2).gc) > 1 as uint32_t) as ::core::ffi::c_int
+        if (zend_gc_refcount(&(*_arr_2).gc) > 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -11383,19 +11381,15 @@ pub unsafe extern "C" fn zif_compact(
             == IS_ARRAY
     {
         let mut __arr: *mut zend_array = if false {
-            if zend_hash_num_elements((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr)
+            if zend_hash_num_elements(&*((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr))
                 <= 8 as uint32_t
             {
                 _zend_new_array_0() as *mut zend_array
             } else {
-                _zend_new_array(zend_hash_num_elements(
-                    (*args.offset(0 as ::core::ffi::c_int as isize)).value.arr,
-                )) as *mut zend_array
+                _zend_new_array(zend_hash_num_elements(&*((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr))) as *mut zend_array
             }
         } else {
-            _zend_new_array(zend_hash_num_elements(
-                (*args.offset(0 as ::core::ffi::c_int as isize)).value.arr,
-            )) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr))) as *mut zend_array
         };
         let mut __z: *mut zval = return_value;
         (*__z).value.arr = __arr as *mut zend_array;
@@ -11757,13 +11751,13 @@ pub unsafe extern "C" fn zif_array_fill_keys(
         return;
     }
     let mut __arr_1: *mut zend_array = if false {
-        if zend_hash_num_elements((*keys).value.arr) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*((*keys).value.arr)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements((*keys).value.arr)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*((*keys).value.arr))) as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*keys).value.arr)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*((*keys).value.arr))) as *mut zend_array
     };
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.arr = __arr_1 as *mut zend_array;
@@ -12756,7 +12750,7 @@ pub unsafe extern "C" fn php_array_data_shuffle(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    n_elems = zend_hash_num_elements((*array).value.arr) as int64_t;
+    n_elems = zend_hash_num_elements(&*((*array).value.arr)) as int64_t;
     if n_elems < 1 as int64_t {
         return php_zend_type_core::value_is_nonzero(true_0);
     }
@@ -12972,7 +12966,7 @@ pub unsafe extern "C" fn zif_shuffle(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -13047,7 +13041,7 @@ unsafe fn php_splice(
     let mut iter_pos: uint32_t =
         zend_hash_iterators_lower_pos(in_hash, 0 as HashPosition) as uint32_t;
     zend_gc_addref(&raw mut (*in_hash).gc);
-    num_in = zend_hash_num_elements(in_hash) as zend_long;
+    num_in = zend_hash_num_elements(&*(in_hash)) as zend_long;
     if offset > num_in {
         offset = num_in;
     } else if php_zend_type_core::value_is_negative(offset) && {
@@ -13070,7 +13064,7 @@ unsafe fn php_splice(
         } else {
             0 as zend_long
         }) + (if php_zend_type_core::ptr_is_present(replace.is_null()) {
-            zend_hash_num_elements(replace)
+            zend_hash_num_elements(&*(replace))
         } else {
             0 as uint32_t
         }) as zend_long) as uint32_t,
@@ -13405,7 +13399,7 @@ pub unsafe extern "C" fn zif_array_push(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -13484,7 +13478,7 @@ pub unsafe extern "C" fn zif_array_push(
         i = i.wrapping_add(1);
     }
     let mut __z_0: *mut zval = return_value;
-    (*__z_0).value.lval = zend_hash_num_elements((*stack).value.arr) as zend_long;
+    (*__z_0).value.lval = zend_hash_num_elements(&*((*stack).value.arr)) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -13542,7 +13536,7 @@ pub unsafe extern "C" fn zif_array_pop(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -13576,7 +13570,7 @@ pub unsafe extern "C" fn zif_array_pop(
         }
         return;
     }
-    if zend_hash_num_elements((*stack).value.arr) == 0 as uint32_t {
+    if zend_hash_num_elements(&*((*stack).value.arr)) == 0 as uint32_t {
         return;
     }
     if php_zend_type_core::flags_any_set((*(*stack).value.arr).u.flags, HASH_FLAG_PACKED as uint32_t) {
@@ -13698,7 +13692,7 @@ pub unsafe extern "C" fn zif_array_shift(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -13732,7 +13726,7 @@ pub unsafe extern "C" fn zif_array_shift(
         }
         return;
     }
-    if zend_hash_num_elements((*stack).value.arr) == 0 as uint32_t {
+    if zend_hash_num_elements(&*((*stack).value.arr)) == 0 as uint32_t {
         return;
     }
     if php_zend_type_core::flags_any_set((*(*stack).value.arr).u.flags, HASH_FLAG_PACKED as uint32_t) {
@@ -13965,7 +13959,7 @@ pub unsafe extern "C" fn zif_array_unshift(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -14020,7 +14014,7 @@ pub unsafe extern "C" fn zif_array_unshift(
     }
     _zend_hash_init(
         &raw mut new_hash,
-        zend_hash_num_elements((*stack).value.arr).wrapping_add(argc),
+        zend_hash_num_elements(&*((*stack).value.arr)).wrapping_add(argc),
         Some(zval_ptr_dtor),
         false,
     );
@@ -14099,7 +14093,7 @@ pub unsafe extern "C" fn zif_array_unshift(
     (*(*stack).value.arr).pDestructor = new_hash.pDestructor;
     zend_hash_internal_pointer_reset((*stack).value.arr as *mut HashTable);
     let mut __z_1: *mut zval = return_value;
-    (*__z_1).value.lval = zend_hash_num_elements((*stack).value.arr) as zend_long;
+    (*__z_1).value.lval = zend_hash_num_elements(&*((*stack).value.arr)) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -14161,7 +14155,7 @@ pub unsafe extern "C" fn zif_array_splice(
                 if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                    if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                    if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -14296,7 +14290,7 @@ pub unsafe extern "C" fn zif_array_splice(
         }
         return;
     }
-    num_in = zend_hash_num_elements((*array).value.arr) as ::core::ffi::c_int;
+    num_in = zend_hash_num_elements(&*((*array).value.arr)) as ::core::ffi::c_int;
     if length_is_null {
         length = num_in as zend_long;
     }
@@ -14637,7 +14631,7 @@ pub unsafe extern "C" fn zif_array_slice(
         }
         return;
     }
-    num_in = zend_hash_num_elements((*input).value.arr);
+    num_in = zend_hash_num_elements(&*((*input).value.arr));
     if length_is_null {
         length = num_in as zend_long;
     }
@@ -15046,7 +15040,7 @@ pub unsafe extern "C" fn php_array_merge_recursive(
                                 let mut __zv: *mut zval = _zv;
                                 let mut _arr: *mut zend_array =
                                     (*__zv).value.arr as *mut zend_array;
-                                if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                                if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                                     as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
@@ -15152,7 +15146,7 @@ pub unsafe extern "C" fn php_array_merge(
     {
         zend_hash_extend(
             dest,
-            zend_hash_num_elements(dest).wrapping_add(zend_hash_num_elements(src)),
+            zend_hash_num_elements(&*(dest)).wrapping_add(zend_hash_num_elements(&*(src))),
             true,
         );
         let mut __fill_ht: *mut HashTable = dest;
@@ -15556,7 +15550,7 @@ pub unsafe extern "C" fn php_array_replace_recursive(
                                 let mut __zv: *mut zval = _zv;
                                 let mut _arr: *mut zend_array =
                                     (*__zv).value.arr as *mut zend_array;
-                                if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
+                                if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
                                     as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
@@ -15785,7 +15779,7 @@ unsafe fn php_array_merge_wrapper(
             );
             return;
         }
-        count = count.wrapping_add(zend_hash_num_elements((*arg_0).value.arr) as uint64_t);
+        count = count.wrapping_add(zend_hash_num_elements(&*((*arg_0).value.arr)) as uint64_t);
         i = i.wrapping_add(1);
     }
     if (count >= 0x40000000 as uint64_t) {
@@ -15799,11 +15793,11 @@ unsafe fn php_array_merge_wrapper(
     }
     if argc == 2 as uint32_t {
         let mut ret: *mut zval = ::core::ptr::null_mut::<zval>();
-        if zend_hash_num_elements((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr)
+        if zend_hash_num_elements(&*((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr))
             == 0 as uint32_t
         {
             ret = args.offset(1 as ::core::ffi::c_int as isize) as *mut zval;
-        } else if zend_hash_num_elements((*args.offset(1 as ::core::ffi::c_int as isize)).value.arr)
+        } else if zend_hash_num_elements(&*((*args.offset(1 as ::core::ffi::c_int as isize)).value.arr))
             == 0 as uint32_t
         {
             ret = args.offset(0 as ::core::ffi::c_int as isize) as *mut zval;
@@ -16206,7 +16200,7 @@ pub unsafe extern "C" fn zif_array_keys(
         return;
     }
     arrval = (*input).value.arr as *mut zend_array;
-    elem_count = zend_hash_num_elements(arrval) as zend_ulong;
+    elem_count = zend_hash_num_elements(&*(arrval)) as zend_ulong;
     if php_zend_type_core::value_is_zero(elem_count) {
         let mut __z_2: *mut zval = return_value;
         (*__z_2).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
@@ -16900,7 +16894,7 @@ pub unsafe extern "C" fn zif_array_values(
         return;
     }
     arrval = (*input).value.arr as *mut zend_array;
-    arrlen = zend_hash_num_elements(arrval) as zend_long;
+    arrlen = zend_hash_num_elements(&*(arrval)) as zend_long;
     if php_zend_type_core::value_is_zero(arrlen) {
         let mut __z_0: *mut zval = return_value;
         (*__z_0).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
@@ -17324,13 +17318,13 @@ pub unsafe extern "C" fn zif_array_column(
     let mut cache_slot_column: [*mut ::core::ffi::c_void; 3] = [NULL_0, NULL_0, NULL_0];
     let mut cache_slot_index: [*mut ::core::ffi::c_void; 3] = [NULL_0, NULL_0, NULL_0];
     let mut __arr_2: *mut zend_array = if false {
-        if zend_hash_num_elements(input) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*(input)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements(input)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*(input))) as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements(input)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*(input))) as *mut zend_array
     };
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.arr = __arr_2 as *mut zend_array;
@@ -17594,13 +17588,13 @@ pub unsafe extern "C" fn zif_array_reverse(
         return;
     }
     let mut __arr_1: *mut zend_array = if false {
-        if zend_hash_num_elements((*input).value.arr) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*((*input).value.arr)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements((*input).value.arr)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*((*input).value.arr))) as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*input).value.arr)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*((*input).value.arr))) as *mut zend_array
     };
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.arr = __arr_1 as *mut zend_array;
@@ -17868,7 +17862,7 @@ pub unsafe extern "C" fn zif_array_pad(
         );
         return;
     }
-    input_size = zend_hash_num_elements((*input).value.arr) as zend_long;
+    input_size = zend_hash_num_elements(&*((*input).value.arr)) as zend_long;
     pad_size_abs = imaxabs(pad_size as intmax_t) as zend_long;
     if input_size >= pad_size_abs {
         let mut _z1: *mut zval = return_value;
@@ -18168,13 +18162,13 @@ pub unsafe extern "C" fn zif_array_flip(
         return;
     }
     let mut __arr_0: *mut zend_array = if false {
-        if zend_hash_num_elements((*array).value.arr) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*((*array).value.arr)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements((*array).value.arr)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*((*array).value.arr))) as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*array).value.arr)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*((*array).value.arr))) as *mut zend_array
     };
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.arr = __arr_0 as *mut zend_array;
@@ -18385,13 +18379,13 @@ pub unsafe extern "C" fn zif_array_change_key_case(
         return;
     }
     let mut __arr_1: *mut zend_array = if false {
-        if zend_hash_num_elements((*array).value.arr) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*((*array).value.arr)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements((*array).value.arr)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*((*array).value.arr))) as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*array).value.arr)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*((*array).value.arr))) as *mut zend_array
     };
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.arr = __arr_1 as *mut zend_array;
@@ -18634,7 +18628,7 @@ pub unsafe extern "C" fn zif_array_unique(
         let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
         _zend_hash_init(
             &raw mut seen,
-            zend_hash_num_elements((*array).value.arr),
+            zend_hash_num_elements(&*((*array).value.arr)),
             None,
             false,
         );
@@ -19845,9 +19839,7 @@ unsafe fn php_array_intersect(
                 (*__z_0).value.arr = __arr_0 as *mut zend_array;
                 (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
-            's_563: while zval_get_type(
-                &raw mut (**ptrs.offset(0 as ::core::ffi::c_int as isize)).val,
-            ) as ::core::ffi::c_int
+            's_563: while zval_get_type(&raw mut (**ptrs.offset(0 as ::core::ffi::c_int as isize)).val) as ::core::ffi::c_int
                 != IS_UNDEF
             {
                 if php_zend_type_core::flags_any_set(behavior, INTERSECT_ASSOC) && key_compare_type == INTERSECT_COMP_KEY_USER {
@@ -20813,9 +20805,7 @@ unsafe fn php_array_diff(
             let mut __z: *mut zval = return_value;
             (*__z).value.arr = __arr as *mut zend_array;
             (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-            's_524: while zval_get_type(
-                &raw mut (**ptrs.offset(0 as ::core::ffi::c_int as isize)).val,
-            ) as ::core::ffi::c_int
+            's_524: while zval_get_type(&raw mut (**ptrs.offset(0 as ::core::ffi::c_int as isize)).val) as ::core::ffi::c_int
                 != IS_UNDEF
             {
                 if php_zend_type_core::flags_any_set(behavior, DIFF_ASSOC) && key_compare_type == DIFF_COMP_KEY_USER {
@@ -21087,7 +21077,7 @@ pub unsafe extern "C" fn zif_array_diff(
         );
         return;
     }
-    num = zend_hash_num_elements((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr);
+    num = zend_hash_num_elements(&*((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr));
     if php_zend_type_core::value_is_zero(num) {
         i = 1 as uint32_t;
         while i < argc {
@@ -21224,7 +21214,7 @@ pub unsafe extern "C" fn zif_array_diff(
             );
             return;
         }
-        num = num.wrapping_add(zend_hash_num_elements((*args.offset(i as isize)).value.arr));
+        num = num.wrapping_add(zend_hash_num_elements(&*((*args.offset(i as isize)).value.arr)));
         i = i.wrapping_add(1);
     }
     if php_zend_type_core::value_is_zero(num) {
@@ -21267,19 +21257,15 @@ pub unsafe extern "C" fn zif_array_diff(
         i = i.wrapping_add(1);
     }
     let mut __arr: *mut zend_array = if false {
-        if zend_hash_num_elements((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr)
+        if zend_hash_num_elements(&*((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr))
             <= 8 as uint32_t
         {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements(
-                (*args.offset(0 as ::core::ffi::c_int as isize)).value.arr,
-            )) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr))) as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements(
-            (*args.offset(0 as ::core::ffi::c_int as isize)).value.arr,
-        )) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*((*args.offset(0 as ::core::ffi::c_int as isize)).value.arr))) as *mut zend_array
     };
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.arr = __arr as *mut zend_array;
@@ -21532,7 +21518,7 @@ pub unsafe extern "C" fn zif_array_multisort(
         if zval_get_type(arg) as ::core::ffi::c_int == IS_ARRAY {
             let mut __zv: *mut zval = arg;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-            if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+            if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -21619,14 +21605,12 @@ pub unsafe extern "C" fn zif_array_multisort(
         }
         i = i.wrapping_add(1);
     }
-    array_size = zend_hash_num_elements(
-        (**arrays.offset(0 as ::core::ffi::c_int as isize))
+    array_size = zend_hash_num_elements(&*((**arrays.offset(0 as ::core::ffi::c_int as isize))
             .value
-            .arr,
-    );
+            .arr));
     i = 1 as uint32_t;
     while i < num_arrays {
-        if zend_hash_num_elements((**arrays.offset(i as isize)).value.arr) != array_size {
+        if zend_hash_num_elements(&*((**arrays.offset(i as isize)).value.arr)) != array_size {
             zend_value_error(
                 b"Array sizes are inconsistent\0" as *const u8 as *const ::core::ffi::c_char,
             );
@@ -21825,7 +21809,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
     let mut algo: *const php_random_algo = engine.algo;
     let mut state: *mut ::core::ffi::c_void = engine.state;
     let mut ht: *mut HashTable = (*input).value.arr as *mut HashTable;
-    let mut num_avail: uint32_t = zend_hash_num_elements(ht);
+    let mut num_avail: uint32_t = zend_hash_num_elements(&*(ht));
     let mut i: zend_long = 0;
     let mut randval: zend_long = 0;
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -22294,7 +22278,7 @@ unsafe fn php_array_binop(
         }
         return;
     }
-    if zend_hash_num_elements(input) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(input)) == 0 as uint32_t {
         let mut __z_0: *mut zval = return_value;
         (*__z_0).value.lval = initial;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
@@ -22604,7 +22588,7 @@ pub unsafe extern "C" fn zif_array_reduce(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
     }
     htbl = (*input).value.arr as *mut HashTable;
-    if zend_hash_num_elements(htbl) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(htbl)) == 0 as uint32_t {
         return;
     }
     fci.retval = return_value;
@@ -22844,7 +22828,7 @@ pub unsafe extern "C" fn zif_array_filter(
         }
         return;
     }
-    if zend_hash_num_elements((*array).value.arr) == 0 as uint32_t {
+    if zend_hash_num_elements(&*((*array).value.arr)) == 0 as uint32_t {
         let mut __z_2: *mut zval = return_value;
         (*__z_2).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z_2).u1.type_info = IS_ARRAY as uint32_t;
@@ -23003,7 +22987,7 @@ unsafe fn php_array_find(
         u2: C2RustUnnamed { next: 0 },
     }; 2];
     let mut operand: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zend_hash_num_elements(array) == 0 as uint32_t {
+    if zend_hash_num_elements(&*(array)) == 0 as uint32_t {
         return PHP_ARRAY_FIND_NONE;
     }
     fci.retval = &raw mut retval;
@@ -23848,7 +23832,7 @@ pub unsafe extern "C" fn zif_array_map(
         }
         let mut input: *const HashTable =
             (*arrays.offset(0 as ::core::ffi::c_int as isize)).value.arr;
-        maxlen = zend_hash_num_elements(input);
+        maxlen = zend_hash_num_elements(&*(input));
         if !(php_zend_type_core::value_is_nonzero(fci.size)) || php_zend_type_core::value_is_zero(maxlen) {
             let mut _z1: *mut zval = return_value;
             let mut _z2: *const zval = arrays.offset(0 as ::core::ffi::c_int as isize) as *mut zval;
@@ -24013,8 +23997,8 @@ pub unsafe extern "C" fn zif_array_map(
                 _efree(array_pos as *mut ::core::ffi::c_void);
                 return;
             }
-            if zend_hash_num_elements((*arrays.offset(i as isize)).value.arr) > maxlen {
-                maxlen = zend_hash_num_elements((*arrays.offset(i as isize)).value.arr);
+            if zend_hash_num_elements(&*((*arrays.offset(i as isize)).value.arr)) > maxlen {
+                maxlen = zend_hash_num_elements(&*((*arrays.offset(i as isize)).value.arr));
             }
             i += 1;
         }
@@ -24058,13 +24042,11 @@ pub unsafe extern "C" fn zif_array_map(
                             if pos >= (*(*arrays.offset(i as isize)).value.arr).nNumUsed {
                                 zv.u1.type_info = IS_NULL as uint32_t;
                                 break;
-                            } else if zval_get_type(
-                                (*(*arrays.offset(i as isize)).value.arr)
+                            } else if zval_get_type((*(*arrays.offset(i as isize)).value.arr)
                                     .c2rust_unnamed
                                     .arPacked
                                     .offset(pos as isize)
-                                    as *mut zval,
-                            ) as ::core::ffi::c_int
+                                    as *mut zval) as ::core::ffi::c_int
                                 != IS_UNDEF
                             {
                                 let mut _z1_1: *mut zval = &raw mut zv;
@@ -24092,13 +24074,11 @@ pub unsafe extern "C" fn zif_array_map(
                             if pos >= (*(*arrays.offset(i as isize)).value.arr).nNumUsed {
                                 zv.u1.type_info = IS_NULL as uint32_t;
                                 break;
-                            } else if zval_get_type(
-                                &raw mut (*(*(*arrays.offset(i as isize)).value.arr)
+                            } else if zval_get_type(&raw mut (*(*(*arrays.offset(i as isize)).value.arr)
                                     .c2rust_unnamed
                                     .arData
                                     .offset(pos as isize))
-                                .val,
-                            ) as ::core::ffi::c_int
+                                .val) as ::core::ffi::c_int
                                 != IS_UNDEF
                             {
                                 let mut _z1_2: *mut zval = &raw mut zv;
@@ -24151,13 +24131,11 @@ pub unsafe extern "C" fn zif_array_map(
                             if pos_0 >= (*(*arrays.offset(i as isize)).value.arr).nNumUsed {
                                 (*params.offset(i as isize)).u1.type_info = IS_NULL as uint32_t;
                                 break;
-                            } else if zval_get_type(
-                                (*(*arrays.offset(i as isize)).value.arr)
+                            } else if zval_get_type((*(*arrays.offset(i as isize)).value.arr)
                                     .c2rust_unnamed
                                     .arPacked
                                     .offset(pos_0 as isize)
-                                    as *mut zval,
-                            ) as ::core::ffi::c_int
+                                    as *mut zval) as ::core::ffi::c_int
                                 != IS_UNDEF
                             {
                                 let mut _z1_3: *mut zval = params.offset(i as isize) as *mut zval;
@@ -24185,13 +24163,11 @@ pub unsafe extern "C" fn zif_array_map(
                             if pos_0 >= (*(*arrays.offset(i as isize)).value.arr).nNumUsed {
                                 (*params.offset(i as isize)).u1.type_info = IS_NULL as uint32_t;
                                 break;
-                            } else if zval_get_type(
-                                &raw mut (*(*(*arrays.offset(i as isize)).value.arr)
+                            } else if zval_get_type(&raw mut (*(*(*arrays.offset(i as isize)).value.arr)
                                     .c2rust_unnamed
                                     .arData
                                     .offset(pos_0 as isize))
-                                .val,
-                            ) as ::core::ffi::c_int
+                                .val) as ::core::ffi::c_int
                                 != IS_UNDEF
                             {
                                 let mut _z1_4: *mut zval = params.offset(i as isize) as *mut zval;
@@ -24587,7 +24563,7 @@ pub unsafe extern "C" fn zif_array_chunk(
         );
         return;
     }
-    num_in = zend_hash_num_elements((*input).value.arr) as ::core::ffi::c_int;
+    num_in = zend_hash_num_elements(&*((*input).value.arr)) as ::core::ffi::c_int;
     if size > num_in as zend_long {
         if num_in == 0 as ::core::ffi::c_int {
             let mut __z_2: *mut zval = return_value;
@@ -24808,8 +24784,8 @@ pub unsafe extern "C" fn zif_array_combine(
         }
         return;
     }
-    num_keys = zend_hash_num_elements(keys) as ::core::ffi::c_int;
-    num_values = zend_hash_num_elements(values) as ::core::ffi::c_int;
+    num_keys = zend_hash_num_elements(&*(keys)) as ::core::ffi::c_int;
+    num_values = zend_hash_num_elements(&*(values)) as ::core::ffi::c_int;
     if num_keys != num_values {
         zend_argument_value_error(
             1 as uint32_t,

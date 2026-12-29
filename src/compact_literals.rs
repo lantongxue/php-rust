@@ -936,9 +936,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                         current_block_265 = 4050268373526174;
                     }
                     IS_ARRAY => {
-                        if zend_hash_num_elements(
-                            (*(*op_array).literals.offset(i as isize)).value.arr,
-                        ) == 0 as uint32_t
+                        if zend_hash_num_elements(&*((*(*op_array).literals.offset(i as isize)).value.arr)) == 0 as uint32_t
                         {
                             if l_empty_arr < 0 as ::core::ffi::c_int {
                                 l_empty_arr = j;
@@ -1255,10 +1253,8 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                 ZEND_FETCH_CLASS_CONSTANT => {
                     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                         && (*opline).op2_type as ::core::ffi::c_int == IS_CONST
-                        && zval_get_type(
-                            (*op_array).literals.offset((*opline).op2.constant as isize)
-                                as *mut zval,
-                        ) as ::core::ffi::c_int
+                        && zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize)
+                                as *mut zval) as ::core::ffi::c_int
                             == IS_STRING
                     {
                         (*opline).extended_value = add_static_slot(

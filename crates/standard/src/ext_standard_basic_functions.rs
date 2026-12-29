@@ -4298,10 +4298,8 @@ pub unsafe extern "C" fn zif_getopt(
             _ => {}
         }
     }
-    if (zval_get_type(
-        (&raw mut core_globals.http_globals as *mut zval).offset(3 as ::core::ffi::c_int as isize)
-            as *mut zval,
-    ) as ::core::ffi::c_int
+    if (zval_get_type((&raw mut core_globals.http_globals as *mut zval).offset(3 as ::core::ffi::c_int as isize)
+            as *mut zval) as ::core::ffi::c_int
         == IS_ARRAY
         || zend_is_auto_global(
             *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
@@ -4332,7 +4330,7 @@ pub unsafe extern "C" fn zif_getopt(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        argc = zend_hash_num_elements((*args).value.arr) as ::core::ffi::c_int;
+        argc = zend_hash_num_elements(&*((*args).value.arr)) as ::core::ffi::c_int;
         argv = _safe_emalloc(
             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
             (argc + 1 as ::core::ffi::c_int) as size_t,
@@ -4374,7 +4372,7 @@ pub unsafe extern "C" fn zif_getopt(
     if php_zend_type_core::ptr_is_present(p_longopts.is_null()) {
         let mut count: ::core::ffi::c_int = 0;
         let mut entry_0: *mut zval = ::core::ptr::null_mut::<zval>();
-        count = zend_hash_num_elements((*p_longopts).value.arr) as ::core::ffi::c_int;
+        count = zend_hash_num_elements(&*((*p_longopts).value.arr)) as ::core::ffi::c_int;
         opts = _safe_erealloc(
             opts as *mut ::core::ffi::c_void,
             ::core::mem::size_of::<opt_struct>() as size_t,

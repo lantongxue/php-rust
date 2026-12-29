@@ -3621,13 +3621,13 @@ unsafe fn stream_array_from_fd_set(
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut num_ind: zend_ulong = 0;
     ht = if false {
-        if zend_hash_num_elements((*stream_array).value.arr) <= HT_MIN_SIZE as uint32_t {
+        if zend_hash_num_elements(&*((*stream_array).value.arr)) <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
         } else {
-            _zend_new_array(zend_hash_num_elements((*stream_array).value.arr))
+            _zend_new_array(zend_hash_num_elements(&*((*stream_array).value.arr)))
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*stream_array).value.arr))
+        _zend_new_array(zend_hash_num_elements(&*((*stream_array).value.arr)))
     };
     let mut __ht: *const HashTable = (*stream_array).value.arr;
     let mut __h: zend_ulong = 0;
@@ -3729,13 +3729,13 @@ unsafe fn stream_array_emulate_read_fd_set(
     let mut num_ind: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     ht = if false {
-        if zend_hash_num_elements((*stream_array).value.arr) <= HT_MIN_SIZE as uint32_t {
+        if zend_hash_num_elements(&*((*stream_array).value.arr)) <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
         } else {
-            _zend_new_array(zend_hash_num_elements((*stream_array).value.arr))
+            _zend_new_array(zend_hash_num_elements(&*((*stream_array).value.arr)))
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*stream_array).value.arr))
+        _zend_new_array(zend_hash_num_elements(&*((*stream_array).value.arr)))
     };
     let mut __ht: *const HashTable = (*stream_array).value.arr;
     let mut __h: zend_ulong = 0;

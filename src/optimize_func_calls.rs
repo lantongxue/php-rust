@@ -458,8 +458,7 @@ unsafe fn zend_try_inline_call(
             if (*fcall).extended_value < (*func).op_array.num_args {
                 i = (*fcall).extended_value;
                 loop {
-                    if zval_get_type(
-                        (if (*func).op_array.fn_flags
+                    if zval_get_type((if (*func).op_array.fn_flags
                             & ((1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int) as uint32_t
                             != 0
                         {
@@ -474,8 +473,7 @@ unsafe fn zend_try_inline_call(
                                 (*(*func).op_array.opcodes.offset(i as isize)).op2.constant
                                     as isize,
                             )
-                        }),
-                    ) as ::core::ffi::c_int
+                        }),) as ::core::ffi::c_int
                         == IS_CONSTANT_AST
                     {
                         return;

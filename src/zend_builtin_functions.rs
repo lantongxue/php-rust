@@ -1333,7 +1333,7 @@ pub unsafe extern "C" fn zif_clone(
         return;
     }
     let mut cloned: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    if zend_hash_num_elements(with) > 0 as uint32_t {
+    if zend_hash_num_elements(&*(with)) > 0 as uint32_t {
         if (*(*zobj).handlers).clone_obj_with.is_none()
         {
             zend_throw_error(
@@ -2825,13 +2825,13 @@ unsafe fn copy_constant_array(mut dst: *mut zval, mut src: *mut zval) {
     let mut new_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __arr: *mut zend_array = if false {
-        if zend_hash_num_elements((*src).value.arr) <= 8 as uint32_t {
+        if zend_hash_num_elements(&*((*src).value.arr)) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
-            _zend_new_array(zend_hash_num_elements((*src).value.arr)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*((*src).value.arr))) as *mut zend_array
         }
     } else {
-        _zend_new_array(zend_hash_num_elements((*src).value.arr)) as *mut zend_array
+        _zend_new_array(zend_hash_num_elements(&*((*src).value.arr))) as *mut zend_array
     };
     let mut __z: *mut zval = dst;
     (*__z).value.arr = __arr as *mut zend_array;
@@ -3844,13 +3844,13 @@ pub unsafe extern "C" fn zif_get_object_vars(
         (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
     } else {
         let mut __arr_1: *mut zend_array = if false {
-            if zend_hash_num_elements(properties) <= 8 as uint32_t {
+            if zend_hash_num_elements(&*(properties)) <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
-                _zend_new_array(zend_hash_num_elements(properties)) as *mut zend_array
+                _zend_new_array(zend_hash_num_elements(&*(properties))) as *mut zend_array
             }
         } else {
-            _zend_new_array(zend_hash_num_elements(properties)) as *mut zend_array
+            _zend_new_array(zend_hash_num_elements(&*(properties))) as *mut zend_array
         };
         let mut __z_3: *mut zval = return_value;
         (*__z_3).value.arr = __arr_1 as *mut zend_array;
@@ -4416,14 +4416,14 @@ unsafe fn _class_exists_impl(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if zstr_has_ce_cache(name) {
         ce = if false
-            || ((zend_gc_refcount(&raw mut (*name).gc).wrapping_sub(1 as uint32_t) as usize)
+            || ((zend_gc_refcount(&*(&(*name).gc)).wrapping_sub(1 as uint32_t) as usize)
                 .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 < compiler_globals.map_ptr_last) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
         {
             *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                .offset(zend_gc_refcount(&raw mut (*name).gc) as isize)
+                .offset(zend_gc_refcount(&*(&(*name).gc)) as isize)
                 as *mut *mut ::core::ffi::c_void as *mut *mut zend_class_entry)
         } else {
             ::core::ptr::null_mut::<zend_class_entry>()
@@ -5273,7 +5273,7 @@ pub unsafe extern "C" fn zif_set_error_handler(
         }
         return;
     }
-    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int)
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw const executor_globals.user_error_handler) as ::core::ffi::c_int)
     {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut executor_globals.user_error_handler;
@@ -5320,7 +5320,7 @@ pub unsafe extern "C" fn zif_restore_error_handler(
         zend_wrong_parameters_none_error();
         return;
     }
-    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int)
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw const executor_globals.user_error_handler) as ::core::ffi::c_int)
     {
         let mut zeh: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -5366,7 +5366,7 @@ pub unsafe extern "C" fn zif_get_error_handler(
         zend_wrong_parameters_none_error();
         return;
     }
-    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int)
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw const executor_globals.user_error_handler) as ::core::ffi::c_int)
     {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut executor_globals.user_error_handler;
@@ -5477,7 +5477,7 @@ pub unsafe extern "C" fn zif_set_exception_handler(
         }
         return;
     }
-    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int)
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw const executor_globals.user_exception_handler) as ::core::ffi::c_int)
     {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut executor_globals.user_exception_handler;
@@ -5519,7 +5519,7 @@ pub unsafe extern "C" fn zif_restore_exception_handler(
         zend_wrong_parameters_none_error();
         return;
     }
-    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int)
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw const executor_globals.user_exception_handler) as ::core::ffi::c_int)
     {
         zval_ptr_dtor(&raw mut executor_globals.user_exception_handler);
     }
@@ -5550,7 +5550,7 @@ pub unsafe extern "C" fn zif_get_exception_handler(
         zend_wrong_parameters_none_error();
         return;
     }
-    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int)
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw const executor_globals.user_exception_handler) as ::core::ffi::c_int)
     {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut executor_globals.user_exception_handler;
@@ -6305,210 +6305,210 @@ pub unsafe extern "C" fn zif_get_defined_constants(
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
         let mut i: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
         modules = _ecalloc(
-            zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t) as size_t,
+            zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t) as size_t,
             ::core::mem::size_of::<zval>() as size_t,
         ) as *mut zval;
         module_names = (if false {
-            if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 8 as usize
             {
                 _emalloc_8()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 16 as usize
             {
                 _emalloc_16()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 24 as usize
             {
                 _emalloc_24()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 32 as usize
             {
                 _emalloc_32()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 40 as usize
             {
                 _emalloc_40()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 48 as usize
             {
                 _emalloc_48()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 56 as usize
             {
                 _emalloc_56()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 64 as usize
             {
                 _emalloc_64()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 80 as usize
             {
                 _emalloc_80()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 96 as usize
             {
                 _emalloc_96()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 112 as usize
             {
                 _emalloc_112()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 128 as usize
             {
                 _emalloc_128()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 160 as usize
             {
                 _emalloc_160()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 192 as usize
             {
                 _emalloc_192()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 224 as usize
             {
                 _emalloc_224()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 256 as usize
             {
                 _emalloc_256()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 320 as usize
             {
                 _emalloc_320()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 384 as usize
             {
                 _emalloc_384()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 448 as usize
             {
                 _emalloc_448()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 512 as usize
             {
                 _emalloc_512()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 640 as usize
             {
                 _emalloc_640()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 768 as usize
             {
                 _emalloc_768()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 896 as usize
             {
                 _emalloc_896()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 1024 as usize
             {
                 _emalloc_1024()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 1280 as usize
             {
                 _emalloc_1280()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 1536 as usize
             {
                 _emalloc_1536()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 1792 as usize
             {
                 _emalloc_1792()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 2048 as usize
             {
                 _emalloc_2048()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 2560 as usize
             {
                 _emalloc_2560()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= 3072 as usize
             {
                 _emalloc_3072()
-            } else if (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+            } else if (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
                 <= ZEND_MM_MAX_LARGE_SIZE
             {
                 _emalloc_large(
-                    (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+                    (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                         as size_t)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
                 )
             } else {
                 _emalloc_huge(
-                    (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+                    (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                         as size_t)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
                 )
             }
         } else {
             _emalloc(
-                (zend_hash_num_elements(&raw mut module_registry).wrapping_add(2 as uint32_t)
+                (zend_hash_num_elements(&module_registry).wrapping_add(2 as uint32_t)
                     as size_t)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
             )
@@ -7048,7 +7048,7 @@ unsafe fn debug_backtrace_get_args(
                 let mut is_sensitive_2: bool = crate::zend_type_core::ptr_is_present(attribute_2.is_null());
                 let mut __zv: *mut zval = arg_array;
                 let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
+                if (zend_gc_refcount(&*(&(*_arr).gc)) > 1 as uint32_t) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -7718,7 +7718,7 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                 true,
             );
             if crate::zend_type_core::backtrace_call_kind(
-                zval_get_type(&raw mut (*call).This) as ::core::ffi::c_int,
+                zval_get_type(&raw const (*call).This) as ::core::ffi::c_int,
                 crate::zend_type_core::ptr_is_present((*func).common.scope.is_null()),
             ) == crate::zend_type_core::BacktraceCallKind::ObjectMethod
             {
@@ -7805,7 +7805,7 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                     true,
                 );
             } else if crate::zend_type_core::backtrace_call_kind(
-                zval_get_type(&raw mut (*call).This) as ::core::ffi::c_int,
+                zval_get_type(&raw const (*call).This) as ::core::ffi::c_int,
                 crate::zend_type_core::ptr_is_present((*func).common.scope.is_null()),
             ) == crate::zend_type_core::BacktraceCallKind::StaticMethod
             {

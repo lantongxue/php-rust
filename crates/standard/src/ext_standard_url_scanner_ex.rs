@@ -1195,7 +1195,7 @@ unsafe fn check_host_whitelist(mut ctx: *mut url_adapt_state_ex_t) -> zend_resul
         php_url_free(url_parts);
         return SUCCESS;
     }
-    if zend_hash_num_elements(allowed_hosts) == 0
+    if zend_hash_num_elements(&*(allowed_hosts)) == 0
         && check_http_host(&raw mut (*(*url_parts).host).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int

@@ -815,7 +815,7 @@ pub unsafe extern "C" fn zend_attribute_attribute_get_flags(
         {
             return 0 as uint32_t;
         }
-        if !crate::zend_type_core::attribute_flags_type_ok(zval_get_type(&raw mut flags) as ::core::ffi::c_int) {
+        if !crate::zend_type_core::attribute_flags_type_ok(zval_get_type(&raw const flags) as ::core::ffi::c_int) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 crate::zend_type_core::attribute_flags_type_format().as_ptr()

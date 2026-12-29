@@ -2572,7 +2572,7 @@ pub unsafe extern "C" fn zend_deactivate() {
     }
     executor_globals.bailout = __orig_bailout_1;
     zend_destroy_rsrc_list(&raw mut executor_globals.regular_list);
-    if zend_hash_num_elements(&raw mut compiler_globals.interned_strings) > 0 as uint32_t {
+    if zend_hash_num_elements(&compiler_globals.interned_strings) > 0 as uint32_t {
         zend_map_ptr_reset();
     }
     zend_mm_oom_info_dtor(&raw mut executor_globals.delayed_oom);
@@ -2804,7 +2804,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
     }
     zend_observer_error_notify(type_0, error_filename, error_lineno, message);
     if crate::zend_type_core::error_use_default_cb(
-        zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int,
+        zval_get_type(&raw const executor_globals.user_error_handler) as ::core::ffi::c_int,
         executor_globals.user_error_handler_error_reporting,
         type_0,
         executor_globals.error_handling as ::core::ffi::c_int,
@@ -2920,9 +2920,9 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                 executor_globals.num_errors = orig_num_errors;
                 executor_globals.errors = orig_errors;
                 if res as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int {
-                    if zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_UNDEF {
+                    if zval_get_type(&raw const retval) as ::core::ffi::c_int != IS_UNDEF {
                         if crate::zend_type_core::error_handler_fell_through(
-                            zval_get_type(&raw mut retval) as ::core::ffi::c_int,
+                            zval_get_type(&raw const retval) as ::core::ffi::c_int,
                         ) {
                             zend_error_cb.expect("non-null function pointer")(
                                 orig_type,
@@ -2973,7 +2973,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                         as *mut zval,
                 );
                 if crate::zend_type_core::error_restore_handler(
-                    zval_get_type(&raw mut executor_globals.user_error_handler)
+                    zval_get_type(&raw const executor_globals.user_error_handler)
                         as ::core::ffi::c_int,
                 ) {
                     let mut _z1_0: *mut zval = &raw mut executor_globals.user_error_handler;
@@ -3455,7 +3455,7 @@ pub unsafe extern "C" fn zend_user_exception_handler() {
         let mut tmp: *mut zval =
             zend_stack_top(&raw mut executor_globals.user_exception_handlers) as *mut zval;
         if crate::zend_type_core::user_exception_handler_restore_stack(
-            zval_get_type(&raw mut executor_globals.user_exception_handler)
+            zval_get_type(&raw const executor_globals.user_exception_handler)
                 as ::core::ffi::c_int,
             crate::zend_type_core::ptr_is_present(tmp.is_null()),
         ) {
@@ -3499,7 +3499,7 @@ pub unsafe extern "C" fn zend_execute_script(
         ) {
             if crate::zend_type_core::execute_script_user_handler(
                 crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
-                zval_get_type(&raw mut executor_globals.user_exception_handler)
+                zval_get_type(&raw const executor_globals.user_exception_handler)
                     as ::core::ffi::c_int,
             ) {
                 zend_user_exception_handler();
@@ -4493,7 +4493,7 @@ pub unsafe extern "C" fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
             break;
         }
     }
-    zend_gc_set_refcount(&raw mut (*type_name).gc, ret);
+    zend_gc_set_refcount(&mut (*type_name).gc, ret);
     ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
     (*type_name).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*type_name).gc.u.type_info).with_bits_set((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
 }

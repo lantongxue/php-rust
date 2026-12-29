@@ -632,7 +632,7 @@ unsafe fn php_info_print_stream_hash(
 ) {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_present(ht.is_null()) {
-        if zend_hash_num_elements(ht) != 0 {
+        if zend_hash_num_elements(&*(ht)) != 0 {
             let mut first: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
             if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
                 php_info_printf(
@@ -1331,7 +1331,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
         _zend_hash_init(
             &raw mut sorted_registry,
-            zend_hash_num_elements(&raw mut module_registry),
+            zend_hash_num_elements(&module_registry),
             None,
             true,
         );
