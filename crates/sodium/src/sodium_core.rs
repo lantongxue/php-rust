@@ -31,6 +31,16 @@ pub fn bin2base64_len(bin_len: usize, variant: i64, max_len: usize) -> Option<us
     Some(bin_len / 3 * 4 + tail + 1)
 }
 
+
+/// pwhash opslimit/memlimit (and kdf subkey_id) lower bound.
+pub fn limit_valid(v: i64, min: i64) -> bool { v >= min }
+/// crypto_kdf_derive_from_key subkey length: 1 = below
+/// BYTES_MIN, 2 = above BYTES_MAX or ZSTR_MAX_LEN, 0 = ok.
+/// Order matters: negatives classify as below-min first.
+pub fn kdf_subkey_len_error(len: i64, min: i64, max: i64, zstr_max: usize) -> i32 {
+    if len < min { 1 } else if len > max || len as usize > zstr_max { 2 } else { 0 }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -57,5 +67,12 @@ mod tests {
         // Overflow guard boundary: max/4*3-4.
         assert_eq!(bin2base64_len(8, 1, 16), None);
         assert_eq!(bin2base64_len(7, 1, 16), Some(13));
+        assert!(limit_valid(1, 1) && limit_valid(5, 1) && !limit_valid(0, 1));
+        assert_eq!(kdf_subkey_len_error(16, 16, 64, usize::MAX), 0);
+        assert_eq!(kdf_subkey_len_error(64, 16, 64, usize::MAX), 0);
+        assert_eq!(kdf_subkey_len_error(15, 16, 64, usize::MAX), 1);
+        assert_eq!(kdf_subkey_len_error(-1, 16, 64, usize::MAX), 1);
+        assert_eq!(kdf_subkey_len_error(65, 16, 64, usize::MAX), 2);
+        assert_eq!(kdf_subkey_len_error(64, 16, 64, 32), 2);
     }
 }

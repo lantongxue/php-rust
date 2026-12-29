@@ -3846,7 +3846,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash(
         );
         return;
     }
-    if opslimit < crypto_pwhash_OPSLIMIT_MIN as zend_long {
+    if !crate::sodium_core::limit_valid(opslimit, crypto_pwhash_OPSLIMIT_MIN as zend_long) {
         zend_argument_error(
             sodium_exception_ce,
             4 as uint32_t,
@@ -3856,7 +3856,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash(
         );
         return;
     }
-    if memlimit < crypto_pwhash_MEMLIMIT_MIN as zend_long {
+    if !crate::sodium_core::limit_valid(memlimit, crypto_pwhash_MEMLIMIT_MIN as zend_long) {
         zend_argument_error(
             sodium_exception_ce,
             5 as uint32_t,
@@ -3966,7 +3966,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str(
             b"empty password\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if opslimit < crypto_pwhash_OPSLIMIT_MIN as zend_long {
+    if !crate::sodium_core::limit_valid(opslimit, crypto_pwhash_OPSLIMIT_MIN as zend_long) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,
@@ -3976,7 +3976,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str(
         );
         return;
     }
-    if memlimit < crypto_pwhash_MEMLIMIT_MIN as zend_long {
+    if !crate::sodium_core::limit_valid(memlimit, crypto_pwhash_MEMLIMIT_MIN as zend_long) {
         zend_argument_error(
             sodium_exception_ce,
             3 as uint32_t,
@@ -4174,7 +4174,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
         );
         return;
     }
-    if opslimit < crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE as zend_long {
+    if !crate::sodium_core::limit_valid(opslimit, crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE as zend_long) {
         zend_argument_error(
             sodium_exception_ce,
             4 as uint32_t,
@@ -4184,7 +4184,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
         );
         return;
     }
-    if memlimit < crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE as zend_long {
+    if !crate::sodium_core::limit_valid(memlimit, crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE as zend_long) {
         zend_argument_error(
             sodium_exception_ce,
             5 as uint32_t,
@@ -4267,7 +4267,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
             b"empty password\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if opslimit < crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE as zend_long {
+    if !crate::sodium_core::limit_valid(opslimit, crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE as zend_long) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,
@@ -4277,7 +4277,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
         );
         return;
     }
-    if memlimit < crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE as zend_long {
+    if !crate::sodium_core::limit_valid(memlimit, crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE as zend_long) {
         zend_argument_error(
             sodium_exception_ce,
             3 as uint32_t,
@@ -6931,7 +6931,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kdf_derive_from_key(
         sodium_remove_param_values_from_backtrace(executor_globals.exception);
         return;
     }
-    if subkey_len < crypto_kdf_BYTES_MIN as zend_long {
+    if crate::sodium_core::kdf_subkey_len_error(subkey_len, crypto_kdf_BYTES_MIN as zend_long, crypto_kdf_BYTES_MAX as zend_long, ZSTR_MAX_LEN) == 1 {
         zend_argument_error(
             sodium_exception_ce,
             1 as uint32_t,
@@ -6940,9 +6940,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kdf_derive_from_key(
         );
         return;
     }
-    if subkey_len > crypto_kdf_BYTES_MAX as zend_long
-        || subkey_len as size_t > ZSTR_MAX_LEN
-    {
+    if crate::sodium_core::kdf_subkey_len_error(subkey_len, crypto_kdf_BYTES_MIN as zend_long, crypto_kdf_BYTES_MAX as zend_long, ZSTR_MAX_LEN) == 2 {
         zend_argument_error(
             sodium_exception_ce,
             1 as uint32_t,
@@ -6951,7 +6949,7 @@ pub unsafe extern "C" fn zif_sodium_crypto_kdf_derive_from_key(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(subkey_id) {
+    if !crate::sodium_core::limit_valid(subkey_id, 0) {
         zend_argument_error(
             sodium_exception_ce,
             2 as uint32_t,
