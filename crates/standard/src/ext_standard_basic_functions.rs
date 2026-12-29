@@ -4661,7 +4661,7 @@ pub unsafe extern "C" fn zif_sleep(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(num) {
+    if !crate::math_core::sleep_arg_valid(num) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4741,7 +4741,7 @@ pub unsafe extern "C" fn zif_usleep(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(num) {
+    if !crate::math_core::sleep_arg_valid(num) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4864,14 +4864,14 @@ pub unsafe extern "C" fn zif_time_nanosleep(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(tv_sec) {
+    if crate::math_core::nanosleep_error(tv_sec, tv_nsec) == 1 {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(tv_nsec) {
+    if crate::math_core::nanosleep_error(tv_sec, tv_nsec) == 2 {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5013,9 +5013,7 @@ pub unsafe extern "C" fn zif_time_sleep_until(
         return;
     }
     start = zend_hrtime();
-    if !(target_secs >= 0 as ::core::ffi::c_int as ::core::ffi::c_double
-        && target_secs <= top_target_sec)
-    {
+    if !crate::math_core::sleep_until_target_valid(target_secs, top_target_sec) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between 0 and %lu\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5027,7 +5025,7 @@ pub unsafe extern "C" fn zif_time_sleep_until(
     current_ns = (tm.tv_sec as uint64_t)
         .wrapping_mul(ns_per_sec)
         .wrapping_add((tm.tv_usec as uint64_t).wrapping_mul(1000 as uint64_t));
-    if target_ns < current_ns {
+    if crate::math_core::sleep_until_diff_ns(target_ns, current_ns).is_none() {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5037,7 +5035,7 @@ pub unsafe extern "C" fn zif_time_sleep_until(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    diff_ns = target_ns.wrapping_sub(current_ns);
+    diff_ns = crate::math_core::sleep_until_diff_ns(target_ns, current_ns).unwrap_or(0);
     php_req.tv_sec = diff_ns.wrapping_div(ns_per_sec) as time_t as __time_t;
     php_req.tv_nsec = diff_ns.wrapping_rem(ns_per_sec) as ::core::ffi::c_long as __syscall_slong_t;
     while nanosleep(&raw mut php_req, ::core::ptr::null_mut::<timespec>()) != 0 {

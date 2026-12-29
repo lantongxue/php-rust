@@ -366,6 +366,37 @@ pub fn double_to_base(mut fvalue: f64, base: i32, out: &mut [u8]) -> usize {
     n
 }
 
+
+/// sleep/usleep seconds/microseconds must be non-negative.
+pub fn sleep_arg_valid(num: i64) -> bool {
+    num >= 0
+}
+
+/// time_nanosleep classification: 1 seconds negative,
+/// 2 nanoseconds negative, else 0. Nanoseconds at or
+/// above 1e9 pass through to nanosleep upstream.
+pub fn nanosleep_error(sec: i64, nsec: i64) -> i32 {
+    if sec < 0 {
+        1
+    } else if nsec < 0 {
+        2
+    } else {
+        0
+    }
+}
+
+/// time_sleep_until target must lie in 0..=top_target_sec;
+/// NaN fails both comparisons and is rejected.
+pub fn sleep_until_target_valid(target_secs: f64, top_target_sec: f64) -> bool {
+    target_secs >= 0.0 && target_secs <= top_target_sec
+}
+
+/// time_sleep_until remaining nanoseconds, None when the
+/// target is already past.
+pub fn sleep_until_diff_ns(target_ns: u64, current_ns: u64) -> Option<u64> {
+    target_ns.checked_sub(current_ns)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -671,5 +702,18 @@ mod intval_tests {
         assert!(!base_valid(37));
         assert!(!base_valid(0));
         assert!(!base_valid(-2));
+        assert!(sleep_arg_valid(0) && !sleep_arg_valid(-1));
+        assert_eq!(nanosleep_error(0, 0), 0);
+        assert_eq!(nanosleep_error(-1, -1), 1);
+        assert_eq!(nanosleep_error(0, -1), 2);
+        assert_eq!(nanosleep_error(0, 1000000000), 0);
+        assert!(sleep_until_target_valid(0.0, 10.0));
+        assert!(sleep_until_target_valid(10.0, 10.0));
+        assert!(!sleep_until_target_valid(-0.1, 10.0));
+        assert!(!sleep_until_target_valid(10.1, 10.0));
+        assert!(!sleep_until_target_valid(f64::NAN, 10.0));
+        assert_eq!(sleep_until_diff_ns(10, 3), Some(7));
+        assert_eq!(sleep_until_diff_ns(3, 3), Some(0));
+        assert_eq!(sleep_until_diff_ns(3, 10), None);
     }
 }
