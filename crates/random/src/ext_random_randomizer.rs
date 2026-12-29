@@ -883,14 +883,14 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
         }
         return;
     }
-    if php_zend_type_core::value_is_zero(min.is_finite() as i32) {
+    if !crate::random_core::float_bound_finite(min) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be finite\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if php_zend_type_core::value_is_zero(max.is_finite() as i32) {
+    if !crate::random_core::float_bound_finite(max) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be finite\0" as *const u8 as *const ::core::ffi::c_char,
@@ -906,7 +906,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
     }
     match bounds_type {
         77 => {
-            if (max <= min) {
+            if !crate::random_core::float_interval_valid(min, max, bounds_type) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must be greater than argument #1 ($min)\0" as *const u8
@@ -921,7 +921,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
             return;
         }
         79 => {
-            if (max < min) {
+            if !crate::random_core::float_interval_valid(min, max, bounds_type) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must be greater than or equal to argument #1 ($min)\0" as *const u8
@@ -936,7 +936,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
             return;
         }
         89 => {
-            if (max <= min) {
+            if !crate::random_core::float_interval_valid(min, max, bounds_type) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must be greater than argument #1 ($min)\0" as *const u8
@@ -951,7 +951,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
             return;
         }
         87 => {
-            if (max <= min) {
+            if !crate::random_core::float_interval_valid(min, max, bounds_type) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must be greater than argument #1 ($min)\0" as *const u8
@@ -1121,7 +1121,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getInt(
         }
         return;
     }
-    if (max < min) {
+    if !crate::random_core::int_interval_valid(min, max) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to argument #1 ($min)\0" as *const u8
@@ -1229,7 +1229,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytes(
         }
         return;
     }
-    if user_length < 1 as zend_long {
+    if !crate::random_core::bytes_length_valid(user_length) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1723,7 +1723,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytesFromString(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if user_length < 1 as zend_long {
+    if !crate::random_core::bytes_length_valid(user_length) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,

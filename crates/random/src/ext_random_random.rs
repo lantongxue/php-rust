@@ -1689,7 +1689,7 @@ pub unsafe extern "C" fn zif_mt_rand(
         }
         return;
     }
-    if (max < min) {
+    if !crate::random_core::int_interval_valid(min, max) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to argument #1 ($min)\0" as *const u8
@@ -1910,7 +1910,7 @@ pub unsafe extern "C" fn zif_random_bytes(
         }
         return;
     }
-    if size < 1 as zend_long {
+    if !crate::random_core::bytes_length_valid(size) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2046,7 +2046,7 @@ pub unsafe extern "C" fn zif_random_int(
         }
         return;
     }
-    if min > max {
+    if !crate::random_core::int_interval_valid(min, max) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be less than or equal to argument #2 ($max)\0" as *const u8

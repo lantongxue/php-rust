@@ -52,6 +52,36 @@ pub fn ceilint(a: f64, b: f64, g: f64) -> u64 {
     }
 }
 
+
+/// Randomizer::nextFloat bounds must be finite.
+pub fn float_bound_finite(value: f64) -> bool {
+    value.is_finite()
+}
+
+/// nextFloat interval classification by bounds_type
+/// (77 ClosedOpen, 79 ClosedClosed, 89 OpenClosed,
+/// 87 OpenOpen): ClosedClosed allows max == min, the
+/// others require max > min. NaN cannot reach here
+/// (finite check first).
+pub fn float_interval_valid(min: f64, max: f64, bounds_type: i32) -> bool {
+    if bounds_type == 79 {
+        max >= min
+    } else {
+        max > min
+    }
+}
+
+/// getInt / random_int interval: max must not be below min.
+pub fn int_interval_valid(min: i64, max: i64) -> bool {
+    max >= min
+}
+
+/// getBytes / getBytesFromString / random_bytes length
+/// must be greater than 0.
+pub fn bytes_length_valid(length: i64) -> bool {
+    length >= 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -74,5 +104,19 @@ mod tests {
         assert_eq!(ceilint(0.0, 1.0, 0.25), 4);
         assert_eq!(ceilint(1.0, 2.0, gamma_low(2.0)), 1 << 52);
         assert_eq!(ceilint(0.0, 0.0, 1.0), 0);
+
+        assert!(float_bound_finite(1.5));
+        assert!(!float_bound_finite(f64::INFINITY));
+        assert!(!float_bound_finite(f64::NAN));
+        assert!(float_interval_valid(1.0, 1.0, 79));
+        assert!(!float_interval_valid(1.0, 1.0, 77));
+        assert!(!float_interval_valid(2.0, 1.0, 79));
+        assert!(float_interval_valid(1.0, 2.0, 87));
+        assert!(int_interval_valid(5, 5));
+        assert!(!int_interval_valid(6, 5));
+        assert!(bytes_length_valid(1));
+        assert!(!bytes_length_valid(0));
+        assert!(!bytes_length_valid(-3));
+
     }
 }
