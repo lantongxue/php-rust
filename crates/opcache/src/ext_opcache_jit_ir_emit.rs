@@ -763,40 +763,40 @@ pub unsafe fn ir_bitset_copy(set1: ir_bitset, set2: *const ir_bitset_base_t, len
 }
 pub unsafe fn ir_bitset_intersection(
     set1: ir_bitset,
-    set2: *const ir_bitset_base_t,
+    mut set2: *const ir_bitset_base_t,
     len: u32,
 ) {
     let mut i = 0;
     while i < len {
-        *set1.add(i as usize) &= *set2.add(i as usize);
+        *set1.wrapping_add(i as usize) &= *set2.wrapping_add(i as usize);
         i += 1;
     }
 }
 pub unsafe fn ir_bitset_difference(
     set1: ir_bitset,
-    set2: *const ir_bitset_base_t,
+    mut set2: *const ir_bitset_base_t,
     len: u32,
 ) {
     let mut i = 0;
     while i < len {
-        *set1.add(i as usize) &= !*set2.add(i as usize);
+        *set1.wrapping_add(i as usize) &= !*set2.wrapping_add(i as usize);
         i += 1;
     }
 }
-pub unsafe fn ir_bitset_empty(set: *const ir_bitset_base_t, len: u32) -> bool {
+pub unsafe fn ir_bitset_empty(mut set: *const ir_bitset_base_t, len: u32) -> bool {
     let mut i = 0;
     while i < len {
-        if *set.add(i as usize) != 0 {
+        if *set.wrapping_add(i as usize) != 0 {
             return false;
         }
         i += 1;
     }
     true
 }
-pub unsafe fn ir_bitset_first(set: *const ir_bitset_base_t, len: u32) -> c_int {
+pub unsafe fn ir_bitset_first(mut set: *const ir_bitset_base_t, len: u32) -> c_int {
     let mut i = 0;
     while i < len {
-        let x = *set.add(i as usize);
+        let x = *set.wrapping_add(i as usize);
         if php_zend_type_core::value_is_nonzero(x) {
             return (IR_BITSET_BITS * i + x.trailing_zeros()) as c_int;
         }

@@ -1208,7 +1208,7 @@ unsafe fn ir_collect_irreducible_loops(
             debug_assert!(ir_worklist_len(work) == 0);
             ir_bitset_clear(
                 (*work).visited,
-                ir_bitset_len(ir_worklist_capasity(work)),
+                ir_bitset_len(ir_worklist_capasity(&*(work))),
             );
             ir_bitset_incl((*work).visited, hdr);
 
@@ -1407,7 +1407,7 @@ pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
                         if ir_worklist_len(&work) == 0 {
                             ir_bitset_clear(
                                 work.visited,
-                                ir_bitset_len(ir_worklist_capasity(&work)),
+                                ir_bitset_len(ir_worklist_capasity(&*(&work))),
                             );
                         }
                         ir_worklist_push(&mut work, pred as ir_ref);

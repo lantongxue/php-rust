@@ -171,14 +171,14 @@ pub unsafe fn eg_has_oom() -> bool {
     *((&raw mut executor_globals as *mut u8).add(1984) as *const u32) != 0
 }
 
-pub unsafe fn zstr_len(s: *const zend_string) -> usize {
-    *((s as *const u8).add(16) as *const usize)
+pub unsafe fn zstr_len(mut s: *const zend_string) -> usize {
+    *((s as *const u8).wrapping_add(16) as *const usize)
 }
 pub fn zstr_val(s: *mut zend_string) -> *mut ::core::ffi::c_char {
     (s as *mut u8).wrapping_add(24) as *mut ::core::ffi::c_char
 }
-pub unsafe fn zstr_set_len(s: *mut zend_string, len: usize) {
-    *((s as *mut u8).add(16) as *mut usize) = len;
+pub unsafe fn zstr_set_len(mut s: *mut zend_string, len: usize) {
+    *((s as *mut u8).wrapping_add(16) as *mut usize) = len;
 }
 
 /// zend_string_alloc(len, persistent=false)
@@ -304,9 +304,9 @@ pub unsafe fn add_assoc_str(
     add_assoc_str_ex(arg, key, libc_strlen(key), value);
 }
 
-pub unsafe fn libc_strlen(s: *const ::core::ffi::c_char) -> usize {
+pub unsafe fn libc_strlen(mut s: *const ::core::ffi::c_char) -> usize {
     let mut n = 0;
-    while *s.add(n) != 0 {
+    while *s.wrapping_add(n) != 0 {
         n += 1;
     }
     n

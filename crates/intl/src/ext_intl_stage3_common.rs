@@ -411,8 +411,8 @@ pub unsafe fn zval_obj_copy(dst: *mut zval, obj: *mut ::core::ffi::c_void) {
 }
 /// zend_string_copy (stage2_common exports it as a symbol;
 /// declare locally to avoid name clash with the definition).
-pub unsafe fn zstr_copy(s: *mut zend_string) -> *mut zend_string {
-    let type_info = *((s as *const u8).add(4) as *const u32);
+pub unsafe fn zstr_copy(mut s: *mut zend_string) -> *mut zend_string {
+    let type_info = *((s as *const u8).wrapping_add(4) as *const u32);
     if type_info & (1 << 6) == 0 {
         let rc = s as *mut u32;
         *rc = (*rc).wrapping_add(1);

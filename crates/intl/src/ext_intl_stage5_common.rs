@@ -775,8 +775,8 @@ pub fn handler_set_get_gc(
 
 // ---- ext/date interop (common_date.cpp) ----
 
-pub unsafe fn ce_of_object(obj: *mut ::core::ffi::c_void) -> *mut zend_class_entry {
-    *((obj as *const u8).add(16) as *const *mut zend_class_entry)
+pub unsafe fn ce_of_object(mut obj: *mut ::core::ffi::c_void) -> *mut zend_class_entry {
+    *((obj as *const u8).wrapping_add(16) as *const *mut zend_class_entry)
 }
 pub unsafe fn obj_of_zval(mut zv: *mut zval) -> *mut ::core::ffi::c_void {
     (*zv).value.ptr

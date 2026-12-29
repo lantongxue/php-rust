@@ -1169,8 +1169,8 @@ pub fn ir_bitset_len(n: u32) -> u32 {
 pub unsafe fn ir_bitset_incl(set: ir_bitset, n: u32) {
     *set.add((n / IR_BITSET_BITS) as usize) |= 1u64 << (n % IR_BITSET_BITS);
 }
-pub unsafe fn ir_bitset_in(set: *const ir_bitset_base_t, n: u32) -> bool {
-    (*set.add((n / IR_BITSET_BITS) as usize) & (1u64 << (n % IR_BITSET_BITS))) != 0
+pub unsafe fn ir_bitset_in(mut set: *const ir_bitset_base_t, n: u32) -> bool {
+    (*set.wrapping_add((n / IR_BITSET_BITS) as usize) & (1u64 << (n % IR_BITSET_BITS))) != 0
 }
 pub unsafe fn ir_bitset_malloc(n: u32) -> ir_bitset {
     ir_mem_calloc(ir_bitset_len(n) as usize, (IR_BITSET_BITS / 8) as usize) as ir_bitset
@@ -2920,9 +2920,9 @@ pub unsafe fn ir_array_free(a: *mut ir_array) {
     (*a).refs = ::core::ptr::null_mut();
     (*a).size = 0;
 }
-pub unsafe fn ir_array_at(a: *const ir_array, i: u32) -> ir_ref {
+pub unsafe fn ir_array_at(mut a: *const ir_array, i: u32) -> ir_ref {
     debug_assert!(i < (*a).size);
-    *(*a).refs.add(i as usize)
+    *(*a).refs.wrapping_add(i as usize)
 }
 pub unsafe fn ir_list_init(l: *mut ir_list, size: u32) {
     ir_array_init(&mut (*l).a, size);
@@ -2943,9 +2943,9 @@ pub unsafe fn ir_list_push(l: *mut ir_list, val: ir_ref) {
     ir_array_set(&mut (*l).a, (*l).len, val);
     (*l).len += 1;
 }
-pub unsafe fn ir_list_push_unchecked(l: *mut ir_list, val: ir_ref) {
+pub unsafe fn ir_list_push_unchecked(mut l: *mut ir_list, val: ir_ref) {
     debug_assert!((*l).len < (*l).a.size);
-    *(*l).a.refs.add((*l).len as usize) = val;
+    *(*l).a.refs.wrapping_add((*l).len as usize) = val;
     (*l).len += 1;
 }
 pub unsafe fn ir_list_pop(l: *mut ir_list) -> ir_ref {
@@ -2976,13 +2976,13 @@ pub unsafe fn ir_worklist_free(w: *mut ir_worklist) {
     ir_mem_free((*w).visited as *mut c_void);
 }
 pub unsafe fn ir_worklist_len(w: *const ir_worklist) -> u32 { ir_list_len(&*(&(*w).l)) }
-pub unsafe fn ir_worklist_capasity(w: *const ir_worklist) -> u32 { ir_list_capasity(&*(&(*w).l)) }
+pub fn ir_worklist_capasity(w: &ir_worklist) -> u32 { ir_list_capasity(&*(&(*w).l)) }
 pub unsafe fn ir_worklist_clear(w: *mut ir_worklist) {
     ir_list_clear(&mut *(&mut (*w).l));
-    ir_bitset_clear((*w).visited, ir_bitset_len(ir_worklist_capasity(w)));
+    ir_bitset_clear((*w).visited, ir_bitset_len(ir_worklist_capasity(&*(w))));
 }
 pub unsafe fn ir_worklist_push(w: *mut ir_worklist, val: ir_ref) -> bool {
-    debug_assert!(php_zend_type_core::value_is_nonnegative(val) && (val as u32) < ir_worklist_capasity(w));
+    debug_assert!(php_zend_type_core::value_is_nonnegative(val) && (val as u32) < ir_worklist_capasity(&*(w)));
     if ir_bitset_in((*w).visited, val as u32) { return false; }
     ir_bitset_incl((*w).visited, val as u32);
     debug_assert!(ir_list_len(&*(&(*w).l)) < ir_list_capasity(&*(&(*w).l)));
