@@ -486,7 +486,6 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_node(
         break;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until(
     mut tree: *mut lxb_html_tree_t,
     mut idx: size_t,

@@ -418,23 +418,18 @@ static mut lxb_css_blank_declaration: lxb_css_syntax_cb_declarations_t = {
         ),
     }
 };
-#[no_mangle]
 pub extern "C" fn lxb_css_blank_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t {
     return &raw const lxb_css_blank_list_rules;
 }
-#[no_mangle]
 pub extern "C" fn lxb_css_blank_cb_at_rule() -> *const lxb_css_syntax_cb_at_rule_t {
     return &raw const lxb_css_blank_at_rule;
 }
-#[no_mangle]
 pub extern "C" fn lxb_css_blank_cb_qualified_rule() -> *const lxb_css_syntax_cb_qualified_rule_t {
     return &raw const lxb_css_blank_qualified_rule;
 }
-#[no_mangle]
 pub extern "C" fn lxb_css_blank_cb_block() -> *const lxb_css_syntax_cb_block_t {
     return &raw const lxb_css_blank_block;
 }
-#[no_mangle]
 pub extern "C" fn lxb_css_blank_cb_declarations() -> *const lxb_css_syntax_cb_declarations_t {
     return &raw const lxb_css_blank_declaration;
 }

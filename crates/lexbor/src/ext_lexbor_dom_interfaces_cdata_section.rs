@@ -140,7 +140,6 @@ pub unsafe extern "C" fn lxb_dom_cdata_section_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_CDATA_SECTION;
     return element;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_cdata_section_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut cdata: *const lxb_dom_cdata_section_t,

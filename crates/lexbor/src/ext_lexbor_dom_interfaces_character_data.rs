@@ -151,7 +151,6 @@ use php_lexbor_helpers::lexbor_str_size;
 
 use php_lexbor_helpers::lxb_dom_document_owner;
 
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_character_data_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_character_data_t {
@@ -170,7 +169,6 @@ pub unsafe extern "C" fn lxb_dom_character_data_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_CHARACTER_DATA;
     return element;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_character_data_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut ch_data: *const lxb_dom_character_data_t,

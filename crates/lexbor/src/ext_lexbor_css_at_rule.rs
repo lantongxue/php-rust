@@ -767,7 +767,6 @@ static mut lxb_css_at_rule_shs: [lexbor_shs_entry_t; 6] = [lexbor_shs_entry_t {
     key_len: 0,
     next: 0,
 }; 6];
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -872,7 +871,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_create(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut value: *mut ::core::ffi::c_void,
@@ -919,7 +917,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_convert_to_undef(
         (*at).prelude_end,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_serialize(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_at_rule_type_t,
@@ -935,7 +932,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize(
     }
     return (*data).serialize.expect("non-null function pointer")(style, cb, ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_serialize_str(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_at_rule_type_t,
@@ -974,7 +970,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize_name(
     }
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_serialize_name_str(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_at_rule_type_t,
@@ -1044,7 +1039,6 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_destroy(
     }
     return style;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize(
     mut at: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -1147,7 +1141,6 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize_name(
     }
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule__custom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1156,7 +1149,6 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_create(
         ::core::mem::size_of::<lxb_css_at_rule__custom_t>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule__custom_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut style: *mut ::core::ffi::c_void,
@@ -1170,7 +1162,6 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_destroy(
     }
     return style;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule__custom_serialize(
     mut at: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -1248,7 +1239,6 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_serialize_name(
             "non-null function pointer",
         )((*custom).name.data, (*custom).name.length, ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_media_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1265,7 +1255,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_at_rule__undef_destroy(memory, style, self_destroy);
 }
-#[no_mangle]
 pub extern "C" fn lxb_css_at_rule_media_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -1273,7 +1262,6 @@ pub extern "C" fn lxb_css_at_rule_media_serialize(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_namespace_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1290,7 +1278,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_namespace_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_at_rule__undef_destroy(memory, style, self_destroy);
 }
-#[no_mangle]
 pub extern "C" fn lxb_css_at_rule_namespace_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -1298,7 +1285,6 @@ pub extern "C" fn lxb_css_at_rule_namespace_serialize(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_font_face_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1307,7 +1293,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_font_face_create(
         ::core::mem::size_of::<lxb_css_at_rule_font_face_t>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_font_face_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut style: *mut ::core::ffi::c_void,
@@ -1315,7 +1300,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_font_face_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_at_rule__undef_destroy(memory, style, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_font_face_serialize(
     mut font_face: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,

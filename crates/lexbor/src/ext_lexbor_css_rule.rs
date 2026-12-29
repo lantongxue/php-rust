@@ -789,7 +789,6 @@ pub unsafe extern "C" fn lxb_css_rule_serialize(
     }
     return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_serialize_chain(
     mut rule: *const lxb_css_rule_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1027,7 +1026,6 @@ pub unsafe extern "C" fn lxb_css_rule_at_destroy(
     }
     return at;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_at_serialize(
     mut at: *const lxb_css_rule_at_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1092,7 +1090,6 @@ pub unsafe extern "C" fn lxb_css_rule_at_serialize(
     }
     return (*data).serialize.expect("non-null function pointer")((*at).u.user, cb, ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_at_serialize_name(
     mut at: *const lxb_css_rule_at_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1123,7 +1120,6 @@ pub unsafe extern "C" fn lxb_css_rule_style_destroy(
     }
     return style;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_style_serialize(
     mut style: *const lxb_css_rule_style_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1203,7 +1199,6 @@ pub unsafe extern "C" fn lxb_css_rule_style_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_bad_style_destroy(
     mut bad: *mut lxb_css_rule_bad_style_t,
     mut self_destroy: bool,
@@ -1221,7 +1216,6 @@ pub unsafe extern "C" fn lxb_css_rule_bad_style_destroy(
     }
     return bad;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_bad_style_serialize(
     mut bad: *const lxb_css_rule_bad_style_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1353,7 +1347,6 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_destroy(
     }
     return declr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_declaration_serialize(
     mut declaration: *const lxb_css_rule_declaration_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1476,7 +1469,6 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_declaration_serialize_name(
     mut declr: *const lxb_css_rule_declaration_t,
     mut cb: lexbor_serialize_cb_f,

@@ -1387,7 +1387,6 @@ pub unsafe extern "C" fn lxb_html_tree_init(
         ), &mut *(tree as *mut ::core::ffi::c_void));
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_ref(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_html_tree_t {
@@ -1492,7 +1491,6 @@ pub unsafe extern "C" fn lxb_html_tree_parse_error(
 ) {
     lxb_html_tree_error_add((*tree).parse_errors, token, id);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_construction_dispatcher(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
@@ -1741,7 +1739,6 @@ pub unsafe extern "C" fn lxb_html_tree_append_attributes(
     }
     return LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_append_attributes_from_element(
     mut tree: *mut lxb_html_tree_t,
     mut element: *mut lxb_dom_element_t,
@@ -1775,7 +1772,6 @@ pub unsafe extern "C" fn lxb_html_tree_append_attributes_from_element(
     }
     return LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_adjust_mathml_attributes(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,
@@ -1807,7 +1803,6 @@ pub unsafe extern "C" fn lxb_html_tree_adjust_mathml_attributes(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_adjust_svg_attributes(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,

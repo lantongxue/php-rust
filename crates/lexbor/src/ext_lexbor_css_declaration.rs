@@ -726,7 +726,6 @@ pub unsafe extern "C" fn lxb_css_declaration_create(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_declaration_list_parse(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,

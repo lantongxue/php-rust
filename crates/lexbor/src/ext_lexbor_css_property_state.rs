@@ -6332,7 +6332,6 @@ pub unsafe extern "C" fn lxb_css_property_state_text_decoration_line(
         _ => return lxb_css_parser_failed(parser),
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_state_text_decoration_style_h(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

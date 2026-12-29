@@ -673,7 +673,6 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_ascii(
         false_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_to_ascii_cp(
     mut idna: *mut lxb_unicode_idna_t,
     mut cps: *const lxb_codepoint_t,
@@ -833,7 +832,6 @@ unsafe extern "C" fn lxb_unicode_idna_ascii_puny_cb(
     *(*asc).p = 0 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_validity_criteria(
     mut data: *const lxb_char_t,
     mut length: size_t,
@@ -1016,7 +1014,6 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_unicode(
         false_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_to_unicode_cp(
     mut idna: *mut lxb_unicode_idna_t,
     mut cps: *const lxb_codepoint_t,

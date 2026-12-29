@@ -311,7 +311,6 @@ static lxb_unicode_tl: lxb_codepoint_t = 0x11c2 as lxb_codepoint_t;
 static lxb_unicode_ts: lxb_codepoint_t = 0x11a7 as lxb_codepoint_t;
 static lxb_unicode_vc: lxb_codepoint_t = 0x15 as lxb_codepoint_t;
 static lxb_unicode_tc: lxb_codepoint_t = 0x1c as lxb_codepoint_t;
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_normalizer_create() -> *mut lxb_unicode_normalizer_t {
     return lexbor_malloc(::core::mem::size_of::<lxb_unicode_normalizer_t>() as size_t)
         as *mut lxb_unicode_normalizer_t;
@@ -373,7 +372,6 @@ pub unsafe extern "C" fn lxb_unicode_normalizer_destroy(
     }
     return uc;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_normalization_form_set(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut form: lxb_unicode_form_t,
@@ -664,7 +662,6 @@ unsafe fn lxb_unicode_restore(
     (*uc).tmp_lenght = 0 as uint8_t;
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_normalize(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut data: *const lxb_char_t,
@@ -884,7 +881,6 @@ unsafe fn lxb_unicode_normalize_body(
     }
     return status;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_normalize_end(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cb: lexbor_serialize_cb_f,
@@ -899,7 +895,6 @@ pub unsafe extern "C" fn lxb_unicode_normalize_end(
         true_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_normalize_cp_end(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cb: lexbor_serialize_cb_cp_f,
@@ -914,7 +909,6 @@ pub unsafe extern "C" fn lxb_unicode_normalize_cp_end(
         true_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_quick_check(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut data: *const lxb_char_t,
@@ -1009,7 +1003,6 @@ pub unsafe extern "C" fn lxb_unicode_quick_check(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_quick_check_end(
     mut uc: *mut lxb_unicode_normalizer_t,
 ) -> bool {
@@ -1079,7 +1072,6 @@ pub unsafe extern "C" fn lxb_unicode_quick_check_cp(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_quick_check_cp_end(
     mut uc: *mut lxb_unicode_normalizer_t,
 ) -> bool {
@@ -1314,7 +1306,6 @@ fn lxb_unicode_entry_compose_hangul(
     }
     return LXB_ENCODING_ERROR_CODEPOINT as ::core::ffi::c_int as lxb_codepoint_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_compose_entry(
     mut first: lxb_codepoint_t,
     mut second: lxb_codepoint_t,
@@ -1426,7 +1417,6 @@ pub unsafe extern "C" fn lxb_unicode_entry(
     return (&raw const lxb_unicode_entries as *const lxb_unicode_entry_t)
         .offset(0 as ::core::ffi::c_int as isize) as *const lxb_unicode_entry_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_composition_cp(
     mut first: lxb_codepoint_t,
     mut second: lxb_codepoint_t,
@@ -1462,7 +1452,6 @@ pub unsafe extern "C" fn lxb_unicode_composition_cp(
     }
     return ::core::ptr::null::<lxb_unicode_composition_cp_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_normalization_entry(
     mut entry: *const lxb_unicode_entry_t,
 ) -> *const lxb_unicode_normalization_entry_t {
@@ -1481,7 +1470,6 @@ pub unsafe extern "C" fn lxb_unicode_normalization_entry_by_cp(
         .offset((*entry).normalization as isize)
         as *const lxb_unicode_normalization_entry_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_normalization_entry_by_index(
     mut index: uint16_t,
 ) -> *const lxb_unicode_normalization_entry_t {
@@ -1499,7 +1487,6 @@ pub unsafe extern "C" fn lxb_unicode_normalization_is_null(
             .offset(0 as ::core::ffi::c_int as isize)
             as *const lxb_unicode_normalization_entry_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_full_canonical(
     mut entry: *const lxb_unicode_normalization_entry_t,
     mut out_length: *mut size_t,
@@ -1527,7 +1514,6 @@ pub unsafe extern "C" fn lxb_unicode_full_compatibility(
     *out_length = 0 as size_t;
     return ::core::ptr::null::<lxb_codepoint_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_entry(
     mut entry: *const lxb_unicode_entry_t,
 ) -> *const lxb_unicode_idna_entry_t {
@@ -1545,7 +1531,6 @@ pub unsafe extern "C" fn lxb_unicode_idna_entry_by_cp(
                 .idna as isize,
         ) as *const lxb_unicode_idna_entry_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_entry_by_index(
     mut index: uint16_t,
 ) -> *const lxb_unicode_idna_entry_t {

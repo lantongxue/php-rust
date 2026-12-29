@@ -1204,7 +1204,6 @@ pub unsafe extern "C" fn _php_stream_temp_create(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_temp_open(
     mut mode: ::core::ffi::c_int,
     mut max_memory_usage: size_t,
@@ -1225,7 +1224,6 @@ pub unsafe extern "C" fn _php_stream_temp_open(
     }
     return stream;
 }
-#[no_mangle]
 pub static mut php_stream_rfc2397_ops: php_stream_ops = {
     _php_stream_ops {
         write: None,
@@ -1541,7 +1539,6 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
     }
     return stream;
 }
-#[no_mangle]
 pub static mut php_stream_rfc2397_wops: php_stream_wrapper_ops = {
     _php_stream_wrapper_ops {
         stream_opener: Some(

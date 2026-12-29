@@ -276,7 +276,6 @@ pub unsafe extern "C" fn php_ini_builder_unquoted(
     (*b).length += 1;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn php_ini_builder_quoted(
     b: *mut php_ini_builder,
     name: *const c_char,

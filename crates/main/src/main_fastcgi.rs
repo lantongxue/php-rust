@@ -948,11 +948,9 @@ unsafe fn fcgi_setup_signals() {
         sigaction(SIGPIPE, &raw mut new_sa, ::core::ptr::null_mut::<sigaction>());
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_set_in_shutdown(mut new_value: ::core::ffi::c_int) {
     in_shutdown = new_value;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_in_shutdown() -> ::core::ffi::c_int {
     return in_shutdown;
 }
@@ -1055,7 +1053,6 @@ unsafe fn is_port_number(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_listen(
     mut path: *const ::core::ffi::c_char,
     mut backlog: ::core::ffi::c_int,
@@ -2589,7 +2586,6 @@ pub unsafe extern "C" fn fcgi_quick_getenv(
         &raw mut val_len,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_putenv(
     mut req: *mut fcgi_request,
     mut var: *mut ::core::ffi::c_char,
@@ -2685,7 +2681,6 @@ pub unsafe extern "C" fn fcgi_loadenv(
 ) {
     fcgi_hash_apply(&raw mut (*req).env, func, array as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_set_mgmt_var(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -2713,7 +2708,6 @@ pub unsafe extern "C" fn fcgi_set_mgmt_var(
     zend_hash_add(&raw mut fcgi_mgmt_vars, key as *mut zend_string, &raw mut zvalue);
     zend_string_release_ex(key as *mut zend_string, true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
     if true {
         free((*zv).value.str_0 as *mut ::core::ffi::c_void);

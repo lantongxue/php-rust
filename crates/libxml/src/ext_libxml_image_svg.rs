@@ -574,7 +574,6 @@ pub unsafe extern "C" fn php_libxml_svg_image_handle(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_libxml_svg_image_identify(
     mut stream: *mut php_stream,
 ) -> zend_result {
@@ -583,7 +582,6 @@ pub unsafe extern "C" fn php_libxml_svg_image_identify(
         ::core::ptr::null_mut::<*mut php_gfxinfo>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_libxml_svg_image_get_info(
     mut stream: *mut php_stream,
 ) -> *mut php_gfxinfo {

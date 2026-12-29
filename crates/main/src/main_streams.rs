@@ -2268,7 +2268,6 @@ pub unsafe extern "C" fn _php_stream_getc(mut stream: *mut php_stream) -> ::core
     }
     return EOF;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_puts(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
@@ -3465,7 +3464,6 @@ pub unsafe extern "C" fn _php_stream_copy_to_stream_ex(
     *len = haveread;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_copy_to_stream(
     mut src: *mut php_stream,
     mut dest: *mut php_stream,

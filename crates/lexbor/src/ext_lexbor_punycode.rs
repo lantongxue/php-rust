@@ -428,7 +428,6 @@ unsafe fn lxb_punycode_encode_body(
     }
     return status;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_punycode_encode(
     mut data: *const lxb_char_t,
     mut length: size_t,
@@ -594,7 +593,6 @@ pub unsafe extern "C" fn lxb_punycode_encode_cp(
         ctx,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_punycode_decode(
     mut data: *const lxb_char_t,
     mut length: size_t,
@@ -897,7 +895,6 @@ pub unsafe extern "C" fn lxb_punycode_decode_cp(
     }
     return status;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_punycode_decode_cb_cp(
     mut data: *const lxb_char_t,
     mut length: size_t,

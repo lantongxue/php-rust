@@ -104,7 +104,6 @@ pub unsafe extern "C" fn lxb_html_tree_error_add(
         as size_t;
     return entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_error_to_string(
     mut id: lxb_html_tree_error_id_t,
     mut len: *mut size_t,

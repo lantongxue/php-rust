@@ -2987,21 +2987,18 @@ pub unsafe extern "C" fn lxb_tag_data_by_name(
     return lexbor_hash_search(hash, lexbor_hash_search_lower, name, len)
         as *const lxb_tag_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_tag_name_by_id_noi(
     mut tag_id: lxb_tag_id_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_tag_name_by_id(tag_id, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_tag_name_upper_by_id_noi(
     mut tag_id: lxb_tag_id_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_tag_name_upper_by_id(tag_id, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_tag_id_by_name_noi(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,
@@ -3009,7 +3006,6 @@ pub unsafe extern "C" fn lxb_tag_id_by_name_noi(
 ) -> lxb_tag_id_t {
     return lxb_tag_id_by_name(hash, name, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_tag_mraw_noi(
     mut hash: *mut lexbor_hash_t,
 ) -> *mut lexbor_mraw_t {

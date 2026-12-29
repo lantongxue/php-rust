@@ -918,7 +918,6 @@ pub unsafe extern "C" fn lxb_dom_attr_set_name(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_set_name_ns(
     mut attr: *mut lxb_dom_attr_t,
     mut link: *const lxb_char_t,
@@ -1178,7 +1177,6 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name_append(
     (*data).attr_id = data as uintptr_t as lxb_dom_attr_id_t;
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_data_undef() -> *const lxb_dom_attr_data_t {
     return (&raw const lxb_dom_attr_res_data_default as *const lxb_dom_attr_data_t)
         .offset(LXB_DOM_ATTR__UNDEF as ::core::ffi::c_int as isize)
@@ -1265,14 +1263,12 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_local_name_noi(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_dom_attr_local_name(attr, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_value_noi(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,

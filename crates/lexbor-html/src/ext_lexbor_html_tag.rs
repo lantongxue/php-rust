@@ -239,7 +239,6 @@ pub struct lxb_html_tag_fixname_t {
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-#[no_mangle]
 pub static lxb_html_tag_res_cats: [[lxb_html_tag_category_t; 8]; 198] = [
     [
         LXB_HTML_TAG_CATEGORY__UNDEF as ::core::ffi::c_int,
@@ -2285,7 +2284,6 @@ pub static lxb_html_tag_res_cats: [[lxb_html_tag_category_t; 8]; 198] = [
         LXB_HTML_TAG_CATEGORY__UNDEF as ::core::ffi::c_int,
     ],
 ];
-#[no_mangle]
 pub static mut lxb_html_tag_res_fixname_svg: [lxb_html_tag_fixname_t; 198] = [
     lxb_html_tag_fixname_t {
         name: ::core::ptr::null::<lxb_char_t>(),

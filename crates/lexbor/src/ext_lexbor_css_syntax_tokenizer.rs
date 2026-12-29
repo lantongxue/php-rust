@@ -1692,7 +1692,6 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_tokenizer_status_noi(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {

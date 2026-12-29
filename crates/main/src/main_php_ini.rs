@@ -1906,7 +1906,6 @@ pub unsafe extern "C" fn cfg_get_long(
     *result = zval_get_long(tmp);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cfg_get_double(
     mut varname: *const ::core::ffi::c_char,
     mut result: *mut ::core::ffi::c_double,
@@ -1934,7 +1933,6 @@ pub unsafe extern "C" fn cfg_get_string(
     *result = &raw mut (*(*tmp).value.str_0).val as *mut ::core::ffi::c_char;
     return SUCCESS;
 }
-#[no_mangle]
 pub extern "C" fn php_ini_get_configuration_hash() -> *mut HashTable {
     return &raw mut configuration_hash;
 }

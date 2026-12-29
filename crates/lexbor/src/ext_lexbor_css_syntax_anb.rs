@@ -393,7 +393,6 @@ static mut lxb_css_syntax_anb_pipe: lxb_css_syntax_cb_pipe_t = {
         ),
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_anb_parse(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
@@ -886,7 +885,6 @@ pub unsafe extern "C" fn lxb_css_syntax_anb_serialize(
         ctx,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_anb_serialize_char(
     mut anb: *mut lxb_css_syntax_anb_t,
     mut out_length: *mut size_t,

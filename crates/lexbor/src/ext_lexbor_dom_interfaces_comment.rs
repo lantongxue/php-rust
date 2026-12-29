@@ -164,7 +164,6 @@ pub unsafe extern "C" fn lxb_dom_comment_interface_destroy(
     lxb_dom_character_data_interface_destroy(comment as *mut lxb_dom_character_data_t);
     return ::core::ptr::null_mut::<lxb_dom_comment_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_comment_interface_copy(
     mut dst: *mut lxb_dom_comment_t,
     mut src: *const lxb_dom_comment_t,

@@ -825,13 +825,11 @@ pub unsafe extern "C" fn lxb_dom_element_destroy(
     return lxb_dom_document_destroy_interface(element as *mut ::core::ffi::c_void)
         as *mut lxb_dom_element_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_has_attributes(
     mut element: *mut lxb_dom_element_t,
 ) -> bool {
     return php_zend_type_core::ptr_is_present((*element).first_attr.is_null());
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_set_attribute(
     mut element: *mut lxb_dom_element_t,
     mut qualified_name: *const lxb_char_t,
@@ -872,7 +870,6 @@ pub unsafe extern "C" fn lxb_dom_element_set_attribute(
     lxb_dom_element_attr_append(element, attr);
     return attr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_get_attribute(
     mut element: *mut lxb_dom_element_t,
     mut qualified_name: *const lxb_char_t,
@@ -889,7 +886,6 @@ pub unsafe extern "C" fn lxb_dom_element_get_attribute(
     }
     return lxb_dom_attr_value(attr, value_len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_remove_attribute(
     mut element: *mut lxb_dom_element_t,
     mut qualified_name: *const lxb_char_t,
@@ -908,7 +904,6 @@ pub unsafe extern "C" fn lxb_dom_element_remove_attribute(
     lxb_dom_attr_interface_destroy(attr);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_has_attribute(
     mut element: *mut lxb_dom_element_t,
     mut qualified_name: *const lxb_char_t,
@@ -1091,7 +1086,6 @@ pub unsafe extern "C" fn lxb_dom_element_attr_is_exist(
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_is_set(
     mut element: *mut lxb_dom_element_t,
     mut is: *const lxb_char_t,
@@ -1132,7 +1126,6 @@ pub unsafe extern "C" fn lxb_dom_element_is_set(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_by_id(
     mut root: *mut lxb_dom_element_t,
     mut qualified_name: *const lxb_char_t,
@@ -1142,7 +1135,6 @@ pub unsafe extern "C" fn lxb_dom_element_by_id(
     node = lxb_dom_node_by_id(root as *mut lxb_dom_node_t, qualified_name, len);
     return node as *mut lxb_dom_element_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_elements_by_tag_name(
     mut root: *mut lxb_dom_element_t,
     mut collection: *mut lxb_dom_collection_t,
@@ -1151,7 +1143,6 @@ pub unsafe extern "C" fn lxb_dom_elements_by_tag_name(
 ) -> lxb_status_t {
     return lxb_dom_node_by_tag_name(root as *mut lxb_dom_node_t, collection, qname, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_elements_by_class_name(
     mut root: *mut lxb_dom_element_t,
     mut collection: *mut lxb_dom_collection_t,
@@ -1165,7 +1156,6 @@ pub unsafe extern "C" fn lxb_dom_elements_by_class_name(
         len,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_elements_by_attr(
     mut root: *mut lxb_dom_element_t,
     mut collection: *mut lxb_dom_collection_t,
@@ -1185,7 +1175,6 @@ pub unsafe extern "C" fn lxb_dom_elements_by_attr(
         case_insensitive,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_elements_by_attr_begin(
     mut root: *mut lxb_dom_element_t,
     mut collection: *mut lxb_dom_collection_t,
@@ -1205,7 +1194,6 @@ pub unsafe extern "C" fn lxb_dom_elements_by_attr_begin(
         case_insensitive,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_elements_by_attr_end(
     mut root: *mut lxb_dom_element_t,
     mut collection: *mut lxb_dom_collection_t,
@@ -1225,7 +1213,6 @@ pub unsafe extern "C" fn lxb_dom_elements_by_attr_end(
         case_insensitive,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_elements_by_attr_contain(
     mut root: *mut lxb_dom_element_t,
     mut collection: *mut lxb_dom_collection_t,
@@ -1261,7 +1248,6 @@ pub unsafe extern "C" fn lxb_dom_element_qualified_name(
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_qualified_name_upper(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
@@ -1305,7 +1291,6 @@ unsafe fn lxb_dom_element_upper_update(
     (*element).upper_name = data as lxb_tag_id_t as lxb_dom_attr_id_t;
     return lexbor_hash_entry_str(&raw mut (*data).entry);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_local_name(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
@@ -1323,7 +1308,6 @@ pub unsafe extern "C" fn lxb_dom_element_local_name(
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_prefix(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
@@ -1360,63 +1344,53 @@ pub unsafe extern "C" fn lxb_dom_element_tag_name(
     }
     return lxb_dom_element_qualified_name_upper(element, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_id_noi(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_dom_element_id(element, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_class_noi(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_dom_element_class(element, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_is_custom_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> bool {
     return lxb_dom_element_is_custom(&mut *(element));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_custom_is_defined_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> bool {
     return lxb_dom_element_custom_is_defined(&mut *(element));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_first_attribute_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
     return lxb_dom_element_first_attribute(&*(element));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_next_attribute_noi(
     mut attr: *mut lxb_dom_attr_t,
 ) -> *mut lxb_dom_attr_t {
     return lxb_dom_element_next_attribute(&*(attr));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_prev_attribute_noi(
     mut attr: *mut lxb_dom_attr_t,
 ) -> *mut lxb_dom_attr_t {
     return lxb_dom_element_prev_attribute(&*(attr));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_last_attribute_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
     return lxb_dom_element_last_attribute(&*(element));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_id_attribute_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {
     return lxb_dom_element_id_attribute(&*(element));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_class_attribute_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_attr_t {

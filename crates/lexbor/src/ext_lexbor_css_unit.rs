@@ -308,7 +308,6 @@ pub unsafe extern "C" fn lxb_css_unit_absolute_relative_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_unit_absolute_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -324,7 +323,6 @@ pub unsafe extern "C" fn lxb_css_unit_absolute_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_unit_relative_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -356,7 +354,6 @@ pub unsafe extern "C" fn lxb_css_unit_angle_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_unit_frequency_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -372,7 +369,6 @@ pub unsafe extern "C" fn lxb_css_unit_frequency_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_unit_resolution_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -388,7 +384,6 @@ pub unsafe extern "C" fn lxb_css_unit_resolution_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_unit_duration_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,

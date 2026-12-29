@@ -1311,7 +1311,6 @@ pub unsafe extern "C" fn lxb_css_syntax_token_consume(
         lexbor_dobject_free((*tkz).tokens, token as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_consume_n(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut count: ::core::ffi::c_uint,
@@ -1392,7 +1391,6 @@ pub unsafe extern "C" fn lxb_css_syntax_token_string_make(
     (*token).cloned = true_0 != 0;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_string_free(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
@@ -1416,7 +1414,6 @@ pub unsafe extern "C" fn lxb_css_syntax_token_string_free(
         );
     }
 }
-#[no_mangle]
 pub extern "C" fn lxb_css_syntax_token_type_name_by_id(
     mut type_0: lxb_css_syntax_token_type_t,
 ) -> *const lxb_char_t {
@@ -1535,7 +1532,6 @@ pub extern "C" fn lxb_css_syntax_token_type_name_by_id(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_type_id_by_name(
     mut type_name: *const lxb_char_t,
     mut len: size_t,
@@ -2051,7 +2047,6 @@ unsafe extern "C" fn lxb_css_syntax_token_str_cb(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_serialize_char(
     mut token: *const lxb_css_syntax_token_t,
     mut out_length: *mut size_t,
@@ -2169,32 +2164,27 @@ unsafe fn lxb_css_syntax_token_encode_utf_8(
     }
     return 0 as int8_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_create_noi(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_css_syntax_token_t {
     return lxb_css_syntax_token_create(dobj);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_clean_noi(
     mut token: *mut lxb_css_syntax_token_t,
 ) {
     lxb_css_syntax_token_clean(token);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_destroy_noi(
     mut token: *mut lxb_css_syntax_token_t,
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_css_syntax_token_t {
     return lxb_css_syntax_token_destroy(token, dobj);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_type_name_noi(
     mut token: *mut lxb_css_syntax_token_t,
 ) -> *const lxb_char_t {
     return lxb_css_syntax_token_type_name(&*(token));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_type_noi(
     mut token: *mut lxb_css_syntax_token_t,
 ) -> lxb_css_syntax_token_type_t {

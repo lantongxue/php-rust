@@ -429,7 +429,6 @@ pub unsafe extern "C" fn lxb_dom_document_type_interface_destroy(
     lexbor_str_destroy(&raw mut system_id, text, false_0 != 0);
     return ::core::ptr::null_mut::<lxb_dom_document_type_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_type_create(
     mut document: *mut lxb_dom_document_t,
     mut name: *const lxb_char_t,
@@ -518,7 +517,6 @@ pub unsafe extern "C" fn lxb_dom_document_type_create(
     }
     return ::core::ptr::null_mut::<lxb_dom_document_type_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_type_valid_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -546,21 +544,18 @@ pub unsafe extern "C" fn lxb_dom_document_type_valid_name(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_type_name_noi(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_dom_document_type_name(doc_type, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_type_public_id_noi(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_dom_document_type_public_id(doc_type, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_type_system_id_noi(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,

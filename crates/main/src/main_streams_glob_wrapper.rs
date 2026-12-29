@@ -364,7 +364,6 @@ pub unsafe extern "C" fn _php_glob_stream_get_path(
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_glob_stream_get_pattern(
     mut stream: *mut php_stream,
     mut plen: *mut size_t,

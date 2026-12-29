@@ -1380,7 +1380,6 @@ pub unsafe extern "C" fn lxb_css_selector_destroy(
         lexbor_dobject_free((*memory).objs, selector as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_destroy_chain(
     mut selector: *mut lxb_css_selector_t,
 ) {
@@ -1422,7 +1421,6 @@ pub unsafe extern "C" fn lxb_css_selector_list_create(
     (*list).memory = mem;
     return list;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_list_remove(
     mut list: *mut lxb_css_selector_list_t,
 ) {
@@ -1651,7 +1649,6 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_serialize_chain_char(
     mut selector: *mut lxb_css_selector_t,
     mut out_length: *mut size_t,
@@ -1698,7 +1695,6 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_chain_char(
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_serialize_list(
     mut list: *mut lxb_css_selector_list_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1709,7 +1705,6 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_serialize_list_char(
     mut list: *mut lxb_css_selector_list_t,
     mut out_length: *mut size_t,
@@ -1791,7 +1786,6 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain_char(
     mut list: *mut lxb_css_selector_list_t,
     mut out_length: *mut size_t,
@@ -2366,7 +2360,6 @@ unsafe fn lxb_css_selector_serialize_pseudo_single(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_serialize_anb_of(
     mut anbof: *mut lxb_css_selector_anb_of_t,
     mut cb: lexbor_serialize_cb_f,
@@ -2445,7 +2438,6 @@ pub unsafe extern "C" fn lxb_css_selector_combinator(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_list_append(
     mut list: *mut lxb_css_selector_list_t,
     mut selector: *mut lxb_css_selector_t,

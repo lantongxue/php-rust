@@ -573,7 +573,6 @@ pub unsafe extern "C" fn lxb_css_selectors_parse(
 ) -> *mut lxb_css_selector_list_t {
     return lxb_css_selectors_parse_complex_list(parser, data, length);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_parse_complex_list(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
@@ -586,7 +585,6 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_complex_list(
         length,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_parse_compound_list(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
@@ -599,7 +597,6 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_compound_list(
         length,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_parse_simple_list(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
@@ -612,7 +609,6 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_simple_list(
         length,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_parse_relative_list(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
@@ -747,7 +743,6 @@ unsafe extern "C" fn lxb_css_selectors_components_end(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_parse_complex(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
@@ -760,7 +755,6 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_complex(
         length,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_parse_compound(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
@@ -773,7 +767,6 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_compound(
         length,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_parse_simple(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
@@ -786,7 +779,6 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_simple(
         length,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_parse_relative(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,

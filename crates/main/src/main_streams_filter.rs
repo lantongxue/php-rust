@@ -860,7 +860,6 @@ pub unsafe extern "C" fn php_stream_bucket_make_writeable(
     php_stream_bucket_delref(bucket);
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_bucket_split(
     mut in_0: *mut php_stream_bucket,
     mut left: *mut *mut php_stream_bucket,
@@ -1310,7 +1309,6 @@ pub unsafe extern "C" fn php_stream_filter_prepend_ex(
     (*chain).head = filter;
     (*filter).chain = chain;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_filter_prepend(
     mut chain: *mut php_stream_filter_chain,
     mut filter: *mut php_stream_filter,

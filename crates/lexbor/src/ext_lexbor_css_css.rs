@@ -462,7 +462,6 @@ pub unsafe extern "C" fn lxb_css_memory_ref_inc(
     (*memory).ref_count = (*memory).ref_count.wrapping_add(1);
     return memory;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_memory_ref_dec(mut memory: *mut lxb_css_memory_t) {
     if php_zend_type_core::value_is_positive((*memory).ref_count) {
         (*memory).ref_count = (*memory).ref_count.wrapping_sub(1);
@@ -507,7 +506,6 @@ pub unsafe extern "C" fn lxb_css_make_data(
     *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_serialize_char_handler(
     mut style: *const ::core::ffi::c_void,
     mut cb: lxb_css_style_serialize_f,

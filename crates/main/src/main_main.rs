@@ -1255,7 +1255,6 @@ pub const LOG_LOCAL4: ::core::ffi::c_int = (20 as ::core::ffi::c_int) << 3 as ::
 pub const LOG_LOCAL5: ::core::ffi::c_int = (21 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const LOG_LOCAL6: ::core::ffi::c_int = (22 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const LOG_LOCAL7: ::core::ffi::c_int = (23 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
-#[no_mangle]
 pub static php_register_internal_extensions_func: php_zend_layout::OptExternFn0<::core::ffi::c_int> = {
     Some(php_register_internal_extensions)
 };
@@ -1408,7 +1407,6 @@ const fn build_date_bytes() -> [u8; 21] {
 pub extern "C" fn php_version() -> *const ::core::ffi::c_char {
     return PHP_VERSION.as_ptr();
 }
-#[no_mangle]
 pub extern "C" fn php_version_id() -> ::core::ffi::c_uint {
     return PHP_VERSION_ID as ::core::ffi::c_uint;
 }
@@ -2658,7 +2656,6 @@ static mut module_shutdown: bool = false_0 != 0;
 pub unsafe extern "C" fn php_during_module_startup() -> bool {
     return module_startup;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_during_module_shutdown() -> bool {
     return module_shutdown;
 }
@@ -2688,7 +2685,6 @@ pub unsafe extern "C" fn php_harness_module_startup_done() {
 /// after the post-startup cb; without this split a missing
 /// preload file reached zend_error_noreturn_unchecked's abort
 /// instead of bailing to accel_preload's catch (measured).
-#[no_mangle]
 pub unsafe extern "C" fn php_harness_set_module_initialized() {
     module_initialized = true;
 }
@@ -3811,7 +3807,6 @@ pub unsafe extern "C" fn php_message_handler_for_zend(
         | _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_on_timeout(mut seconds: ::core::ffi::c_int) {
     core_globals.connection_status = (core_globals.connection_status as ::core::ffi::c_int
         | PHP_CONNECTION_TIMEOUT) as ::core::ffi::c_short;
@@ -4101,7 +4096,6 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
     zend_signal_deactivate();
     core_globals.modules_activated = false;
 }
-#[no_mangle]
 pub extern "C" fn php_com_initialize() {}
 unsafe fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
     if php_zend_type_core::ptr_is_present((*core_globals_0).php_binary.is_null()) {
@@ -4743,7 +4737,6 @@ pub unsafe extern "C" fn php_execute_script_ex(
 pub unsafe extern "C" fn php_execute_script(mut primary_file: *mut zend_file_handle) -> bool {
     return php_execute_script_ex(primary_file, ::core::ptr::null_mut::<zval>());
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_execute_simple_script(
     mut primary_file: *mut zend_file_handle,
     mut ret: *mut zval,

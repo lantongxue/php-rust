@@ -2654,7 +2654,6 @@ pub static mut php_plain_files_wrapper: php_stream_wrapper = {
         is_url: 0 as ::core::ffi::c_int,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_fopen_with_path(
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,

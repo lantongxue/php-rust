@@ -49,7 +49,6 @@ pub unsafe extern "C" fn lxb_html_token_attr_create(
 ) -> *mut lxb_html_token_attr_t {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_attr_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_attr_clean(
     mut attr: *mut lxb_html_token_attr_t,
 ) {
@@ -67,7 +66,6 @@ pub unsafe extern "C" fn lxb_html_token_attr_destroy(
     return lexbor_dobject_free(dobj, attr as *mut ::core::ffi::c_void)
         as *mut lxb_html_token_attr_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_attr_name(
     mut attr: *mut lxb_html_token_attr_t,
     mut length: *mut size_t,

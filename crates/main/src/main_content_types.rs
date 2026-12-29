@@ -307,7 +307,6 @@ static php_post_entries: php_zend_helpers::SyncStatic<[sapi_post_entry; 3]> = ph
             post_handler: None,
         },
     ]);
-#[no_mangle]
 pub unsafe extern "C" fn php_default_post_reader() {
     if strcmp(
         sapi_globals.request_info.request_method,

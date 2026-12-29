@@ -2310,7 +2310,6 @@ pub unsafe extern "C" fn ap_php_slprintf(
     }
     return cc as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ap_php_vslprintf(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -2382,7 +2381,6 @@ pub unsafe extern "C" fn ap_php_vasprintf(
     }
     return cc;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ap_php_asprintf(
     mut buf: *mut *mut ::core::ffi::c_char,
     mut format: *const ::core::ffi::c_char,

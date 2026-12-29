@@ -341,7 +341,6 @@ pub unsafe extern "C" fn lxb_ns_append(
     (*data).ns_id = data as lxb_ns_id_t;
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_ns_by_id(
     mut hash: *mut lexbor_hash_t,
     mut ns_id: lxb_ns_id_t,

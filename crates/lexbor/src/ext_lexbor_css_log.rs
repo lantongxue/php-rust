@@ -201,7 +201,6 @@ pub unsafe extern "C" fn lxb_css_log_destroy(
     }
     return log;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_append(
     mut log: *mut lxb_css_log_t,
     mut type_0: lxb_css_log_type_t,
@@ -229,7 +228,6 @@ pub unsafe extern "C" fn lxb_css_log_append(
     (*msg).type_0 = type_0;
     return msg;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_push(
     mut log: *mut lxb_css_log_t,
     mut type_0: lxb_css_log_type_t,
@@ -290,7 +288,6 @@ pub unsafe extern "C" fn lxb_css_log_not_supported(
         description,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_type_by_id(
     mut type_0: lxb_css_log_type_t,
     mut out_length: *mut size_t,
@@ -351,7 +348,6 @@ pub unsafe extern "C" fn lxb_css_log_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_serialize_char(
     mut log: *mut lxb_css_log_t,
     mut out_length: *mut size_t,
@@ -437,7 +433,6 @@ pub unsafe extern "C" fn lxb_css_log_message_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_message_serialize_char(
     mut msg: *mut lxb_css_log_message_t,
     mut out_length: *mut size_t,
