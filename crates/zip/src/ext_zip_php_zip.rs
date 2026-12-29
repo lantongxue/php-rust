@@ -1532,7 +1532,7 @@ unsafe fn php_zip_extract_file(
         return 0 as ::core::ffi::c_int;
     }
     path_cleaned_len = strlen(path_cleaned);
-    if path_cleaned_len >= MAXPATHLEN as size_t
+    if !crate::zip_core::extraction_path_len_valid(path_cleaned_len, MAXPATHLEN as size_t)
         || zip_stat_index(
             za as *mut zip_t,
             idx as zip_uint64_t,
@@ -1647,7 +1647,7 @@ unsafe fn php_zip_extract_file(
         );
         _efree(new_state.cwd as *mut ::core::ffi::c_void);
         return 0 as ::core::ffi::c_int;
-    } else if len > MAXPATHLEN as size_t {
+    } else if !crate::zip_core::full_extraction_path_len_valid(len, MAXPATHLEN as size_t) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -1996,14 +1996,14 @@ unsafe fn php_zip_parse_options(
             );
             return -(1 as ::core::ffi::c_int);
         }
-        if (*(*option).value.str_0).len == 0 as size_t {
+        if crate::zip_core::path_option_error((*(*option).value.str_0).len, MAXPATHLEN as size_t) == 1 {
             zend_value_error(
                 b"Option \"remove_path\" must not be empty\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
             return -(1 as ::core::ffi::c_int);
         }
-        if (*(*option).value.str_0).len >= MAXPATHLEN as size_t {
+        if crate::zip_core::path_option_error((*(*option).value.str_0).len, MAXPATHLEN as size_t) == 2 {
             zend_value_error(
                 b"Option \"remove_path\" must be less than %d bytes\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -2030,14 +2030,14 @@ unsafe fn php_zip_parse_options(
             );
             return -(1 as ::core::ffi::c_int);
         }
-        if (*(*option).value.str_0).len == 0 as size_t {
+        if crate::zip_core::path_option_error((*(*option).value.str_0).len, MAXPATHLEN as size_t) == 1 {
             zend_value_error(
                 b"Option \"add_path\" must not be empty\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
             return -(1 as ::core::ffi::c_int);
         }
-        if (*(*option).value.str_0).len >= MAXPATHLEN as size_t {
+        if crate::zip_core::path_option_error((*(*option).value.str_0).len, MAXPATHLEN as size_t) == 2 {
             zend_value_error(
                 b"Option \"add_path\" must be less than %d bytes\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -4386,7 +4386,7 @@ pub unsafe extern "C" fn zim_ZipArchive_replaceFile(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if php_zend_type_core::value_is_negative(index) {
+    if !crate::zip_core::index_arg_valid(index) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -6199,7 +6199,7 @@ pub unsafe extern "C" fn zim_ZipArchive_deleteIndex(
     ) {
         return;
     }
-    if php_zend_type_core::value_is_negative(index) {
+    if !crate::zip_core::index_arg_valid(index) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -6300,7 +6300,7 @@ pub unsafe extern "C" fn zim_ZipArchive_renameIndex(
     {
         return;
     }
-    if php_zend_type_core::value_is_negative(index) {
+    if !crate::zip_core::index_arg_valid(index) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -6448,7 +6448,7 @@ pub unsafe extern "C" fn zim_ZipArchive_unchangeIndex(
     ) {
         return;
     }
-    if php_zend_type_core::value_is_negative(index) {
+    if !crate::zip_core::index_arg_valid(index) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

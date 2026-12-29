@@ -44,6 +44,36 @@ pub fn comment_len_valid(len: usize) -> bool {
     len <= 0xffff
 }
 
+
+/// addGlob/addPattern remove_path/add_path option length
+/// classification: 1 empty, 2 at or above MAXPATHLEN
+/// (error text says less than MAXPATHLEN-1 bytes), else 0.
+pub fn path_option_error(len: usize, maxpathlen: usize) -> i32 {
+    if len == 0 {
+        1
+    } else if len >= maxpathlen {
+        2
+    } else {
+        0
+    }
+}
+
+/// Extraction cleaned path length must stay below MAXPATHLEN.
+pub fn extraction_path_len_valid(len: usize, maxpathlen: usize) -> bool {
+    len < maxpathlen
+}
+
+/// Full extraction path length may equal MAXPATHLEN; only
+/// above it warns (upstream uses > here, >= above).
+pub fn full_extraction_path_len_valid(len: usize, maxpathlen: usize) -> bool {
+    len <= maxpathlen
+}
+
+/// ZipArchive index argument must be non-negative.
+pub fn index_arg_valid(index: i64) -> bool {
+    index >= 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -63,5 +93,14 @@ mod tests {
         assert!(comment_len_valid(0));
         assert!(comment_len_valid(65535));
         assert!(!comment_len_valid(65536));
+        assert_eq!(path_option_error(0, 4096), 1);
+        assert_eq!(path_option_error(1, 4096), 0);
+        assert_eq!(path_option_error(4095, 4096), 0);
+        assert_eq!(path_option_error(4096, 4096), 2);
+        assert!(extraction_path_len_valid(4095, 4096));
+        assert!(!extraction_path_len_valid(4096, 4096));
+        assert!(full_extraction_path_len_valid(4096, 4096));
+        assert!(!full_extraction_path_len_valid(4097, 4096));
+        assert!(index_arg_valid(0) && !index_arg_valid(-1));
     }
 }
