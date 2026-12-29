@@ -1572,7 +1572,7 @@ unsafe extern "C" fn spl_pqueue_object_get_gc(
     *gc_data_count = (2 as size_t).wrapping_mul((*(*intern).heap).count) as ::core::ffi::c_int;
     return zend_std_get_properties(obj);
 }
-pub unsafe extern "C" fn zim_SplHeap_count(
+pub unsafe fn zim_SplHeap_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1596,7 +1596,7 @@ pub unsafe extern "C" fn zim_SplHeap_count(
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplHeap_isEmpty(
+pub unsafe fn zim_SplHeap_isEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1644,7 +1644,7 @@ unsafe fn spl_heap_consistency_validations(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_SplHeap_insert(
+pub unsafe fn zim_SplHeap_insert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1717,7 +1717,7 @@ pub unsafe extern "C" fn zim_SplHeap_insert(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplHeap_extract(
+pub unsafe fn zim_SplHeap_extract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1756,7 +1756,7 @@ pub unsafe extern "C" fn zim_SplHeap_extract(
         return;
     }
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue_insert(
+pub unsafe fn zim_SplPriorityQueue_insert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1906,7 +1906,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_insert(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue_extract(
+pub unsafe fn zim_SplPriorityQueue_extract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1959,7 +1959,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_extract(
     spl_pqueue_extract_helper(return_value, &raw mut elem, (*intern).flags);
     spl_ptr_heap_pqueue_elem_dtor(&raw mut elem as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue_top(
+pub unsafe fn zim_SplPriorityQueue_top(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1995,7 +1995,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_top(
     }
     spl_pqueue_extract_helper(return_value, elem, (*intern).flags);
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue_setExtractFlags(
+pub unsafe fn zim_SplPriorityQueue_setExtractFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2025,7 +2025,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_setExtractFlags(
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue_getExtractFlags(
+pub unsafe fn zim_SplPriorityQueue_getExtractFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2047,7 +2047,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_getExtractFlags(
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplHeap_recoverFromCorruption(
+pub unsafe fn zim_SplHeap_recoverFromCorruption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2068,7 +2068,7 @@ pub unsafe extern "C" fn zim_SplHeap_recoverFromCorruption(
     (*(*intern).heap).flags = (*(*intern).heap).flags & !SPL_HEAP_CORRUPTED;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplHeap_isCorrupted(
+pub unsafe fn zim_SplHeap_isCorrupted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2092,7 +2092,7 @@ pub unsafe extern "C" fn zim_SplHeap_isCorrupted(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue_compare(
+pub unsafe fn zim_SplPriorityQueue_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2116,7 +2116,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_compare(
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplHeap_top(
+pub unsafe fn zim_SplHeap_top(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2171,7 +2171,7 @@ pub unsafe extern "C" fn zim_SplHeap_top(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe extern "C" fn zim_SplMinHeap_compare(
+pub unsafe fn zim_SplMinHeap_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2195,7 +2195,7 @@ pub unsafe extern "C" fn zim_SplMinHeap_compare(
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplMaxHeap_compare(
+pub unsafe fn zim_SplMaxHeap_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2298,7 +2298,7 @@ unsafe extern "C" fn spl_heap_it_move_forward(mut iter: *mut zend_object_iterato
     );
     zend_user_it_invalidate_current(iter);
 }
-pub unsafe extern "C" fn zim_SplHeap_key(
+pub unsafe fn zim_SplHeap_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2320,7 +2320,7 @@ pub unsafe extern "C" fn zim_SplHeap_key(
     (*__z).value.lval = (*(*intern).heap).count.wrapping_sub(1 as size_t) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplHeap_next(
+pub unsafe fn zim_SplHeap_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2350,7 +2350,7 @@ pub unsafe extern "C" fn zim_SplHeap_next(
         &raw mut (*execute_data).This as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zim_SplHeap_valid(
+pub unsafe fn zim_SplHeap_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2374,7 +2374,7 @@ pub unsafe extern "C" fn zim_SplHeap_valid(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplHeap_rewind(
+pub unsafe fn zim_SplHeap_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2391,7 +2391,7 @@ pub unsafe extern "C" fn zim_SplHeap_rewind(
         return;
     }
 }
-pub unsafe extern "C" fn zim_SplHeap_current(
+pub unsafe fn zim_SplHeap_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2437,7 +2437,7 @@ pub unsafe extern "C" fn zim_SplHeap_current(
         return;
     };
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue_current(
+pub unsafe fn zim_SplPriorityQueue_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2464,7 +2464,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_current(
         spl_pqueue_extract_helper(return_value, elem, (*intern).flags);
     };
 }
-pub unsafe extern "C" fn zim_SplHeap___debugInfo(
+pub unsafe fn zim_SplHeap___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2488,7 +2488,7 @@ pub unsafe extern "C" fn zim_SplHeap___debugInfo(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue___debugInfo(
+pub unsafe fn zim_SplPriorityQueue___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2809,13 +2809,13 @@ unsafe fn spl_heap_serialize_internal(
     spl_heap_serialize_internal_state(&raw mut state, intern, is_pqueue);
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut state);
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue___serialize(
+pub unsafe fn zim_SplPriorityQueue___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     spl_heap_serialize_internal(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
+pub unsafe fn zim_SplPriorityQueue___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2955,13 +2955,13 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
         return;
     }
 }
-pub unsafe extern "C" fn zim_SplHeap___serialize(
+pub unsafe fn zim_SplHeap___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     spl_heap_serialize_internal(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_SplHeap___unserialize(
+pub unsafe fn zim_SplHeap___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

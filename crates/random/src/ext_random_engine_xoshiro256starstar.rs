@@ -435,7 +435,7 @@ pub unsafe fn php_random_xoshiro256starstar_jump_long(
 ) {
     xoshiro256starstar::jump_long(&mut (*state).state);
 }
-pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar_jump(
+pub unsafe fn zim_Random_Engine_Xoshiro256StarStar_jump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -452,7 +452,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar_jump(
     }
     php_random_xoshiro256starstar_jump(state);
 }
-pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar_jumpLong(
+pub unsafe fn zim_Random_Engine_Xoshiro256StarStar_jumpLong(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -469,7 +469,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar_jumpLong(
     }
     php_random_xoshiro256starstar_jump_long(state);
 }
-pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar___construct(
+pub unsafe fn zim_Random_Engine_Xoshiro256StarStar___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

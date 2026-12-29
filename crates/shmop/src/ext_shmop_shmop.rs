@@ -641,7 +641,7 @@ pub unsafe extern "C" fn zm_info_shmop(mut zend_module: *mut zend_module_entry) 
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zif_shmop_open(
+pub unsafe fn zif_shmop_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -790,7 +790,7 @@ pub unsafe extern "C" fn zif_shmop_open(
     zend_object_release((*return_value).value.obj as *mut zend_object);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_shmop_read(
+pub unsafe fn zif_shmop_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -847,7 +847,7 @@ pub unsafe extern "C" fn zif_shmop_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zif_shmop_close(
+pub unsafe fn zif_shmop_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -862,7 +862,7 @@ pub unsafe extern "C" fn zif_shmop_close(
         return;
     }
 }
-pub unsafe extern "C" fn zif_shmop_size(
+pub unsafe fn zif_shmop_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -882,7 +882,7 @@ pub unsafe extern "C" fn zif_shmop_size(
     (*__z).value.lval = (*shmop).size;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_shmop_write(
+pub unsafe fn zif_shmop_write(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -932,7 +932,7 @@ pub unsafe extern "C" fn zif_shmop_write(
     (*__z).value.lval = writesize;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_shmop_delete(
+pub unsafe fn zif_shmop_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

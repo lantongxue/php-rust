@@ -284,7 +284,7 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_string;
 
-pub unsafe extern "C" fn zif_test1(
+pub unsafe fn zif_test1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -300,7 +300,7 @@ pub unsafe extern "C" fn zif_test1(
         b"skeleton\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zif_test2(
+pub unsafe fn zif_test2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

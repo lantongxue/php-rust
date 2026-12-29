@@ -2459,7 +2459,7 @@ unsafe extern "C" fn spl_fixedarray_object_count_elements(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_SplFixedArray___construct(
+pub unsafe fn zim_SplFixedArray___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2494,7 +2494,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___construct(
         return;
     }
 }
-pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
+pub unsafe fn zim_SplFixedArray___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2559,7 +2559,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
         zend_hash_clean(intern_ht);
     }
 }
-pub unsafe extern "C" fn zim_SplFixedArray___serialize(
+pub unsafe fn zim_SplFixedArray___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2659,7 +2659,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
+pub unsafe fn zim_SplFixedArray___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2805,7 +2805,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
         zval_ptr_dtor(&raw mut members_zv);
     }
 }
-pub unsafe extern "C" fn zim_SplFixedArray_count(
+pub unsafe fn zim_SplFixedArray_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2828,7 +2828,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_count(
     (*__z).value.lval = (*intern).array.size;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplFixedArray_toArray(
+pub unsafe fn zim_SplFixedArray_toArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2896,7 +2896,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_toArray(
         return;
     };
 }
-pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
+pub unsafe fn zim_SplFixedArray_fromArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3094,7 +3094,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
     intern = spl_fixed_array_from_obj(&mut *((*return_value).value.obj as *mut zend_object));
     (*intern).array = array;
 }
-pub unsafe extern "C" fn zim_SplFixedArray_getSize(
+pub unsafe fn zim_SplFixedArray_getSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3117,7 +3117,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_getSize(
     (*__z).value.lval = (*intern).array.size;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplFixedArray_setSize(
+pub unsafe fn zim_SplFixedArray_setSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3148,7 +3148,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_setSize(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplFixedArray_offsetExists(
+pub unsafe fn zim_SplFixedArray_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3176,7 +3176,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_offsetExists(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplFixedArray_offsetGet(
+pub unsafe fn zim_SplFixedArray_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3210,7 +3210,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_offsetGet(
         return;
     };
 }
-pub unsafe extern "C" fn zim_SplFixedArray_offsetSet(
+pub unsafe fn zim_SplFixedArray_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3230,7 +3230,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_offsetSet(
     intern = spl_fixed_array_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_fixedarray_object_write_dimension_helper(intern, zindex, value);
 }
-pub unsafe extern "C" fn zim_SplFixedArray_offsetUnset(
+pub unsafe fn zim_SplFixedArray_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3248,7 +3248,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_offsetUnset(
     intern = spl_fixed_array_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_fixedarray_object_unset_dimension_helper(intern, zindex);
 }
-pub unsafe extern "C" fn zim_SplFixedArray_getIterator(
+pub unsafe fn zim_SplFixedArray_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

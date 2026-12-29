@@ -1552,7 +1552,7 @@ unsafe fn php_formatted_print_get_array(
     *argc = n;
     return args;
 }
-pub unsafe extern "C" fn zif_sprintf(
+pub unsafe fn zif_sprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1657,7 +1657,7 @@ pub unsafe extern "C" fn zif_sprintf(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_vsprintf(
+pub unsafe fn zif_vsprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1782,7 +1782,7 @@ pub unsafe extern "C" fn zif_vsprintf(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_printf(
+pub unsafe fn zif_printf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1887,7 +1887,7 @@ pub unsafe extern "C" fn zif_printf(
     (*__z_0).value.lval = rlen as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_vprintf(
+pub unsafe fn zif_vprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2012,7 +2012,7 @@ pub unsafe extern "C" fn zif_vprintf(
     (*__z_1).value.lval = rlen as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_fprintf(
+pub unsafe fn zif_fprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2161,7 +2161,7 @@ pub unsafe extern "C" fn zif_fprintf(
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
     zend_string_efree(result as *mut zend_string);
 }
-pub unsafe extern "C" fn zif_vfprintf(
+pub unsafe fn zif_vfprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

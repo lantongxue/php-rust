@@ -1894,7 +1894,7 @@ unsafe fn phar_postprocess_ru_web(
         e_len = e_len.wrapping_sub(u_len.wrapping_add(1 as size_t));
     };
 }
-pub unsafe extern "C" fn zim_Phar_running(
+pub unsafe fn zim_Phar_running(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1971,7 +1971,7 @@ pub unsafe extern "C" fn zim_Phar_running(
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_mount(
+pub unsafe fn zim_Phar_mount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2180,7 +2180,7 @@ pub unsafe extern "C" fn zim_Phar_mount(
         _ => {}
     };
 }
-pub unsafe extern "C" fn zim_Phar_webPhar(
+pub unsafe fn zim_Phar_webPhar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3108,7 +3108,7 @@ pub unsafe extern "C" fn zim_Phar_webPhar(
         _ => {}
     };
 }
-pub unsafe extern "C" fn zim_Phar_mungServer(
+pub unsafe fn zim_Phar_mungServer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3200,7 +3200,7 @@ pub unsafe extern "C" fn zim_Phar_mungServer(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn zim_Phar_interceptFileFuncs(
+pub unsafe fn zim_Phar_interceptFileFuncs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3217,7 +3217,7 @@ pub unsafe extern "C" fn zim_Phar_interceptFileFuncs(
     }
     phar_intercept_functions();
 }
-pub unsafe extern "C" fn zim_Phar_createDefaultStub(
+pub unsafe fn zim_Phar_createDefaultStub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3260,7 +3260,7 @@ pub unsafe extern "C" fn zim_Phar_createDefaultStub(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_mapPhar(
+pub unsafe fn zim_Phar_mapPhar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3303,7 +3303,7 @@ pub unsafe extern "C" fn zim_Phar_mapPhar(
         _efree(error as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_Phar_loadPhar(
+pub unsafe fn zim_Phar_loadPhar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3354,7 +3354,7 @@ pub unsafe extern "C" fn zim_Phar_loadPhar(
         _efree(error as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_Phar_apiVersion(
+pub unsafe fn zim_Phar_apiVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3379,7 +3379,7 @@ pub unsafe extern "C" fn zim_Phar_apiVersion(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_canCompress(
+pub unsafe fn zim_Phar_canCompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3425,7 +3425,7 @@ pub unsafe extern "C" fn zim_Phar_canCompress(
         }
     };
 }
-pub unsafe extern "C" fn zim_Phar_canWrite(
+pub unsafe fn zim_Phar_canWrite(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3446,7 +3446,7 @@ pub unsafe extern "C" fn zim_Phar_canWrite(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_isValidPharFilename(
+pub unsafe fn zim_Phar_isValidPharFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3514,7 +3514,7 @@ static phar_spl_foreign_handler: php_zend_helpers::SyncStatic<spl_other_handler>
         ),
     }
 });
-pub unsafe extern "C" fn zim_Phar___construct(
+pub unsafe fn zim_Phar___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3739,7 +3739,7 @@ pub unsafe extern "C" fn zim_Phar___construct(
     (*phar_obj).spl.info_class = phar_ce_entry;
     _efree(fname as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_Phar_getSupportedSignatures(
+pub unsafe fn zim_Phar_getSupportedSignatures(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3802,7 +3802,7 @@ pub unsafe extern "C" fn zim_Phar_getSupportedSignatures(
         14 as size_t,
     );
 }
-pub unsafe extern "C" fn zim_Phar_getSupportedCompression(
+pub unsafe fn zim_Phar_getSupportedCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3845,7 +3845,7 @@ pub unsafe extern "C" fn zim_Phar_getSupportedCompression(
         );
     }
 }
-pub unsafe extern "C" fn zim_Phar_unlinkArchive(
+pub unsafe fn zim_Phar_unlinkArchive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3983,7 +3983,7 @@ pub unsafe extern "C" fn zim_Phar_unlinkArchive(
     _efree(fname as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar___destruct(
+pub unsafe fn zim_Phar___destruct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4609,7 +4609,7 @@ unsafe extern "C" fn phar_build(
     phar_entry_delref(data);
     return ZEND_HASH_APPLY_KEEP;
 }
-pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
+pub unsafe fn zim_Phar_buildFromDirectory(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4881,7 +4881,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromDirectory(
         _php_stream_free(pass.fp, PHP_STREAM_FREE_CLOSE);
     };
 }
-pub unsafe extern "C" fn zim_Phar_buildFromIterator(
+pub unsafe fn zim_Phar_buildFromIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5004,7 +5004,7 @@ pub unsafe extern "C" fn zim_Phar_buildFromIterator(
         _php_stream_free(pass.fp, PHP_STREAM_FREE_CLOSE);
     };
 }
-pub unsafe extern "C" fn zim_Phar_count(
+pub unsafe fn zim_Phar_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5036,7 +5036,7 @@ pub unsafe extern "C" fn zim_Phar_count(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_isFileFormat(
+pub unsafe fn zim_Phar_isFileFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5860,7 +5860,7 @@ unsafe fn phar_convert_to_other(
         return ::core::ptr::null_mut::<zend_object>();
     };
 }
-pub unsafe extern "C" fn zim_Phar_convertToExecutable(
+pub unsafe fn zim_Phar_convertToExecutable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6018,7 +6018,7 @@ pub unsafe extern "C" fn zim_Phar_convertToExecutable(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Phar_convertToData(
+pub unsafe fn zim_Phar_convertToData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6182,7 +6182,7 @@ pub unsafe extern "C" fn zim_Phar_convertToData(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Phar_isCompressed(
+pub unsafe fn zim_Phar_isCompressed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6225,7 +6225,7 @@ pub unsafe extern "C" fn zim_Phar_isCompressed(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_isWritable(
+pub unsafe fn zim_Phar_isWritable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6303,7 +6303,7 @@ pub unsafe extern "C" fn zim_Phar_isWritable(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_delete(
+pub unsafe fn zim_Phar_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6394,7 +6394,7 @@ pub unsafe extern "C" fn zim_Phar_delete(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_getAlias(
+pub unsafe fn zim_Phar_getAlias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6437,7 +6437,7 @@ pub unsafe extern "C" fn zim_Phar_getAlias(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Phar_getPath(
+pub unsafe fn zim_Phar_getPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6475,7 +6475,7 @@ pub unsafe extern "C" fn zim_Phar_getPath(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_setAlias(
+pub unsafe fn zim_Phar_setAlias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6688,7 +6688,7 @@ pub unsafe extern "C" fn zim_Phar_setAlias(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_getVersion(
+pub unsafe fn zim_Phar_getVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6728,7 +6728,7 @@ pub unsafe extern "C" fn zim_Phar_getVersion(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_startBuffering(
+pub unsafe fn zim_Phar_startBuffering(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6759,7 +6759,7 @@ pub unsafe extern "C" fn zim_Phar_startBuffering(
     }
     (*(*phar_obj).archive).set_donotflush(1 as uint32_t as uint32_t);
 }
-pub unsafe extern "C" fn zim_Phar_isBuffering(
+pub unsafe fn zim_Phar_isBuffering(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6796,7 +6796,7 @@ pub unsafe extern "C" fn zim_Phar_isBuffering(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_stopBuffering(
+pub unsafe fn zim_Phar_stopBuffering(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6851,7 +6851,7 @@ pub unsafe extern "C" fn zim_Phar_stopBuffering(
         _efree(error as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_Phar_setStub(
+pub unsafe fn zim_Phar_setStub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7033,7 +7033,7 @@ pub unsafe extern "C" fn zim_Phar_setStub(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Phar_setDefaultStub(
+pub unsafe fn zim_Phar_setDefaultStub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7163,7 +7163,7 @@ pub unsafe extern "C" fn zim_Phar_setDefaultStub(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_setSignatureAlgorithm(
+pub unsafe fn zim_Phar_setSignatureAlgorithm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7253,7 +7253,7 @@ pub unsafe extern "C" fn zim_Phar_setSignatureAlgorithm(
         }
     };
 }
-pub unsafe extern "C" fn zim_Phar_getSignature(
+pub unsafe fn zim_Phar_getSignature(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7370,7 +7370,7 @@ pub unsafe extern "C" fn zim_Phar_getSignature(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Phar_getModified(
+pub unsafe fn zim_Phar_getModified(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7511,7 +7511,7 @@ unsafe fn pharobj_cancompress(
     );
     return test;
 }
-pub unsafe extern "C" fn zim_Phar_compress(
+pub unsafe fn zim_Phar_compress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7619,7 +7619,7 @@ pub unsafe extern "C" fn zim_Phar_compress(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Phar_decompress(
+pub unsafe fn zim_Phar_decompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7696,7 +7696,7 @@ pub unsafe extern "C" fn zim_Phar_decompress(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Phar_compressFiles(
+pub unsafe fn zim_Phar_compressFiles(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7841,7 +7841,7 @@ pub unsafe extern "C" fn zim_Phar_compressFiles(
         _efree(error as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_Phar_decompressFiles(
+pub unsafe fn zim_Phar_decompressFiles(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7940,7 +7940,7 @@ pub unsafe extern "C" fn zim_Phar_decompressFiles(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_copy(
+pub unsafe fn zim_Phar_copy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8186,7 +8186,7 @@ pub unsafe extern "C" fn zim_Phar_copy(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_offsetExists(
+pub unsafe fn zim_Phar_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8252,7 +8252,7 @@ pub unsafe extern "C" fn zim_Phar_offsetExists(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Phar_offsetGet(
+pub unsafe fn zim_Phar_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8614,7 +8614,7 @@ unsafe fn phar_mkdir(
         }
     };
 }
-pub unsafe extern "C" fn zim_Phar_offsetSet(
+pub unsafe fn zim_Phar_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8703,7 +8703,7 @@ pub unsafe extern "C" fn zim_Phar_offsetSet(
     }
     phar_add_file(&raw mut (*phar_obj).archive, file_name, file_content, zresource);
 }
-pub unsafe extern "C" fn zim_Phar_offsetUnset(
+pub unsafe fn zim_Phar_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8791,7 +8791,7 @@ pub unsafe extern "C" fn zim_Phar_offsetUnset(
         }
     }
 }
-pub unsafe extern "C" fn zim_Phar_addEmptyDir(
+pub unsafe fn zim_Phar_addEmptyDir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8829,7 +8829,7 @@ pub unsafe extern "C" fn zim_Phar_addEmptyDir(
     }
     phar_mkdir(&raw mut (*phar_obj).archive, dir_name);
 }
-pub unsafe extern "C" fn zim_Phar_addFile(
+pub unsafe fn zim_Phar_addFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8913,7 +8913,7 @@ pub unsafe extern "C" fn zim_Phar_addFile(
     );
     zval_ptr_dtor(&raw mut zresource);
 }
-pub unsafe extern "C" fn zim_Phar_addFromString(
+pub unsafe fn zim_Phar_addFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8949,7 +8949,7 @@ pub unsafe extern "C" fn zim_Phar_addFromString(
         ::core::ptr::null_mut::<zval>(),
     );
 }
-pub unsafe extern "C" fn zim_Phar_getStub(
+pub unsafe fn zim_Phar_getStub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9128,7 +9128,7 @@ pub unsafe extern "C" fn zim_Phar_getStub(
         IS_STRING_EX
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_hasMetadata(
+pub unsafe fn zim_Phar_hasMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9167,7 +9167,7 @@ pub unsafe extern "C" fn zim_Phar_hasMetadata(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_Phar_getMetadata(
+pub unsafe fn zim_Phar_getMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9318,7 +9318,7 @@ unsafe fn serialize_metadata_or_throw(
     (*tracker).str_0 = main_metadata_str.s;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_Phar_setMetadata(
+pub unsafe fn zim_Phar_setMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9392,7 +9392,7 @@ pub unsafe extern "C" fn zim_Phar_setMetadata(
         _efree(error as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_Phar_delMetadata(
+pub unsafe fn zim_Phar_delMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9983,7 +9983,7 @@ unsafe fn extract_helper(
     }
     return extracted;
 }
-pub unsafe extern "C" fn zim_Phar_extractTo(
+pub unsafe fn zim_Phar_extractTo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10353,7 +10353,7 @@ pub unsafe extern "C" fn zim_Phar_extractTo(
         return;
     };
 }
-pub unsafe extern "C" fn zim_PharFileInfo___construct(
+pub unsafe fn zim_PharFileInfo___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10523,7 +10523,7 @@ pub unsafe extern "C" fn zim_PharFileInfo___construct(
     );
     zval_ptr_dtor(&raw mut arg1);
 }
-pub unsafe extern "C" fn zim_PharFileInfo___destruct(
+pub unsafe fn zim_PharFileInfo___destruct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10560,7 +10560,7 @@ pub unsafe extern "C" fn zim_PharFileInfo___destruct(
         phar_archive_delref((*entry).phar);
     }
 }
-pub unsafe extern "C" fn zim_PharFileInfo_getCompressedSize(
+pub unsafe fn zim_PharFileInfo_getCompressedSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10593,7 +10593,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getCompressedSize(
     (*__z).value.lval = (*(*entry_obj).entry).compressed_filesize as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_PharFileInfo_isCompressed(
+pub unsafe fn zim_PharFileInfo_isCompressed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10674,7 +10674,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_isCompressed(
         }
     };
 }
-pub unsafe extern "C" fn zim_PharFileInfo_getCRC32(
+pub unsafe fn zim_PharFileInfo_getCRC32(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10727,7 +10727,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getCRC32(
         return;
     };
 }
-pub unsafe extern "C" fn zim_PharFileInfo_isCRCChecked(
+pub unsafe fn zim_PharFileInfo_isCRCChecked(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10764,7 +10764,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_isCRCChecked(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_PharFileInfo_getPharFlags(
+pub unsafe fn zim_PharFileInfo_getPharFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10799,7 +10799,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getPharFlags(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_PharFileInfo_chmod(
+pub unsafe fn zim_PharFileInfo_chmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10897,7 +10897,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_chmod(
         _efree(error as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_PharFileInfo_hasMetadata(
+pub unsafe fn zim_PharFileInfo_hasMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10936,7 +10936,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_hasMetadata(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_PharFileInfo_getMetadata(
+pub unsafe fn zim_PharFileInfo_getMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11042,7 +11042,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getMetadata(
         );
     }
 }
-pub unsafe extern "C" fn zim_PharFileInfo_setMetadata(
+pub unsafe fn zim_PharFileInfo_setMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11132,7 +11132,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_setMetadata(
         _efree(error as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_PharFileInfo_delMetadata(
+pub unsafe fn zim_PharFileInfo_delMetadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11232,7 +11232,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_delMetadata(
         return;
     };
 }
-pub unsafe extern "C" fn zim_PharFileInfo_getContent(
+pub unsafe fn zim_PharFileInfo_getContent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11341,7 +11341,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_getContent(
         return;
     };
 }
-pub unsafe extern "C" fn zim_PharFileInfo_compress(
+pub unsafe fn zim_PharFileInfo_compress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11551,7 +11551,7 @@ pub unsafe extern "C" fn zim_PharFileInfo_compress(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_PharFileInfo_decompress(
+pub unsafe fn zim_PharFileInfo_decompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

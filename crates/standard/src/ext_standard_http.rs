@@ -1076,7 +1076,7 @@ pub unsafe fn php_url_encode_hash_ex(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn zif_http_build_query(
+pub unsafe fn zif_http_build_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1555,7 +1555,7 @@ unsafe fn cache_request_parse_body_options(mut options: *mut HashTable) -> zend_
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zif_request_parse_body(
+pub unsafe fn zif_request_parse_body(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1781,7 +1781,7 @@ pub unsafe extern "C" fn zif_request_parse_body(
         ::core::mem::size_of::<[C2RustUnnamed_15; 5]>() as size_t,
     );
 }
-pub unsafe extern "C" fn zif_http_get_last_response_headers(
+pub unsafe fn zif_http_get_last_response_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1814,7 +1814,7 @@ pub unsafe extern "C" fn zif_http_get_last_response_headers(
         return;
     };
 }
-pub unsafe extern "C" fn zif_http_clear_last_response_headers(
+pub unsafe fn zif_http_clear_last_response_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

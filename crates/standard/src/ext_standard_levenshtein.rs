@@ -229,7 +229,7 @@ unsafe fn reference_levdist(
     *result = value;
     true
 }
-pub unsafe extern "C" fn zif_levenshtein(
+pub unsafe fn zif_levenshtein(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

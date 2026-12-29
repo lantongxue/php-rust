@@ -2482,7 +2482,7 @@ pub unsafe extern "C" fn zm_info_soap(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn zim_SoapParam___construct(
+pub unsafe fn zim_SoapParam___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2528,7 +2528,7 @@ pub unsafe extern "C" fn zim_SoapParam___construct(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zim_SoapHeader___construct(
+pub unsafe fn zim_SoapHeader___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2986,7 +2986,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_SoapFault___construct(
+pub unsafe fn zim_SoapFault___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3328,7 +3328,7 @@ pub unsafe extern "C" fn zim_SoapFault___construct(
         }
     }
 }
-pub unsafe extern "C" fn zim_SoapFault___toString(
+pub unsafe fn zim_SoapFault___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3462,7 +3462,7 @@ pub unsafe extern "C" fn zim_SoapFault___toString(
         IS_STRING_EX
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SoapVar___construct(
+pub unsafe fn zim_SoapVar___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4157,7 +4157,7 @@ unsafe fn soap_create_typemap(
     }
     return typemap;
 }
-pub unsafe extern "C" fn zim_SoapServer___construct(
+pub unsafe fn zim_SoapServer___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4492,7 +4492,7 @@ pub unsafe extern "C" fn zim_SoapServer___construct(
     soap_globals.error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
     soap_globals.soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
 }
-pub unsafe extern "C" fn zim_SoapServer_setPersistence(
+pub unsafe fn zim_SoapServer_setPersistence(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4551,7 +4551,7 @@ pub unsafe extern "C" fn zim_SoapServer_setPersistence(
         );
     };
 }
-pub unsafe extern "C" fn zim_SoapServer_setClass(
+pub unsafe fn zim_SoapServer_setClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4606,7 +4606,7 @@ pub unsafe extern "C" fn zim_SoapServer_setClass(
         }
     }
 }
-pub unsafe extern "C" fn zim_SoapServer_setObject(
+pub unsafe fn zim_SoapServer_setObject(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4638,7 +4638,7 @@ pub unsafe extern "C" fn zim_SoapServer_setObject(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_SoapServer_getFunctions(
+pub unsafe fn zim_SoapServer_getFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4748,7 +4748,7 @@ pub unsafe extern "C" fn zim_SoapServer_getFunctions(
         }
     }
 }
-pub unsafe extern "C" fn zim_SoapServer_addFunction(
+pub unsafe fn zim_SoapServer_addFunction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5017,7 +5017,7 @@ unsafe fn _soap_server_exception(
         );
     }
 }
-pub unsafe extern "C" fn zim_SoapServer_handle(
+pub unsafe fn zim_SoapServer_handle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6241,7 +6241,7 @@ pub unsafe extern "C" fn zim_SoapServer_handle(
     soap_globals.error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
     soap_globals.soap_version = ::core::ptr::read_volatile(_old_soap_version_ptr);
 }
-pub unsafe extern "C" fn zim_SoapServer_fault(
+pub unsafe fn zim_SoapServer_fault(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6311,7 +6311,7 @@ pub unsafe extern "C" fn zim_SoapServer_fault(
     soap_globals.encoding = (*service).encoding;
     soap_server_fault(code, string, actor, details, name, lang);
 }
-pub unsafe extern "C" fn zim_SoapServer_addSoapHeader(
+pub unsafe fn zim_SoapServer_addSoapHeader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6431,7 +6431,7 @@ pub unsafe extern "C" fn zim_SoapServer_addSoapHeader(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_SoapServer___getLastResponse(
+pub unsafe fn zim_SoapServer___getLastResponse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6842,7 +6842,7 @@ pub unsafe extern "C" fn soap_error_handler(
         soap_real_error_handler(error_num, error_filename, error_lineno, message);
     };
 }
-pub unsafe extern "C" fn zif_use_soap_error_handler(
+pub unsafe fn zif_use_soap_error_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6863,7 +6863,7 @@ pub unsafe extern "C" fn zif_use_soap_error_handler(
         soap_globals.use_soap_error_handler = handler;
     }
 }
-pub unsafe extern "C" fn zif_is_soap_fault(
+pub unsafe fn zif_is_soap_fault(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6882,7 +6882,7 @@ pub unsafe extern "C" fn zif_is_soap_fault(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_SoapClient___construct(
+pub unsafe fn zim_SoapClient___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8474,7 +8474,7 @@ unsafe fn soap_client_call_common(
         _efree(soap_headers as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zim_SoapClient___call(
+pub unsafe fn zim_SoapClient___call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8503,7 +8503,7 @@ pub unsafe extern "C" fn zim_SoapClient___call(
         return_value,
     );
 }
-pub unsafe extern "C" fn zim_SoapClient___soapCall(
+pub unsafe fn zim_SoapClient___soapCall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8616,7 +8616,7 @@ pub unsafe extern "C" fn zim_SoapClient___soapCall(
         return_value,
     );
 }
-pub unsafe extern "C" fn zim_SoapClient___getFunctions(
+pub unsafe fn zim_SoapClient___getFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8692,7 +8692,7 @@ pub unsafe extern "C" fn zim_SoapClient___getFunctions(
         }
     }
 }
-pub unsafe extern "C" fn zim_SoapClient___getTypes(
+pub unsafe fn zim_SoapClient___getTypes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8769,7 +8769,7 @@ pub unsafe extern "C" fn zim_SoapClient___getTypes(
         }
     }
 }
-pub unsafe extern "C" fn zim_SoapClient___getLastRequest(
+pub unsafe fn zim_SoapClient___getLastRequest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8796,7 +8796,7 @@ pub unsafe extern "C" fn zim_SoapClient___getLastRequest(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zim_SoapClient___getLastResponse(
+pub unsafe fn zim_SoapClient___getLastResponse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8823,7 +8823,7 @@ pub unsafe extern "C" fn zim_SoapClient___getLastResponse(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zim_SoapClient___getLastRequestHeaders(
+pub unsafe fn zim_SoapClient___getLastRequestHeaders(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8850,7 +8850,7 @@ pub unsafe extern "C" fn zim_SoapClient___getLastRequestHeaders(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zim_SoapClient___getLastResponseHeaders(
+pub unsafe fn zim_SoapClient___getLastResponseHeaders(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8877,7 +8877,7 @@ pub unsafe extern "C" fn zim_SoapClient___getLastResponseHeaders(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zim_SoapClient___doRequest(
+pub unsafe fn zim_SoapClient___doRequest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8939,7 +8939,7 @@ pub unsafe extern "C" fn zim_SoapClient___doRequest(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-pub unsafe extern "C" fn zim_SoapClient___setCookie(
+pub unsafe fn zim_SoapClient___setCookie(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9000,7 +9000,7 @@ pub unsafe extern "C" fn zim_SoapClient___setCookie(
         );
     };
 }
-pub unsafe extern "C" fn zim_SoapClient___getCookies(
+pub unsafe fn zim_SoapClient___getCookies(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9027,7 +9027,7 @@ pub unsafe extern "C" fn zim_SoapClient___getCookies(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zim_SoapClient___setSoapHeaders(
+pub unsafe fn zim_SoapClient___setSoapHeaders(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9115,7 +9115,7 @@ pub unsafe extern "C" fn zim_SoapClient___setSoapHeaders(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_SoapClient___setLocation(
+pub unsafe fn zim_SoapClient___setLocation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

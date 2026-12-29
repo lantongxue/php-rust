@@ -5078,7 +5078,7 @@ pub unsafe fn session_adapt_url(
         );
     }
 }
-pub unsafe extern "C" fn zif_session_set_cookie_params(
+pub unsafe fn zif_session_set_cookie_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5768,7 +5768,7 @@ pub unsafe extern "C" fn zif_session_set_cookie_params(
         }
     }
 }
-pub unsafe extern "C" fn zif_session_get_cookie_params(
+pub unsafe fn zif_session_get_cookie_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5834,7 +5834,7 @@ pub unsafe extern "C" fn zif_session_get_cookie_params(
             as *mut zend_string,
     );
 }
-pub unsafe extern "C" fn zif_session_name(
+pub unsafe fn zif_session_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5877,7 +5877,7 @@ pub unsafe extern "C" fn zif_session_name(
         );
     }
 }
-pub unsafe extern "C" fn zif_session_module_name(
+pub unsafe fn zif_session_module_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6010,7 +6010,7 @@ unsafe fn set_user_save_handler_ini() {
     zend_string_release_ex(ini_val as *mut zend_string, false);
     zend_string_release_ex(ini_name as *mut zend_string, false);
 }
-pub unsafe extern "C" fn zif_session_set_save_handler(
+pub unsafe fn zif_session_set_save_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6803,7 +6803,7 @@ pub unsafe extern "C" fn zif_session_set_save_handler(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_save_path(
+pub unsafe fn zif_session_save_path(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6843,7 +6843,7 @@ pub unsafe extern "C" fn zif_session_save_path(
         zend_string_release_ex(ini_name as *mut zend_string, false_0 != 0);
     }
 }
-pub unsafe extern "C" fn zif_session_id(
+pub unsafe fn zif_session_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6907,7 +6907,7 @@ pub unsafe extern "C" fn zif_session_id(
         ps_globals.id = zend_string_copy(name as *mut zend_string) as *mut zend_string;
     }
 }
-pub unsafe extern "C" fn zif_session_regenerate_id(
+pub unsafe fn zif_session_regenerate_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7166,7 +7166,7 @@ pub unsafe extern "C" fn zif_session_regenerate_id(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_create_id(
+pub unsafe fn zif_session_create_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7279,7 +7279,7 @@ pub unsafe extern "C" fn zif_session_create_id(
         IS_STRING_EX
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_cache_limiter(
+pub unsafe fn zif_session_cache_limiter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7337,7 +7337,7 @@ pub unsafe extern "C" fn zif_session_cache_limiter(
         );
     }
 }
-pub unsafe extern "C" fn zif_session_cache_expire(
+pub unsafe fn zif_session_cache_expire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7396,7 +7396,7 @@ pub unsafe extern "C" fn zif_session_cache_expire(
         );
     }
 }
-pub unsafe extern "C" fn zif_session_encode(
+pub unsafe fn zif_session_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7427,7 +7427,7 @@ pub unsafe extern "C" fn zif_session_encode(
         IS_STRING_EX
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_decode(
+pub unsafe fn zif_session_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7484,7 +7484,7 @@ unsafe fn php_session_start_set_ini(
     smart_str_free(&raw mut buf);
     return ret;
 }
-pub unsafe extern "C" fn zif_session_start(
+pub unsafe fn zif_session_start(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7671,7 +7671,7 @@ pub unsafe extern "C" fn zif_session_start(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_destroy(
+pub unsafe fn zif_session_destroy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7694,7 +7694,7 @@ pub unsafe extern "C" fn zif_session_destroy(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_unset(
+pub unsafe fn zif_session_unset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7740,7 +7740,7 @@ pub unsafe extern "C" fn zif_session_unset(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_gc(
+pub unsafe fn zif_session_gc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7777,7 +7777,7 @@ pub unsafe extern "C" fn zif_session_gc(
     (*__z).value.lval = num;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_write_close(
+pub unsafe fn zif_session_write_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7801,7 +7801,7 @@ pub unsafe extern "C" fn zif_session_write_close(
     php_session_flush(1 as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_abort(
+pub unsafe fn zif_session_abort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7825,7 +7825,7 @@ pub unsafe extern "C" fn zif_session_abort(
     php_session_abort();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_reset(
+pub unsafe fn zif_session_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7849,7 +7849,7 @@ pub unsafe extern "C" fn zif_session_reset(
     php_session_reset();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_status(
+pub unsafe fn zif_session_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7868,7 +7868,7 @@ pub unsafe extern "C" fn zif_session_status(
     (*__z).value.lval = ps_globals.session_status as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_session_register_shutdown(
+pub unsafe fn zif_session_register_shutdown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

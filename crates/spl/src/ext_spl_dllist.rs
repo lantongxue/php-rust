@@ -1277,7 +1277,7 @@ unsafe extern "C" fn spl_dllist_object_get_gc(
     zend_get_gc_buffer_use(gc_buffer, gc_data as *mut *mut zval, gc_data_count);
     return zend_std_get_properties(obj);
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_push(
+pub unsafe fn zim_SplDoublyLinkedList_push(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1295,7 +1295,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_push(
     intern = spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_ptr_llist_push((*intern).llist, value);
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_unshift(
+pub unsafe fn zim_SplDoublyLinkedList_unshift(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1313,7 +1313,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_unshift(
     intern = spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_ptr_llist_unshift((*intern).llist, value);
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_pop(
+pub unsafe fn zim_SplDoublyLinkedList_pop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1341,7 +1341,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_pop(
         return;
     }
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_shift(
+pub unsafe fn zim_SplDoublyLinkedList_shift(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1369,7 +1369,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_shift(
         return;
     }
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_top(
+pub unsafe fn zim_SplDoublyLinkedList_top(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1418,7 +1418,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_top(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_bottom(
+pub unsafe fn zim_SplDoublyLinkedList_bottom(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1467,7 +1467,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_bottom(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_count(
+pub unsafe fn zim_SplDoublyLinkedList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1491,7 +1491,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_count(
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_isEmpty(
+pub unsafe fn zim_SplDoublyLinkedList_isEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1518,7 +1518,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_isEmpty(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_setIteratorMode(
+pub unsafe fn zim_SplDoublyLinkedList_setIteratorMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1553,7 +1553,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_setIteratorMode(
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_getIteratorMode(
+pub unsafe fn zim_SplDoublyLinkedList_getIteratorMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1575,7 +1575,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_getIteratorMode(
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetExists(
+pub unsafe fn zim_SplDoublyLinkedList_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1598,7 +1598,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetExists(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetGet(
+pub unsafe fn zim_SplDoublyLinkedList_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1653,7 +1653,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetGet(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetSet(
+pub unsafe fn zim_SplDoublyLinkedList_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1721,7 +1721,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetSet(
         }
     };
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetUnset(
+pub unsafe fn zim_SplDoublyLinkedList_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1923,7 +1923,7 @@ unsafe extern "C" fn spl_dllist_it_move_forward(mut iter: *mut zend_object_itera
         (*iterator).flags,
     );
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_key(
+pub unsafe fn zim_SplDoublyLinkedList_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1945,7 +1945,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_key(
     (*__z).value.lval = (*intern).traverse_position as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_prev(
+pub unsafe fn zim_SplDoublyLinkedList_prev(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1970,7 +1970,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_prev(
         (*intern).flags ^ SPL_DLLIST_IT_LIFO,
     );
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_next(
+pub unsafe fn zim_SplDoublyLinkedList_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1995,7 +1995,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_next(
         (*intern).flags,
     );
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_valid(
+pub unsafe fn zim_SplDoublyLinkedList_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2019,7 +2019,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_valid(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_rewind(
+pub unsafe fn zim_SplDoublyLinkedList_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2044,7 +2044,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_rewind(
         (*intern).flags,
     );
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_current(
+pub unsafe fn zim_SplDoublyLinkedList_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2092,7 +2092,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_current(
         return;
     };
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_serialize(
+pub unsafe fn zim_SplDoublyLinkedList_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2155,7 +2155,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_serialize(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_unserialize(
+pub unsafe fn zim_SplDoublyLinkedList_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2243,7 +2243,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_unserialize(
         buf_len,
     );
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList___serialize(
+pub unsafe fn zim_SplDoublyLinkedList___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2313,7 +2313,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___serialize(
     (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut tmp);
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList___unserialize(
+pub unsafe fn zim_SplDoublyLinkedList___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2376,7 +2376,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___unserialize(
         (*members_zv).value.arr as *mut HashTable,
     );
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList_add(
+pub unsafe fn zim_SplDoublyLinkedList_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2500,7 +2500,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_add(
         (*(*intern).llist).count += 1;
     };
 }
-pub unsafe extern "C" fn zim_SplDoublyLinkedList___debugInfo(
+pub unsafe fn zim_SplDoublyLinkedList___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

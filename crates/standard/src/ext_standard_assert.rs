@@ -890,7 +890,7 @@ pub unsafe fn zm_deactivate_assert(
 pub unsafe fn zm_info_assert(mut zend_module: *mut zend_module_entry) {
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn zif_assert(
+pub unsafe fn zif_assert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1118,7 +1118,7 @@ pub unsafe extern "C" fn zif_assert(
         return;
     };
 }
-pub unsafe extern "C" fn zif_assert_options(
+pub unsafe fn zif_assert_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

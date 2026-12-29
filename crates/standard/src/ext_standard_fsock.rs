@@ -969,13 +969,13 @@ unsafe fn php_fsockopen_stream(
     (*__z_8).u1.type_info = IS_RESOURCE_EX as uint32_t;
     (*stream).set___exposed(1 as uint16_t as uint16_t);
 }
-pub unsafe extern "C" fn zif_fsockopen(
+pub unsafe fn zif_fsockopen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_fsockopen_stream(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_pfsockopen(
+pub unsafe fn zif_pfsockopen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

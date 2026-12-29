@@ -546,7 +546,7 @@ pub unsafe fn zm_startup_redis_sentinel(
     redis_sentinel_init_object_handlers();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_RedisSentinel___construct(
+pub unsafe fn zim_RedisSentinel___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -650,7 +650,7 @@ pub unsafe extern "C" fn zim_RedisSentinel___construct(
         return;
     }
 }
-pub unsafe extern "C" fn zim_RedisSentinel_ckquorum(
+pub unsafe fn zim_RedisSentinel_ckquorum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -670,7 +670,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_ckquorum(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_failover(
+pub unsafe fn zim_RedisSentinel_failover(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -690,7 +690,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_failover(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_flushconfig(
+pub unsafe fn zim_RedisSentinel_flushconfig(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -710,7 +710,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_flushconfig(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_getMasterAddrByName(
+pub unsafe fn zim_RedisSentinel_getMasterAddrByName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -730,7 +730,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_getMasterAddrByName(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_master(
+pub unsafe fn zim_RedisSentinel_master(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -750,7 +750,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_master(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_masters(
+pub unsafe fn zim_RedisSentinel_masters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -770,7 +770,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_masters(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_myid(
+pub unsafe fn zim_RedisSentinel_myid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -790,7 +790,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_myid(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_ping(
+pub unsafe fn zim_RedisSentinel_ping(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -810,7 +810,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_ping(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_reset(
+pub unsafe fn zim_RedisSentinel_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -830,7 +830,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_reset(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_sentinels(
+pub unsafe fn zim_RedisSentinel_sentinels(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -850,7 +850,7 @@ pub unsafe extern "C" fn zim_RedisSentinel_sentinels(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisSentinel_slaves(
+pub unsafe fn zim_RedisSentinel_slaves(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

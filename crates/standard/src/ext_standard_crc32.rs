@@ -374,7 +374,7 @@ pub unsafe fn php_crc32_stream_bulk_update(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zif_crc32(
+pub unsafe fn zif_crc32(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

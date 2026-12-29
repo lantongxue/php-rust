@@ -531,7 +531,7 @@ pub unsafe fn php_random_pcgoneseq128xslrr64_advance(
         acc_plus,
     );
 }
-pub unsafe extern "C" fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
+pub unsafe fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -662,7 +662,7 @@ pub unsafe extern "C" fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
         );
     };
 }
-pub unsafe extern "C" fn zim_Random_Engine_PcgOneseq128XslRr64_jump(
+pub unsafe fn zim_Random_Engine_PcgOneseq128XslRr64_jump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

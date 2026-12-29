@@ -563,7 +563,7 @@ pub const COOKIE_SAMESITE: [::core::ffi::c_char; 12] =
     { const __S: &[u8; 12] = b"; SameSite=\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const COOKIE_PARTITIONED: [::core::ffi::c_char; 14] =
     { const __S: &[u8; 14] = b"; Partitioned\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn zif_header(
+pub unsafe fn zif_header(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -724,7 +724,7 @@ pub unsafe extern "C" fn zif_header(
         &raw mut ctr as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zif_header_remove(
+pub unsafe fn zif_header_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1516,19 +1516,19 @@ unsafe fn php_setcookie_common(
         _ => {}
     };
 }
-pub unsafe extern "C" fn zif_setcookie(
+pub unsafe fn zif_setcookie(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_setcookie_common(execute_data, return_value, php_zend_type_core::value_is_nonzero(false_0));
 }
-pub unsafe extern "C" fn zif_setrawcookie(
+pub unsafe fn zif_setrawcookie(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_setcookie_common(execute_data, return_value, php_zend_type_core::value_is_nonzero(true_0));
 }
-pub unsafe extern "C" fn zif_headers_sent(
+pub unsafe fn zif_headers_sent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1732,7 +1732,7 @@ unsafe extern "C" fn php_head_apply_header_list_to_hash(
         add_next_index_string(arg as *mut zval, (*sapi_header).header);
     }
 }
-pub unsafe extern "C" fn zif_headers_list(
+pub unsafe fn zif_headers_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1764,7 +1764,7 @@ pub unsafe extern "C" fn zif_headers_list(
         return_value as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zif_http_response_code(
+pub unsafe fn zif_http_response_code(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

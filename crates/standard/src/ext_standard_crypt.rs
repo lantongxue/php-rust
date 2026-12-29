@@ -923,7 +923,7 @@ pub unsafe extern "C" fn php_crypt(
         }
     };
 }
-pub unsafe extern "C" fn zif_crypt(
+pub unsafe fn zif_crypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

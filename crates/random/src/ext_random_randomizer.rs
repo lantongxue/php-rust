@@ -540,7 +540,7 @@ unsafe fn randomizer_common_init(
         (*randomizer).is_userland_algo = true_0 != 0;
     };
 }
-pub unsafe extern "C" fn zim_Random_Randomizer___construct(
+pub unsafe fn zim_Random_Randomizer___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -651,7 +651,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___construct(
     }
     randomizer_common_init(randomizer, engine.value.obj as *mut zend_object);
 }
-pub unsafe extern "C" fn zim_Random_Randomizer_nextFloat(
+pub unsafe fn zim_Random_Randomizer_nextFloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -688,7 +688,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_nextFloat(
     (*__z).value.dval = step_size * result as ::core::ffi::c_double;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
+pub unsafe fn zim_Random_Randomizer_getFloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -947,7 +947,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
         }
     };
 }
-pub unsafe extern "C" fn zim_Random_Randomizer_nextInt(
+pub unsafe fn zim_Random_Randomizer_nextInt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -978,7 +978,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_nextInt(
     (*__z).value.lval = (result.result >> 1 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Random_Randomizer_getInt(
+pub unsafe fn zim_Random_Randomizer_getInt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1120,7 +1120,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getInt(
     (*__z_1).value.lval = result as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Random_Randomizer_getBytes(
+pub unsafe fn zim_Random_Randomizer_getBytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1263,7 +1263,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytes(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Random_Randomizer_shuffleArray(
+pub unsafe fn zim_Random_Randomizer_shuffleArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1340,7 +1340,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_shuffleArray(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Random_Randomizer_shuffleBytes(
+pub unsafe fn zim_Random_Randomizer_shuffleBytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1432,7 +1432,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_shuffleBytes(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Random_Randomizer_pickArrayKeys(
+pub unsafe fn zim_Random_Randomizer_pickArrayKeys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1574,7 +1574,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_pickArrayKeys(
         zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut t);
     }
 }
-pub unsafe extern "C" fn zim_Random_Randomizer_getBytesFromString(
+pub unsafe fn zim_Random_Randomizer_getBytesFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1763,7 +1763,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytesFromString(
     (*__z_1).value.str_0 = __s as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Random_Randomizer___serialize(
+pub unsafe fn zim_Random_Randomizer___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1800,7 +1800,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___serialize(
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut t);
 }
-pub unsafe extern "C" fn zim_Random_Randomizer___unserialize(
+pub unsafe fn zim_Random_Randomizer___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -1676,7 +1676,7 @@ unsafe fn spl_object_storage_contains(
     zend_string_release_ex(key.key, false);
     return found;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_attach(
+pub unsafe fn zim_SplObjectStorage_attach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1915,7 +1915,7 @@ unsafe extern "C" fn spl_object_storage_unset_dimension(
         (*(*offset).value.obj).handle as zend_ulong,
     );
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_detach(
+pub unsafe fn zim_SplObjectStorage_detach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1988,7 +1988,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_detach(
     zend_hash_internal_pointer_reset_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     (*intern).index = 0 as zend_long;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_getHash(
+pub unsafe fn zim_SplObjectStorage_getHash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2060,7 +2060,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_getHash(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_offsetGet(
+pub unsafe fn zim_SplObjectStorage_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2173,7 +2173,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_offsetGet(
         return;
     };
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_addAll(
+pub unsafe fn zim_SplObjectStorage_addAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2197,7 +2197,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_addAll(
     (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_removeAll(
+pub unsafe fn zim_SplObjectStorage_removeAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2239,7 +2239,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_removeAll(
     (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_removeAllExcept(
+pub unsafe fn zim_SplObjectStorage_removeAllExcept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2298,7 +2298,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_removeAllExcept(
     (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_contains(
+pub unsafe fn zim_SplObjectStorage_contains(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2374,7 +2374,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_contains(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_count(
+pub unsafe fn zim_SplObjectStorage_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2404,7 +2404,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_count(
     (*__z_0).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_rewind(
+pub unsafe fn zim_SplObjectStorage_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2425,7 +2425,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_rewind(
     zend_hash_internal_pointer_reset_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     (*intern).index = 0 as zend_long;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_valid(
+pub unsafe fn zim_SplObjectStorage_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2453,7 +2453,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_valid(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_key(
+pub unsafe fn zim_SplObjectStorage_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2475,7 +2475,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_key(
     (*__z).value.lval = (*intern).index;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_current(
+pub unsafe fn zim_SplObjectStorage_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2511,7 +2511,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_current(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_getInfo(
+pub unsafe fn zim_SplObjectStorage_getInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2547,7 +2547,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_getInfo(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_setInfo(
+pub unsafe fn zim_SplObjectStorage_setInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2593,7 +2593,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_setInfo(
     }
     zval_ptr_dtor(&raw mut garbage);
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_next(
+pub unsafe fn zim_SplObjectStorage_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2614,7 +2614,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_next(
     zend_hash_move_forward_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     (*intern).index += 1;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_seek(
+pub unsafe fn zim_SplObjectStorage_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2674,7 +2674,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_seek(
         }
     }
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_serialize(
+pub unsafe fn zim_SplObjectStorage_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2786,7 +2786,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_serialize(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_SplObjectStorage_unserialize(
+pub unsafe fn zim_SplObjectStorage_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2980,7 +2980,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_unserialize(
         buf_len,
     );
 }
-pub unsafe extern "C" fn zim_SplObjectStorage___serialize(
+pub unsafe fn zim_SplObjectStorage___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3079,7 +3079,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___serialize(
     (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut tmp);
 }
-pub unsafe extern "C" fn zim_SplObjectStorage___unserialize(
+pub unsafe fn zim_SplObjectStorage___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3165,7 +3165,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___unserialize(
         (*members_zv).value.arr as *mut HashTable,
     );
 }
-pub unsafe extern "C" fn zim_SplObjectStorage___debugInfo(
+pub unsafe fn zim_SplObjectStorage___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3190,7 +3190,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___debugInfo(
 }
 pub const SPL_MULTIPLE_ITERATOR_GET_ALL_CURRENT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SPL_MULTIPLE_ITERATOR_GET_ALL_KEY: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zim_MultipleIterator___construct(
+pub unsafe fn zim_MultipleIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3209,7 +3209,7 @@ pub unsafe extern "C" fn zim_MultipleIterator___construct(
     intern = spl_object_storage_from_obj((*execute_data).This.value.obj as *mut zend_object);
     (*intern).flags = flags;
 }
-pub unsafe extern "C" fn zim_MultipleIterator_getFlags(
+pub unsafe fn zim_MultipleIterator_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3231,7 +3231,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_getFlags(
     (*__z).value.lval = (*intern).flags;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_MultipleIterator_setFlags(
+pub unsafe fn zim_MultipleIterator_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3247,7 +3247,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_setFlags(
         return;
     }
 }
-pub unsafe extern "C" fn zim_MultipleIterator_attachIterator(
+pub unsafe fn zim_MultipleIterator_attachIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3414,7 +3414,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_attachIterator(
         spl_object_storage_attach(intern, iterator, ::core::ptr::null_mut::<zval>());
     };
 }
-pub unsafe extern "C" fn zim_MultipleIterator_detachIterator(
+pub unsafe fn zim_MultipleIterator_detachIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3435,7 +3435,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_detachIterator(
     zend_hash_internal_pointer_reset_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     (*intern).index = 0 as zend_long;
 }
-pub unsafe extern "C" fn zim_MultipleIterator_containsIterator(
+pub unsafe fn zim_MultipleIterator_containsIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3462,7 +3462,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_containsIterator(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_MultipleIterator_countIterators(
+pub unsafe fn zim_MultipleIterator_countIterators(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3484,7 +3484,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_countIterators(
     (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_MultipleIterator_rewind(
+pub unsafe fn zim_MultipleIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3523,7 +3523,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_rewind(
         zend_hash_move_forward_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     }
 }
-pub unsafe extern "C" fn zim_MultipleIterator_next(
+pub unsafe fn zim_MultipleIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3562,7 +3562,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_next(
         zend_hash_move_forward_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     }
 }
-pub unsafe extern "C" fn zim_MultipleIterator_valid(
+pub unsafe fn zim_MultipleIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3786,7 +3786,7 @@ unsafe fn spl_multiple_iterator_get_all(
         zend_hash_move_forward_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
     }
 }
-pub unsafe extern "C" fn zim_MultipleIterator_current(
+pub unsafe fn zim_MultipleIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3806,7 +3806,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_current(
     }
     spl_multiple_iterator_get_all(intern, SPL_MULTIPLE_ITERATOR_GET_ALL_CURRENT, return_value);
 }
-pub unsafe extern "C" fn zim_MultipleIterator_key(
+pub unsafe fn zim_MultipleIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

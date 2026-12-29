@@ -1339,7 +1339,7 @@ pub unsafe fn php_mt_rand_common(mut min: zend_long, mut max: zend_long) -> zend
         as zend_ulong;
     return offset.wrapping_add(min as zend_ulong) as zend_long;
 }
-pub unsafe extern "C" fn zif_lcg_value(
+pub unsafe fn zif_lcg_value(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1354,7 +1354,7 @@ pub unsafe extern "C" fn zif_lcg_value(
     (*__z).value.dval = php_combined_lcg();
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zif_mt_srand(
+pub unsafe fn zif_mt_srand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1482,7 +1482,7 @@ pub unsafe extern "C" fn zif_mt_srand(
     }
     random_globals.mt19937_seeded = true_0 != 0;
 }
-pub unsafe extern "C" fn zif_mt_rand(
+pub unsafe fn zif_mt_rand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1606,7 +1606,7 @@ pub unsafe extern "C" fn zif_mt_rand(
     (*__z_2).value.lval = php_mt_rand_common(min, max);
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_mt_getrandmax(
+pub unsafe fn zif_mt_getrandmax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1621,7 +1621,7 @@ pub unsafe extern "C" fn zif_mt_getrandmax(
     (*__z).value.lval = 0x7fffffff as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_rand(
+pub unsafe fn zif_rand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1743,7 +1743,7 @@ pub unsafe extern "C" fn zif_rand(
     (*__z_3).value.lval = php_mt_rand_common(min, max);
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_random_bytes(
+pub unsafe fn zif_random_bytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1841,7 +1841,7 @@ pub unsafe extern "C" fn zif_random_bytes(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_random_int(
+pub unsafe fn zif_random_int(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

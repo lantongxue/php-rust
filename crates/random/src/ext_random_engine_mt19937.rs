@@ -696,7 +696,7 @@ pub unsafe fn php_random_mt19937_seed_default(
     }
     php_random_mt19937_seed32(state, seed);
 }
-pub unsafe extern "C" fn zim_Random_Engine_Mt19937___construct(
+pub unsafe fn zim_Random_Engine_Mt19937___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -845,7 +845,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___construct(
     }
     php_random_mt19937_seed32(state, seed as uint32_t);
 }
-pub unsafe extern "C" fn zim_Random_Engine_Mt19937_generate(
+pub unsafe fn zim_Random_Engine_Mt19937_generate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -884,7 +884,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937_generate(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_Random_Engine_Mt19937___serialize(
+pub unsafe fn zim_Random_Engine_Mt19937___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -950,7 +950,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___serialize(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
+pub unsafe fn zim_Random_Engine_Mt19937___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1080,7 +1080,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Random_Engine_Mt19937___debugInfo(
+pub unsafe fn zim_Random_Engine_Mt19937___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

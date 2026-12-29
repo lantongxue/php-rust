@@ -1641,7 +1641,7 @@ unsafe extern "C" fn zm_post_zend_deactivate_phpdbg() -> zend_result {
     phpdbg_release_watch_elements();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zif_phpdbg_exec(
+pub unsafe fn zif_phpdbg_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1715,7 +1715,7 @@ pub unsafe extern "C" fn zif_phpdbg_exec(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-pub unsafe extern "C" fn zif_phpdbg_break_next(
+pub unsafe fn zif_phpdbg_break_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1744,7 +1744,7 @@ pub unsafe extern "C" fn zif_phpdbg_break_next(
         ((*ex).opline as phpdbg_opline_ptr_t).offset(1 as ::core::ffi::c_int as isize),
     );
 }
-pub unsafe extern "C" fn zif_phpdbg_break_file(
+pub unsafe fn zif_phpdbg_break_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1765,7 +1765,7 @@ pub unsafe extern "C" fn zif_phpdbg_break_file(
     }
     phpdbg_set_breakpoint_file(file, 0 as size_t, line as zend_ulong);
 }
-pub unsafe extern "C" fn zif_phpdbg_break_method(
+pub unsafe fn zif_phpdbg_break_method(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1790,7 +1790,7 @@ pub unsafe extern "C" fn zif_phpdbg_break_method(
     }
     phpdbg_set_breakpoint_method(class, method);
 }
-pub unsafe extern "C" fn zif_phpdbg_break_function(
+pub unsafe fn zif_phpdbg_break_function(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1809,7 +1809,7 @@ pub unsafe extern "C" fn zif_phpdbg_break_function(
     }
     phpdbg_set_breakpoint_symbol(function, function_len);
 }
-pub unsafe extern "C" fn zif_phpdbg_clear(
+pub unsafe fn zif_phpdbg_clear(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1865,7 +1865,7 @@ pub unsafe extern "C" fn zif_phpdbg_clear(
             as *mut HashTable,
     );
 }
-pub unsafe extern "C" fn zif_phpdbg_color(
+pub unsafe fn zif_phpdbg_color(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1897,7 +1897,7 @@ pub unsafe extern "C" fn zif_phpdbg_color(
         }
     };
 }
-pub unsafe extern "C" fn zif_phpdbg_prompt(
+pub unsafe fn zif_phpdbg_prompt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1916,7 +1916,7 @@ pub unsafe extern "C" fn zif_phpdbg_prompt(
     }
     phpdbg_set_prompt(prompt);
 }
-pub unsafe extern "C" fn zif_phpdbg_start_oplog(
+pub unsafe fn zif_phpdbg_start_oplog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2128,7 +2128,7 @@ unsafe fn phpdbg_add_empty_array(
     }
     return (*ht_zv).value.arr as *mut HashTable;
 }
-pub unsafe extern "C" fn zif_phpdbg_get_executable(
+pub unsafe fn zif_phpdbg_get_executable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2434,7 +2434,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
         zend_hash_destroy(files);
     }
 }
-pub unsafe extern "C" fn zif_phpdbg_end_oplog(
+pub unsafe fn zif_phpdbg_end_oplog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

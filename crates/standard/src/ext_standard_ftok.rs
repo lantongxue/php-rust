@@ -278,7 +278,7 @@ use php_zend_helpers::zend_parse_arg_path_str;
 
 use php_zend_helpers::zend_parse_arg_path;
 
-pub unsafe extern "C" fn zif_ftok(
+pub unsafe fn zif_ftok(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

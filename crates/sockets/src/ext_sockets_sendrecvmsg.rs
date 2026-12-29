@@ -676,7 +676,7 @@ pub unsafe extern "C" fn get_ancillary_reg_entry(
         return ::core::ptr::null_mut::<ancillary_reg_entry>()
     };
 }
-pub unsafe extern "C" fn zif_socket_sendmsg(
+pub unsafe fn zif_socket_sendmsg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -766,7 +766,7 @@ pub unsafe extern "C" fn zif_socket_sendmsg(
     }
     allocations_dispose(&raw mut allocations);
 }
-pub unsafe extern "C" fn zif_socket_recvmsg(
+pub unsafe fn zif_socket_recvmsg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -894,7 +894,7 @@ pub unsafe extern "C" fn zif_socket_recvmsg(
     }
     allocations_dispose(&raw mut allocations);
 }
-pub unsafe extern "C" fn zif_socket_cmsg_space(
+pub unsafe fn zif_socket_cmsg_space(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

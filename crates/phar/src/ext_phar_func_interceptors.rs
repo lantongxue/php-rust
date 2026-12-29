@@ -555,7 +555,7 @@ pub const FS_IS_LINK: ::core::ffi::c_int = 14;
 pub const FS_EXISTS: ::core::ffi::c_int = 15;
 pub const FS_LSTAT: ::core::ffi::c_int = 16;
 pub const FS_STAT: ::core::ffi::c_int = 17;
-pub unsafe extern "C" fn zif_phar_opendir(
+pub unsafe fn zif_phar_opendir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -817,7 +817,7 @@ unsafe fn phar_get_name_for_relative_paths(
     _efree(arch as *mut ::core::ffi::c_void);
     return name;
 }
-pub unsafe extern "C" fn zif_phar_file_get_contents(
+pub unsafe fn zif_phar_file_get_contents(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -966,7 +966,7 @@ pub unsafe extern "C" fn zif_phar_file_get_contents(
         .orig_file_get_contents
         .expect("non-null function pointer")(execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_phar_readfile(
+pub unsafe fn zif_phar_readfile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1051,7 +1051,7 @@ pub unsafe extern "C" fn zif_phar_readfile(
         .orig_readfile
         .expect("non-null function pointer")(execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_phar_fopen(
+pub unsafe fn zif_phar_fopen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1960,7 +1960,7 @@ unsafe fn phar_file_stat(
     }
     orig_stat_func.expect("non-null function pointer")(execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_phar_fileperms(
+pub unsafe fn zif_phar_fileperms(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1992,7 +1992,7 @@ pub unsafe extern "C" fn zif_phar_fileperms(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_fileinode(
+pub unsafe fn zif_phar_fileinode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2024,7 +2024,7 @@ pub unsafe extern "C" fn zif_phar_fileinode(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_filesize(
+pub unsafe fn zif_phar_filesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2056,7 +2056,7 @@ pub unsafe extern "C" fn zif_phar_filesize(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_fileowner(
+pub unsafe fn zif_phar_fileowner(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2088,7 +2088,7 @@ pub unsafe extern "C" fn zif_phar_fileowner(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_filegroup(
+pub unsafe fn zif_phar_filegroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2120,7 +2120,7 @@ pub unsafe extern "C" fn zif_phar_filegroup(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_fileatime(
+pub unsafe fn zif_phar_fileatime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2152,7 +2152,7 @@ pub unsafe extern "C" fn zif_phar_fileatime(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_filemtime(
+pub unsafe fn zif_phar_filemtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2184,7 +2184,7 @@ pub unsafe extern "C" fn zif_phar_filemtime(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_filectime(
+pub unsafe fn zif_phar_filectime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2216,7 +2216,7 @@ pub unsafe extern "C" fn zif_phar_filectime(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_filetype(
+pub unsafe fn zif_phar_filetype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2248,7 +2248,7 @@ pub unsafe extern "C" fn zif_phar_filetype(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_is_writable(
+pub unsafe fn zif_phar_is_writable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2280,7 +2280,7 @@ pub unsafe extern "C" fn zif_phar_is_writable(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_is_readable(
+pub unsafe fn zif_phar_is_readable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2312,7 +2312,7 @@ pub unsafe extern "C" fn zif_phar_is_readable(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_is_executable(
+pub unsafe fn zif_phar_is_executable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2344,7 +2344,7 @@ pub unsafe extern "C" fn zif_phar_is_executable(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_file_exists(
+pub unsafe fn zif_phar_file_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2376,7 +2376,7 @@ pub unsafe extern "C" fn zif_phar_file_exists(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_is_dir(
+pub unsafe fn zif_phar_is_dir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2408,7 +2408,7 @@ pub unsafe extern "C" fn zif_phar_is_dir(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_is_file(
+pub unsafe fn zif_phar_is_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2547,7 +2547,7 @@ pub unsafe extern "C" fn zif_phar_is_file(
         .orig_is_file
         .expect("non-null function pointer")(execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_phar_is_link(
+pub unsafe fn zif_phar_is_link(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2685,7 +2685,7 @@ pub unsafe extern "C" fn zif_phar_is_link(
         .orig_is_link
         .expect("non-null function pointer")(execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_phar_lstat(
+pub unsafe fn zif_phar_lstat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2717,7 +2717,7 @@ pub unsafe extern "C" fn zif_phar_lstat(
         );
     };
 }
-pub unsafe extern "C" fn zif_phar_stat(
+pub unsafe fn zif_phar_stat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

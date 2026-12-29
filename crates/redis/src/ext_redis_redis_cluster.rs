@@ -2877,7 +2877,7 @@ unsafe fn redis_cluster_load(
         zend_string_release(pass as *mut zend_string);
     }
 }
-pub unsafe extern "C" fn zim_RedisCluster___construct(
+pub unsafe fn zim_RedisCluster___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3198,7 +3198,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
         zend_string_release(pass as *mut zend_string);
     }
 }
-pub unsafe extern "C" fn zim_RedisCluster_close(
+pub unsafe fn zim_RedisCluster_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3215,7 +3215,7 @@ pub unsafe extern "C" fn zim_RedisCluster_close(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_RedisCluster_reconnect(
+pub unsafe fn zim_RedisCluster_reconnect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3252,7 +3252,7 @@ pub unsafe extern "C" fn zim_RedisCluster_reconnect(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_RedisCluster_get(
+pub unsafe fn zim_RedisCluster_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3281,7 +3281,7 @@ pub unsafe extern "C" fn zim_RedisCluster_get(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_getdel(
+pub unsafe fn zim_RedisCluster_getdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3310,7 +3310,7 @@ pub unsafe extern "C" fn zim_RedisCluster_getdel(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_getWithMeta(
+pub unsafe fn zim_RedisCluster_getWithMeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3339,7 +3339,7 @@ pub unsafe extern "C" fn zim_RedisCluster_getWithMeta(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_set(
+pub unsafe fn zim_RedisCluster_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4228,7 +4228,7 @@ unsafe fn cluster_generic_delete(
     }
     zval_ptr_dtor(&raw mut z_ret);
 }
-pub unsafe extern "C" fn zim_RedisCluster_del(
+pub unsafe fn zim_RedisCluster_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4240,7 +4240,7 @@ pub unsafe extern "C" fn zim_RedisCluster_del(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_delex(
+pub unsafe fn zim_RedisCluster_delex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4266,7 +4266,7 @@ pub unsafe extern "C" fn zim_RedisCluster_delex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_delifeq(
+pub unsafe fn zim_RedisCluster_delifeq(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4295,7 +4295,7 @@ pub unsafe extern "C" fn zim_RedisCluster_delifeq(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_unlink(
+pub unsafe fn zim_RedisCluster_unlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4307,7 +4307,7 @@ pub unsafe extern "C" fn zim_RedisCluster_unlink(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_msetex(
+pub unsafe fn zim_RedisCluster_msetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4333,7 +4333,7 @@ pub unsafe extern "C" fn zim_RedisCluster_msetex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_mget(
+pub unsafe fn zim_RedisCluster_mget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4463,7 +4463,7 @@ pub unsafe extern "C" fn zim_RedisCluster_mget(
     }
     zval_ptr_dtor(&raw mut z_ret);
 }
-pub unsafe extern "C" fn zim_RedisCluster_mset(
+pub unsafe fn zim_RedisCluster_mset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4582,7 +4582,7 @@ pub unsafe extern "C" fn zim_RedisCluster_mset(
     }
     zval_ptr_dtor(&raw mut z_ret);
 }
-pub unsafe extern "C" fn zim_RedisCluster_msetnx(
+pub unsafe fn zim_RedisCluster_msetnx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4712,7 +4712,7 @@ pub unsafe extern "C" fn zim_RedisCluster_msetnx(
     }
     zval_ptr_dtor(&raw mut z_ret);
 }
-pub unsafe extern "C" fn zim_RedisCluster_getex(
+pub unsafe fn zim_RedisCluster_getex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4738,7 +4738,7 @@ pub unsafe extern "C" fn zim_RedisCluster_getex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_setex(
+pub unsafe fn zim_RedisCluster_setex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4767,7 +4767,7 @@ pub unsafe extern "C" fn zim_RedisCluster_setex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_psetex(
+pub unsafe fn zim_RedisCluster_psetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4796,7 +4796,7 @@ pub unsafe extern "C" fn zim_RedisCluster_psetex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_setnx(
+pub unsafe fn zim_RedisCluster_setnx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4825,7 +4825,7 @@ pub unsafe extern "C" fn zim_RedisCluster_setnx(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_getset(
+pub unsafe fn zim_RedisCluster_getset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4854,7 +4854,7 @@ pub unsafe extern "C" fn zim_RedisCluster_getset(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_exists(
+pub unsafe fn zim_RedisCluster_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4883,7 +4883,7 @@ pub unsafe extern "C" fn zim_RedisCluster_exists(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_touch(
+pub unsafe fn zim_RedisCluster_touch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4924,7 +4924,7 @@ unsafe fn cluster_send_slot_cmd(
     let len: size_t = redis_cmd_len(cmd) as size_t;
     return cluster_send_slot(c, slot, str, len as ::core::ffi::c_int, type_0);
 }
-pub unsafe extern "C" fn zim_RedisCluster_keys(
+pub unsafe fn zim_RedisCluster_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5096,7 +5096,7 @@ pub unsafe extern "C" fn zim_RedisCluster_keys(
     }
     redis_cmd_free(cmd);
 }
-pub unsafe extern "C" fn zim_RedisCluster_type(
+pub unsafe fn zim_RedisCluster_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5125,7 +5125,7 @@ pub unsafe extern "C" fn zim_RedisCluster_type(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lpop(
+pub unsafe fn zim_RedisCluster_lpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5154,7 +5154,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lpop(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lpos(
+pub unsafe fn zim_RedisCluster_lpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5180,7 +5180,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lpos(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_rpop(
+pub unsafe fn zim_RedisCluster_rpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5209,7 +5209,7 @@ pub unsafe extern "C" fn zim_RedisCluster_rpop(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lset(
+pub unsafe fn zim_RedisCluster_lset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5238,7 +5238,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lset(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_spop(
+pub unsafe fn zim_RedisCluster_spop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5296,7 +5296,7 @@ pub unsafe extern "C" fn zim_RedisCluster_spop(
         zend_wrong_param_count();
     };
 }
-pub unsafe extern "C" fn zim_RedisCluster_srandmember(
+pub unsafe fn zim_RedisCluster_srandmember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5325,7 +5325,7 @@ pub unsafe extern "C" fn zim_RedisCluster_srandmember(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_strlen(
+pub unsafe fn zim_RedisCluster_strlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5354,7 +5354,7 @@ pub unsafe extern "C" fn zim_RedisCluster_strlen(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lpush(
+pub unsafe fn zim_RedisCluster_lpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5383,7 +5383,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lpush(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_rpush(
+pub unsafe fn zim_RedisCluster_rpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5412,7 +5412,7 @@ pub unsafe extern "C" fn zim_RedisCluster_rpush(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_blpop(
+pub unsafe fn zim_RedisCluster_blpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5441,7 +5441,7 @@ pub unsafe extern "C" fn zim_RedisCluster_blpop(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_brpop(
+pub unsafe fn zim_RedisCluster_brpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5470,7 +5470,7 @@ pub unsafe extern "C" fn zim_RedisCluster_brpop(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_rpushx(
+pub unsafe fn zim_RedisCluster_rpushx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5499,7 +5499,7 @@ pub unsafe extern "C" fn zim_RedisCluster_rpushx(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lpushx(
+pub unsafe fn zim_RedisCluster_lpushx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5528,7 +5528,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lpushx(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_linsert(
+pub unsafe fn zim_RedisCluster_linsert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5554,7 +5554,7 @@ pub unsafe extern "C" fn zim_RedisCluster_linsert(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lindex(
+pub unsafe fn zim_RedisCluster_lindex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5583,7 +5583,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lindex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lrem(
+pub unsafe fn zim_RedisCluster_lrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5609,7 +5609,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lrem(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_rpoplpush(
+pub unsafe fn zim_RedisCluster_rpoplpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5638,7 +5638,7 @@ pub unsafe extern "C" fn zim_RedisCluster_rpoplpush(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_brpoplpush(
+pub unsafe fn zim_RedisCluster_brpoplpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5664,7 +5664,7 @@ pub unsafe extern "C" fn zim_RedisCluster_brpoplpush(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lmove(
+pub unsafe fn zim_RedisCluster_lmove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5693,7 +5693,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lmove(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lmovem(
+pub unsafe fn zim_RedisCluster_lmovem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5722,7 +5722,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lmovem(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_blmove(
+pub unsafe fn zim_RedisCluster_blmove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5751,7 +5751,7 @@ pub unsafe extern "C" fn zim_RedisCluster_blmove(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_blmovem(
+pub unsafe fn zim_RedisCluster_blmovem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5780,7 +5780,7 @@ pub unsafe extern "C" fn zim_RedisCluster_blmovem(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_llen(
+pub unsafe fn zim_RedisCluster_llen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5809,7 +5809,7 @@ pub unsafe extern "C" fn zim_RedisCluster_llen(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_scard(
+pub unsafe fn zim_RedisCluster_scard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5838,7 +5838,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scard(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_smembers(
+pub unsafe fn zim_RedisCluster_smembers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5867,7 +5867,7 @@ pub unsafe extern "C" fn zim_RedisCluster_smembers(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sismember(
+pub unsafe fn zim_RedisCluster_sismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5896,7 +5896,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sismember(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_smismember(
+pub unsafe fn zim_RedisCluster_smismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5925,7 +5925,7 @@ pub unsafe extern "C" fn zim_RedisCluster_smismember(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sadd(
+pub unsafe fn zim_RedisCluster_sadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5954,7 +5954,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sadd(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_saddarray(
+pub unsafe fn zim_RedisCluster_saddarray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5983,7 +5983,7 @@ pub unsafe extern "C" fn zim_RedisCluster_saddarray(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_srem(
+pub unsafe fn zim_RedisCluster_srem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6012,7 +6012,7 @@ pub unsafe extern "C" fn zim_RedisCluster_srem(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sunion(
+pub unsafe fn zim_RedisCluster_sunion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6041,7 +6041,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sunion(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sunioncard(
+pub unsafe fn zim_RedisCluster_sunioncard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6067,7 +6067,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sunioncard(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sdiffcard(
+pub unsafe fn zim_RedisCluster_sdiffcard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6093,7 +6093,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sdiffcard(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sunionstore(
+pub unsafe fn zim_RedisCluster_sunionstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6122,7 +6122,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sunionstore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sinter(
+pub unsafe fn zim_RedisCluster_sinter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6151,7 +6151,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sinter(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sintercard(
+pub unsafe fn zim_RedisCluster_sintercard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6180,7 +6180,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sintercard(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sinterstore(
+pub unsafe fn zim_RedisCluster_sinterstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6209,7 +6209,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sinterstore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sdiff(
+pub unsafe fn zim_RedisCluster_sdiff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6238,7 +6238,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sdiff(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sdiffstore(
+pub unsafe fn zim_RedisCluster_sdiffstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6267,7 +6267,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sdiffstore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_smove(
+pub unsafe fn zim_RedisCluster_smove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6293,7 +6293,7 @@ pub unsafe extern "C" fn zim_RedisCluster_smove(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_persist(
+pub unsafe fn zim_RedisCluster_persist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6322,7 +6322,7 @@ pub unsafe extern "C" fn zim_RedisCluster_persist(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_ttl(
+pub unsafe fn zim_RedisCluster_ttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6351,7 +6351,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ttl(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_pttl(
+pub unsafe fn zim_RedisCluster_pttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6380,7 +6380,7 @@ pub unsafe extern "C" fn zim_RedisCluster_pttl(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zcard(
+pub unsafe fn zim_RedisCluster_zcard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6409,7 +6409,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zcard(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zscore(
+pub unsafe fn zim_RedisCluster_zscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6438,7 +6438,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zscore(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zmscore(
+pub unsafe fn zim_RedisCluster_zmscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6467,7 +6467,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zmscore(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zadd(
+pub unsafe fn zim_RedisCluster_zadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6493,7 +6493,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zadd(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zincrby(
+pub unsafe fn zim_RedisCluster_zincrby(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6519,7 +6519,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zincrby(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zremrangebyscore(
+pub unsafe fn zim_RedisCluster_zremrangebyscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6548,7 +6548,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zremrangebyscore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zcount(
+pub unsafe fn zim_RedisCluster_zcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6577,7 +6577,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zcount(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrank(
+pub unsafe fn zim_RedisCluster_zrank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6606,7 +6606,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrank(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrevrank(
+pub unsafe fn zim_RedisCluster_zrevrank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6635,7 +6635,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrevrank(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hlen(
+pub unsafe fn zim_RedisCluster_hlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6664,7 +6664,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hlen(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hkeys(
+pub unsafe fn zim_RedisCluster_hkeys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6693,7 +6693,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hkeys(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hvals(
+pub unsafe fn zim_RedisCluster_hvals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6722,7 +6722,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hvals(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hget(
+pub unsafe fn zim_RedisCluster_hget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6751,7 +6751,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hget(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hgetWithMeta(
+pub unsafe fn zim_RedisCluster_hgetWithMeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6780,7 +6780,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hgetWithMeta(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hset(
+pub unsafe fn zim_RedisCluster_hset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6806,7 +6806,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hset(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hsetnx(
+pub unsafe fn zim_RedisCluster_hsetnx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6832,7 +6832,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hsetnx(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hgetall(
+pub unsafe fn zim_RedisCluster_hgetall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6861,7 +6861,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hgetall(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hexists(
+pub unsafe fn zim_RedisCluster_hexists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6890,7 +6890,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hexists(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hincrby(
+pub unsafe fn zim_RedisCluster_hincrby(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6916,7 +6916,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hincrby(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hincrbyfloat(
+pub unsafe fn zim_RedisCluster_hincrbyfloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6942,7 +6942,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hincrbyfloat(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hmset(
+pub unsafe fn zim_RedisCluster_hmset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6968,7 +6968,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hmset(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hexpire(
+pub unsafe fn zim_RedisCluster_hexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6997,7 +6997,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hexpire(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hpexpire(
+pub unsafe fn zim_RedisCluster_hpexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7026,7 +7026,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hpexpire(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hexpireat(
+pub unsafe fn zim_RedisCluster_hexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7055,7 +7055,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hexpireat(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hpexpireat(
+pub unsafe fn zim_RedisCluster_hpexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7084,7 +7084,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hpexpireat(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_httl(
+pub unsafe fn zim_RedisCluster_httl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7113,7 +7113,7 @@ pub unsafe extern "C" fn zim_RedisCluster_httl(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hpttl(
+pub unsafe fn zim_RedisCluster_hpttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7142,7 +7142,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hpttl(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hexpiretime(
+pub unsafe fn zim_RedisCluster_hexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7171,7 +7171,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hexpiretime(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hpexpiretime(
+pub unsafe fn zim_RedisCluster_hpexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7200,7 +7200,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hpexpiretime(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hpersist(
+pub unsafe fn zim_RedisCluster_hpersist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7229,7 +7229,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hpersist(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hrandfield(
+pub unsafe fn zim_RedisCluster_hrandfield(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7255,7 +7255,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hrandfield(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hdel(
+pub unsafe fn zim_RedisCluster_hdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7281,7 +7281,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hdel(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hmget(
+pub unsafe fn zim_RedisCluster_hmget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7307,7 +7307,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hmget(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hgetex(
+pub unsafe fn zim_RedisCluster_hgetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7333,7 +7333,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hgetex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hsetex(
+pub unsafe fn zim_RedisCluster_hsetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7359,7 +7359,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hsetex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_himport(
+pub unsafe fn zim_RedisCluster_himport(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7385,7 +7385,7 @@ pub unsafe extern "C" fn zim_RedisCluster_himport(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hgetdel(
+pub unsafe fn zim_RedisCluster_hgetdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7411,7 +7411,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hgetdel(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_hstrlen(
+pub unsafe fn zim_RedisCluster_hstrlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7437,7 +7437,7 @@ pub unsafe extern "C" fn zim_RedisCluster_hstrlen(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_dump(
+pub unsafe fn zim_RedisCluster_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7466,7 +7466,7 @@ pub unsafe extern "C" fn zim_RedisCluster_dump(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_incr(
+pub unsafe fn zim_RedisCluster_incr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7492,7 +7492,7 @@ pub unsafe extern "C" fn zim_RedisCluster_incr(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_incrby(
+pub unsafe fn zim_RedisCluster_incrby(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7521,7 +7521,7 @@ pub unsafe extern "C" fn zim_RedisCluster_incrby(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_increx(
+pub unsafe fn zim_RedisCluster_increx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7547,7 +7547,7 @@ pub unsafe extern "C" fn zim_RedisCluster_increx(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_decr(
+pub unsafe fn zim_RedisCluster_decr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7573,7 +7573,7 @@ pub unsafe extern "C" fn zim_RedisCluster_decr(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_decrby(
+pub unsafe fn zim_RedisCluster_decrby(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7602,7 +7602,7 @@ pub unsafe extern "C" fn zim_RedisCluster_decrby(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_incrbyfloat(
+pub unsafe fn zim_RedisCluster_incrbyfloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7631,7 +7631,7 @@ pub unsafe extern "C" fn zim_RedisCluster_incrbyfloat(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_decrbyfloat(
+pub unsafe fn zim_RedisCluster_decrbyfloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7660,7 +7660,7 @@ pub unsafe extern "C" fn zim_RedisCluster_decrbyfloat(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_expire(
+pub unsafe fn zim_RedisCluster_expire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7689,7 +7689,7 @@ pub unsafe extern "C" fn zim_RedisCluster_expire(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_expireat(
+pub unsafe fn zim_RedisCluster_expireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7718,7 +7718,7 @@ pub unsafe extern "C" fn zim_RedisCluster_expireat(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_pexpire(
+pub unsafe fn zim_RedisCluster_pexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7747,7 +7747,7 @@ pub unsafe extern "C" fn zim_RedisCluster_pexpire(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_pexpireat(
+pub unsafe fn zim_RedisCluster_pexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7776,7 +7776,7 @@ pub unsafe extern "C" fn zim_RedisCluster_pexpireat(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_expiretime(
+pub unsafe fn zim_RedisCluster_expiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7805,7 +7805,7 @@ pub unsafe extern "C" fn zim_RedisCluster_expiretime(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_pexpiretime(
+pub unsafe fn zim_RedisCluster_pexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7834,7 +7834,7 @@ pub unsafe extern "C" fn zim_RedisCluster_pexpiretime(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_append(
+pub unsafe fn zim_RedisCluster_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7863,7 +7863,7 @@ pub unsafe extern "C" fn zim_RedisCluster_append(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_getbit(
+pub unsafe fn zim_RedisCluster_getbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7892,7 +7892,7 @@ pub unsafe extern "C" fn zim_RedisCluster_getbit(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_expiremember(
+pub unsafe fn zim_RedisCluster_expiremember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7918,7 +7918,7 @@ pub unsafe extern "C" fn zim_RedisCluster_expiremember(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_expirememberat(
+pub unsafe fn zim_RedisCluster_expirememberat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7944,7 +7944,7 @@ pub unsafe extern "C" fn zim_RedisCluster_expirememberat(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_setbit(
+pub unsafe fn zim_RedisCluster_setbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7970,7 +7970,7 @@ pub unsafe extern "C" fn zim_RedisCluster_setbit(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_bitop(
+pub unsafe fn zim_RedisCluster_bitop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7996,7 +7996,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bitop(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_bitcount(
+pub unsafe fn zim_RedisCluster_bitcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8022,7 +8022,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bitcount(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_bitpos(
+pub unsafe fn zim_RedisCluster_bitpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8048,7 +8048,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bitpos(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_bitrangeintarray(
+pub unsafe fn zim_RedisCluster_bitrangeintarray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8074,7 +8074,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bitrangeintarray(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lget(
+pub unsafe fn zim_RedisCluster_lget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8103,7 +8103,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lget(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_getrange(
+pub unsafe fn zim_RedisCluster_getrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8132,7 +8132,7 @@ pub unsafe extern "C" fn zim_RedisCluster_getrange(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lcs(
+pub unsafe fn zim_RedisCluster_lcs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8158,7 +8158,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lcs(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lmpop(
+pub unsafe fn zim_RedisCluster_lmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8187,7 +8187,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lmpop(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_blmpop(
+pub unsafe fn zim_RedisCluster_blmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8216,7 +8216,7 @@ pub unsafe extern "C" fn zim_RedisCluster_blmpop(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zmpop(
+pub unsafe fn zim_RedisCluster_zmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8245,7 +8245,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zmpop(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_bzmpop(
+pub unsafe fn zim_RedisCluster_bzmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8274,7 +8274,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bzmpop(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_ltrim(
+pub unsafe fn zim_RedisCluster_ltrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8303,7 +8303,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ltrim(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lrange(
+pub unsafe fn zim_RedisCluster_lrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8332,7 +8332,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lrange(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zremrangebyrank(
+pub unsafe fn zim_RedisCluster_zremrangebyrank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8361,7 +8361,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zremrangebyrank(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_publish(
+pub unsafe fn zim_RedisCluster_publish(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8390,7 +8390,7 @@ pub unsafe extern "C" fn zim_RedisCluster_publish(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_rename(
+pub unsafe fn zim_RedisCluster_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8419,7 +8419,7 @@ pub unsafe extern "C" fn zim_RedisCluster_rename(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_renamenx(
+pub unsafe fn zim_RedisCluster_renamenx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8448,7 +8448,7 @@ pub unsafe extern "C" fn zim_RedisCluster_renamenx(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_pfcount(
+pub unsafe fn zim_RedisCluster_pfcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8474,7 +8474,7 @@ pub unsafe extern "C" fn zim_RedisCluster_pfcount(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_pfadd(
+pub unsafe fn zim_RedisCluster_pfadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8500,7 +8500,7 @@ pub unsafe extern "C" fn zim_RedisCluster_pfadd(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_pfmerge(
+pub unsafe fn zim_RedisCluster_pfmerge(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8526,7 +8526,7 @@ pub unsafe extern "C" fn zim_RedisCluster_pfmerge(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_restore(
+pub unsafe fn zim_RedisCluster_restore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8552,7 +8552,7 @@ pub unsafe extern "C" fn zim_RedisCluster_restore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_setrange(
+pub unsafe fn zim_RedisCluster_setrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8581,7 +8581,7 @@ pub unsafe extern "C" fn zim_RedisCluster_setrange(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrange(
+pub unsafe fn zim_RedisCluster_zrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8610,7 +8610,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrange(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrangestore(
+pub unsafe fn zim_RedisCluster_zrangestore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8639,7 +8639,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrangestore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrevrange(
+pub unsafe fn zim_RedisCluster_zrevrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8668,7 +8668,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrevrange(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrangebyscore(
+pub unsafe fn zim_RedisCluster_zrangebyscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8697,7 +8697,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrangebyscore(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zunionstore(
+pub unsafe fn zim_RedisCluster_zunionstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8726,7 +8726,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zunionstore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zdiff(
+pub unsafe fn zim_RedisCluster_zdiff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8752,7 +8752,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zdiff(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zdiffstore(
+pub unsafe fn zim_RedisCluster_zdiffstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8778,7 +8778,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zdiffstore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zinter(
+pub unsafe fn zim_RedisCluster_zinter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8807,7 +8807,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zinter(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zunion(
+pub unsafe fn zim_RedisCluster_zunion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8836,7 +8836,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zunion(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrandmember(
+pub unsafe fn zim_RedisCluster_zrandmember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8862,7 +8862,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrandmember(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zinterstore(
+pub unsafe fn zim_RedisCluster_zinterstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8891,7 +8891,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zinterstore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zintercard(
+pub unsafe fn zim_RedisCluster_zintercard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8920,7 +8920,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zintercard(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrem(
+pub unsafe fn zim_RedisCluster_zrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8949,7 +8949,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrem(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrevrangebyscore(
+pub unsafe fn zim_RedisCluster_zrevrangebyscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8978,7 +8978,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrevrangebyscore(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrangebylex(
+pub unsafe fn zim_RedisCluster_zrangebylex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9007,7 +9007,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrangebylex(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zrevrangebylex(
+pub unsafe fn zim_RedisCluster_zrevrangebylex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9036,7 +9036,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zrevrangebylex(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zlexcount(
+pub unsafe fn zim_RedisCluster_zlexcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9065,7 +9065,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zlexcount(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zremrangebylex(
+pub unsafe fn zim_RedisCluster_zremrangebylex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9094,7 +9094,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zremrangebylex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_zpopmax(
+pub unsafe fn zim_RedisCluster_zpopmax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9152,7 +9152,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zpopmax(
         zend_wrong_param_count();
     };
 }
-pub unsafe extern "C" fn zim_RedisCluster_zpopmin(
+pub unsafe fn zim_RedisCluster_zpopmin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9210,7 +9210,7 @@ pub unsafe extern "C" fn zim_RedisCluster_zpopmin(
         zend_wrong_param_count();
     };
 }
-pub unsafe extern "C" fn zim_RedisCluster_bzpopmax(
+pub unsafe fn zim_RedisCluster_bzpopmax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9239,7 +9239,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bzpopmax(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_bzpopmin(
+pub unsafe fn zim_RedisCluster_bzpopmin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9268,7 +9268,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bzpopmin(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sort(
+pub unsafe fn zim_RedisCluster_sort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9297,7 +9297,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sort(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_sort_ro(
+pub unsafe fn zim_RedisCluster_sort_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9326,7 +9326,7 @@ pub unsafe extern "C" fn zim_RedisCluster_sort_ro(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_object(
+pub unsafe fn zim_RedisCluster_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9352,7 +9352,7 @@ pub unsafe extern "C" fn zim_RedisCluster_object(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_subscribe(
+pub unsafe fn zim_RedisCluster_subscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9381,7 +9381,7 @@ pub unsafe extern "C" fn zim_RedisCluster_subscribe(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_psubscribe(
+pub unsafe fn zim_RedisCluster_psubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9452,7 +9452,7 @@ unsafe fn generic_unsub_cmd(
     redis_cmd_ctx_free(ctx);
     redis_cmd_free(cmd);
 }
-pub unsafe extern "C" fn zim_RedisCluster_unsubscribe(
+pub unsafe fn zim_RedisCluster_unsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9472,7 +9472,7 @@ pub unsafe extern "C" fn zim_RedisCluster_unsubscribe(
             .wrapping_sub(1 as size_t),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_punsubscribe(
+pub unsafe fn zim_RedisCluster_punsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9492,7 +9492,7 @@ pub unsafe extern "C" fn zim_RedisCluster_punsubscribe(
             .wrapping_sub(1 as size_t),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_eval(
+pub unsafe fn zim_RedisCluster_eval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9521,7 +9521,7 @@ pub unsafe extern "C" fn zim_RedisCluster_eval(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_eval_ro(
+pub unsafe fn zim_RedisCluster_eval_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9550,7 +9550,7 @@ pub unsafe extern "C" fn zim_RedisCluster_eval_ro(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_evalsha(
+pub unsafe fn zim_RedisCluster_evalsha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9579,7 +9579,7 @@ pub unsafe extern "C" fn zim_RedisCluster_evalsha(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_evalsha_ro(
+pub unsafe fn zim_RedisCluster_evalsha_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9608,7 +9608,7 @@ pub unsafe extern "C" fn zim_RedisCluster_evalsha_ro(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_fcall(
+pub unsafe fn zim_RedisCluster_fcall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9637,7 +9637,7 @@ pub unsafe extern "C" fn zim_RedisCluster_fcall(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_fcall_ro(
+pub unsafe fn zim_RedisCluster_fcall_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9666,7 +9666,7 @@ pub unsafe extern "C" fn zim_RedisCluster_fcall_ro(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_getmode(
+pub unsafe fn zim_RedisCluster_getmode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9682,7 +9682,7 @@ pub unsafe extern "C" fn zim_RedisCluster_getmode(
     (*__z).value.lval = (*(*c).flags).mode as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_RedisCluster_getlasterror(
+pub unsafe fn zim_RedisCluster_getlasterror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9707,7 +9707,7 @@ pub unsafe extern "C" fn zim_RedisCluster_getlasterror(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-pub unsafe extern "C" fn zim_RedisCluster_clearlasterror(
+pub unsafe fn zim_RedisCluster_clearlasterror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9791,7 +9791,7 @@ unsafe fn redisClearNodeBytes(mut node: *mut redisClusterNode) {
         }
     }
 }
-pub unsafe extern "C" fn zim_RedisCluster_gettransferredbytes(
+pub unsafe fn zim_RedisCluster_gettransferredbytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9842,7 +9842,7 @@ pub unsafe extern "C" fn zim_RedisCluster_gettransferredbytes(
     add_next_index_long(return_value, tx);
     add_next_index_long(return_value, rx);
 }
-pub unsafe extern "C" fn zim_RedisCluster_cleartransferredbytes(
+pub unsafe fn zim_RedisCluster_cleartransferredbytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9877,7 +9877,7 @@ pub unsafe extern "C" fn zim_RedisCluster_cleartransferredbytes(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn zim_RedisCluster_getoption(
+pub unsafe fn zim_RedisCluster_getoption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9891,7 +9891,7 @@ pub unsafe extern "C" fn zim_RedisCluster_getoption(
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
     redis_getoption_handler(execute_data, return_value, (*c).flags, c);
 }
-pub unsafe extern "C" fn zim_RedisCluster_setoption(
+pub unsafe fn zim_RedisCluster_setoption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9905,7 +9905,7 @@ pub unsafe extern "C" fn zim_RedisCluster_setoption(
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
     redis_setoption_handler(execute_data, return_value, (*c).flags, c);
 }
-pub unsafe extern "C" fn zim_RedisCluster__prefix(
+pub unsafe fn zim_RedisCluster__prefix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9919,7 +9919,7 @@ pub unsafe extern "C" fn zim_RedisCluster__prefix(
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
     redis_prefix_handler(execute_data, return_value, (*c).flags);
 }
-pub unsafe extern "C" fn zim_RedisCluster__serialize(
+pub unsafe fn zim_RedisCluster__serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9933,7 +9933,7 @@ pub unsafe extern "C" fn zim_RedisCluster__serialize(
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
     redis_serialize_handler(execute_data, return_value, (*c).flags);
 }
-pub unsafe extern "C" fn zim_RedisCluster__unserialize(
+pub unsafe fn zim_RedisCluster__unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9952,7 +9952,7 @@ pub unsafe extern "C" fn zim_RedisCluster__unserialize(
         redis_cluster_exception_ce,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster__compress(
+pub unsafe fn zim_RedisCluster__compress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9966,7 +9966,7 @@ pub unsafe extern "C" fn zim_RedisCluster__compress(
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
     redis_compress_handler(execute_data, return_value, (*c).flags);
 }
-pub unsafe extern "C" fn zim_RedisCluster__uncompress(
+pub unsafe fn zim_RedisCluster__uncompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9985,7 +9985,7 @@ pub unsafe extern "C" fn zim_RedisCluster__uncompress(
         redis_cluster_exception_ce,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster__pack(
+pub unsafe fn zim_RedisCluster__pack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9999,7 +9999,7 @@ pub unsafe extern "C" fn zim_RedisCluster__pack(
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
     redis_pack_handler(execute_data, return_value, (*c).flags);
 }
-pub unsafe extern "C" fn zim_RedisCluster__digest(
+pub unsafe fn zim_RedisCluster__digest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10018,7 +10018,7 @@ pub unsafe extern "C" fn zim_RedisCluster__digest(
         redis_cluster_exception_ce,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster__unpack(
+pub unsafe fn zim_RedisCluster__unpack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10032,7 +10032,7 @@ pub unsafe extern "C" fn zim_RedisCluster__unpack(
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
     redis_unpack_handler(execute_data, return_value, (*c).flags);
 }
-pub unsafe extern "C" fn zim_RedisCluster__masters(
+pub unsafe fn zim_RedisCluster__masters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10107,7 +10107,7 @@ pub unsafe extern "C" fn zim_RedisCluster__masters(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn zim_RedisCluster__redir(
+pub unsafe fn zim_RedisCluster__redir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10148,7 +10148,7 @@ pub unsafe extern "C" fn zim_RedisCluster__redir(
         return;
     };
 }
-pub unsafe extern "C" fn zim_RedisCluster_multi(
+pub unsafe fn zim_RedisCluster_multi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10295,7 +10295,7 @@ pub unsafe extern "C" fn zim_RedisCluster_multi(
         }
     };
 }
-pub unsafe extern "C" fn zim_RedisCluster_watch(
+pub unsafe fn zim_RedisCluster_watch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10493,7 +10493,7 @@ pub unsafe extern "C" fn zim_RedisCluster_watch(
     redis_cmd_free(cmd);
     cluster_dist_free(ht_dist);
 }
-pub unsafe extern "C" fn zim_RedisCluster_unwatch(
+pub unsafe fn zim_RedisCluster_unwatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10561,7 +10561,7 @@ pub unsafe extern "C" fn zim_RedisCluster_unwatch(
         add_next_index_bool(&raw mut (*c).multi_resp, true);
     };
 }
-pub unsafe extern "C" fn zim_RedisCluster_exec(
+pub unsafe fn zim_RedisCluster_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10614,7 +10614,7 @@ pub unsafe extern "C" fn zim_RedisCluster_exec(
     cluster_free_queue(c);
     cluster_reset_multi(c);
 }
-pub unsafe extern "C" fn zim_RedisCluster_discard(
+pub unsafe fn zim_RedisCluster_discard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11524,7 +11524,7 @@ unsafe fn redis_acl_op_readonly(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zim_RedisCluster_acl(
+pub unsafe fn zim_RedisCluster_acl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11734,7 +11734,7 @@ pub unsafe extern "C" fn zim_RedisCluster_acl(
     }
     redis_cmd_free(cmd);
 }
-pub unsafe extern "C" fn zim_RedisCluster_scan(
+pub unsafe fn zim_RedisCluster_scan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12014,25 +12014,25 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
     }
     redisSetScanCursor(zcursor, cursor);
 }
-pub unsafe extern "C" fn zim_RedisCluster_sscan(
+pub unsafe fn zim_RedisCluster_sscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     cluster_kscan_cmd(execute_data, return_value, TYPE_SSCAN);
 }
-pub unsafe extern "C" fn zim_RedisCluster_zscan(
+pub unsafe fn zim_RedisCluster_zscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     cluster_kscan_cmd(execute_data, return_value, TYPE_ZSCAN);
 }
-pub unsafe extern "C" fn zim_RedisCluster_hscan(
+pub unsafe fn zim_RedisCluster_hscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     cluster_kscan_cmd(execute_data, return_value, TYPE_HSCAN);
 }
-pub unsafe extern "C" fn zim_RedisCluster_save(
+pub unsafe fn zim_RedisCluster_save(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12049,7 +12049,7 @@ pub unsafe extern "C" fn zim_RedisCluster_save(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_bgsave(
+pub unsafe fn zim_RedisCluster_bgsave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12066,7 +12066,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bgsave(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_flushdb(
+pub unsafe fn zim_RedisCluster_flushdb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12081,7 +12081,7 @@ pub unsafe extern "C" fn zim_RedisCluster_flushdb(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_flushall(
+pub unsafe fn zim_RedisCluster_flushall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12096,7 +12096,7 @@ pub unsafe extern "C" fn zim_RedisCluster_flushall(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_dbsize(
+pub unsafe fn zim_RedisCluster_dbsize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12113,7 +12113,7 @@ pub unsafe extern "C" fn zim_RedisCluster_dbsize(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_bgrewriteaof(
+pub unsafe fn zim_RedisCluster_bgrewriteaof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12130,7 +12130,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bgrewriteaof(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_lastsave(
+pub unsafe fn zim_RedisCluster_lastsave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12147,7 +12147,7 @@ pub unsafe extern "C" fn zim_RedisCluster_lastsave(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_info(
+pub unsafe fn zim_RedisCluster_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12293,7 +12293,7 @@ pub unsafe extern "C" fn zim_RedisCluster_info(
     }
     redis_cmd_free(cmd);
 }
-pub unsafe extern "C" fn zim_RedisCluster_client(
+pub unsafe fn zim_RedisCluster_client(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12552,7 +12552,7 @@ pub unsafe extern "C" fn zim_RedisCluster_client(
     }
     redis_cmd_free(cmd);
 }
-pub unsafe extern "C" fn zim_RedisCluster_cluster(
+pub unsafe fn zim_RedisCluster_cluster(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12564,7 +12564,7 @@ pub unsafe extern "C" fn zim_RedisCluster_cluster(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_config(
+pub unsafe fn zim_RedisCluster_config(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12576,7 +12576,7 @@ pub unsafe extern "C" fn zim_RedisCluster_config(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_pubsub(
+pub unsafe fn zim_RedisCluster_pubsub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12588,7 +12588,7 @@ pub unsafe extern "C" fn zim_RedisCluster_pubsub(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_script(
+pub unsafe fn zim_RedisCluster_script(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12665,7 +12665,7 @@ pub unsafe extern "C" fn zim_RedisCluster_script(
     redis_cmd_free(cmd);
     _efree(z_args as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_RedisCluster_slowlog(
+pub unsafe fn zim_RedisCluster_slowlog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12677,7 +12677,7 @@ pub unsafe extern "C" fn zim_RedisCluster_slowlog(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_geoadd(
+pub unsafe fn zim_RedisCluster_geoadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12703,7 +12703,7 @@ pub unsafe extern "C" fn zim_RedisCluster_geoadd(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_geohash(
+pub unsafe fn zim_RedisCluster_geohash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12732,7 +12732,7 @@ pub unsafe extern "C" fn zim_RedisCluster_geohash(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_geopos(
+pub unsafe fn zim_RedisCluster_geopos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12761,7 +12761,7 @@ pub unsafe extern "C" fn zim_RedisCluster_geopos(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_geodist(
+pub unsafe fn zim_RedisCluster_geodist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12787,7 +12787,7 @@ pub unsafe extern "C" fn zim_RedisCluster_geodist(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_georadius(
+pub unsafe fn zim_RedisCluster_georadius(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12816,7 +12816,7 @@ pub unsafe extern "C" fn zim_RedisCluster_georadius(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_georadius_ro(
+pub unsafe fn zim_RedisCluster_georadius_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12845,7 +12845,7 @@ pub unsafe extern "C" fn zim_RedisCluster_georadius_ro(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_georadiusbymember(
+pub unsafe fn zim_RedisCluster_georadiusbymember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12874,7 +12874,7 @@ pub unsafe extern "C" fn zim_RedisCluster_georadiusbymember(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_georadiusbymember_ro(
+pub unsafe fn zim_RedisCluster_georadiusbymember_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12903,7 +12903,7 @@ pub unsafe extern "C" fn zim_RedisCluster_georadiusbymember_ro(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_geosearch(
+pub unsafe fn zim_RedisCluster_geosearch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12929,7 +12929,7 @@ pub unsafe extern "C" fn zim_RedisCluster_geosearch(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_geosearchstore(
+pub unsafe fn zim_RedisCluster_geosearchstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12955,7 +12955,7 @@ pub unsafe extern "C" fn zim_RedisCluster_geosearchstore(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_role(
+pub unsafe fn zim_RedisCluster_role(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12972,7 +12972,7 @@ pub unsafe extern "C" fn zim_RedisCluster_role(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_time(
+pub unsafe fn zim_RedisCluster_time(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12989,7 +12989,7 @@ pub unsafe extern "C" fn zim_RedisCluster_time(
         ),
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_randomkey(
+pub unsafe fn zim_RedisCluster_randomkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13259,7 +13259,7 @@ unsafe fn cluster_gen_wait_cmd(
     );
     redis_cmd_free(cmd);
 }
-pub unsafe extern "C" fn zim_RedisCluster_wait(
+pub unsafe fn zim_RedisCluster_wait(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13273,7 +13273,7 @@ pub unsafe extern "C" fn zim_RedisCluster_wait(
         TYPE_INT as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_waitaof(
+pub unsafe fn zim_RedisCluster_waitaof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13287,7 +13287,7 @@ pub unsafe extern "C" fn zim_RedisCluster_waitaof(
         TYPE_MULTIBULK as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_ping(
+pub unsafe fn zim_RedisCluster_ping(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13504,7 +13504,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
         return;
     };
 }
-pub unsafe extern "C" fn zim_RedisCluster_vadd(
+pub unsafe fn zim_RedisCluster_vadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13530,7 +13530,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vadd(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vsim(
+pub unsafe fn zim_RedisCluster_vsim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13556,7 +13556,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vsim(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vcard(
+pub unsafe fn zim_RedisCluster_vcard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13585,7 +13585,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vcard(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vdim(
+pub unsafe fn zim_RedisCluster_vdim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13614,7 +13614,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vdim(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vinfo(
+pub unsafe fn zim_RedisCluster_vinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13643,7 +13643,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vinfo(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vismember(
+pub unsafe fn zim_RedisCluster_vismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13672,7 +13672,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vismember(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vemb(
+pub unsafe fn zim_RedisCluster_vemb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13698,7 +13698,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vemb(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vrandmember(
+pub unsafe fn zim_RedisCluster_vrandmember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13727,7 +13727,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vrandmember(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vrange(
+pub unsafe fn zim_RedisCluster_vrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13756,7 +13756,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vrange(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vrem(
+pub unsafe fn zim_RedisCluster_vrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13785,7 +13785,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vrem(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vlinks(
+pub unsafe fn zim_RedisCluster_vlinks(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13811,7 +13811,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vlinks(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vgetattr(
+pub unsafe fn zim_RedisCluster_vgetattr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13837,7 +13837,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vgetattr(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_vsetattr(
+pub unsafe fn zim_RedisCluster_vsetattr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13863,7 +13863,7 @@ pub unsafe extern "C" fn zim_RedisCluster_vsetattr(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_gcra(
+pub unsafe fn zim_RedisCluster_gcra(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13889,7 +13889,7 @@ pub unsafe extern "C" fn zim_RedisCluster_gcra(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xack(
+pub unsafe fn zim_RedisCluster_xack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13915,7 +13915,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xack(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xackdel(
+pub unsafe fn zim_RedisCluster_xackdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13941,7 +13941,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xackdel(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xadd(
+pub unsafe fn zim_RedisCluster_xadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13967,7 +13967,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xadd(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xclaim(
+pub unsafe fn zim_RedisCluster_xclaim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13993,7 +13993,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xclaim(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xautoclaim(
+pub unsafe fn zim_RedisCluster_xautoclaim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14019,7 +14019,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xautoclaim(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xdel(
+pub unsafe fn zim_RedisCluster_xdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14048,7 +14048,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xdel(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xdelex(
+pub unsafe fn zim_RedisCluster_xdelex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14074,7 +14074,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xdelex(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xgroup(
+pub unsafe fn zim_RedisCluster_xgroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14100,7 +14100,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xgroup(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xinfo(
+pub unsafe fn zim_RedisCluster_xinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14126,7 +14126,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xinfo(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xlen(
+pub unsafe fn zim_RedisCluster_xlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14155,7 +14155,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xlen(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xpending(
+pub unsafe fn zim_RedisCluster_xpending(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14181,7 +14181,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xpending(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xrange(
+pub unsafe fn zim_RedisCluster_xrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14210,7 +14210,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xrange(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xrevrange(
+pub unsafe fn zim_RedisCluster_xrevrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14239,7 +14239,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xrevrange(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xread(
+pub unsafe fn zim_RedisCluster_xread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14265,7 +14265,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xread(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xreadgroup(
+pub unsafe fn zim_RedisCluster_xreadgroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14291,7 +14291,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xreadgroup(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_xtrim(
+pub unsafe fn zim_RedisCluster_xtrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14317,7 +14317,7 @@ pub unsafe extern "C" fn zim_RedisCluster_xtrim(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_echo(
+pub unsafe fn zim_RedisCluster_echo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14469,7 +14469,7 @@ pub unsafe extern "C" fn zim_RedisCluster_echo(
     }
     redis_cmd_free(cmd);
 }
-pub unsafe extern "C" fn zim_RedisCluster_rawcommand(
+pub unsafe fn zim_RedisCluster_rawcommand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14703,7 +14703,7 @@ pub unsafe extern "C" fn zim_RedisCluster_rawcommand(
     }
     redis_cmd_free(cmd);
 }
-pub unsafe extern "C" fn zim_RedisCluster_bless(
+pub unsafe fn zim_RedisCluster_bless(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14841,7 +14841,7 @@ pub unsafe extern "C" fn zim_RedisCluster_bless(
         &raw mut node,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_command(
+pub unsafe fn zim_RedisCluster_command(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14867,7 +14867,7 @@ pub unsafe extern "C" fn zim_RedisCluster_command(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_copy(
+pub unsafe fn zim_RedisCluster_copy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14893,7 +14893,7 @@ pub unsafe extern "C" fn zim_RedisCluster_copy(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_RedisCluster_digest(
+pub unsafe fn zim_RedisCluster_digest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

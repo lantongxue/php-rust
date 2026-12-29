@@ -501,7 +501,7 @@ pub unsafe extern "C" fn zm_deactivate_readline(
 pub unsafe extern "C" fn zm_info_readline(mut zend_module: *mut zend_module_entry) {
     zm_info_cli_readline(zend_module);
 }
-pub unsafe extern "C" fn zif_readline(
+pub unsafe fn zif_readline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -539,7 +539,7 @@ pub unsafe extern "C" fn zif_readline(
         free(result as *mut ::core::ffi::c_void);
     };
 }
-pub unsafe extern "C" fn zif_readline_info(
+pub unsafe fn zif_readline_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -985,7 +985,7 @@ pub unsafe extern "C" fn zif_readline_info(
         (*__z_12).u1.type_info = IS_LONG as uint32_t;
     }
 }
-pub unsafe extern "C" fn zif_readline_add_history(
+pub unsafe fn zif_readline_add_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1005,7 +1005,7 @@ pub unsafe extern "C" fn zif_readline_add_history(
     add_history(arg);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_readline_clear_history(
+pub unsafe fn zif_readline_clear_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1023,7 +1023,7 @@ pub unsafe extern "C" fn zif_readline_clear_history(
     clear_history();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_readline_list_history(
+pub unsafe fn zif_readline_list_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1061,7 +1061,7 @@ pub unsafe extern "C" fn zif_readline_list_history(
         }
     }
 }
-pub unsafe extern "C" fn zif_readline_read_history(
+pub unsafe fn zif_readline_read_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1090,7 +1090,7 @@ pub unsafe extern "C" fn zif_readline_read_history(
         return;
     };
 }
-pub unsafe extern "C" fn zif_readline_write_history(
+pub unsafe fn zif_readline_write_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1242,7 +1242,7 @@ pub unsafe extern "C" fn php_readline_completion_cb(
     zval_ptr_dtor(&raw mut _readline_array);
     return matches;
 }
-pub unsafe extern "C" fn zif_readline_completion_function(
+pub unsafe fn zif_readline_completion_function(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1327,7 +1327,7 @@ unsafe extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_c
     );
     zval_ptr_dtor(&raw mut dummy);
 }
-pub unsafe extern "C" fn zif_readline_callback_handler_install(
+pub unsafe fn zif_readline_callback_handler_install(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1389,7 +1389,7 @@ pub unsafe extern "C" fn zif_readline_callback_handler_install(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_readline_callback_read_char(
+pub unsafe fn zif_readline_callback_read_char(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1408,7 +1408,7 @@ pub unsafe extern "C" fn zif_readline_callback_read_char(
         rl_callback_read_char();
     }
 }
-pub unsafe extern "C" fn zif_readline_callback_handler_remove(
+pub unsafe fn zif_readline_callback_handler_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1432,7 +1432,7 @@ pub unsafe extern "C" fn zif_readline_callback_handler_remove(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_readline_redisplay(
+pub unsafe fn zif_readline_redisplay(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1449,7 +1449,7 @@ pub unsafe extern "C" fn zif_readline_redisplay(
     }
     rl_redisplay();
 }
-pub unsafe extern "C" fn zif_readline_on_new_line(
+pub unsafe fn zif_readline_on_new_line(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
