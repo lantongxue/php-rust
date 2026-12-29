@@ -5329,3 +5329,35 @@ standard offset 2880。php-test
   no_mangle 8,099，lexbor/redis 分片）、W2 redis handler
   样板、opcache 签名擦除 119、sys 按库隔离；standard
   offset 1400。php-test 不刷新。
+
+- 第 149 轮（2026-12-29，128 计划 W1：extern 声明改 Rust
+  use 接口后剥 no_mangle，同 crate 内引用 6,159 个为大头）：
+  主线仍 R630 `dd6139db` 无新合并。转换器删 extern 块声明、
+  加 `use crate::<mod>::<name>`、剥 #[no_mangle]，编译器引导
+  恢复 per-TU 锚点型不匹配者（首验失败如实保留）。b1 imagick
+  候选 591 保留 585（恢复 6，`358cf19d` offset1440 34/6）；
+  b2 standard+lexbor 候选 1,065 保留 629（多行内属性插入点
+  修正 33 文件，lexbor 锚点恢复多，`7f4c4fc2` offset1480
+  29/11）；b3 dom+redis 候选 883 保留 487（`97698a88`
+  offset1520 25/15）；b4 xdebug+lexbor-html+intl 候选 868
+  保留 345（fn 内 extern 块恢复插入错位手修 1 文件，
+  `eb15ec21` offset1560 23/17）；b5 opcache+event+mbstring+
+  fpm 候选 707 保留 484（mbfl 表 SyncStatic 型整族恢复，
+  `b6c18a76` offset1600 34/6）；b6 dba/mysqli/phpdbg/
+  fileinfo/apcu/pdo 候选 642 保留 341（`e599b346`
+  offset1640 27/13）；b7 其余小 crate 候选 986 保留 591
+  （workspace check 漏根包依赖 crate，改根包 check 波次，
+  `ada54fea` offset1680 23/17）。各批冒烟逐字节一致，
+  php -m 79 行差仅 oracle 缺 PECL，standard Rust 独有失败
+  各批 0。度量拆分：no_mangle 8,099→4,637（-3,462 剥属性，
+  不降 unsafe 本身不冒充），unsafe 27,385 持平，extern "C"
+  21,338→21,337，*mut 294,210→287,658、static mut
+  4,375→4,094（均为 extern 声明删除带走的签名文本），
+  transmute 1,166、export_name 83 持平，forbid 15+64、
+  crate 96。尚未真正纯 Rust。剩余 no_mangle 4,637 构成：
+  同 crate 已恢复锚点型约 2.7k（须先锚点型名义化）、跨 crate
+  引用 diff 1,031 + mixed 825（须跨 crate use 接口 + 依赖
+  方向核查）、src 同 crate 363。下一轮按 128 计划：跨 crate
+  use 转换（src/main/standard 优先）、W2 handler 样板、
+  opcache 签名擦除 119、sys 按库隔离；standard offset
+  1720。php-test 不刷新。
