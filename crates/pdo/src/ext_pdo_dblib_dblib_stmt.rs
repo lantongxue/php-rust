@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_pdo_dblib_pdo_dblib::pdo_dblib_err_dtor;
+use php_zend_helpers::sys::{strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 #[repr(C)]
@@ -16,7 +17,6 @@ extern "C" {
         sqlstate: *mut ::core::ffi::c_char,
         supp: *const ::core::ffi::c_char,
     );
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

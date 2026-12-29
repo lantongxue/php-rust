@@ -1,6 +1,5 @@
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
@@ -1004,6 +1003,7 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int =
     IS_ARRAY | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 use php_zend_helpers::zend_gc_set_refcount;
+use php_zend_helpers::sys::{strlen};
 
 use php_zend_helpers::add_next_index_zval;
 

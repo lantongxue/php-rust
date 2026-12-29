@@ -22,6 +22,7 @@
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use ::core::ffi::{c_char, c_int, c_void};
+use php_zend_helpers::sys::{close, free, malloc, read, strstr};
 
 // ---- ir_elf.h (ELF64) ----
 
@@ -600,12 +601,7 @@ extern "C" {
 }
 
 extern "C" {
-    fn malloc(size: usize) -> *mut c_void;
-    fn free(ptr: *mut c_void);
     fn open(path: *const c_char, flags: c_int, ...) -> c_int;
-    fn read(fd: c_int, buf: *mut c_void, count: usize) -> isize;
-    fn close(fd: c_int) -> c_int;
-    fn strstr(haystack: *const c_char, needle: *const c_char) -> *mut c_char;
     fn atoi(s: *const c_char) -> c_int;
     fn snprintf(s: *mut c_char, n: usize, format: *const c_char, ...) -> c_int;
     fn readlink(path: *const c_char, buf: *mut c_char, bufsiz: usize) -> isize;

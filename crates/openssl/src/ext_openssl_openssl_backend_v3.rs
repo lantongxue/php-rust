@@ -1,4 +1,5 @@
 use crate::ext_openssl_openssl::openssl_globals;
+use php_zend_helpers::sys::{free, memcpy, strlen};
 use crate::ext_openssl_openssl_backend_common::php_openssl_backend_init_common;
 use crate::ext_openssl_openssl_backend_common::php_openssl_pkey_derive;
 use crate::ext_openssl_openssl_backend_common::php_openssl_add_bn_to_array;
@@ -69,13 +70,6 @@ extern "C" {
         pkey: *mut EVP_PKEY,
         is_private: bool,
     );
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn add_next_index_str(arg: *mut zval, str: *mut zend_string) -> zend_result;
     fn zend_hash_str_find(
         ht: *const HashTable,

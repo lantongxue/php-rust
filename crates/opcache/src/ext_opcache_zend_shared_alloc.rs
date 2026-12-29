@@ -1,36 +1,12 @@
 use crate::ext_opcache_shared_alloc_mmap::zend_alloc_mmap_handlers;
+use php_zend_helpers::sys::{close, free, malloc, memcpy, memset, strcmp, strerror, strncmp, unlink};
 use crate::ext_opcache_shared_alloc_posix::zend_alloc_posix_handlers;
 use crate::ext_opcache_shared_alloc_shm::zend_alloc_shm_handlers;
 use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
 extern "C" {
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut accel_globals: zend_accel_globals;
-
-
-
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn mkstemp(__template: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn memfd_create(
         __name: *const ::core::ffi::c_char,
         __flags: ::core::ffi::c_uint,
@@ -41,8 +17,6 @@ extern "C" {
         __prot: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn unlink(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn snprintf(
         __s: *mut ::core::ffi::c_char,
         __maxlen: size_t,

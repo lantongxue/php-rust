@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
+use php_zend_helpers::sys::{strcasecmp, strcmp, strlen};
 use php_c2rust_standard::ext_standard_incomplete_class::php_store_class_name;
 use crate::ext_msgpack_msgpack::msgpack_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -8,15 +9,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_mangle_property_name(
         src1: *const ::core::ffi::c_char,

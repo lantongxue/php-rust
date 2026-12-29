@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
+use php_zend_helpers::sys::{getpid, memset, strchr, strerror, strlen, strncasecmp};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_find;
@@ -72,20 +73,6 @@ extern "C" {
         __exceptfds: *mut fd_set,
         __timeout: *mut timeval,
     ) -> ::core::ffi::c_int;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn strlcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
@@ -107,7 +94,6 @@ extern "C" {
     );
     fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
     fn zend_llist_clean(l: *mut zend_llist);
-    fn getpid() -> __pid_t;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,

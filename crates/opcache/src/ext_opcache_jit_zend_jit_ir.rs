@@ -71,6 +71,7 @@
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_nested_func_helper;
+use php_zend_helpers::sys::{abort, calloc, free, memcmp, memcpy, strcmp, strerror, strlen};
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_top_func_helper;
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_func_helper;
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_copy_extra_args_helper;
@@ -3245,9 +3246,7 @@ macro_rules! jit_deferred_abort {
     ($name:ident) => {
         #[no_mangle]
         pub unsafe extern "C" fn $name() {
-            extern "C" {
-                fn abort() -> !;
-            }
+            
             abort()
         }
     };
@@ -3258,16 +3257,14 @@ macro_rules! jit_deferred_abort {
 // ext_opcache_jit_zend_jit_helpers.rs, replacing
 // the jit_deferred_abort! stubs of these names;
 // only their addresses are taken here.
-extern "C" {
-}
+
 
 // Round 603: zend_jit_helpers.c remainder
 // (1645-3498) real bodies live in
 // ext_opcache_jit_zend_jit_helpers.rs,
 // replacing all remaining jit_deferred_abort!
 // stubs; only addresses taken here.
-extern "C" {
-}
+
 
 // vm_helpers bodies (round 601 module); builders
 // below only take their addresses as IR constants,
@@ -3312,9 +3309,7 @@ pub unsafe fn zend_string_release(s: *mut zend_string) {
         if *refcount == 0 {
             // pefree(s, persistent)
             if flags & (1 << 7) != 0 {
-                extern "C" {
-                    fn free(ptr: *mut c_void);
-                }
+                
                 free(s as *mut c_void);
             } else {
                 _efree(s as *mut c_void);
@@ -13156,8 +13151,7 @@ pub const CLOSURE_THIS_PTR_VALUE_PTR_OFFSET: usize = 312;
 pub const CLOSURE_THIS_PTR_TYPE_OFFSET: usize = 320;
 pub const CLOSURE_CALLED_SCOPE_OFFSET: usize = 328;
 
-extern "C" {
-}
+
 
 // zend_jit_helpers.c bodies land with the helpers
 // chunk; loud abort stubs until then (round-582
@@ -35604,10 +35598,6 @@ extern "C" {
     // on x86_64 SysV).
     fn smart_str_ferealloc(str_: *mut smart_str, len: usize, fallible: bool) -> bool;
     fn smart_str_frealloc(str_: *mut smart_str, len: usize, fallible: bool) -> bool;
-    fn calloc(nmemb: usize, size: usize) -> *mut c_void;
-    fn memcmp(s1: *const c_void, s2: *const c_void, n: usize) -> c_int;
-    fn memcpy(dest: *mut c_void, src: *const c_void, n: usize) -> *mut c_void;
-    fn strlen(s: *const c_char) -> usize;
 }
 
 // Pointer-table wrapper for the static const char *[]
@@ -36724,9 +36714,7 @@ pub unsafe fn zend_jit_record_dirty_func_info(
     let count = (*zend_jit_dirty_func_infos).count;
     // UNEXPECTED(count >= ZEND_JIT_TRACE_MAX_FUNCS)
     if count as usize >= ZEND_JIT_TRACE_MAX_FUNCS {
-        extern "C" {
-            fn abort() -> !;
-        }
+        
         abort()
     }
     (*zend_jit_dirty_func_infos).func_info[count as usize] = func_info;
@@ -58090,8 +58078,7 @@ pub struct zend_execute_data {
 // zend_jit_trace_execute real body: round 601
 // vm_helpers module (extern symbol; declared here
 // for the trace callers below).
-extern "C" {
-}
+
 
 // shm_protect/shm_unprotect: part A above.
 
@@ -59815,9 +59802,7 @@ pub const FUNC_ATTRIBUTES_OFFSET: usize = 48;
 pub static mut zend_jit_func_trace_counter_handler: zend_vm_opcode_handler_t = None;
 pub static mut zend_jit_loop_trace_counter_handler: zend_vm_opcode_handler_t = None;
 
-extern "C" {
-    fn free(ptr: *mut c_void);
-}
+
 
 // zend_jit_unprotect/protect: externs above (parts A/B);
 // bodies zend_jit.c chunk, zend_alloc_shim.rs no-op shims
@@ -67705,7 +67690,6 @@ extern "C" {
     ) -> zend_long;
     // libc (HAVE_MPROTECT branch).
     fn mprotect(addr: *mut c_void, len: usize, prot: c_int) -> c_int;
-    fn strerror(errnum: c_int) -> *mut c_char;
     fn __errno_location() -> *mut c_int;
     // zend_jit_vm_helpers.c bodies land with the
     // vm_helpers round; no definition or stub exists
@@ -68966,9 +68950,6 @@ extern "C" {
     // SAPI.h; sizeof(sapi_module_struct) == 288,
     // name@0 (probed), only name is read.
     static mut sapi_module: [u8; 288];
-    // zend_errors.h (variadic; definition in
-    // src/zend.rs).
-    fn strcmp(s1: *const c_char, s2: *const c_char) -> c_int;
     // errno (glibc TLS accessor).
     // zend_execute.h:503; user_opcode_handler_t
     // declared as *const c_void (only the NULL

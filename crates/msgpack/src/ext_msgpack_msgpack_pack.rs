@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
+use php_zend_helpers::sys::{free, memcpy, strcmp};
 use php_c2rust_standard::ext_standard_incomplete_class::php_lookup_class_name;
 use crate::ext_msgpack_msgpack::msgpack_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -7,16 +8,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_type_error(format: *const ::core::ffi::c_char, ...);
     fn zend_mangle_property_name(

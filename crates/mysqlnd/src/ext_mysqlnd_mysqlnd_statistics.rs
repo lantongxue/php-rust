@@ -1,8 +1,6 @@
 use ::core::arch::asm;
+use php_zend_helpers::sys::{free};
 extern "C" {
-
-
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn add_assoc_string_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,

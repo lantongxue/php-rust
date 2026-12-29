@@ -1,7 +1,4 @@
 extern "C" {
-
-
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,
@@ -190,6 +187,7 @@ pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V20<MYSQLND_STATS, M
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{strlen};
 
 pub const ZEND_HASH_APPLY_REMOVE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

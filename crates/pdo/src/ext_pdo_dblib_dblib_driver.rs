@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_pdo_dblib_pdo_dblib::dblib_globals;
+use php_zend_helpers::sys::{free, strcmp, strlen};
 use crate::ext_pdo_dblib_pdo_dblib::pdo_dblib_error_handler;
 use crate::ext_pdo_dblib_pdo_dblib::pdo_dblib_err_dtor;
 use crate::ext_pdo_pdo::php_pdo_parse_data_source;
@@ -33,12 +34,6 @@ extern "C" {
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static dblib_stmt_methods: pdo_stmt_methods;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

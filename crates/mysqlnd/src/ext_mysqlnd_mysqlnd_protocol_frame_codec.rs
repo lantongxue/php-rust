@@ -1,19 +1,10 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::sys::{memcpy};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 use crate::ext_mysqlnd_mysqlnd_read_buffer::mysqlnd_create_read_buffer;
 extern "C" {
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     static mut mysqlnd_globals: zend_mysqlnd_globals;
-
-
-
-
-
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
     fn compress(

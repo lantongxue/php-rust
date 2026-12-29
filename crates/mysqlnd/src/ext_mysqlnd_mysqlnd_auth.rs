@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
+use php_zend_helpers::sys::{free, malloc, memcpy, strlen};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 extern "C" {
     fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
@@ -6,19 +7,6 @@ extern "C" {
     fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
     fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;
-
-
-
-
-
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strlcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,

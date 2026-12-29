@@ -1,4 +1,5 @@
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::sys::{calloc, strlen, strncasecmp};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_statistics::_mysqlnd_get_client_stats;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
@@ -52,37 +53,6 @@ extern "C" {
     );
     fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
     static mut mysqli_globals: zend_mysqli_globals;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,

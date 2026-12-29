@@ -1,19 +1,9 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::sys::{free, memcpy};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_read_header_name;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_read_body_name;
 extern "C" {
     static mut mysqlnd_globals: zend_mysqlnd_globals;
-
-
-
-
-
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;

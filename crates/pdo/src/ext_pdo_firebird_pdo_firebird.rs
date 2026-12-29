@@ -14,12 +14,6 @@ extern "C" {
     static pdo_firebird_driver: pdo_driver_t;
     fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut pdo_dbh_ce: *mut zend_class_entry;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
@@ -591,6 +585,7 @@ pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::zval_gc_flags;
+use php_zend_helpers::sys::{memset, strlen};
 
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 6 as ::core::ffi::c_int;

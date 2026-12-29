@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::sys::{memset};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_rowp_read_binary_protocol;
@@ -22,16 +23,6 @@ extern "C" {
     static mut mysqlnd_globals: zend_mysqlnd_globals;
     fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool);
     fn mysqlnd_error_info_free_contents(info: *mut MYSQLND_ERROR_INFO);
-
-
-
-
-
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_index_add(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;

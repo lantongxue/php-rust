@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_ftp_fopen_wrapper::php_stream_ftp_wrapper;
+use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_standard::ext_standard_http_fopen_wrapper::php_stream_http_wrapper;
 use php_c2rust_standard::ext_standard_md5::make_digest_ex;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
@@ -171,18 +172,6 @@ extern "C" {
         bio: *mut BIO,
         extension: *mut PHP_OPENSSL_X509_EXTENSION,
     ) -> ::core::ffi::c_int;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
     fn zend_throw_error(

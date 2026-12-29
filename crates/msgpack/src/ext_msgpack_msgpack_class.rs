@@ -1,4 +1,5 @@
 use crate::ext_msgpack_msgpack::php_msgpack_serialize;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_msgpack_msgpack::php_msgpack_unserialize;
 use crate::ext_msgpack_msgpack::msgpack_globals;
 use crate::ext_msgpack_msgpack_convert::msgpack_convert_object;
@@ -27,17 +28,6 @@ use crate::ext_msgpack_msgpack_unpack::msgpack_unserialize_map_item;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn __assert_fail(
         __assertion: *const ::core::ffi::c_char,
         __file: *const ::core::ffi::c_char,

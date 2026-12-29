@@ -2,13 +2,13 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::main_php_odbc_utils::php_odbc_connstr_is_quoted;
+use php_zend_helpers::sys::{strlen};
 use crate::main_php_odbc_utils::php_odbc_connstr_should_quote;
 use crate::main_php_odbc_utils::php_odbc_connstr_estimate_quote_length;
 use crate::main_php_odbc_utils::php_odbc_connstr_quote;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(
         error_code: ::core::ffi::c_int,

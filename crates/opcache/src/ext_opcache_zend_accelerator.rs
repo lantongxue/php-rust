@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use php_zend_helpers::sys::{access, calloc, exit, free, getpid, memcmp, memcpy, memset, strcmp, strerror, strlen, strstr, usleep};
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_init;
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_shutdown;
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_activate;
@@ -62,47 +63,6 @@ extern "C" {
     ) -> *mut zend_persistent_script;
     fn zend_accel_shared_protect(protected: bool);
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-
-
-
-
-
-
-
-
-
-
-
-
-
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn exit(__status: ::core::ffi::c_int) -> !;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     static mut stdout: *mut FILE;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
@@ -250,11 +210,7 @@ extern "C" {
         element: *mut ::core::ffi::c_void,
         compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
-    fn access(__name: *const ::core::ffi::c_char, __type: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
-    fn usleep(__useconds: __useconds_t) -> ::core::ffi::c_int;
     fn getcwd(__buf: *mut ::core::ffi::c_char, __size: size_t) -> *mut ::core::ffi::c_char;
-    fn getpid() -> __pid_t;
     fn geteuid() -> __uid_t;
     fn setuid(__uid: __uid_t) -> ::core::ffi::c_int;
     fn setgid(__gid: __gid_t) -> ::core::ffi::c_int;

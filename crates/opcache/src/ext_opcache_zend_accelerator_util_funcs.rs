@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
+use php_zend_helpers::sys::{memset};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, _mm_add_epi32, _mm_cvtsi128_si32, _mm_loadu_si128, _mm_madd_epi16, _mm_sad_epu8,
@@ -13,11 +14,6 @@ pub use ::core::arch::x86_64::{
 pub type __m128i_u = __m128i;
 extern "C" {
     static mut accel_globals: zend_accel_globals;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,

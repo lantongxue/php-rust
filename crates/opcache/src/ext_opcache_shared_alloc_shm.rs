@@ -1,5 +1,5 @@
+use php_zend_helpers::sys::{calloc};
 extern "C" {
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn shmctl(
         __shmid: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

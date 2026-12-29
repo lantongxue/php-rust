@@ -145,6 +145,7 @@
 #![allow(non_camel_case_types, non_snake_case, dead_code, unused_assignments)]
 
 use crate::ext_opcache_jit_ir_dasm::dasm_put;
+use php_zend_helpers::sys::{exit};
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_snapshot_handler;
 use ::core::ffi::{c_char, c_int, c_void};
 
@@ -3282,7 +3283,6 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                     fmt: *const c_char,
                     ...
                 ) -> c_int;
-                fn exit(status: c_int) -> !;
                 static mut stderr: *mut c_void;
             }
             fprintf(

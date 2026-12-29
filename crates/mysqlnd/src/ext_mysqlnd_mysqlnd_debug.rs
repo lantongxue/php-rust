@@ -12,14 +12,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -68,7 +60,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn getpid() -> __pid_t;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,
@@ -389,6 +380,7 @@ pub type mysqlnd_debug_parser_state = ::core::ffi::c_uint;
 pub const PARSER_WAIT_VALUE: mysqlnd_debug_parser_state = 2;
 pub const PARSER_WAIT_MODIFIER: mysqlnd_debug_parser_state = 0;
 use php_zend_helpers::atoi;
+use php_zend_helpers::sys::{calloc, free, getpid, memcpy, strlen};
 
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;

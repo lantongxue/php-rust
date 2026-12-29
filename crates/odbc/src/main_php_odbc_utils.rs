@@ -1,9 +1,9 @@
+use php_zend_helpers::sys::{strlen};
 extern "C" {
     fn strpbrk(
         __s: *const ::core::ffi::c_char,
         __accept: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
 }
 pub type size_t = usize;
 pub unsafe fn php_odbc_connstr_is_quoted(

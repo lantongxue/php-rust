@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_ticks::php_add_tick_function;
+use php_zend_helpers::sys::{close, getpid, memcpy, memset, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -18,18 +19,6 @@ extern "C" {
         func: Option<Sigfunc>,
         restart: ::core::ffi::c_int,
     ) -> Option<Sigfunc>;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
@@ -125,7 +114,6 @@ extern "C" {
     fn _emalloc_224() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn alarm(__seconds: ::core::ffi::c_uint) -> ::core::ffi::c_uint;
     fn execve(
         __path: *const ::core::ffi::c_char,
@@ -137,7 +125,6 @@ extern "C" {
         __argv: *const *mut ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
     fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
-    fn getpid() -> __pid_t;
     fn fork() -> __pid_t;
     fn syscall(__sysno: ::core::ffi::c_long, ...) -> ::core::ffi::c_long;
     fn _zend_hash_init(

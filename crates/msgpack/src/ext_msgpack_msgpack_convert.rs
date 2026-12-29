@@ -1,12 +1,8 @@
 use crate::ext_msgpack_msgpack::msgpack_globals;
+use php_zend_helpers::sys::{memset};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_std_write_property(
         object: *mut zend_object,
         member: *mut zend_string,

@@ -1,4 +1,5 @@
 use php_c2rust_session::ext_session_session::php_add_session_var;
+use php_zend_helpers::sys::{memcpy};
 use php_c2rust_session::ext_session_session::php_set_session_var;
 use php_c2rust_session::ext_session_session::php_session_register_serializer;
 use crate::ext_msgpack_msgpack_class::msgpack_init_class;
@@ -32,11 +33,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
     static mut ps_globals: zend_ps_globals;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn __assert_fail(
         __assertion: *const ::core::ffi::c_char,
         __file: *const ::core::ffi::c_char,

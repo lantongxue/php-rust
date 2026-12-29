@@ -1,15 +1,8 @@
 use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
+use php_zend_helpers::sys::{memset};
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc;
 extern "C" {
     static mut accel_globals: zend_accel_globals;
-
-
-
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

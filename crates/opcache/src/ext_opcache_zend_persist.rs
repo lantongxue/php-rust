@@ -1,4 +1,5 @@
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_unprotect;
+use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_protect;
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use crate::ext_opcache_zend_accelerator::file_cache_only;
@@ -17,16 +18,6 @@ pub use ::core::arch::x86_64::{__m128i, _mm_cmpeq_epi8, _mm_setzero_si128, _mm_s
 pub type __m128i_u = __m128i;
 extern "C" {
     static mut accel_globals: zend_accel_globals;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_extend(last: size_t);

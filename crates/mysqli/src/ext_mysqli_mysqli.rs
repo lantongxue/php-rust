@@ -1,4 +1,5 @@
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
+use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_reverse_api::mysqlnd_reverse_api_register_api;
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
@@ -125,43 +126,6 @@ extern "C" {
         close_type: ::core::ffi::c_int,
         resource_status: ::core::ffi::c_int,
     );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_get_property_info(
         ce: *const zend_class_entry,

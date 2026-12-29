@@ -1,4 +1,5 @@
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use php_zend_helpers::sys::{strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_debug::mysqlnd_debug;
 use crate::ext_mysqli_mysqli::mysqli_link_class_entry;
@@ -19,7 +20,6 @@ extern "C" {
     fn php_clear_stmt_bind(stmt: *mut MY_STMT);
     fn php_clear_mysql(_: *mut MY_MYSQL);
     static mut mysqli_globals: zend_mysqli_globals;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,

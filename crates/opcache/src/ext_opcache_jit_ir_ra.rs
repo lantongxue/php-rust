@@ -35,12 +35,12 @@
 #![allow(non_camel_case_types, dead_code, unused_assignments)]
 
 use ::core::ffi::{c_char, c_int, c_void};
+use php_zend_helpers::sys::{exit};
 
 use crate::ext_opcache_jit_ir::*;
 
 extern "C" {
     fn fprintf(stream: *mut c_void, format: *const c_char, ...) -> c_int;
-    fn exit(status: c_int) -> !;
     fn qsort(
         base: *mut c_void,
         nmemb: usize,

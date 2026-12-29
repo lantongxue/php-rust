@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_md5::make_digest_ex;
+use php_zend_helpers::sys::{getenv, memchr, memcmp, memcpy, memset, strcmp, strlen};
 use crate::ext_openssl_openssl::php_openssl_is_certificate_ce;
 use crate::ext_openssl_openssl::php_openssl_is_pkey_ce;
 use crate::ext_openssl_openssl::php_openssl_errors_set_mark;
@@ -88,32 +89,6 @@ extern "C" {
     fn php_openssl_store_errors();
     fn php_openssl_pem_read_bio_x509_info(in_0: *mut BIO) -> *mut stack_st_X509_INFO;
     fn php_openssl_nconf_new() -> *mut CONF;
-    fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strlcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
