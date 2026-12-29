@@ -1,7 +1,5 @@
-extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-}
+use php_zend_helpers::sys::{free, malloc};
+
 pub type size_t = usize;
 pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
 pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;

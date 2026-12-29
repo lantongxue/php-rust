@@ -7,6 +7,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::test::zend_test_globals;
+use php_zend_helpers::sys::{memset, strlen};
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -14,12 +15,6 @@ pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_throw_error(

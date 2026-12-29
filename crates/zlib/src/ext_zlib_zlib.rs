@@ -1,5 +1,6 @@
 // The format strings below need a static, NUL-terminated status message.
 use php_c2rust_standard::ext_standard_file::zif_fclose;
+use php_zend_helpers::sys::{free, memcpy, memmove, memset, strlen, strstr};
 use php_c2rust_standard::ext_standard_file::zif_feof;
 use php_c2rust_standard::ext_standard_file::zif_fgets;
 use php_c2rust_standard::ext_standard_file::zif_fgetc;
@@ -54,27 +55,6 @@ extern "C" {
         maxlen: size_t,
         returned_len: *mut size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
     fn zend_throw_error(

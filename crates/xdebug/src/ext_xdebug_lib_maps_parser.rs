@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use php_zend_helpers::sys::{free, memset, strchr, strcmp, strdup, strlen, strncmp, strrchr};
 use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
 use crate::ext_xdebug_lib_maps_private::xdebug_path_mapping_dtor;
 use crate::ext_xdebug_lib_str::xdebug_str_add;
@@ -66,31 +67,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_long;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
 }
 pub type size_t = usize;
 pub type __off_t = ::core::ffi::c_long;

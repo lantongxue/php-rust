@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use php_zend_helpers::sys::{free, malloc};
 use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
 use crate::ext_xdebug_lib_arg::xdebug_join;
 use crate::ext_xdebug_lib_arg::xdebug_explode;
@@ -22,8 +23,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     static mut xdebug_globals: zend_xdebug_globals;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

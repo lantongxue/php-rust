@@ -7,6 +7,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_var::php_var_export_ex;
+use php_zend_helpers::sys::{free, malloc, strchr};
 use php_c2rust_main::main_printf::php_printf;
 use crate::test::zend_test_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -15,12 +16,6 @@ pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_get_opcode_name(opcode: uint8_t) -> *const ::core::ffi::c_char;

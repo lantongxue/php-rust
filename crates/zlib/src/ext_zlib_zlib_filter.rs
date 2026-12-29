@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams_filter::php_stream_bucket_new;
+use php_zend_helpers::sys::{free, memcpy, strcasecmp};
 use php_c2rust_main::main_streams_filter::php_stream_bucket_make_writeable;
 use php_c2rust_main::main_streams_filter::php_stream_bucket_delref;
 use php_c2rust_main::main_streams_filter::php_stream_bucket_append;
@@ -16,16 +17,6 @@ pub struct internal_state {
     _private: [u8; 0],
 }
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(
         nmemb: size_t,

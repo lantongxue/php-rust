@@ -10,12 +10,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
@@ -252,6 +246,7 @@ pub const IS_OBJECT_EX: ::core::ffi::c_int = IS_OBJECT
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 use php_zend_helpers::zend_gc_addref;
+use php_zend_helpers::sys::{memset, strlen};
 
 pub const ZEND_ACC_FINAL: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 5 as ::core::ffi::c_int;

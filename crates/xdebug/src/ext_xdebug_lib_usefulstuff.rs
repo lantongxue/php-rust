@@ -1,4 +1,5 @@
 use php_c2rust_random::ext_random_random::php_combined_lcg;
+use php_zend_helpers::sys::{free, malloc, strdup, strlen, strrchr, strstr};
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
 use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
 use crate::ext_xdebug_lib_arg::xdebug_join;
@@ -22,22 +23,10 @@ extern "C" {
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_globals: zend_xdebug_globals;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     fn strpbrk(
         __s: *const ::core::ffi::c_char,
         __accept: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn getcwd(
         __buf: *mut ::core::ffi::c_char,
         __size: size_t,

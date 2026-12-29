@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
+use php_zend_helpers::sys::{calloc, free, malloc, memchr, strcmp, strdup, strlen};
 use crate::ext_xdebug_lib_compat::xdebug_addslashes;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_begin;
@@ -42,20 +43,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn xdebug_str_new() -> *mut xdebug_str;
     fn xdebug_str_free(s: *mut xdebug_str);
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_class_init_statics(ce: *mut zend_class_entry);
     fn zend_get_property_info(
         ce: *const zend_class_entry,

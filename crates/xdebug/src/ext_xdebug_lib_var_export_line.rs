@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
+use php_zend_helpers::sys::{free, strcmp};
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_begin;
@@ -20,11 +21,6 @@ extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
     fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_rsrc_list_get_rsrc_type(
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;

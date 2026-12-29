@@ -7,6 +7,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_opcache::ext_opcache_zend_accelerator_api::opcache_preloading;
+use php_zend_helpers::sys::{free, malloc, memcpy, memset, raise, strlen};
 use php_c2rust_uri::ext_uri_php_uri::php_uri_parse;
 use php_c2rust_uri::ext_uri_php_uri::php_uri_get_scheme;
 use php_c2rust_uri::ext_uri_php_uri::php_uri_get_username;
@@ -55,19 +56,6 @@ extern "C" {
         silent: bool,
     ) -> *mut php_uri;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,
@@ -457,7 +445,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn raise(__sig: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,

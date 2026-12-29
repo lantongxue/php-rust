@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_file::xdebug_file_ctor;
+use php_zend_helpers::sys::{free, strdup, strlen};
 use crate::ext_xdebug_lib_file::xdebug_file_dtor;
 use crate::ext_xdebug_lib_file::xdebug_file_open;
 use crate::ext_xdebug_lib_lib::xdebug_disable_opcache_optimizer;
@@ -35,9 +36,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_get_compiled_variable_name(
         op_array: *const zend_op_array,

@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_str_to_str;
+use php_zend_helpers::sys::{free};
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_begin;
@@ -19,7 +20,6 @@ extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
     fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrndup(
         s: *const ::core::ffi::c_char,

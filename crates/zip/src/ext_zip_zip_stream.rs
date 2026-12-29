@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_basename;
+use php_zend_helpers::sys::{memcpy, memset, strchr, strlen, strncasecmp, strncmp};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_streams::php_stream_context_get_option;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -23,31 +24,6 @@ extern "C" {
     ) -> *mut php_stream;
     fn php_zip_archive_release(archive: *mut php_zip_archive);
     fn php_zip_archive_addref(archive: *mut php_zip_archive);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;

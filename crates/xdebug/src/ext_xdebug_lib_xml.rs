@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
+use php_zend_helpers::sys::{free, malloc, strcmp, strlen, strstr};
 use crate::ext_xdebug_lib_str::xdebug_str_add;
 use crate::ext_xdebug_lib_str::xdebug_str_addl;
 use crate::ext_xdebug_lib_str::xdebug_str_addc;
@@ -6,17 +7,6 @@ use crate::ext_xdebug_lib_str::xdebug_str_create;
 use crate::ext_xdebug_lib_var::xdebug_xmlize;
 extern "C" {
     fn xdebug_str_free(s: *mut xdebug_str);
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _efree(ptr: *mut ::core::ffi::c_void);
 }
 pub type size_t = usize;

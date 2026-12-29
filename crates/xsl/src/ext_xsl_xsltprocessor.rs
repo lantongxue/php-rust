@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_clean_node_list;
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_delayed_lib_registration;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_import_node;
@@ -79,18 +80,6 @@ extern "C" {
     ) -> bool;
     fn xsl_free_sheet(intern: *mut xsl_object);
     fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,

@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use php_zend_helpers::sys::{getenv, isatty, memset, strcasecmp, strchr, strlen, strncmp};
 use crate::ext_xdebug_base_base::xdebug_include_or_eval_handler;
 use crate::ext_xdebug_base_base::xdebug_base_minit;
 use crate::ext_xdebug_base_base::xdebug_base_post_startup;
@@ -118,26 +119,6 @@ extern "C" {
     fn xdebug_init_library_globals(xg: *mut xdebug_library_globals_t);
     fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
     fn xdebug_control_socket_dispatch();
-    fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     static mut zend_write: zend_write_func_t;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
@@ -187,7 +168,6 @@ extern "C" {
         s: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);

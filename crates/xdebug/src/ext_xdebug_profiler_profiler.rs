@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_file::xdebug_file_init;
+use php_zend_helpers::sys::{free, malloc, memcpy, strlen};
 use crate::ext_xdebug_lib_file::xdebug_file_deinit;
 use crate::ext_xdebug_lib_file::xdebug_file_open;
 use crate::ext_xdebug_lib_file::xdebug_file_printf;
@@ -50,14 +51,6 @@ extern "C" {
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     static mut xdebug_globals: zend_xdebug_globals;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     static mut executor_globals: zend_executor_globals;

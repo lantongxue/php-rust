@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
+use php_zend_helpers::sys::{free, memcpy, memset, strcmp, strlen, strstr};
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_dtor;
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_get_gc_for_whole_object;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_error_handler_va;
@@ -42,26 +43,6 @@ extern "C" {
         ctxt: xmlXPathParserContextPtr,
         nargs: ::core::ffi::c_int,
     );
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_property_ptr_ptr(
         object: *mut zend_object,

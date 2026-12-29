@@ -1,15 +1,9 @@
 use php_c2rust_standard::ext_standard_head::php_setcookie;
+use php_zend_helpers::sys::{free, getpid, malloc, memcpy};
 use php_c2rust_standard::ext_standard_string::php_str_to_str;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_get_compiled_variable_name(
         op_array: *const zend_op_array,
         var: uint32_t,
@@ -18,7 +12,6 @@ extern "C" {
         s: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn getpid() -> __pid_t;
     static mut zend_empty_string: *mut zend_string;
 }
 pub type size_t = usize;

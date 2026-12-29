@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use php_zend_helpers::sys::{free, malloc, strcmp, strdup};
 use crate::ext_xdebug_lib_str::xdebug_str_add_va_fmt;
 use crate::ext_xdebug_lib_str::xdebug_sprintf;
 use crate::ext_xdebug_lib_str::xdebug_str_destroy;
@@ -10,13 +11,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn vfprintf(

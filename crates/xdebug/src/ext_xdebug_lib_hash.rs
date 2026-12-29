@@ -1,21 +1,9 @@
 use crate::ext_xdebug_lib_llist::xdebug_llist_alloc;
+use php_zend_helpers::sys::{calloc, free, malloc, memcmp, memcpy};
 use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
 use crate::ext_xdebug_lib_llist::xdebug_llist_remove;
 use crate::ext_xdebug_lib_llist::xdebug_llist_destroy;
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn qsort(
         __base: *mut ::core::ffi::c_void,
         __nmemb: size_t,
