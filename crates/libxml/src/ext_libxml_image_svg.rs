@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_image::php_image_register_handler;
+use php_zend_helpers::sys::{strcasecmp};
 use php_c2rust_standard::ext_standard_image::php_image_unregister_handler;
 use php_c2rust_main::main_streams::_php_stream_getc;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -26,10 +27,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlSubstituteEntitiesDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;

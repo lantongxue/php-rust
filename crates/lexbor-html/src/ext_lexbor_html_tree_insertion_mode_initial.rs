@@ -5,7 +5,8 @@
     non_upper_case_globals,
     unused_assignments,
     unused_mut
-)]
+)]use php_zend_helpers::sys::{strncmp};
+
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
@@ -47,11 +48,6 @@ extern "C" {
         token: *mut lxb_html_token_t,
     ) -> *mut lxb_dom_document_type_t;
     fn lxb_html_token_data_skip_ws_begin(token: *mut lxb_html_token_t) -> lxb_status_t;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -5,7 +5,8 @@
     non_upper_case_globals,
     unused_assignments,
     unused_mut
-)]
+)]use php_zend_helpers::sys::{memcmp};
+
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
@@ -77,11 +78,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
     ) -> lxb_status_t;
     fn lxb_html_tag_fixname_svg(tag_id: lxb_tag_id_t) -> *const lxb_html_tag_fixname_t;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

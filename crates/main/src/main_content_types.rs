@@ -8,6 +8,7 @@
 )]
 #![feature(extern_types, raw_ref_op)]
 use crate::main_rfc1867::rfc1867_post_handler;
+use php_zend_helpers::sys::{strcmp};
 use crate::main_variables::php_std_post_handler;
 use crate::main_variables::php_default_input_filter;
 use crate::main_variables::php_default_treat_data;
@@ -17,10 +18,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_register_post_entries(post_entry: *const sapi_post_entry) -> ::core::ffi::c_int;
     fn sapi_register_default_post_reader(

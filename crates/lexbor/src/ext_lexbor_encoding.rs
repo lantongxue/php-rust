@@ -1,4 +1,5 @@
 use crate::ext_lexbor_encoding_res::lxb_encoding_res_shs_entities;
+use php_zend_helpers::sys::{memcpy, memset};
 extern "C" {
     fn lxb_encoding_encode_iso_2022_jp_eof(
         ctx: *mut lxb_encoding_encode_t,
@@ -14,16 +15,6 @@ extern "C" {
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
     ) -> int8_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

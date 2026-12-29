@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_copy;
+use php_zend_helpers::sys::{memchr, memcpy};
 use crate::ext_lexbor_ns::lxb_ns_append;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
@@ -71,16 +72,6 @@ extern "C" {
         src: *const lxb_dom_node_t,
         is_attr: bool,
     ) -> lxb_status_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,

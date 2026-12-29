@@ -7,6 +7,7 @@
     unused_mut
 )]
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_interface_clone;
+use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_set_name;
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_set_value;
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_compare;
@@ -122,11 +123,6 @@ extern "C" {
         value_len: size_t,
         case_insensitive: bool,
     ) -> lxb_status_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_copy;
+use php_zend_helpers::sys::{memcpy};
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
@@ -36,11 +37,6 @@ extern "C" {
         src: *const lxb_dom_node_t,
         is_attr: bool,
     ) -> lxb_status_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

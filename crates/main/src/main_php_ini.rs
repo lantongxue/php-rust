@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_fopen_wrappers::php_fopen_with_path;
+use php_zend_helpers::sys::{free, getenv, malloc, realloc, strchr, strcmp, strlen, strrchr};
 use crate::main_main::php_html_puts;
 use crate::main_sapi::PHP_C2RUST_REAL_STARTUP;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -43,21 +44,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn realloc(__ptr: *mut ::core::ffi::c_void, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strlcat(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,

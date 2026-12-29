@@ -4,30 +4,17 @@
 pub type __dirstream = php_zend_layout::Dirstream;
 
 extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn reallocarray(
         __ptr: *mut ::core::ffi::c_void,
         __nmemb: size_t,
         __size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn qsort(
         __base: *mut ::core::ffi::c_void,
         __nmemb: size_t,
         __size: size_t,
         __compar: __compar_fn_t,
     );
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn strlcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
@@ -113,6 +100,7 @@ pub struct cclass {
 }
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 use php_zend_helpers::zend_strnlen;
+use php_zend_helpers::sys::{calloc, free, getenv, malloc, memcpy, strcmp};
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const PHP_GLOB_APPEND: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

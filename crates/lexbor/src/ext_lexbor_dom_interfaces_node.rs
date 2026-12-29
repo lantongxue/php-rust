@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp_end;
+use php_zend_helpers::sys::{memchr, memcpy};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp_contain;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp_end;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp_contain;
@@ -94,16 +95,6 @@ extern "C" {
         value: *const lxb_char_t,
         value_len: size_t,
     ) -> lxb_status_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,

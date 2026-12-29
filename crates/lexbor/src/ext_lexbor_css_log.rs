@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_create;
+use php_zend_helpers::sys::{memcpy};
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
 use php_c2rust_lexbor_ext::ext_lexbor_print::lexbor_vprintf_size;
@@ -35,11 +36,6 @@ extern "C" {
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
     fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

@@ -5,7 +5,8 @@
     non_upper_case_globals,
     unused_assignments,
     unused_mut
-)]
+)]use php_zend_helpers::sys::{memcpy};
+
 extern "C" {
     fn lexbor_str_init(
         str: *mut lexbor_str_t,
@@ -32,11 +33,6 @@ extern "C" {
         length: size_t,
     ) -> *const lxb_css_entry_data_t;
     fn lxb_css_property_by_id(id: uintptr_t) -> *const lxb_css_entry_data_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{strcasecmp};
 extern "C" {
     static mbfl_language_neutral: mbfl_language;
     static mbfl_language_ukrainian: mbfl_language;
@@ -11,10 +12,6 @@ extern "C" {
     static mbfl_language_simplified_chinese: mbfl_language;
     static mbfl_language_korean: mbfl_language;
     static mbfl_language_japanese: mbfl_language;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
 }
 pub type mbfl_no_encoding = ::core::ffi::c_int;
 pub const mbfl_no_encoding_charset_max: mbfl_no_encoding = 82;

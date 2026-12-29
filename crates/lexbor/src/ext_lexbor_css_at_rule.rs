@@ -7,6 +7,7 @@
     unused_mut
 )]
 use crate::ext_lexbor_css_css::lxb_css_serialize_str_handler;
+use php_zend_helpers::sys::{memcpy};
 extern "C" {
     fn lexbor_shs_entry_get_lower_static(
         root: *const lexbor_shs_entry_t,
@@ -187,11 +188,6 @@ extern "C" {
         ctx: *mut ::core::ffi::c_void,
         out_rule: *mut *mut ::core::ffi::c_void,
     ) -> *const lxb_css_syntax_cb_block_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

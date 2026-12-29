@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_char_to_two_hex_value_lowercase;
+use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_css_syntax_state::lxb_css_syntax_res_name_map;
 extern "C" {
     static lexbor_str_res_map_hex: [lxb_char_t; 256];
@@ -77,11 +78,6 @@ extern "C" {
         self_destroy: bool,
     ) -> *mut lxb_css_rule_declaration_list_t;
     fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

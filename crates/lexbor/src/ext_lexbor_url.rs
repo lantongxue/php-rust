@@ -1,4 +1,5 @@
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_int64_to_data;
+use php_zend_helpers::sys::{memcmp, memcpy, memset, strcmp};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_dec_to_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_create;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
@@ -95,25 +96,6 @@ extern "C" {
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
     ) -> int8_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,

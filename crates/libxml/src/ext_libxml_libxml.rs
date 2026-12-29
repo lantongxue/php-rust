@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_zend_helpers::sys::{memset, strcmp, strdup, strlen, strstr};
 use crate::ext_libxml_image_svg::php_libxml_register_image_svg_handler;
 use crate::ext_libxml_image_svg::php_libxml_unregister_image_svg_handler;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -33,21 +34,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,

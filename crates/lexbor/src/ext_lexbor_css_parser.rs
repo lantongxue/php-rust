@@ -7,6 +7,7 @@
     unused_mut
 )]
 use crate::ext_lexbor_css_css::lxb_css_memory_clean;
+use php_zend_helpers::sys::{memset};
 use crate::ext_lexbor_css_log::lxb_css_log_create;
 use crate::ext_lexbor_css_log::lxb_css_log_init;
 use crate::ext_lexbor_css_log::lxb_css_log_clean;
@@ -39,11 +40,6 @@ extern "C" {
         self_destroy: bool,
     ) -> *mut lxb_css_selectors_t;
     fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

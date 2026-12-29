@@ -5,7 +5,8 @@
     non_upper_case_globals,
     unused_assignments,
     unused_mut
-)]
+)]use php_zend_helpers::sys::{memcpy};
+
 extern "C" {
     fn lexbor_str_data_ncasecmp(
         first: *const lxb_char_t,
@@ -61,11 +62,6 @@ extern "C" {
     fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_parser_fail(parser: *mut lxb_css_parser_t, status: lxb_status_t) -> bool;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,

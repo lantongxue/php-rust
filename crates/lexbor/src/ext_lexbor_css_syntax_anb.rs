@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
+use php_zend_helpers::sys::{memset};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_data_to_long;
 use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
 use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_copy_cb;
@@ -43,11 +44,6 @@ extern "C" {
     fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{strlen, strncasecmp};
 extern "C" {
     static mbfl_encoding_armscii8: mbfl_encoding;
     static mbfl_encoding_koi8u: mbfl_encoding;
@@ -77,12 +78,6 @@ extern "C" {
     static mbfl_encoding_8bit: mbfl_encoding;
     static mbfl_encoding_8859_9: mbfl_encoding;
     static mbfl_encoding_7bit: mbfl_encoding;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     static mbfl_encoding_utf8: mbfl_encoding;
 }
 pub type size_t = usize;

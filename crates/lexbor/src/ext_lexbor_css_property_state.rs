@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_lowercase;
+use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_serialize_str;
 use crate::ext_lexbor_css_unit::lxb_css_unit_absolute_relative_by_name;
 use crate::ext_lexbor_css_unit::lxb_css_unit_angle_by_name;
@@ -31,11 +32,6 @@ extern "C" {
     fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,

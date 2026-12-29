@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_create;
+use php_zend_helpers::sys::{memchr, memcmp, strlen};
 use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_init;
 use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_destroy;
@@ -68,17 +69,6 @@ extern "C" {
         document: *mut lxb_dom_document_t,
         intrfc: *const ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

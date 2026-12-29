@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams::_php_stream_get_url_stream_wrappers_hash;
+use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen};
 use crate::main_streams::php_register_url_stream_wrapper_volatile;
 use crate::main_streams::php_unregister_url_stream_wrapper_volatile;
 use crate::main_streams_cast::_php_stream_cast;
@@ -55,21 +56,6 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

@@ -1,18 +1,8 @@
 use crate::ext_lexbor_encoding_range::lxb_encoding_range_index_gb18030;
+use php_zend_helpers::sys::{memcpy, memset};
 use php_c2rust_lexbor_encoding_single::ext_lexbor_encoding_single::{lxb_encoding_single_index_ibm866, lxb_encoding_single_index_iso_8859_10, lxb_encoding_single_index_iso_8859_13, lxb_encoding_single_index_iso_8859_14, lxb_encoding_single_index_iso_8859_15, lxb_encoding_single_index_iso_8859_16, lxb_encoding_single_index_iso_8859_2, lxb_encoding_single_index_iso_8859_3, lxb_encoding_single_index_iso_8859_4, lxb_encoding_single_index_iso_8859_5, lxb_encoding_single_index_iso_8859_6, lxb_encoding_single_index_iso_8859_7, lxb_encoding_single_index_iso_8859_8, lxb_encoding_single_index_koi8_r, lxb_encoding_single_index_koi8_u, lxb_encoding_single_index_macintosh, lxb_encoding_single_index_windows_1250, lxb_encoding_single_index_windows_1251, lxb_encoding_single_index_windows_1252, lxb_encoding_single_index_windows_1253, lxb_encoding_single_index_windows_1254, lxb_encoding_single_index_windows_1255, lxb_encoding_single_index_windows_1256, lxb_encoding_single_index_windows_1257, lxb_encoding_single_index_windows_1258, lxb_encoding_single_index_windows_874, lxb_encoding_single_index_x_mac_cyrillic};
 use php_c2rust_lexbor_encoding_multi::ext_lexbor_encoding_multi::{lxb_encoding_multi_big5_map, lxb_encoding_multi_euc_kr_map, lxb_encoding_multi_gb18030_map, lxb_encoding_multi_jis0212_map, lxb_encoding_multi_jis0208_map};
-extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __int8_t = i8;
 pub type __uint8_t = u8;

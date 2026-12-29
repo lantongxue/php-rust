@@ -1,4 +1,5 @@
 use php_c2rust_main::main_variables::php_default_treat_data;
+use php_zend_helpers::sys::{strchr, strlen};
 extern "C" {
     fn php_register_variable_safe(
         var: *const ::core::ffi::c_char,
@@ -36,14 +37,11 @@ extern "C" {
         error_mode: ::core::ffi::c_uint,
         num_errors: *mut ::core::ffi::c_uint,
     ) -> *mut zend_string;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
     fn strtok_r(
         __s: *mut ::core::ffi::c_char,
         __delim: *const ::core::ffi::c_char,
         __save_ptr: *mut *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
