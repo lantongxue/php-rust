@@ -1113,7 +1113,6 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-#[no_mangle]
 pub static mut sqlite3_globals: zend_sqlite3_globals = _zend_sqlite3_globals {
     extension_dir: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     dbconfig_defensive: 0,
@@ -1220,7 +1219,6 @@ static mut php_sqlite3_sc_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut php_sqlite3_stmt_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_sqlite3_result_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 unsafe extern "C" fn php_sqlite3_error(
@@ -1247,7 +1245,6 @@ unsafe extern "C" fn php_sqlite3_error(
         _efree(message as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5803,7 +5800,6 @@ unsafe fn php_sqlite3_fetch_one(
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_sqlite3(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

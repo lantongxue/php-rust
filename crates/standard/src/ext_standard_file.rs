@@ -6712,7 +6712,6 @@ pub unsafe extern "C" fn php_copy_file_ex(
         ::core::ptr::null_mut::<php_stream_context>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_copy_file_ctx(
     mut src: *const ::core::ffi::c_char,
     mut dest: *const ::core::ffi::c_char,

@@ -701,11 +701,9 @@ unsafe fn ra_call_failed(
             && strcasecmp(cmd, b"TYPE\0" as *const u8 as *const ::core::ffi::c_char)
                 == 0;
 }
-#[no_mangle]
 pub static mut redis_array_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut redis_array_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -883,7 +881,6 @@ pub unsafe extern "C" fn zm_startup_redis_array(
     redis_array_init_object_handlers();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_array_get(mut id: *mut zval) -> *mut RedisArray {
     let mut obj: *mut redis_array_object = ::core::ptr::null_mut::<redis_array_object>();
     if zval_get_type(id) as ::core::ffi::c_int == IS_OBJECT {

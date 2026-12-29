@@ -336,7 +336,6 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_string;
 
-#[no_mangle]
 pub unsafe extern "C" fn php_crc32_bulk_update(
     mut crc: uint32_t,
     mut p: *const ::core::ffi::c_char,

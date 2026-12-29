@@ -2829,7 +2829,6 @@ pub unsafe extern "C" fn zim_SplFixedArray_count(
     (*__z).value.lval = (*intern).array.size;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFixedArray_toArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

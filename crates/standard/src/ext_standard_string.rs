@@ -2861,7 +2861,6 @@ pub unsafe extern "C" fn zif_wordwrap(
     (*return_value).value.str_0 = newtext;
     (*return_value).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_explode(
     delim: *const zend_string,
     str: *mut zend_string,
@@ -2920,7 +2919,6 @@ pub unsafe extern "C" fn php_explode(
         zend_hash_next_index_insert_new((*return_value).value.arr as *mut HashTable, &raw mut tmp);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_explode_negative_limit(
     delim: *const zend_string,
     str: *mut zend_string,
@@ -3154,7 +3152,6 @@ pub unsafe extern "C" fn zif_explode(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_implode(
     mut glue: *const zend_string,
     mut pieces: *mut HashTable,
@@ -4936,7 +4933,6 @@ pub unsafe extern "C" fn php_strspn(
         php_zend_type_core::value_is_nonzero(true_0),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_strcspn(
     mut haystack: *const ::core::ffi::c_char,
     mut characters: *const ::core::ffi::c_char,

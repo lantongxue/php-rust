@@ -1582,7 +1582,6 @@ unsafe extern "C" fn spl_pqueue_object_get_gc(
     *gc_data_count = (2 as size_t).wrapping_mul((*(*intern).heap).count) as ::core::ffi::c_int;
     return zend_std_get_properties(obj);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplHeap_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1607,7 +1606,6 @@ pub unsafe extern "C" fn zim_SplHeap_count(
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplHeap_isEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2059,7 +2057,6 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_getExtractFlags(
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplHeap_recoverFromCorruption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2081,7 +2078,6 @@ pub unsafe extern "C" fn zim_SplHeap_recoverFromCorruption(
     (*(*intern).heap).flags = (*(*intern).heap).flags & !SPL_HEAP_CORRUPTED;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplHeap_isCorrupted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2312,7 +2308,6 @@ unsafe extern "C" fn spl_heap_it_move_forward(mut iter: *mut zend_object_iterato
     );
     zend_user_it_invalidate_current(iter);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplHeap_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2335,7 +2330,6 @@ pub unsafe extern "C" fn zim_SplHeap_key(
     (*__z).value.lval = (*(*intern).heap).count.wrapping_sub(1 as size_t) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplHeap_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2366,7 +2360,6 @@ pub unsafe extern "C" fn zim_SplHeap_next(
         &raw mut (*execute_data).This as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplHeap_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2391,7 +2384,6 @@ pub unsafe extern "C" fn zim_SplHeap_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplHeap_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

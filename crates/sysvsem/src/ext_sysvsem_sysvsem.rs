@@ -963,7 +963,6 @@ pub static mut sysvsem_module_entry: zend_module_entry = {
 pub const SYSVSEM_SEM: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SYSVSEM_USAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SYSVSEM_SETVAL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut sysvsem_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1049,7 +1048,6 @@ unsafe extern "C" fn sysvsem_free_obj(mut object: *mut zend_object) {
     semop((*sem_ptr).semid, &raw mut sop as *mut sembuf, opcount as size_t);
     zend_object_std_dtor(&raw mut (*sem_ptr).std);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_sysvsem(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

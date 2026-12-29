@@ -949,7 +949,6 @@ unsafe fn redis_pool_add(
     (*pool).head = rpm;
     (*pool).totalWeight += weight;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_pool_free(mut pool: *mut redis_pool) {
     let mut rpm: *mut redis_pool_member = ::core::ptr::null_mut::<redis_pool_member>();
     let mut next: *mut redis_pool_member = ::core::ptr::null_mut::<redis_pool_member>();
@@ -1149,7 +1148,6 @@ unsafe fn weighted_seed(mut key: *mut zend_string) -> ::core::ffi::c_uint {
     );
     return u.pos;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_pool_get_sock(
     mut pool: *mut redis_pool,
     mut key: *mut zend_string,
@@ -2529,7 +2527,6 @@ pub unsafe extern "C" fn ps_read_redis(
     _efree(resp as *mut ::core::ffi::c_void);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_write_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
@@ -3302,7 +3299,6 @@ pub unsafe extern "C" fn ps_read_rediscluster(
     cluster_free_reply(reply, 1 as ::core::ffi::c_int);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_write_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,

@@ -5271,7 +5271,6 @@ unsafe fn schema_extension_complexContent(
     }
     return TRUE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn schema_min_max(
     mut node: xmlNodePtr,
     mut model: sdlContentModelPtr,
@@ -11448,13 +11447,11 @@ pub unsafe extern "C" fn delete_attribute_persistent(mut zv: *mut zval) {
     }
     free(attr as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_restriction_var_int(mut ptr: sdlRestrictionIntPtr) {
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         _efree(ptr as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_restriction_var_int_persistent(
     mut ptr: sdlRestrictionIntPtr,
 ) {
@@ -11462,7 +11459,6 @@ pub unsafe extern "C" fn delete_restriction_var_int_persistent(
         free(ptr as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_restriction_var_char_int(
     mut ptr: sdlRestrictionCharPtr,
 ) {
@@ -11477,7 +11473,6 @@ pub unsafe extern "C" fn delete_restriction_var_char_int(
 pub unsafe extern "C" fn delete_restriction_var_char(mut zv: *mut zval) {
     delete_restriction_var_char_int((*zv).value.ptr as sdlRestrictionCharPtr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_restriction_var_char_persistent_int(
     mut ptr: sdlRestrictionCharPtr,
 ) {

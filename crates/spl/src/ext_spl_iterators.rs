@@ -4003,7 +4003,6 @@ pub unsafe extern "C" fn zim_RecursiveFilterIterator___construct(
         DIT_RecursiveFilterIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveFilterIterator_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

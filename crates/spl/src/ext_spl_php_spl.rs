@@ -1914,7 +1914,6 @@ pub unsafe extern "C" fn spl_perform_autoload(
     }
     return ::core::ptr::null_mut::<zend_class_entry>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_spl_autoload_call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3724,7 +3723,6 @@ pub unsafe extern "C" fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
     _efree(strg as *mut ::core::ffi::c_void);
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3744,7 +3742,6 @@ pub unsafe extern "C" fn zm_startup_spl(
     zm_startup_spl_observer(type_0, module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3753,7 +3750,6 @@ pub unsafe extern "C" fn zm_activate_spl(
     spl_autoload_functions = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

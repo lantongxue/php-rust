@@ -1686,7 +1686,6 @@ fn zend_lazy_object_initialized(obj: &zend_object) -> bool {
 pub const REFLECTION_ATTRIBUTE_IS_INSTANCEOF: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const REFLECTION_KEY_LEN: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut reflection_globals: zend_reflection_globals = _zend_reflection_globals {
     key_initialized: false,
     key: [0; 16],
@@ -1701,81 +1700,56 @@ unsafe fn reflection_prop_class(mut object: *mut zval) -> *mut zval {
     return (&raw mut (*(*object).value.obj).properties_table as *mut zval)
         .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
 }
-#[no_mangle]
 pub static mut reflector_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_exception_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut reflection_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_function_abstract_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_function_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_generator_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_parameter_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_type_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_named_type_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_intersection_type_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_union_type_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_class_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_object_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_method_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_property_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_class_constant_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_extension_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_zend_extension_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_reference_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_attribute_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_enum_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_enum_unit_case_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_enum_backed_case_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_fiber_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_constant_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut reflection_property_hook_type_ptr: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
@@ -4281,7 +4255,6 @@ unsafe fn _function_check_flag(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_reflection_class_factory(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -4890,7 +4863,6 @@ unsafe fn get_parameter_default(
         return SUCCESS;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ReflectionClass___clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8813,7 +8785,6 @@ pub unsafe extern "C" fn zim_ReflectionMethod_setAccessible(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ReflectionClassConstant___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9251,7 +9222,6 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getModifiers(
     (*__z).value.lval = ((*ref_0).value.u2.constant_flags & keep_flags) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ReflectionClassConstant_getValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12691,7 +12661,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceArgs(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn reflection_class_new_lazy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14214,7 +14183,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_implementsInterface(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ReflectionClass_isIterable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -19558,7 +19526,6 @@ pub unsafe extern "C" fn zim_ReflectionEnum_getBackingType(
         reflection_type_factory(type_0, return_value, false);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ReflectionEnumUnitCase___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -20687,7 +20654,6 @@ pub unsafe extern "C" fn zim_ReflectionConstant___toString(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_reflection(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

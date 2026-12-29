@@ -905,7 +905,6 @@ extern "C" fn php_is_valid_uname_mode(mut mode: ::core::ffi::c_char) -> bool {
         || mode as ::core::ffi::c_int == 's' as i32
         || mode as ::core::ffi::c_int == 'v' as i32;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_uname(mut mode: ::core::ffi::c_char) -> *mut zend_string {
     let mut php_uname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut buf: utsname = utsname {
@@ -1691,7 +1690,6 @@ pub unsafe extern "C" fn php_info_print_box_end() {
     }
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_info_print_hr() {
     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
         php_info_print(b"<hr />\n\0" as *const u8 as *const ::core::ffi::c_char);

@@ -1150,7 +1150,6 @@ unsafe extern "C" fn socket_get_gc(
     *n = 1 as ::core::ffi::c_int;
     return zend_std_get_properties(object);
 }
-#[no_mangle]
 pub static mut address_info_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -6917,7 +6916,6 @@ pub unsafe extern "C" fn zif_socket_sendto(
     (*__z_5).value.lval = retval as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_socket_get_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7455,7 +7453,6 @@ pub unsafe extern "C" fn zif_socket_get_option(
     (*__z_7).value.lval = other_val as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_socket_set_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

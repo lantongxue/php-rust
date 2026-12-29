@@ -798,7 +798,6 @@ unsafe fn handle_line(
     }
     return bufl;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_exec(
     mut type_0: ::core::ffi::c_int,
     mut cmd: *const ::core::ffi::c_char,
@@ -1243,7 +1242,6 @@ pub unsafe extern "C" fn php_escape_shell_cmd(
     (*cmd).len = y;
     return cmd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_escape_shell_arg(
     mut unescaped_arg: *const zend_string,
 ) -> *mut zend_string {

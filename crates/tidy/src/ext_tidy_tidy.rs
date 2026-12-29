@@ -1292,7 +1292,6 @@ fn php_tidy_fetch_object(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut PHPTidyObj;
 }
-#[no_mangle]
 pub static mut tidy_globals: zend_tidy_globals = _zend_tidy_globals {
     default_config: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
@@ -3824,7 +3823,6 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
     }
     zend_string_release_ex(contents as *mut zend_string, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_clean_repair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3855,21 +3853,18 @@ pub unsafe extern "C" fn zif_tidy_clean_repair(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_repair_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_quick_repair(execute_data, return_value, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_repair_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_quick_repair(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_diagnose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3902,7 +3897,6 @@ pub unsafe extern "C" fn zif_tidy_diagnose(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_get_release(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3924,7 +3918,6 @@ pub unsafe extern "C" fn zif_tidy_get_release(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_get_opt_doc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3989,7 +3982,6 @@ pub unsafe extern "C" fn zif_tidy_get_opt_doc(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_get_config(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4060,7 +4052,6 @@ pub unsafe extern "C" fn zif_tidy_get_config(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4088,7 +4079,6 @@ pub unsafe extern "C" fn zif_tidy_get_status(
     (*__z).value.lval = tidyStatus((*(*obj).ptdoc).doc) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_get_html_ver(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4124,7 +4114,6 @@ pub unsafe extern "C" fn zif_tidy_get_html_ver(
     (*__z).value.lval = tidyDetectedHtmlVersion((*(*obj).ptdoc).doc) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_is_xhtml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4164,7 +4153,6 @@ pub unsafe extern "C" fn zif_tidy_is_xhtml(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_is_xml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4312,7 +4300,6 @@ pub unsafe extern "C" fn zif_tidy_config_count(
     (*__z).value.lval = tidyConfigErrorCount((*(*obj).ptdoc).doc) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_getopt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5056,28 +5043,24 @@ pub unsafe extern "C" fn zim_tidy_parseString(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_get_root(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_create_node(execute_data, return_value, is_root_node);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_get_html(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_create_node(execute_data, return_value, is_html_node);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_get_head(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_tidy_create_node(execute_data, return_value, is_head_node);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_tidy_get_body(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

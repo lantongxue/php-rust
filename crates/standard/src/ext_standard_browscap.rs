@@ -669,7 +669,6 @@ static mut global_bdata: browser_data = browser_data {
     kv_size: 0,
     filename: [0; 4096],
 };
-#[no_mangle]
 pub static mut browscap_globals: zend_browscap_globals = _zend_browscap_globals {
     activation_bdata: browser_data {
         htab: ::core::ptr::null::<HashTable>() as *mut HashTable,

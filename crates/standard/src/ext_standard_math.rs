@@ -3149,7 +3149,6 @@ pub unsafe extern "C" fn _php_math_basetolong(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_math_basetozval(
     str: *mut zend_string,
     base: ::core::ffi::c_int,
@@ -3184,7 +3183,6 @@ pub unsafe extern "C" fn _php_math_basetozval(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_math_longtobase(
     arg: zend_long,
     base: ::core::ffi::c_int,
@@ -3211,7 +3209,6 @@ unsafe extern "C" fn _php_math_longtobase_pwr2(
     out[len] = 0;
     ret
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_math_zvaltobase(
     arg: *mut zval,
     base: ::core::ffi::c_int,
@@ -3886,7 +3883,6 @@ pub unsafe extern "C" fn _php_math_number_format(
         1 as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_math_number_format_ex(
     mut d: ::core::ffi::c_double,
     mut dec: ::core::ffi::c_int,
@@ -4004,7 +4000,6 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
     zend_string_release_ex(tmpbuf as *mut zend_string, false);
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_math_number_format_long(
     mut num: zend_long,
     mut dec: zend_long,

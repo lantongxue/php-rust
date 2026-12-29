@@ -1253,7 +1253,6 @@ unsafe fn var_access(
     }
     return (*var_hash).data[id as usize];
 }
-#[no_mangle]
 pub unsafe extern "C" fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
     let mut next: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut i: zend_long = 0;

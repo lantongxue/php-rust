@@ -2936,7 +2936,6 @@ pub static mut basic_functions_module: zend_module_entry = {
 // Round 18: made pub — the harness inits basic_globals.putenv_ht
 // per request (the RINIT equivalent, PHP_RINIT_FUNCTION(basic))
 // and passes this destructor to _zend_hash_init.
-#[no_mangle]
 pub unsafe extern "C" fn php_putenv_destructor(mut zv: *mut zval) {
     let mut pe: *mut putenv_entry = (*zv).value.ptr as *mut putenv_entry;
     if php_zend_type_core::ptr_is_present((*pe).previous_value.is_null()) {
@@ -3003,7 +3002,6 @@ pub extern "C" fn php_get_nan() -> ::core::ffi::c_double {
 pub extern "C" fn php_get_inf() -> ::core::ffi::c_double {
     return ::core::f32::INFINITY as ::core::ffi::c_double;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3150,7 +3148,6 @@ pub unsafe extern "C" fn zm_shutdown_basic(
     zm_shutdown_image(type_0, module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3252,7 +3249,6 @@ pub unsafe extern "C" fn php_basic_early_rinit() {
     );
     php_url_scanner_early_rinit();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_basic(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     zm_info_dl(zend_module);
@@ -3719,7 +3715,6 @@ pub unsafe extern "C" fn zif_long2ip(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_getenv(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -3732,7 +3727,6 @@ pub unsafe extern "C" fn php_getenv(
     }
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_getenv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5529,7 +5523,6 @@ pub unsafe extern "C" fn _php_error_log(
         headers,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_error_log_ex(
     mut opt_err: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,
@@ -5591,7 +5584,6 @@ pub unsafe extern "C" fn _php_error_log_ex(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_error_get_last(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7038,7 +7030,6 @@ pub unsafe extern "C" fn php_get_highlight_struct(
         ::core::ptr::null_mut::<bool>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_highlight_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7904,7 +7895,6 @@ pub unsafe extern "C" fn zif_ini_get_all(
         _p = _p.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ini_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -53705,7 +53695,6 @@ pub unsafe extern "C" fn register_class_AssertionError(
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);
     return class_entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn register_class_RoundingMode() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"RoundingMode\0" as *const u8 as *const ::core::ffi::c_char,

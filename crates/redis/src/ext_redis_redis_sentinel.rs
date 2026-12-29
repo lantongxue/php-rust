@@ -530,7 +530,6 @@ use php_zend_helpers::redis_class_deny_serialization;
 
 use php_zend_helpers::phpredis_zval_object;
 
-#[no_mangle]
 pub static mut redis_sentinel_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;

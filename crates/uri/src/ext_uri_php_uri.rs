@@ -776,16 +776,12 @@ use php_zend_helpers::zend_add_parameter_attribute;
 
 use php_zend_helpers::zend_enum_fetch_case_name;
 
-#[no_mangle]
 pub static mut php_uri_ce_rfc3986_uri: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_uri_ce_whatwg_url: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_uri_ce_comparison_mode: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_uri_ce_exception: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
@@ -1390,7 +1386,6 @@ unsafe fn pass_errors_by_ref_and_free(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_instantiate_uri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2411,7 +2406,6 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withUserInfo(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getUsername(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2434,7 +2428,6 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getRawUsername(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getPassword(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2479,7 +2472,6 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getRawHost(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2490,7 +2482,6 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withHost(
         PHP_URI_PROPERTY_NAME_HOST,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getPort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2502,7 +2493,6 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getPort(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withPort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2513,7 +2503,6 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withPort(
         PHP_URI_PROPERTY_NAME_PORT,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2536,14 +2525,12 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getRawPath(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_uri_property_write_str_helper(execute_data, return_value, PHP_URI_PROPERTY_NAME_PATH);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getQuery(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2566,7 +2553,6 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getRawQuery(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withQuery(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2577,7 +2563,6 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withQuery(
         PHP_URI_PROPERTY_NAME_QUERY,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getFragment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2600,7 +2585,6 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_getRawFragment(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withFragment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3703,7 +3687,6 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_Url___debugInfo(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_object_create(
     mut class_type: *mut zend_class_entry,
     mut parser: *const php_uri_parser,
@@ -3732,7 +3715,6 @@ unsafe extern "C" fn php_uri_object_create_whatwg(
        )(ce, &raw const php_uri_parser_whatwg))
     .std;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_object_handler_free(mut object: *mut zend_object) {
     let mut uri_object: *mut php_uri_object = php_uri_object_from_obj(object);
     (*(*uri_object).parser)
@@ -3740,7 +3722,6 @@ pub unsafe extern "C" fn php_uri_object_handler_free(mut object: *mut zend_objec
         .expect("non-null function pointer")((*uri_object).uri);
     zend_object_std_dtor(&raw mut (*uri_object).std);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_object_handler_clone(
     mut object: *mut zend_object,
 ) -> *mut zend_object {
@@ -3764,7 +3745,6 @@ pub unsafe extern "C" fn php_uri_object_handler_clone(
     zend_objects_clone_members(&raw mut (*new_uri_object).std, &raw mut (*uri_object).std);
     return &raw mut (*new_uri_object).std;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_parser_register(
     mut uri_parser: *const php_uri_parser,
 ) -> zend_result {
@@ -3880,7 +3860,6 @@ unsafe extern "C" fn zm_shutdown_uri(
     zend_hash_destroy(&raw mut uri_parsers);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3892,7 +3871,6 @@ pub unsafe extern "C" fn zm_activate_uri(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_post_zend_deactivate_uri() -> zend_result {
     if zm_post_zend_deactivate_uri_parser_whatwg() as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int

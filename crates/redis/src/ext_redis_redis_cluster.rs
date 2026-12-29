@@ -2112,7 +2112,6 @@ unsafe extern "C" fn cluster_send_rcmd_ex(
     (*cmd).slot = slot;
     return cluster_send_rcmd(c, cmd);
 }
-#[no_mangle]
 pub static mut redis_cluster_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2120,7 +2119,6 @@ pub static mut redis_cluster_ce: *mut zend_class_entry = ::core::ptr::null::<
 pub static mut redis_cluster_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut RedisCluster_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2281,7 +2279,6 @@ unsafe fn cluster_reset_multi(mut c: *mut redisCluster) {
     (*(*c).flags).watching = false;
     (*(*c).flags).mode = ATOMIC as ::core::ffi::c_short;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cluster_process_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2362,7 +2359,6 @@ pub unsafe extern "C" fn cluster_process_cmd(
     resp_cb.expect("non-null function pointer")(execute_data, return_value, c, ctx);
     redis_cmd_ctx_free(ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn cluster_process_kw_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

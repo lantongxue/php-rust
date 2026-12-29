@@ -13390,7 +13390,6 @@ unsafe fn redis_cmd_cat_hash_fields(
         _count = _count.wrapping_sub(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_cmd_ctx_hash_dtor(mut ptr: *mut ::core::ffi::c_void) {
     let mut ht: *mut HashTable = ptr as *mut HashTable;
     if zend_gc_delref(&mut (*ht).gc) == 0 as uint32_t {
@@ -21044,7 +21043,6 @@ unsafe fn get_georadius_opts(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn append_georadius_opts(
     mut cmd: *mut RedisCmd,
     mut opt: *const geoOptions,

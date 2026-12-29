@@ -578,7 +578,6 @@ pub unsafe extern "C" fn soap_xmlParseMemory(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn node_find_ns(mut node: xmlNodePtr) -> xmlNsPtr {
     if php_zend_type_core::ptr_is_present((*node).ns.is_null()) {
         return (*node).ns as xmlNsPtr

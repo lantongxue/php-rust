@@ -749,7 +749,6 @@ pub const PHP_STREAM_FLAG_NO_FCLOSE: ::core::ffi::c_int = 0x80 as ::core::ffi::c
 use php_zend_helpers::php_stream_zend_parse_arg_into_stream;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-#[no_mangle]
 pub static mut dir_globals: php_dir_globals = php_dir_globals {
     default_dir: ::core::ptr::null::<zend_resource>() as *mut zend_resource,
 };
@@ -2165,9 +2164,7 @@ pub const PHP_GLOB_AVAILABLE_FLAGS: ::core::ffi::c_int = 0 as ::core::ffi::c_int
     | PHP_GLOB_NOESCAPE
     | PHP_GLOB_ERR
     | PHP_GLOB_ONLYDIR;
-#[no_mangle]
 pub static mut dirsep_str: [::core::ffi::c_char; 2] = [0; 2];
-#[no_mangle]
 pub static mut pathsep_str: [::core::ffi::c_char; 2] = [0; 2];
 static arginfo_class_Directory_close: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),

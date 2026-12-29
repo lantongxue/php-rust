@@ -892,7 +892,6 @@ use php_zend_helpers::zend_object_alloc;
 pub static mut ce_SimpleXMLIterator: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut ce_SimpleXMLElement: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -3434,7 +3433,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_registerXPathNamespace(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_asXML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5469,7 +5467,6 @@ unsafe extern "C" fn php_sxe_iterator_current_key(
         (*key).u1.type_info = IS_NULL as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_sxe_move_forward_iterator(mut sxe: *mut php_sxe_object) {
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
@@ -5664,7 +5661,6 @@ pub static mut simplexml_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_simplexml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

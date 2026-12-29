@@ -1682,7 +1682,6 @@ pub static mut soap_var_class_entry: *mut zend_class_entry = ::core::ptr::null::
 pub static mut soap_url_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut soap_sdl_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2341,7 +2340,6 @@ pub unsafe extern "C" fn zm_shutdown_soap(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2360,7 +2358,6 @@ pub unsafe extern "C" fn zm_activate_soap(
     soap_globals.ref_map = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

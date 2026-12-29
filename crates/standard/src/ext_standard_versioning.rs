@@ -319,7 +319,6 @@ use php_zend_helpers::zend_string_equals_cstr;
 // Pure-Rust line: canonicalize/compare logic lives in the
 // forbid(unsafe_code) versioning_core; these adapters own the C-string
 // allocation and pass the locale ctype predicates through.
-#[no_mangle]
 pub unsafe extern "C" fn php_canonicalize_version(
     version: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {

@@ -218,7 +218,6 @@ pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V10<php_unserialize_
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V8<php_serialize_data>;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
-#[no_mangle]
 pub unsafe extern "C" fn php_statpage() {
     let mut pstat: *mut zend_stat_t = ::core::ptr::null_mut::<zend_stat_t>();
     pstat = sapi_get_stat();

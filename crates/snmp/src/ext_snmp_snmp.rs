@@ -1242,7 +1242,6 @@ pub const PF_INET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PF_INET6: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
-#[no_mangle]
 pub static mut snmp_globals: zend_snmp_globals = _zend_snmp_globals {
     valueretrieval: 0,
 };
@@ -1282,11 +1281,9 @@ static mut php_snmp_object_handlers: zend_object_handlers = _zend_object_handler
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut php_snmp_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_snmp_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -5822,7 +5819,6 @@ pub unsafe extern "C" fn zif_snmpwalk(
         SNMP_VERSION_1,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmprealwalk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5900,7 +5896,6 @@ pub unsafe extern "C" fn zif_snmp_set_enum_print(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp_set_oid_output_format(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6339,7 +6334,6 @@ pub unsafe extern "C" fn php_snmp_add_property(
     );
     zend_string_release_ex(str as *mut zend_string, true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_snmp_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
@@ -6866,7 +6860,6 @@ unsafe extern "C" fn free_php_snmp_properties(mut el: *mut zval) {
         _efree((*el).value.ptr);
     };
 }
-#[no_mangle]
 pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_prop_handler; 9]> = php_zend_helpers::SyncStatic([
         _ptp_snmp_prop_handler {
             name: b"info\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6976,7 +6969,6 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             write_func: None,
         },
     ]);
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_snmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

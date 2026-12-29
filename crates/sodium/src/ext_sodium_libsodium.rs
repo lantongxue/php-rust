@@ -1236,7 +1236,6 @@ unsafe fn sodium_separate_string(mut zv: *mut zval) {
         zend_string_forget_hash_val((*zv).value.str_0 as *mut zend_string);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_sodium(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2297,7 +2296,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_publickey(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box_publickey_from_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

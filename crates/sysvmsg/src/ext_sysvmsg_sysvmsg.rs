@@ -600,7 +600,6 @@ pub static mut sysvmsg_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub static mut sysvmsg_queue_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -664,7 +663,6 @@ unsafe extern "C" fn sysvmsg_queue_free_obj(mut object: *mut zend_object) {
     let mut sysvmsg_queue: *mut sysvmsg_queue_t = sysvmsg_queue_from_obj(object);
     zend_object_std_dtor(&raw mut (*sysvmsg_queue).std);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_sysvmsg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

@@ -411,7 +411,6 @@ unsafe fn ReleaseCharSet(mut cset: *mut CharSet) {
         _efree((*cset).ranges as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn ValidateFormat(
     mut format: *mut ::core::ffi::c_char,
     mut numVars: ::core::ffi::c_int,

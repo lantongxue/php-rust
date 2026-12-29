@@ -1850,7 +1850,6 @@ unsafe extern "C" fn spl_array_has_dimension(
     return spl_array_has_dimension_ex(true_0 != 0, object, offset, check_empty)
         as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1878,7 +1877,6 @@ pub unsafe extern "C" fn zim_ArrayObject_offsetExists(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1925,7 +1923,6 @@ pub unsafe extern "C" fn zim_ArrayObject_offsetGet(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1971,7 +1968,6 @@ pub unsafe extern "C" fn spl_array_iterator_append(
         append_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1988,7 +1984,6 @@ pub unsafe extern "C" fn zim_ArrayObject_append(
     }
     spl_array_iterator_append(&raw mut (*execute_data).This, value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2009,7 +2004,6 @@ pub unsafe extern "C" fn zim_ArrayObject_offsetUnset(
         index,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_getArrayCopy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2658,7 +2652,6 @@ pub unsafe extern "C" fn zim_ArrayObject_getIteratorClass(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2683,7 +2676,6 @@ pub unsafe extern "C" fn zim_ArrayObject_getFlags(
         & !(0xffff0000 as ::core::ffi::c_uint)) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2874,7 +2866,6 @@ unsafe extern "C" fn spl_array_object_count_elements(
     *count = spl_array_object_count_elements_helper(intern);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3111,7 +3102,6 @@ unsafe fn spl_array_method(
         (&raw mut params as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_asort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3124,7 +3114,6 @@ pub unsafe extern "C" fn zim_ArrayObject_asort(
         SPL_OPTIONAL_FLAG_SORT,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_ksort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3137,7 +3126,6 @@ pub unsafe extern "C" fn zim_ArrayObject_ksort(
         SPL_OPTIONAL_FLAG_SORT,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_uasort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3150,7 +3138,6 @@ pub unsafe extern "C" fn zim_ArrayObject_uasort(
         SPL_CALLBACK_SORT,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_uksort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3163,7 +3150,6 @@ pub unsafe extern "C" fn zim_ArrayObject_uksort(
         SPL_CALLBACK_SORT,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_natsort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3176,7 +3162,6 @@ pub unsafe extern "C" fn zim_ArrayObject_natsort(
         SPL_NAT_SORT,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_natcasesort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3189,7 +3174,6 @@ pub unsafe extern "C" fn zim_ArrayObject_natcasesort(
         SPL_NAT_SORT,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3260,7 +3244,6 @@ pub unsafe extern "C" fn zim_ArrayObject_serialize(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3430,7 +3413,6 @@ pub unsafe extern "C" fn zim_ArrayObject_unserialize(
         buf_len,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3507,7 +3489,6 @@ pub unsafe extern "C" fn zim_ArrayObject___serialize(
     }
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut tmp);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3613,7 +3594,6 @@ pub unsafe extern "C" fn zim_ArrayObject___unserialize(
         (*intern).ce_get_iterator = ce;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ArrayObject___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -1686,7 +1686,6 @@ unsafe fn spl_object_storage_contains(
     zend_string_release_ex(key.key, false);
     return found;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplObjectStorage_attach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1926,7 +1925,6 @@ unsafe extern "C" fn spl_object_storage_unset_dimension(
         (*(*offset).value.obj).handle as zend_ulong,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplObjectStorage_detach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2310,7 +2308,6 @@ pub unsafe extern "C" fn zim_SplObjectStorage_removeAllExcept(
     (*__z).value.lval = zend_hash_num_elements(&(*intern).storage) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplObjectStorage_contains(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3178,7 +3175,6 @@ pub unsafe extern "C" fn zim_SplObjectStorage___unserialize(
         (*members_zv).value.arr as *mut HashTable,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplObjectStorage___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

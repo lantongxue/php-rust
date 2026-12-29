@@ -1004,7 +1004,6 @@ unsafe extern "C" fn php_var_dump_object_prefix(
     )
     .as_ptr() as *const ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1540,7 +1539,6 @@ unsafe extern "C" fn zval_object_property_dump(
         php_debug_zval_dump(zv, level + 2 as ::core::ffi::c_int);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();

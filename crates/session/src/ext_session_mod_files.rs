@@ -703,7 +703,6 @@ pub unsafe extern "C" fn ps_open_files(
     *mod_data = data as *mut ::core::ffi::c_void;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_close_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {

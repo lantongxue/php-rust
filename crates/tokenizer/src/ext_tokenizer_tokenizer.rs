@@ -1577,7 +1577,6 @@ pub unsafe extern "C" fn zim_PhpToken___toString(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_tokenizer(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

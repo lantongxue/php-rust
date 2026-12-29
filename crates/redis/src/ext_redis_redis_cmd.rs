@@ -745,7 +745,6 @@ pub unsafe extern "C" fn redis_cmd_reset(
     );
     redis_cmd_cat_str(cmd, kw, kwlen);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_cmd_free_ctx(mut cmd: *mut RedisCmd) {
     redis_cmd_ctx_free((*cmd).ctx);
     memset(

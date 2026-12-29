@@ -1324,7 +1324,6 @@ pub const INTERSECT_COMP_DATA_INTERNAL: ::core::ffi::c_int = 0 as ::core::ffi::c
 pub const INTERSECT_COMP_DATA_USER: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const INTERSECT_COMP_KEY_INTERNAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const INTERSECT_COMP_KEY_USER: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut array_globals: zend_array_globals = _zend_array_globals {
     multisort_func: ::core::ptr::null::<bucket_compare_func_t>() as *mut bucket_compare_func_t,
     compare_deprecation_thrown: false,
@@ -6846,7 +6845,6 @@ unsafe fn php_valid_var_name(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_prefix_varname(
     mut result: *mut zval,
     mut prefix: *mut zend_string,
@@ -14717,7 +14715,6 @@ pub unsafe extern "C" fn zif_array_slice(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_array_merge_recursive(
     mut dest: *mut HashTable,
     mut src: *mut HashTable,
@@ -15191,7 +15188,6 @@ pub unsafe extern "C" fn php_array_merge(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_array_replace_recursive(
     mut dest: *mut HashTable,
     mut src: *mut HashTable,

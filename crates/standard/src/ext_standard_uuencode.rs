@@ -356,7 +356,6 @@ use php_zend_helpers::zend_string_truncate;
 
 use php_zend_helpers::zend_string_efree;
 
-#[no_mangle]
 pub unsafe extern "C" fn php_uuencode(
     src: *const ::core::ffi::c_char,
     src_len: size_t,

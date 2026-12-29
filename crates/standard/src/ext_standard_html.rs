@@ -1875,7 +1875,6 @@ extern "C" fn determine_entity_table(
     }
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_unescape_html_entities(
     mut str: *mut zend_string,
     mut all: ::core::ffi::c_int,

@@ -2435,7 +2435,6 @@ pub static mut defaultEncoding: [encode; 74] = {
 #[no_mangle]
 pub static numDefaultEncodings: ::core::ffi::c_int = (::core::mem::size_of::<[encode; 74]>() as usize)
         .wrapping_div(::core::mem::size_of::<encode>() as usize) as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn whiteSpace_replace(mut str: *mut xmlChar) {
     let len = strlen(str as *const ::core::ffi::c_char);
     crate::soap_core::whitespace_replace(::core::slice::from_raw_parts_mut(

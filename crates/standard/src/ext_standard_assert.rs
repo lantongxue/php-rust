@@ -593,7 +593,6 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zval_try_get_string;
 
-#[no_mangle]
 pub static mut assert_globals: zend_assert_globals = _zend_assert_globals {
     callback: _zval_struct {
         value: _zend_value { lval: 0 },

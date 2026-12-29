@@ -949,7 +949,6 @@ unsafe extern "C" fn php_password_bcrypt_hash(
     }
     return result;
 }
-#[no_mangle]
 pub static mut php_password_algo_bcrypt: php_password_algo = {
     _php_password_algo {
         name: b"bcrypt\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1266,7 +1265,6 @@ unsafe extern "C" fn php_password_argon2i_hash(
 ) -> *mut zend_string {
     return php_password_argon2_hash(password, options, php_password_kdf::Variant::I);
 }
-#[no_mangle]
 pub static mut php_password_algo_argon2i: php_password_algo = {
     _php_password_algo {
         name: b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1305,7 +1303,6 @@ unsafe extern "C" fn php_password_argon2id_hash(
 ) -> *mut zend_string {
     return php_password_argon2_hash(password, options, php_password_kdf::Variant::Id);
 }
-#[no_mangle]
 pub static mut php_password_algo_argon2id: php_password_algo = {
     _php_password_algo {
         name: b"argon2id\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1378,7 +1375,6 @@ pub unsafe extern "C" fn zm_shutdown_password(
     zend_hash_destroy(&raw mut php_password_algos);
     return SUCCESS;
 }
-#[no_mangle]
 pub extern "C" fn php_password_algo_default() -> *const php_password_algo {
     return &raw const php_password_algo_bcrypt;
 }
@@ -1417,7 +1413,6 @@ unsafe fn php_password_algo_find_zval(
     }
     return ::core::ptr::null::<php_password_algo>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_password_algo_extract_ident(
     mut hash: *const zend_string,
 ) -> *mut zend_string {
@@ -1442,7 +1437,6 @@ pub unsafe extern "C" fn php_password_algo_extract_ident(
         false,
     ) as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_password_algo_identify_ex(
     mut hash: *const zend_string,
     mut default_algo: *const php_password_algo,

@@ -15393,7 +15393,6 @@ pub unsafe extern "C" fn get_sdl(
     }
     return sdl;
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_sdl_impl(mut handle: *mut ::core::ffi::c_void) {
     let mut tmp: sdlPtr = handle as sdlPtr;
     zend_hash_destroy(&raw mut (*tmp).functions);

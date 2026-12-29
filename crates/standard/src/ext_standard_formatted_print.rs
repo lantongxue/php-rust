@@ -993,7 +993,6 @@ unsafe fn php_sprintf_getnumber(
 }
 pub const ARG_NUM_NEXT: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const ARG_NUM_INVALID: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
-#[no_mangle]
 pub unsafe extern "C" fn php_sprintf_get_argnum(
     mut format: *mut *mut ::core::ffi::c_char,
     mut format_len: *mut size_t,

@@ -421,7 +421,6 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-#[no_mangle]
 pub static mut sysvshm_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -520,9 +519,7 @@ pub static mut sysvshm_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub static mut php_sysvshm: sysvshm_module = sysvshm_module { init_mem: 0 };
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_sysvshm(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

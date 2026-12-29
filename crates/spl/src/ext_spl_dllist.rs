@@ -1286,7 +1286,6 @@ unsafe extern "C" fn spl_dllist_object_get_gc(
     zend_get_gc_buffer_use(gc_buffer, gc_data as *mut *mut zval, gc_data_count);
     return zend_std_get_properties(obj);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplDoublyLinkedList_push(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1351,7 +1350,6 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_pop(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplDoublyLinkedList_shift(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

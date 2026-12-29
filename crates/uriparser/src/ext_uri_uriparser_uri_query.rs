@@ -102,7 +102,6 @@ pub unsafe extern "C" fn uriComposeQueryCharsRequiredA(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryCharsRequiredExA(
     mut queryList: *const UriQueryListA,
     mut charsRequired: *mut ::core::ffi::c_int,
@@ -139,7 +138,6 @@ pub unsafe extern "C" fn uriComposeQueryA(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryExA(
     mut dest: *mut ::core::ffi::c_char,
     mut queryList: *const UriQueryListA,
@@ -542,7 +540,6 @@ unsafe fn uriAppendQueryItemA(
 pub unsafe extern "C" fn uriFreeQueryListA(mut queryList: *mut UriQueryListA) {
     uriFreeQueryListMmA(queryList, ::core::ptr::null_mut::<UriMemoryManager>());
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriFreeQueryListMmA(
     mut queryList: *mut UriQueryListA,
     mut memory: *mut UriMemoryManager,
@@ -742,7 +739,6 @@ pub unsafe extern "C" fn uriComposeQueryCharsRequiredW(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryCharsRequiredExW(
     mut queryList: *const UriQueryListW,
     mut charsRequired: *mut ::core::ffi::c_int,
@@ -779,7 +775,6 @@ pub unsafe extern "C" fn uriComposeQueryW(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryExW(
     mut dest: *mut wchar_t,
     mut queryList: *const UriQueryListW,
@@ -1170,7 +1165,6 @@ unsafe fn uriAppendQueryItemW(
 pub unsafe extern "C" fn uriFreeQueryListW(mut queryList: *mut UriQueryListW) {
     uriFreeQueryListMmW(queryList, ::core::ptr::null_mut::<UriMemoryManager>());
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriFreeQueryListMmW(
     mut queryList: *mut UriQueryListW,
     mut memory: *mut UriMemoryManager,
