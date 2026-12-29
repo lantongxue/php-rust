@@ -691,12 +691,12 @@ fn php_finfo_fetch_object(
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut finfo_object;
 }
-unsafe extern "C" fn finfo_objects_free(mut object: *mut zend_object) {
+unsafe fn finfo_objects_free(mut object: *mut zend_object) {
     let mut intern: *mut finfo_object = php_finfo_fetch_object(&mut *(object));
     magic_close((*intern).magic as magic_t);
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-pub unsafe extern "C" fn finfo_objects_new(
+pub unsafe fn finfo_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut finfo_object = ::core::ptr::null_mut::<finfo_object>();

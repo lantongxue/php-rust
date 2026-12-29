@@ -4386,7 +4386,7 @@ unsafe fn igbinary_serialize_object(
         && (*(*(*z).value.obj).handlers).get_properties_for.is_none()
         && (*(*(*z).value.obj).handlers).get_properties
             == Some(
-                zend_std_get_properties
+                php_zend_helpers::transmute_const(zend_std_get_properties as *const ())
                    ,
             ) && !zend_object_is_lazy(&*((*z).value.obj))
     {
@@ -9194,7 +9194,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"igbinary.compact_strings\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -9202,7 +9202,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -9217,7 +9217,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"igbinary.unserialize_max_depth\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

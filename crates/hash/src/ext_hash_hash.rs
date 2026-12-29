@@ -3861,7 +3861,7 @@ pub unsafe fn zim_HashContext___construct(
         0 as zend_long,
     );
 }
-unsafe extern "C" fn php_hashcontext_create(mut ce: *mut zend_class_entry) -> *mut zend_object {
+unsafe fn php_hashcontext_create(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut objval: *mut php_hashcontext_object = zend_object_alloc(
         ::core::mem::size_of::<php_hashcontext_object>() as size_t,
         ce,
@@ -3887,11 +3887,11 @@ unsafe fn php_hashcontext_dtor(mut obj: *mut zend_object) {
         (*hash).key = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
 }
-unsafe extern "C" fn php_hashcontext_free(mut obj: *mut zend_object) {
+unsafe fn php_hashcontext_free(mut obj: *mut zend_object) {
     php_hashcontext_dtor(obj);
     zend_object_std_dtor(obj);
 }
-unsafe extern "C" fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut zend_object {
+unsafe fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut zend_object {
     let mut oldobj: *mut php_hashcontext_object = php_hashcontext_from_object(zobj);
     let mut znew: *mut zend_object = php_hashcontext_create((*zobj).ce as *mut zend_class_entry);
     let mut newobj: *mut php_hashcontext_object = php_hashcontext_from_object(znew);

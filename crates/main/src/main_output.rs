@@ -757,7 +757,7 @@ unsafe fn php_output_header() {
         }
     }
 }
-unsafe extern "C" fn reverse_conflict_dtor(mut zv: *mut zval) {
+unsafe fn reverse_conflict_dtor(mut zv: *mut zval) {
     let mut ht: *mut HashTable = (*zv).value.ptr as *mut HashTable;
     zend_hash_destroy(ht);
 }

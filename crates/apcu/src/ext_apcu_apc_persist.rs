@@ -761,7 +761,7 @@ unsafe fn apc_persist_copy_ht(
     zend_gc_set_refcount(&mut (*ht).gc, 1 as uint32_t);
     (*ht).gc.u.type_info = (7 as ::core::ffi::c_int | GC_PERSISTENT << GC_FLAGS_SHIFT)
         as uint32_t;
-    (*ht).pDestructor = Some(zval_ptr_dtor);
+    (*ht).pDestructor = Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ()));
     (*ht).u.flags |= HASH_FLAG_STATIC_KEYS as uint32_t;
     if php_zend_type_core::value_is_zero((*ht).nNumUsed) {
         (*ht).u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;

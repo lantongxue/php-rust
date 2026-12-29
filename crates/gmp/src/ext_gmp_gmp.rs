@@ -1006,7 +1006,7 @@ unsafe fn gmp_zend_parse_arg_into_mpz(
         false_0 != 0,
     );
 }
-unsafe extern "C" fn gmp_free_object_storage(mut obj: *mut zend_object) {
+unsafe fn gmp_free_object_storage(mut obj: *mut zend_object) {
     let mut intern: *mut gmp_object = php_gmp_object_from_zend_object(obj);
     __gmpz_clear(&raw mut (*intern).num as mpz_ptr);
     zend_object_std_dtor(&raw mut (*intern).std);
@@ -1026,7 +1026,7 @@ unsafe fn gmp_create_object_ex(
     *gmpnum_target = &raw mut (*intern).num as *mut __mpz_struct as mpz_ptr;
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn gmp_create_object(
+unsafe fn gmp_create_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut gmpnum_dummy: mpz_ptr = ::core::ptr::null_mut::<__mpz_struct>();
@@ -1038,7 +1038,7 @@ unsafe fn gmp_create(mut target: *mut zval, mut gmpnum_target: *mut mpz_ptr) {
     (*__z).value.obj = gmp_create_object_ex(gmp_ce, gmpnum_target) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-unsafe extern "C" fn gmp_cast_object(
+unsafe fn gmp_cast_object(
     mut readobj: *mut zend_object,
     mut writeobj: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -1106,7 +1106,7 @@ unsafe extern "C" fn gmp_cast_object(
         _ => return FAILURE,
     };
 }
-unsafe extern "C" fn gmp_get_debug_info(
+unsafe fn gmp_get_debug_info(
     mut obj: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -1132,7 +1132,7 @@ unsafe extern "C" fn gmp_get_debug_info(
     );
     return ht;
 }
-unsafe extern "C" fn gmp_clone_obj(mut obj: *mut zend_object) -> *mut zend_object {
+unsafe fn gmp_clone_obj(mut obj: *mut zend_object) -> *mut zend_object {
     let mut old_object: *mut gmp_object = php_gmp_object_from_zend_object(obj);
     let mut new_object: *mut gmp_object = php_gmp_object_from_zend_object(
         gmp_create_object((*obj).ce as *mut zend_class_entry),
@@ -1513,7 +1513,7 @@ unsafe fn gmp_do_operation_ex(
         _ => return FAILURE,
     };
 }
-unsafe extern "C" fn gmp_do_operation(
+unsafe fn gmp_do_operation(
     mut opcode: uint8_t,
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -1541,7 +1541,7 @@ unsafe extern "C" fn gmp_do_operation(
     }
     return retval;
 }
-unsafe extern "C" fn gmp_compare(
+unsafe fn gmp_compare(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1592,7 +1592,7 @@ unsafe extern "C" fn gmp_compare(
         1 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn gmp_serialize(
+unsafe fn gmp_serialize(
     mut object: *mut zval,
     mut buffer: *mut *mut ::core::ffi::c_uchar,
     mut buf_len: *mut size_t,
@@ -1631,7 +1631,7 @@ unsafe extern "C" fn gmp_serialize(
     zend_string_release_ex(buf.s as *mut zend_string, false);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn gmp_unserialize(
+unsafe fn gmp_unserialize(
     mut object: *mut zval,
     mut ce: *mut zend_class_entry,
     mut buf: *const ::core::ffi::c_uchar,

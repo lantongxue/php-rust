@@ -3011,7 +3011,7 @@ unsafe fn dom_overwrite_prop_handler(
         hnd as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn dom_get_property_ptr_ptr(
+unsafe fn dom_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -3066,7 +3066,7 @@ unsafe fn dom_get_prop_handler(
     }
     return hnd;
 }
-pub unsafe extern "C" fn dom_read_property(
+pub unsafe fn dom_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -3096,7 +3096,7 @@ pub unsafe extern "C" fn dom_read_property(
     }
     return retval;
 }
-pub unsafe extern "C" fn dom_write_property(
+pub unsafe fn dom_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -3158,7 +3158,7 @@ pub unsafe extern "C" fn dom_write_property(
     return zend_std_write_property(object, name, value as *mut zval, cache_slot)
         as *mut zval;
 }
-unsafe extern "C" fn dom_property_exists(
+unsafe fn dom_property_exists(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut check_empty: ::core::ffi::c_int,
@@ -3190,7 +3190,7 @@ unsafe extern "C" fn dom_property_exists(
     }
     return retval as ::core::ffi::c_int;
 }
-unsafe extern "C" fn dom_unset_property(
+unsafe fn dom_unset_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -3287,7 +3287,7 @@ unsafe fn dom_get_debug_info_helper(
     dom_globals.suppress_warnings = false_0 != 0;
     return debug_info;
 }
-unsafe extern "C" fn dom_get_debug_info(
+unsafe fn dom_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -3421,7 +3421,7 @@ unsafe fn dom_update_refcount_after_clone(
         php_dom_update_document_after_clone(original, original_node, clone, cloned_node);
     }
 }
-unsafe extern "C" fn dom_objects_store_clone_obj(
+unsafe fn dom_objects_store_clone_obj(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
     let mut intern: *mut dom_object = php_dom_obj_from_obj(zobject);
@@ -3478,7 +3478,7 @@ unsafe extern "C" fn dom_objects_store_clone_obj(
     zend_objects_clone_members(&raw mut (*clone).std, &raw mut (*intern).std);
     return &raw mut (*clone).std;
 }
-unsafe extern "C" fn dom_modern_element_clone_obj(
+unsafe fn dom_modern_element_clone_obj(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
     let mut clone: *mut zend_object = dom_objects_store_clone_obj(zobject);
@@ -3495,7 +3495,7 @@ unsafe extern "C" fn dom_modern_element_clone_obj(
     }
     return clone;
 }
-unsafe extern "C" fn dom_clone_obj_unset_children_property(
+unsafe fn dom_clone_obj_unset_children_property(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
     let mut clone: *mut zend_object = dom_objects_store_clone_obj(zobject);
@@ -3507,7 +3507,7 @@ unsafe extern "C" fn dom_clone_obj_unset_children_property(
     }
     return clone;
 }
-unsafe extern "C" fn dom_object_namespace_node_clone_obj(
+unsafe fn dom_object_namespace_node_clone_obj(
     mut zobject: *mut zend_object,
 ) -> *mut zend_object {
     let mut intern: *mut dom_object_namespace_node = php_dom_namespace_node_obj_from_obj(
@@ -3545,7 +3545,7 @@ unsafe extern "C" fn dom_object_namespace_node_clone_obj(
     zend_objects_clone_members(clone, &raw mut (*intern).dom.std);
     return clone;
 }
-unsafe extern "C" fn dom_token_list_new(
+unsafe fn dom_token_list_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut dom_token_list_object = zend_object_alloc(
@@ -7950,7 +7950,7 @@ pub unsafe fn node_list_unlink(mut node: xmlNodePtr) {
         node = next;
     }
 }
-pub unsafe extern "C" fn dom_objects_free_storage(mut object: *mut zend_object) {
+pub unsafe fn dom_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut dom_object = php_dom_obj_from_obj(object);
     zend_object_std_dtor(&raw mut (*intern).std);
     let mut ptr: *mut php_libxml_node_ptr = (*intern).ptr as *mut php_libxml_node_ptr;
@@ -7998,13 +7998,13 @@ unsafe fn dom_objects_set_class(
     dom_objects_set_class_ex(class_type, intern);
     return intern;
 }
-pub unsafe extern "C" fn dom_objects_new(
+pub unsafe fn dom_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut dom_object = dom_objects_set_class(class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn dom_objects_namespace_node_new(
+unsafe fn dom_objects_namespace_node_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut dom_object_namespace_node = zend_object_alloc(
@@ -8014,7 +8014,7 @@ unsafe extern "C" fn dom_objects_namespace_node_new(
     dom_objects_set_class_ex(class_type, &raw mut (*intern).dom);
     return &raw mut (*intern).dom.std;
 }
-unsafe extern "C" fn dom_object_namespace_node_free_storage(
+unsafe fn dom_object_namespace_node_free_storage(
     mut object: *mut zend_object,
 ) {
     let mut intern: *mut dom_object_namespace_node = php_dom_namespace_node_obj_from_obj(
@@ -8025,7 +8025,7 @@ unsafe extern "C" fn dom_object_namespace_node_free_storage(
     }
     dom_objects_free_storage(object);
 }
-pub unsafe extern "C" fn dom_xpath_objects_new(
+pub unsafe fn dom_xpath_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut dom_xpath_object = zend_object_alloc(
@@ -8044,7 +8044,7 @@ unsafe fn dom_zend_string_release_from_char_pointer(mut ptr: *mut xmlChar) {
         ptr.offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string,
     );
 }
-pub unsafe extern "C" fn dom_nnodemap_objects_free_storage(
+pub unsafe fn dom_nnodemap_objects_free_storage(
     mut object: *mut zend_object,
 ) {
     let mut intern: *mut dom_object = php_dom_obj_from_obj(object);
@@ -8081,7 +8081,7 @@ pub unsafe extern "C" fn dom_nnodemap_objects_free_storage(
     php_libxml_decrement_doc_ref(intern as *mut php_libxml_node_object);
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-pub unsafe extern "C" fn dom_nnodemap_objects_new(
+pub unsafe fn dom_nnodemap_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut dom_object = dom_objects_set_class(class_type);
@@ -8913,7 +8913,7 @@ unsafe fn dom_nodemap_or_nodelist_process_offset_as_named(
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn dom_nodelist_read_dimension(
+unsafe fn dom_nodelist_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -8944,7 +8944,7 @@ unsafe extern "C" fn dom_nodelist_read_dimension(
     );
     return rv;
 }
-unsafe extern "C" fn dom_nodelist_has_dimension(
+unsafe fn dom_nodelist_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -9071,7 +9071,7 @@ pub unsafe fn php_dom_get_content_into_zval(
         return;
     };
 }
-unsafe extern "C" fn dom_nodemap_read_dimension(
+unsafe fn dom_nodemap_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -9117,7 +9117,7 @@ unsafe extern "C" fn dom_nodemap_read_dimension(
         .expect("non-null function pointer")(map as *mut dom_nnodemap_object, lval, rv);
     return rv;
 }
-unsafe extern "C" fn dom_nodemap_has_dimension(
+unsafe fn dom_nodemap_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -9147,7 +9147,7 @@ unsafe extern "C" fn dom_nodemap_has_dimension(
         && offset < php_dom_get_namednodemap_length(php_dom_obj_from_obj(object)))
         as ::core::ffi::c_int;
 }
-unsafe extern "C" fn dom_modern_nodemap_read_dimension(
+unsafe fn dom_modern_nodemap_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -9209,7 +9209,7 @@ unsafe extern "C" fn dom_modern_nodemap_read_dimension(
     }
     return rv;
 }
-unsafe extern "C" fn dom_modern_nodemap_has_dimension(
+unsafe fn dom_modern_nodemap_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,

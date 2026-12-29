@@ -314,7 +314,7 @@ pub unsafe fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTable {
     _zend_hash_init(
         new_hash,
         zend_hash_num_elements(&*(hash)),
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     let mut __ht: *const HashTable = hash;

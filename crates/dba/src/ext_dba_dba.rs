@@ -1795,7 +1795,7 @@ unsafe fn dba_close_connection(mut connection: *mut dba_connection) {
         (*connection).hash = ::core::ptr::null_mut::<zend_string>();
     }
 }
-unsafe extern "C" fn dba_connection_create_object(
+unsafe fn dba_connection_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut dba_connection = zend_object_alloc(
@@ -1806,7 +1806,7 @@ unsafe extern "C" fn dba_connection_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn dba_connection_get_constructor(
+unsafe fn dba_connection_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1816,7 +1816,7 @@ unsafe extern "C" fn dba_connection_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn dba_connection_cast_object(
+unsafe fn dba_connection_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -1836,14 +1836,14 @@ fn dba_connection_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut dba_connection;
 }
-unsafe extern "C" fn dba_connection_free_obj(mut obj: *mut zend_object) {
+unsafe fn dba_connection_free_obj(mut obj: *mut zend_object) {
     let mut connection: *mut dba_connection = dba_connection_from_obj(obj);
     if php_zend_type_core::ptr_is_present((*connection).info.is_null()) {
         dba_close_connection(connection);
     }
     zend_object_std_dtor(&raw mut (*connection).std);
 }
-unsafe extern "C" fn OnUpdateDefaultHandler(
+unsafe fn OnUpdateDefaultHandler(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1957,7 +1957,7 @@ pub unsafe fn zm_startup_dba(
            ,
     );
     dba_connection_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     return SUCCESS;

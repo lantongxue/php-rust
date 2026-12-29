@@ -1344,7 +1344,7 @@ static mut OPTIONS: [opt_struct; 18] = [
         opt_name: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     },
 ];
-unsafe extern "C" fn user_config_cache_entry_dtor(mut el: *mut zval) {
+unsafe fn user_config_cache_entry_dtor(mut el: *mut zval) {
     let mut entry: *mut user_config_cache_entry = (*el).value.ptr
         as *mut user_config_cache_entry;
     zend_hash_destroy((*entry).user_config);
@@ -2411,7 +2411,7 @@ unsafe fn php_cgi_ini_activate_user_config(
         _zend_hash_init(
             (*entry).user_config,
             0 as uint32_t,
-            Some(config_zval_dtor),
+            Some(php_zend_helpers::transmute_const(config_zval_dtor as *const ())),
             true,
         );
         zend_hash_str_update_ptr(
@@ -6131,7 +6131,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"cgi.rfc2616_headers\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -6139,7 +6139,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -6153,7 +6153,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"cgi.nph\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -6161,7 +6161,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -6175,7 +6175,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"cgi.fix_pathinfo\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 2 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -6183,7 +6183,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -6195,7 +6195,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"cgi.discard_path\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 3 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -6203,7 +6203,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -6216,7 +6216,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"fastcgi.script_path_encoded\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 4 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -6224,7 +6224,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -6236,7 +6236,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"fastcgi.logging\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 5 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -6244,7 +6244,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -6256,7 +6256,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"fastcgi.error_header\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -6273,7 +6273,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"fpm.config\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

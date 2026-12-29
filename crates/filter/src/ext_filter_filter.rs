@@ -1033,7 +1033,7 @@ pub static mut filter_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn UpdateDefaultFilter(
+unsafe fn UpdateDefaultFilter(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1062,7 +1062,7 @@ unsafe extern "C" fn UpdateDefaultFilter(
     filter_globals.default_filter = FILTER_DEFAULT as zend_long;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateFlags(
+unsafe fn OnUpdateFlags(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,

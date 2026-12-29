@@ -567,7 +567,7 @@ pub unsafe fn zim_Dom_HTMLCollection_namedItem(
         (*execute_data).This.value.obj as *mut zend_object,
     );
 }
-pub unsafe extern "C" fn dom_html_collection_read_dimension(
+pub unsafe fn dom_html_collection_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -601,7 +601,7 @@ pub unsafe extern "C" fn dom_html_collection_read_dimension(
     }
     return rv;
 }
-pub unsafe extern "C" fn dom_html_collection_has_dimension(
+pub unsafe fn dom_html_collection_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -628,7 +628,7 @@ pub unsafe extern "C" fn dom_html_collection_has_dimension(
             as ::core::ffi::c_int
     };
 }
-pub unsafe extern "C" fn dom_html_collection_get_gc(
+pub unsafe fn dom_html_collection_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,

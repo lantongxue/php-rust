@@ -1040,7 +1040,7 @@ pub static mut exif_globals: zend_exif_globals = _zend_exif_globals {
         as *mut ::core::ffi::c_char,
     tag_table_cache: ::core::ptr::null::<HashTable>() as *mut HashTable,
 };
-pub unsafe extern "C" fn OnUpdateEncode(
+pub unsafe fn OnUpdateEncode(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1079,7 +1079,7 @@ pub unsafe extern "C" fn OnUpdateEncode(
     }
     return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
 }
-pub unsafe extern "C" fn OnUpdateDecode(
+pub unsafe fn OnUpdateDecode(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -5269,7 +5269,7 @@ unsafe fn exif_make_tag_ht(
     }
     return ht;
 }
-unsafe extern "C" fn exif_tag_ht_dtor(mut zv: *mut zval) {
+unsafe fn exif_tag_ht_dtor(mut zv: *mut zval) {
     let mut ht: *mut HashTable = (*zv).value.ptr as *mut HashTable;
     zend_hash_destroy(ht);
     free(ht as *mut ::core::ffi::c_void);

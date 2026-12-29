@@ -545,7 +545,7 @@ pub const PHP_INI_STAGE_STARTUP: ::core::ffi::c_int = ZEND_INI_STAGE_STARTUP;
 pub const PHP_INI_STAGE_SHUTDOWN: ::core::ffi::c_int = ZEND_INI_STAGE_SHUTDOWN;
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const PHP_INI_STAGE_DEACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_DEACTIVATE;
-pub unsafe extern "C" fn OnUpdateBaseDir(
+pub unsafe fn OnUpdateBaseDir(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,

@@ -1614,7 +1614,7 @@ static mut php_gd_image_object_handlers: zend_object_handlers = _zend_object_han
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn php_gd_image_object_get_constructor(
+unsafe fn php_gd_image_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1637,7 +1637,7 @@ pub unsafe fn php_gd_libgdimageptr_from_zval_p(
     return (*php_gd_exgdimage_from_zobj_p((*zp).value.obj as *mut zend_object)).image
         as *mut gdImageStruct;
 }
-pub unsafe extern "C" fn php_gd_image_object_create(
+pub unsafe fn php_gd_image_object_create(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_gd_image_object = zend_object_alloc(
@@ -1648,7 +1648,7 @@ pub unsafe extern "C" fn php_gd_image_object_create(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn php_gd_image_object_free(mut intern: *mut zend_object) {
+unsafe fn php_gd_image_object_free(mut intern: *mut zend_object) {
     let mut img_obj_ptr: *mut php_gd_image_object = php_gd_exgdimage_from_zobj_p(intern);
     if php_zend_type_core::ptr_is_present((*img_obj_ptr).image.is_null()) {
         gdImageDestroy((*img_obj_ptr).image);
@@ -1657,7 +1657,7 @@ unsafe extern "C" fn php_gd_image_object_free(mut intern: *mut zend_object) {
     zval_ptr_dtor(&raw mut (*img_obj_ptr).tile);
     zend_object_std_dtor(intern);
 }
-unsafe extern "C" fn php_gd_image_object_get_gc(
+unsafe fn php_gd_image_object_get_gc(
     mut intern: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -1705,7 +1705,7 @@ unsafe fn php_gd_object_minit_helper() {
            ,
     );
     php_gd_image_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     php_gd_image_object_handlers.offset = 40 as ::core::ffi::c_ulong
@@ -1753,7 +1753,7 @@ fn php_gd_font_object_to_zend_object(
     return (obj.wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut zend_object)
         .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
-unsafe extern "C" fn php_gd_font_object_create(
+unsafe fn php_gd_font_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut obj: *mut php_gd_font_object = zend_object_alloc(
@@ -1767,7 +1767,7 @@ unsafe extern "C" fn php_gd_font_object_create(
     (*zobj).handlers = &raw mut php_gd_font_object_handlers;
     return zobj;
 }
-unsafe extern "C" fn php_gd_font_object_free(mut zobj: *mut zend_object) {
+unsafe fn php_gd_font_object_free(mut zobj: *mut zend_object) {
     let mut obj: *mut php_gd_font_object = php_gd_font_object_from_zend_object(zobj);
     if php_zend_type_core::ptr_is_present((*obj).font.is_null()) {
         if !(*(*obj).font).data.is_null() {
@@ -1778,7 +1778,7 @@ unsafe extern "C" fn php_gd_font_object_free(mut zobj: *mut zend_object) {
     }
     zend_object_std_dtor(zobj);
 }
-unsafe extern "C" fn php_gd_font_object_get_constructor(
+unsafe fn php_gd_font_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -34672,7 +34672,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

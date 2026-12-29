@@ -368,13 +368,13 @@ pub unsafe fn listformatter_register_class() {
     ] {
         declare_long_const(ce, name, value);
     }
-    (*ce).create_object = Some(listformatter_create_object);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(listformatter_create_object as *const ()));
     ::core::ptr::copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
         &raw mut LISTFORMATTER_HANDLERS,
         1,
     );
     LISTFORMATTER_HANDLERS.offset = INTL_OBJECT_ZO_OFFSET as i32;
-    LISTFORMATTER_HANDLERS.free_obj = Some(listformatter_free_obj);
+    LISTFORMATTER_HANDLERS.free_obj = Some(php_zend_helpers::transmute_const(listformatter_free_obj as *const ()));
     LISTFORMATTER_HANDLERS.clone_obj = None;
 }

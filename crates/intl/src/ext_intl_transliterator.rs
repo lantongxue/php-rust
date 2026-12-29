@@ -1120,7 +1120,7 @@ unsafe fn register_class_transliterator() -> *mut zend_class_entry {
 /// transliterator_register_Transliterator_class()
 pub unsafe fn transliterator_register_Transliterator_class() {
     Transliterator_ce_ptr = register_class_transliterator();
-    (*Transliterator_ce_ptr).create_object = Some(transliterator_object_create);
+    (*Transliterator_ce_ptr).create_object = Some(php_zend_helpers::transmute_const(transliterator_object_create as *const ()));
     (*Transliterator_ce_ptr).default_object_handlers =
         &raw const Transliterator_handlers as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
@@ -1129,6 +1129,6 @@ pub unsafe fn transliterator_register_Transliterator_class() {
         1,
     );
     Transliterator_handlers.offset = INTL_OBJECT_ZO_OFFSET as i32;
-    Transliterator_handlers.free_obj = Some(transliterator_objects_free);
-    Transliterator_handlers.clone_obj = Some(transliterator_clone_obj);
+    Transliterator_handlers.free_obj = Some(php_zend_helpers::transmute_const(transliterator_objects_free as *const ()));
+    Transliterator_handlers.clone_obj = Some(php_zend_helpers::transmute_const(transliterator_clone_obj as *const ()));
 }

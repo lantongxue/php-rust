@@ -909,7 +909,7 @@ unsafe fn dom_xpath_intern_for_doc(
     }
     return &raw mut (*xpath_obj).dom;
 }
-pub unsafe extern "C" fn dom_xpath_objects_free_storage(mut object: *mut zend_object) {
+pub unsafe fn dom_xpath_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut dom_xpath_object = php_xpath_obj_from_obj(object);
     zend_object_std_dtor(&raw mut (*intern).dom.std);
     if php_zend_type_core::ptr_is_present((*intern).dom.ptr.is_null()) {
@@ -920,7 +920,7 @@ pub unsafe extern "C" fn dom_xpath_objects_free_storage(mut object: *mut zend_ob
     }
     php_dom_xpath_callbacks_dtor(&raw mut (*intern).xpath_callbacks);
 }
-pub unsafe extern "C" fn dom_xpath_get_gc(
+pub unsafe fn dom_xpath_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,

@@ -567,7 +567,7 @@ pub unsafe extern "C" fn dom_modern_nodelist_get_index(
     }
     return ret;
 }
-pub unsafe extern "C" fn dom_modern_nodelist_read_dimension(
+pub unsafe fn dom_modern_nodelist_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -597,7 +597,7 @@ pub unsafe extern "C" fn dom_modern_nodelist_read_dimension(
     );
     return rv;
 }
-pub unsafe extern "C" fn dom_modern_nodelist_has_dimension(
+pub unsafe fn dom_modern_nodelist_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,

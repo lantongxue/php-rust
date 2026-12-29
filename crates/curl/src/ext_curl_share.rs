@@ -1221,12 +1221,12 @@ pub unsafe fn zif_curl_share_init_persistent(
     }
     zval_ptr_dtor(&raw mut share_opts_prop);
 }
-pub unsafe extern "C" fn curl_share_free_persistent_curlsh(mut data: *mut zval) {
+pub unsafe fn curl_share_free_persistent_curlsh(mut data: *mut zval) {
     let mut handle: *mut ::core::ffi::c_void = (*data).value.ptr
         as *mut ::core::ffi::c_void;
     curl_share_cleanup(handle);
 }
-unsafe extern "C" fn curl_share_create_object(
+unsafe fn curl_share_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_curlsh = zend_object_alloc(
@@ -1237,7 +1237,7 @@ unsafe extern "C" fn curl_share_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn curl_share_get_constructor(
+unsafe fn curl_share_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1247,7 +1247,7 @@ unsafe extern "C" fn curl_share_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-pub unsafe extern "C" fn curl_share_free_obj(mut object: *mut zend_object) {
+pub unsafe fn curl_share_free_obj(mut object: *mut zend_object) {
     let mut sh: *mut php_curlsh = curl_share_from_obj(object);
     curl_share_cleanup((*sh).share);
     zend_object_std_dtor(&raw mut (*sh).std);
@@ -1301,7 +1301,7 @@ pub unsafe fn curl_share_register_handlers() {
     );
     curl_share_handlers.clone_obj = None;
     curl_share_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
 }
@@ -1333,7 +1333,7 @@ static mut curl_share_persistent_handlers: zend_object_handlers = _zend_object_h
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn curl_share_persistent_get_constructor(
+unsafe fn curl_share_persistent_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1362,7 +1362,7 @@ pub unsafe fn curl_share_persistent_register_handlers() {
     );
     curl_share_persistent_handlers.clone_obj = None;
     curl_share_persistent_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
 }

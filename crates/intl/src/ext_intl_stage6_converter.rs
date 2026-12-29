@@ -1288,7 +1288,7 @@ pub unsafe extern "C" fn php_converter_minit(
     for (name, value) in UCONVERTER_CONSTS {
         declare_long_const(ce, name, *value);
     }
-    (*ce).create_object = Some(conv_create_object);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(conv_create_object as *const ()));
     (*ce).default_object_handlers = &raw const CONV_HANDLERS as *const ::core::ffi::c_void;
     init_handlers(
         &raw mut CONV_HANDLERS,

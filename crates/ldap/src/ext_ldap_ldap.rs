@@ -1541,7 +1541,7 @@ fn ldap_link_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(48 as ::core::ffi::c_ulong as isize)) as *mut ldap_linkdata;
 }
-unsafe extern "C" fn ldap_link_create_object(
+unsafe fn ldap_link_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut ldap_linkdata = zend_object_alloc(
@@ -1552,7 +1552,7 @@ unsafe extern "C" fn ldap_link_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn ldap_link_get_constructor(
+unsafe fn ldap_link_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1570,7 +1570,7 @@ unsafe fn ldap_link_free(mut ld: *mut ldap_linkdata) {
     }
     ldap_globals.num_links -= 1;
 }
-unsafe extern "C" fn ldap_link_free_obj(mut obj: *mut zend_object) {
+unsafe fn ldap_link_free_obj(mut obj: *mut zend_object) {
     let mut ld: *mut ldap_linkdata = ldap_link_from_obj(obj);
     if php_zend_type_core::ptr_is_present((*ld).link.is_null()) {
         ldap_link_free(ld);
@@ -1584,7 +1584,7 @@ fn ldap_result_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut ldap_resultdata;
 }
-unsafe extern "C" fn ldap_result_create_object(
+unsafe fn ldap_result_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut ldap_resultdata = zend_object_alloc(
@@ -1595,7 +1595,7 @@ unsafe extern "C" fn ldap_result_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn ldap_result_get_constructor(
+unsafe fn ldap_result_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1609,7 +1609,7 @@ unsafe fn ldap_result_free(mut result: *mut ldap_resultdata) {
     ldap_msgfree((*result).result);
     (*result).result = ::core::ptr::null_mut::<LDAPMessage>();
 }
-unsafe extern "C" fn ldap_result_free_obj(mut obj: *mut zend_object) {
+unsafe fn ldap_result_free_obj(mut obj: *mut zend_object) {
     let mut result: *mut ldap_resultdata = ldap_result_from_obj(obj);
     if php_zend_type_core::ptr_is_present((*result).result.is_null()) {
         ldap_result_free(result);
@@ -1623,7 +1623,7 @@ fn ldap_result_entry_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut ldap_result_entry;
 }
-unsafe extern "C" fn ldap_result_entry_create_object(
+unsafe fn ldap_result_entry_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut ldap_result_entry = zend_object_alloc(
@@ -1634,7 +1634,7 @@ unsafe extern "C" fn ldap_result_entry_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn ldap_result_entry_get_constructor(
+unsafe fn ldap_result_entry_get_constructor(
     mut obj: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1644,7 +1644,7 @@ unsafe extern "C" fn ldap_result_entry_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn ldap_result_entry_free_obj(mut obj: *mut zend_object) {
+unsafe fn ldap_result_entry_free_obj(mut obj: *mut zend_object) {
     let mut entry: *mut ldap_result_entry = ldap_result_entry_from_obj(obj);
     if php_zend_type_core::ptr_is_present((*entry).ber.is_null()) {
         ber_free((*entry).ber, 0 as ::core::ffi::c_int);
@@ -3201,7 +3201,7 @@ pub unsafe fn zm_startup_ldap(
     );
     ldap_link_object_handlers.clone_obj = None;
     ldap_link_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     ldap_result_ce = register_class_LDAP_Result();
@@ -3225,7 +3225,7 @@ pub unsafe fn zm_startup_ldap(
     );
     ldap_result_object_handlers.clone_obj = None;
     ldap_result_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     ldap_result_entry_ce = register_class_LDAP_ResultEntry();
@@ -3250,7 +3250,7 @@ pub unsafe fn zm_startup_ldap(
     );
     ldap_result_entry_object_handlers.clone_obj = None;
     ldap_result_entry_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     register_ldap_symbols(module_number);
@@ -18389,7 +18389,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"ldap.max_links\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -18397,7 +18397,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                display_link_numbers
+                php_zend_helpers::transmute_const(display_link_numbers as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)

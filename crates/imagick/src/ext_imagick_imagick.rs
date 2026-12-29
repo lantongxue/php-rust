@@ -1242,7 +1242,7 @@ pub static php_imagick_class_methods: php_zend_helpers::SyncStatic<*const zend_f
 pub static php_imagickkernel_class_methods: php_zend_helpers::SyncStatic<*const zend_function_entry> = php_zend_helpers::SyncStatic({
     &raw const class_ImagickKernel_methods as *const zend_function_entry
 });
-unsafe extern "C" fn php_imagick_object_free_storage(mut object: *mut zend_object) {
+unsafe fn php_imagick_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut php_imagick_object = php_imagick_fetch_object(object);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
@@ -1255,7 +1255,7 @@ unsafe extern "C" fn php_imagick_object_free_storage(mut object: *mut zend_objec
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-unsafe extern "C" fn php_imagickdraw_object_free_storage(mut object: *mut zend_object) {
+unsafe fn php_imagickdraw_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut php_imagickdraw_object = php_imagickdraw_fetch_object(object);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
@@ -1265,7 +1265,7 @@ unsafe extern "C" fn php_imagickdraw_object_free_storage(mut object: *mut zend_o
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-unsafe extern "C" fn php_imagickpixeliterator_object_free_storage(
+unsafe fn php_imagickpixeliterator_object_free_storage(
     mut object: *mut zend_object,
 ) {
     let mut intern: *mut php_imagickpixeliterator_object = php_imagickpixeliterator_fetch_object(
@@ -1279,7 +1279,7 @@ unsafe extern "C" fn php_imagickpixeliterator_object_free_storage(
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-unsafe extern "C" fn php_imagickpixel_object_free_storage(mut object: *mut zend_object) {
+unsafe fn php_imagickpixel_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut php_imagickpixel_object = php_imagickpixel_fetch_object(object);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
@@ -1289,7 +1289,7 @@ unsafe extern "C" fn php_imagickpixel_object_free_storage(mut object: *mut zend_
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-unsafe extern "C" fn php_imagickkernel_object_free_storage(
+unsafe fn php_imagickkernel_object_free_storage(
     mut object: *mut zend_object,
 ) {
     let mut intern: *mut php_imagickkernel_object = php_imagickkernel_fetch_object(
@@ -1337,7 +1337,7 @@ unsafe fn php_imagick_object_new_ex(
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
 }
-unsafe extern "C" fn php_imagick_object_new(
+unsafe fn php_imagick_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return php_imagick_object_new_ex(
@@ -1379,7 +1379,7 @@ unsafe fn php_imagickdraw_object_new_ex(
     (*intern).zo.handlers = &raw mut imagickdraw_object_handlers;
     return &raw mut (*intern).zo;
 }
-unsafe extern "C" fn php_imagickdraw_object_new(
+unsafe fn php_imagickdraw_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return php_imagickdraw_object_new_ex(
@@ -1388,7 +1388,7 @@ unsafe extern "C" fn php_imagickdraw_object_new(
         true,
     );
 }
-unsafe extern "C" fn php_imagickpixeliterator_object_new(
+unsafe fn php_imagickpixeliterator_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
@@ -1426,7 +1426,7 @@ unsafe fn php_imagickpixel_object_new_ex(
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
 }
-unsafe extern "C" fn php_imagickpixel_object_new(
+unsafe fn php_imagickpixel_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return php_imagickpixel_object_new_ex(
@@ -1454,7 +1454,7 @@ unsafe fn php_imagickkernel_object_new_ex(
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
 }
-unsafe extern "C" fn php_imagickkernel_object_new(
+unsafe fn php_imagickkernel_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     return php_imagickkernel_object_new_ex(
@@ -1495,7 +1495,7 @@ unsafe extern "C" fn php_imagick_count_elements(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_imagick_read_property(
+unsafe fn php_imagick_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -1606,7 +1606,7 @@ unsafe extern "C" fn php_imagick_read_property(
     }
     return retval;
 }
-unsafe extern "C" fn php_imagick_clone_imagick_object(
+unsafe fn php_imagick_clone_imagick_object(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
     let mut wand_copy: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
@@ -1638,7 +1638,7 @@ unsafe extern "C" fn php_imagick_clone_imagick_object(
     }
     return new_zo;
 }
-unsafe extern "C" fn php_imagick_clone_imagickdraw_object(
+unsafe fn php_imagick_clone_imagickdraw_object(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
     let mut wand_copy: *mut DrawingWand = ::core::ptr::null_mut::<DrawingWand>();
@@ -1666,7 +1666,7 @@ unsafe extern "C" fn php_imagick_clone_imagickdraw_object(
     }
     return new_zo;
 }
-unsafe extern "C" fn php_imagick_clone_imagickpixel_object(
+unsafe fn php_imagick_clone_imagickpixel_object(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
     let mut wand_copy: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
@@ -1695,7 +1695,7 @@ unsafe extern "C" fn php_imagick_clone_imagickpixel_object(
     }
     return new_zo;
 }
-unsafe extern "C" fn php_imagick_clone_imagickkernel_object(
+unsafe fn php_imagick_clone_imagickkernel_object(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
     let mut kernel_info_copy: *mut KernelInfo = ::core::ptr::null_mut::<KernelInfo>();
@@ -47028,7 +47028,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"imagick.locale_fix\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -47048,7 +47048,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"imagick.skip_version_check\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 2 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -47068,7 +47068,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"imagick.progress_monitor\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -47086,7 +47086,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"imagick.set_single_thread\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 3 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -47104,7 +47104,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"imagick.shutdown_sleep_count\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -47124,7 +47124,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"imagick.allow_zero_dimension_images\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 4 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

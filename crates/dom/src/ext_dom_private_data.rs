@@ -475,7 +475,7 @@ pub unsafe extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_d
     _zend_hash_init(
         &raw mut (*private_data).ns_mapper.uri_to_prefix_map,
         0 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     (*private_data).template_fragments = ::core::ptr::null_mut::<HashTable>();

@@ -784,7 +784,7 @@ unsafe fn apc_iterator_item_dtor(mut item: *mut apc_iterator_item_t) {
     zval_ptr_dtor(&raw mut (*item).value);
     _efree(item as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn apc_iterator_free(mut object: *mut zend_object) {
+unsafe fn apc_iterator_free(mut object: *mut zend_object) {
     let mut iterator: *mut apc_iterator_t = (object as *mut ::core::ffi::c_char)
         .offset(-(136 as ::core::ffi::c_ulong as isize)) as *mut apc_iterator_t;
     if php_zend_type_core::value_is_zero((*iterator).initialized as ::core::ffi::c_int) {
@@ -809,7 +809,7 @@ unsafe extern "C" fn apc_iterator_free(mut object: *mut zend_object) {
     (*iterator).initialized = 0 as ::core::ffi::c_short;
     zend_object_std_dtor(object);
 }
-pub unsafe extern "C" fn apc_iterator_create(
+pub unsafe fn apc_iterator_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut iterator: *mut apc_iterator_t = (if false {

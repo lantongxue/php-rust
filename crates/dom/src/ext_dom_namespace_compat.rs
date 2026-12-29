@@ -471,7 +471,7 @@ static mut decl_php_dom_ns_is_xmlns_magic_token: C2RustUnnamed_15 = unsafe {
         align: 0.0f64,
     }
 };
-unsafe extern "C" fn php_dom_libxml_ns_mapper_prefix_map_element_dtor(
+unsafe fn php_dom_libxml_ns_mapper_prefix_map_element_dtor(
     mut zv: *mut zval,
 ) {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_PTR {

@@ -39,6 +39,10 @@ pub type ExternFn4<A, B, C, D, R> = unsafe extern "C" fn(A, B, C, D) -> R;
 pub type OptRustFn0<R> = Option<unsafe fn() -> R>;
 pub type OptRustFn1<A, R> = Option<unsafe fn(A) -> R>;
 pub type OptRustFn2<A, B, R> = Option<unsafe fn(A, B) -> R>;
+pub type OptRustFn3<A, B, C, R> = Option<unsafe fn(A, B, C) -> R>;
+pub type OptRustFn4<A, B, C, D, R> = Option<unsafe fn(A, B, C, D) -> R>;
+pub type OptRustFn5<A, B, C, D, E, R> = Option<unsafe fn(A, B, C, D, E) -> R>;
+pub type OptRustFn6<A, B, C, D, E, F, R> = Option<unsafe fn(A, B, C, D, E, F) -> R>;
 
 /// zval u2 union (zend_types.h).
 #[derive(Copy, Clone)]
@@ -304,7 +308,7 @@ pub struct ZendArray<Bucket, Zv> {
     pub nTableSize: u32,
     pub nInternalPointer: u32,
     pub nNextFreeElement: i64,
-    pub pDestructor: OptExternFn1<*mut Zv, ()>,
+    pub pDestructor: OptRustFn1<*mut Zv, ()>,
 }
 impl<B, Z> Copy for ZendArray<B, Z> {}
 impl<B, Z> Clone for ZendArray<B, Z> {
@@ -684,9 +688,9 @@ pub union ZendClassParent<Ce, Str> {
 /// zend_class_entry create_object union.
 #[repr(C)]
 pub union ZendClassCreateObject<Ce, Obj> {
-    pub create_object: OptExternFn1<*mut Ce, *mut Obj>,
+    pub create_object: OptRustFn1<*mut Ce, *mut Obj>,
     pub interface_gets_implemented:
-        OptExternFn2<*mut Ce, *mut Ce, core::ffi::c_int>,
+        OptRustFn2<*mut Ce, *mut Ce, core::ffi::c_int>,
 }
 
 /// zend_class_entry interfaces union.
@@ -906,17 +910,17 @@ pub struct ZendObjectIterator<Obj, Zv, Funcs> {
 /// zend_object_iterator_funcs (zend_types.h).
 #[repr(C)]
 pub struct ZendObjectIteratorFuncs<Obj, Zv, Hash, Res> {
-    pub dtor: OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
-    pub valid: OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, Res>,
+    pub dtor: OptRustFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
+    pub valid: OptRustFn1<*mut ZendObjectIterator<Obj, Zv, Self>, Res>,
     pub get_current_data:
-        OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, *mut Zv>,
+        OptRustFn1<*mut ZendObjectIterator<Obj, Zv, Self>, *mut Zv>,
     pub get_current_key:
-        OptExternFn2<*mut ZendObjectIterator<Obj, Zv, Self>, *mut Zv, ()>,
-    pub move_forward: OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
-    pub rewind: OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
+        OptRustFn2<*mut ZendObjectIterator<Obj, Zv, Self>, *mut Zv, ()>,
+    pub move_forward: OptRustFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
+    pub rewind: OptRustFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
     pub invalidate_current:
-        OptExternFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
-    pub get_gc: OptExternFn3<*mut ZendObjectIterator<Obj, Zv, Self>, *mut *mut Zv, *mut core::ffi::c_int, *mut Hash>,
+        OptRustFn1<*mut ZendObjectIterator<Obj, Zv, Self>, ()>,
+    pub get_gc: OptRustFn3<*mut ZendObjectIterator<Obj, Zv, Self>, *mut *mut Zv, *mut core::ffi::c_int, *mut Hash>,
 }
 
 /// zend_internal_arg_info (zend_types.h).
@@ -931,13 +935,13 @@ pub struct ZendInternalArgInfo<Type> {
 #[repr(C)]
 pub struct ZendIniEntry<Str> {
     pub name: *mut Str,
-    pub on_modify: OptExternFn6<*mut Self, *mut Str, *mut core::ffi::c_void, *mut core::ffi::c_void, *mut core::ffi::c_void, core::ffi::c_int, core::ffi::c_int>,
+    pub on_modify: OptRustFn6<*mut Self, *mut Str, *mut core::ffi::c_void, *mut core::ffi::c_void, *mut core::ffi::c_void, core::ffi::c_int, core::ffi::c_int>,
     pub mh_arg1: *mut core::ffi::c_void,
     pub mh_arg2: *mut core::ffi::c_void,
     pub mh_arg3: *mut core::ffi::c_void,
     pub value: *mut Str,
     pub orig_value: *mut Str,
-    pub displayer: OptExternFn2<*mut Self, core::ffi::c_int, ()>,
+    pub displayer: OptRustFn2<*mut Self, core::ffi::c_int, ()>,
     pub module_number: core::ffi::c_int,
     pub modifiable: u8,
     pub orig_modifiable: u8,
@@ -1086,12 +1090,12 @@ mod mid_family_layout_tests {
 #[repr(C)]
 pub struct ZendIniEntryDef<IniEntry, Str> {
     pub name: *const core::ffi::c_char,
-    pub on_modify: OptExternFn6<*mut IniEntry, *mut Str, *mut core::ffi::c_void, *mut core::ffi::c_void, *mut core::ffi::c_void, core::ffi::c_int, core::ffi::c_int>,
+    pub on_modify: OptRustFn6<*mut IniEntry, *mut Str, *mut core::ffi::c_void, *mut core::ffi::c_void, *mut core::ffi::c_void, core::ffi::c_int, core::ffi::c_int>,
     pub mh_arg1: *mut core::ffi::c_void,
     pub mh_arg2: *mut core::ffi::c_void,
     pub mh_arg3: *mut core::ffi::c_void,
     pub value: *const core::ffi::c_char,
-    pub displayer: OptExternFn2<*mut IniEntry, core::ffi::c_int, ()>,
+    pub displayer: OptRustFn2<*mut IniEntry, core::ffi::c_int, ()>,
     pub value_length: u32,
     pub name_length: u16,
     pub modifiable: u8,
@@ -21404,7 +21408,7 @@ pub struct NominalArray {
     pub nTableSize: u32,
     pub nInternalPointer: u32,
     pub nNextFreeElement: i64,
-    pub pDestructor: OptExternFn1<*mut NominalZval, ()>,
+    pub pDestructor: OptRustFn1<*mut NominalZval, ()>,
 }
 /// zend_object, nominal form.
 #[derive(Copy, Clone)]
@@ -21460,7 +21464,7 @@ pub type NominalExecuteData =
     ZendExecuteData<NominalOp, NominalZval, NominalFunction, NominalArray>;
 pub type NominalZifHandler =
     Option<unsafe fn(*mut NominalExecuteData, *mut NominalZval)>;
-pub type NominalDtorFunc = OptExternFn1<*mut NominalZval, ()>;
+pub type NominalDtorFunc = OptRustFn1<*mut NominalZval, ()>;
 pub type NominalFunctionCommon = ZendFunctionCommon<
     ZendString, NominalClassEntry, NominalFunction, NominalArgInfo,
     NominalArray, NominalPropertyInfo,
@@ -21523,11 +21527,11 @@ pub struct NominalClassEntry {
     pub iterator_funcs_ptr: *mut NominalClassIteratorFuncs,
     pub arrayaccess_funcs_ptr: *mut NominalClassArrayAccessFuncs,
     pub c2rust_unnamed_0: NominalClassCreateObject,
-    pub get_iterator: OptExternFn3<*mut Self, *mut NominalZval, core::ffi::c_int, *mut NominalObjectIterator>,
+    pub get_iterator: OptRustFn3<*mut Self, *mut NominalZval, core::ffi::c_int, *mut NominalObjectIterator>,
     pub get_static_method:
-        OptExternFn2<*mut Self, *mut ZendString, *mut NominalFunction>,
-    pub serialize: OptExternFn4<*mut NominalZval, *mut *mut core::ffi::c_uchar, *mut usize, *mut ZendSerializeData, core::ffi::c_int>,
-    pub unserialize: OptExternFn5<*mut NominalZval, *mut Self, *const core::ffi::c_uchar, usize, *mut ZendUnserializeData, core::ffi::c_int>,
+        OptRustFn2<*mut Self, *mut ZendString, *mut NominalFunction>,
+    pub serialize: OptRustFn4<*mut NominalZval, *mut *mut core::ffi::c_uchar, *mut usize, *mut ZendSerializeData, core::ffi::c_int>,
+    pub unserialize: OptRustFn5<*mut NominalZval, *mut Self, *const core::ffi::c_uchar, usize, *mut ZendUnserializeData, core::ffi::c_int>,
     pub num_interfaces: u32,
     pub num_traits: u32,
     pub num_hooked_props: u32,
@@ -21555,50 +21559,50 @@ pub union NominalFunction {
 }
 
 pub type NominalObjectFreeObj =
-    OptExternFn1<*mut NominalObject, ()>;
+    OptRustFn1<*mut NominalObject, ()>;
 pub type NominalObjectDtorObj =
-    OptExternFn1<*mut NominalObject, ()>;
+    OptRustFn1<*mut NominalObject, ()>;
 pub type NominalObjectCloneObj =
-    OptExternFn1<*mut NominalObject, *mut NominalObject>;
-pub type NominalObjectCloneObjWith = OptExternFn3<*mut NominalObject, *const NominalClassEntry, *const NominalArray, *mut NominalObject>;
-pub type NominalObjectReadProperty = OptExternFn5<*mut NominalObject, *mut ZendString, core::ffi::c_int, *mut *mut core::ffi::c_void, *mut NominalZval, *mut NominalZval>;
-pub type NominalObjectWriteProperty = OptExternFn4<*mut NominalObject, *mut ZendString, *mut NominalZval, *mut *mut core::ffi::c_void, *mut NominalZval>;
-pub type NominalObjectReadDimension = OptExternFn4<*mut NominalObject, *mut NominalZval, core::ffi::c_int, *mut NominalZval, *mut NominalZval>;
+    OptRustFn1<*mut NominalObject, *mut NominalObject>;
+pub type NominalObjectCloneObjWith = OptRustFn3<*mut NominalObject, *const NominalClassEntry, *const NominalArray, *mut NominalObject>;
+pub type NominalObjectReadProperty = OptRustFn5<*mut NominalObject, *mut ZendString, core::ffi::c_int, *mut *mut core::ffi::c_void, *mut NominalZval, *mut NominalZval>;
+pub type NominalObjectWriteProperty = OptRustFn4<*mut NominalObject, *mut ZendString, *mut NominalZval, *mut *mut core::ffi::c_void, *mut NominalZval>;
+pub type NominalObjectReadDimension = OptRustFn4<*mut NominalObject, *mut NominalZval, core::ffi::c_int, *mut NominalZval, *mut NominalZval>;
 pub type NominalObjectWriteDimension = Option<
-    unsafe extern "C" fn(
+    unsafe fn(
         *mut NominalObject,
         *mut NominalZval,
         *mut NominalZval,
     ),
 >;
-pub type NominalObjectGetPropertyPtrPtr = OptExternFn4<*mut NominalObject, *mut ZendString, core::ffi::c_int, *mut *mut core::ffi::c_void, *mut NominalZval>;
-pub type NominalObjectHasProperty = OptExternFn4<*mut NominalObject, *mut ZendString, core::ffi::c_int, *mut *mut core::ffi::c_void, core::ffi::c_int>;
+pub type NominalObjectGetPropertyPtrPtr = OptRustFn4<*mut NominalObject, *mut ZendString, core::ffi::c_int, *mut *mut core::ffi::c_void, *mut NominalZval>;
+pub type NominalObjectHasProperty = OptRustFn4<*mut NominalObject, *mut ZendString, core::ffi::c_int, *mut *mut core::ffi::c_void, core::ffi::c_int>;
 pub type NominalObjectUnsetProperty = Option<
-    unsafe extern "C" fn(
+    unsafe fn(
         *mut NominalObject,
         *mut ZendString,
         *mut *mut core::ffi::c_void,
     ),
 >;
-pub type NominalObjectHasDimension = OptExternFn3<*mut NominalObject, *mut NominalZval, core::ffi::c_int, core::ffi::c_int>;
+pub type NominalObjectHasDimension = OptRustFn3<*mut NominalObject, *mut NominalZval, core::ffi::c_int, core::ffi::c_int>;
 pub type NominalObjectUnsetDimension = Option<
-    unsafe extern "C" fn(*mut NominalObject, *mut NominalZval),
+    unsafe fn(*mut NominalObject, *mut NominalZval),
 >;
 pub type NominalObjectGetProperties =
-    OptExternFn1<*mut NominalObject, *mut NominalArray>;
-pub type NominalObjectGetMethod = OptExternFn3<*mut *mut NominalObject, *mut ZendString, *const NominalZval, *mut NominalFunction>;
+    OptRustFn1<*mut NominalObject, *mut NominalArray>;
+pub type NominalObjectGetMethod = OptRustFn3<*mut *mut NominalObject, *mut ZendString, *const NominalZval, *mut NominalFunction>;
 pub type NominalObjectGetConstructor =
-    OptExternFn1<*mut NominalObject, *mut NominalFunction>;
+    OptRustFn1<*mut NominalObject, *mut NominalFunction>;
 pub type NominalObjectGetClassName =
-    OptExternFn1<*const NominalObject, *mut ZendString>;
-pub type NominalObjectCastObject = OptExternFn3<*mut NominalObject, *mut NominalZval, core::ffi::c_int, core::ffi::c_int>;
-pub type NominalObjectCountElements = OptExternFn2<*mut NominalObject, *mut i64, core::ffi::c_int>;
-pub type NominalObjectGetDebugInfo = OptExternFn2<*mut NominalObject, *mut core::ffi::c_int, *mut NominalArray>;
-pub type NominalObjectGetClosure = OptExternFn5<*mut NominalObject, *mut *mut NominalClassEntry, *mut *mut NominalFunction, *mut *mut NominalObject, bool, core::ffi::c_int>;
-pub type NominalObjectGetGc = OptExternFn3<*mut NominalObject, *mut *mut NominalZval, *mut core::ffi::c_int, *mut NominalArray>;
-pub type NominalObjectDoOperation = OptExternFn4<u8, *mut NominalZval, *mut NominalZval, *mut NominalZval, core::ffi::c_int>;
-pub type NominalObjectCompare = OptExternFn2<*mut NominalZval, *mut NominalZval, core::ffi::c_int>;
-pub type NominalObjectGetPropertiesFor = OptExternFn2<*mut NominalObject, core::ffi::c_uint, *mut NominalArray>;
+    OptRustFn1<*const NominalObject, *mut ZendString>;
+pub type NominalObjectCastObject = OptRustFn3<*mut NominalObject, *mut NominalZval, core::ffi::c_int, core::ffi::c_int>;
+pub type NominalObjectCountElements = OptRustFn2<*mut NominalObject, *mut i64, core::ffi::c_int>;
+pub type NominalObjectGetDebugInfo = OptRustFn2<*mut NominalObject, *mut core::ffi::c_int, *mut NominalArray>;
+pub type NominalObjectGetClosure = OptRustFn5<*mut NominalObject, *mut *mut NominalClassEntry, *mut *mut NominalFunction, *mut *mut NominalObject, bool, core::ffi::c_int>;
+pub type NominalObjectGetGc = OptRustFn3<*mut NominalObject, *mut *mut NominalZval, *mut core::ffi::c_int, *mut NominalArray>;
+pub type NominalObjectDoOperation = OptRustFn4<u8, *mut NominalZval, *mut NominalZval, *mut NominalZval, core::ffi::c_int>;
+pub type NominalObjectCompare = OptRustFn2<*mut NominalZval, *mut NominalZval, core::ffi::c_int>;
+pub type NominalObjectGetPropertiesFor = OptRustFn2<*mut NominalObject, core::ffi::c_uint, *mut NominalArray>;
 
 /// zend_object_handlers, nominal form.
 #[derive(Copy, Clone)]
@@ -21921,10 +21925,10 @@ pub type ZendObjectCountElementsT<ZendObject> = OptExternFn2<*mut ZendObject, *m
 pub type ZendObjectCastT<ZendObject, Zval> = OptExternFn3<*mut ZendObject, *mut Zval, core::ffi::c_int, core::ffi::c_int>;
 pub type ZendObjectGetClassNameT<ZendObject, ZendString> = OptExternFn1<*const ZendObject, *mut ZendString>;
 pub type ZendObjectGetConstructorT<ZendObject, ZendFunction> = OptExternFn1<*mut ZendObject, *mut ZendFunction>;
-pub type ZendObjectGetPropertiesT<ZendObject, HashTable> = OptExternFn1<*mut ZendObject, *mut HashTable>;
+pub type ZendObjectGetPropertiesT<ZendObject, HashTable> = OptRustFn1<*mut ZendObject, *mut HashTable>;
 pub type ZendObjectUnsetDimensionT<ZendObject, Zval> = OptExternFn2<*mut ZendObject, *mut Zval, ()>;
 pub type ZendObjectWriteDimensionT<ZendObject, Zval> = OptExternFn3<*mut ZendObject, *mut Zval, *mut Zval, ()>;
-pub type ZendObjectCloneObjT<ZendObject> = OptExternFn1<*mut ZendObject, *mut ZendObject>;
+pub type ZendObjectCloneObjT<ZendObject> = OptRustFn1<*mut ZendObject, *mut ZendObject>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.

@@ -2636,7 +2636,7 @@ pub unsafe fn zm_startup_curl(
            ,
     );
     curl_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     curl_multi_ce = register_class_CurlMultiHandle();
@@ -2648,7 +2648,7 @@ pub unsafe fn zm_startup_curl(
     curlfile_register_class();
     return SUCCESS;
 }
-unsafe extern "C" fn curl_create_object(
+unsafe fn curl_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_curl = zend_object_alloc(
@@ -2659,7 +2659,7 @@ unsafe extern "C" fn curl_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn curl_get_constructor(
+unsafe fn curl_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -2669,7 +2669,7 @@ unsafe extern "C" fn curl_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn curl_clone_obj(mut object: *mut zend_object) -> *mut zend_object {
+unsafe fn curl_clone_obj(mut object: *mut zend_object) -> *mut zend_object {
     let mut ch: *mut php_curl = ::core::ptr::null_mut::<php_curl>();
     let mut cp: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
@@ -2708,7 +2708,7 @@ unsafe extern "C" fn curl_clone_obj(mut object: *mut zend_object) -> *mut zend_o
     }
     return &raw mut (*clone_ch).std;
 }
-unsafe extern "C" fn curl_get_gc(
+unsafe fn curl_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -2769,7 +2769,7 @@ unsafe extern "C" fn curl_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
 }
-pub unsafe extern "C" fn curl_cast_object(
+pub unsafe fn curl_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -3513,7 +3513,7 @@ unsafe extern "C" fn curl_free_cb_arg(mut cb_arg_p: *mut *mut ::core::ffi::c_voi
     zend_string_release((*cb_arg).filename as *mut zend_string);
     _efree(cb_arg as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn curl_free_slist(mut el: *mut zval) {
+unsafe fn curl_free_slist(mut el: *mut zval) {
     curl_slist_free_all((*el).value.ptr as *mut curl_slist);
 }
 pub unsafe fn zif_curl_version(
@@ -7847,7 +7847,7 @@ pub unsafe fn zif_curl_close(
         return;
     }
 }
-unsafe extern "C" fn curl_free_obj(mut object: *mut zend_object) {
+unsafe fn curl_free_obj(mut object: *mut zend_object) {
     let mut ch: *mut php_curl = curl_from_obj(object);
     if php_zend_type_core::ptr_is_absent((*ch).cp.is_null()) {
         zend_object_std_dtor(&raw mut (*ch).std);

@@ -507,7 +507,7 @@ pub unsafe extern "C" fn breakiterator_register_BreakIterator_class() {
     for (name, value) in BREAKITER_CONSTS {
         declare_long_const(ce, name, *value);
     }
-    (*ce).create_object = Some(bi_create_object);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(bi_create_object as *const ()));
     (*ce).default_object_handlers = &raw const BI_HANDLERS as *const ::core::ffi::c_void;
     ce_set_get_iterator(ce, bi_get_iterator);
     init_handlers(
@@ -527,7 +527,7 @@ pub unsafe extern "C" fn breakiterator_register_BreakIterator_class() {
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     RuleBasedBreakIterator_ce_ptr = rbbi;
-    (*rbbi).create_object = Some(bi_create_object);
+    (*rbbi).create_object = Some(php_zend_helpers::transmute_const(bi_create_object as *const ()));
     (*rbbi).default_object_handlers = &raw const BI_HANDLERS as *const ::core::ffi::c_void;
     ce_set_get_iterator(rbbi, bi_get_iterator);
 
@@ -538,7 +538,7 @@ pub unsafe extern "C" fn breakiterator_register_BreakIterator_class() {
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     CodePointBreakIterator_ce_ptr = cpbi;
-    (*cpbi).create_object = Some(bi_create_object);
+    (*cpbi).create_object = Some(php_zend_helpers::transmute_const(bi_create_object as *const ()));
     (*cpbi).default_object_handlers = &raw const BI_HANDLERS as *const ::core::ffi::c_void;
     ce_set_get_iterator(cpbi, bi_get_iterator);
 }
@@ -555,7 +555,7 @@ pub unsafe extern "C" fn breakiterator_register_IntlPartsIterator_class() {
     for (name, value) in PARTS_CONSTS {
         declare_long_const(ce, name, *value);
     }
-    (*ce).create_object = Some(intliterator_create_object);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(intliterator_create_object as *const ()));
     (*ce).default_object_handlers =
         intliterator_handlers_ptr() as *const ::core::ffi::c_void;
 }
@@ -1492,7 +1492,7 @@ static PARTS_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
         move_forward: Some(parts_move_forward),
         rewind: Some(parts_rewind),
         invalidate_current: Some(zoi_with_current_invalidate_current),
-        get_gc: Some(zoi_with_current_get_gc),
+        get_gc: Some(php_zend_helpers::transmute_const(zoi_with_current_get_gc as *const ())),
     };
 
 /// IntlIterator_from_BreakIterator_parts

@@ -412,7 +412,7 @@ unsafe fn php_imagickkernelvalues_to_zval(
         y = y.wrapping_add(1);
     }
 }
-pub unsafe extern "C" fn php_imagickkernel_get_debug_info(
+pub unsafe fn php_imagickkernel_get_debug_info(
     mut obj: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -502,7 +502,7 @@ pub unsafe extern "C" fn php_imagickkernel_get_debug_info(
     _zend_hash_init(
         debug_info,
         1 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     while php_zend_type_core::ptr_is_present(kernel_info.is_null()) {

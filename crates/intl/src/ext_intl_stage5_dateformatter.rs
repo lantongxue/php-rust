@@ -157,7 +157,7 @@ pub unsafe fn dateformat_register_IntlDateFormatter_class() {
     ] {
         declare_long_const(ce, name, value);
     }
-    (*ce).create_object = Some(dateformatter_create_object);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(dateformatter_create_object as *const ()));
     (*ce).default_object_handlers =
         &raw const DATEFORMATTER_HANDLERS as *const ::core::ffi::c_void;
     // dtor_obj stays std (memcpy'd in init_handlers copy);

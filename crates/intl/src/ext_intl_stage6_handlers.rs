@@ -794,7 +794,7 @@ pub unsafe extern "C" fn resourcebundle_register_class() {
     );
     zend_class_implements(ce, 2, zend_ce_aggregate, zend_ce_countable);
     ResourceBundle_ce_ptr = ce;
-    (*ce).create_object = Some(rb_create_object);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(rb_create_object as *const ()));
     (*ce).default_object_handlers = &raw const RB_HANDLERS as *const ::core::ffi::c_void;
     ce_set_get_iterator(ce, rb_get_iterator);
     init_handlers(
@@ -1033,7 +1033,7 @@ pub unsafe extern "C" fn dateformat_register_IntlDatePatternGenerator_class() {
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     IntlDatePatternGenerator_ce_ptr = ce;
-    (*ce).create_object = Some(dtpg_create_object);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(dtpg_create_object as *const ()));
     (*ce).default_object_handlers = &raw const DTPG_HANDLERS as *const ::core::ffi::c_void;
     init_handlers(
         &raw mut DTPG_HANDLERS,
@@ -1147,7 +1147,7 @@ pub unsafe extern "C" fn spoofchecker_register_Spoofchecker_class() {
     for (name, value) in SPOOF_CONSTS {
         declare_long_const(ce, name, *value);
     }
-    (*ce).create_object = Some(spoof_create_object);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(spoof_create_object as *const ()));
     (*ce).default_object_handlers = &raw const SPOOF_HANDLERS as *const ::core::ffi::c_void;
     init_handlers(
         &raw mut SPOOF_HANDLERS,

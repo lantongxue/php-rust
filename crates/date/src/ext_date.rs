@@ -1715,7 +1715,7 @@ unsafe fn zm_globals_ctor_date(mut date_globals_0: *mut zend_date_globals) {
     (*date_globals_0).tzcache = ::core::ptr::null_mut::<HashTable>();
     (*date_globals_0).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
 }
-unsafe extern "C" fn _php_date_tzinfo_dtor(mut zv: *mut zval) {
+unsafe fn _php_date_tzinfo_dtor(mut zv: *mut zval) {
     let mut tzi: *mut timelib_tzinfo = (*zv).value.ptr as *mut timelib_tzinfo;
     timelib_tzinfo_dtor(tzi);
 }
@@ -1999,7 +1999,7 @@ unsafe extern "C" fn php_date_parse_tzfile_wrapper(
 ) -> *mut timelib_tzinfo {
     return php_date_parse_tzfile(formal_tzname, tzdb);
 }
-unsafe extern "C" fn OnUpdate_date_timezone(
+unsafe fn OnUpdate_date_timezone(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -4798,19 +4798,19 @@ unsafe fn create_date_period_interval(
         (*zv).u1.type_info = IS_NULL as uint32_t;
     };
 }
-unsafe extern "C" fn date_period_it_invalidate_current(mut iter: *mut zend_object_iterator) {
+unsafe fn date_period_it_invalidate_current(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut date_period_it = iter as *mut date_period_it;
     if zval_get_type(&raw mut (*iterator).current) as ::core::ffi::c_int != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*iterator).current);
         (*iterator).current.u1.type_info = IS_UNDEF as uint32_t;
     }
 }
-unsafe extern "C" fn date_period_it_dtor(mut iter: *mut zend_object_iterator) {
+unsafe fn date_period_it_dtor(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut date_period_it = iter as *mut date_period_it;
     date_period_it_invalidate_current(iter);
     zval_ptr_dtor(&raw mut (*iterator).intern.data);
 }
-unsafe extern "C" fn date_period_it_has_more(mut iter: *mut zend_object_iterator) -> zend_result {
+unsafe fn date_period_it_has_more(mut iter: *mut zend_object_iterator) -> zend_result {
     let mut iterator: *mut date_period_it = iter as *mut date_period_it;
     let mut object: *mut php_period_obj =
         php_period_obj_from_obj((*iterator).intern.data.value.obj as *mut zend_object);
@@ -4853,7 +4853,7 @@ unsafe fn get_base_date_class(
     }
     return tmp;
 }
-unsafe extern "C" fn date_period_it_current_data(mut iter: *mut zend_object_iterator) -> *mut zval {
+unsafe fn date_period_it_current_data(mut iter: *mut zend_object_iterator) -> *mut zval {
     let mut iterator: *mut date_period_it = iter as *mut date_period_it;
     let mut object: *mut php_period_obj =
         php_period_obj_from_obj((*iterator).intern.data.value.obj as *mut zend_object);
@@ -4875,7 +4875,7 @@ unsafe extern "C" fn date_period_it_current_data(mut iter: *mut zend_object_iter
     }
     return &raw mut (*iterator).current;
 }
-unsafe extern "C" fn date_period_it_current_key(
+unsafe fn date_period_it_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -4894,7 +4894,7 @@ unsafe fn date_period_advance(
     timelib_update_ts(it_time, ::core::ptr::null_mut::<timelib_tzinfo>());
     timelib_update_from_sse(it_time);
 }
-unsafe extern "C" fn date_period_it_move_forward(mut iter: *mut zend_object_iterator) {
+unsafe fn date_period_it_move_forward(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut date_period_it = iter as *mut date_period_it;
     let mut object: *mut php_period_obj =
         php_period_obj_from_obj((*iterator).intern.data.value.obj as *mut zend_object);
@@ -4911,7 +4911,7 @@ unsafe extern "C" fn date_period_it_move_forward(mut iter: *mut zend_object_iter
     (*iterator).current_index += 1;
     date_period_it_invalidate_current(iter);
 }
-unsafe extern "C" fn date_period_it_rewind(mut iter: *mut zend_object_iterator) {
+unsafe fn date_period_it_rewind(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut date_period_it = iter as *mut date_period_it;
     (*iterator).current_index = 0 as ::core::ffi::c_int;
     if !(*(*iterator).object).current.is_null() {
@@ -4958,7 +4958,7 @@ static date_period_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_f
         get_gc: None,
     }
 });
-unsafe extern "C" fn date_object_period_get_iterator(
+unsafe fn date_object_period_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
@@ -5052,7 +5052,7 @@ unsafe extern "C" fn date_object_period_get_iterator(
     (*iterator).current.u1.type_info = IS_UNDEF as uint32_t;
     return iterator as *mut zend_object_iterator;
 }
-unsafe extern "C" fn implement_date_interface_handler(
+unsafe fn implement_date_interface_handler(
     mut interface: *mut zend_class_entry,
     mut implementor: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
@@ -5068,7 +5068,7 @@ unsafe extern "C" fn implement_date_interface_handler(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn date_interval_has_property(
+unsafe fn date_interval_has_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -5306,7 +5306,7 @@ pub unsafe extern "C" fn date_register_classes() {
     date_ce_date_malformed_period_string_exception =
         register_class_DateMalformedPeriodStringException(date_ce_date_exception);
 }
-unsafe extern "C" fn date_object_new_date(
+unsafe fn date_object_new_date(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_date_obj =
@@ -5316,7 +5316,7 @@ unsafe extern "C" fn date_object_new_date(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn date_object_clone_date(mut this_ptr: *mut zend_object) -> *mut zend_object {
+unsafe fn date_object_clone_date(mut this_ptr: *mut zend_object) -> *mut zend_object {
     let mut old_obj: *mut php_date_obj = php_date_obj_from_obj(this_ptr);
     let mut new_obj: *mut php_date_obj = php_date_obj_from_obj(date_object_new_date(
         (*old_obj).std.ce as *mut zend_class_entry,
@@ -5341,7 +5341,7 @@ unsafe fn date_clone_immutable(mut object: *mut zval, mut new_object: *mut zval)
         date_object_clone_date((*object).value.obj as *mut zend_object) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-unsafe extern "C" fn date_object_compare_date(
+unsafe fn date_object_compare_date(
     mut d1: *mut zval,
     mut d2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -5371,7 +5371,7 @@ unsafe extern "C" fn date_object_compare_date(
     }
     return timelib_time_compare((*o1).time, (*o2).time);
 }
-unsafe extern "C" fn date_object_get_gc(
+unsafe fn date_object_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -5479,7 +5479,7 @@ unsafe fn date_object_to_hash(
         );
     }
 }
-unsafe extern "C" fn date_object_get_properties_for(
+unsafe fn date_object_get_properties_for(
     mut object: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
@@ -5507,7 +5507,7 @@ unsafe extern "C" fn date_object_get_properties_for(
     date_object_to_hash(dateobj, props);
     return props;
 }
-unsafe extern "C" fn date_object_new_timezone(
+unsafe fn date_object_new_timezone(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_timezone_obj = zend_object_alloc(
@@ -5518,7 +5518,7 @@ unsafe extern "C" fn date_object_new_timezone(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn date_object_clone_timezone(
+unsafe fn date_object_clone_timezone(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
     let mut old_obj: *mut php_timezone_obj = php_timezone_obj_from_obj(this_ptr);
@@ -5547,7 +5547,7 @@ unsafe extern "C" fn date_object_clone_timezone(
     }
     return &raw mut (*new_obj).std;
 }
-unsafe extern "C" fn date_object_compare_timezone(
+unsafe fn date_object_compare_timezone(
     mut tz1: *mut zval,
     mut tz2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -5658,7 +5658,7 @@ unsafe fn date_timezone_object_to_hash(
         &raw mut zv,
     );
 }
-unsafe extern "C" fn date_object_get_properties_for_timezone(
+unsafe fn date_object_get_properties_for_timezone(
     mut object: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
@@ -5686,7 +5686,7 @@ unsafe extern "C" fn date_object_get_properties_for_timezone(
     date_timezone_object_to_hash(tzobj, props);
     return props;
 }
-unsafe extern "C" fn date_object_get_debug_info_timezone(
+unsafe fn date_object_get_debug_info_timezone(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -5720,7 +5720,7 @@ unsafe extern "C" fn date_object_get_debug_info_timezone(
     );
     return ht;
 }
-unsafe extern "C" fn date_object_new_interval(
+unsafe fn date_object_new_interval(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_interval_obj = zend_object_alloc(
@@ -5731,7 +5731,7 @@ unsafe extern "C" fn date_object_new_interval(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn date_object_clone_interval(
+unsafe fn date_object_clone_interval(
     mut this_ptr: *mut zend_object,
 ) -> *mut zend_object {
     let mut old_obj: *mut php_interval_obj = php_interval_obj_from_obj(this_ptr);
@@ -5895,7 +5895,7 @@ unsafe fn date_interval_object_to_hash(
         &raw mut zv,
     );
 }
-unsafe extern "C" fn date_object_get_properties_interval(
+unsafe fn date_object_get_properties_interval(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
     let mut props: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -5916,7 +5916,7 @@ unsafe extern "C" fn date_object_get_properties_interval(
     date_interval_object_to_hash(intervalobj, props);
     return props;
 }
-unsafe extern "C" fn date_object_new_period(
+unsafe fn date_object_new_period(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_period_obj = zend_object_alloc(
@@ -5927,7 +5927,7 @@ unsafe extern "C" fn date_object_new_period(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn date_object_clone_period(mut this_ptr: *mut zend_object) -> *mut zend_object {
+unsafe fn date_object_clone_period(mut this_ptr: *mut zend_object) -> *mut zend_object {
     let mut old_obj: *mut php_period_obj = php_period_obj_from_obj(this_ptr);
     let mut new_obj: *mut php_period_obj = php_period_obj_from_obj(date_object_new_period(
         (*old_obj).std.ce as *mut zend_class_entry,
@@ -5952,21 +5952,21 @@ unsafe extern "C" fn date_object_clone_period(mut this_ptr: *mut zend_object) ->
     }
     return &raw mut (*new_obj).std;
 }
-unsafe extern "C" fn date_object_free_storage_date(mut object: *mut zend_object) {
+unsafe fn date_object_free_storage_date(mut object: *mut zend_object) {
     let mut intern: *mut php_date_obj = php_date_obj_from_obj(object);
     if php_zend_type_core::ptr_is_present((*intern).time.is_null()) {
         timelib_time_dtor((*intern).time);
     }
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-unsafe extern "C" fn date_object_free_storage_timezone(mut object: *mut zend_object) {
+unsafe fn date_object_free_storage_timezone(mut object: *mut zend_object) {
     let mut intern: *mut php_timezone_obj = php_timezone_obj_from_obj(object);
     if (*intern).type_0 == TIMELIB_ZONETYPE_ABBR {
         _efree((*intern).tzi.z.abbr as *mut ::core::ffi::c_void);
     }
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-unsafe extern "C" fn date_object_free_storage_interval(mut object: *mut zend_object) {
+unsafe fn date_object_free_storage_interval(mut object: *mut zend_object) {
     let mut intern: *mut php_interval_obj = php_interval_obj_from_obj(object);
     if php_zend_type_core::ptr_is_present((*intern).date_string.is_null()) {
         zend_string_release((*intern).date_string as *mut zend_string);
@@ -5975,7 +5975,7 @@ unsafe extern "C" fn date_object_free_storage_interval(mut object: *mut zend_obj
     timelib_rel_time_dtor((*intern).diff);
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-unsafe extern "C" fn date_object_free_storage_period(mut object: *mut zend_object) {
+unsafe fn date_object_free_storage_period(mut object: *mut zend_object) {
     let mut intern: *mut php_period_obj = php_period_obj_from_obj(object);
     if php_zend_type_core::ptr_is_present((*intern).start.is_null()) {
         timelib_time_dtor((*intern).start);
@@ -12722,7 +12722,7 @@ unsafe fn date_interval_initialize(
     _efree(e as *mut ::core::ffi::c_void);
     return retval;
 }
-unsafe extern "C" fn date_interval_compare_objects(
+unsafe fn date_interval_compare_objects(
     mut o1: *mut zval,
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -12738,7 +12738,7 @@ unsafe extern "C" fn date_interval_compare_objects(
     );
     return ZEND_UNCOMPARABLE;
 }
-unsafe extern "C" fn date_interval_read_property(
+unsafe fn date_interval_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -12828,7 +12828,7 @@ unsafe extern "C" fn date_interval_read_property(
     }
     return retval;
 }
-unsafe extern "C" fn date_interval_write_property(
+unsafe fn date_interval_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -12892,7 +12892,7 @@ unsafe extern "C" fn date_interval_write_property(
     }
     return value;
 }
-unsafe extern "C" fn date_interval_get_property_ptr_ptr(
+unsafe fn date_interval_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -16671,7 +16671,7 @@ pub unsafe fn zim_DatePeriod___wakeup(
     }
     restore_custom_dateperiod_properties(object, myht);
 }
-unsafe extern "C" fn date_period_has_property(
+unsafe fn date_period_has_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -16713,7 +16713,7 @@ unsafe extern "C" fn date_period_has_property(
     zval_ptr_dtor(prop as *mut zval);
     return result as ::core::ffi::c_int;
 }
-unsafe extern "C" fn date_period_read_property(
+unsafe fn date_period_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -16801,7 +16801,7 @@ unsafe extern "C" fn date_period_read_property(
     }
     return zend_std_read_property(object, name, type_0, cache_slot, rv as *mut zval) as *mut zval;
 }
-unsafe extern "C" fn date_period_write_property(
+unsafe fn date_period_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -16816,7 +16816,7 @@ unsafe extern "C" fn date_period_write_property(
     }
     return zend_std_write_property(object, name, value as *mut zval, cache_slot) as *mut zval;
 }
-unsafe extern "C" fn date_period_get_property_ptr_ptr(
+unsafe fn date_period_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -16831,7 +16831,7 @@ unsafe extern "C" fn date_period_get_property_ptr_ptr(
     }
     return zend_std_get_property_ptr_ptr(object, name, type_0, cache_slot) as *mut zval;
 }
-unsafe extern "C" fn date_period_get_properties_for(
+unsafe fn date_period_get_properties_for(
     mut object: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
@@ -16855,7 +16855,7 @@ unsafe extern "C" fn date_period_get_properties_for(
     date_period_object_to_hash(period_obj, props);
     return props;
 }
-unsafe extern "C" fn date_period_unset_property(
+unsafe fn date_period_unset_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,

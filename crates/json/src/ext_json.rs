@@ -529,7 +529,7 @@ pub static mut json_globals: zend_json_globals = _zend_json_globals {
     encode_max_depth: 0,
     error_code: PHP_JSON_ERROR_NONE,
 };
-unsafe extern "C" fn php_json_implement_json_serializable(
+unsafe fn php_json_implement_json_serializable(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {

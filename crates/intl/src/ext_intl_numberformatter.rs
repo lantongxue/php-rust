@@ -1120,7 +1120,7 @@ pub unsafe fn formatter_register_class() {
         ZEND_ACC_PUBLIC | ZEND_ACC_DEPRECATED,
     );
     add_deprecated_since_83(type_currency);
-    (*ce).create_object = Some(numberformatter_object_create);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(numberformatter_object_create as *const ()));
     (*ce).default_object_handlers =
         &raw const NUMBERFORMATTER_HANDLERS as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
@@ -1129,8 +1129,8 @@ pub unsafe fn formatter_register_class() {
         1,
     );
     NUMBERFORMATTER_HANDLERS.offset = INTL_OBJECT_ZO_OFFSET as i32;
-    NUMBERFORMATTER_HANDLERS.clone_obj = Some(numberformatter_object_clone);
-    NUMBERFORMATTER_HANDLERS.free_obj = Some(numberformatter_object_free);
+    NUMBERFORMATTER_HANDLERS.clone_obj = Some(php_zend_helpers::transmute_const(numberformatter_object_clone as *const ()));
+    NUMBERFORMATTER_HANDLERS.free_obj = Some(php_zend_helpers::transmute_const(numberformatter_object_free as *const ()));
 }
 pub static ARGINFO_CLASS_NUMBERFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),

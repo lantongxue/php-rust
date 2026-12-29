@@ -121,7 +121,7 @@ pub unsafe extern "C" fn zend_gc_try_delref(p: *mut zend_refcounted_h) {
 }
 
 #[inline(always)]
-pub extern "C" fn zend_hash_num_elements(ht: &HashTable) -> u32 {
+pub fn zend_hash_num_elements(ht: &HashTable) -> u32 {
     (*ht).nNumOfElements
 }
 
@@ -908,7 +908,7 @@ pub unsafe extern "C" fn zend_object_alloc(
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
+pub unsafe fn zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
     if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
@@ -940,7 +940,7 @@ pub unsafe fn add_assoc_zval(
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zval_ptr_dtor_str(zval_ptr: *mut zval) {
+pub unsafe fn zval_ptr_dtor_str(zval_ptr: *mut zval) {
     if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
@@ -3284,7 +3284,7 @@ pub unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
             IsTrueDecision::Object => {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
-                        zend_std_cast_object_tostring
+                        crate::transmute_const(zend_std_cast_object_tostring as *const ())
                            ,
                     ))
                 {

@@ -569,7 +569,7 @@ unsafe fn php_json_encode_array(
         && (*(*(*val).value.obj).handlers).get_properties_for.is_none()
         && (*(*(*val).value.obj).handlers).get_properties
             == Some(
-                zend_std_get_properties,
+                php_zend_helpers::transmute_const(zend_std_get_properties as *const ()),
             )
         && (*(*(*val).value.obj).ce).num_hooked_props == 0 as uint32_t
         && !zend_object_is_lazy(&*((*val).value.obj))

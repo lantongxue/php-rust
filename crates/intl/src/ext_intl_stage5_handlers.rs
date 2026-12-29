@@ -243,7 +243,7 @@ pub unsafe fn timezone_register_IntlTimeZone_class() {
     ] {
         declare_long_const(ce, name, value);
     }
-    (*ce).create_object = Some(timezone_create_object);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(timezone_create_object as *const ()));
     (*ce).default_object_handlers =
         &raw const TIMEZONE_HANDLERS as *const ::core::ffi::c_void;
     init_handlers(
@@ -1403,7 +1403,7 @@ static STRING_ENUM_FUNCS: zend_object_iterator_funcs_layout =
         move_forward: Some(string_enum_move_forward),
         rewind: Some(string_enum_rewind),
         invalidate_current: Some(zoi_with_current_invalidate_current),
-        get_gc: Some(zoi_with_current_get_gc),
+        get_gc: Some(php_zend_helpers::transmute_const(zoi_with_current_get_gc as *const ())),
     };
 
 /// IntlIterator_from_StringEnumeration
@@ -1524,7 +1524,7 @@ pub unsafe fn intl_register_intliterator_class() {
     );
     zend_class_implements(class_entry, 1, zend_ce_iterator);
     IntlIterator_ce_ptr = class_entry;
-    (*class_entry).create_object = Some(intliterator_create_object);
+    (*class_entry).create_object = Some(php_zend_helpers::transmute_const(intliterator_create_object as *const ()));
     (*class_entry).default_object_handlers =
         &raw const INTLITERATOR_HANDLERS as *const ::core::ffi::c_void;
     // ce->get_iterator @392

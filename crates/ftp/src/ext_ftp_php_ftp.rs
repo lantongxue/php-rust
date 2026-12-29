@@ -1026,7 +1026,7 @@ fn ftp_object_from_zend_object(
     return (zobj.wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut php_ftp_object)
         .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
-unsafe extern "C" fn ftp_object_create(
+unsafe fn ftp_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut obj: *mut php_ftp_object = zend_object_alloc(
@@ -1040,7 +1040,7 @@ unsafe extern "C" fn ftp_object_create(
     (*zobj).handlers = &raw mut ftp_object_handlers;
     return zobj;
 }
-unsafe extern "C" fn ftp_object_get_constructor(
+unsafe fn ftp_object_get_constructor(
     mut zobj: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1050,7 +1050,7 @@ unsafe extern "C" fn ftp_object_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn ftp_object_destroy(mut zobj: *mut zend_object) {
+unsafe fn ftp_object_destroy(mut zobj: *mut zend_object) {
     let mut obj: *mut php_ftp_object = ftp_object_from_zend_object(zobj);
     if php_zend_type_core::ptr_is_present((*obj).ftp.is_null()) {
         ftp_close((*obj).ftp);

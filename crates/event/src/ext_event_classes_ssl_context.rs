@@ -1046,7 +1046,7 @@ pub unsafe fn zim_EventSslContext___construct(
     _zend_hash_init(
         (*ectx).ht,
         zend_hash_num_elements(&*(ht_options)),
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         0 as ::core::ffi::c_int != 0,
     );
     zend_hash_copy(

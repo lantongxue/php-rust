@@ -2703,7 +2703,7 @@ pub unsafe fn fcgi_set_mgmt_var(
     zend_hash_add(&raw mut fcgi_mgmt_vars, key as *mut zend_string, &raw mut zvalue);
     zend_string_release_ex(key as *mut zend_string, true);
 }
-pub unsafe extern "C" fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
+pub unsafe fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
     if true {
         free((*zv).value.str_0 as *mut ::core::ffi::c_void);
     } else {

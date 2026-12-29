@@ -2391,7 +2391,7 @@ pub unsafe fn msgformat_register_class() {
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     MessageFormatter_ce_ptr = ce;
-    (*ce).create_object = Some(messageformatter_object_create);
+    (*ce).create_object = Some(php_zend_helpers::transmute_const(messageformatter_object_create as *const ()));
     (*ce).default_object_handlers =
         &raw const MESSAGEFORMATTER_HANDLERS as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
@@ -2400,8 +2400,8 @@ pub unsafe fn msgformat_register_class() {
         1,
     );
     MESSAGEFORMATTER_HANDLERS.offset = MSG_OBJECT_ZO_OFFSET as i32;
-    MESSAGEFORMATTER_HANDLERS.clone_obj = Some(messageformatter_object_clone);
-    MESSAGEFORMATTER_HANDLERS.free_obj = Some(messageformatter_object_free);
+    MESSAGEFORMATTER_HANDLERS.clone_obj = Some(php_zend_helpers::transmute_const(messageformatter_object_clone as *const ()));
+    MESSAGEFORMATTER_HANDLERS.free_obj = Some(php_zend_helpers::transmute_const(messageformatter_object_free as *const ()));
 }
 pub static ARGINFO_CLASS_MESSAGEFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),

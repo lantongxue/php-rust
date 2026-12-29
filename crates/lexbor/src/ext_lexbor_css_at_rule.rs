@@ -667,7 +667,7 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
                    ,
             ),
             serialize: Some(
-                lxb_css_at_rule__undef_serialize
+                php_zend_helpers::transmute_const(lxb_css_at_rule__undef_serialize as *const ())
                    ,
             ),
             initial: ::core::ptr::null::<::core::ffi::c_void>()
@@ -688,7 +688,7 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
                    ,
             ),
             serialize: Some(
-                lxb_css_at_rule__custom_serialize
+                php_zend_helpers::transmute_const(lxb_css_at_rule__custom_serialize as *const ())
                    ,
             ),
             initial: LXB_CSS_AT_RULE__CUSTOM as ::core::ffi::c_int as uintptr_t
@@ -709,7 +709,7 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
                    ,
             ),
             serialize: Some(
-                lxb_css_at_rule_font_face_serialize
+                php_zend_helpers::transmute_const(lxb_css_at_rule_font_face_serialize as *const ())
                    ,
             ),
             initial: NULL,
@@ -729,7 +729,7 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
                    ,
             ),
             serialize: Some(
-                lxb_css_at_rule_media_serialize
+                php_zend_helpers::transmute_const(lxb_css_at_rule_media_serialize as *const ())
                    ,
             ),
             initial: NULL,
@@ -749,7 +749,7 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
                    ,
             ),
             serialize: Some(
-                lxb_css_at_rule_namespace_serialize
+                php_zend_helpers::transmute_const(lxb_css_at_rule_namespace_serialize as *const ())
                    ,
             ),
             initial: NULL,

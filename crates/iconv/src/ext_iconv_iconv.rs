@@ -867,7 +867,7 @@ pub unsafe fn zm_globals_ctor_iconv(
 }
 static _generic_superset_name: [::core::ffi::c_char; 8] = ICONV_UCS4_ENCODING;
 pub const GENERIC_SUPERSET_NBYTES: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-unsafe extern "C" fn OnUpdateInputEncoding(
+unsafe fn OnUpdateInputEncoding(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -889,7 +889,7 @@ unsafe extern "C" fn OnUpdateInputEncoding(
     OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateOutputEncoding(
+unsafe fn OnUpdateOutputEncoding(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -911,7 +911,7 @@ unsafe extern "C" fn OnUpdateOutputEncoding(
     OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateInternalEncoding(
+unsafe fn OnUpdateInternalEncoding(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,

@@ -690,7 +690,7 @@ use php_dom_helpers::php_dom_obj_from_obj;
 
 use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
-unsafe extern "C" fn xpath_callbacks_entry_dtor(mut zv: *mut zval) {
+unsafe fn xpath_callbacks_entry_dtor(mut zv: *mut zval) {
     let mut fcc: *mut zend_fcall_info_cache = (*zv).value.ptr
         as *mut zend_fcall_info_cache;
     zend_fcc_dtor(fcc);

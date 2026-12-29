@@ -447,12 +447,12 @@ pub unsafe fn php_dom_libxml_hash_iter(
         return ::core::ptr::null_mut::<xmlNode>()
     };
 }
-unsafe extern "C" fn php_dom_iterator_dtor(mut iter: *mut zend_object_iterator) {
+unsafe fn php_dom_iterator_dtor(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
     zval_ptr_dtor(&raw mut (*iterator).intern.data);
     zval_ptr_dtor(&raw mut (*iterator).curobj);
 }
-unsafe extern "C" fn php_dom_iterator_valid(
+unsafe fn php_dom_iterator_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
@@ -462,7 +462,7 @@ unsafe extern "C" fn php_dom_iterator_valid(
         return FAILURE
     };
 }
-pub unsafe extern "C" fn php_dom_iterator_current_data(
+pub unsafe fn php_dom_iterator_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
@@ -473,7 +473,7 @@ pub unsafe extern "C" fn php_dom_iterator_current_data(
         &raw mut (*iterator).curobj
     };
 }
-unsafe extern "C" fn php_dom_iterator_current_key(
+unsafe fn php_dom_iterator_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -520,7 +520,7 @@ unsafe extern "C" fn php_dom_iterator_current_key(
         }
     };
 }
-unsafe extern "C" fn php_dom_iterator_move_forward(mut iter: *mut zend_object_iterator) {
+unsafe fn php_dom_iterator_move_forward(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
     if zval_get_type(&raw mut (*iterator).curobj) as ::core::ffi::c_int == IS_NULL {
         return;
@@ -598,7 +598,7 @@ static php_dom_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_iterator
         get_gc: None,
     }
 });
-pub unsafe extern "C" fn php_dom_get_iterator(
+pub unsafe fn php_dom_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,

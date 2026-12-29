@@ -3582,7 +3582,7 @@ pub static mut bcmath_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn OnUpdateScale(
+pub unsafe fn OnUpdateScale(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -6237,7 +6237,7 @@ unsafe fn bcmath_number_value_to_str(
     }
     return (*intern).value;
 }
-unsafe extern "C" fn bcmath_number_create(
+unsafe fn bcmath_number_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut bcmath_number_obj_t = zend_object_alloc(
@@ -6249,7 +6249,7 @@ unsafe extern "C" fn bcmath_number_create(
     (*intern).scale = 1 as size_t;
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn bcmath_number_free(mut obj: *mut zend_object) {
+unsafe fn bcmath_number_free(mut obj: *mut zend_object) {
     let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
     if php_zend_type_core::ptr_is_present((*intern).num.is_null()) {
         _bc_free_num_ex(&raw mut (*intern).num, false);
@@ -6261,7 +6261,7 @@ unsafe extern "C" fn bcmath_number_free(mut obj: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-unsafe extern "C" fn bcmath_number_clone(mut obj: *mut zend_object) -> *mut zend_object {
+unsafe fn bcmath_number_clone(mut obj: *mut zend_object) -> *mut zend_object {
     let mut original: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
     let mut clone: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(
         bcmath_number_create(bcmath_number_ce),
@@ -6274,7 +6274,7 @@ unsafe extern "C" fn bcmath_number_clone(mut obj: *mut zend_object) -> *mut zend
     (*clone).scale = (*original).scale;
     return &raw mut (*clone).std;
 }
-unsafe extern "C" fn bcmath_number_get_properties_for(
+unsafe fn bcmath_number_get_properties_for(
     mut obj: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
@@ -6311,7 +6311,7 @@ unsafe extern "C" fn bcmath_number_get_properties_for(
     );
     return props;
 }
-unsafe extern "C" fn bcmath_number_write_property(
+unsafe fn bcmath_number_write_property(
     mut obj: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -6337,7 +6337,7 @@ unsafe extern "C" fn bcmath_number_write_property(
     return zend_std_write_property(obj, name, value as *mut zval, cache_slot)
         as *mut zval;
 }
-unsafe extern "C" fn bcmath_number_unset_property(
+unsafe fn bcmath_number_unset_property(
     mut obj: *mut zend_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -6364,7 +6364,7 @@ unsafe extern "C" fn bcmath_number_unset_property(
     }
     zend_std_unset_property(obj, name, cache_slot);
 }
-unsafe extern "C" fn bcmath_number_read_property(
+unsafe fn bcmath_number_read_property(
     mut obj: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -6401,7 +6401,7 @@ unsafe extern "C" fn bcmath_number_read_property(
     return zend_std_read_property(obj, name, type_0, cache_slot, rv as *mut zval)
         as *mut zval;
 }
-extern "C" fn bcmath_number_get_property_ptr_ptr(
+fn bcmath_number_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -6409,7 +6409,7 @@ extern "C" fn bcmath_number_get_property_ptr_ptr(
 ) -> *mut zval {
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn bcmath_number_has_property(
+unsafe fn bcmath_number_has_property(
     mut obj: *mut zend_object,
     mut name: *mut zend_string,
     mut check_empty: ::core::ffi::c_int,
@@ -6443,7 +6443,7 @@ unsafe extern "C" fn bcmath_number_has_property(
                 .wrapping_sub(1 as size_t),
         ) as ::core::ffi::c_int != 0) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn bcmath_number_cast_object(
+unsafe fn bcmath_number_cast_object(
     mut obj: *mut zend_object,
     mut ret: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -6837,7 +6837,7 @@ unsafe fn bc_num_from_obj_or_str_or_long(
         return SUCCESS;
     };
 }
-unsafe extern "C" fn bcmath_number_do_operation(
+unsafe fn bcmath_number_do_operation(
     mut opcode: uint8_t,
     mut ret_val: *mut zval,
     mut op1: *mut zval,
@@ -7028,7 +7028,7 @@ unsafe extern "C" fn bcmath_number_do_operation(
     }
     return FAILURE;
 }
-unsafe extern "C" fn bcmath_number_compare(
+unsafe fn bcmath_number_compare(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> ::core::ffi::c_int {

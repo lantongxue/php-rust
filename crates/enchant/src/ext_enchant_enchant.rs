@@ -648,7 +648,7 @@ fn enchant_broker_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut enchant_broker;
 }
-unsafe extern "C" fn enchant_broker_create_object(
+unsafe fn enchant_broker_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut enchant_broker = zend_object_alloc(
@@ -697,7 +697,7 @@ fn enchant_dict_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut enchant_dict;
 }
-unsafe extern "C" fn enchant_dict_create_object(
+unsafe fn enchant_dict_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut enchant_dict = zend_object_alloc(
@@ -855,7 +855,7 @@ unsafe extern "C" fn php_enchant_list_dicts_fn(
     );
     add_next_index_zval(zdesc, &raw mut tmp_array);
 }
-unsafe extern "C" fn php_enchant_broker_free(mut object: *mut zend_object) {
+unsafe fn php_enchant_broker_free(mut object: *mut zend_object) {
     let mut broker: *mut enchant_broker = enchant_broker_from_obj(object);
     if php_zend_type_core::ptr_is_present((*broker).pbroker.is_null()) {
         enchant_broker_free((*broker).pbroker);
@@ -863,7 +863,7 @@ unsafe extern "C" fn php_enchant_broker_free(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(object);
 }
-unsafe extern "C" fn php_enchant_dict_free(mut object: *mut zend_object) {
+unsafe fn php_enchant_dict_free(mut object: *mut zend_object) {
     let mut dict: *mut enchant_dict = enchant_dict_from_obj(object);
     if php_zend_type_core::ptr_is_present((*dict).pdict.is_null()) {
         let mut broker: *mut enchant_broker = enchant_broker_from_obj(
@@ -899,7 +899,7 @@ pub unsafe fn zm_startup_enchant(
     );
     enchant_broker_handlers.clone_obj = None;
     enchant_broker_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     enchant_dict_ce = register_class_EnchantDictionary();
@@ -919,7 +919,7 @@ pub unsafe fn zm_startup_enchant(
     );
     enchant_dict_handlers.clone_obj = None;
     enchant_dict_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     register_enchant_symbols(module_number);

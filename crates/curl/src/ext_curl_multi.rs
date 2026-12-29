@@ -2524,7 +2524,7 @@ pub unsafe fn zif_curl_multi_setopt(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn curl_multi_create_object(
+unsafe fn curl_multi_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_curlm = zend_object_alloc(
@@ -2535,7 +2535,7 @@ unsafe extern "C" fn curl_multi_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn curl_multi_get_constructor(
+unsafe fn curl_multi_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -2545,7 +2545,7 @@ unsafe extern "C" fn curl_multi_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn curl_multi_free_obj(mut object: *mut zend_object) {
+unsafe fn curl_multi_free_obj(mut object: *mut zend_object) {
     let mut mh: *mut php_curlm = curl_multi_from_obj(&mut *(object));
     let mut pos: zend_llist_position = ::core::ptr::null_mut::<zend_llist_element>();
     let mut ch: *mut php_curl = ::core::ptr::null_mut::<php_curl>();
@@ -2570,7 +2570,7 @@ unsafe extern "C" fn curl_multi_free_obj(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*mh).std);
 }
-unsafe extern "C" fn curl_multi_get_gc(
+unsafe fn curl_multi_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -2653,7 +2653,7 @@ pub unsafe fn curl_multi_register_handlers() {
            ,
     );
     curl_multi_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
 }
