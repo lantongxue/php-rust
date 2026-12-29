@@ -77,12 +77,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_calloc(nmemb: size_t, len: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     static mut executor_globals: zend_executor_globals;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

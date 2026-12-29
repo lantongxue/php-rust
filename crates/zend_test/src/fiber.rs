@@ -32,15 +32,6 @@ extern "C" {
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
-    fn zend_fcall_info_init(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        callable_name: *mut *mut zend_string,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     fn zend_call_function(
         fci: *mut zend_fcall_info,
         fci_cache: *mut zend_fcall_info_cache,
@@ -87,9 +78,7 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
         __savemask: ::core::ffi::c_int,
@@ -97,7 +86,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     static zend_pass_function: zend_internal_function;
     fn zend_vm_stack_destroy();
-    fn zend_objects_store_del(object: *mut zend_object);
     fn zend_fiber_init_context(
         context: *mut zend_fiber_context,
         kind: *mut ::core::ffi::c_void,

@@ -74,11 +74,6 @@ extern "C" {
         __haystack: *const ::core::ffi::c_char,
         __needle: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn mempcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
@@ -178,12 +173,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc_56() -> *mut ::core::ffi::c_void;
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
     fn _emalloc_3072() -> *mut ::core::ffi::c_void;
@@ -216,8 +205,6 @@ extern "C" {
     fn _emalloc_160() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_ferealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
@@ -237,8 +224,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn _convert_to_string(op: *mut zval);
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,
@@ -291,19 +276,12 @@ extern "C" {
     fn deflate(strm: z_streamp, flush: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn deflateEnd(strm: z_streamp) -> ::core::ffi::c_int;
     fn inflate(strm: z_streamp, flush: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn inflateEnd(strm: z_streamp) -> ::core::ffi::c_int;
     fn deflateSetDictionary(
         strm: z_streamp,
         dictionary: *const Bytef,
         dictLength: uInt,
     ) -> ::core::ffi::c_int;
     fn deflateReset(strm: z_streamp) -> ::core::ffi::c_int;
-    fn inflateSetDictionary(
-        strm: z_streamp,
-        dictionary: *const Bytef,
-        dictLength: uInt,
-    ) -> ::core::ffi::c_int;
-    fn inflateReset(strm: z_streamp) -> ::core::ffi::c_int;
     fn deflateInit2_(
         strm: z_streamp,
         level: ::core::ffi::c_int,
@@ -311,12 +289,6 @@ extern "C" {
         windowBits: ::core::ffi::c_int,
         memLevel: ::core::ffi::c_int,
         strategy: ::core::ffi::c_int,
-        version: *const ::core::ffi::c_char,
-        stream_size: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn inflateInit2_(
-        strm: z_streamp,
-        windowBits: ::core::ffi::c_int,
         version: *const ::core::ffi::c_char,
         stream_size: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
@@ -15079,8 +15051,7 @@ pub unsafe fn zm_startup_zlib(
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
-    extern "C" {
-    }
+    
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_zlib(&raw mut zlib_globals);
         zend_register_ini_entries_ex(

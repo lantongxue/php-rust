@@ -67,7 +67,6 @@ extern "C" {
     fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn dup(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
