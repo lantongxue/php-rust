@@ -341,7 +341,6 @@ pub unsafe extern "C" fn xdebug_is_stack_frame_filtered(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_is_top_stack_frame_filtered(
     mut filter_type: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

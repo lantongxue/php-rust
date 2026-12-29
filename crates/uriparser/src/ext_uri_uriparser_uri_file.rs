@@ -278,28 +278,24 @@ unsafe fn uriUriStringToFilenameA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriUnixFilenameToUriStringA(
     mut filename: *const ::core::ffi::c_char,
     mut uriString: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return uriFilenameToUriStringA(filename, uriString, URI_TRUE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriWindowsFilenameToUriStringA(
     mut filename: *const ::core::ffi::c_char,
     mut uriString: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return uriFilenameToUriStringA(filename, uriString, URI_FALSE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriUriStringToUnixFilenameA(
     mut uriString: *const ::core::ffi::c_char,
     mut filename: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return uriUriStringToFilenameA(uriString, filename, URI_TRUE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriUriStringToWindowsFilenameA(
     mut uriString: *const ::core::ffi::c_char,
     mut filename: *mut ::core::ffi::c_char,
@@ -521,28 +517,24 @@ unsafe fn uriUriStringToFilenameW(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriUnixFilenameToUriStringW(
     mut filename: *const wchar_t,
     mut uriString: *mut wchar_t,
 ) -> ::core::ffi::c_int {
     return uriFilenameToUriStringW(filename, uriString, URI_TRUE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriWindowsFilenameToUriStringW(
     mut filename: *const wchar_t,
     mut uriString: *mut wchar_t,
 ) -> ::core::ffi::c_int {
     return uriFilenameToUriStringW(filename, uriString, URI_FALSE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriUriStringToUnixFilenameW(
     mut uriString: *const wchar_t,
     mut filename: *mut wchar_t,
 ) -> ::core::ffi::c_int {
     return uriUriStringToFilenameW(uriString, filename, URI_TRUE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriUriStringToWindowsFilenameW(
     mut uriString: *const wchar_t,
     mut filename: *mut wchar_t,

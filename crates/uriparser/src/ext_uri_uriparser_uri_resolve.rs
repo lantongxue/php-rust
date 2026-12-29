@@ -300,7 +300,6 @@ unsafe fn uriAddBaseUriImplA(
     (*absDest).fragment = (*relSource).fragment;
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriAddBaseUriA(
     mut absDest: *mut UriUriA,
     mut relSource: *const UriUriA,
@@ -309,7 +308,6 @@ pub unsafe extern "C" fn uriAddBaseUriA(
     let options: UriResolutionOptions = URI_RESOLVE_STRICTLY;
     return uriAddBaseUriExA(absDest, relSource, absBase, options);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriAddBaseUriExA(
     mut absDest: *mut UriUriA,
     mut relSource: *const UriUriA,
@@ -543,7 +541,6 @@ unsafe fn uriAddBaseUriImplW(
     (*absDest).fragment = (*relSource).fragment;
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriAddBaseUriW(
     mut absDest: *mut UriUriW,
     mut relSource: *const UriUriW,
@@ -552,7 +549,6 @@ pub unsafe extern "C" fn uriAddBaseUriW(
     let options: UriResolutionOptions = URI_RESOLVE_STRICTLY;
     return uriAddBaseUriExW(absDest, relSource, absBase, options);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriAddBaseUriExW(
     mut absDest: *mut UriUriW,
     mut relSource: *const UriUriW,
@@ -567,7 +563,6 @@ pub unsafe extern "C" fn uriAddBaseUriExW(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriAddBaseUriExMmW(
     mut absDest: *mut UriUriW,
     mut relSource: *const UriUriW,

@@ -1215,7 +1215,6 @@ unsafe fn php_fopen_do_pasv(
     }
     return portno;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_url_wrap_ftp(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,

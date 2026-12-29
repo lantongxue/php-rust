@@ -2583,7 +2583,6 @@ pub unsafe extern "C" fn php_var_export_ex(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_var_export(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),

@@ -975,7 +975,6 @@ unsafe fn uriToStringEngineA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriToStringCharsRequiredW(
     mut uri: *const UriUriW,
     mut charsRequired: *mut ::core::ffi::c_int,
@@ -990,7 +989,6 @@ pub unsafe extern "C" fn uriToStringCharsRequiredW(
         charsRequired,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriToStringW(
     mut dest: *mut wchar_t,
     mut uri: *const UriUriW,

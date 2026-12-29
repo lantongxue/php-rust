@@ -786,7 +786,6 @@ unsafe extern "C" fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char,
             != 0
     });
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_parse(mut str: *const ::core::ffi::c_char) -> *mut php_url {
     return php_url_parse_ex(str, strlen(str));
 }

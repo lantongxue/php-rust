@@ -305,7 +305,6 @@ pub unsafe extern "C" fn uriCopyUriMmA(
     (*destUri).reserved = NULL;
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriCopyUriA(
     mut destUri: *mut UriUriA,
     mut sourceUri: *const UriUriA,
@@ -359,7 +358,6 @@ unsafe fn uriPreventLeakageAfterCopyW(
         (*uri).portText.afterLast = ::core::ptr::null::<wchar_t>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriCopyUriMmW(
     mut destUri: *mut UriUriW,
     mut sourceUri: *const UriUriW,
@@ -541,7 +539,6 @@ pub unsafe extern "C" fn uriCopyUriMmW(
     (*destUri).reserved = NULL_0;
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriCopyUriW(
     mut destUri: *mut UriUriW,
     mut sourceUri: *const UriUriW,

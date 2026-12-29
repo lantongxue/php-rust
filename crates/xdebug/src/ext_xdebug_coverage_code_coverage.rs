@@ -907,7 +907,6 @@ pub unsafe extern "C" fn xdebug_coverage_function_ctor(
     (*function).branch_info = ::core::ptr::null_mut::<xdebug_branch_info>();
     return function;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_function_dtor(
     mut data: *mut ::core::ffi::c_void,
 ) {

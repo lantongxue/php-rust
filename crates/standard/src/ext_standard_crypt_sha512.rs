@@ -107,7 +107,6 @@ pub unsafe extern "C" fn php_sha512_crypt_r(
         _ => ::core::ptr::null_mut(),
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_sha512_crypt(
     mut key: *const ::core::ffi::c_char,
     mut salt: *const ::core::ffi::c_char,

@@ -780,7 +780,6 @@ pub const PHP_STREAM_BRIGADE_RES_NAME: [::core::ffi::c_char; 26] = { const __S: 
 pub const PHP_STREAM_BUCKET_RES_NAME: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"userfilter.bucket\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut le_bucket_brigade: ::core::ffi::c_int = 0;
 static mut le_bucket: ::core::ffi::c_int = 0;
-#[no_mangle]
 pub unsafe extern "C" fn zim_php_user_filter_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -805,7 +804,6 @@ pub unsafe extern "C" fn zim_php_user_filter_filter(
     (*__z).value.lval = PSFS_ERR_FATAL as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_php_user_filter_onCreate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -819,7 +817,6 @@ pub unsafe extern "C" fn zim_php_user_filter_onCreate(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_php_user_filter_onClose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

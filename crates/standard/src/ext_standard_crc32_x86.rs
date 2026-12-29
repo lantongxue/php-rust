@@ -20,7 +20,6 @@ pub extern "C" fn crc32_sse42_pclmul_update(
     0
 }
 
-#[no_mangle]
 pub extern "C" fn crc32_x86_simd_update(
     kind: X86_CRC32_TYPE,
     crc: *mut u32,

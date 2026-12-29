@@ -3800,7 +3800,6 @@ unsafe fn php_url_scanner_reset_vars_impl(mut is_session: bool) {
         (*(*url_state).url_app.s).len = 0 as size_t;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_scanner_reset_session_vars() -> zend_result {
     php_url_scanner_reset_vars_impl(php_zend_type_core::value_is_nonzero(true_0));
     return SUCCESS;
@@ -4016,7 +4015,6 @@ pub unsafe extern "C" fn php_url_scanner_reset_session_var(
 ) -> zend_result {
     return php_url_scanner_reset_var_impl(name, encode, php_zend_type_core::value_is_nonzero(true_0));
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_url_scanner_reset_var(
     mut name: *mut zend_string,
     mut encode: ::core::ffi::c_int,

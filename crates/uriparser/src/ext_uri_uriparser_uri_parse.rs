@@ -1954,7 +1954,6 @@ unsafe fn uriPushPathSegmentA(
     }
     return URI_TRUE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseUriExA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
@@ -2005,7 +2004,6 @@ unsafe fn uriParseUriExMmA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseUriA(
     mut state: *mut UriParserStateA,
     mut text: *const ::core::ffi::c_char,
@@ -2015,7 +2013,6 @@ pub unsafe extern "C" fn uriParseUriA(
     }
     return uriParseUriExA(state, text, text.offset(strlen(text) as isize));
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseSingleUriA(
     mut uri: *mut UriUriA,
     mut text: *const ::core::ffi::c_char,
@@ -2028,7 +2025,6 @@ pub unsafe extern "C" fn uriParseSingleUriA(
         errorPos,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseSingleUriExA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -2079,7 +2075,6 @@ pub unsafe extern "C" fn uriParseSingleUriExMmA(
     }
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriFreeUriMembersA(mut uri: *mut UriUriA) {
     uriFreeUriMembersMmA(uri, ::core::ptr::null_mut::<UriMemoryManager>());
 }
@@ -2234,7 +2229,6 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uri_TESTING_ONLY_ParseIpSixA(
     mut text: *const ::core::ffi::c_char,
 ) -> UriBool {
@@ -2301,7 +2295,6 @@ pub unsafe extern "C" fn uri_TESTING_ONLY_ParseIpSixA(
     uriFreeUriMembersMmA(&raw mut uri, memory);
     return if res == afterIpSix { URI_TRUE } else { URI_FALSE };
 }
-#[no_mangle]
 pub unsafe extern "C" fn uri_TESTING_ONLY_ParseIpFourA(
     mut text: *const ::core::ffi::c_char,
 ) -> UriBool {
@@ -4122,7 +4115,6 @@ unsafe fn uriPushPathSegmentW(
     }
     return URI_TRUE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseUriExW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
@@ -4171,7 +4163,6 @@ unsafe fn uriParseUriExMmW(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseUriW(
     mut state: *mut UriParserStateW,
     mut text: *const wchar_t,
@@ -4181,7 +4172,6 @@ pub unsafe extern "C" fn uriParseUriW(
     }
     return uriParseUriExW(state, text, text.offset(wcslen(text) as isize));
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseSingleUriW(
     mut uri: *mut UriUriW,
     mut text: *const wchar_t,
@@ -4189,7 +4179,6 @@ pub unsafe extern "C" fn uriParseSingleUriW(
 ) -> ::core::ffi::c_int {
     return uriParseSingleUriExW(uri, text, ::core::ptr::null::<wchar_t>(), errorPos);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseSingleUriExW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -4240,7 +4229,6 @@ pub unsafe extern "C" fn uriParseSingleUriExMmW(
     }
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriFreeUriMembersW(mut uri: *mut UriUriW) {
     uriFreeUriMembersMmW(uri, ::core::ptr::null_mut::<UriMemoryManager>());
 }
@@ -4387,7 +4375,6 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uri_TESTING_ONLY_ParseIpSixW(
     mut text: *const wchar_t,
 ) -> UriBool {
@@ -4454,7 +4441,6 @@ pub unsafe extern "C" fn uri_TESTING_ONLY_ParseIpSixW(
     uriFreeUriMembersMmW(&raw mut uri, memory);
     return if res == afterIpSix { URI_TRUE } else { URI_FALSE };
 }
-#[no_mangle]
 pub unsafe extern "C" fn uri_TESTING_ONLY_ParseIpFourW(
     mut text: *const wchar_t,
 ) -> UriBool {

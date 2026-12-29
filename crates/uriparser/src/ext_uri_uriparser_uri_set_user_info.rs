@@ -71,7 +71,6 @@ pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_ERROR_SETUSERINFO_HOST_NOT_SET: ::core::ffi::c_int = 12
     as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedUserInfoA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -173,7 +172,6 @@ pub unsafe extern "C" fn uriSetUserInfoMmA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetUserInfoA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -186,7 +184,6 @@ pub unsafe extern "C" fn uriSetUserInfoA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedUserInfoW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -226,7 +223,6 @@ pub unsafe extern "C" fn uriIsWellFormedUserInfoW(
     }
     return URI_TRUE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetUserInfoMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -284,7 +280,6 @@ pub unsafe extern "C" fn uriSetUserInfoMmW(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetUserInfoW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,

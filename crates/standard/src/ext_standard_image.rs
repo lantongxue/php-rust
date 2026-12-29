@@ -725,7 +725,6 @@ pub static php_sig_gif: [::core::ffi::c_char; 3] = [
     'I' as i32 as ::core::ffi::c_char,
     'F' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_psd: [::core::ffi::c_char; 4] = [
     '8' as i32 as ::core::ffi::c_char,
     'B' as i32 as ::core::ffi::c_char,
@@ -737,13 +736,11 @@ pub static php_sig_bmp: [::core::ffi::c_char; 2] = [
     'B' as i32 as ::core::ffi::c_char,
     'M' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_swf: [::core::ffi::c_char; 3] = [
     'F' as i32 as ::core::ffi::c_char,
     'W' as i32 as ::core::ffi::c_char,
     'S' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_swc: [::core::ffi::c_char; 3] = [
     'C' as i32 as ::core::ffi::c_char,
     'W' as i32 as ::core::ffi::c_char,
@@ -766,27 +763,23 @@ pub static php_sig_png: [::core::ffi::c_char; 8] = [
     0x1a as ::core::ffi::c_int as ::core::ffi::c_char,
     0xa as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_tif_ii: [::core::ffi::c_char; 4] = [
     'I' as i32 as ::core::ffi::c_char,
     'I' as i32 as ::core::ffi::c_char,
     0x2a as ::core::ffi::c_int as ::core::ffi::c_char,
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_tif_mm: [::core::ffi::c_char; 4] = [
     'M' as i32 as ::core::ffi::c_char,
     'M' as i32 as ::core::ffi::c_char,
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
     0x2a as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_jpc: [::core::ffi::c_char; 3] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_char,
     0x4f as ::core::ffi::c_int as ::core::ffi::c_char,
     0xff as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_jp2: [::core::ffi::c_char; 12] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
@@ -801,14 +794,12 @@ pub static php_sig_jp2: [::core::ffi::c_char; 12] = [
     0x87 as ::core::ffi::c_int as ::core::ffi::c_char,
     0xa as ::core::ffi::c_int as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_iff: [::core::ffi::c_char; 4] = [
     'F' as i32 as ::core::ffi::c_char,
     'O' as i32 as ::core::ffi::c_char,
     'R' as i32 as ::core::ffi::c_char,
     'M' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_ico: [::core::ffi::c_char; 4] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
     0 as ::core::ffi::c_int as ::core::ffi::c_char,
@@ -829,28 +820,24 @@ pub static php_sig_webp: [::core::ffi::c_char; 4] = [
     'B' as i32 as ::core::ffi::c_char,
     'P' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_ftyp: [::core::ffi::c_char; 4] = [
     'f' as i32 as ::core::ffi::c_char,
     't' as i32 as ::core::ffi::c_char,
     'y' as i32 as ::core::ffi::c_char,
     'p' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_mif1: [::core::ffi::c_char; 4] = [
     'm' as i32 as ::core::ffi::c_char,
     'i' as i32 as ::core::ffi::c_char,
     'f' as i32 as ::core::ffi::c_char,
     '1' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_heic: [::core::ffi::c_char; 4] = [
     'h' as i32 as ::core::ffi::c_char,
     'e' as i32 as ::core::ffi::c_char,
     'i' as i32 as ::core::ffi::c_char,
     'c' as i32 as ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static php_sig_heix: [::core::ffi::c_char; 4] = [
     'h' as i32 as ::core::ffi::c_char,
     'e' as i32 as ::core::ffi::c_char,
@@ -1555,7 +1542,6 @@ unsafe fn php_handle_jp2(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     }
     return result;
 }
-#[no_mangle]
 pub static php_tiff_bytes_per_format: [::core::ffi::c_int; 13] = [
     0 as ::core::ffi::c_int,
     1 as ::core::ffi::c_int,

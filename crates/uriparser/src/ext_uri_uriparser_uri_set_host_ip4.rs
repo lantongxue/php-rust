@@ -92,7 +92,6 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp4A(
         URI_FALSE
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostIp4MmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -101,7 +100,6 @@ pub unsafe extern "C" fn uriSetHostIp4MmA(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmA(uri, URI_HOST_TYPE_IP4, first, afterLast, memory);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostIp4A(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -134,7 +132,6 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp4W(
         URI_FALSE
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostIp4MmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -143,7 +140,6 @@ pub unsafe extern "C" fn uriSetHostIp4MmW(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmW(uri, URI_HOST_TYPE_IP4, first, afterLast, memory);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostIp4W(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,

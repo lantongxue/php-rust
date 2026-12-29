@@ -380,7 +380,6 @@ use php_zend_helpers::zend_parse_arg_string;
 use php_zend_helpers::zend_hash_str_exists;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-#[no_mangle]
 pub unsafe extern "C" fn zif_dl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

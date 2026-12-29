@@ -1146,7 +1146,6 @@ pub unsafe extern "C" fn zif_closedir(
         php_set_default_dir(::core::ptr::null_mut::<zend_resource>());
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Directory_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1247,7 +1246,6 @@ pub unsafe extern "C" fn zif_rewinddir(
     }
     _php_stream_seek(dirp, 0 as zend_off_t, SEEK_SET);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Directory_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1357,7 +1355,6 @@ pub unsafe extern "C" fn zif_readdir(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Directory_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -697,7 +697,6 @@ pub unsafe extern "C" fn zm_startup_sysvmsg(
     register_sysvmsg_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_sysvmsg(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -707,7 +706,6 @@ pub unsafe extern "C" fn zm_info_sysvmsg(mut zend_module: *mut zend_module_entry
     );
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_msg_set_queue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -798,7 +796,6 @@ pub unsafe extern "C" fn zif_msg_set_queue(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_msg_stat_queue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -908,7 +905,6 @@ pub unsafe extern "C" fn zif_msg_stat_queue(
         stat.msg_lrpid as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_msg_queue_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -930,7 +926,6 @@ pub unsafe extern "C" fn zif_msg_queue_exists(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_msg_get_queue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -970,7 +965,6 @@ pub unsafe extern "C" fn zif_msg_get_queue(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_msg_remove_queue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -998,7 +992,6 @@ pub unsafe extern "C" fn zif_msg_remove_queue(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_msg_receive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1350,7 +1343,6 @@ pub unsafe extern "C" fn zif_msg_receive(
     }
     _efree(messagebuffer as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_msg_send(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

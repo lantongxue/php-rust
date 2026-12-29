@@ -814,7 +814,6 @@ unsafe fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_debugger_reset_ide_key(
     mut envval: *mut ::core::ffi::c_char,
 ) {
@@ -1062,7 +1061,6 @@ pub unsafe extern "C" fn xdebug_debugger_check_evaled_code_xdebug_str(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn next_condition_met(
     mut fse: *mut function_stack_entry,
 ) -> ::core::ffi::c_int {
@@ -2190,7 +2188,6 @@ pub unsafe extern "C" fn xdebug_debugger_post_deactivate() {
         >();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_debugger_get_breakable_lines_from_oparray(
     mut opa: *mut zend_op_array,
 ) -> *mut xdebug_set {

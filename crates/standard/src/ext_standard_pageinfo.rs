@@ -241,7 +241,6 @@ pub unsafe extern "C" fn php_getuid() -> zend_long {
     php_statpage();
     return basic_globals.page_uid;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_getgid() -> zend_long {
     php_statpage();
     return basic_globals.page_gid;
@@ -341,7 +340,6 @@ pub unsafe extern "C" fn zif_getmyinode(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_getlastmod() -> time_t {
     php_statpage();
     return basic_globals.page_mtime;

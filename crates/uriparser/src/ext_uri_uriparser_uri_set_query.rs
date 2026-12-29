@@ -67,7 +67,6 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedQueryA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -166,7 +165,6 @@ pub unsafe extern "C" fn uriSetQueryMmA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetQueryA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -179,7 +177,6 @@ pub unsafe extern "C" fn uriSetQueryA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedQueryW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -219,7 +216,6 @@ pub unsafe extern "C" fn uriIsWellFormedQueryW(
     }
     return URI_TRUE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetQueryMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -274,7 +270,6 @@ pub unsafe extern "C" fn uriSetQueryMmW(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetQueryW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,

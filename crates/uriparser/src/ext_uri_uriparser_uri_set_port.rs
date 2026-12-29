@@ -70,7 +70,6 @@ pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_ERROR_SETPORT_HOST_NOT_SET: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedPortA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -145,7 +144,6 @@ pub unsafe extern "C" fn uriSetPortTextMmA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetPortTextA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -158,7 +156,6 @@ pub unsafe extern "C" fn uriSetPortTextA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedPortW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -175,7 +172,6 @@ pub unsafe extern "C" fn uriIsWellFormedPortW(
     }
     return URI_TRUE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetPortTextMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -233,7 +229,6 @@ pub unsafe extern "C" fn uriSetPortTextMmW(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetPortTextW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,

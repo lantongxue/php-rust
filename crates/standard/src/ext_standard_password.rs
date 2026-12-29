@@ -648,7 +648,6 @@ pub unsafe extern "C" fn php_password_algo_register(
         FAILURE as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_password_algo_unregister(
     mut ident: *const ::core::ffi::c_char,
 ) {

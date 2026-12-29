@@ -3120,7 +3120,6 @@ pub unsafe extern "C" fn zif_rad2deg(
         rad / 3.14159265358979323846f64 * 180 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_math_basetolong(
     arg: *mut zval,
     base: ::core::ffi::c_int,
@@ -3872,7 +3871,6 @@ pub unsafe extern "C" fn zif_base_convert(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_math_number_format(
     mut d: ::core::ffi::c_double,
     mut dec: ::core::ffi::c_int,

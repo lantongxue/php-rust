@@ -1414,7 +1414,6 @@ unsafe fn uriparser_create_uris() -> *mut php_uri_parser_rfc3986_uris {
     (*uriparser_uris).normalized_uri_initialized = false_0 != 0;
     return uriparser_uris;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_parser_rfc3986_parse_ex(
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,
@@ -1622,7 +1621,6 @@ pub unsafe extern "C" fn php_uri_parser_rfc3986_parse_ex(
     uriFreeUriMembersMmA(&raw mut uri, (*mm));
     return ::core::ptr::null_mut::<php_uri_parser_rfc3986_uris>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_parser_rfc3986_parse(
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,

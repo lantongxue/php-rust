@@ -202,7 +202,6 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmA(
     }
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseIpSixAddressA(
     mut output: *mut UriIp6,
     mut first: *const ::core::ffi::c_char,
@@ -228,7 +227,6 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp6MmA(
         memory,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedHostIp6A(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -239,7 +237,6 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp6A(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostIp6MmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -248,7 +245,6 @@ pub unsafe extern "C" fn uriSetHostIp6MmA(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmA(uri, URI_HOST_TYPE_IP6, first, afterLast, memory);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostIp6A(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -372,7 +368,6 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmW(
     }
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriParseIpSixAddressW(
     mut output: *mut UriIp6,
     mut first: *const wchar_t,
@@ -398,7 +393,6 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp6MmW(
         memory,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedHostIp6W(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -409,7 +403,6 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp6W(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostIp6MmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -418,7 +411,6 @@ pub unsafe extern "C" fn uriSetHostIp6MmW(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmW(uri, URI_HOST_TYPE_IP6, first, afterLast, memory);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostIp6W(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,

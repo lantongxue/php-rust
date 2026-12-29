@@ -891,7 +891,6 @@ unsafe fn php_print_gpcse_array(
     }
     zend_string_efree(key as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_info_print_style() {
     php_info_printf(b"<style type=\"text/css\">\n\0" as *const u8 as *const ::core::ffi::c_char);
     php_info_print_css();
@@ -1824,7 +1823,6 @@ pub unsafe extern "C" fn php_info_print_table_row(mut num_cols: ::core::ffi::c_i
         row_elements.as_va_list(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_info_print_table_row_ex(
     mut num_cols: ::core::ffi::c_int,
     mut value_class: *const ::core::ffi::c_char,

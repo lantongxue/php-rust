@@ -18,7 +18,6 @@ pub const LOCK_SH: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LOCK_EX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const LOCK_UN: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const LOCK_NB: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn php_flock(
     mut fd: ::core::ffi::c_int,
     mut operation: ::core::ffi::c_int,

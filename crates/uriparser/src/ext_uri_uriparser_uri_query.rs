@@ -89,7 +89,6 @@ pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
 pub const SIZE_MAX: usize = usize::MAX;
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryCharsRequiredA(
     mut queryList: *const UriQueryListA,
     mut charsRequired: *mut ::core::ffi::c_int,
@@ -123,7 +122,6 @@ pub unsafe extern "C" fn uriComposeQueryCharsRequiredExA(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryA(
     mut dest: *mut ::core::ffi::c_char,
     mut queryList: *const UriQueryListA,
@@ -166,7 +164,6 @@ pub unsafe extern "C" fn uriComposeQueryExA(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryMallocA(
     mut dest: *mut *mut ::core::ffi::c_char,
     mut queryList: *const UriQueryListA,
@@ -175,7 +172,6 @@ pub unsafe extern "C" fn uriComposeQueryMallocA(
     let normalizeBreaks: UriBool = URI_TRUE;
     return uriComposeQueryMallocExA(dest, queryList, spaceToPlus, normalizeBreaks);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryMallocExA(
     mut dest: *mut *mut ::core::ffi::c_char,
     mut queryList: *const UriQueryListA,
@@ -190,7 +186,6 @@ pub unsafe extern "C" fn uriComposeQueryMallocExA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryMallocExMmA(
     mut dest: *mut *mut ::core::ffi::c_char,
     mut queryList: *const UriQueryListA,
@@ -544,7 +539,6 @@ unsafe fn uriAppendQueryItemA(
     *itemCount += 1;
     return URI_TRUE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriFreeQueryListA(mut queryList: *mut UriQueryListA) {
     uriFreeQueryListMmA(queryList, ::core::ptr::null_mut::<UriMemoryManager>());
 }
@@ -588,7 +582,6 @@ pub unsafe extern "C" fn uriFreeQueryListMmA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriDissectQueryMallocA(
     mut dest: *mut *mut UriQueryListA,
     mut itemCount: *mut ::core::ffi::c_int,
@@ -606,7 +599,6 @@ pub unsafe extern "C" fn uriDissectQueryMallocA(
         breakConversion,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriDissectQueryMallocExA(
     mut dest: *mut *mut UriQueryListA,
     mut itemCount: *mut ::core::ffi::c_int,
@@ -625,7 +617,6 @@ pub unsafe extern "C" fn uriDissectQueryMallocExA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriDissectQueryMallocExMmA(
     mut dest: *mut *mut UriQueryListA,
     mut itemCount: *mut ::core::ffi::c_int,
@@ -738,7 +729,6 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryCharsRequiredW(
     mut queryList: *const UriQueryListW,
     mut charsRequired: *mut ::core::ffi::c_int,
@@ -772,7 +762,6 @@ pub unsafe extern "C" fn uriComposeQueryCharsRequiredExW(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryW(
     mut dest: *mut wchar_t,
     mut queryList: *const UriQueryListW,
@@ -815,7 +804,6 @@ pub unsafe extern "C" fn uriComposeQueryExW(
         normalizeBreaks,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryMallocW(
     mut dest: *mut *mut wchar_t,
     mut queryList: *const UriQueryListW,
@@ -824,7 +812,6 @@ pub unsafe extern "C" fn uriComposeQueryMallocW(
     let normalizeBreaks: UriBool = URI_TRUE;
     return uriComposeQueryMallocExW(dest, queryList, spaceToPlus, normalizeBreaks);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryMallocExW(
     mut dest: *mut *mut wchar_t,
     mut queryList: *const UriQueryListW,
@@ -839,7 +826,6 @@ pub unsafe extern "C" fn uriComposeQueryMallocExW(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryMallocExMmW(
     mut dest: *mut *mut wchar_t,
     mut queryList: *const UriQueryListW,
@@ -1181,7 +1167,6 @@ unsafe fn uriAppendQueryItemW(
     *itemCount += 1;
     return URI_TRUE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriFreeQueryListW(mut queryList: *mut UriQueryListW) {
     uriFreeQueryListMmW(queryList, ::core::ptr::null_mut::<UriMemoryManager>());
 }
@@ -1225,7 +1210,6 @@ pub unsafe extern "C" fn uriFreeQueryListMmW(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriDissectQueryMallocW(
     mut dest: *mut *mut UriQueryListW,
     mut itemCount: *mut ::core::ffi::c_int,
@@ -1243,7 +1227,6 @@ pub unsafe extern "C" fn uriDissectQueryMallocW(
         breakConversion,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriDissectQueryMallocExW(
     mut dest: *mut *mut UriQueryListW,
     mut itemCount: *mut ::core::ffi::c_int,
@@ -1262,7 +1245,6 @@ pub unsafe extern "C" fn uriDissectQueryMallocExW(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriDissectQueryMallocExMmW(
     mut dest: *mut *mut UriQueryListW,
     mut itemCount: *mut ::core::ffi::c_int,

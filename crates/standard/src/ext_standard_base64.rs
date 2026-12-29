@@ -504,7 +504,6 @@ pub static mut php_base64_decode_ex_ptr: php_zend_layout::OptExternFn3<*const ::
 // delegating to the _default implementations: identical output,
 // only the SIMD acceleration is missing (same approach as the
 // crc32_x86 scalar fallback in this round).
-#[no_mangle]
 pub unsafe extern "C" fn php_base64_encode_avx512(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
@@ -512,7 +511,6 @@ pub unsafe extern "C" fn php_base64_encode_avx512(
 ) -> *mut zend_string {
     php_base64_encode_default(str, length, flags)
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_base64_decode_ex_avx512(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
@@ -520,7 +518,6 @@ pub unsafe extern "C" fn php_base64_decode_ex_avx512(
 ) -> *mut zend_string {
     php_base64_decode_ex_default(str, length, strict)
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_base64_encode_avx512_vbmi(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
@@ -528,7 +525,6 @@ pub unsafe extern "C" fn php_base64_encode_avx512_vbmi(
 ) -> *mut zend_string {
     php_base64_encode_default(str, length, flags)
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_base64_decode_ex_avx512_vbmi(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
@@ -831,7 +827,6 @@ extern "C" fn php_base64_encode_ssse3_translate(mut in_0: __m128i) -> __m128i {
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
-#[no_mangle]
 pub unsafe extern "C" fn php_base64_encode_avx2(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
@@ -899,7 +894,6 @@ pub unsafe extern "C" fn php_base64_encode_avx2(
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
-#[no_mangle]
 pub unsafe extern "C" fn php_base64_encode_ssse3(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
@@ -1033,7 +1027,6 @@ extern "C" fn php_base64_decode_ssse3_reshuffle(mut in_0: __m128i) -> __m128i {
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
-#[no_mangle]
 pub unsafe extern "C" fn php_base64_decode_ex_avx2(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
@@ -1211,7 +1204,6 @@ pub unsafe extern "C" fn php_base64_decode_ex_avx2(
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
-#[no_mangle]
 pub unsafe extern "C" fn php_base64_decode_ex_ssse3(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,

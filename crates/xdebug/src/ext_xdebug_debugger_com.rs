@@ -779,7 +779,6 @@ unsafe fn xdebug_create_socket_unix(
     }
     return sockfd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn set_keepalive_options(mut fd: ::core::ffi::c_int) {
     let mut optval: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut optlen: ::core::ffi::c_int = ::core::mem::size_of::<::core::ffi::c_int>()
@@ -1661,7 +1660,6 @@ pub unsafe extern "C" fn xdebug_mark_debug_connection_active() {
         != 0;
     xdebug_globals.globals.debugger.remote_connection_pid = xdebug_get_pid();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_mark_debug_connection_pending() {
     xdebug_globals.globals.debugger.remote_connection_enabled = 0 as ::core::ffi::c_int
         != 0;

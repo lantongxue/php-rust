@@ -8921,7 +8921,6 @@ pub unsafe extern "C" fn zif_realpath(
 }
 pub const PHP_META_HTML401_CHARS: [::core::ffi::c_char; 5] =
     { const __S: &[u8; 5] = b"-_.:\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub unsafe extern "C" fn php_next_meta_token(
     mut md: *mut php_meta_tags_data,
 ) -> php_meta_tags_token {

@@ -114,7 +114,6 @@ pub unsafe extern "C" fn uriSetHostRegNameMmA(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmA(uri, URI_HOST_TYPE_REGNAME, first, afterLast, memory);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostRegNameA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -176,7 +175,6 @@ pub unsafe extern "C" fn uriSetHostRegNameMmW(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmW(uri, URI_HOST_TYPE_REGNAME, first, afterLast, memory);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetHostRegNameW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,

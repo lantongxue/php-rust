@@ -377,7 +377,6 @@ pub unsafe extern "C" fn php_uuencode(
     let written = php_uuencode::encode(input, output);
     zend_string_truncate(dest, written, false)
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uudecode(
     src: *const ::core::ffi::c_char,
     src_len: size_t,

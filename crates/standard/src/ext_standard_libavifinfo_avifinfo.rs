@@ -1568,7 +1568,6 @@ unsafe extern "C" fn AvifInfoInternalForwardSkip(
     (*forward).data = (*forward).data.offset(num_bytes as isize);
     (*forward).data_size = (*forward).data_size.wrapping_sub(num_bytes);
 }
-#[no_mangle]
 pub unsafe extern "C" fn AvifInfoIdentify(
     mut data: *const uint8_t,
     mut data_size: size_t,
@@ -1595,7 +1594,6 @@ pub unsafe extern "C" fn AvifInfoIdentify(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn AvifInfoGetFeatures(
     mut data: *const uint8_t,
     mut data_size: size_t,

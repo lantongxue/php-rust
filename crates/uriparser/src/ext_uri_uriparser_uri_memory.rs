@@ -100,7 +100,6 @@ pub unsafe extern "C" fn uriMemoryManagerIsComplete(
         URI_FALSE
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriEmulateCalloc(
     mut memory: *mut UriMemoryManager,
     mut nmemb: size_t,
@@ -129,7 +128,6 @@ pub unsafe extern "C" fn uriEmulateCalloc(
     memset(buffer, 0 as ::core::ffi::c_int, total_size);
     return buffer;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriEmulateReallocarray(
     mut memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
@@ -285,7 +283,6 @@ unsafe extern "C" fn uriDecorateFree(
             ) as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriCompleteMemoryManager(
     mut memory: *mut UriMemoryManager,
     mut backend: *mut UriMemoryManager,
@@ -319,7 +316,6 @@ pub unsafe extern "C" fn uriCompleteMemoryManager(
     (*memory).userData = backend as *mut ::core::ffi::c_void;
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriTestMemoryManagerEx(
     mut memory: *mut UriMemoryManager,
     mut challengeAlignment: UriBool,
@@ -715,7 +711,6 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriTestMemoryManager(
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {

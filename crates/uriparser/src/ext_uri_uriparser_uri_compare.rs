@@ -34,7 +34,6 @@ pub type UriUriStructW = php_zend_layout::Uriuristructw<UriTextRangeW, UriHostDa
 pub type UriUriW = UriUriStructW;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn uriEqualsUriA(
     mut a: *const UriUriA,
     mut b: *const UriUriA,
@@ -138,7 +137,6 @@ pub unsafe extern "C" fn uriEqualsUriA(
     }
     return URI_TRUE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriEqualsUriW(
     mut a: *const UriUriW,
     mut b: *const UriUriW,

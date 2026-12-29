@@ -983,7 +983,6 @@ unsafe fn php_token_get_text(mut obj: *mut zval) -> *mut zend_string {
     }
     return (*text_zval).value.str_0 as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PhpToken_tokenize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1115,7 +1114,6 @@ pub unsafe extern "C" fn zim_PhpToken_tokenize(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PhpToken___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1325,7 +1323,6 @@ pub unsafe extern "C" fn zim_PhpToken___construct(
     (*__z_6).value.lval = pos;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PhpToken_is(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1489,7 +1486,6 @@ pub unsafe extern "C" fn zim_PhpToken_is(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PhpToken_isIgnorable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1516,7 +1512,6 @@ pub unsafe extern "C" fn zim_PhpToken_isIgnorable(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PhpToken_getTokenName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1558,7 +1553,6 @@ pub unsafe extern "C" fn zim_PhpToken_getTokenName(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PhpToken___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1593,7 +1587,6 @@ pub unsafe extern "C" fn zm_startup_tokenizer(
     php_token_ce = register_class_PhpToken(zend_ce_stringable);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_tokenizer(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -2258,7 +2251,6 @@ unsafe fn tokenize_common(
         return php_zend_type_core::value_is_nonzero(success);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_token_get_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2377,7 +2369,6 @@ pub unsafe extern "C" fn zif_token_get_all(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_token_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

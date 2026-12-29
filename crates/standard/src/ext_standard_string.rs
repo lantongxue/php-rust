@@ -1575,7 +1575,6 @@ unsafe extern "C" fn php_hex2bin(
         '\0' as i32 as ::core::ffi::c_char;
     str
 }
-#[no_mangle]
 pub unsafe extern "C" fn localeconv_r(mut out: *mut lconv) -> *mut lconv {
     *out = *localeconv();
     return out as *mut lconv;
@@ -4390,7 +4389,6 @@ pub unsafe extern "C" fn zif_basename(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dirname(
     mut path: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -4924,7 +4922,6 @@ unsafe fn php_strspn_strcspn_common(
         byte_span_core::prefix_len(haystack, mask, must_match)
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_strspn(
     mut haystack: *const ::core::ffi::c_char,
     mut characters: *const ::core::ffi::c_char,
@@ -11049,7 +11046,6 @@ pub unsafe extern "C" fn zif_stripslashes(
 }
 
 
-#[no_mangle]
 pub unsafe extern "C" fn php_stripcslashes(str: *mut zend_string) {
     let len = (*str).len;
     // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
@@ -11139,7 +11135,6 @@ pub unsafe extern "C" fn zm_startup_string_intrin(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_addslashes_sse42(mut str: *mut zend_string) -> *mut zend_string {
     // Safe kernel in crates/standard string_codec_core; the
     // SSE4.2 variant's aligned _mm_load_si128 of the
@@ -11147,7 +11142,6 @@ pub unsafe extern "C" fn php_addslashes_sse42(mut str: *mut zend_string) -> *mut
     // entry points share the scalar kernel.
     php_addslashes_impl(str)
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_addslashes_default(mut str: *mut zend_string) -> *mut zend_string {
     php_addslashes_impl(str)
 }
@@ -11187,7 +11181,6 @@ unsafe fn php_addslashes_impl(str: *mut zend_string) -> *mut zend_string {
 }
 
 
-#[no_mangle]
 pub unsafe extern "C" fn php_stripslashes(str: *mut zend_string) {
     let original_len = (*str).len;
     // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
@@ -13085,7 +13078,6 @@ pub unsafe extern "C" fn zif_parse_str(
     sapi_module.treat_data.expect("non-null function pointer")(PARSE_STRING, res, arrayArg);
 }
 pub const PHP_TAG_BUF_SIZE: ::core::ffi::c_int = 1023 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn php_strip_tags(
     mut rbuf: *mut ::core::ffi::c_char,
     mut len: size_t,

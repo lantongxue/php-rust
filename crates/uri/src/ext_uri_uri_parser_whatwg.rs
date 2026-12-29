@@ -1649,7 +1649,6 @@ pub unsafe extern "C" fn zm_post_zend_deactivate_uri_parser_whatwg() -> zend_res
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_uri_parser_whatwg_parse_ex(
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,

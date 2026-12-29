@@ -104,7 +104,6 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedPathA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -370,7 +369,6 @@ pub unsafe extern "C" fn uriSetPathMmA(
     res = uriInternalSetPathA(uri, first, afterLast, memory);
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetPathA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -383,7 +381,6 @@ pub unsafe extern "C" fn uriSetPathA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedPathW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -602,7 +599,6 @@ unsafe fn uriInternalSetPathW(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetPathMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -642,7 +638,6 @@ pub unsafe extern "C" fn uriSetPathMmW(
     res = uriInternalSetPathW(uri, first, afterLast, memory);
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriSetPathW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,

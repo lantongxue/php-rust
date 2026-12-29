@@ -392,7 +392,6 @@ pub unsafe extern "C" fn php_quot_print_decode(
 }
 
 pub const PHP_QPRINT_MAXL: ::core::ffi::c_int = 75 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn php_quot_print_encode(
     input: *const ::core::ffi::c_uchar,
     length: size_t,

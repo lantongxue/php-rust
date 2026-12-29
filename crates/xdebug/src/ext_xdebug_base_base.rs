@@ -917,7 +917,6 @@ pub unsafe extern "C" fn xdebug_func_dtor_by_ref(mut elem: *mut xdebug_func) {
         zend_string_release((*elem).include_filename as *mut zend_string);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_func_dtor(mut elem: *mut xdebug_func) {
     xdebug_func_dtor_by_ref(elem);
     free(elem as *mut ::core::ffi::c_void);
@@ -2517,7 +2516,6 @@ pub unsafe extern "C" fn xdebug_base_minit(
     xdebug_globals.globals.base.control_socket_last_trigger = 0 as zend_long;
     xdebug_base_overloaded_functions_setup();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_base_mshutdown() {
     zend_compile_file = old_compile_file;
     zend_execute_ex = xdebug_old_execute_ex;
@@ -2730,11 +2728,9 @@ unsafe extern "C" fn xdebug_error_cb(
             )(orig_type, error_filename, error_lineno as uint32_t, message);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_base_use_original_error_cb() {
     zend_error_cb = xdebug_old_error_cb;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_base_use_xdebug_error_cb() {
     zend_error_cb = xdebug_new_error_cb;
 }
@@ -2869,13 +2865,11 @@ unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object
         free(code_str as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_base_use_xdebug_throw_exception_hook() {
     zend_throw_exception_hook = Some(
         xdebug_throw_exception_hook,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_set_time_limit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2887,7 +2881,6 @@ pub unsafe extern "C" fn zif_xdebug_set_time_limit(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_error_reporting(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2904,7 +2897,6 @@ pub unsafe extern "C" fn zif_xdebug_error_reporting(
     orig_error_reporting_func
         .expect("non-null function pointer")(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_pcntl_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2912,7 +2904,6 @@ pub unsafe extern "C" fn zif_xdebug_pcntl_exec(
     xdebug_profiler_pcntl_exec_handler();
     orig_pcntl_exec_func.expect("non-null function pointer")(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_exit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2920,7 +2911,6 @@ pub unsafe extern "C" fn zif_xdebug_exit(
     orig_exit_func.expect("non-null function pointer")(execute_data, return_value);
     xdebug_profiler_exit_function_handler();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_pcntl_fork(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
