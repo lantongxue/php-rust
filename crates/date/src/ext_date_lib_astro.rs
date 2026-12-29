@@ -55,7 +55,7 @@ unsafe fn astro_revolution(mut x: ::core::ffi::c_double) -> ::core::ffi::c_doubl
 unsafe fn astro_rev180(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
     return crate::date_core::astro_rev180(x);
 }
-unsafe fn astro_GMST0(mut d: ::core::ffi::c_double) -> ::core::ffi::c_double {
+fn astro_GMST0(mut d: ::core::ffi::c_double) -> ::core::ffi::c_double {
     return crate::date_core::astro_gmst0(d);
 }
 unsafe fn astro_sunpos(

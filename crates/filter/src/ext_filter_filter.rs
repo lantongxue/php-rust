@@ -1297,7 +1297,7 @@ pub unsafe extern "C" fn zm_info_filter(mut zend_module: *mut zend_module_entry)
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-unsafe fn php_find_filter(mut id: zend_long) -> filter_list_entry {
+fn php_find_filter(mut id: zend_long) -> filter_list_entry {
     filter_list[crate::filter_core::find_filter_index(id as i64)]
 }
 unsafe extern "C" fn php_sapi_filter_init() -> ::core::ffi::c_uint {

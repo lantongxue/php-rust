@@ -2115,7 +2115,7 @@ extern "C" fn lxb_url_is_noncharacter(mut cp: lxb_codepoint_t) -> bool {
     return false_0 != 0;
 }
 #[inline]
-unsafe fn lxb_url_is_url_codepoint(mut cp: lxb_codepoint_t) -> bool {
+fn lxb_url_is_url_codepoint(mut cp: lxb_codepoint_t) -> bool {
     if cp >= 0xa0 as lxb_codepoint_t && cp <= 0x1fffff as lxb_codepoint_t {
         if cp >= 0xd800 as lxb_codepoint_t && cp <= 0xdfff as lxb_codepoint_t {
             return false_0 != 0;
@@ -2169,7 +2169,7 @@ unsafe fn lxb_url_scheme_is_equal(
     return true_0 != 0;
 }
 #[inline]
-unsafe fn lxb_url_scheme_equal_port(
+fn lxb_url_scheme_equal_port(
     mut type_0: lxb_url_scheme_type_t,
     mut port: uint16_t,
 ) -> bool {

@@ -35,7 +35,7 @@ extern "C" fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> timelib_sl
 extern "C" fn century_value(mut j: timelib_sll) -> timelib_sll {
     return crate::date_core::century_value(j);
 }
-unsafe fn timelib_day_of_week_ex(
+fn timelib_day_of_week_ex(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,
