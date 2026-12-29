@@ -1,3 +1,4 @@
+use crate::ext_imagick_imagick::php_imagick_exception_class_entry;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -104,7 +105,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         _: MagickBooleanType,
     ) -> MagickBooleanType;
-    static mut php_imagick_exception_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -790,7 +790,6 @@ pub unsafe extern "C" fn php_imagick_write_file(
     }
     return IMAGICK_RW_OK;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_imagick_stream_handler(
     mut intern: *mut php_imagick_object,
     mut stream: *mut php_stream,

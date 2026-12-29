@@ -1,3 +1,9 @@
+use crate::ext_imagick_imagick::php_imagick_sc_entry;
+use crate::ext_imagick_imagick::php_imagickpixel_sc_entry;
+use crate::ext_imagick_imagick::php_imagickpixeliterator_sc_entry;
+use crate::ext_imagick_imagick_helpers::php_imagick_convert_imagickpixeliterator_exception;
+use crate::ext_imagick_imagick_helpers::php_imagick_replace_pixelwand;
+use crate::ext_imagick_imagick_helpers::php_imagick_ensure_not_empty;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -7,6 +13,10 @@ pub type _MagickWand = php_zend_layout::Magickwand;
 pub type _PixelWand = php_zend_layout::Pixelwand;
 pub type _PixelIterator = php_zend_layout::Pixeliterator;
 extern "C" {
+    fn php_imagick_throw_exception(
+        type_0: php_imagick_class_type_t,
+        description: *const ::core::ffi::c_char,
+    );
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_parse_parameters(
         num_args: uint32_t,
@@ -46,22 +56,6 @@ extern "C" {
     fn PixelSetLastIteratorRow(_: *mut PixelIterator);
     fn ClearPixelIterator(_: *mut PixelIterator);
     fn PixelResetIterator(_: *mut PixelIterator);
-    static mut php_imagick_sc_entry: *mut zend_class_entry;
-    static mut php_imagickpixel_sc_entry: *mut zend_class_entry;
-    static mut php_imagickpixeliterator_sc_entry: *mut zend_class_entry;
-    fn php_imagick_replace_pixelwand(
-        obj: *mut php_imagickpixel_object,
-        new_wand: *mut PixelWand,
-    );
-    fn php_imagick_ensure_not_empty(magick_wand: *mut MagickWand) -> zend_bool;
-    fn php_imagick_convert_imagickpixeliterator_exception(
-        pixel_iterator: *mut PixelIterator,
-        default_message: *const ::core::ffi::c_char,
-    );
-    fn php_imagick_throw_exception(
-        type_0: php_imagick_class_type_t,
-        description: *const ::core::ffi::c_char,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -276,7 +270,6 @@ extern "C" fn php_imagickpixeliterator_fetch_object(
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize))
         as *mut php_imagickpixeliterator_object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_imagick_pixel_iterator_new(
     mut pixel_it: *mut PixelIterator,
     mut return_value: *mut zval,
@@ -291,7 +284,6 @@ pub unsafe extern "C" fn php_imagick_pixel_iterator_new(
     (*internpix).pixel_iterator = pixel_it;
     (*internpix).initialized = true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -348,7 +340,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator___construct(
     (*internpix).initialized = true;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -388,7 +379,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_rewind(
     }
     PixelResetIterator((*internpix).pixel_iterator);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_resetIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -429,7 +419,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_resetIterator(
     PixelResetIterator((*internpix).pixel_iterator);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_syncIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -470,7 +459,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_syncIterator(
     PixelSyncIterator((*internpix).pixel_iterator);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_setIteratorFirstRow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -511,7 +499,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_setIteratorFirstRow(
     PixelSetFirstIteratorRow((*internpix).pixel_iterator);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_setIteratorLastRow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -552,7 +539,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_setIteratorLastRow(
     PixelSetLastIteratorRow((*internpix).pixel_iterator);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_getPixelIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -595,7 +581,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getPixelIterator(
     }
     php_imagick_pixel_iterator_new(pixel_it, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -668,7 +653,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelIterator(
     (*internpix).initialized = true;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_getPixelRegionIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -725,7 +709,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getPixelRegionIterator(
     }
     php_imagick_pixel_iterator_new(pixel_it, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelRegionIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -812,7 +795,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelRegionIterator(
     (*internpix).initialized = true;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_getIteratorRow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -855,7 +837,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getIteratorRow(
         as ::core::ffi::c_long as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_setIteratorRow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -940,7 +921,6 @@ unsafe fn s_pixelwands_to_zval(
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_getPreviousIteratorRow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -990,7 +970,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getPreviousIteratorRow(
     }
     s_pixelwands_to_zval(wand_array, num_wands as ::core::ffi::c_ulong, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_getCurrentIteratorRow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1040,7 +1019,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getCurrentIteratorRow(
     }
     s_pixelwands_to_zval(wand_array, num_wands as ::core::ffi::c_ulong, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1081,7 +1059,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_next(
     }
     PixelGetNextIteratorRow((*internpix).pixel_iterator, &raw mut num_wands);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_getNextIteratorRow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1131,7 +1108,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_getNextIteratorRow(
     }
     s_pixelwands_to_zval(wand_array, num_wands as ::core::ffi::c_ulong, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_clear(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1172,7 +1148,6 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_clear(
     ClearPixelIterator((*internpix).pixel_iterator);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

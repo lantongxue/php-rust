@@ -1,3 +1,554 @@
+use crate::ext_imagick_imagick_class::zim_Imagick_pingImageFile;
+use crate::ext_imagick_imagick_class::zim_Imagick_pingImageBlob;
+use crate::ext_imagick_imagick_class::zim_Imagick_vignetteImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_transposeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_transverseImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_adaptiveBlurImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_uniqueImageColors;
+use crate::ext_imagick_imagick_class::zim_Imagick_contrastStretchImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageMatte;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageMatte;
+use crate::ext_imagick_imagick_class::zim_Imagick_adaptiveResizeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_sketchImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_shadeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getSizeOffset;
+use crate::ext_imagick_imagick_class::zim_Imagick_setSizeOffset;
+use crate::ext_imagick_imagick_class::zim_Imagick_adaptiveSharpenImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_randomThresholdImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_roundCornersImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getIteratorIndex;
+use crate::ext_imagick_imagick_class::zim_Imagick_setIteratorIndex;
+use crate::ext_imagick_imagick_class::zim_Imagick_transformImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageOpacity;
+use crate::ext_imagick_imagick_class::zim_Imagick_orderedPosterizeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_polaroidImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageProperty;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageProperty;
+use crate::ext_imagick_imagick_class::zim_Imagick_deleteImageProperty;
+use crate::ext_imagick_imagick_class::zim_Imagick_identifyFormat;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageInterpolateMethod;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageInterpolateMethod;
+use crate::ext_imagick_imagick_class::zim_Imagick_linearStretchImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageLength;
+use crate::ext_imagick_imagick_class::zim_Imagick_extentImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageOrientation;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageOrientation;
+use crate::ext_imagick_imagick_class::zim_Imagick_paintFloodfillImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_clutImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageProperties;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageProfiles;
+use crate::ext_imagick_imagick_class::zim_Imagick_distortImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_writeImageFile;
+use crate::ext_imagick_imagick_class::zim_Imagick_writeImagesFile;
+use crate::ext_imagick_imagick_class::zim_Imagick_resetImagePage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageClipMask;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageClipMask;
+use crate::ext_imagick_imagick_class::zim_Imagick_animateImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_recolorImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setFont;
+use crate::ext_imagick_imagick_class::zim_Imagick_getFont;
+use crate::ext_imagick_imagick_class::zim_Imagick_setPointSize;
+use crate::ext_imagick_imagick_class::zim_Imagick_getPointSize;
+use crate::ext_imagick_imagick_class::zim_Imagick_mergeImageLayers;
+use crate::ext_imagick_imagick_class::zim_Imagick_floodfillPaintImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_opaquePaintImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_transparentPaintImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageAlphaChannel;
+use crate::ext_imagick_imagick_class::zim_Imagick_liquidRescaleImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_decipherImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_encipherImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setGravity;
+use crate::ext_imagick_imagick_class::zim_Imagick_getGravity;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageChannelRange;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageAlphaChannel;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageChannelDistortions;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageGravity;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageGravity;
+use crate::ext_imagick_imagick_class::zim_Imagick_importImagePixels;
+use crate::ext_imagick_imagick_class::zim_Imagick_deskewImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_segmentImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_sparseColorImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_remapImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_exportImagePixels;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageChannelKurtosis;
+use crate::ext_imagick_imagick_class::zim_Imagick_functionImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_transformImageColorspace;
+use crate::ext_imagick_imagick_class::zim_Imagick_haldClutImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_autoLevelImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_blueShiftImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageArtifact;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageArtifact;
+use crate::ext_imagick_imagick_class::zim_Imagick_deleteImageArtifact;
+use crate::ext_imagick_imagick_class::zim_Imagick_getColorspace;
+use crate::ext_imagick_imagick_class::zim_Imagick_setColorspace;
+use crate::ext_imagick_imagick_class::zim_Imagick_clampImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_smushImages;
+use crate::ext_imagick_imagick_class::zim_Imagick___construct;
+use crate::ext_imagick_imagick_class::zim_Imagick___toString;
+use crate::ext_imagick_imagick_class::zim_Imagick_count;
+use crate::ext_imagick_imagick_class::zim_Imagick_queryFormats;
+use crate::ext_imagick_imagick_class::zim_Imagick_queryFonts;
+use crate::ext_imagick_imagick_class::zim_Imagick_queryFontMetrics;
+use crate::ext_imagick_imagick_class::zim_Imagick_valid;
+use crate::ext_imagick_imagick_class::zim_Imagick_current;
+use crate::ext_imagick_imagick_class::zim_Imagick_readImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_readImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_pingImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_readImageFile;
+use crate::ext_imagick_imagick_class::zim_Imagick_displayImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_displayImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_readImageBlob;
+use crate::ext_imagick_imagick_class::zim_Imagick_blurImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_waveImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_clear;
+use crate::ext_imagick_imagick_class::zim_Imagick_scaleImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_cropImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_spreadImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_swirlImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_stripImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_trimImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_chopImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_clipImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_clipPathImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_coalesceImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_colorFloodfillImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_combineImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_addImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_newImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_newPseudoImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageTotalInkDensity;
+use crate::ext_imagick_imagick_class::zim_Imagick_implodeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_inverseFourierTransformImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_levelImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_magnifyImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_mapImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_matteFloodfillImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_medianFilterImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_negateImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_paintOpaqueImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_optimizeImageLayers;
+use crate::ext_imagick_imagick_class::zim_Imagick_paintTransparentImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_previewImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_profileImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_quantizeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_quantizeImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_reduceNoiseImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_removeImageProfile;
+use crate::ext_imagick_imagick_class::zim_Imagick_separateImageChannel;
+use crate::ext_imagick_imagick_class::zim_Imagick_sepiaToneImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageBiasQuantum;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageBias;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageBluePrimary;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageBorderColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageChannelDepth;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageColormapColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageColorspace;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageDispose;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageExtent;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageGreenPrimary;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageInterlaceScheme;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageProfile;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageRedPrimary;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageRenderingIntent;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageVirtualPixelMethod;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageWhitePoint;
+use crate::ext_imagick_imagick_class::zim_Imagick_sigmoidalContrastImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_stereoImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_textureImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_tintImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_unsharpMaskImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_convolveImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_cycleColormapImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_deconstructImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageRegion;
+use crate::ext_imagick_imagick_class::zim_Imagick_despeckleImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_edgeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_embossImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_enhanceImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_equalizeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_evaluateImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_evaluateImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_forwardFourierTransformImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageGeometry;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageAttribute;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageBackgroundColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageBluePrimary;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageBorderColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageChannelDepth;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageChannelDistortion;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageChannelExtrema;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageChannelMean;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageChannelStatistics;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageColormapColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageColorspace;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageCompose;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageDelay;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageDepth;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageDistortion;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageExtrema;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageDispose;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageGamma;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageGreenPrimary;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageHeight;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageHistogram;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageInterlaceScheme;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageIterations;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageMatteColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImagePage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImagePixelColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageProfile;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageRedPrimary;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageRenderingIntent;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageResolution;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageScene;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageSignature;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageTicksPerSecond;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageType;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageUnits;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageVirtualPixelMethod;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageWhitePoint;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageWidth;
+use crate::ext_imagick_imagick_class::zim_Imagick_getNumberImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_thumbnailImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_calculateCrop;
+use crate::ext_imagick_imagick_class::zim_Imagick_cropThumbnailImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_resetIterator;
+use crate::ext_imagick_imagick_class::zim_Imagick_rewind;
+use crate::ext_imagick_imagick_class::zim_Imagick_setFirstIterator;
+use crate::ext_imagick_imagick_class::zim_Imagick_setLastIterator;
+use crate::ext_imagick_imagick_class::zim_Imagick_previousImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_next;
+use crate::ext_imagick_imagick_class::zim_Imagick_nextImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_hasPreviousImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_hasNextImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageIndex;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageIndex;
+use crate::ext_imagick_imagick_class::zim_Imagick_removeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageFilename;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageSize;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageBlob;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImagesBlob;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageFormat;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageMimeType;
+use crate::ext_imagick_imagick_class::zim_Imagick_identifyImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageColors;
+use crate::ext_imagick_imagick_class::zim_Imagick_commentImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageFilename;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageAttribute;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageBackgroundColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageCompose;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageCompression;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageCompression;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageDelay;
+use crate::ext_imagick_imagick_class::zim_Imagick_colorizeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_compareImageChannels;
+use crate::ext_imagick_imagick_class::zim_Imagick_compareImageLayers;
+use crate::ext_imagick_imagick_class::zim_Imagick_flattenImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_flipImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_flopImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_frameImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_fxImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_gammaImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_gaussianBlurImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_compareImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_contrastImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageDepth;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageGamma;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageIterations;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageMatteColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImagePage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageResolution;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageScene;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageTicksPerSecond;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageType;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageUnits;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageFormat;
+use crate::ext_imagick_imagick_class::zim_Imagick_charcoalImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_oilPaintImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_normalizeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_labelImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_writeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_writeImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_drawImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_annotateImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getImageCompressionQuality;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageCompressionQuality;
+use crate::ext_imagick_imagick_class::zim_Imagick_compositeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_modulateImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_addNoiseImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_montageImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_affineTransformImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_averageImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_borderImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_thresholdImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_adaptiveThresholdImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_sharpenImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_shaveImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_shearImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_spliceImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_steganoImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_clone;
+use crate::ext_imagick_imagick_class::zim_Imagick_rotateImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_sampleImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_solarizeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_shadowImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_motionBlurImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_mosaicImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_morphImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_minifyImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_posterizeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_radialBlurImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_raiseImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_blackThresholdImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_resampleImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_resizeImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_rollImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_appendImages;
+use crate::ext_imagick_imagick_class::zim_Imagick_whiteThresholdImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getPixelIterator;
+use crate::ext_imagick_imagick_class::zim_Imagick_getPixelRegionIterator;
+use crate::ext_imagick_imagick_class::zim_Imagick_getCompression;
+use crate::ext_imagick_imagick_class::zim_Imagick_getCompressionQuality;
+use crate::ext_imagick_imagick_class::zim_Imagick_getCopyright;
+use crate::ext_imagick_imagick_class::zim_Imagick_getConfigureOptions;
+use crate::ext_imagick_imagick_class::zim_Imagick_getFeatures;
+use crate::ext_imagick_imagick_class::zim_Imagick_getFilename;
+use crate::ext_imagick_imagick_class::zim_Imagick_getFormat;
+use crate::ext_imagick_imagick_class::zim_Imagick_getHomeURL;
+use crate::ext_imagick_imagick_class::zim_Imagick_getInterlaceScheme;
+use crate::ext_imagick_imagick_class::zim_Imagick_getOption;
+use crate::ext_imagick_imagick_class::zim_Imagick_getPackageName;
+use crate::ext_imagick_imagick_class::zim_Imagick_getPage;
+use crate::ext_imagick_imagick_class::zim_Imagick_getHdriEnabled;
+use crate::ext_imagick_imagick_class::zim_Imagick_getQuantum;
+use crate::ext_imagick_imagick_class::zim_Imagick_getQuantumDepth;
+use crate::ext_imagick_imagick_class::zim_Imagick_getQuantumRange;
+use crate::ext_imagick_imagick_class::zim_Imagick_getReleaseDate;
+use crate::ext_imagick_imagick_class::zim_Imagick_getResource;
+use crate::ext_imagick_imagick_class::zim_Imagick_getResourceLimit;
+use crate::ext_imagick_imagick_class::zim_Imagick_getSamplingFactors;
+use crate::ext_imagick_imagick_class::zim_Imagick_getSize;
+use crate::ext_imagick_imagick_class::zim_Imagick_getVersion;
+use crate::ext_imagick_imagick_class::zim_Imagick_setBackgroundColor;
+use crate::ext_imagick_imagick_class::zim_Imagick_setCompression;
+use crate::ext_imagick_imagick_class::zim_Imagick_setCompressionQuality;
+use crate::ext_imagick_imagick_class::zim_Imagick_setFilename;
+use crate::ext_imagick_imagick_class::zim_Imagick_setFormat;
+use crate::ext_imagick_imagick_class::zim_Imagick_setInterlaceScheme;
+use crate::ext_imagick_imagick_class::zim_Imagick_setOption;
+use crate::ext_imagick_imagick_class::zim_Imagick_setPage;
+use crate::ext_imagick_imagick_class::zim_Imagick_setImageProgressMonitor;
+use crate::ext_imagick_imagick_class::zim_Imagick_setProgressMonitor;
+use crate::ext_imagick_imagick_class::zim_Imagick_setResourceLimit;
+use crate::ext_imagick_imagick_class::zim_Imagick_setResolution;
+use crate::ext_imagick_imagick_class::zim_Imagick_setSamplingFactors;
+use crate::ext_imagick_imagick_class::zim_Imagick_setSize;
+use crate::ext_imagick_imagick_class::zim_Imagick_setType;
+use crate::ext_imagick_imagick_class::zim_Imagick_brightnessContrastImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_colorMatrixImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_selectiveBlurImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_rotationalBlurImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_statisticImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_subimageMatch;
+use crate::ext_imagick_imagick_class::zim_Imagick_setRegistry;
+use crate::ext_imagick_imagick_class::zim_Imagick_getRegistry;
+use crate::ext_imagick_imagick_class::zim_Imagick_listRegistry;
+use crate::ext_imagick_imagick_class::zim_Imagick_morphology;
+use crate::ext_imagick_imagick_class::zim_Imagick_filter;
+use crate::ext_imagick_imagick_class::zim_Imagick_setAntialias;
+use crate::ext_imagick_imagick_class::zim_Imagick_getAntialias;
+use crate::ext_imagick_imagick_class::zim_Imagick_colorDecisionListImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_optimizeImageTransparency;
+use crate::ext_imagick_imagick_class::zim_Imagick_autoGammaImage;
+use crate::ext_imagick_imagick_class::zim_Imagick_autoOrient;
+use crate::ext_imagick_imagick_class::zim_Imagick_compositeImageGravity;
+use crate::ext_imagick_imagick_class::zim_Imagick_localContrastImage;
+use crate::ext_imagick_imagick_helpers::php_imagick_cleanup_progress_callback;
+use crate::ext_imagick_imagick_helpers::php_imagick_clone_pixelwand;
+use crate::ext_imagick_imagick_helpers::php_imagick_replace_magickwand;
+use crate::ext_imagick_imagick_helpers::php_imagick_replace_drawingwand;
+use crate::ext_imagick_imagick_helpers::php_imagick_replace_pixelwand;
+use crate::ext_imagick_imagick_helpers::php_imagick_initialize_constants;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_resetVectorGraphics;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getTextKerning;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setTextKerning;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getTextInterwordSpacing;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setTextInterwordSpacing;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getTextInterlineSpacing;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setTextInterlineSpacing;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw___construct;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_circle;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_rectangle;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_roundRectangle;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_ellipse;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_skewX;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_skewY;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_translate;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFillColor;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setResolution;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeColor;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFillAlpha;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setTextAntialias;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setTextEncoding;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeAlpha;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeWidth;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFont;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFontFamily;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFontSize;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFontStyle;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFontWeight;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFontStretch;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFontStretch;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeAntialias;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setTextAlignment;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setTextDecoration;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setTextUnderColor;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setViewbox;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFont;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFontFamily;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFontSize;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFontStyle;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFontWeight;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_clear;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getTextDecoration;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getTextEncoding;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_annotation;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_arc;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_matte;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_polygon;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_bezier;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_point;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_line;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_clone;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_affine;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_composite;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_color;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_comment;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getClipPath;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getClipRule;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getClipUnits;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFillColor;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFillOpacity;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFillRule;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getGravity;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getStrokeAntialias;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getStrokeColor;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getStrokeDashArray;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeDashArray;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getStrokeDashOffset;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getStrokeLineCap;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getStrokeLineJoin;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getStrokeMiterLimit;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getStrokeOpacity;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getStrokeWidth;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getTextAlignment;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getTextAntialias;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getVectorGraphics;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getTextUnderColor;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathClose;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathCurveToAbsolute;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathCurveToRelative;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathCurveToQuadraticBezierAbsolute;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathCurveToQuadraticBezierRelative;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathCurveToQuadraticBezierSmoothAbsolute;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathCurveToQuadraticBezierSmoothRelative;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathCurveToSmoothAbsolute;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathCurveToSmoothRelative;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathEllipticArcAbsolute;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathEllipticArcRelative;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathFinish;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathLineToAbsolute;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathLineToRelative;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathLineToHorizontalAbsolute;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathLineToHorizontalRelative;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathLineToVerticalAbsolute;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathLineToVerticalRelative;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathMoveToAbsolute;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathMoveToRelative;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pathStart;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_polyline;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_popClipPath;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_popDefs;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_popPattern;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pushClipPath;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pushDefs;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pushPattern;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_render;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_rotate;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_scale;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setClipPath;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setClipRule;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setClipUnits;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFillOpacity;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFillPatternUrl;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFillRule;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setGravity;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokePatternUrl;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeDashOffset;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeLineCap;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeLineJoin;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeMiterLimit;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setStrokeOpacity;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setVectorGraphics;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_pop;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_push;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getOpacity;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setOpacity;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getFontResolution;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setFontResolution;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getBorderColor;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setBorderColor;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getTextDirection;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setTextDirection;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_setDensity;
+use crate::ext_imagick_imagickdraw_class::zim_ImagickDraw_getDensity;
+use crate::ext_imagick_imagickkernel_class::php_imagickkernel_get_debug_info;
+use crate::ext_imagick_imagickkernel_class::zim_ImagickKernel_fromMatrix;
+use crate::ext_imagick_imagickkernel_class::zim_ImagickKernel_fromBuiltin;
+use crate::ext_imagick_imagickkernel_class::zim_ImagickKernel_addKernel;
+use crate::ext_imagick_imagickkernel_class::zim_ImagickKernel_separate;
+use crate::ext_imagick_imagickkernel_class::zim_ImagickKernel_getMatrix;
+use crate::ext_imagick_imagickkernel_class::zim_ImagickKernel_scale;
+use crate::ext_imagick_imagickkernel_class::zim_ImagickKernel_addUnityKernel;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_getHSL;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_setHSL;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_getColorValueQuantum;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_setColorValueQuantum;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_getIndex;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_setIndex;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel___construct;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_setColor;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_clear;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_isPixelSimilarQuantum;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_isPixelSimilar;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_getColorValue;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_setColorValue;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_getColor;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_getColorQuantum;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_getColorAsString;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_getColorCount;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_setColorCount;
+use crate::ext_imagick_imagickpixel_class::zim_ImagickPixel_setColorFromPixel;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator___construct;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_rewind;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_resetIterator;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_syncIterator;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_setIteratorFirstRow;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_setIteratorLastRow;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_getPixelIterator;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_newPixelIterator;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_getPixelRegionIterator;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_newPixelRegionIterator;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_getIteratorRow;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_setIteratorRow;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_getPreviousIteratorRow;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_getCurrentIteratorRow;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_next;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_getNextIteratorRow;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_clear;
+use crate::ext_imagick_imagickpixeliterator_class::zim_ImagickPixelIterator_valid;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -124,10 +675,6 @@ extern "C" {
         old_object: *mut zend_object,
     );
     fn zend_object_std_dtor(object: *mut zend_object);
-    fn php_imagickkernel_get_debug_info(
-        obj: *mut zend_object,
-        is_temp: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
     fn CloneMagickWand(_: *const MagickWand) -> *mut MagickWand;
     fn NewMagickWand() -> *mut MagickWand;
     fn DestroyMagickWand(_: *mut MagickWand) -> *mut MagickWand;
@@ -163,2180 +710,8 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_imagick_initialize_constants();
-    fn php_imagick_cleanup_progress_callback(
-        progress_callback: *mut php_imagick_callback,
-    );
-    fn php_imagick_clone_pixelwand(source: *mut PixelWand) -> *mut PixelWand;
-    fn php_imagick_replace_magickwand(
-        obj: *mut php_imagick_object,
-        new_wand: *mut MagickWand,
-    );
-    fn php_imagick_replace_drawingwand(
-        obj: *mut php_imagickdraw_object,
-        new_wand: *mut DrawingWand,
-    );
-    fn php_imagick_replace_pixelwand(
-        obj: *mut php_imagickpixel_object,
-        new_wand: *mut PixelWand,
-    );
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
-    fn zim_ImagickDraw_resetVectorGraphics(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getTextKerning(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setTextKerning(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getTextInterwordSpacing(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setTextInterwordSpacing(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getTextInterlineSpacing(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setTextInterlineSpacing(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFillColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFillAlpha(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setResolution(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeAlpha(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeWidth(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_clear(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_circle(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_annotation(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setTextAntialias(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setTextEncoding(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFont(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFontFamily(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFontSize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFontStyle(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFontWeight(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFont(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFontFamily(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFontSize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFontStyle(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFontWeight(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_rectangle(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_roundRectangle(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_ellipse(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_skewX(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_skewY(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_translate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_line(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_arc(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_matte(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_polygon(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_point(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getTextDecoration(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getTextEncoding(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFontStretch(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFontStretch(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeAntialias(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setTextAlignment(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setTextDecoration(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setTextUnderColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setViewbox(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_clone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_affine(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_bezier(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_composite(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_color(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_comment(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getClipPath(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getClipRule(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getClipUnits(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFillColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFillOpacity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFillRule(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getGravity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getStrokeAntialias(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getStrokeColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getStrokeDashArray(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getStrokeDashOffset(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getStrokeLineCap(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getStrokeLineJoin(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getStrokeMiterLimit(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getStrokeOpacity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getStrokeWidth(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getTextAlignment(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getTextAntialias(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getVectorGraphics(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getTextUnderColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathClose(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathCurveToAbsolute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathCurveToRelative(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathCurveToQuadraticBezierAbsolute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathCurveToQuadraticBezierRelative(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathCurveToQuadraticBezierSmoothAbsolute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathCurveToQuadraticBezierSmoothRelative(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathCurveToSmoothAbsolute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathCurveToSmoothRelative(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathEllipticArcAbsolute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathEllipticArcRelative(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathFinish(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathLineToAbsolute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathLineToRelative(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathLineToHorizontalAbsolute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathLineToHorizontalRelative(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathLineToVerticalAbsolute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathLineToVerticalRelative(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathMoveToAbsolute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathMoveToRelative(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pathStart(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_polyline(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_popClipPath(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_popDefs(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_popPattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pushClipPath(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pushDefs(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pushPattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_render(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_rotate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_scale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setClipPath(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setClipRule(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setClipUnits(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFillOpacity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFillPatternUrl(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFillRule(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setGravity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokePatternUrl(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeDashOffset(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeLineCap(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeLineJoin(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeMiterLimit(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeOpacity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setVectorGraphics(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_pop(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_push(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setStrokeDashArray(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getOpacity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setOpacity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getFontResolution(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setFontResolution(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getBorderColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setBorderColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setDensity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getDensity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_getTextDirection(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickDraw_setTextDirection(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_clear(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_getPixelIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_getPixelRegionIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_getCurrentIteratorRow(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_getIteratorRow(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_getNextIteratorRow(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_getPreviousIteratorRow(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_next(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_rewind(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_newPixelIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_newPixelRegionIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_resetIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_setIteratorFirstRow(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_setIteratorLastRow(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_setIteratorRow(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_syncIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixelIterator_valid(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_clear(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_getColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_getColorAsString(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_getColorCount(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_getColorQuantum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_getColorValue(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_getColorValueQuantum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_getHSL(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_getIndex(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_isPixelSimilar(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_isPixelSimilarQuantum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_setColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_setColorCount(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_setColorValue(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_setColorValueQuantum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_setHSL(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_setIndex(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickPixel_setColorFromPixel(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_optimizeImageLayers(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_compareImageLayers(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_pingImageBlob(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_pingImageFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_transposeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_transverseImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_trimImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_waveImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_vignetteImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_uniqueImageColors(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageMatte(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageMatte(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_adaptiveResizeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_sketchImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_shadeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getSizeOffset(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setSizeOffset(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_adaptiveBlurImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_contrastStretchImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_adaptiveSharpenImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_randomThresholdImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_roundCornersImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setIteratorIndex(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getIteratorIndex(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_transformImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageOpacity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_orderedPosterizeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_polaroidImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageProperty(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageProperty(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_deleteImageProperty(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_identifyFormat(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageInterpolateMethod(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageInterpolateMethod(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_linearStretchImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageLength(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_extentImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageOrientation(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageOrientation(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_paintFloodfillImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_clutImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageProperties(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageProfiles(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_distortImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_writeImageFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_writeImagesFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_resetImagePage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageClipMask(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageClipMask(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_animateImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_recolorImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setFont(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getFont(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setPointSize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getPointSize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_mergeImageLayers(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageAlphaChannel(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_floodfillPaintImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_opaquePaintImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_transparentPaintImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_liquidRescaleImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_encipherImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_decipherImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setGravity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getGravity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageChannelRange(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageAlphaChannel(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageChannelDistortions(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageGravity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageGravity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_importImagePixels(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_deskewImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_segmentImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_sparseColorImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_remapImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_exportImagePixels(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageChannelKurtosis(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_functionImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_transformImageColorspace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_haldClutImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_autoLevelImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_blueShiftImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageArtifact(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageArtifact(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_deleteImageArtifact(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getColorspace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setColorspace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_clampImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_smushImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick___toString(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_count(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Imagick_getPixelIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getPixelRegionIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_readImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_readImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_readImageBlob(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageFormat(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_scaleImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_writeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_writeImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_blurImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_thumbnailImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_cropThumbnailImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageFilename(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageFilename(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageFormat(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageMimeType(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_removeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_clear(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Imagick_clone(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Imagick_getImageSize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageBlob(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImagesBlob(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setFirstIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setLastIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_resetIterator(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_previousImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_nextImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_hasPreviousImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_hasNextImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageIndex(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageIndex(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_commentImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_cropImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_labelImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageGeometry(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_drawImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageCompressionQuality(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageCompressionQuality(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageCompression(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageCompression(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_annotateImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_compositeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_modulateImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageColors(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_montageImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_identifyImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_thresholdImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_adaptiveThresholdImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_blackThresholdImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_whiteThresholdImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_appendImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_charcoalImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_normalizeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_oilPaintImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_posterizeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_radialBlurImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_raiseImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_resampleImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_resizeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_rollImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_rotateImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_sampleImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_solarizeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_shadowImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageBackgroundColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageCompose(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageDelay(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageDepth(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageGamma(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageIterations(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageMatteColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImagePage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageProgressMonitor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setProgressMonitor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageResolution(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageScene(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageTicksPerSecond(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageType(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageUnits(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_sharpenImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_shaveImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_shearImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_spliceImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_pingImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_readImageFile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_displayImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_displayImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_spreadImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_swirlImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_stripImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_queryFormats(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_queryFonts(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_queryFontMetrics(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_steganoImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_addNoiseImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_motionBlurImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_mosaicImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_morphImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_minifyImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_affineTransformImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_averageImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_borderImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_calculateCrop(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_chopImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_clipImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_clipPathImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_coalesceImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_colorFloodfillImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_colorizeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_compareImageChannels(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_compareImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_contrastImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_combineImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_convolveImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_cycleColormapImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_deconstructImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_despeckleImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_edgeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_embossImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_enhanceImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_equalizeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_evaluateImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_evaluateImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_flattenImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_flipImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_flopImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_forwardFourierTransformImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_frameImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_fxImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_gammaImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_gaussianBlurImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageAttribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageBackgroundColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageBluePrimary(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageBorderColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageChannelDepth(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageChannelDistortion(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageChannelExtrema(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageChannelMean(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageChannelStatistics(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageColormapColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageColorspace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageCompose(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageDelay(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageDepth(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageDistortion(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageExtrema(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageDispose(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageGamma(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageGreenPrimary(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageHeight(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageHistogram(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageInterlaceScheme(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageIterations(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageMatteColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImagePage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImagePixelColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageProfile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageRedPrimary(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageRenderingIntent(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageResolution(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageScene(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageSignature(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageTicksPerSecond(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageType(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageUnits(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageVirtualPixelMethod(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageWhitePoint(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageWidth(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getNumberImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageTotalInkDensity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImageRegion(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_implodeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_inverseFourierTransformImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_levelImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_magnifyImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_mapImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_matteFloodfillImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_medianFilterImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_negateImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_paintOpaqueImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_paintTransparentImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_previewImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_profileImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_quantizeImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_quantizeImages(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_reduceNoiseImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_removeImageProfile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_separateImageChannel(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_sepiaToneImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageBias(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageBiasQuantum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageBluePrimary(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageBorderColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageChannelDepth(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageColormapColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageColorspace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageDispose(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageExtent(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageGreenPrimary(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageInterlaceScheme(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageProfile(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageRedPrimary(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageRenderingIntent(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageVirtualPixelMethod(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImageWhitePoint(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_sigmoidalContrastImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_stereoImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_textureImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_tintImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_unsharpMaskImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_addImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_newImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_newPseudoImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getCompression(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getCompressionQuality(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getCopyright(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getConfigureOptions(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getFeatures(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getFilename(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getFormat(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getHomeURL(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getInterlaceScheme(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getOption(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getPackageName(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getPage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getQuantum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getHdriEnabled(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getQuantumDepth(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getQuantumRange(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getReleaseDate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getResource(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getResourceLimit(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getSamplingFactors(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getSize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getVersion(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setBackgroundColor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setCompression(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setCompressionQuality(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setFilename(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setFormat(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setInterlaceScheme(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setOption(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setPage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setResourceLimit(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setResolution(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setSamplingFactors(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setSize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setType(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_next(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Imagick_rewind(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Imagick_valid(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Imagick_current(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_brightnessContrastImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_colorMatrixImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_selectiveBlurImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_rotationalBlurImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_statisticImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_subimageMatch(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_setRegistry(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getRegistry(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_listRegistry(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_morphology(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_filter(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_Imagick_setAntialias(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_getAntialias(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_colorDecisionListImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_optimizeImageTransparency(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_autoGammaImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_autoOrient(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_compositeImageGravity(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_Imagick_localContrastImage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickKernel_addKernel(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickKernel_addUnityKernel(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickKernel_fromBuiltin(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickKernel_fromMatrix(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickKernel_getMatrix(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickKernel_scale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_ImagickKernel_separate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2652,7 +1027,6 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_object_properties_size;
 
-#[no_mangle]
 pub static mut imagick_globals: zend_imagick_globals = _zend_imagick_globals {
     locale_fix: false,
     progress_monitor: false,
@@ -2663,43 +1037,33 @@ pub static mut imagick_globals: zend_imagick_globals = _zend_imagick_globals {
     progress_callback: ::core::ptr::null::<php_imagick_callback>()
         as *mut php_imagick_callback,
 };
-#[no_mangle]
 pub static mut php_imagick_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_imagick_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_imagickdraw_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_imagickdraw_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_imagickpixel_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_imagickpixel_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_imagickpixeliterator_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_imagickpixeliterator_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_imagickkernel_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_imagickkernel_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
