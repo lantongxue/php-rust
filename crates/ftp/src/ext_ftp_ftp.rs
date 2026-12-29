@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_network_connect_socket;
+use php_zend_helpers::sys::{close, memchr, memmove, memset, strchr, strerror, strlen, strrchr};
 use php_c2rust_main::main_network::php_network_connect_socket_to_host;
 use php_c2rust_main::main_network::php_any_addr;
 use php_c2rust_main::main_network::php_sockaddr_size;
@@ -63,35 +64,10 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulong;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     fn strpbrk(
         __s: *const ::core::ffi::c_char,
         __accept: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn sscanf(
         __s: *const ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,
@@ -119,7 +95,6 @@ extern "C" {
         s: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_hash_update(
         ht: *mut HashTable,

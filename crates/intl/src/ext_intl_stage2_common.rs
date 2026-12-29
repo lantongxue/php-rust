@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{free};
 // Round 519 stage 2: shared Zend-inline equivalents for the
 // grapheme/idn/locale hand translations (zend_string_alloc /
 // release / copy / extend / truncate, array_init, add_assoc_*,
@@ -492,9 +493,7 @@ pub unsafe extern "C" fn zend_string_free(s: *mut zend_string) {
     if type_info & (1 << 6) == 0 {
         // not interned; pefree(s, GC_FLAGS & IS_STR_PERSISTENT)
         if type_info & (1 << 7) != 0 {
-            extern "C" {
-                fn free(ptr: *mut ::core::ffi::c_void);
-            }
+            
             free(s as *mut ::core::ffi::c_void);
         } else {
             _efree(s as *mut ::core::ffi::c_void);

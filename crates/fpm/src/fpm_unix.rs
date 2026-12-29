@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanups_run;
+use php_zend_helpers::sys::{close, exit, getpid, read, strdup, strlen};
 use crate::fpm_clock::fpm_clock_init;
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
@@ -36,13 +37,10 @@ extern "C" {
         __exceptfds: *mut fd_set,
         __timeout: *mut timeval,
     ) -> ::core::ffi::c_int;
-    fn exit(__status: ::core::ffi::c_int) -> !;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn strspn(
         __s: *const ::core::ffi::c_char,
         __accept: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_ulong;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn __errno_location() -> *mut ::core::ffi::c_int;
     fn strtoumax(
         __nptr: *const ::core::ffi::c_char,
@@ -58,12 +56,6 @@ extern "C" {
         __who: id_t,
         __prio: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn read(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __nbytes: size_t,
-    ) -> ssize_t;
     fn pipe(__pipedes: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn chown(
         __file: *const ::core::ffi::c_char,
@@ -71,7 +63,6 @@ extern "C" {
         __group: __gid_t,
     ) -> ::core::ffi::c_int;
     fn chdir(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn getpid() -> __pid_t;
     fn setsid() -> __pid_t;
     fn getuid() -> __uid_t;
     fn geteuid() -> __uid_t;

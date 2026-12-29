@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_php_syslog::php_openlog;
+use php_zend_helpers::sys::{close, isatty, malloc, memcmp, read, strcasecmp, strcmp, write};
 use php_c2rust_main::main_php_syslog::php_closelog;
 use crate::fpm_events::fpm_event_set;
 use crate::fpm_events::fpm_event_add;
@@ -37,20 +38,6 @@ extern "C" {
     );
     static mut fpm_globals: fpm_globals_s;
     static mut fpm_global_config: fpm_global_config_s;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn fcntl(
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,
@@ -61,21 +48,9 @@ extern "C" {
         __oflag: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn read(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __nbytes: size_t,
-    ) -> ssize_t;
-    fn write(
-        __fd: ::core::ffi::c_int,
-        __buf: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ssize_t;
     fn pipe(__pipedes: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn dup(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn dup2(__fd: ::core::ffi::c_int, __fd2: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;

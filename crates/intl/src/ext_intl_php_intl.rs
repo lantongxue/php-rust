@@ -1,4 +1,5 @@
 use crate::ext_intl_collator_methods::zif_collator_compare;
+use php_zend_helpers::sys::{getenv, memset, strlen};
 use crate::ext_intl_collator_methods::zif_collator_create;
 use crate::ext_intl_collator_methods::zif_collator_get_attribute;
 use crate::ext_intl_collator_methods::zif_collator_get_error_code;
@@ -227,13 +228,6 @@ extern "C" {
     fn intl_error_reset(err: *mut intl_error);
     fn intl_error_init(err: *mut intl_error);
     static mut IntlException_ce_ptr: *mut zend_class_entry;
-    fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_register_ini_entries_ex(
         ini_entry: *const zend_ini_entry_def,

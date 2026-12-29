@@ -42,12 +42,6 @@ extern "C" {
         options: ::core::ffi::c_int,
         encoder: *mut php_json_encoder,
     ) -> zend_result;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
@@ -355,6 +349,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{memset, strlen};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

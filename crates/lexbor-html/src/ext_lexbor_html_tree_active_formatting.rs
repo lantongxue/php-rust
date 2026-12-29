@@ -5,7 +5,8 @@
     non_upper_case_globals,
     unused_assignments,
     unused_mut
-)]
+)]use php_zend_helpers::sys::{memmove};
+
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
@@ -32,11 +33,6 @@ extern "C" {
         ns: lxb_ns_id_t,
         only_add_stack: bool,
     ) -> *mut lxb_html_element_t;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagickpixel_sc_entry;
+use php_zend_helpers::sys::{strlen};
 use crate::ext_imagick_imagick_helpers::php_imagick_convert_imagickpixel_exception;
 use crate::ext_imagick_imagick_helpers::php_imagick_zval_to_pixelwand;
 use crate::ext_imagick_imagick_helpers::php_imagick_clone_pixelwand;
@@ -15,7 +16,6 @@ extern "C" {
         type_0: php_imagick_class_type_t,
         description: *const ::core::ffi::c_char,
     );
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_parse_parameters(
         num_args: uint32_t,

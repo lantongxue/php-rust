@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
+use php_zend_helpers::sys::{memcpy};
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_init;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_destroy;
@@ -71,11 +72,6 @@ extern "C" {
         pos: *const lxb_char_t,
         id: lxb_html_tokenizer_error_id_t,
     ) -> *mut lxb_html_tokenizer_error_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

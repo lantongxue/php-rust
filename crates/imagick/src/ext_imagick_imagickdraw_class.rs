@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
+use php_zend_helpers::sys::{strcmp, strlen};
 use crate::ext_imagick_imagick::php_imagickdraw_sc_entry;
 use crate::ext_imagick_imagick::php_imagickpixel_sc_entry;
 use crate::ext_imagick_imagick_helpers::php_imagick_zval_to_double_array;
@@ -44,11 +45,6 @@ extern "C" {
         type_0: php_imagick_class_type_t,
         description: *const ::core::ffi::c_char,
     );
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

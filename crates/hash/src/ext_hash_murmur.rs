@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_hash_murmur_pmurhash128::PMurHash128x86_Result;
+use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_hash_murmur_pmurhash128::PMurHash128x86_Process;
 use crate::ext_hash_murmur_pmurhash128::PMurHash128x64_Result;
 use crate::ext_hash_murmur_pmurhash128::PMurHash128x64_Process;
@@ -23,16 +24,6 @@ extern "C" {
         magic: *mut zend_long,
         zv: *mut zval,
     ) -> hash_spec_result;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

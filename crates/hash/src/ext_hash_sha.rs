@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_hash_sha_sse2::SHA256_Transform_sse2;
+use php_zend_helpers::sys::{memcpy};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -28,11 +29,6 @@ extern "C" {
         orig_context: *const ::core::ffi::c_void,
         dest_context: *mut ::core::ffi::c_void,
     ) -> zend_result;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn SHA256_Transform_shani(state: *mut uint32_t, block: *const uint8_t);

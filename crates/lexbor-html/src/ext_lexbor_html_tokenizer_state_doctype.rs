@@ -7,6 +7,7 @@
     unused_mut
 )]
 use crate::ext_lexbor_html_token::lxb_html_token_attr_delete;
+use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_cr;
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 extern "C" {
@@ -46,11 +47,6 @@ extern "C" {
         token: *mut lxb_html_token_t,
         dobj: *mut lexbor_dobject_t,
     ) -> *mut lxb_html_token_attr_t;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,

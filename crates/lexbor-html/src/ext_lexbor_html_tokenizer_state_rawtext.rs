@@ -7,6 +7,7 @@
     unused_mut
 )]
 use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_before_attribute_name;
+use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_cr;
 use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_self_closing_start_tag;
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
@@ -34,11 +35,6 @@ extern "C" {
         id: lxb_html_tokenizer_error_id_t,
     ) -> *mut lxb_html_tokenizer_error_t;
     fn lxb_html_tokenizer_attr_last_duplicate(tkz: *mut lxb_html_tokenizer_t);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

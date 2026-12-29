@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{memcpy};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128, __m128i, _mm_add_epi32, _mm_castps_si128, _mm_castsi128_ps, _mm_loadu_si128,
@@ -13,13 +14,7 @@ pub use ::core::arch::x86_64::{
     _mm_shufflelo_epi16, _mm_slli_epi16, _mm_slli_epi32, _mm_slli_si128, _mm_srli_epi16,
     _mm_srli_epi32, _mm_srli_epi64, _mm_srli_si128, _mm_storeu_si128, _mm_xor_si128,
 };
-extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint32_t = u32;

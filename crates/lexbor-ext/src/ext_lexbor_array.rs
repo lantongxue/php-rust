@@ -6,16 +6,6 @@ extern "C" {
     fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type lxb_status_t = ::core::ffi::c_uint;
@@ -47,6 +37,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const SIZE_MAX: size_t = size_t::MAX;
 use php_lexbor_helpers::lexbor_array_get;
+use php_zend_helpers::sys::{memmove, memset};
 
 use php_lexbor_helpers::lexbor_array_length;
 

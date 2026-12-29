@@ -1,12 +1,5 @@
-extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn realloc(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-}
+use php_zend_helpers::sys::{calloc, free, malloc, realloc};
+
 pub type size_t = usize;
 pub type lxb_status_t = ::core::ffi::c_uint;
 pub type lexbor_memory_malloc_f = php_zend_layout::LexborMemoryMallocF;

@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{strerror};
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -20,7 +21,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn munmap(__addr: *mut ::core::ffi::c_void, __len: size_t) -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
 }
 pub type __off_t = ::core::ffi::c_long;
 pub type size_t = usize;

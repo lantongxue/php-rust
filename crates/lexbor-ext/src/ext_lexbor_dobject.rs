@@ -1,4 +1,5 @@
 use crate::ext_lexbor_array::lexbor_array_create;
+use php_zend_helpers::sys::{memset};
 use crate::ext_lexbor_array::lexbor_array_init;
 use crate::ext_lexbor_array::lexbor_array_clean;
 use crate::ext_lexbor_array::lexbor_array_destroy;
@@ -15,11 +16,6 @@ extern "C" {
         value: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
     fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -3,37 +3,14 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use php_c2rust_main::main_php_syslog::php_syslog;
+use php_zend_helpers::sys::{free, getpid, malloc, memcpy, memset, realloc, strerror, strlen, write};
 use php_c2rust_main::main_snprintf::ap_php_vsnprintf;
 extern "C" {
     static mut fpm_globals: fpm_globals_s;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn realloc(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn gettimeofday(
         __tv: *mut timeval,
         __tz: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn write(
-        __fd: ::core::ffi::c_int,
-        __buf: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ssize_t;
-    fn getpid() -> __pid_t;
     fn strftime(
         __s: *mut ::core::ffi::c_char,
         __maxsize: size_t,

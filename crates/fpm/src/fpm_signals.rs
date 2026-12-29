@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_php::fpm_php_soft_quit;
+use php_zend_helpers::sys::{close, getpid, memset, write};
 extern "C" {
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
@@ -12,11 +13,6 @@ extern "C" {
         ...
     );
     static mut fpm_globals: fpm_globals_s;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn socket(
         __domain: ::core::ffi::c_int,
         __type: ::core::ffi::c_int,
@@ -44,13 +40,6 @@ extern "C" {
         __act: *const sigaction,
         __oact: *mut sigaction,
     ) -> ::core::ffi::c_int;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn write(
-        __fd: ::core::ffi::c_int,
-        __buf: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ssize_t;
-    fn getpid() -> __pid_t;
     fn fcntl(
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

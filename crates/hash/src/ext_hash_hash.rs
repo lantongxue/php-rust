@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_safe_bcmp::php_safe_bcmp;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use php_c2rust_main::main_snprintf::ap_php_slprintf;
 use php_c2rust_main::main_streams::php_stream_context_alloc;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -118,17 +119,6 @@ extern "C" {
     static php_hash_3haval192_ops: php_hash_ops;
     static php_hash_3haval160_ops: php_hash_ops;
     static php_hash_3haval128_ops: php_hash_ops;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;

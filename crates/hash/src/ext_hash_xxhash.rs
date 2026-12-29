@@ -1,4 +1,5 @@
 use ::core::arch::asm;
+use php_zend_helpers::sys::{memcpy, memset};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, _mm_add_epi64, _mm_load_si128, _mm_loadu_si128, _mm_mul_epu32, _mm_set1_epi32,
@@ -38,16 +39,6 @@ extern "C" {
         magic: *mut zend_long,
         zv: *mut zval,
     ) -> hash_spec_result;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

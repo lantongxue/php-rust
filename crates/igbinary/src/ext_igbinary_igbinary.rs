@@ -1,4 +1,5 @@
 use php_c2rust_session::ext_session_session::php_set_session_var;
+use php_zend_helpers::sys::{free, memcpy, strcasecmp, strcmp, strlen};
 use php_c2rust_session::ext_session_session::php_session_register_serializer;
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_c2rust_standard::ext_standard_incomplete_class::php_lookup_class_name;
@@ -32,21 +33,6 @@ extern "C" {
         value: uint32_t,
     ) -> hash_si_result;
     fn hash_si_deinit(h: *mut hash_si);
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_get_properties_for(
         obj: *mut zval,

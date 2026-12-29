@@ -12,11 +12,6 @@ extern "C" {
         data: *mut ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
     fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -42,6 +37,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 use php_lexbor_helpers::lexbor_hash_entry_str;
+use php_zend_helpers::sys::{memset};
 
 pub unsafe fn lxb_html_token_attr_create(
     mut dobj: *mut lexbor_dobject_t,

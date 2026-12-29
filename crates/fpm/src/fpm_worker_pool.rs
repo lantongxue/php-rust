@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_zend_helpers::sys::{free, getpid, malloc, memset};
 extern "C" {
     fn fpm_worker_pool_config_free(
         wpc: *mut fpm_worker_pool_config_s,
@@ -13,14 +14,6 @@ extern "C" {
     fn fpm_scoreboard_free(wp: *mut fpm_worker_pool_s);
     static mut fpm_globals: fpm_globals_s;
     fn fpm_children_free(child: *mut fpm_child_s) -> ::core::ffi::c_int;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn getpid() -> __pid_t;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

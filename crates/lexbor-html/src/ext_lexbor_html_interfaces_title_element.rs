@@ -37,11 +37,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -163,6 +158,7 @@ unsafe fn lxb_dom_document_destroy_struct(
     return lexbor_mraw_free((*document).mraw, structure);
 }
 use php_lexbor_helpers::lxb_html_document_original_ref;
+use php_zend_helpers::sys::{memcpy};
 #[no_mangle]
 
 pub unsafe extern "C" fn lxb_html_title_element_interface_create(

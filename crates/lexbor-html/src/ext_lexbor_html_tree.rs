@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_create;
+use php_zend_helpers::sys::{memcpy};
 use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_init;
 use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_destroy;
@@ -245,11 +246,6 @@ extern "C" {
         document: *mut lxb_html_document_t,
         tag_id: lxb_tag_id_t,
         ns: lxb_ns_id_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
     ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;

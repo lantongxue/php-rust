@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_trim;
+use php_zend_helpers::sys::{memcpy, strchr, strlen, strncmp};
 use crate::ext_imagick_imagick::imagick_globals;
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
 use crate::ext_imagick_imagick::php_imagick_exception_class_entry;
@@ -76,26 +77,11 @@ extern "C" {
         filename_len: size_t,
     ) -> zend_bool;
     fn php_imagick_file_deinit(file: *mut php_imagick_file_t);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     fn strtok_r(
         __s: *mut ::core::ffi::c_char,
         __delim: *const ::core::ffi::c_char,
         __save_ptr: *mut *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn sqrt(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn ceil(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;

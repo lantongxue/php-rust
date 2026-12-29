@@ -9,7 +9,6 @@ extern "C" {
         src_len: int32_t,
         status: *mut UErrorCode,
     ) -> *mut zend_string;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_string_concat3(
         str1: *const ::core::ffi::c_char,
@@ -387,6 +386,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::zval_gc_flags;
+use php_zend_helpers::sys::{strlen};
 
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;

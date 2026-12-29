@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagickkernel_sc_entry;
+use php_zend_helpers::sys::{memcpy};
 use crate::ext_imagick_imagick::php_imagickkernel_exception_class_entry;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
@@ -10,11 +11,6 @@ extern "C" {
         type_0: php_imagick_class_type_t,
         description: *const ::core::ffi::c_char,
     );
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn sqrt(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn fabs(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn zend_parse_parameters(
