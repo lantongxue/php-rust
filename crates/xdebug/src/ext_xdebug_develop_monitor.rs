@@ -394,7 +394,7 @@ unsafe fn init_function_monitor_hash(
         _count = _count.wrapping_sub(1);
     }
 }
-unsafe extern "C" fn xdebug_hash_function_monitor_dtor(
+unsafe fn xdebug_hash_function_monitor_dtor(
     mut function: *mut ::core::ffi::c_char,
 ) {
     free(function as *mut ::core::ffi::c_void);
@@ -412,7 +412,7 @@ unsafe fn xdebug_monitored_function_init(
     (*tmp).lineno = lineno;
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_monitored_function_dtor(
+pub unsafe fn xdebug_monitored_function_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
@@ -504,7 +504,7 @@ pub unsafe fn zif_xdebug_start_function_monitor(
         zend_hash_num_elements(&*(functions_to_monitor)).wrapping_add(1 as uint32_t)
             as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_char, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_char, ()>,
             xdebug_hash_dtor_t,
         >(
             Some(

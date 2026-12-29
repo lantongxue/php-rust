@@ -126,7 +126,7 @@ unsafe fn sapi_free_header(
 
 /// llist dtor wrapper for the headers list (zend_llist_init takes
 /// `fn(*mut c_void)`; the element data is a sapi_header_struct).
-unsafe extern "C" fn sapi_free_header_llist(data: *mut ::core::ffi::c_void) {
+unsafe fn sapi_free_header_llist(data: *mut ::core::ffi::c_void) {
     sapi_free_header(data as *mut crate::ext_opcache_zend_accelerator::sapi_header_struct);
 }
 
@@ -1471,7 +1471,7 @@ pub unsafe extern "C" fn sapi_read_post_data() {
         lowered.as_ptr() as *const ::core::ffi::c_char,
         cut,
     );
-    let mut post_reader_func: php_zend_layout::OptExternFn0<()> = None;
+    let mut post_reader_func: php_zend_layout::OptRustFn0<()> = None;
     if crate::zend_type_core::ptr_is_present(found.is_null()) {
         // The stored pointer is a php_post_entries element (the
         // content-types module's copy); the opcache copy is

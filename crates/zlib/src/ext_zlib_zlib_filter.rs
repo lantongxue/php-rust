@@ -448,7 +448,7 @@ unsafe fn run_inflate_filter(
         None => zlib_rs::ReturnCode::StreamError as ::core::ffi::c_int,
     }
 }
-unsafe extern "C" fn php_zlib_inflate_filter(
+unsafe fn php_zlib_inflate_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -571,7 +571,7 @@ unsafe extern "C" fn php_zlib_inflate_filter(
     }
     return exit_status;
 }
-unsafe extern "C" fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filter) {
+unsafe fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filter) {
     if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_zlib_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_zlib_filter_data;
@@ -607,7 +607,7 @@ static php_zlib_inflate_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops>
         label: b"zlib.inflate\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe extern "C" fn php_zlib_deflate_filter(
+unsafe fn php_zlib_deflate_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -718,7 +718,7 @@ unsafe extern "C" fn php_zlib_deflate_filter(
     }
     return exit_status;
 }
-unsafe extern "C" fn php_zlib_deflate_dtor(mut thisfilter: *mut php_stream_filter) {
+unsafe fn php_zlib_deflate_dtor(mut thisfilter: *mut php_stream_filter) {
     if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_zlib_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_zlib_filter_data;
@@ -752,7 +752,7 @@ static php_zlib_deflate_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops>
         label: b"zlib.deflate\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe extern "C" fn php_zlib_filter_create(
+unsafe fn php_zlib_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,

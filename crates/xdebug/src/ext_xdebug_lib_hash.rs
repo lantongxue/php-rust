@@ -91,7 +91,7 @@ fn xdebug_hash_num(
     key ^= key >> 16 as ::core::ffi::c_int;
     return key;
 }
-unsafe extern "C" fn hash_element_dtor(
+unsafe fn hash_element_dtor(
     mut u: *mut ::core::ffi::c_void,
     mut ele: *mut ::core::ffi::c_void,
 ) {
@@ -126,7 +126,7 @@ pub unsafe fn xdebug_hash_alloc(
         let ref mut fresh0 = *(*h).table.offset(i as isize);
         *fresh0 = xdebug_llist_alloc(
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
                 xdebug_llist_dtor,
             >(
                 Some(
@@ -434,7 +434,7 @@ pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
                 pp_he_list as *mut ::core::ffi::c_void,
                 num_items as size_t,
                 ::core::mem::size_of::<*mut xdebug_llist_element>() as size_t,
-                (*h).sorter as __compar_fn_t,
+                php_zend_helpers::transmute_const((*h).sorter),
             );
             i = 0 as ::core::ffi::c_int;
             while i < num_items {

@@ -63,7 +63,7 @@ use crate::ext_xdebug_base_base::xdebug_vector_pop as xdebug_vector_pop;
 use php_zend_helpers::xdebug_vector_element_get;
 
 #[inline]
-unsafe extern "C" fn xdebug_vector_alloc(
+unsafe fn xdebug_vector_alloc(
     mut element_size: size_t,
     mut dtor: xdebug_vector_dtor,
 ) -> *mut xdebug_vector {
@@ -496,7 +496,7 @@ pub unsafe fn xdebug_path_map_range_copy(
     (*to).local_begin = (*from).local_begin;
     (*to).local_end = (*from).local_end;
 }
-pub unsafe extern "C" fn xdebug_path_map_range_dtor(
+pub unsafe fn xdebug_path_map_range_dtor(
     mut range: *mut xdebug_path_map_range,
 ) {
     if php_zend_type_core::ptr_is_present((*range).local_path.is_null()) {
@@ -530,7 +530,7 @@ pub unsafe extern "C" fn xdebug_path_mapping_ctor(
         (*tmp).m.line_ranges = xdebug_vector_alloc(
             ::core::mem::size_of::<xdebug_path_map_range>() as size_t,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut xdebug_path_map_range, ()>,
+                php_zend_layout::OptRustFn1<*mut xdebug_path_map_range, ()>,
                 xdebug_vector_dtor,
             >(
                 Some(
@@ -544,7 +544,7 @@ pub unsafe extern "C" fn xdebug_path_mapping_ctor(
     }
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_path_mapping_dtor(
+pub unsafe fn xdebug_path_mapping_dtor(
     mut mapping: *mut ::core::ffi::c_void,
 ) {
     let mut tmp: *mut xdebug_path_mapping = mapping as *mut xdebug_path_mapping;

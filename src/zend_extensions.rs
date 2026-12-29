@@ -602,7 +602,7 @@ pub unsafe fn zend_startup_extensions_mechanism() {
         &raw mut zend_extensions,
         ::core::mem::size_of::<zend_extension>() as size_t,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_extension, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
             llist_dtor_func_t,
         >(Some(
             zend_extension_dtor,
@@ -638,7 +638,7 @@ pub unsafe fn zend_shutdown_extensions() {
     );
     zend_llist_destroy(&raw mut zend_extensions);
 }
-pub unsafe extern "C" fn zend_extension_dtor(mut extension: *mut zend_extension) {
+pub unsafe fn zend_extension_dtor(mut extension: *mut zend_extension) {
     if crate::zend_type_core::ptr_is_present((*extension).handle.is_null())
         && getenv(b"ZEND_DONT_UNLOAD_MODULES\0" as *const u8 as *const ::core::ffi::c_char)
             .is_null()

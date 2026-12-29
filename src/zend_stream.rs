@@ -377,7 +377,7 @@ use php_zend_helpers::zend_string_equal_content;
 
 use php_zend_helpers::zend_string_equals;
 
-unsafe extern "C" fn zend_stream_stdio_reader(
+unsafe fn zend_stream_stdio_reader(
     mut handle: *mut ::core::ffi::c_void,
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -389,7 +389,7 @@ unsafe extern "C" fn zend_stream_stdio_reader(
         handle as *mut FILE,
     ) as ssize_t;
 }
-unsafe extern "C" fn zend_stream_stdio_closer(mut handle: *mut ::core::ffi::c_void) {
+unsafe fn zend_stream_stdio_closer(mut handle: *mut ::core::ffi::c_void) {
     if crate::zend_type_core::ptr_is_present(handle.is_null()) && handle as *mut FILE != stdin {
         fclose(handle as *mut FILE);
     }
@@ -604,14 +604,14 @@ pub unsafe extern "C" fn zend_stream_fixup(
             isatty(fileno((*file_handle).handle.stream.handle as *mut FILE));
         { *libc::__errno_location() = saved_errno; }
         (*file_handle).handle.stream.reader = ::core::mem::transmute::<
-            php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t, ssize_t>,
+            php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *mut ::core::ffi::c_char, size_t, ssize_t>,
             zend_stream_reader_t,
         >(Some(
             zend_stream_stdio_reader
                ,
         ));
         (*file_handle).handle.stream.closer = ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
             zend_stream_closer_t,
         >(Some(
             zend_stream_stdio_closer,
@@ -767,7 +767,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
     *len = (*file_handle).len;
     return SUCCESS;
 }
-unsafe extern "C" fn zend_file_handle_dtor(mut fh: *mut zend_file_handle) {
+unsafe fn zend_file_handle_dtor(mut fh: *mut zend_file_handle) {
     match (*fh).type_0 as ::core::ffi::c_int {
         1 => {
             if crate::zend_type_core::ptr_is_present((*fh).handle.fp.is_null()) {
@@ -845,7 +845,7 @@ pub unsafe extern "C" fn zend_stream_init() {
         &raw mut compiler_globals.open_files,
         ::core::mem::size_of::<zend_file_handle>() as size_t,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_file_handle, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_file_handle, ()>,
             llist_dtor_func_t,
         >(Some(
             zend_file_handle_dtor,

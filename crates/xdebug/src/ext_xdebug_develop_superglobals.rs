@@ -407,7 +407,7 @@ use php_zend_helpers::zend_string_release;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-pub unsafe extern "C" fn xdebug_superglobals_dump_dtor(
+pub unsafe fn xdebug_superglobals_dump_dtor(
     mut user: *mut ::core::ffi::c_void,
     mut ptr: *mut ::core::ffi::c_void,
 ) {

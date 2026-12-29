@@ -639,7 +639,7 @@ pub unsafe extern "C" fn xdebug_profiler_execute_internal_end(
     xdebug_profiler_function_end(fse);
     xdebug_profiler_free_function_details(fse);
 }
-pub unsafe extern "C" fn xdebug_profile_call_entry_dtor(
+pub unsafe fn xdebug_profile_call_entry_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
@@ -765,11 +765,11 @@ pub unsafe fn xdebug_profiler_init(
         xdebug_globals.globals.profiler.active = true;
         xdebug_globals.globals.profiler.profile_filename_refs = xdebug_hash_alloc(
             128 as ::core::ffi::c_int,
-            Some(free),
+            Some(php_zend_helpers::transmute_const(free as *const ())),
         );
         xdebug_globals.globals.profiler.profile_functionname_refs = xdebug_hash_alloc(
             128 as ::core::ffi::c_int,
-            Some(free),
+            Some(php_zend_helpers::transmute_const(free as *const ())),
         );
         xdebug_globals.globals.profiler.profile_last_filename_ref = 1
             as ::core::ffi::c_int;

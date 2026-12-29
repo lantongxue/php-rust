@@ -71,16 +71,16 @@ pub unsafe fn xdebug_brk_info_dtor(mut brk_info: *mut xdebug_brk_info) {
     }
     free(brk_info as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_hash_brk_dtor(mut brk_info: *mut xdebug_brk_info) {
+pub unsafe fn xdebug_hash_brk_dtor(mut brk_info: *mut xdebug_brk_info) {
     xdebug_brk_info_dtor(brk_info);
 }
-pub unsafe extern "C" fn xdebug_llist_brk_dtor(
+pub unsafe fn xdebug_llist_brk_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut brk_info: *mut xdebug_brk_info,
 ) {
     xdebug_brk_info_dtor(brk_info);
 }
-pub unsafe extern "C" fn xdebug_hash_eval_info_dtor(mut ei: *mut xdebug_eval_info) {
+pub unsafe fn xdebug_hash_eval_info_dtor(mut ei: *mut xdebug_eval_info) {
     (*ei).refcount -= 1;
     if (*ei).refcount == 0 as ::core::ffi::c_int {
         zend_string_release((*ei).contents as *mut zend_string);

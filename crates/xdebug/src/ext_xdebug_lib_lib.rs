@@ -649,7 +649,7 @@ pub unsafe fn xdebug_library_rinit() {
     xdebug_globals.globals.library.trait_location_map = xdebug_hash_alloc(
         256 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_string, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_string, ()>,
             xdebug_hash_dtor_t,
         >(Some(zend_string_release)),
     );
@@ -1399,13 +1399,13 @@ pub unsafe extern "C" fn xdebug_get_stack_frame(
             .wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
 }
-unsafe extern "C" fn xdebug_used_var_hash_from_llist_dtor(
+unsafe fn xdebug_used_var_hash_from_llist_dtor(
     mut data: *mut ::core::ffi::c_void,
 ) {
     let mut var_name: *mut xdebug_str = data as *mut xdebug_str;
     xdebug_str_free(var_name);
 }
-unsafe extern "C" fn xdebug_compare_le_xdebug_str(
+unsafe fn xdebug_compare_le_xdebug_str(
     mut le1: *const ::core::ffi::c_void,
     mut le2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -1632,7 +1632,7 @@ pub unsafe fn xdebug_lib_get_output_dir() -> *mut ::core::ffi::c_char {
     }
     return output_dir;
 }
-pub unsafe extern "C" fn xdebug_llist_string_dtor(
+pub unsafe fn xdebug_llist_string_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
@@ -1726,7 +1726,7 @@ pub unsafe fn xdebug_wrap_closure_location_around_function_name(
     zend_string_release(tmp as *mut zend_string);
     return tmp_loc_info;
 }
-unsafe extern "C" fn xdebug_declared_var_dtor(
+unsafe fn xdebug_declared_var_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {

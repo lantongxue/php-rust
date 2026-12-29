@@ -444,7 +444,7 @@ pub(crate) unsafe extern "C" fn php_zip_object_za(mut obj: *const ze_zip_object)
 }
 pub const ZIP_CREATE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZIP_FL_NOCASE: ::core::ffi::c_uint = 1 as ::core::ffi::c_uint;
-unsafe extern "C" fn php_zip_ops_read(
+unsafe fn php_zip_ops_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -479,7 +479,7 @@ unsafe extern "C" fn php_zip_ops_read(
     }
     return n;
 }
-extern "C" fn php_zip_ops_write(
+fn php_zip_ops_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -489,7 +489,7 @@ extern "C" fn php_zip_ops_write(
     }
     return count as ssize_t;
 }
-unsafe extern "C" fn php_zip_ops_close(
+unsafe fn php_zip_ops_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -513,7 +513,7 @@ unsafe extern "C" fn php_zip_ops_close(
     (*stream).abstract_0 = NULL;
     return EOF;
 }
-extern "C" fn php_zip_ops_flush(
+fn php_zip_ops_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
@@ -521,7 +521,7 @@ extern "C" fn php_zip_ops_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_zip_ops_stat(
+unsafe fn php_zip_ops_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
@@ -844,7 +844,7 @@ pub unsafe extern "C" fn php_stream_zip_open(
     }
     return stream;
 }
-pub unsafe extern "C" fn php_stream_zip_opener(
+pub unsafe fn php_stream_zip_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,

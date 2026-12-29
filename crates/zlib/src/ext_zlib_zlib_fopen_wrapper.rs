@@ -361,7 +361,7 @@ unsafe fn php_gziop_report_errors(
         }
     }
 }
-unsafe extern "C" fn php_gziop_read(
+unsafe fn php_gziop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -403,7 +403,7 @@ unsafe extern "C" fn php_gziop_read(
     }
     return total_read;
 }
-unsafe extern "C" fn php_gziop_write(
+unsafe fn php_gziop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -448,7 +448,7 @@ unsafe extern "C" fn php_gziop_write(
     }
     return total_written;
 }
-unsafe extern "C" fn php_gziop_seek(
+unsafe fn php_gziop_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -471,7 +471,7 @@ unsafe extern "C" fn php_gziop_seek(
     *newoffs = new_offset as zend_off_t;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_gziop_close(
+unsafe fn php_gziop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -491,12 +491,12 @@ unsafe extern "C" fn php_gziop_close(
     _efree(self_0 as *mut ::core::ffi::c_void);
     return ret;
 }
-unsafe extern "C" fn php_gziop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+unsafe fn php_gziop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
         as *mut php_gz_stream_data_t;
     return gzflush((*self_0).gz_file, Z_SYNC_FLUSH);
 }
-unsafe extern "C" fn php_gziop_set_option(
+unsafe fn php_gziop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
@@ -554,7 +554,7 @@ struct RustGzipStream {
 }
 
 #[cfg(unix)]
-unsafe extern "C" fn rust_gzip_read(
+unsafe fn rust_gzip_read(
     stream: *mut php_stream, dst: *mut ::core::ffi::c_char, len: usize,
 ) -> ssize_t {
     if php_zend_type_core::value_is_zero(len) { return 0; }
@@ -595,7 +595,7 @@ unsafe extern "C" fn rust_gzip_read(
 }
 
 #[cfg(unix)]
-unsafe extern "C" fn rust_gzip_seek(
+unsafe fn rust_gzip_seek(
     stream: *mut php_stream, offset: zend_off_t, whence: ::core::ffi::c_int,
     newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
@@ -624,7 +624,7 @@ unsafe extern "C" fn rust_gzip_seek(
 }
 
 #[cfg(unix)]
-unsafe extern "C" fn rust_gzip_close(
+unsafe fn rust_gzip_close(
     stream: *mut php_stream, close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     use std::os::fd::IntoRawFd;
@@ -644,7 +644,7 @@ unsafe extern "C" fn rust_gzip_close(
 }
 
 #[cfg(unix)]
-unsafe extern "C" fn rust_gzip_write(
+unsafe fn rust_gzip_write(
     stream: *mut php_stream, _: *const ::core::ffi::c_char, _: usize,
 ) -> ssize_t {
     let state = { &*(*stream).abstract_0.cast::<RustGzipStream>() };
@@ -652,12 +652,12 @@ unsafe extern "C" fn rust_gzip_write(
 }
 
 #[cfg(unix)]
-extern "C" fn rust_gzip_flush(_: *mut php_stream) -> ::core::ffi::c_int {
+fn rust_gzip_flush(_: *mut php_stream) -> ::core::ffi::c_int {
     -2 // Z_STREAM_ERROR: flush is not supported by read-only zlib files.
 }
 
 #[cfg(unix)]
-unsafe extern "C" fn rust_gzip_set_option(
+unsafe fn rust_gzip_set_option(
     stream: *mut php_stream, option: ::core::ffi::c_int, value: ::core::ffi::c_int,
     ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -725,7 +725,7 @@ unsafe fn try_open_rust_gzip(
     Some(stream)
 }
 
-pub unsafe extern "C" fn php_stream_gzopen(
+pub unsafe fn php_stream_gzopen(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,

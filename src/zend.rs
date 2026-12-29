@@ -3617,7 +3617,7 @@ pub unsafe extern "C" fn zend_make_compiled_string_description(
     return compiled_string_description;
 }
 #[no_mangle]
-pub unsafe extern "C" fn free_estring(mut str_p: *mut *mut ::core::ffi::c_char) {
+pub unsafe fn free_estring(mut str_p: *mut *mut ::core::ffi::c_char) {
     _efree(*str_p as *mut ::core::ffi::c_void);
 }
 #[no_mangle]

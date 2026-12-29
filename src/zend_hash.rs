@@ -822,7 +822,7 @@ pub unsafe extern "C" fn zend_string_init(
     return ret;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
+pub unsafe fn zend_string_release(mut s: *mut zend_string) {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
