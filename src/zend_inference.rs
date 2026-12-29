@@ -779,9 +779,9 @@ unsafe extern "C" fn zend_ssa_next_use_phi(
     return ::core::ptr::null_mut::<zend_ssa_phi>();
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ssa_is_no_val_use(
-    mut opline: *const zend_op,
-    mut ssa_op: *const zend_ssa_op,
+extern "C" fn zend_ssa_is_no_val_use(
+    opline: &zend_op,
+    ssa_op: &zend_ssa_op,
     mut var: ::core::ffi::c_int,
 ) -> bool {
     let mut current_block_1: u64;
@@ -3397,11 +3397,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
         use_0 = (*(*ssa).vars.offset(i as isize)).use_chain;
         let mut current_block_11: u64;
         while use_0 >= 0 as ::core::ffi::c_int {
-            if !zend_ssa_is_no_val_use(
-                (*op_array).opcodes.offset(use_0 as isize) as *mut zend_op,
-                (*ssa).ops.offset(use_0 as isize) as *mut zend_ssa_op,
-                i,
-            ) {
+            if !zend_ssa_is_no_val_use(&*((*op_array).opcodes.offset(use_0 as isize) as *mut zend_op), &*((*ssa).ops.offset(use_0 as isize) as *mut zend_ssa_op), i) {
                 current_block_11 = 11650488183268122163;
             } else {
                 current_block_11 = 2979737022853876585;
@@ -40492,7 +40488,7 @@ unsafe fn can_convert_to_double(
             as *mut zend_op;
         let mut ssa_op: *mut zend_ssa_op = (*ssa).ops.offset(use_0 as isize)
             as *mut zend_ssa_op;
-        if zend_ssa_is_no_val_use(opline, ssa_op, var_num) {
+        if zend_ssa_is_no_val_use(&*(opline), &*(ssa_op), var_num) {
             current_block_130 = 7502529970979898288;
         } else {
             current_block_130 = 10886091980245723256;

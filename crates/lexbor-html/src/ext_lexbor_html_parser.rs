@@ -500,8 +500,8 @@ fn lxb_html_tokenizer_tree_set(tkz: &mut lxb_html_tokenizer_t, mut tree: *mut lx
     tkz.tree = tree;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
+extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
+    tkz: &mut lxb_html_tokenizer_t,
     mut keep: bool,
 ) {
     if keep {
@@ -569,8 +569,8 @@ fn lxb_html_parser_status(parser: &lxb_html_parser_t) -> lxb_status_t {
     return parser.status;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_parser_state(
-    mut parser: *mut lxb_html_parser_t,
+extern "C" fn lxb_html_parser_state(
+    parser: &mut lxb_html_parser_t,
 ) -> lxb_status_t {
     return (*parser).state as lxb_status_t;
 }
@@ -630,7 +630,7 @@ pub unsafe extern "C" fn lxb_html_parser_init(
         (*parser).tkz = lxb_html_tokenizer_destroy((*parser).tkz);
         return status;
     }
-    lxb_html_tokenizer_keep_duplicate_set((*parser).tkz, true_0 != 0);
+    lxb_html_tokenizer_keep_duplicate_set(&mut *((*parser).tkz), true_0 != 0);
     (*parser).tree = lxb_html_tree_create();
     status = lxb_html_tree_init((*parser).tree, (*parser).tkz);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -1055,7 +1055,7 @@ pub unsafe extern "C" fn lxb_html_parser_status_noi(
 pub unsafe extern "C" fn lxb_html_parser_state_noi(
     mut parser: *mut lxb_html_parser_t,
 ) -> lxb_status_t {
-    return lxb_html_parser_state(parser);
+    return lxb_html_parser_state(&mut *(parser));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_parser_scripting_noi(

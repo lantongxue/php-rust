@@ -573,8 +573,8 @@ fn lxb_html_tokenizer_tmp_tag_id_set(tkz: &mut lxb_html_tokenizer_t, mut tag_id:
 use php_lexbor_helpers::lxb_html_tag_is_void;
 
 #[inline]
-unsafe extern "C" fn lxb_html_tree_node_is(
-    mut node: *const lxb_dom_node_t,
+extern "C" fn lxb_html_tree_node_is(
+    node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
     return (*node).local_name == tag_id
@@ -987,10 +987,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_head_template_closed(
         LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t,
     );
     temp_node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(
-        temp_node,
-        LXB_TAG_TEMPLATE as ::core::ffi::c_int as lxb_tag_id_t,
-    ) as ::core::ffi::c_int == false_0
+    if lxb_html_tree_node_is(&*(temp_node), LXB_TAG_TEMPLATE as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_TEELISNOCUINHEMO);
     }

@@ -480,8 +480,8 @@ use php_lexbor_helpers::lexbor_array_get;
 use php_lexbor_helpers::lxb_html_tag_is_void;
 
 #[inline]
-unsafe extern "C" fn lxb_html_tree_node_is(
-    mut node: *const lxb_dom_node_t,
+extern "C" fn lxb_html_tree_node_is(
+    node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
     return (*node).local_name == tag_id
@@ -560,10 +560,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_frameset(
             lxb_html_tree_open_elements_pop(tree);
             node = lxb_html_tree_current_node(tree);
             if php_zend_type_core::ptr_is_absent((*tree).fragment.is_null())
-                && lxb_html_tree_node_is(
-                    node,
-                    LXB_TAG_FRAMESET as ::core::ffi::c_int as lxb_tag_id_t,
-                ) as ::core::ffi::c_int == false_0
+                && lxb_html_tree_node_is(&*(node), LXB_TAG_FRAMESET as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
             {
                 (*tree).mode = Some(
                     lxb_html_tree_insertion_mode_after_frameset

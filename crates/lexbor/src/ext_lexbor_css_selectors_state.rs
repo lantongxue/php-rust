@@ -1209,13 +1209,10 @@ unsafe extern "C" fn lxb_css_selectors_state_complex_end(
         }
         _ => {}
     }
-    lxb_css_parser_state_set(
-        parser,
-        Some(
+    lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_compound_handler
                ,
-        ),
-    );
+        ));
     return true_0 != 0;
 }
 #[no_mangle]
@@ -1300,13 +1297,10 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_wo_root(
     }
     lxb_css_selectors_list_append_next((*parser).selectors, list);
     (*list).parent = (*(*parser).selectors).parent;
-    lxb_css_parser_state_set(
-        parser,
-        Some(
+    lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_compound_handler
                ,
-        ),
-    );
+        ));
     return false_0 != 0;
 }
 unsafe extern "C" fn lxb_css_selectors_state_compound_handler(
@@ -1320,13 +1314,10 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_handler(
         lxb_css_selectors_t,
     >();
     loop {
-        lxb_css_parser_state_set(
-            parser,
-            Some(
+        lxb_css_parser_state_set(parser, Some(
                 lxb_css_selectors_state_compound_sub
                    ,
-            ),
-        );
+            ));
         match (*token).type_0 as ::core::ffi::c_uint {
             4 => {
                 status = lxb_css_selectors_state_hash(parser, token);
@@ -1419,13 +1410,10 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_handler(
                     == LXB_CSS_SYNTAX_TOKEN_IDENT as ::core::ffi::c_int
                         as ::core::ffi::c_uint
                 {
-                    lxb_css_parser_state_set(
-                        parser,
-                        Some(
+                    lxb_css_parser_state_set(parser, Some(
                             lxb_css_selectors_state_compound_pseudo
                                ,
-                        ),
-                    );
+                        ));
                     status = lxb_css_selectors_state_pseudo_element(parser, token);
                 } else {
                     if (*token).type_0 as ::core::ffi::c_uint
@@ -1542,13 +1530,10 @@ unsafe extern "C" fn lxb_css_selectors_state_compound_sub(
                     == LXB_CSS_SYNTAX_TOKEN_IDENT as ::core::ffi::c_int
                         as ::core::ffi::c_uint
                 {
-                    lxb_css_parser_state_set(
-                        parser,
-                        Some(
+                    lxb_css_parser_state_set(parser, Some(
                             lxb_css_selectors_state_compound_pseudo
                                ,
-                        ),
-                    );
+                        ));
                     status = lxb_css_selectors_state_pseudo_element(parser, token);
                 } else {
                     if (*token).type_0 as ::core::ffi::c_uint
@@ -1745,13 +1730,10 @@ unsafe extern "C" fn lxb_css_selectors_state_simple_wo_root(
     }
     lxb_css_selectors_list_append_next((*parser).selectors, list);
     (*list).parent = (*(*parser).selectors).parent;
-    lxb_css_parser_state_set(
-        parser,
-        Some(
+    lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_simple_handler
                ,
-        ),
-    );
+        ));
     return false_0 != 0;
 }
 unsafe extern "C" fn lxb_css_selectors_state_simple_handler(
@@ -1762,13 +1744,10 @@ unsafe extern "C" fn lxb_css_selectors_state_simple_handler(
     let mut current_block: u64;
     let mut status: lxb_status_t = 0;
     loop {
-        lxb_css_parser_state_set(
-            parser,
-            Some(
+        lxb_css_parser_state_set(parser, Some(
                 lxb_css_selectors_state_simple_back
                    ,
-            ),
-        );
+            ));
         match (*token).type_0 as ::core::ffi::c_uint {
             4 => {
                 status = lxb_css_selectors_state_hash(parser, token);

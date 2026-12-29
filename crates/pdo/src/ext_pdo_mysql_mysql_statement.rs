@@ -1374,10 +1374,7 @@ unsafe extern "C" fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::f
         b"pdo_mysql_stmt_dtor\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    PDO_DBG_INF_FMT(
-        b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        (*S).stmt,
-    );
+    PDO_DBG_INF_FMT(b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, (*S).stmt);
     pdo_mysql_free_result(S);
     if php_zend_type_core::ptr_is_present((*S).einfo.errmsg.is_null()) {
         if (*(*stmt).dbh).is_persistent() as ::core::ffi::c_int != 0 {
@@ -1572,10 +1569,7 @@ unsafe extern "C" fn pdo_mysql_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core
         b"pdo_mysql_stmt_execute\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    PDO_DBG_INF_FMT(
-        b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        (*S).stmt,
-    );
+    PDO_DBG_INF_FMT(b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, (*S).stmt);
     pdo_mysql_free_result(S);
     (*S).set_done(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
@@ -1624,10 +1618,7 @@ unsafe extern "C" fn pdo_mysql_stmt_next_rowset(mut stmt: *mut pdo_stmt_t) -> ::
         b"pdo_mysql_stmt_next_rowset\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    PDO_DBG_INF_FMT(
-        b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        (*S).stmt,
-    );
+    PDO_DBG_INF_FMT(b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, (*S).stmt);
     pdo_mysql_free_result(S);
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         (*(*(*S).stmt).m)
@@ -1688,14 +1679,8 @@ unsafe extern "C" fn pdo_mysql_stmt_param_hook(
         b"pdo_mysql_stmt_param_hook\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    PDO_DBG_INF_FMT(
-        b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        (*S).stmt,
-    );
-    PDO_DBG_INF_FMT(
-        b"event = %s\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        pdo_param_event_names[event_type as usize],
-    );
+    PDO_DBG_INF_FMT(b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, (*S).stmt);
+    PDO_DBG_INF_FMT(b"event = %s\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, pdo_param_event_names[event_type as usize]);
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) && php_zend_type_core::value_is_nonzero((*param).is_param) {
         match event_type as ::core::ffi::c_uint {
             0 => {
@@ -1790,11 +1775,8 @@ unsafe extern "C" fn pdo_mysql_stmt_param_hook(
                     }
                     _ => {}
                 }
-                PDO_DBG_INF_FMT(
-                    b"param->parameter->type=%d\0" as *const u8 as *const ::core::ffi::c_char
-                        as *mut ::core::ffi::c_char,
-                    zval_get_type(&raw mut (*param).parameter) as ::core::ffi::c_int,
-                );
+                PDO_DBG_INF_FMT(b"param->parameter->type=%d\0" as *const u8 as *const ::core::ffi::c_char
+                        as *mut ::core::ffi::c_char, zval_get_type(&raw mut (*param).parameter) as ::core::ffi::c_int);
                 if !(zval_get_type(&raw mut (*param).parameter) as ::core::ffi::c_int
                     == IS_REFERENCE)
                 {
@@ -1866,10 +1848,7 @@ unsafe extern "C" fn pdo_mysql_stmt_fetch(
         b"pdo_mysql_stmt_fetch\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    PDO_DBG_INF_FMT(
-        b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        (*S).stmt,
-    );
+    PDO_DBG_INF_FMT(b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, (*S).stmt);
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {
         if FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
             == (*(*(*S).stmt).m).fetch.expect("non-null function pointer")(
@@ -1943,10 +1922,7 @@ unsafe extern "C" fn pdo_mysql_stmt_describe(
         b"pdo_mysql_stmt_describe\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    PDO_DBG_INF_FMT(
-        b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        (*S).stmt,
-    );
+    PDO_DBG_INF_FMT(b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, (*S).stmt);
     if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
@@ -1992,10 +1968,7 @@ unsafe extern "C" fn pdo_mysql_stmt_get_col(
         b"pdo_mysql_stmt_get_col\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    PDO_DBG_INF_FMT(
-        b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        (*S).stmt,
-    );
+    PDO_DBG_INF_FMT(b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, (*S).stmt);
     if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
@@ -2160,10 +2133,7 @@ unsafe extern "C" fn pdo_mysql_stmt_col_meta(
         b"pdo_mysql_stmt_col_meta\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    PDO_DBG_INF_FMT(
-        b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        (*S).stmt,
-    );
+    PDO_DBG_INF_FMT(b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, (*S).stmt);
     if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -2276,10 +2246,7 @@ unsafe extern "C" fn pdo_mysql_stmt_cursor_closer(mut stmt: *mut pdo_stmt_t) -> 
         b"pdo_mysql_stmt_cursor_closer\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    PDO_DBG_INF_FMT(
-        b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-        (*S).stmt,
-    );
+    PDO_DBG_INF_FMT(b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char, (*S).stmt);
     (*S).set_done(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     pdo_mysql_free_result(S);
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null()) {

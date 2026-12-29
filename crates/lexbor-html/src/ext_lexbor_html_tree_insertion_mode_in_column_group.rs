@@ -475,8 +475,8 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_html_tag_is_void;
 
 #[inline]
-unsafe extern "C" fn lxb_html_tree_node_is(
-    mut node: *const lxb_dom_node_t,
+extern "C" fn lxb_html_tree_node_is(
+    node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
     return (*node).local_name == tag_id
@@ -532,10 +532,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_column_group_anything_else(
     mut token: *mut lxb_html_token_t,
 ) -> bool {
     let mut node: *mut lxb_dom_node_t = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(
-        node,
-        LXB_TAG_COLGROUP as ::core::ffi::c_int as lxb_tag_id_t,
-    ) as ::core::ffi::c_int == false_0
+    if lxb_html_tree_node_is(&*(node), LXB_TAG_COLGROUP as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_MIELINOPELST);
         return true_0 != 0;
@@ -636,10 +633,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_column_group_colgroup_closed(
     mut token: *mut lxb_html_token_t,
 ) -> bool {
     let mut node: *mut lxb_dom_node_t = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(
-        node,
-        LXB_TAG_COLGROUP as ::core::ffi::c_int as lxb_tag_id_t,
-    ) as ::core::ffi::c_int == false_0
+    if lxb_html_tree_node_is(&*(node), LXB_TAG_COLGROUP as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_MIELINOPELST);
         return true_0 != 0;

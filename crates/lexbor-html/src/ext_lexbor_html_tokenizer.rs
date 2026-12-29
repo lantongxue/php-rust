@@ -596,8 +596,8 @@ fn lxb_html_tokenizer_input_validation_set(
     };
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
+extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
+    tkz: &mut lxb_html_tokenizer_t,
     mut keep: bool,
 ) {
     if keep {
@@ -1671,5 +1671,5 @@ pub unsafe extern "C" fn lxb_html_tokenizer_keep_duplicate_set_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut keep: bool,
 ) {
-    lxb_html_tokenizer_keep_duplicate_set(tkz, keep);
+    lxb_html_tokenizer_keep_duplicate_set(&mut *(tkz), keep);
 }

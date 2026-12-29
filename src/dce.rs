@@ -466,9 +466,9 @@ use php_zend_helpers::zend_arena_release;
 pub const ZEND_BB_REACHABLE: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_ssa_is_no_val_use(
-    mut opline: *const zend_op,
-    mut ssa_op: *const zend_ssa_op,
+extern "C" fn zend_ssa_is_no_val_use(
+    opline: &zend_op,
+    ssa_op: &zend_ssa_op,
     mut var: ::core::ffi::c_int,
 ) -> bool {
     if (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN
@@ -896,7 +896,7 @@ unsafe fn add_operands_to_worklists(
         add_to_worklists(ctx, (*ssa_op).result_use, check);
     }
     if (*ssa_op).op1_use >= 0 as ::core::ffi::c_int {
-        if !zend_ssa_is_no_val_use(opline, ssa_op, (*ssa_op).op1_use)
+        if !zend_ssa_is_no_val_use(&*(opline), &*(ssa_op), (*ssa_op).op1_use)
             || (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN
                 && crate::zend_type_core::flags_any_set((*(*ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0, MAY_BE_REF as uint32_t)
         {
@@ -906,7 +906,7 @@ unsafe fn add_operands_to_worklists(
         }
     }
     if (*ssa_op).op2_use >= 0 as ::core::ffi::c_int {
-        if !zend_ssa_is_no_val_use(opline, ssa_op, (*ssa_op).op2_use)
+        if !zend_ssa_is_no_val_use(&*(opline), &*(ssa_op), (*ssa_op).op2_use)
             || (*opline).opcode as ::core::ffi::c_int == ZEND_FE_FETCH_R
                 && crate::zend_type_core::flags_any_set((*(*ssa).var_info.offset((*ssa_op).op2_use as isize)).type_0, MAY_BE_REF as uint32_t)
         {

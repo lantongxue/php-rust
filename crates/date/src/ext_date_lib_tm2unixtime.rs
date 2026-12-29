@@ -100,12 +100,12 @@ static mut days_in_month: [::core::ffi::c_int; 13] = [
     30 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
 ];
-unsafe extern "C" fn do_range_limit(
+extern "C" fn do_range_limit(
     mut start: timelib_sll,
     mut end: timelib_sll,
     mut adj: timelib_sll,
-    mut a: *mut timelib_sll,
-    mut b: *mut timelib_sll,
+    a: &mut timelib_sll,
+    b: &mut timelib_sll,
 ) {
     if *a < start {
         let mut a_plus_1: timelib_sll = *a + 1 as timelib_sll;
@@ -144,13 +144,7 @@ unsafe fn do_range_limit_days_relative(
     let mut month: timelib_sll = 0;
     let mut year: timelib_sll = 0;
     let mut days: timelib_sll = 0;
-    do_range_limit(
-        1 as timelib_sll,
-        13 as timelib_sll,
-        12 as timelib_sll,
-        base_m,
-        base_y,
-    );
+    do_range_limit(1 as timelib_sll, 13 as timelib_sll, 12 as timelib_sll, &mut *(base_m), &mut *(base_y));
     year = *base_y;
     month = *base_m;
     if php_zend_type_core::value_is_zero(invert) {
@@ -201,7 +195,7 @@ unsafe fn do_range_limit_days(
         *y += YEARS_PER_ERA as timelib_sll * (*d / DAYS_PER_ERA as timelib_sll);
         *d -= DAYS_PER_ERA as timelib_sll * (*d / DAYS_PER_ERA as timelib_sll);
     }
-    do_range_limit(1 as timelib_sll, 13 as timelib_sll, 12 as timelib_sll, m, y);
+    do_range_limit(1 as timelib_sll, 13 as timelib_sll, 12 as timelib_sll, &mut *(m), &mut *(y));
     leapyear = (*y % 4 as timelib_sll == 0 as timelib_sll
         && (*y % 100 as timelib_sll != 0 as timelib_sll
             || *y % 400 as timelib_sll == 0 as timelib_sll)) as ::core::ffi::c_int
@@ -277,41 +271,11 @@ pub unsafe extern "C" fn timelib_do_rel_normalize(
     mut base: *mut timelib_time,
     mut rt: *mut timelib_rel_time,
 ) {
-    do_range_limit(
-        0 as timelib_sll,
-        1000000 as timelib_sll,
-        1000000 as timelib_sll,
-        &raw mut (*rt).us,
-        &raw mut (*rt).s,
-    );
-    do_range_limit(
-        0 as timelib_sll,
-        60 as timelib_sll,
-        60 as timelib_sll,
-        &raw mut (*rt).s,
-        &raw mut (*rt).i,
-    );
-    do_range_limit(
-        0 as timelib_sll,
-        60 as timelib_sll,
-        60 as timelib_sll,
-        &raw mut (*rt).i,
-        &raw mut (*rt).h,
-    );
-    do_range_limit(
-        0 as timelib_sll,
-        24 as timelib_sll,
-        24 as timelib_sll,
-        &raw mut (*rt).h,
-        &raw mut (*rt).d,
-    );
-    do_range_limit(
-        0 as timelib_sll,
-        12 as timelib_sll,
-        12 as timelib_sll,
-        &raw mut (*rt).m,
-        &raw mut (*rt).y,
-    );
+    do_range_limit(0 as timelib_sll, 1000000 as timelib_sll, 1000000 as timelib_sll, &mut (*rt).us, &mut (*rt).s);
+    do_range_limit(0 as timelib_sll, 60 as timelib_sll, 60 as timelib_sll, &mut (*rt).s, &mut (*rt).i);
+    do_range_limit(0 as timelib_sll, 60 as timelib_sll, 60 as timelib_sll, &mut (*rt).i, &mut (*rt).h);
+    do_range_limit(0 as timelib_sll, 24 as timelib_sll, 24 as timelib_sll, &mut (*rt).h, &mut (*rt).d);
+    do_range_limit(0 as timelib_sll, 12 as timelib_sll, 12 as timelib_sll, &mut (*rt).m, &mut (*rt).y);
     do_range_limit_days_relative(
         &raw mut (*base).y,
         &raw mut (*base).m,
@@ -320,59 +284,23 @@ pub unsafe extern "C" fn timelib_do_rel_normalize(
         &raw mut (*rt).d,
         (*rt).invert as timelib_sll,
     );
-    do_range_limit(
-        0 as timelib_sll,
-        12 as timelib_sll,
-        12 as timelib_sll,
-        &raw mut (*rt).m,
-        &raw mut (*rt).y,
-    );
+    do_range_limit(0 as timelib_sll, 12 as timelib_sll, 12 as timelib_sll, &mut (*rt).m, &mut (*rt).y);
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_do_normalize(mut time: *mut timelib_time) {
     if (*time).us != TIMELIB_UNSET as timelib_sll {
-        do_range_limit(
-            0 as timelib_sll,
-            1000000 as timelib_sll,
-            1000000 as timelib_sll,
-            &raw mut (*time).us,
-            &raw mut (*time).s,
-        );
+        do_range_limit(0 as timelib_sll, 1000000 as timelib_sll, 1000000 as timelib_sll, &mut (*time).us, &mut (*time).s);
     }
     if (*time).s != TIMELIB_UNSET as timelib_sll {
-        do_range_limit(
-            0 as timelib_sll,
-            60 as timelib_sll,
-            60 as timelib_sll,
-            &raw mut (*time).s,
-            &raw mut (*time).i,
-        );
+        do_range_limit(0 as timelib_sll, 60 as timelib_sll, 60 as timelib_sll, &mut (*time).s, &mut (*time).i);
     }
     if (*time).s != TIMELIB_UNSET as timelib_sll {
-        do_range_limit(
-            0 as timelib_sll,
-            60 as timelib_sll,
-            60 as timelib_sll,
-            &raw mut (*time).i,
-            &raw mut (*time).h,
-        );
+        do_range_limit(0 as timelib_sll, 60 as timelib_sll, 60 as timelib_sll, &mut (*time).i, &mut (*time).h);
     }
     if (*time).s != TIMELIB_UNSET as timelib_sll {
-        do_range_limit(
-            0 as timelib_sll,
-            24 as timelib_sll,
-            24 as timelib_sll,
-            &raw mut (*time).h,
-            &raw mut (*time).d,
-        );
+        do_range_limit(0 as timelib_sll, 24 as timelib_sll, 24 as timelib_sll, &mut (*time).h, &mut (*time).d);
     }
-    do_range_limit(
-        1 as timelib_sll,
-        13 as timelib_sll,
-        12 as timelib_sll,
-        &raw mut (*time).m,
-        &raw mut (*time).y,
-    );
+    do_range_limit(1 as timelib_sll, 13 as timelib_sll, 12 as timelib_sll, &mut (*time).m, &mut (*time).y);
     if (*time).y == 1970 as timelib_sll && php_zend_type_core::value_is_one((*time).m) {
         timelib_date_from_epoch_days(
             (*time).d - 1 as timelib_sll,
@@ -383,13 +311,7 @@ pub unsafe extern "C" fn timelib_do_normalize(mut time: *mut timelib_time) {
         return;
     }
     while do_range_limit_days(&raw mut (*time).y, &raw mut (*time).m, &raw mut (*time).d) != 0 {}
-    do_range_limit(
-        1 as timelib_sll,
-        13 as timelib_sll,
-        12 as timelib_sll,
-        &raw mut (*time).m,
-        &raw mut (*time).y,
-    );
+    do_range_limit(1 as timelib_sll, 13 as timelib_sll, 12 as timelib_sll, &mut (*time).m, &mut (*time).y);
 }
 unsafe fn do_adjust_relative(mut time: *mut timelib_time) {
     if php_zend_type_core::value_is_nonzero((*time).relative.have_weekday_relative) {

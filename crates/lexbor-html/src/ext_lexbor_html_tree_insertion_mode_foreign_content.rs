@@ -579,8 +579,8 @@ unsafe extern "C" fn lxb_html_tree_adjusted_current_node(
     return lxb_html_tree_current_node(tree);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_mathml_text_integration_point(
-    mut node: *mut lxb_dom_node_t,
+extern "C" fn lxb_html_tree_mathml_text_integration_point(
+    node: &mut lxb_dom_node_t,
 ) -> bool {
     if (*node).ns == LXB_NS_MATH as ::core::ffi::c_int as uintptr_t {
         match (*node).local_name {
@@ -856,7 +856,7 @@ unsafe fn lxb_html_tree_insertion_mode_foreign_content_all(
     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNTO);
     node = lxb_html_tree_current_node(tree);
     while php_zend_type_core::ptr_is_present(node.is_null())
-        && !(lxb_html_tree_mathml_text_integration_point(node) as ::core::ffi::c_int != 0
+        && !(lxb_html_tree_mathml_text_integration_point(&mut *(node)) as ::core::ffi::c_int != 0
             || lxb_html_tree_html_integration_point(node) as ::core::ffi::c_int != 0
             || (*node).ns == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t)
     {

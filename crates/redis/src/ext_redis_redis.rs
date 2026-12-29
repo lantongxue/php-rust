@@ -2209,8 +2209,8 @@ unsafe fn redis_str_eq(
     return len == cmp_len && redis_strncmp(s, cmp, len) == 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn redis_sock_is_atomic(
-    mut redis_sock: *const RedisSock,
+extern "C" fn redis_sock_is_atomic(
+    redis_sock: &RedisSock,
 ) -> zend_bool {
     return (*redis_sock).mode as ::core::ffi::c_int == ATOMIC;
 }
@@ -2671,17 +2671,15 @@ unsafe fn redis_bless_scan_is_atomic(
 ) -> zend_bool {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     if (*scan).cluster {
-        return cluster_is_atomic(
-            (phpredis_zval_object(&raw mut (*scan).client) as *mut ::core::ffi::c_char)
-                .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
-        );
+        return cluster_is_atomic((phpredis_zval_object(&raw mut (*scan).client) as *mut ::core::ffi::c_char)
+                .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster);
     }
     redis_sock = redis_sock_get_instance(
         &raw mut (*scan).client,
         1 as ::core::ffi::c_int,
     );
     return php_zend_type_core::ptr_is_absent(redis_sock.is_null())
-        || php_zend_type_core::value_is_nonzero(redis_sock_is_atomic(redis_sock) as ::core::ffi::c_int);
+        || php_zend_type_core::value_is_nonzero(redis_sock_is_atomic(&*(redis_sock)) as ::core::ffi::c_int);
 }
 unsafe fn redis_bless_scan_call(
     mut scan: *mut redisBlessScan,
@@ -4094,7 +4092,7 @@ unsafe fn redis_process_cmd(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if redis_sock_is_atomic(redis_sock) {
+    if redis_sock_is_atomic(&*(redis_sock)) {
         resp_cb
             .expect(
                 "non-null function pointer",
@@ -4222,7 +4220,7 @@ pub unsafe extern "C" fn redis_process_kw_cmd(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if redis_sock_is_atomic(redis_sock) {
+    if redis_sock_is_atomic(&*(redis_sock)) {
         resp_cb
             .expect(
                 "non-null function pointer",
@@ -4424,7 +4422,7 @@ pub unsafe extern "C" fn zim_Redis_reset(
         _efree(response as *mut ::core::ffi::c_void);
     }
     if !ret {
-        if redis_sock_is_atomic(redis_sock) {
+        if redis_sock_is_atomic(&*(redis_sock)) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -5108,7 +5106,7 @@ pub unsafe extern "C" fn zim_Redis_multi(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        if redis_sock_is_atomic(redis_sock) {
+        if redis_sock_is_atomic(&*(redis_sock)) {
             (*redis_sock).mode = ((*redis_sock).mode as ::core::ffi::c_int | PIPELINE)
                 as ::core::ffi::c_short;
         }
@@ -5565,7 +5563,7 @@ unsafe fn read_multi_reply_items(
                 )(execute_data, &raw mut z_ret, redis_sock, z_tab, (*fi).ctx);
             zval_ptr_dtor(&raw mut z_ret);
             (*redis_sock).flags = flags;
-            if redis_sock_is_atomic(redis_sock) {
+            if redis_sock_is_atomic(&*(redis_sock)) {
                 break;
             }
         } else {
@@ -5703,7 +5701,7 @@ pub unsafe extern "C" fn zim_Redis_pipeline(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if redis_sock_is_atomic(redis_sock) {
+    if redis_sock_is_atomic(&*(redis_sock)) {
         (*redis_sock).mode = ((*redis_sock).mode as ::core::ffi::c_int | PIPELINE)
             as ::core::ffi::c_short;
     }
@@ -6203,7 +6201,7 @@ pub unsafe extern "C" fn zim_Redis_serverName(
     if php_zend_type_core::ptr_is_absent(rs.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
-    } else if !redis_sock_is_atomic(rs) {
+    } else if !redis_sock_is_atomic(&*(rs)) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_ERROR,
@@ -6259,7 +6257,7 @@ pub unsafe extern "C" fn zim_Redis_serverVersion(
     if php_zend_type_core::ptr_is_absent(rs.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
-    } else if !redis_sock_is_atomic(rs) {
+    } else if !redis_sock_is_atomic(&*(rs)) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_ERROR,
@@ -6913,7 +6911,7 @@ pub unsafe extern "C" fn generic_scan_cmd(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !redis_sock_is_atomic(redis_sock) {
+    if !redis_sock_is_atomic(&*(redis_sock)) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_ERROR,
@@ -7242,7 +7240,7 @@ pub unsafe extern "C" fn zim_Redis_bless(
         },
         1 as ::core::ffi::c_int,
     );
-    if php_zend_type_core::ptr_is_present(redis_sock.is_null()) && !redis_sock_is_atomic(redis_sock) {
+    if php_zend_type_core::ptr_is_present(redis_sock.is_null()) && !redis_sock_is_atomic(&*(redis_sock)) {
         zend_throw_exception(
             redis_exception_ce,
             b"BLESS SCAN requires atomic mode\0" as *const u8

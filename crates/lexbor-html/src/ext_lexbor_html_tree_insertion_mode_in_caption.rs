@@ -449,8 +449,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tree_node_is(
-    mut node: *const lxb_dom_node_t,
+extern "C" fn lxb_html_tree_node_is(
+    node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
     return (*node).local_name == tag_id
@@ -491,7 +491,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_caption_caption_closed(
         LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t,
     );
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, LXB_TAG_CAPTION as ::core::ffi::c_int as lxb_tag_id_t)
+    if lxb_html_tree_node_is(&*(node), LXB_TAG_CAPTION as ::core::ffi::c_int as lxb_tag_id_t)
         as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);
@@ -532,7 +532,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_caption_ct_open_closed(
         LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t,
     );
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, LXB_TAG_CAPTION as ::core::ffi::c_int as lxb_tag_id_t)
+    if lxb_html_tree_node_is(&*(node), LXB_TAG_CAPTION as ::core::ffi::c_int as lxb_tag_id_t)
         as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);

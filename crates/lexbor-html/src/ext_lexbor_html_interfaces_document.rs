@@ -586,8 +586,8 @@ unsafe fn lxb_html_document_destroy_element(
     return lxb_dom_document_destroy_element(element);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
+extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
+    tkz: &mut lxb_html_tokenizer_t,
     mut keep: bool,
 ) {
     if keep {
@@ -601,8 +601,8 @@ unsafe extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
     };
 }
 #[inline]
-unsafe extern "C" fn lxb_html_parser_state(
-    mut parser: *mut lxb_html_parser_t,
+extern "C" fn lxb_html_parser_state(
+    parser: &mut lxb_html_parser_t,
 ) -> lxb_status_t {
     return (*parser).state as lxb_status_t;
 }
@@ -871,8 +871,8 @@ unsafe fn lxb_html_document_parser_prepare(
             return status;
         }
         parser = (*doc).parser as *mut lxb_html_parser_t;
-        lxb_html_tokenizer_keep_duplicate_set((*parser).tkz, true_0 != 0);
-    } else if lxb_html_parser_state((*doc).parser as *mut lxb_html_parser_t)
+        lxb_html_tokenizer_keep_duplicate_set(&mut *((*parser).tkz), true_0 != 0);
+    } else if lxb_html_parser_state(&mut *((*doc).parser as *mut lxb_html_parser_t))
         != LXB_HTML_PARSER_STATE_BEGIN as ::core::ffi::c_int as lxb_status_t
     {
         lxb_html_parser_clean((*doc).parser as *mut lxb_html_parser_t);

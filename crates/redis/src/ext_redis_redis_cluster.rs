@@ -2050,8 +2050,8 @@ unsafe extern "C" fn cluster_caching_enabled() -> zend_bool {
     ) == 1 as zend_long;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_slot(
-    mut c: *const redisCluster,
+extern "C" fn cluster_slot(
+    c: &redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut redisClusterNode {
     return (*c).master[slot as usize];
@@ -2061,7 +2061,7 @@ unsafe extern "C" fn cluster_slot_master_sock(
     mut c: *const redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut RedisSock {
-    return (*cluster_slot(c, slot)).sock;
+    return (*cluster_slot(&*(c), slot)).sock;
 }
 #[inline(always)]
 unsafe extern "C" fn cluster_node_is_master(

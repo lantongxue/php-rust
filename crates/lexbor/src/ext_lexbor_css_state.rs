@@ -1195,13 +1195,10 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_prelude(
 ) -> bool {
     let mut style: *mut lxb_css_rule_style_t = ctx as *mut lxb_css_rule_style_t;
     lxb_css_selectors_clean((*parser).selectors);
-    lxb_css_parser_state_set(
-        parser,
-        Some(
+    lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_complex_list
                ,
-        ),
-    );
+        ));
     (*style).prelude_begin = (*token).offset as size_t;
     return false_0 != 0;
 }

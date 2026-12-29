@@ -367,8 +367,8 @@ fn lxb_css_parser_selectors_set(parser: &mut lxb_css_parser_t, mut selectors: *m
     parser.selectors = selectors;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_is_running(
-    mut parser: *mut lxb_css_parser_t,
+extern "C" fn lxb_css_parser_is_running(
+    parser: &mut lxb_css_parser_t,
 ) -> bool {
     return (*parser).stage as ::core::ffi::c_uint
         == LXB_CSS_PARSER_RUN as ::core::ffi::c_int as ::core::ffi::c_uint;
@@ -951,7 +951,7 @@ pub unsafe extern "C" fn lxb_css_parser_selectors_set_noi(
 pub unsafe extern "C" fn lxb_css_parser_is_running_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
-    return lxb_css_parser_is_running(parser);
+    return lxb_css_parser_is_running(&mut *(parser));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_parser_status_is_unexpected_data_noi(

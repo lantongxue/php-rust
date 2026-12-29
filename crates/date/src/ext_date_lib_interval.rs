@@ -359,12 +359,12 @@ pub unsafe extern "C" fn timelib_sub(
     (*t).have_relative = 0 as ::core::ffi::c_uint;
     return t;
 }
-unsafe extern "C" fn do_range_limit(
+extern "C" fn do_range_limit(
     mut start: timelib_sll,
     mut end: timelib_sll,
     mut adj: timelib_sll,
-    mut a: *mut timelib_sll,
-    mut b: *mut timelib_sll,
+    a: &mut timelib_sll,
+    b: &mut timelib_sll,
 ) {
     if *a < start {
         *b -= (start - *a - 1 as timelib_sll) / adj + 1 as timelib_sll;
@@ -413,13 +413,7 @@ pub unsafe extern "C" fn timelib_add_wall(
             timelib_update_from_sse(t);
         } else {
             let mut temp_interval: *mut timelib_rel_time = timelib_rel_time_clone(interval);
-            do_range_limit(
-                0 as timelib_sll,
-                1000000 as timelib_sll,
-                1000000 as timelib_sll,
-                &raw mut (*temp_interval).us,
-                &raw mut (*temp_interval).s,
-            );
+            do_range_limit(0 as timelib_sll, 1000000 as timelib_sll, 1000000 as timelib_sll, &mut (*temp_interval).us, &mut (*temp_interval).s);
             (*t).sse += bias as timelib_sll
                 * timelib_hms_to_seconds(
                     (*temp_interval).h,
@@ -478,13 +472,7 @@ pub unsafe extern "C" fn timelib_sub_wall(
             timelib_update_from_sse(t);
         } else {
             let mut temp_interval: *mut timelib_rel_time = timelib_rel_time_clone(interval);
-            do_range_limit(
-                0 as timelib_sll,
-                1000000 as timelib_sll,
-                1000000 as timelib_sll,
-                &raw mut (*temp_interval).us,
-                &raw mut (*temp_interval).s,
-            );
+            do_range_limit(0 as timelib_sll, 1000000 as timelib_sll, 1000000 as timelib_sll, &mut (*temp_interval).us, &mut (*temp_interval).s);
             (*t).sse -= bias as timelib_sll
                 * timelib_hms_to_seconds(
                     (*temp_interval).h,

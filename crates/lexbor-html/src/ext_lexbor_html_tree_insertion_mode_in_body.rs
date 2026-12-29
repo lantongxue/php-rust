@@ -709,8 +709,8 @@ fn lxb_html_tokenizer_tmp_tag_id_set(tkz: &mut lxb_html_tokenizer_t, mut tag_id:
 use php_lexbor_helpers::lxb_html_tag_is_void;
 
 #[inline]
-unsafe extern "C" fn lxb_html_tree_node_is(
-    mut node: *const lxb_dom_node_t,
+extern "C" fn lxb_html_tree_node_is(
+    node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
     return (*node).local_name == tag_id
@@ -1262,20 +1262,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_li(
     while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
-        if lxb_html_tree_node_is(
-            node,
-            LXB_TAG_LI as ::core::ffi::c_int as lxb_tag_id_t,
-        ) {
+        if lxb_html_tree_node_is(&*(node), LXB_TAG_LI as ::core::ffi::c_int as lxb_tag_id_t) {
             lxb_html_tree_generate_implied_end_tags(
                 tree,
                 LXB_TAG_LI as ::core::ffi::c_int as lxb_tag_id_t,
                 LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
             );
             node = lxb_html_tree_current_node(tree);
-            if lxb_html_tree_node_is(
-                node,
-                LXB_TAG_LI as ::core::ffi::c_int as lxb_tag_id_t,
-            ) as ::core::ffi::c_int == false_0
+            if lxb_html_tree_node_is(&*(node), LXB_TAG_LI as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
             {
                 lxb_html_tree_parse_error(
                     tree,
@@ -1298,18 +1292,9 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_li(
                     as lxb_html_tag_category_t,
             );
             if is_special as ::core::ffi::c_int != 0
-                && lxb_html_tree_node_is(
-                    node,
-                    LXB_TAG_ADDRESS as ::core::ffi::c_int as lxb_tag_id_t,
-                ) as ::core::ffi::c_int == false_0
-                && lxb_html_tree_node_is(
-                    node,
-                    LXB_TAG_DIV as ::core::ffi::c_int as lxb_tag_id_t,
-                ) as ::core::ffi::c_int == false_0
-                && lxb_html_tree_node_is(
-                    node,
-                    LXB_TAG_P as ::core::ffi::c_int as lxb_tag_id_t,
-                ) as ::core::ffi::c_int == false_0
+                && lxb_html_tree_node_is(&*(node), LXB_TAG_ADDRESS as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
+                && lxb_html_tree_node_is(&*(node), LXB_TAG_DIV as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
+                && lxb_html_tree_node_is(&*(node), LXB_TAG_P as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
             {
                 break;
             }
@@ -1349,20 +1334,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_dd_dt(
     while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         node = *list.offset(idx as isize) as *mut lxb_dom_node_t;
-        if lxb_html_tree_node_is(
-            node,
-            LXB_TAG_DD as ::core::ffi::c_int as lxb_tag_id_t,
-        ) {
+        if lxb_html_tree_node_is(&*(node), LXB_TAG_DD as ::core::ffi::c_int as lxb_tag_id_t) {
             lxb_html_tree_generate_implied_end_tags(
                 tree,
                 LXB_TAG_DD as ::core::ffi::c_int as lxb_tag_id_t,
                 LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
             );
             node = lxb_html_tree_current_node(tree);
-            if lxb_html_tree_node_is(
-                node,
-                LXB_TAG_DD as ::core::ffi::c_int as lxb_tag_id_t,
-            ) as ::core::ffi::c_int == false_0
+            if lxb_html_tree_node_is(&*(node), LXB_TAG_DD as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
             {
                 lxb_html_tree_parse_error(
                     tree,
@@ -1377,20 +1356,14 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_dd_dt(
                 true_0 != 0,
             );
             break;
-        } else if lxb_html_tree_node_is(
-            node,
-            LXB_TAG_DT as ::core::ffi::c_int as lxb_tag_id_t,
-        ) {
+        } else if lxb_html_tree_node_is(&*(node), LXB_TAG_DT as ::core::ffi::c_int as lxb_tag_id_t) {
             lxb_html_tree_generate_implied_end_tags(
                 tree,
                 LXB_TAG_DT as ::core::ffi::c_int as lxb_tag_id_t,
                 LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
             );
             node = lxb_html_tree_current_node(tree);
-            if lxb_html_tree_node_is(
-                node,
-                LXB_TAG_DT as ::core::ffi::c_int as lxb_tag_id_t,
-            ) as ::core::ffi::c_int == false_0
+            if lxb_html_tree_node_is(&*(node), LXB_TAG_DT as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
             {
                 lxb_html_tree_parse_error(
                     tree,
@@ -1413,18 +1386,9 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_dd_dt(
                     as lxb_html_tag_category_t,
             );
             if is_special as ::core::ffi::c_int != 0
-                && lxb_html_tree_node_is(
-                    node,
-                    LXB_TAG_ADDRESS as ::core::ffi::c_int as lxb_tag_id_t,
-                ) as ::core::ffi::c_int == false_0
-                && lxb_html_tree_node_is(
-                    node,
-                    LXB_TAG_DIV as ::core::ffi::c_int as lxb_tag_id_t,
-                ) as ::core::ffi::c_int == false_0
-                && lxb_html_tree_node_is(
-                    node,
-                    LXB_TAG_P as ::core::ffi::c_int as lxb_tag_id_t,
-                ) as ::core::ffi::c_int == false_0
+                && lxb_html_tree_node_is(&*(node), LXB_TAG_ADDRESS as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
+                && lxb_html_tree_node_is(&*(node), LXB_TAG_DIV as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
+                && lxb_html_tree_node_is(&*(node), LXB_TAG_P as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
             {
                 break;
             }
@@ -1546,7 +1510,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_abcdfhlmnopsu_closed(
         LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t,
     );
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, (*token).tag_id) as ::core::ffi::c_int == false_0 {
+    if lxb_html_tree_node_is(&*(node), (*token).tag_id) as ::core::ffi::c_int == false_0 {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);
     }
     lxb_html_tree_open_elements_pop_until_tag_id(
@@ -1614,7 +1578,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_form_closed(
         LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t,
     );
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, LXB_TAG_FORM as ::core::ffi::c_int as lxb_tag_id_t)
+    if lxb_html_tree_node_is(&*(node), LXB_TAG_FORM as ::core::ffi::c_int as lxb_tag_id_t)
         as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);
@@ -1693,7 +1657,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_li_closed(
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
     );
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, LXB_TAG_LI as ::core::ffi::c_int as lxb_tag_id_t)
+    if lxb_html_tree_node_is(&*(node), LXB_TAG_LI as ::core::ffi::c_int as lxb_tag_id_t)
         as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);
@@ -1728,7 +1692,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_dd_dt_closed(
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
     );
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, (*token).tag_id) as ::core::ffi::c_int == false_0 {
+    if lxb_html_tree_node_is(&*(node), (*token).tag_id) as ::core::ffi::c_int == false_0 {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);
     }
     lxb_html_tree_open_elements_pop_until_tag_id(
@@ -1756,7 +1720,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_h123456_closed(
         LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t,
     );
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, (*token).tag_id) as ::core::ffi::c_int == false_0 {
+    if lxb_html_tree_node_is(&*(node), (*token).tag_id) as ::core::ffi::c_int == false_0 {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);
     }
     lxb_html_tree_open_elements_pop_until_h123456(tree);
@@ -1920,7 +1884,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_amo_closed(
         LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t,
     );
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, (*token).tag_id) as ::core::ffi::c_int == false_0 {
+    if lxb_html_tree_node_is(&*(node), (*token).tag_id) as ::core::ffi::c_int == false_0 {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);
     }
     lxb_html_tree_open_elements_pop_until_tag_id(
@@ -2344,10 +2308,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_option(
         }
     } else {
         node = lxb_html_tree_current_node(tree);
-        if lxb_html_tree_node_is(
-            node,
-            LXB_TAG_OPTION as ::core::ffi::c_int as lxb_tag_id_t,
-        ) {
+        if lxb_html_tree_node_is(&*(node), LXB_TAG_OPTION as ::core::ffi::c_int as lxb_tag_id_t) {
             lxb_html_tree_open_elements_pop(tree);
         }
     }
@@ -2390,10 +2351,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_optgroup(
         }
     } else {
         node = lxb_html_tree_current_node(tree);
-        if lxb_html_tree_node_is(
-            node,
-            LXB_TAG_OPTION as ::core::ffi::c_int as lxb_tag_id_t,
-        ) {
+        if lxb_html_tree_node_is(&*(node), LXB_TAG_OPTION as ::core::ffi::c_int as lxb_tag_id_t) {
             lxb_html_tree_open_elements_pop(tree);
         }
     }
@@ -2432,7 +2390,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_rbrtc(
         );
     }
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, LXB_TAG_RUBY as ::core::ffi::c_int as lxb_tag_id_t)
+    if lxb_html_tree_node_is(&*(node), LXB_TAG_RUBY as ::core::ffi::c_int as lxb_tag_id_t)
         as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_MIELINOPELST);
@@ -2468,12 +2426,9 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_rprt(
         );
     }
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, LXB_TAG_RTC as ::core::ffi::c_int as lxb_tag_id_t)
+    if lxb_html_tree_node_is(&*(node), LXB_TAG_RTC as ::core::ffi::c_int as lxb_tag_id_t)
         as ::core::ffi::c_int == false_0
-        || lxb_html_tree_node_is(
-            node,
-            LXB_TAG_RUBY as ::core::ffi::c_int as lxb_tag_id_t,
-        ) as ::core::ffi::c_int == false_0
+        || lxb_html_tree_node_is(&*(node), LXB_TAG_RUBY as ::core::ffi::c_int as lxb_tag_id_t) as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_MIELINOPELST);
     }
@@ -2614,7 +2569,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_body_anything_else_closed(
     let mut len: size_t = (*(*tree).open_elements).length;
     while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
-        if lxb_html_tree_node_is(*list.offset(len as isize), (*token).tag_id) {
+        if lxb_html_tree_node_is(&*(*list.offset(len as isize)), (*token).tag_id) {
             lxb_html_tree_generate_implied_end_tags(
                 tree,
                 (*token).tag_id,

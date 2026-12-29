@@ -792,8 +792,8 @@ unsafe extern "C" fn lxb_html_tree_create_node(
         as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_node_is(
-    mut node: *const lxb_dom_node_t,
+extern "C" fn lxb_html_tree_node_is(
+    node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
     return (*node).local_name == tag_id
@@ -848,8 +848,8 @@ unsafe extern "C" fn lxb_html_tree_insert_node(
     lxb_dom_node_insert_child_wo_events(to, node);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_mathml_text_integration_point(
-    mut node: *mut lxb_dom_node_t,
+extern "C" fn lxb_html_tree_mathml_text_integration_point(
+    node: &mut lxb_dom_node_t,
 ) -> bool {
     if (*node).ns == LXB_NS_MATH as ::core::ffi::c_int as uintptr_t {
         match (*node).local_name {
@@ -1508,7 +1508,7 @@ pub unsafe extern "C" fn lxb_html_tree_construction_dispatcher(
     {
         return (*tree).mode.expect("non-null function pointer")(tree, token);
     }
-    if lxb_html_tree_mathml_text_integration_point(adjusted) {
+    if lxb_html_tree_mathml_text_integration_point(&mut *(adjusted)) {
         if php_zend_type_core::flags_are_clear((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             && (*token).tag_id != LXB_TAG_MGLYPH as ::core::ffi::c_int as lxb_tag_id_t
             && (*token).tag_id
@@ -1618,10 +1618,7 @@ pub unsafe extern "C" fn lxb_html_tree_appropriate_place_inserting_node(
     if php_zend_type_core::ptr_is_absent(adjusted_location.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_node_t>();
     }
-    if lxb_html_tree_node_is(
-        adjusted_location,
-        LXB_TAG_TEMPLATE as ::core::ffi::c_int as lxb_tag_id_t,
-    ) {
+    if lxb_html_tree_node_is(&*(adjusted_location), LXB_TAG_TEMPLATE as ::core::ffi::c_int as lxb_tag_id_t) {
         let mut df: *mut lxb_dom_document_fragment_t = ::core::ptr::null_mut::<
             lxb_dom_document_fragment_t,
         >();
@@ -2001,10 +1998,7 @@ pub unsafe extern "C" fn lxb_html_tree_insert_character_for_data(
     if php_zend_type_core::ptr_is_absent(pos.is_null()) {
         return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
-    if !lxb_html_tree_node_is(
-        pos,
-        LXB_TAG__DOCUMENT as ::core::ffi::c_int as lxb_tag_id_t,
-    ) {
+    if !lxb_html_tree_node_is(&*(pos), LXB_TAG__DOCUMENT as ::core::ffi::c_int as lxb_tag_id_t) {
         if ipos as ::core::ffi::c_uint
             == LXB_HTML_TREE_INSERTION_POSITION_BEFORE as ::core::ffi::c_int
                 as ::core::ffi::c_uint
@@ -2556,7 +2550,7 @@ pub unsafe extern "C" fn lxb_html_tree_close_p_element(
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
     );
     let mut node: *mut lxb_dom_node_t = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, LXB_TAG_P as ::core::ffi::c_int as lxb_tag_id_t)
+    if lxb_html_tree_node_is(&*(node), LXB_TAG_P as ::core::ffi::c_int as lxb_tag_id_t)
         as ::core::ffi::c_int == false_0
     {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);
@@ -2593,7 +2587,7 @@ pub unsafe extern "C" fn lxb_html_tree_adoption_agency_algorithm(
     marker = lxb_html_tree_active_formatting_marker() as *mut lxb_dom_node_t;
     *status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     node = lxb_html_tree_current_node(tree);
-    if lxb_html_tree_node_is(node, subject) {
+    if lxb_html_tree_node_is(&*(node), subject) {
         is = lxb_html_tree_active_formatting_find_by_node_reverse(
             tree,
             node,
