@@ -2084,7 +2084,6 @@ unsafe fn zend_is_intersection_subtype_of_type(
         INHERITANCE_ERROR as ::core::ffi::c_int
     }) as inheritance_status;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_perform_covariant_type_check(
     mut fe_scope: *mut zend_class_entry,
     fe_type: zend_type,

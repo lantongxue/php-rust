@@ -4147,7 +4147,6 @@ pub unsafe extern "C" fn zend_eval_string(
 ) -> zend_result {
     return zend_eval_stringl(str, strlen(str), retval_ptr, string_name);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_eval_stringl_ex(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,

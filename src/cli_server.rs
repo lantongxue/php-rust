@@ -1426,7 +1426,6 @@ fn log_line(msg: &str) {
 /// calls it when error_log is unset, so -S log lines (startup
 /// warnings with display_startup_errors=0, request-time warnings
 /// with log_errors=1) carry the [date] prefix like the oracle's.
-#[no_mangle]
 pub unsafe extern "C" fn sapi_cli_server_log_message(
     message: *const ::core::ffi::c_char,
     _syslog_type: ::core::ffi::c_int,
@@ -3727,7 +3726,6 @@ pub fn server_ub_write(bytes: &[u8]) -> bool {
 /// (C's NULL server_context), no_headers, already-written, or
 /// the decline-to-static discard swap (harness
 /// SERVER_DISCARD_HEADERS) all report success without writing.
-#[no_mangle]
 pub unsafe extern "C" fn sapi_cli_server_send_headers(
     _sapi_headers: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
 ) -> ::core::ffi::c_int {

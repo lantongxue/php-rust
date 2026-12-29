@@ -3870,7 +3870,6 @@ pub unsafe extern "C" fn zend_new_pair(
     (*_z1_0).u1.type_info = _t_0;
     return ht;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_packed_fgrow(
     mut ht: *mut HashTable,
     mut fallible: bool,
@@ -3998,14 +3997,12 @@ pub unsafe extern "C" fn zend_hash_real_finit_packed(
 pub unsafe extern "C" fn zend_hash_real_init_mixed(mut ht: *mut HashTable) {
     zend_hash_real_init_mixed_ex(ht);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_real_finit_mixed(
     mut ht: *mut HashTable,
     mut fallible: bool,
 ) -> zend_result {
     return zend_hash_real_finit_mixed_ex(ht, fallible);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_fconvert_packed_to_hash(
     mut ht: *mut HashTable,
     mut fallible: bool,
@@ -4392,7 +4389,6 @@ pub unsafe extern "C" fn zend_hash_fconvert_packed_to_hash(
     zend_hash_rehash(ht);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_packed_to_hash(mut ht: *mut HashTable) {
     zend_hash_fconvert_packed_to_hash(ht, false_0 != 0);
 }
@@ -12451,7 +12447,6 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // executor; returning the address of a stack slot is a faithful stand-in.
 // ---------------------------------------------------------------------------
 
-#[no_mangle]
 pub extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
     let slot: u8 = 0;
     &slot as *const u8 as *mut ::core::ffi::c_void

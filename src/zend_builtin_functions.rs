@@ -1160,7 +1160,6 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_class_attribute;
 
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_core(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1358,7 +1357,6 @@ pub unsafe extern "C" fn zif_clone(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_exit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2563,7 +2561,6 @@ pub unsafe extern "C" fn zif_strncasecmp(
     ) as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_error_reporting(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5001,7 +4998,6 @@ pub unsafe extern "C" fn zif_class_alias(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_get_included_files(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5053,7 +5049,6 @@ pub unsafe extern "C" fn zif_get_included_files(
         _p = _p.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_trigger_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13786,7 +13781,6 @@ extern "C" {
     static mut zend_ce_closure: *mut zend_class_entry;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_method_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

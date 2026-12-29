@@ -1070,7 +1070,6 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-#[no_mangle]
 pub static mut xsl_xsltprocessor_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1505,7 +1504,6 @@ unsafe extern "C" fn xsl_libxslt_error_handler(
         php_libxml_error_handler_va(PHP_LIBXML_ERROR, ctx, msg, args.clone());
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_xsl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

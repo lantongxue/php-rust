@@ -853,7 +853,6 @@ pub unsafe extern "C" fn zend_fiber_switch_block() {
 pub unsafe extern "C" fn zend_fiber_switch_unblock() {
     zend_fiber_switch_blocking = zend_fiber_switch_blocking.wrapping_sub(1);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_fiber_switch_blocked() -> bool {
     return crate::zend_type_core::value_is_nonzero(zend_fiber_switch_blocking);
 }
@@ -887,7 +886,6 @@ pub unsafe extern "C" fn zend_fiber_init_context(
     zend_observer_fiber_init_notify(context);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_fiber_destroy_context(mut context: *mut zend_fiber_context) {
     zend_observer_fiber_destroy_notify(context);
     if (*context).cleanup.is_some() {

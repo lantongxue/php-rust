@@ -650,7 +650,6 @@ unsafe extern "C" fn php_zip_ops_stat(
     );
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub static mut php_stream_zipio_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(

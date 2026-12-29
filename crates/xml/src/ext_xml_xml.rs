@@ -1147,7 +1147,6 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_function_attribute;
 
-#[no_mangle]
 pub static mut xml_globals: zend_xml_globals = _zend_xml_globals {
     default_encoding: ::core::ptr::null::<XML_Char>() as *mut XML_Char,
 };
@@ -1367,7 +1366,6 @@ unsafe extern "C" fn php_xml_free_wrapper(mut ptr: *mut ::core::ffi::c_void) {
         _efree(ptr);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_xml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1904,7 +1902,6 @@ unsafe fn xml_handler_aborted() -> bool {
         || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xml_startElementHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut name: *const XML_Char,
@@ -2186,7 +2183,6 @@ pub unsafe extern "C" fn xml_startElementHandler(
     }
     zend_string_release_ex(tag_name as *mut zend_string, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xml_endElementHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut name: *const XML_Char,
@@ -2320,7 +2316,6 @@ pub unsafe extern "C" fn xml_endElementHandler(
     }
     (*parser).level -= 1;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xml_characterDataHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut s: *const XML_Char,

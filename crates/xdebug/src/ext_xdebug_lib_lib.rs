@@ -1012,7 +1012,6 @@ pub unsafe extern "C" fn xdebug_lib_start_upon_error() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub extern "C" fn xdebug_lib_mode_from_value(
     mut mode: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
@@ -1602,7 +1601,6 @@ unsafe extern "C" fn xdebug_opcode_multi_handler(
         execute_data,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_set_opcode_multi_handler(
     mut opcode: ::core::ffi::c_int,
 ) {

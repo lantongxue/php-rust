@@ -404,7 +404,6 @@ use php_zend_helpers::zval_delref_p;
 
 use php_zend_helpers::zval_ptr_dtor_str;
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_html_putc(mut c: ::core::ffi::c_char) {
     match crate::zend_highlight_core::html_escape(c as u8) {
         Some(rep) => {

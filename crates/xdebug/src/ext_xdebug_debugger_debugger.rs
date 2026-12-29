@@ -1079,7 +1079,6 @@ pub unsafe extern "C" fn next_condition_met(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn finish_condition_met(
     mut fse: *mut function_stack_entry,
     mut break_at_return_scope: ::core::ffi::c_int,

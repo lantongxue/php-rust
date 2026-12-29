@@ -5957,7 +5957,6 @@ pub unsafe extern "C" fn __zend_realloc(
     }
     zend_out_of_memory();
 }
-#[no_mangle]
 pub unsafe extern "C" fn __zend_free(mut p: *mut ::core::ffi::c_void) {
     free(p);
 }

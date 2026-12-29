@@ -1803,7 +1803,6 @@ unsafe fn zend_get_guard_value(mut zobj: *mut zend_object) -> *mut zval {
     return (&raw mut (*zobj).properties_table as *mut zval)
         .wrapping_offset((*(*zobj).ce).default_properties_count as isize);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_property_guard(
     mut zobj: *mut zend_object,
     mut member: *mut zend_string,

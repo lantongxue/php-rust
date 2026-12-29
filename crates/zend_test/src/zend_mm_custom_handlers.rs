@@ -334,7 +334,6 @@ pub unsafe extern "C" fn observe_shutdown(mut full: bool, mut silent: bool) {
         silent as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_mm_custom_handlers_init() {
     if php_zend_type_core::ptr_is_present(zend_test_globals.observed_heap.is_null()) {
         return;
@@ -379,7 +378,6 @@ pub unsafe extern "C" fn zend_test_mm_custom_handlers_init() {
         zend_test_globals.original_heap,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_mm_custom_handlers_shutdown() {
     if php_zend_type_core::ptr_is_absent(zend_test_globals.observed_heap.is_null()) {
         return;

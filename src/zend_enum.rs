@@ -1377,10 +1377,8 @@ unsafe fn register_class_BackedEnum(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_UnitEnum);
     return class_entry;
 }
-#[no_mangle]
 pub static mut zend_ce_unit_enum: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_backed_enum: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]

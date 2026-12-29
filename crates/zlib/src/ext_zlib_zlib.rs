@@ -4157,7 +4157,6 @@ unsafe fn register_class_DeflateContext() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-#[no_mangle]
 pub static mut zlib_globals: zend_zlib_globals = _zend_zlib_globals {
     output_compression: 0,
     output_compression_level: 0,
@@ -4168,7 +4167,6 @@ pub static mut zlib_globals: zend_zlib_globals = _zend_zlib_globals {
     handler_registered: false,
     compression_coding: 0,
 };
-#[no_mangle]
 pub static mut inflate_context_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -4241,7 +4239,6 @@ unsafe extern "C" fn inflate_context_free_obj(mut object: *mut zend_object) {
     zlib_rs::inflate::end(&mut (*intern).stream);
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-#[no_mangle]
 pub static mut deflate_context_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;

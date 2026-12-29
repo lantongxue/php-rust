@@ -5160,7 +5160,6 @@ unsafe extern "C" fn zif_zend_test_zend_call_stack_get(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-#[no_mangle]
 pub static mut zend_call_stack_use_all_fun: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, zend_long> = None;
 unsafe extern "C" fn zend_call_stack_use_all(
     mut limit: *mut ::core::ffi::c_void,
@@ -8098,7 +8097,6 @@ static mut ini_entries: [zend_ini_entry_def; 12] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 12];
-#[no_mangle]
 pub static mut old_zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()> = None;
 unsafe extern "C" fn custom_zend_execute_ex(mut execute_data: *mut zend_execute_data) {
     old_zend_execute_ex.expect("non-null function pointer")(execute_data);
@@ -8919,7 +8917,6 @@ pub static mut zend_test_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut zend_test_module_entry;
 }
@@ -8932,7 +8929,6 @@ pub unsafe extern "C" fn bug78270(
     free(copy as *mut ::core::ffi::c_void);
     return r;
 }
-#[no_mangle]
 pub extern "C" fn bug79096() -> bug79096 {
     let mut b: bug79096 = bug79096 { a: 0, b: 0 };
     b.a = 1 as uint64_t;

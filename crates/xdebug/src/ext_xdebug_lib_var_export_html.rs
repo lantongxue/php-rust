@@ -641,7 +641,6 @@ unsafe fn handle_closure(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_var_export_html(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,

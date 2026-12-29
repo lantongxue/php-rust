@@ -919,7 +919,6 @@ pub unsafe extern "C" fn gc_protect(mut protect: bool) -> bool {
     gc_globals.gc_protected = protect;
     return old_protected;
 }
-#[no_mangle]
 pub unsafe extern "C" fn gc_protected() -> bool {
     return gc_globals.gc_protected;
 }

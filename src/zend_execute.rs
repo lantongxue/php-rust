@@ -3228,7 +3228,6 @@ unsafe fn zend_verify_weak_scalar_type_hint(
     }
     return crate::zend_type_core::c_bool_is_true(0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_verify_scalar_type_hint(
     mut type_mask: uint32_t,
     mut arg: *mut zval,
@@ -3315,7 +3314,6 @@ pub unsafe extern "C" fn zend_magic_get_property_type_inconsistency_error(
     );
     zend_string_release(type_str as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_match_unhandled_error(mut value: *const zval) {
     let mut max_len: zend_long = executor_globals.exception_string_param_max_len;
     let mut msg: smart_str = smart_str {

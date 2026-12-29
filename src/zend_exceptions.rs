@@ -679,7 +679,6 @@ pub static mut zend_ce_throwable: *mut zend_class_entry =
 #[no_mangle]
 pub static mut zend_ce_exception: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_error_exception: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
@@ -1449,7 +1448,6 @@ unsafe extern "C" fn zend_default_exception_new(
     }
     return object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception___clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1528,7 +1526,6 @@ pub unsafe extern "C" fn zend_update_exception_properties(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1553,7 +1550,6 @@ pub unsafe extern "C" fn zim_Exception___construct(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1721,7 +1717,6 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception_getFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1754,7 +1749,6 @@ pub unsafe extern "C" fn zim_Exception_getFile(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception_getLine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1781,7 +1775,6 @@ pub unsafe extern "C" fn zim_Exception_getLine(
     (*__z).value.lval = zval_get_long(prop);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception_getMessage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1814,7 +1807,6 @@ pub unsafe extern "C" fn zim_Exception_getMessage(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception_getCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1853,7 +1845,6 @@ pub unsafe extern "C" fn zim_Exception_getCode(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception_getTrace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2254,7 +2245,6 @@ pub unsafe extern "C" fn zend_trace_to_string(
         zend_empty_string as *mut zend_string
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception_getTraceAsString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2293,7 +2283,6 @@ pub unsafe extern "C" fn zim_Exception_getTraceAsString(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception_getPrevious(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2343,7 +2332,6 @@ pub unsafe extern "C" fn zim_Exception_getPrevious(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Exception___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

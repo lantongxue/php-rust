@@ -1472,7 +1472,6 @@ pub unsafe extern "C" fn zend_ast_create_5(
     (*ast).lineno = lineno;
     return ast;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ast_create_va(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,

@@ -634,7 +634,6 @@ pub static mut zend_ce_countable: *mut zend_class_entry =
 #[no_mangle]
 pub static mut zend_ce_stringable: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_internal_iterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut zend_internal_iterator_handlers: zend_object_handlers = _zend_object_handlers {
@@ -998,7 +997,6 @@ unsafe extern "C" fn zend_user_it_get_iterator(
     (*iterator).value.u1.type_info = IS_UNDEF as uint32_t;
     return iterator as *mut zend_object_iterator;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_it_get_new_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,

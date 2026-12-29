@@ -408,7 +408,6 @@ pub static mut zend_extensions: zend_llist = _zend_llist {
 pub static mut zend_extension_flags: uint32_t = 0 as uint32_t;
 #[no_mangle]
 pub static mut zend_op_array_extension_handles: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut zend_internal_function_extension_handles: ::core::ffi::c_int =
     0 as ::core::ffi::c_int;
 static mut last_resource_number: ::core::ffi::c_int = 0;
@@ -748,7 +747,6 @@ pub unsafe extern "C" fn zend_get_op_array_extension_handles(
     );
     return handle;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_internal_function_extension_handle(
     mut module_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {

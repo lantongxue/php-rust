@@ -447,7 +447,6 @@ unsafe fn compute_inclusive_value(
     }
     return value;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_flamegraph_init(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
@@ -503,7 +502,6 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_init_mem(
         options,
     ) as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_flamegraph_deinit(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
@@ -518,7 +516,6 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_deinit(
     }
     free(context as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_flamegraph_get_filename(
     mut ctxt: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_char {
@@ -526,7 +523,6 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_get_filename(
         as *mut xdebug_trace_flamegraph_context;
     return (*(*context).trace_file).name;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_flamegraph_function_entry(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
@@ -571,7 +567,6 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_function_entry(
     fg_function_add(context, (*fse).function_nr as ::core::ffi::c_int, function);
     free(tmp_name as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_trace_flamegraph_function_exit(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,

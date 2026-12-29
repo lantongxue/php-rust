@@ -951,7 +951,6 @@ pub unsafe extern "C" fn zend_type_release(mut type_0: zend_type, mut persistent
         zend_string_release(type_0.ptr as *mut zend_string);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_free_internal_arg_info(mut function: *mut zend_internal_function) {
     if (*function).fn_flags & (ZEND_ACC_HAS_RETURN_TYPE | ZEND_ACC_HAS_TYPE_HINTS) as uint32_t != 0
         && crate::zend_type_core::ptr_is_present((*function).arg_info.is_null())

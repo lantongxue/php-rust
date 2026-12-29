@@ -632,7 +632,6 @@ pub unsafe extern "C" fn zend_multibyte_get_internal_encoding() -> *const zend_e
 pub unsafe extern "C" fn zend_multibyte_get_script_encoding() -> *const zend_encoding {
     return language_scanner_globals.script_encoding;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_multibyte_set_script_encoding(
     mut encoding_list: *mut *const zend_encoding,
     mut encoding_list_size: size_t,

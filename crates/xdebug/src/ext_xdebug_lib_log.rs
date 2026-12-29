@@ -636,7 +636,6 @@ pub unsafe extern "C" fn xdebug_lib_docs_base() -> *mut ::core::ffi::c_char {
     return b"https://xdebug.org/docs/\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char;
 }
-#[no_mangle]
 pub static mut xdebug_level_msg_prefix: [*const ::core::ffi::c_char; 11] = [
     b"C\0" as *const u8 as *const ::core::ffi::c_char,
     b"E\0" as *const u8 as *const ::core::ffi::c_char,
@@ -650,7 +649,6 @@ pub static mut xdebug_level_msg_prefix: [*const ::core::ffi::c_char; 11] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"D\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut xdebug_log_prefix: [*const ::core::ffi::c_char; 11] = [
     b"CRIT:\0" as *const u8 as *const ::core::ffi::c_char,
     b"ERR: \0" as *const u8 as *const ::core::ffi::c_char,
@@ -677,7 +675,6 @@ pub static mut xdebug_log_prefix_emoji: [*const ::core::ffi::c_char; 11] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE2\x80\xA2 \0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut xdebug_channel_msg_prefix: [*const ::core::ffi::c_char; 9] = [
     b"CFG-\0" as *const u8 as *const ::core::ffi::c_char,
     b"LOG-\0" as *const u8 as *const ::core::ffi::c_char,
@@ -689,7 +686,6 @@ pub static mut xdebug_channel_msg_prefix: [*const ::core::ffi::c_char; 9] = [
     b"BASE-\0" as *const u8 as *const ::core::ffi::c_char,
     b"PATHMAP-\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut xdebug_channel_name: [*const ::core::ffi::c_char; 9] = [
     b"[Config] \0" as *const u8 as *const ::core::ffi::c_char,
     b"[Log Files] \0" as *const u8 as *const ::core::ffi::c_char,

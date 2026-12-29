@@ -1723,7 +1723,6 @@ pub unsafe extern "C" fn zend_wrong_callback_or_null_error(
     }
     _efree(error as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_unexpected_extra_named_error() {
     let mut space: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut class_name: *const ::core::ffi::c_char = get_active_class_name(&raw mut space);
@@ -6780,7 +6779,6 @@ pub unsafe extern "C" fn zend_register_functions(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_unregister_functions(
     mut functions: *const zend_function_entry,
     mut count: ::core::ffi::c_int,
@@ -6924,7 +6922,6 @@ pub unsafe extern "C" fn module_destructor(mut module: *mut zend_module_entry) {
         clean_module_functions(module);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn module_registry_unload(mut module: *const zend_module_entry) {
     if getenv(b"ZEND_DONT_UNLOAD_MODULES\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
         dlclose((*module).handle);
@@ -7220,7 +7217,6 @@ pub unsafe extern "C" fn zend_post_deactivate_modules() {
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_next_free_module() -> ::core::ffi::c_int {
     return zend_hash_num_elements(&module_registry) as ::core::ffi::c_int;
 }
@@ -9283,7 +9279,6 @@ unsafe fn zend_is_callable_check_func(
 pub unsafe extern "C" fn zend_get_callable_name(mut callable: *mut zval) -> *mut zend_string {
     return zend_get_callable_name_ex(callable, ::core::ptr::null_mut::<zend_object>());
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_is_callable_at_frame(
     mut callable: *mut zval,
     mut object: *mut zend_object,
@@ -9576,7 +9571,6 @@ pub unsafe extern "C" fn zend_fcall_info_init(
     (*fci).named_params = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_fcall_info_args_clear(
     mut fci: *mut zend_fcall_info,
     mut free_mem: bool,
@@ -10338,7 +10332,6 @@ pub unsafe extern "C" fn zend_declare_typed_property(
     );
     return property_info;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_try_assign_typed_ref_ex(
     mut ref_0: *mut zend_reference,
     mut val: *mut zval,
@@ -10591,7 +10584,6 @@ pub unsafe extern "C" fn zend_declare_property_ex(
         },
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_declare_property(
     mut ce: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,
@@ -10940,7 +10932,6 @@ pub unsafe extern "C" fn zend_declare_class_constant_ex(
         },
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_declare_class_constant(
     mut ce: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,
@@ -11342,7 +11333,6 @@ pub unsafe extern "C" fn zend_update_static_property_ex(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_update_static_property(
     mut scope: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,

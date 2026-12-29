@@ -718,22 +718,17 @@ use php_zend_helpers::zend_vm_stack_free_call_frame_ex;
 
 use php_zend_helpers::zend_vm_stack_free_call_frame;
 
-#[no_mangle]
 pub static mut zend_ce_attribute: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_return_type_will_change_attribute: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_allow_dynamic_properties: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_sensitive_parameter: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
 pub static mut zend_ce_sensitive_parameter_value: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_override: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
@@ -742,7 +737,6 @@ pub static mut zend_ce_deprecated: *mut zend_class_entry =
 #[no_mangle]
 pub static mut zend_ce_nodiscard: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_delayed_target_validation: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut attributes_object_handlers_sensitive_parameter_value: zend_object_handlers =

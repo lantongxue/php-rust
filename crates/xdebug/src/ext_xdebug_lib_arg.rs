@@ -168,7 +168,6 @@ pub unsafe extern "C" fn xdebug_explode(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_memnstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,

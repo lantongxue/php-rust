@@ -1826,7 +1826,6 @@ pub unsafe extern "C" fn zend_print_zval(
     zend_tmp_string_release(tmp_str);
     return len;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
     mut buf: *mut smart_str,
     mut expr: *mut zval,
@@ -2092,7 +2091,6 @@ unsafe fn zend_set_default_compile_time_values() {
     compiler_globals.compiler_options = compiler_options_default as uint32_t;
     compiler_globals.rtd_key_counter = 0 as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_init_exception_op() {
     memset(
         &raw mut executor_globals.exception_op as *mut zend_op as *mut ::core::ffi::c_void,

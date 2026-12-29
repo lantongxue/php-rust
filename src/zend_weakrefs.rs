@@ -680,7 +680,6 @@ pub const ZEND_WEAKREF_TAG_REF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_WEAKREF_TAG_MAP: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_WEAKREF_TAG_HT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_WEAKREF_TAG_BARE_HT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut zend_ce_weakref: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut zend_ce_weakmap: *mut zend_class_entry =

@@ -981,7 +981,6 @@ pub const DBGP_STATUS_STOPPED: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const DBGP_STATUS_RUNNING: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const DBGP_STATUS_BREAK: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const DBGP_STATUS_DETACHED: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut xdebug_dbgp_status_strings: [*const ::core::ffi::c_char; 7] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"starting\0" as *const u8 as *const ::core::ffi::c_char,
@@ -995,7 +994,6 @@ pub const DBGP_REASON_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const DBGP_REASON_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const DBGP_REASON_ABORTED: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const DBGP_REASON_EXCEPTION: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut xdebug_dbgp_reason_strings: [*const ::core::ffi::c_char; 4] = [
     b"ok\0" as *const u8 as *const ::core::ffi::c_char,
     b"error\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1123,7 +1121,6 @@ unsafe extern "C" fn error_message_from_code(
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
 pub const XDEBUG_TYPES_COUNT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut xdebug_dbgp_typemap: [[*const ::core::ffi::c_char; 3]; 8] = [
     [
         b"bool\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1167,7 +1164,6 @@ pub static mut xdebug_dbgp_typemap: [[*const ::core::ffi::c_char; 3]; 8] = [
     ],
 ];
 pub const XDEBUG_BREAKPOINT_TYPES_COUNT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut xdebug_breakpoint_types: [xdebug_breakpoint_entry; 6] = [
     xdebug_breakpoint_entry {
         value: XDEBUG_BREAKPOINT_TYPE_LINE,

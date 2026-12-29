@@ -850,10 +850,8 @@ pub const XFUNC_MAIN: ::core::ffi::c_int = 0x15 as ::core::ffi::c_int;
 pub const XDEBUG_CC_OPTION_UNUSED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const XDEBUG_CC_OPTION_DEAD_CODE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const XDEBUG_CC_OPTION_BRANCH_CHECK: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut zend_xdebug_filter_offset: ::core::ffi::c_int = -(1
     as ::core::ffi::c_int);
-#[no_mangle]
 pub static mut zend_xdebug_cc_run_offset: ::core::ffi::c_int = -(1
     as ::core::ffi::c_int);
 unsafe extern "C" fn xdebug_coverage_line_dtor(mut data: *mut ::core::ffi::c_void) {

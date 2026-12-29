@@ -791,7 +791,6 @@ pub const ZEND_DUMP_BEFORE_OPTIMIZER: ::core::ffi::c_int =
 pub const ZEND_DUMP_AFTER_OPTIMIZER: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int;
 pub const ZEND_OPTIMIZER_MAX_REGISTERED_PASSES: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut zend_optimizer_registered_passes: C2RustUnnamed_15 = C2RustUnnamed_15 {
     pass: [
         None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,

@@ -719,7 +719,6 @@ use php_zend_helpers::zend_rethrow_exception;
 #[no_mangle]
 pub static mut zend_ce_generator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_ce_ClosedGeneratorException: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut zend_generator_handlers: zend_object_handlers = _zend_object_handlers {
@@ -1869,7 +1868,6 @@ unsafe fn zend_generator_get_next_delegated_value(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
     let mut original_execute_data: *mut zend_execute_data =
         ::core::ptr::null_mut::<zend_execute_data>();

@@ -1129,7 +1129,6 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-#[no_mangle]
 pub static mut xmlreader_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1534,7 +1533,6 @@ unsafe extern "C" fn xmlreader_get_debug_info(
     }
     return debug_info;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _xmlreader_get_valid_file_path(
     mut source: *mut ::core::ffi::c_char,
     mut resolved_path: *mut ::core::ffi::c_char,
@@ -3265,7 +3263,6 @@ pub unsafe extern "C" fn xmlreader_fixup_temporaries() -> zend_result {
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_xmlreader(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3586,7 +3583,6 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_xmlreader(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

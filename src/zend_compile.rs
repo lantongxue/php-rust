@@ -16388,7 +16388,6 @@ unsafe fn zend_compile_func_decl(
         4294967295 as zend_property_hook_kind,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_property_hook_kind_from_name(
     mut name: *mut zend_string,
 ) -> zend_property_hook_kind {
@@ -19108,7 +19107,6 @@ unsafe fn zend_try_ct_eval_magic_const(
     }
     return crate::zend_type_core::c_bool_is_true(1);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_is_op_long_compatible(mut op: *const zval) -> bool {
     if zval_get_type(op) as ::core::ffi::c_int == IS_ARRAY {
         return false_0 != 0;

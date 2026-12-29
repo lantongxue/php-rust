@@ -681,7 +681,6 @@ pub unsafe extern "C" fn clean_module_constants(mut module_number: ::core::ffi::
         &raw mut module_number as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_startup_constants() {
     executor_globals.zend_constants =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
@@ -986,7 +985,6 @@ pub unsafe extern "C" fn zend_verify_const_access(
         crate::zend_type_core::ConstAccess::Protected => zend_check_protected((*c).ce, scope),
     }
 }
-#[no_mangle]
 unsafe extern "C" fn zend_get_constant_str_impl(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,

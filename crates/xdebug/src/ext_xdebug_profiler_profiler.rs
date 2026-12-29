@@ -691,7 +691,6 @@ pub unsafe extern "C" fn xdebug_profiler_execute_internal_end(
     xdebug_profiler_function_end(fse);
     xdebug_profiler_free_function_details(fse);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profile_call_entry_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
@@ -1049,7 +1048,6 @@ pub unsafe extern "C" fn xdebug_profiler_add_function_details_internal(
     ) as *mut zend_string;
     free(tmp_name as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_function_begin(
     mut fse: *mut function_stack_entry,
 ) {
@@ -1067,7 +1065,6 @@ pub const TMP_KEY_PREFIX_LEN: usize = (::core::mem::size_of::<[::core::ffi::c_ch
 pub const TMP_KEY_MAX_LEN: usize = (TMP_KEY_BUFFER_LEN as usize)
     .wrapping_sub(TMP_KEY_PREFIX_LEN)
     .wrapping_sub(1 as usize);
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_function_end(
     mut fse: *mut function_stack_entry,
 ) {
@@ -1347,7 +1344,6 @@ pub unsafe extern "C" fn xdebug_profiler_function_end(
     );
     xdebug_str_destroy(&raw mut file_buffer);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_free_function_details(
     mut fse: *mut function_stack_entry,
 ) {

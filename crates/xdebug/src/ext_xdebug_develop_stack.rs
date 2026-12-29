@@ -934,7 +934,6 @@ unsafe fn select_formats(
         return &raw mut text_formats as *mut *const ::core::ffi::c_char
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_log_stack(
     mut error_type_str: *const ::core::ffi::c_char,
     mut buffer: *mut ::core::ffi::c_char,
@@ -1086,7 +1085,6 @@ pub unsafe extern "C" fn xdebug_log_stack(
         fse = fse.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_append_error_head(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
@@ -1132,7 +1130,6 @@ pub unsafe extern "C" fn xdebug_append_error_head(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_append_error_description(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
@@ -1924,7 +1921,6 @@ unsafe extern "C" fn xdebug_dump_used_var_with_contents(
     }
     zval_ptr_dtor_nogc(&raw mut zvar);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_append_printable_stack_from_zval(
     mut str: *mut xdebug_str,
     mut indent: bool,
@@ -2280,7 +2276,6 @@ unsafe fn xdebug_append_nested_section_footer(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_append_printable_stack(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
@@ -2654,7 +2649,6 @@ pub unsafe extern "C" fn xdebug_append_printable_stack(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_append_error_footer(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,

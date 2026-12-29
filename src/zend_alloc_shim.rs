@@ -1002,7 +1002,6 @@ pub unsafe extern "C" fn sapi_activate() {
 /// header — returns 0, so sapi_header_add_op frees it instead of
 /// storing it. This is why the oracle CLI's headers_list() is always
 /// empty.
-#[no_mangle]
 pub extern "C" fn sapi_cli_header_handler(
     _h: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
     _op: crate::ext_standard_head::sapi_header_op_enum,
@@ -1014,7 +1013,6 @@ pub extern "C" fn sapi_cli_header_handler(
 /// `sapi_cli_send_headers` (php_cli.c:391): a no-op returning
 /// SAPI_HEADER_SENT_SUCCESSFULLY (1), preventing the fallback header
 /// handling from running.
-#[no_mangle]
 pub extern "C" fn sapi_cli_send_headers(
     _sapi_headers: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
 ) -> ::core::ffi::c_int {
@@ -1035,7 +1033,6 @@ pub extern "C" fn sapi_cli_send_headers(
 /// the static dispatch when it declines to a static file
 /// (probed on the oracle; the harness previously left flush()
 /// a no-op, so the block was missing).
-#[no_mangle]
 pub unsafe extern "C" fn sapi_server_flush(
     _server_context: *mut ::core::ffi::c_void,
 ) {
@@ -1049,7 +1046,6 @@ pub unsafe extern "C" fn sapi_server_flush(
 /// `sapi_cli_log_message` (sapi/cli/php_cli.c): fprintf(stderr,
 /// "%s\n", message). Set as sapi_module.log_message so the log_errors
 /// path (php_log_err_with_severity) has somewhere to go.
-#[no_mangle]
 pub unsafe extern "C" fn sapi_cli_log_message(
     message: *const ::core::ffi::c_char,
     _syslog_type: ::core::ffi::c_int,
@@ -1118,7 +1114,6 @@ unsafe fn register_one(
 /// before run_script_named. The CStrings are per-pair temporaries:
 /// php_register_variable copies the value, so they only need to
 /// live for the call.
-#[no_mangle]
 pub unsafe extern "C" fn sapi_cli_server_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
@@ -1187,7 +1182,6 @@ pub unsafe extern "C" fn sapi_cli_server_register_variables(
 /// (= the script path) and DOCUMENT_ROOT (""). PARSE_SERVER is 5
 /// (main/php_variables.h:29); the translated module only defines the
 /// POST/GET/COOKIE/STRING consts, so it is spelled out here.
-#[no_mangle]
 pub unsafe extern "C" fn sapi_cli_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
@@ -1371,7 +1365,6 @@ pub unsafe extern "C" fn sapi_read_post_block(
 
 /// `sapi_register_post_entry` (main/SAPI.c:970): add one entry to
 /// SG(known_post_content_types), keyed by its content type.
-#[no_mangle]
 pub unsafe extern "C" fn sapi_register_post_entry(
     post_entry: *const crate::main_content_types::sapi_post_entry,
 ) -> ::core::ffi::c_int {
@@ -1670,7 +1663,6 @@ pub unsafe extern "C" fn zif_header_register_callback(
 
 // `zif_cli_set_process_title` (sapi/cli/php_cli_process_title.c:26).
 // Parses one string ("s"), calls the ps_title port, warns on error.
-#[no_mangle]
 pub unsafe extern "C" fn zif_cli_set_process_title(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
@@ -1710,7 +1702,6 @@ pub unsafe extern "C" fn zif_cli_set_process_title(
 
 // `zif_cli_get_process_title` (sapi/cli/php_cli_process_title.c:46).
 // No args; returns the current title string, or NULL with a warning.
-#[no_mangle]
 pub unsafe extern "C" fn zif_cli_get_process_title(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
@@ -1758,7 +1749,6 @@ pub unsafe extern "C" fn zif_cli_get_process_title(
 // own zif_apache_request_headers (fpm_main.c) is the strong
 // definition in the php-fpm bin, like the C SAPI binaries
 // each carrying their own.
-#[no_mangle]
 pub unsafe extern "C" fn zif_apache_request_headers_cli(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
@@ -1793,7 +1783,6 @@ pub unsafe extern "C" fn zif_apache_request_headers_cli(
 // ':' with trailing spaces/tabs trimmed, the value skips leading
 // spaces/tabs after the ':' (trailing kept); lines without ':' (or
 // with an empty name) are skipped.
-#[no_mangle]
 pub unsafe extern "C" fn zif_apache_response_headers(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,

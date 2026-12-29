@@ -1674,7 +1674,6 @@ pub unsafe extern "C" fn xdebug_mark_debug_connection_not_active() {
         != 0;
     xdebug_globals.globals.debugger.remote_connection_pid = 0 as zend_ulong;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_should_ignore() -> bool {
     let mut ignore_value: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,

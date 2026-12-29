@@ -467,7 +467,6 @@ unsafe fn xdebug_object_element_export(
     *fresh0 += 1;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_var_export_line(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,

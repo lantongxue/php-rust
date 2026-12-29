@@ -817,11 +817,9 @@ pub const PHP_INI_SYSTEM: ::core::ffi::c_int = ZEND_INI_SYSTEM;
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::c_int;
 static mut xdebug_orig_post_startup_cb: php_zend_layout::OptExternFn0<zend_result> = None;
-#[no_mangle]
 pub static mut zend_xdebug_initialised: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut xdebug_global_mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut xdebug_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
@@ -1520,7 +1518,6 @@ unsafe extern "C" fn OnUpdateCtrlSocket(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn display_removed_setting(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
@@ -1535,7 +1532,6 @@ pub unsafe extern "C" fn display_removed_setting(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn display_changed_setting(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
@@ -1904,7 +1900,6 @@ pub unsafe extern "C" fn xdebug_is_output_tty() -> ::core::ffi::c_int {
     }
     return xdebug_globals.globals.base.output_is_tty;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2098,7 +2093,6 @@ unsafe fn xdebug_init_auto_globals() {
             .wrapping_sub(1 as size_t),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2175,7 +2169,6 @@ pub unsafe extern "C" fn zm_activate_xdebug(
     xdebug_base_rinit();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_post_zend_deactivate_xdebug() -> zend_result {
     if xdebug_global_mode == XDEBUG_MODE_OFF {
         return SUCCESS;
@@ -2229,7 +2222,6 @@ pub unsafe extern "C" fn zm_post_zend_deactivate_xdebug() -> zend_result {
     xdebug_library_post_deactivate();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2311,7 +2303,6 @@ pub unsafe extern "C" fn xdebug_statement_call(mut frame: *mut zend_execute_data
     }
     xdebug_control_socket_dispatch();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_zend_startup(
     mut extension: *mut zend_extension,
 ) -> ::core::ffi::c_int {
@@ -2356,13 +2347,11 @@ pub unsafe extern "C" fn xdebug_init_oparray(mut op_array: *mut zend_op_array) {
         xdebug_coverage_init_oparray(op_array);
     }
 }
-#[no_mangle]
 pub static mut extension_version_info: zend_extension_version_info = _zend_extension_version_info {
     zend_extension_api_no: ZEND_EXTENSION_API_NO,
     build_id: b"API420250925,NTS\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char,
 };
-#[no_mangle]
 pub static mut zend_extension_entry: zend_extension = {
     _zend_extension {
         name: XDEBUG_NAME.as_ptr() as *mut ::core::ffi::c_char,

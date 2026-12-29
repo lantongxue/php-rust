@@ -453,7 +453,6 @@ use php_zend_helpers::zend_string_release;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const XDEBUG_MODE_GCSTATS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut xdebug_old_gc_collect_cycles: php_zend_layout::OptExternFn0<::core::ffi::c_int> = None;
 unsafe extern "C" fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;

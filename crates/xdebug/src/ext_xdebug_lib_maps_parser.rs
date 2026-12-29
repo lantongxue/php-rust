@@ -346,7 +346,6 @@ unsafe fn state_set_local_prefix(
     (*state).current_local_prefix = trimmed_prefix;
     return true_0 != 0;
 }
-#[no_mangle]
 pub static mut mapping_type_as_string: [*const ::core::ffi::c_char; 5] = [
     b"unknown\0" as *const u8 as *const ::core::ffi::c_char,
     b"directory\0" as *const u8 as *const ::core::ffi::c_char,
@@ -354,7 +353,6 @@ pub static mut mapping_type_as_string: [*const ::core::ffi::c_char; 5] = [
     b"line-range\0" as *const u8 as *const ::core::ffi::c_char,
     b"skip\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut element_name_as_string: [*const ::core::ffi::c_char; 2] = [
     b"Remote\0" as *const u8 as *const ::core::ffi::c_char,
     b"Local\0" as *const u8 as *const ::core::ffi::c_char,

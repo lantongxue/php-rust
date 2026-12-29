@@ -348,7 +348,6 @@ pub static mut CLI_SHELL_CALLBACKS: CliShellCallbacks = CliShellCallbacks {
     cli_shell_run: None,
 };
 
-#[no_mangle]
 pub extern "C" fn php_cli_get_shell_callbacks() -> *mut CliShellCallbacks {
     &raw mut CLI_SHELL_CALLBACKS
 }
