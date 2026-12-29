@@ -2103,7 +2103,7 @@ unsafe fn fetch_value(
     mut colno: ::core::ffi::c_int,
     mut type_override: *mut pdo_param_type,
 ) {
-    if colno < 0 as ::core::ffi::c_int {
+    if !crate::pdo_core::column_index_nonnegative(colno as i64) {
         zend_value_error(
             b"Column index must be greater than or equal to 0\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2111,7 +2111,7 @@ unsafe fn fetch_value(
         (*dest).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    if colno as int32_t >= (*stmt).column_count {
+    if !crate::pdo_core::column_index_below_count(colno as i64, (*stmt).column_count as i64) {
         zend_value_error(b"Invalid column index\0" as *const u8 as *const ::core::ffi::c_char);
         (*dest).u1.type_info = IS_NULL as uint32_t;
         return;
@@ -2403,14 +2403,14 @@ unsafe fn do_fetch(
         {
             colno = 1 as ::core::ffi::c_int;
         }
-        if colno < 0 as ::core::ffi::c_int {
+        if !crate::pdo_core::column_index_nonnegative(colno as i64) {
             zend_value_error(
                 b"Column index must be greater than or equal to 0\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
             return false_0 != 0;
         }
-        if colno as int32_t >= (*stmt).column_count {
+        if !crate::pdo_core::column_index_below_count(colno as i64, (*stmt).column_count as i64) {
             zend_value_error(b"Invalid column index\0" as *const u8 as *const ::core::ffi::c_char);
             return false_0 != 0;
         }
@@ -2896,7 +2896,7 @@ unsafe fn pdo_verify_fetch_mode(
     mut mode_arg_num: uint32_t,
     mut fetch_all: bool,
 ) -> bool {
-    if php_zend_type_core::value_is_negative(mode_and_flags) || mode_and_flags >= PDO_FIRST_INVALID_FLAG as zend_long {
+    if !crate::pdo_core::fetch_mode_valid(mode_and_flags, PDO_FIRST_INVALID_FLAG as i64) {
         zend_argument_value_error(
             mode_arg_num,
             b"must be a bitmask of PDO::FETCH_* constants\0" as *const u8
@@ -5086,7 +5086,7 @@ pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
                 );
                 return false_0 != 0;
             }
-            if (*args.offset(0 as ::core::ffi::c_int as isize)).value.lval < 0 as zend_long {
+            if !crate::pdo_core::fetch_column_nonnegative((*args.offset(0 as ::core::ffi::c_int as isize)).value.lval) {
                 zend_argument_value_error(
                     arg1_arg_num,
                     b"must be greater than or equal to 0\0" as *const u8
