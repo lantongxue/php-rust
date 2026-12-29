@@ -40,6 +40,49 @@ pub fn cit_catch_get_child(flags: i64) -> bool {
     flags & CIT_CATCH_GET_CHILD != 0
 }
 
+
+/// SplFileObject::setMaxLineLen / ftruncate argument must
+/// be greater than or equal to 0.
+pub fn file_nonnegative_valid(value: i64) -> bool {
+    value >= 0
+}
+
+/// SplFileObject::fread length must be greater than 0.
+pub fn fread_length_valid(value: i64) -> bool {
+    value > 0
+}
+
+/// CSV delimiter/enclosure must be a single character.
+pub fn csv_char_len_valid(len: u64) -> bool {
+    len == 1
+}
+
+/// RecursiveIteratorIterator::setMaxDepth must be greater
+/// than or equal to -1 (above INT_MAX clamps upstream).
+pub fn max_depth_valid(value: i64) -> bool {
+    value >= -1
+}
+
+/// RecursiveTreeIterator prefix part range 0..=5.
+pub fn prefix_part_valid(value: i64) -> bool {
+    (0..=5).contains(&value)
+}
+
+/// LimitIterator offset must be greater than or equal to 0.
+pub fn limit_offset_valid(value: i64) -> bool {
+    value >= 0
+}
+
+/// LimitIterator count must be greater than or equal to -1.
+pub fn limit_count_valid(value: i64) -> bool {
+    value >= -1
+}
+
+/// RegexIterator mode range 0..<REGIT_MODE_MAX (5).
+pub fn regex_mode_valid(value: i64) -> bool {
+    (0..5).contains(&value)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -65,5 +108,28 @@ mod tests {
         assert!(cit_flags_valid(CIT_CALL_TOSTRING | (1 << 40)));
         assert!(cit_catch_get_child(16));
         assert!(!cit_catch_get_child(15));
+
+        assert!(file_nonnegative_valid(0));
+        assert!(!file_nonnegative_valid(-1));
+        assert!(fread_length_valid(1));
+        assert!(!fread_length_valid(0));
+        assert!(csv_char_len_valid(1));
+        assert!(!csv_char_len_valid(0));
+        assert!(!csv_char_len_valid(2));
+        assert!(max_depth_valid(-1));
+        assert!(!max_depth_valid(-2));
+        assert!(prefix_part_valid(0));
+        assert!(prefix_part_valid(5));
+        assert!(!prefix_part_valid(6));
+        assert!(!prefix_part_valid(-1));
+        assert!(limit_offset_valid(0));
+        assert!(!limit_offset_valid(-1));
+        assert!(limit_count_valid(-1));
+        assert!(!limit_count_valid(-2));
+        assert!(regex_mode_valid(0));
+        assert!(regex_mode_valid(4));
+        assert!(!regex_mode_valid(5));
+        assert!(!regex_mode_valid(-1));
+
     }
 }

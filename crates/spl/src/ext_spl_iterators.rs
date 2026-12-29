@@ -2595,7 +2595,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_setMaxDepth(
     {
         return;
     }
-    if max_depth < -(1 as ::core::ffi::c_int) as zend_long {
+    if !crate::spl_core::max_depth_valid(max_depth) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to -1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2896,7 +2896,7 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_setPrefixPart(
     {
         return;
     }
-    if 0 as zend_long > part || part > 5 as zend_long {
+    if !crate::spl_core::prefix_part_valid(part) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a RecursiveTreeIterator::PREFIX_* constant\0" as *const u8
@@ -3276,7 +3276,7 @@ unsafe fn spl_dual_it_construct(
             {
                 return ::core::ptr::null_mut::<spl_dual_it_object>();
             }
-            if php_zend_type_core::value_is_negative((*intern).u.limit.offset) {
+            if !crate::spl_core::limit_offset_valid((*intern).u.limit.offset) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must be greater than or equal to 0\0" as *const u8
@@ -3284,7 +3284,7 @@ unsafe fn spl_dual_it_construct(
                 );
                 return ::core::ptr::null_mut::<spl_dual_it_object>();
             }
-            if (*intern).u.limit.count < -(1 as ::core::ffi::c_int) as zend_long {
+            if !crate::spl_core::limit_count_valid((*intern).u.limit.count) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"must be greater than or equal to -1\0" as *const u8
@@ -3426,7 +3426,7 @@ unsafe fn spl_dual_it_construct(
             {
                 return ::core::ptr::null_mut::<spl_dual_it_object>();
             }
-            if php_zend_type_core::value_is_negative(mode) || mode >= REGIT_MODE_MAX as ::core::ffi::c_int as zend_long {
+            if !crate::spl_core::regex_mode_valid(mode) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"must be RegexIterator::MATCH, RegexIterator::GET_MATCH, RegexIterator::ALL_MATCHES, RegexIterator::SPLIT, or RegexIterator::REPLACE\0"

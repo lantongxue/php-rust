@@ -5414,7 +5414,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setMaxLineLen(
     {
         return;
     }
-    if php_zend_type_core::value_is_negative(max_len) {
+    if !crate::spl_core::file_nonnegative_valid(max_len) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5541,7 +5541,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetcsv(
         return;
     }
     if php_zend_type_core::ptr_is_present(delim.is_null()) {
-        if php_zend_type_core::value_is_not_one(d_len) {
+        if !crate::spl_core::csv_char_len_valid(d_len as u64) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5551,7 +5551,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetcsv(
         delimiter = *delim.offset(0 as ::core::ffi::c_int as isize);
     }
     if php_zend_type_core::ptr_is_present(enclo.is_null()) {
-        if php_zend_type_core::value_is_not_one(e_len) {
+        if !crate::spl_core::csv_char_len_valid(e_len as u64) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5619,7 +5619,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
         return;
     }
     if php_zend_type_core::ptr_is_present(delim.is_null()) {
-        if php_zend_type_core::value_is_not_one(d_len) {
+        if !crate::spl_core::csv_char_len_valid(d_len as u64) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5629,7 +5629,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
         delimiter = *delim.offset(0 as ::core::ffi::c_int as isize);
     }
     if php_zend_type_core::ptr_is_present(enclo.is_null()) {
-        if php_zend_type_core::value_is_not_one(e_len) {
+        if !crate::spl_core::csv_char_len_valid(e_len as u64) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5687,7 +5687,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
         return;
     }
     if php_zend_type_core::ptr_is_present(delim.is_null()) {
-        if php_zend_type_core::value_is_not_one(d_len) {
+        if !crate::spl_core::csv_char_len_valid(d_len as u64) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5697,7 +5697,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
         delimiter = *delim.offset(0 as ::core::ffi::c_int as isize);
     }
     if php_zend_type_core::ptr_is_present(enclo.is_null()) {
-        if php_zend_type_core::value_is_not_one(e_len) {
+        if !crate::spl_core::csv_char_len_valid(e_len as u64) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6198,7 +6198,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fread(
         );
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(length) {
+    if !crate::spl_core::fread_length_valid(length) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6272,7 +6272,7 @@ pub unsafe extern "C" fn zim_SplFileObject_ftruncate(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(size) {
+    if !crate::spl_core::file_nonnegative_valid(size) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
