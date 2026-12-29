@@ -216,11 +216,6 @@ extern "C" {
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn strchr(
         __s: *const ::core::ffi::c_char,
         __c: ::core::ffi::c_int,
@@ -229,7 +224,6 @@ extern "C" {
         __s: *const ::core::ffi::c_char,
         __c: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strcasecmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -239,23 +233,11 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    fn add_assoc_bool_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        b: bool,
-    );
     fn add_assoc_double_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,
         key_len: size_t,
         d: ::core::ffi::c_double,
-    );
-    fn add_assoc_zval_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        value: *mut zval,
     );
     fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
     fn add_next_index_null(arg: *mut zval) -> zend_result;
@@ -354,7 +336,6 @@ extern "C" {
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_calloc(nmemb: size_t, len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_llist_init(
         l: *mut zend_llist,
         size: size_t,
@@ -387,46 +368,17 @@ extern "C" {
     );
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_str_update(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_index_update(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_fupdate(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_str_add_empty_element(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
     fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_is_true(op: *const zval) -> bool;
     static mut executor_globals: zend_executor_globals;
     fn zend_register_persistent_resource_ex(
@@ -450,8 +402,6 @@ extern "C" {
         __tv: *mut timeval,
         __tz: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,

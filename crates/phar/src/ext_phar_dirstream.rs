@@ -122,29 +122,13 @@ extern "C" {
     fn _efree_1536(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_binary_strcmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,
         s2: *const ::core::ffi::c_char,
         len2: size_t,
     ) -> ::core::ffi::c_int;
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
-    fn zend_sort(
-        base: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        siz: size_t,
-        cmp: compare_func_t,
-        swp: swap_func_t,
-    );
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,
@@ -152,11 +136,6 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_str_update(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,
@@ -169,32 +148,12 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_move_forward_ex(
-        ht: *const HashTable,
-        pos: *mut HashPosition,
-    ) -> zend_result;
     fn zend_hash_get_current_key_ex(
         ht: *const HashTable,
         str_index: *mut *mut zend_string,
         num_index: *mut zend_ulong,
         pos: *const HashPosition,
     ) -> zend_hash_key_type;
-    fn zend_hash_get_current_key_type_ex(
-        ht: *const HashTable,
-        pos: *const HashPosition,
-    ) -> zend_hash_key_type;
-    fn zend_hash_internal_pointer_reset_ex(ht: *const HashTable, pos: *mut HashPosition);
-    fn zend_hash_sort_ex(
-        ht: *mut HashTable,
-        sort_func: sort_func_t,
-        compare_func: bucket_compare_func_t,
-        renumber: bool,
-    );
     static mut phar_globals: zend_phar_globals;
 }
 pub type size_t = usize;

@@ -40,12 +40,6 @@ extern "C" {
         persistent_id: *const ::core::ffi::c_char,
         retry_interval: ::core::ffi::c_long,
     ) -> *mut RedisSock;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn qsort(
         __base: *mut ::core::ffi::c_void,
         __nmemb: size_t,
@@ -60,11 +54,6 @@ extern "C" {
     fn strcmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
     ) -> ::core::ffi::c_int;
     fn strchr(
         __s: *const ::core::ffi::c_char,
@@ -137,9 +126,6 @@ extern "C" {
     fn _emalloc_384() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn _zend_hash_init(
         ht: *mut HashTable,
@@ -161,7 +147,6 @@ extern "C" {
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -175,7 +160,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     static mut sapi_module: sapi_module_struct;
 }
 pub type __uint8_t = u8;

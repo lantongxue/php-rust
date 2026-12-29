@@ -16,9 +16,7 @@ pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 
 extern "C" {
-    fn ceil(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn fabs(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn nextafter(__x: ::core::ffi::c_double, __y: ::core::ffi::c_double) -> ::core::ffi::c_double;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

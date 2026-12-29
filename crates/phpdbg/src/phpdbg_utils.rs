@@ -39,10 +39,6 @@ extern "C" {
         __s: *const ::core::ffi::c_char,
         __c: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strncasecmp(
         __s1: *const ::core::ffi::c_char,
@@ -104,34 +100,12 @@ extern "C" {
     fn _emalloc_320() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn getpid() -> __pid_t;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn _zend_handle_numeric_str_ex(
-        key: *const ::core::ffi::c_char,
-        length: size_t,
-        idx: *mut zend_ulong,
-    ) -> bool;
     fn zend_hash_str_find_ptr_lc(
         ht: *const HashTable,
         str: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
-    fn zend_string_tolower_ex(
-        str: *mut zend_string,
-        persistent: bool,
-    ) -> *mut zend_string;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
         __savemask: ::core::ffi::c_int,

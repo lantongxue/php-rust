@@ -47,7 +47,6 @@ extern "C" {
         key: *mut zend_string,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn zend_hash_apply(ht: *mut HashTable, apply_func: apply_func_t);
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,

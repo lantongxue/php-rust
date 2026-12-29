@@ -1126,7 +1126,6 @@ extern "C" {
         ctx: RedisCmdCtx,
     );
     fn cluster_abort_exec(c: *mut redisCluster) -> ::core::ffi::c_int;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -1187,41 +1186,6 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn zend_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_double_slow(
-        arg: *const zval,
-        dest: *mut ::core::ffi::c_double,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
@@ -1258,8 +1222,6 @@ extern "C" {
     fn _emalloc_224() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn _zend_hash_init(
         ht: *mut HashTable,
@@ -1269,11 +1231,6 @@ extern "C" {
     );
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn zend_hash_move_forward_ex(
         ht: *const HashTable,
@@ -1285,10 +1242,6 @@ extern "C" {
         num_index: *mut zend_ulong,
         pos: *const HashPosition,
     ) -> zend_hash_key_type;
-    fn zend_hash_get_current_key_type_ex(
-        ht: *const HashTable,
-        pos: *const HashPosition,
-    ) -> zend_hash_key_type;
     fn zend_hash_get_current_data_ex(
         ht: *const HashTable,
         pos: *const HashPosition,
@@ -1297,9 +1250,7 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,
@@ -1333,14 +1284,6 @@ extern "C" {
         code: zend_long,
     ) -> *mut zend_object;
     static mut sapi_module: sapi_module_struct;
-    fn zend_add_attribute(
-        attributes: *mut *mut HashTable,
-        name: *mut zend_string,
-        argc: uint32_t,
-        flags: uint32_t,
-        offset: uint32_t,
-        lineno: uint32_t,
-    ) -> *mut zend_attribute;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

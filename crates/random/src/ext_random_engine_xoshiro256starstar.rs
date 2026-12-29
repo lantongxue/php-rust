@@ -29,20 +29,8 @@ extern "C" {
         arg: *mut zval,
     );
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_arg_str_or_long_slow(
-        arg: *mut zval,
-        dest_str: *mut *mut zend_string,
-        dest_long: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn php_random_bytes(
-        bytes: *mut ::core::ffi::c_void,
-        size: size_t,
-        should_throw: bool,
-    ) -> zend_result;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,

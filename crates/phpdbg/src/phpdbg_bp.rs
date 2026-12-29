@@ -93,7 +93,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
     fn zend_string_concat3(
         str1: *const ::core::ffi::c_char,
@@ -111,34 +110,7 @@ extern "C" {
     );
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_update(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_add(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_index_add(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_index_update(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_index_fupdate(
         ht: *mut HashTable,
         h: zend_ulong,
         pData: *mut zval,
@@ -150,17 +122,6 @@ extern "C" {
         len: size_t,
     ) -> zend_result;
     fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zend_hash_get_current_data_ex(
-        ht: *const HashTable,
-        pos: *const HashPosition,
-    ) -> *mut zval;
     fn zend_hash_internal_pointer_end_ex(ht: *const HashTable, pos: *mut HashPosition);
     fn zend_hash_str_find_ptr_lc(
         ht: *const HashTable,
@@ -172,10 +133,6 @@ extern "C" {
         source: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_string_tolower_ex(
-        str: *mut zend_string,
-        persistent: bool,
-    ) -> *mut zend_string;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
         __savemask: ::core::ffi::c_int,

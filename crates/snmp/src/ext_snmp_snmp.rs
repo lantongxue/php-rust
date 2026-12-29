@@ -12,11 +12,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -122,18 +117,6 @@ extern "C" {
         object: *mut zend_object,
         class_type: *mut zend_class_entry,
     );
-    fn add_assoc_zval_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        value: *mut zval,
-    );
-    fn add_property_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        l: zend_long,
-    );
     fn add_property_zval_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,
@@ -155,36 +138,6 @@ extern "C" {
         ...
     );
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn zend_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(
         nmemb: size_t,
@@ -233,8 +186,6 @@ extern "C" {
     fn _emalloc_128() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn _zend_hash_init(
         ht: *mut HashTable,
@@ -248,27 +199,11 @@ extern "C" {
         key: *mut zend_string,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn __errno_location() -> *mut ::core::ffi::c_int;
     fn convert_to_boolean(op: *mut zval);
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_reset_lc_ctype_locale();
     static mut executor_globals: zend_executor_globals;
     fn zend_verify_property_type(

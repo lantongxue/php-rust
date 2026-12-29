@@ -27,30 +27,6 @@ extern "C" {
         type_spec: *const ::core::ffi::c_char,
         ...
     ) -> zend_result;
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
-    fn add_assoc_bool_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        b: bool,
-    );
-    fn add_assoc_str_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *mut zend_string,
-    );
-    fn add_assoc_string_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-    );
     fn add_next_index_string(
         arg: *mut zval,
         str: *const ::core::ffi::c_char,
@@ -64,59 +40,13 @@ extern "C" {
         named_params: *mut HashTable,
     ) -> zend_result;
     fn zend_wrong_parameters_none_error();
-    fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _emalloc_2560() -> *mut ::core::ffi::c_void;
-    fn _emalloc_256() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1792() -> *mut ::core::ffi::c_void;
-    fn _emalloc_2048() -> *mut ::core::ffi::c_void;
-    fn _emalloc_160() -> *mut ::core::ffi::c_void;
-    fn _emalloc_640() -> *mut ::core::ffi::c_void;
-    fn _emalloc_3072() -> *mut ::core::ffi::c_void;
-    fn _emalloc_192() -> *mut ::core::ffi::c_void;
-    fn _emalloc_8() -> *mut ::core::ffi::c_void;
-    fn _emalloc_16() -> *mut ::core::ffi::c_void;
-    fn _emalloc_224() -> *mut ::core::ffi::c_void;
-    fn _emalloc_320() -> *mut ::core::ffi::c_void;
-    fn _emalloc_768() -> *mut ::core::ffi::c_void;
-    fn _emalloc_896() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1024() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1280() -> *mut ::core::ffi::c_void;
-    fn _emalloc_384() -> *mut ::core::ffi::c_void;
-    fn _emalloc_448() -> *mut ::core::ffi::c_void;
-    fn _emalloc_24() -> *mut ::core::ffi::c_void;
-    fn _emalloc_32() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1536() -> *mut ::core::ffi::c_void;
-    fn _emalloc_40() -> *mut ::core::ffi::c_void;
-    fn _emalloc_48() -> *mut ::core::ffi::c_void;
-    fn _emalloc_56() -> *mut ::core::ffi::c_void;
-    fn _emalloc_64() -> *mut ::core::ffi::c_void;
-    fn _emalloc_80() -> *mut ::core::ffi::c_void;
-    fn _emalloc_96() -> *mut ::core::ffi::c_void;
-    fn _emalloc_512() -> *mut ::core::ffi::c_void;
-    fn _emalloc_112() -> *mut ::core::ffi::c_void;
-    fn _emalloc_128() -> *mut ::core::ffi::c_void;
-    fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn zend_hash_move_forward_ex(
-        ht: *const HashTable,
-        pos: *mut HashPosition,
-    ) -> zend_result;
-    fn zend_hash_get_current_data_ex(
-        ht: *const HashTable,
-        pos: *const HashPosition,
-    ) -> *mut zval;
-    fn zend_hash_internal_pointer_reset_ex(ht: *const HashTable, pos: *mut HashPosition);
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn _convert_to_string(op: *mut zval);
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn _try_convert_to_string(op: *mut zval) -> bool;
     fn zend_is_true(op: *const zval) -> bool;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,

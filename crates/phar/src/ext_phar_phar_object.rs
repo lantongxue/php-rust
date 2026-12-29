@@ -127,16 +127,6 @@ extern "C" {
         __s2: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> ::core::ffi::c_int;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memrchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strcmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -155,11 +145,6 @@ extern "C" {
         __needle: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_spprintf(
@@ -213,25 +198,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn add_assoc_str_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *mut zend_string,
-    );
-    fn add_assoc_string_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-    );
-    fn add_assoc_stringl_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
     fn add_next_index_stringl(
         arg: *mut zval,
         str: *const ::core::ffi::c_char,
@@ -241,15 +207,6 @@ extern "C" {
         fci: *mut zend_fcall_info,
         fci_cache: *mut zend_fcall_info_cache,
     ) -> zend_result;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
     fn zend_call_known_instance_method_with_2_params(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -271,26 +228,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn zend_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
     fn zend_strndup(
         s: *const ::core::ffi::c_char,
         length: size_t,
@@ -335,8 +272,6 @@ extern "C" {
     fn _emalloc_128() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn unlink(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn zend_stream_init_filename(
         handle: *mut zend_file_handle,
@@ -344,10 +279,6 @@ extern "C" {
     );
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
         __savemask: ::core::ffi::c_int,
@@ -363,7 +294,6 @@ extern "C" {
         resource_type2: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
     static mut zend_empty_string: *mut zend_string;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
@@ -384,11 +314,6 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_str_update(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,
@@ -411,7 +336,6 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,
@@ -419,7 +343,6 @@ extern "C" {
     ) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn chmod(__file: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
     fn umask(__mask: __mode_t) -> __mode_t;
     static mut core_globals: _php_core_globals;

@@ -143,12 +143,6 @@ extern "C" {
         rv: *mut zval,
     ) -> *mut zval;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn add_assoc_zval_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        value: *mut zval,
-    );
     fn array_set_zval_key(
         ht: *mut HashTable,
         key: *mut zval,
@@ -210,9 +204,6 @@ extern "C" {
     fn _emalloc_112() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_gcvt(
         value: ::core::ffi::c_double,
@@ -226,17 +217,6 @@ extern "C" {
         instance_ce: *const zend_class_entry,
         ce: *const zend_class_entry,
     ) -> bool;
-    fn _is_numeric_string_ex(
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-        lval: *mut zend_long,
-        dval: *mut ::core::ffi::c_double,
-        allow_errors: bool,
-        oflow_info: *mut ::core::ffi::c_int,
-        trailing_data: *mut bool,
-    ) -> uint8_t;
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn zval_get_double_func(op: *const zval) -> ::core::ffi::c_double;
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_is_true(op: *const zval) -> bool;
     fn zend_binary_strncasecmp(
@@ -256,7 +236,6 @@ extern "C" {
         class_name: *mut zend_string,
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_objects_store_del(object: *mut zend_object);
     static mut zend_empty_string: *mut zend_string;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
@@ -271,18 +250,7 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_update(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_index_update(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_fupdate(
         ht: *mut HashTable,
         h: zend_ulong,
         pData: *mut zval,
@@ -292,39 +260,16 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zend_hash_get_current_data_ex(
-        ht: *const HashTable,
-        pos: *const HashPosition,
-    ) -> *mut zval;
-    fn zend_hash_internal_pointer_reset_ex(ht: *const HashTable, pos: *mut HashPosition);
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn _zend_handle_numeric_str_ex(
-        key: *const ::core::ffi::c_char,
-        length: size_t,
-        idx: *mut zend_ulong,
-    ) -> bool;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn php_base64_encode_ex(
-        _: *const ::core::ffi::c_uchar,
-        _: size_t,
-        flags: zend_long,
-    ) -> *mut zend_string;
-    fn php_base64_decode_ex(
-        _: *const ::core::ffi::c_uchar,
-        _: size_t,
-        _: bool,
-    ) -> *mut zend_string;
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlCheckUTF8(utf: *const ::core::ffi::c_uchar) -> ::core::ffi::c_int;

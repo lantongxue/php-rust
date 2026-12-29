@@ -28,13 +28,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
     fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
@@ -85,8 +79,6 @@ extern "C" {
     fn _emalloc_256() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_stream_fixup(
         file_handle: *mut zend_file_handle,
         buf: *mut *mut ::core::ffi::c_char,
@@ -104,18 +96,7 @@ extern "C" {
     fn zend_get_executed_lineno() -> uint32_t;
     fn zend_get_executed_scope() -> *mut zend_class_entry;
     fn zend_is_executing() -> bool;
-    fn zend_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,

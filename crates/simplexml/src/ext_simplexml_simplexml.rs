@@ -16,7 +16,6 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -89,17 +88,6 @@ extern "C" {
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     fn zend_iterator_init(iter: *mut zend_object_iterator);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_malloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_80() -> *mut ::core::ffi::c_void;
     fn _emalloc_128() -> *mut ::core::ffi::c_void;
     fn _emalloc_160() -> *mut ::core::ffi::c_void;
@@ -132,13 +120,6 @@ extern "C" {
     fn _emalloc_96() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
@@ -156,19 +137,15 @@ extern "C" {
         ht: *mut HashTable,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_lookup(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn convert_scalar_to_number(op: *mut zval);
     fn _convert_to_string(op: *mut zval);
     fn convert_to_long(op: *mut zval);
     fn convert_to_double(op: *mut zval);
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
@@ -272,17 +249,6 @@ extern "C" {
     ) -> *mut zend_object;
     static mut zend_ce_countable: *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;
-    fn zend_call_method(
-        object: *mut zend_object,
-        obj_ce: *mut zend_class_entry,
-        fn_proxy: *mut *mut zend_function,
-        function_name: *const ::core::ffi::c_char,
-        function_name_len: size_t,
-        retval: *mut zval,
-        param_count: uint32_t,
-        arg1: *mut zval,
-        arg2: *mut zval,
-    ) -> *mut zval;
     fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);
     fn xmlXPathNewContext(doc: xmlDocPtr) -> xmlXPathContextPtr;
     fn xmlXPathFreeContext(ctxt: xmlXPathContextPtr);

@@ -263,9 +263,7 @@ extern "C" {
     fn _efree_8(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_calloc(nmemb: size_t, len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_stream_init_filename_ex(
         handle: *mut zend_file_handle,
         filename: *mut zend_string,
@@ -285,7 +283,6 @@ extern "C" {
         name_len: size_t,
     ) -> *mut zval;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,
@@ -310,17 +307,6 @@ extern "C" {
     );
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_add(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_index_add_new(
         ht: *mut HashTable,
         h: zend_ulong,
@@ -340,11 +326,6 @@ extern "C" {
         len: size_t,
     ) -> zend_result;
     fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
@@ -355,8 +336,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     static mut sapi_module: sapi_module_struct;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
@@ -8134,8 +8113,7 @@ pub unsafe fn zm_startup_phar(
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
-    extern "C" {
-    }
+    
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_phar(&raw mut phar_globals);
         zend_register_ini_entries_ex(

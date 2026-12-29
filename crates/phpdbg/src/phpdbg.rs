@@ -216,8 +216,6 @@ extern "C" {
     fn _emalloc_512() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _zend_mm_alloc(heap: *mut zend_mm_heap, size: size_t) -> *mut ::core::ffi::c_void;
     fn _zend_mm_free(heap: *mut zend_mm_heap, p: *mut ::core::ffi::c_void);
     fn _zend_mm_realloc(
@@ -295,7 +293,6 @@ extern "C" {
         act: *const sigaction,
         oldact: *mut sigaction,
     );
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_is_true(op: *const zval) -> bool;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,

@@ -25,11 +25,6 @@ extern "C" {
     );
     fn php_random_generate_fallback_seed_ex(state: *mut php_random_fallback_seed_state)
         -> uint64_t;
-    fn mempcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn php_random_bytes_ex(
         bytes: *mut ::core::ffi::c_void,
         size: size_t,
