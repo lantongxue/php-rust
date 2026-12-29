@@ -1,4 +1,5 @@
 extern "C" {
+    fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -11,7 +12,6 @@ extern "C" {
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
     fn __ctype_toupper_loc() -> *mut *const __int32_t;
 }
 pub type size_t = usize;
@@ -178,7 +178,6 @@ pub unsafe extern "C" fn timelib_rel_time_clone(
     );
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_time_tz_abbr_update(
     mut tm: *mut timelib_time,
     mut tz_abbr: *const ::core::ffi::c_char,
@@ -323,7 +322,6 @@ pub unsafe extern "C" fn timelib_hms_to_decimal_hour(
             - sec as ::core::ffi::c_double / 3600 as ::core::ffi::c_int as ::core::ffi::c_double;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_hmsf_to_decimal_hour(
     mut hour: ::core::ffi::c_int,
     mut min: ::core::ffi::c_int,
@@ -345,7 +343,6 @@ pub unsafe extern "C" fn timelib_hmsf_to_decimal_hour(
                 / 3600000000 as ::core::ffi::c_longlong as ::core::ffi::c_double;
     };
 }
-#[no_mangle]
 pub extern "C" fn timelib_hms_to_seconds(
     mut h: timelib_sll,
     mut m: timelib_sll,
@@ -645,7 +642,6 @@ pub unsafe extern "C" fn timelib_strcasecmp(
     }
     return len1.wrapping_sub(len2) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_strncasecmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,

@@ -1,3 +1,5 @@
+use crate::ext_bcmath_libbcmath_src_convert::bc_copy_and_toggle_bcd;
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero_for_scale;
 extern "C" {
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_3072() -> *mut ::core::ffi::c_void;
@@ -34,12 +36,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn bc_copy_and_toggle_bcd(
-        dest: *mut ::core::ffi::c_char,
-        source: *const ::core::ffi::c_char,
-        source_end: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn bc_is_zero_for_scale(num: bc_num, scale: size_t) -> bool;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -72,7 +68,6 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-#[no_mangle]
 pub unsafe extern "C" fn bc_num2str_ex(
     mut num: bc_num,
     mut scale: size_t,

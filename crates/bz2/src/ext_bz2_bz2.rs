@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_bz2_bz2_filter::php_bz2_filter_factory;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -208,7 +209,6 @@ extern "C" {
         filterpattern: *const ::core::ffi::c_char,
     ) -> zend_result;
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    static php_bz2_filter_factory: php_stream_filter_factory;
     fn zif_fwrite(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_fflush(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_fclose(execute_data: *mut zend_execute_data, return_value: *mut zval);

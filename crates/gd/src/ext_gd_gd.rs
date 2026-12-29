@@ -1,3 +1,4 @@
+use crate::ext_gd_gd_compat::overflow2;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -832,7 +833,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    fn overflow2(a: ::core::ffi::c_int, b: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut gdFontTiny: gdFontPtr;
     static mut gdFontSmall: gdFontPtr;
     static mut gdFontMediumBold: gdFontPtr;

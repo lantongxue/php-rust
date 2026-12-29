@@ -1,13 +1,8 @@
+use crate::ext_bcmath_libbcmath_src_compare::_bc_do_compare;
+use crate::ext_bcmath_libbcmath_src_doaddsub::_bc_do_add;
+use crate::ext_bcmath_libbcmath_src_doaddsub::_bc_do_sub;
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_ex;
 extern "C" {
-    fn _bc_do_compare(
-        n1: bc_num,
-        n2: bc_num,
-        scale: size_t,
-        use_sign: bool,
-    ) -> bcmath_compare_result;
-    fn _bc_do_add(n1: bc_num, n2: bc_num) -> bc_num;
-    fn _bc_do_sub(n1: bc_num, n2: bc_num) -> bc_num;
-    fn _bc_new_num_ex(length: size_t, scale: size_t, persistent: bool) -> bc_num;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -19,7 +14,6 @@ pub type bcmath_compare_result = ::core::ffi::c_int;
 pub const BCMATH_RIGHT_GREATER: bcmath_compare_result = -1;
 pub const BCMATH_LEFT_GREATER: bcmath_compare_result = 1;
 pub const BCMATH_EQUAL: bcmath_compare_result = 0;
-#[no_mangle]
 pub unsafe extern "C" fn bc_sub(
     mut n1: bc_num,
     mut n2: bc_num,

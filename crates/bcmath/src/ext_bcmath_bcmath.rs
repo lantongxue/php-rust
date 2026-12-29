@@ -1,6 +1,28 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_bcmath_libbcmath_src_add::bc_add;
+use crate::ext_bcmath_libbcmath_src_compare::bc_compare;
+use crate::ext_bcmath_libbcmath_src_div::bc_divide;
+use crate::ext_bcmath_libbcmath_src_divmod::bc_divmod;
+use crate::ext_bcmath_libbcmath_src_divmod::bc_modulo;
+use crate::ext_bcmath_libbcmath_src_floor_or_ceil::bc_floor_or_ceil;
+use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
+use crate::ext_bcmath_libbcmath_src_init::bc_init_numbers;
+use crate::ext_bcmath_libbcmath_src_init::bc_force_free_number;
+use crate::ext_bcmath_libbcmath_src_init::bc_init_num;
+use crate::ext_bcmath_libbcmath_src_long2num::bc_long2num;
+use crate::ext_bcmath_libbcmath_src_num2long::bc_num2long;
+use crate::ext_bcmath_libbcmath_src_num2str::bc_num2str_ex;
+use crate::ext_bcmath_libbcmath_src_raise::bc_raise;
+use crate::ext_bcmath_libbcmath_src_raisemod::bc_raisemod;
+use crate::ext_bcmath_libbcmath_src_recmul::bc_multiply;
+use crate::ext_bcmath_libbcmath_src_rmzero::bc_rm_trailing_zeros;
+use crate::ext_bcmath_libbcmath_src_round::bc_round;
+use crate::ext_bcmath_libbcmath_src_sqrt::bc_sqrt;
+use crate::ext_bcmath_libbcmath_src_str2num::bc_str2num;
+use crate::ext_bcmath_libbcmath_src_sub::bc_sub;
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -222,57 +244,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn bc_init_numbers();
-    fn bc_force_free_number(num: *mut bc_num);
-    fn _bc_free_num_ex(num: *mut bc_num, persistent: bool);
-    fn bc_init_num(num: *mut bc_num);
-    fn bc_str2num(
-        num: *mut bc_num,
-        str: *const ::core::ffi::c_char,
-        end: *const ::core::ffi::c_char,
-        scale: size_t,
-        full_scale: *mut size_t,
-        auto_scale: bool,
-    ) -> bool;
-    fn bc_long2num(lval: zend_long) -> bc_num;
-    fn bc_num2str_ex(num: bc_num, scale: size_t) -> *mut zend_string;
-    fn bc_num2long(num: bc_num) -> ::core::ffi::c_long;
-    fn bc_compare(n1: bc_num, n2: bc_num, scale: size_t) -> bcmath_compare_result;
-    fn bc_is_zero(num: bc_num) -> bool;
-    fn bc_rm_trailing_zeros(num: bc_num);
-    fn bc_add(n1: bc_num, n2: bc_num, scale_min: size_t) -> bc_num;
-    fn bc_sub(n1: bc_num, n2: bc_num, scale_min: size_t) -> bc_num;
-    fn bc_multiply(n1: bc_num, n2: bc_num, scale: size_t) -> bc_num;
-    fn bc_divide(n1: bc_num, n2: bc_num, quot: *mut bc_num, scale: size_t) -> bool;
-    fn bc_modulo(num1: bc_num, num2: bc_num, resul: *mut bc_num, scale: size_t) -> bool;
-    fn bc_divmod(
-        num1: bc_num,
-        num2: bc_num,
-        quo: *mut bc_num,
-        rem: *mut bc_num,
-        scale: size_t,
-    ) -> bool;
-    fn bc_floor_or_ceil(num: bc_num, is_floor: bool) -> bc_num;
-    fn bc_round(
-        num: bc_num,
-        places: zend_long,
-        mode: zend_long,
-        result: *mut bc_num,
-    ) -> size_t;
-    fn bc_raisemod(
-        base: bc_num,
-        exponent: bc_num,
-        mod_0: bc_num,
-        result: *mut bc_num,
-        scale: size_t,
-    ) -> raise_mod_status;
-    fn bc_raise(
-        base: bc_num,
-        exponent: ::core::ffi::c_long,
-        result: *mut bc_num,
-        scale: size_t,
-    ) -> bc_raise_status;
-    fn bc_sqrt(num: *mut bc_num, scale: size_t) -> bool;
     static mut rounding_mode_ce: *mut zend_class_entry;
     fn php_math_round_mode_from_enum(mode: *mut zend_object) -> ::core::ffi::c_int;
 }
@@ -3548,7 +3519,6 @@ unsafe fn register_class_BcMath_Number(
     zend_string_release(property_scale_name as *mut zend_string);
     return class_entry;
 }
-#[no_mangle]
 pub static mut bcmath_globals: zend_bcmath_globals = _zend_bcmath_globals {
     _zero_: ::core::ptr::null::<bc_struct>() as *mut bc_struct,
     _one_: ::core::ptr::null::<bc_struct>() as *mut bc_struct,

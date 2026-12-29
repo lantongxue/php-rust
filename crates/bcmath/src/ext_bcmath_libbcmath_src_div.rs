@@ -1,3 +1,9 @@
+use crate::ext_bcmath_bcmath::bcmath_globals;
+use crate::ext_bcmath_libbcmath_src_compare::_bc_do_compare;
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
+use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
+use crate::ext_bcmath_libbcmath_src_rmzero::_bc_rm_leading_zeros;
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -10,23 +16,8 @@ extern "C" {
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    static mut bcmath_globals: zend_bcmath_globals;
-    fn _bc_do_compare(
-        n1: bc_num,
-        n2: bc_num,
-        scale: size_t,
-        use_sign: bool,
-    ) -> bcmath_compare_result;
-    fn _bc_rm_leading_zeros(num: bc_num);
     fn bc_write_bcd_representation(value: uint32_t, str: *mut ::core::ffi::c_char);
     fn bc_parse_chunk_chars(str: *const ::core::ffi::c_char) -> BC_VECTOR;
-    fn _bc_new_num_nonzeroed_ex(
-        length: size_t,
-        scale: size_t,
-        persistent: bool,
-    ) -> bc_num;
-    fn _bc_free_num_ex(num: *mut bc_num, persistent: bool);
-    fn bc_is_zero(num: bc_num) -> bool;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -401,7 +392,6 @@ unsafe fn bc_divide_by_pow_10(
             .wrapping_sub(qend.offset_from(qptr) as ::core::ffi::c_long as size_t);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_divide(
     mut numerator: bc_num,
     mut divisor: bc_num,

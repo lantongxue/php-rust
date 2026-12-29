@@ -1,3 +1,5 @@
+use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
+use crate::ext_date_lib_timelib::timelib_time_tz_abbr_update;
 extern "C" {
     fn printf(__format: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -6,15 +8,7 @@ extern "C" {
         ts: timelib_sll,
         tz: *mut timelib_tzinfo,
     ) -> *mut timelib_time_offset;
-    fn timelib_get_time_zone_offset_info(
-        ts: timelib_sll,
-        tz: *mut timelib_tzinfo,
-        offset: *mut int32_t,
-        transition_time: *mut timelib_sll,
-        is_dst: *mut ::core::ffi::c_uint,
-    ) -> ::core::ffi::c_int;
     fn timelib_time_offset_dtor(t: *mut timelib_time_offset);
-    fn timelib_time_tz_abbr_update(tm: *mut timelib_time, tz_abbr: *const ::core::ffi::c_char);
 }
 pub type __int32_t = i32;
 pub type __uint32_t = u32;
@@ -65,7 +59,6 @@ pub const DAYS_PER_YEAR: ::core::ffi::c_int = 365 as ::core::ffi::c_int;
 pub const DAYS_PER_ERA: ::core::ffi::c_int = 146097 as ::core::ffi::c_int;
 pub const YEARS_PER_ERA: ::core::ffi::c_int = 400 as ::core::ffi::c_int;
 pub const HINNANT_EPOCH_SHIFT: ::core::ffi::c_int = 719468 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn timelib_date_from_epoch_days(
     mut epoch_days: timelib_sll,
     mut y: *mut timelib_sll,
@@ -119,7 +112,6 @@ pub unsafe extern "C" fn timelib_date_from_epoch_days(
     ) as timelib_sll;
     *y += (*m <= 2 as timelib_sll) as ::core::ffi::c_int as timelib_sll;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_unixtime2date(
     mut ts: timelib_sll,
     mut y: *mut timelib_sll,

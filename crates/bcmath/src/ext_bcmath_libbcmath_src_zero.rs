@@ -1,5 +1,5 @@
+use crate::ext_bcmath_bcmath::bcmath_globals;
 extern "C" {
-    static mut bcmath_globals: zend_bcmath_globals;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -9,7 +9,6 @@ pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
 pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
-#[no_mangle]
 pub unsafe extern "C" fn bc_is_zero_for_scale(
     mut num: bc_num,
     mut scale: size_t,
@@ -37,7 +36,6 @@ pub unsafe extern "C" fn bc_is_zero_for_scale(
     }
     return php_zend_type_core::value_is_zero(count);
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_is_zero(mut num: bc_num) -> bool {
     return bc_is_zero_for_scale(num, (*num).n_scale);
 }

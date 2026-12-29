@@ -1,4 +1,3 @@
-#[no_mangle]
 pub static mut MonthNameShort: [*const ::core::ffi::c_char; 13] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"Jan\0" as *const u8 as *const ::core::ffi::c_char,
@@ -14,7 +13,6 @@ pub static mut MonthNameShort: [*const ::core::ffi::c_char; 13] = [
     b"Nov\0" as *const u8 as *const ::core::ffi::c_char,
     b"Dec\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut MonthNameLong: [*const ::core::ffi::c_char; 13] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"January\0" as *const u8 as *const ::core::ffi::c_char,

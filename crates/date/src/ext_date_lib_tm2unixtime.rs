@@ -1,26 +1,15 @@
+use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
+use crate::ext_date_lib_timelib::timelib_hms_to_seconds;
+use crate::ext_date_lib_unixtime2tm::timelib_date_from_epoch_days;
 extern "C" {
+    fn timelib_set_timezone(t: *mut timelib_time, tz: *mut timelib_tzinfo);
+    fn timelib_day_of_week(y: timelib_sll, m: timelib_sll, d: timelib_sll) -> timelib_sll;
     fn abs(__x: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn timelib_day_of_week(y: timelib_sll, m: timelib_sll, d: timelib_sll) -> timelib_sll;
-    fn timelib_set_timezone(t: *mut timelib_time, tz: *mut timelib_tzinfo);
-    fn timelib_get_time_zone_offset_info(
-        ts: timelib_sll,
-        tz: *mut timelib_tzinfo,
-        offset: *mut int32_t,
-        transition_time: *mut timelib_sll,
-        is_dst: *mut ::core::ffi::c_uint,
-    ) -> ::core::ffi::c_int;
-    fn timelib_hms_to_seconds(h: timelib_sll, m: timelib_sll, s: timelib_sll) -> timelib_sll;
-    fn timelib_date_from_epoch_days(
-        epoch_days: timelib_sll,
-        y: *mut timelib_sll,
-        m: *mut timelib_sll,
-        d: *mut timelib_sll,
-    );
 }
 pub type size_t = usize;
 pub type __int32_t = i32;
@@ -266,7 +255,6 @@ unsafe fn do_adjust_for_weekday(mut time: *mut timelib_time) {
     }
     (*time).relative.have_weekday_relative = 0 as ::core::ffi::c_uint;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_do_rel_normalize(
     mut base: *mut timelib_time,
     mut rt: *mut timelib_rel_time,
@@ -286,7 +274,6 @@ pub unsafe extern "C" fn timelib_do_rel_normalize(
     );
     do_range_limit(0 as timelib_sll, 12 as timelib_sll, 12 as timelib_sll, &mut (*rt).m, &mut (*rt).y);
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_do_normalize(mut time: *mut timelib_time) {
     if (*time).us != TIMELIB_UNSET as timelib_sll {
         do_range_limit(0 as timelib_sll, 1000000 as timelib_sll, 1000000 as timelib_sll, &mut (*time).us, &mut (*time).s);
@@ -510,7 +497,6 @@ unsafe fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut timelib_tz
     (*tz).sse += adjustment;
     timelib_set_timezone(tz, tzi);
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_epoch_days_from_time(mut time: *mut timelib_time) -> timelib_sll {
     let mut y: timelib_sll = (*time).y;
     let mut era: timelib_sll = 0;

@@ -1,4 +1,3 @@
-#[no_mangle]
 pub static mut DayNameShort: [*const ::core::ffi::c_char; 7] = [
     b"Sun\0" as *const u8 as *const ::core::ffi::c_char,
     b"Mon\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8,7 +7,6 @@ pub static mut DayNameShort: [*const ::core::ffi::c_char; 7] = [
     b"Fri\0" as *const u8 as *const ::core::ffi::c_char,
     b"Sat\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut DayNameLong: [*const ::core::ffi::c_char; 7] = [
     b"Sunday\0" as *const u8 as *const ::core::ffi::c_char,
     b"Monday\0" as *const u8 as *const ::core::ffi::c_char,

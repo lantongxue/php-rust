@@ -4,7 +4,6 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-#[no_mangle]
 pub unsafe extern "C" fn bc_num2long(mut num: bc_num) -> ::core::ffi::c_long {
     let mut val: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
     let mut nptr: *const ::core::ffi::c_char = (*num).n_value;

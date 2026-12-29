@@ -1,3 +1,17 @@
+use crate::ext_calendar_cal_unix::zif_unixtojd;
+use crate::ext_calendar_cal_unix::zif_jdtounix;
+use crate::ext_calendar_dow::DayNameShort;
+use crate::ext_calendar_dow::DayNameLong;
+use crate::ext_calendar_easter::zif_easter_date;
+use crate::ext_calendar_easter::zif_easter_days;
+use crate::ext_calendar_french::FrenchMonthName;
+use crate::ext_calendar_gregor::MonthNameShort;
+use crate::ext_calendar_gregor::MonthNameLong;
+use crate::ext_calendar_jewish::monthsPerYear;
+use crate::ext_calendar_jewish::JewishMonthNameLeap;
+use crate::ext_calendar_jewish::JewishMonthName;
+use crate::ext_calendar_jewish::JewishMonthHebNameLeap;
+use crate::ext_calendar_jewish::JewishMonthHebName;
 use php_calendar_algorithms::hebrew::{hebrew_number, hebrew_to_sdn, sdn_to_hebrew};
 use php_calendar_algorithms::french::{french_to_sdn, sdn_to_french};
 use php_calendar_algorithms::julian::{julian_to_sdn, sdn_to_julian};
@@ -117,20 +131,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static MonthNameShort: [*const ::core::ffi::c_char; 13];
-    static MonthNameLong: [*const ::core::ffi::c_char; 13];
-    static JewishMonthName: [*const ::core::ffi::c_char; 14];
-    static JewishMonthNameLeap: [*const ::core::ffi::c_char; 14];
-    static JewishMonthHebName: [*const ::core::ffi::c_char; 14];
-    static JewishMonthHebNameLeap: [*const ::core::ffi::c_char; 14];
-    static monthsPerYear: [::core::ffi::c_int; 19];
-    static FrenchMonthName: [*const ::core::ffi::c_char; 14];
-    static DayNameShort: [*const ::core::ffi::c_char; 7];
-    static DayNameLong: [*const ::core::ffi::c_char; 7];
-    fn zif_easter_date(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_easter_days(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_jdtounix(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_unixtojd(execute_data: *mut zend_execute_data, return_value: *mut zval);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

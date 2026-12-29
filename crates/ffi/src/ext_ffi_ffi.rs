@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_ffi_ffi_parser::zend_ffi_parse_decl;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -9,6 +10,11 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 // Round 535: c2rust emitted ::f128/::num_traits for C long
 // double; replaced by the local crate::f128 (x87 80-bit).
 extern "C" {
+    fn zend_ffi_parse_type(
+        str: *const ::core::ffi::c_char,
+        len: size_t,
+        dcl: *mut zend_ffi_dcl,
+    ) -> zend_result;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -330,12 +336,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn zend_objects_store_put(object: *mut zend_object);
     fn zend_objects_store_del(object: *mut zend_object);
-    fn zend_ffi_parse_decl(str: *const ::core::ffi::c_char, len: size_t) -> zend_result;
-    fn zend_ffi_parse_type(
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-        dcl: *mut zend_ffi_dcl,
-    ) -> zend_result;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
@@ -1378,8 +1378,8 @@ use php_zend_helpers::zend_print_ulong_to_buf;
 use php_zend_helpers::zend_print_long_to_buf;
 
 use php_zend_helpers::zend_object_release;
-
 #[no_mangle]
+
 pub static mut ffi_globals: zend_ffi_globals = _zend_ffi_globals {
     restriction: ZEND_FFI_DISABLED,
     is_cli: false,
@@ -16900,7 +16900,6 @@ pub static mut ffi_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zend_ffi_parser_error(
     mut format: *const ::core::ffi::c_char,
     mut args: ...
@@ -17010,7 +17009,6 @@ unsafe extern "C" fn zend_ffi_finalize_type(mut dcl: *mut zend_ffi_dcl) {
         (*dcl).flags |= ZEND_FFI_DCL_TYPEDEF_NAME as uint32_t;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ffi_is_typedef_name(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,

@@ -291,14 +291,12 @@ unsafe fn _cal_easter(
     (*__z).value.lval = result;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_easter_date(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     _cal_easter(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_easter_days(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

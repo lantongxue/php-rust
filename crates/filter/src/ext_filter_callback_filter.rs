@@ -181,7 +181,6 @@ use php_zend_helpers::zval_get_type;
 
 pub const IS_CALLABLE_SUPPRESS_DEPRECATIONS: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_callback(
     mut value: *mut zval,
     mut flags: zend_long,

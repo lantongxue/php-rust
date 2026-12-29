@@ -9,15 +9,15 @@ pub type _ttinfo = php_zend_layout::TtinfoV2;
 pub type _tlinfo = php_zend_layout::TlinfoV2;
 
 extern "C" {
+    fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
+    fn timelib_time_dtor(t: *mut timelib_time);
+    fn timelib_time_ctor() -> *mut timelib_time;
     fn acos(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn atan2(__y: ::core::ffi::c_double, __x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn cos(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn sin(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn sqrt(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
-    fn timelib_time_ctor() -> *mut timelib_time;
-    fn timelib_time_dtor(t: *mut timelib_time);
 }
 pub type __uint32_t = u32;
 pub type __int64_t = i64;

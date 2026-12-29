@@ -51,7 +51,6 @@ pub unsafe extern "C" fn timelib_day_of_week(
 ) -> timelib_sll {
     return timelib_day_of_week_ex(y, m, d, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_iso_day_of_week(
     mut y: timelib_sll,
     mut m: timelib_sll,
@@ -136,14 +135,12 @@ pub unsafe extern "C" fn timelib_day_of_year(
         + d
         - 1 as timelib_sll;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_days_in_month(
     mut y: timelib_sll,
     mut m: timelib_sll,
 ) -> timelib_sll {
     return crate::date_core::days_in_month(y, m);
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_isoweek_from_date(
     mut y: timelib_sll,
     mut m: timelib_sll,
@@ -237,7 +234,6 @@ pub unsafe extern "C" fn timelib_daynr_from_weeknr(
         });
     return day + (iw - 1 as timelib_sll) * 7 as timelib_sll + id;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_date_from_isodate(
     mut iy: timelib_sll,
     mut iw: timelib_sll,
@@ -293,7 +289,6 @@ pub unsafe extern "C" fn timelib_date_from_isodate(
     }
     *d = daynr;
 }
-#[no_mangle]
 pub extern "C" fn timelib_valid_time(
     mut h: timelib_sll,
     mut i: timelib_sll,
@@ -301,7 +296,6 @@ pub extern "C" fn timelib_valid_time(
 ) -> ::core::ffi::c_int {
     return crate::date_core::valid_time(h, i, s) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_valid_date(
     mut y: timelib_sll,
     mut m: timelib_sll,

@@ -470,11 +470,9 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_release;
 
-#[no_mangle]
 pub static mut curl_CURLFile_class: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut curl_CURLStringFile_class: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -658,7 +656,6 @@ pub unsafe extern "C" fn zim_CURLFile___construct(
     return_value = &raw mut (*execute_data).This;
     curlfile_ctor(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_file_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1035,7 +1032,6 @@ pub unsafe extern "C" fn zim_CURLStringFile___construct(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn curlfile_register_class() {
     curl_CURLFile_class = register_class_CURLFile();
     curl_CURLStringFile_class = register_class_CURLStringFile();

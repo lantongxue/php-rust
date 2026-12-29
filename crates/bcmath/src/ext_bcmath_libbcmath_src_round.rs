@@ -1,14 +1,14 @@
+use crate::ext_bcmath_bcmath::bcmath_globals;
+use crate::ext_bcmath_libbcmath_src_doaddsub::_bc_do_add;
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_ex;
+use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    static mut bcmath_globals: zend_bcmath_globals;
-    fn _bc_do_add(n1: bc_num, n2: bc_num) -> bc_num;
-    fn _bc_new_num_ex(length: size_t, scale: size_t, persistent: bool) -> bc_num;
-    fn _bc_free_num_ex(num: *mut bc_num, persistent: bool);
-    fn bc_is_zero(num: bc_num) -> bool;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -32,7 +32,6 @@ pub const PHP_ROUND_CEILING: zend_long = 5 as zend_long;
 pub const PHP_ROUND_FLOOR: zend_long = 6 as zend_long;
 pub const PHP_ROUND_TOWARD_ZERO: zend_long = 7 as zend_long;
 pub const PHP_ROUND_AWAY_FROM_ZERO: zend_long = 8 as zend_long;
-#[no_mangle]
 pub unsafe extern "C" fn bc_round(
     mut num: bc_num,
     mut precision: zend_long,

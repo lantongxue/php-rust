@@ -1,25 +1,14 @@
+use crate::ext_bcmath_bcmath::bcmath_globals;
+use crate::ext_bcmath_libbcmath_src_compare::_bc_do_compare;
+use crate::ext_bcmath_libbcmath_src_divmod::bc_divmod;
+use crate::ext_bcmath_libbcmath_src_divmod::bc_modulo;
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_ex;
+use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
+use crate::ext_bcmath_libbcmath_src_init::bc_init_num;
+use crate::ext_bcmath_libbcmath_src_neg::bc_is_neg;
+use crate::ext_bcmath_libbcmath_src_recmul::bc_multiply;
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 extern "C" {
-    static mut bcmath_globals: zend_bcmath_globals;
-    fn _bc_do_compare(
-        n1: bc_num,
-        n2: bc_num,
-        scale: size_t,
-        use_sign: bool,
-    ) -> bcmath_compare_result;
-    fn _bc_new_num_ex(length: size_t, scale: size_t, persistent: bool) -> bc_num;
-    fn _bc_free_num_ex(num: *mut bc_num, persistent: bool);
-    fn bc_init_num(num: *mut bc_num);
-    fn bc_is_zero(num: bc_num) -> bool;
-    fn bc_is_neg(num: bc_num) -> bool;
-    fn bc_multiply(n1: bc_num, n2: bc_num, scale: size_t) -> bc_num;
-    fn bc_modulo(num1: bc_num, num2: bc_num, resul: *mut bc_num, scale: size_t) -> bool;
-    fn bc_divmod(
-        num1: bc_num,
-        num2: bc_num,
-        quo: *mut bc_num,
-        rem: *mut bc_num,
-        scale: size_t,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -40,7 +29,6 @@ pub const EXPO_IS_NEGATIVE: raise_mod_status = 3;
 pub const EXPO_HAS_FRACTIONAL: raise_mod_status = 2;
 pub const BASE_HAS_FRACTIONAL: raise_mod_status = 1;
 pub const OK: raise_mod_status = 0;
-#[no_mangle]
 pub unsafe extern "C" fn bc_raisemod(
     mut base: bc_num,
     mut expo: bc_num,

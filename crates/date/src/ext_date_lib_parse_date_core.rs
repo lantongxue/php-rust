@@ -1,4 +1,22 @@
+use crate::ext_date_lib_dow::timelib_date_from_isodate;
+use crate::ext_date_lib_dow::timelib_valid_time;
+use crate::ext_date_lib_dow::timelib_valid_date;
+use crate::ext_date_lib_parse_date_scan_a::timelib_scan;
+use crate::ext_date_lib_parse_tz::timelib_tzinfo_clone;
+use crate::ext_date_lib_timelib::timelib_strncasecmp;
+use crate::ext_date_lib_tm2unixtime::timelib_do_normalize;
 extern "C" {
+    fn timelib_update_from_sse(tm: *mut timelib_time);
+    fn timelib_time_ctor() -> *mut timelib_time;
+    fn timelib_parse_zone(
+        ptr: *mut *const ::core::ffi::c_char,
+        dst: *mut ::core::ffi::c_int,
+        t: *mut timelib_time,
+        tz_not_found: *mut ::core::ffi::c_int,
+        tzdb: *const timelib_tzdb,
+        tz_wrapper: timelib_tz_get_wrapper,
+    ) -> timelib_long;
+    fn timelib_error_container_dtor(errors: *mut timelib_error_container);
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -68,49 +86,9 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn timelib_date_from_isodate(
-        iy: timelib_sll,
-        iw: timelib_sll,
-        id: timelib_sll,
-        y: *mut timelib_sll,
-        m: *mut timelib_sll,
-        d: *mut timelib_sll,
-    );
-    fn timelib_valid_time(
-        h: timelib_sll,
-        i: timelib_sll,
-        s: timelib_sll,
-    ) -> ::core::ffi::c_int;
-    fn timelib_valid_date(
-        y: timelib_sll,
-        m: timelib_sll,
-        d: timelib_sll,
-    ) -> ::core::ffi::c_int;
-    fn timelib_parse_zone(
-        ptr: *mut *const ::core::ffi::c_char,
-        dst: *mut ::core::ffi::c_int,
-        t: *mut timelib_time,
-        tz_not_found: *mut ::core::ffi::c_int,
-        tzdb: *const timelib_tzdb,
-        tz_wrapper: timelib_tz_get_wrapper,
-    ) -> timelib_long;
-    fn timelib_do_normalize(base: *mut timelib_time);
-    fn timelib_update_from_sse(tm: *mut timelib_time);
-    fn timelib_tzinfo_clone(tz: *mut timelib_tzinfo) -> *mut timelib_tzinfo;
-    fn timelib_time_ctor() -> *mut timelib_time;
-    fn timelib_error_container_dtor(errors: *mut timelib_error_container);
     fn timelib_strcasecmp(
         s1: *const ::core::ffi::c_char,
         s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn timelib_strncasecmp(
-        s1: *const ::core::ffi::c_char,
-        s2: *const ::core::ffi::c_char,
-        n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn timelib_scan(
-        s: *mut Scanner,
-        tz_get_wrapper: timelib_tz_get_wrapper,
     ) -> ::core::ffi::c_int;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
@@ -11850,7 +11828,6 @@ pub unsafe extern "C" fn timelib_fill_holes(
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_timezone_id_from_abbr(
     mut abbr: *const ::core::ffi::c_char,
     mut gmtoffset: timelib_long,
@@ -11871,7 +11848,6 @@ pub unsafe extern "C" fn timelib_timezone_id_from_abbr(
         _ => return (*tp).full_tz_name,
     };
 }
-#[no_mangle]
 pub extern "C" fn timelib_timezone_abbreviations_list() -> *const timelib_tz_lookup_table {
     return &raw const timelib_timezone_lookup as *const timelib_tz_lookup_table;
 }

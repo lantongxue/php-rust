@@ -1,3 +1,6 @@
+use crate::ext_curl_interface::curl_globals;
+use crate::ext_curl_interface::curl_share_ce;
+use crate::ext_curl_interface::curl_share_persistent_ce;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -122,8 +125,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    static mut curl_share_ce: *mut zend_class_entry;
-    static mut curl_share_persistent_ce: *mut zend_class_entry;
     fn curl_share_init() -> *mut ::core::ffi::c_void;
     fn curl_share_setopt(
         share: *mut ::core::ffi::c_void,
@@ -132,7 +133,6 @@ extern "C" {
     ) -> CURLSHcode;
     fn curl_share_cleanup(share: *mut ::core::ffi::c_void) -> CURLSHcode;
     fn curl_share_strerror(_: CURLSHcode) -> *const ::core::ffi::c_char;
-    static mut curl_globals: zend_curl_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -456,7 +456,6 @@ extern "C" fn curl_share_from_obj(mut obj: *mut zend_object) -> *mut php_curlsh 
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_curlsh;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_share_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -472,7 +471,6 @@ pub unsafe extern "C" fn zif_curl_share_init(
     sh = curl_share_from_obj((*return_value).value.obj as *mut zend_object);
     (*sh).share = curl_share_init();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_share_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -584,7 +582,6 @@ unsafe fn _php_curl_share_setopt(
     return error as ::core::ffi::c_uint
         == CURLSHE_OK as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_share_setopt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -739,7 +736,6 @@ pub unsafe extern "C" fn zif_curl_share_setopt(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_share_errno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -829,7 +825,6 @@ pub unsafe extern "C" fn zif_curl_share_errno(
     (*__z_0).value.lval = (*sh).err.no as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_share_strerror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -922,7 +917,6 @@ pub unsafe extern "C" fn zif_curl_share_strerror(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_share_init_persistent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1227,7 +1221,6 @@ pub unsafe extern "C" fn zif_curl_share_init_persistent(
     }
     zval_ptr_dtor(&raw mut share_opts_prop);
 }
-#[no_mangle]
 pub unsafe extern "C" fn curl_share_free_persistent_curlsh(mut data: *mut zval) {
     let mut handle: *mut ::core::ffi::c_void = (*data).value.ptr
         as *mut ::core::ffi::c_void;
@@ -1287,7 +1280,6 @@ static mut curl_share_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn curl_share_register_handlers() {
     (*curl_share_ce).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
@@ -1351,7 +1343,6 @@ unsafe extern "C" fn curl_share_persistent_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn curl_share_persistent_register_handlers() {
     (*curl_share_persistent_ce).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object

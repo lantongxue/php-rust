@@ -1,4 +1,17 @@
 extern "C" {
+    fn timelib_parse_zone(
+        ptr: *mut *const ::core::ffi::c_char,
+        dst: *mut ::core::ffi::c_int,
+        t: *mut timelib_time,
+        tz_not_found: *mut ::core::ffi::c_int,
+        tzdb: *const timelib_tzdb,
+        tz_wrapper: timelib_tz_get_wrapper,
+    ) -> timelib_long;
+    fn timelib_daynr_from_weeknr(
+        iy: timelib_sll,
+        iw: timelib_sll,
+        id: timelib_sll,
+    ) -> timelib_sll;
     fn strtod(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -29,19 +42,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn timelib_daynr_from_weeknr(
-        iy: timelib_sll,
-        iw: timelib_sll,
-        id: timelib_sll,
-    ) -> timelib_sll;
-    fn timelib_parse_zone(
-        ptr: *mut *const ::core::ffi::c_char,
-        dst: *mut ::core::ffi::c_int,
-        t: *mut timelib_time,
-        tz_not_found: *mut ::core::ffi::c_int,
-        tzdb: *const timelib_tzdb,
-        tz_wrapper: timelib_tz_get_wrapper,
-    ) -> timelib_long;
     fn timelib_strcasecmp(
         s1: *const ::core::ffi::c_char,
         s2: *const ::core::ffi::c_char,
@@ -966,7 +966,6 @@ unsafe extern "C" fn timelib_set_relative(
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_scan_b(
     mut s: *mut Scanner,
     mut tz_get_wrapper: timelib_tz_get_wrapper,

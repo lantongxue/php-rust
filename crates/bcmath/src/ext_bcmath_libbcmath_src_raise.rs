@@ -1,3 +1,11 @@
+use crate::ext_bcmath_bcmath::bcmath_globals;
+use crate::ext_bcmath_libbcmath_src_div::bc_divide;
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
+use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
+use crate::ext_bcmath_libbcmath_src_num2long::bc_num2long;
+use crate::ext_bcmath_libbcmath_src_recmul::bc_multiply_vector;
+use crate::ext_bcmath_libbcmath_src_rmzero::_bc_rm_leading_zeros;
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 extern "C" {
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -10,27 +18,8 @@ extern "C" {
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    static mut bcmath_globals: zend_bcmath_globals;
-    fn bc_multiply_vector(
-        n1_vector: *const BC_VECTOR,
-        n1_arr_size: size_t,
-        n2_vector: *const BC_VECTOR,
-        n2_arr_size: size_t,
-        prod_vector: *mut BC_VECTOR,
-        prod_arr_size: size_t,
-    );
-    fn _bc_rm_leading_zeros(num: bc_num);
     fn bc_write_bcd_representation(value: uint32_t, str: *mut ::core::ffi::c_char);
     fn bc_parse_chunk_chars(str: *const ::core::ffi::c_char) -> BC_VECTOR;
-    fn _bc_new_num_nonzeroed_ex(
-        length: size_t,
-        scale: size_t,
-        persistent: bool,
-    ) -> bc_num;
-    fn _bc_free_num_ex(num: *mut bc_num, persistent: bool);
-    fn bc_num2long(num: bc_num) -> ::core::ffi::c_long;
-    fn bc_is_zero(num: bc_num) -> bool;
-    fn bc_divide(n1: bc_num, n2: bc_num, quot: *mut bc_num, scale: size_t) -> bool;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -224,7 +213,6 @@ unsafe fn bc_standard_raise(
     _efree(buf as *mut ::core::ffi::c_void);
     return power;
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_raise(
     mut base: bc_num,
     mut exponent: ::core::ffi::c_long,
@@ -341,7 +329,6 @@ pub unsafe extern "C" fn bc_raise(
     }
     return BC_RAISE_STATUS_OK;
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_raise_bc_exponent(
     mut base: bc_num,
     mut expo: bc_num,

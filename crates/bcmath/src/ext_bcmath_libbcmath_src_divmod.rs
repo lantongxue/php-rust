@@ -1,10 +1,10 @@
+use crate::ext_bcmath_libbcmath_src_div::bc_divide;
+use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
+use crate::ext_bcmath_libbcmath_src_init::bc_init_num;
+use crate::ext_bcmath_libbcmath_src_recmul::bc_multiply;
+use crate::ext_bcmath_libbcmath_src_sub::bc_sub;
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 extern "C" {
-    fn _bc_free_num_ex(num: *mut bc_num, persistent: bool);
-    fn bc_init_num(num: *mut bc_num);
-    fn bc_is_zero(num: bc_num) -> bool;
-    fn bc_sub(n1: bc_num, n2: bc_num, scale_min: size_t) -> bc_num;
-    fn bc_multiply(n1: bc_num, n2: bc_num, scale: size_t) -> bc_num;
-    fn bc_divide(n1: bc_num, n2: bc_num, quot: *mut bc_num, scale: size_t) -> bool;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -12,7 +12,6 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-#[no_mangle]
 pub unsafe extern "C" fn bc_divmod(
     mut num1: bc_num,
     mut num2: bc_num,
@@ -54,7 +53,6 @@ pub unsafe extern "C" fn bc_divmod(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_modulo(
     mut num1: bc_num,
     mut num2: bc_num,

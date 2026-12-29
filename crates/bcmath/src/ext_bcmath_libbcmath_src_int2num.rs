@@ -1,6 +1,6 @@
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_ex;
+use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
 extern "C" {
-    fn _bc_new_num_ex(length: size_t, scale: size_t, persistent: bool) -> bc_num;
-    fn _bc_free_num_ex(num: *mut bc_num, persistent: bool);
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -8,7 +8,6 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-#[no_mangle]
 pub unsafe extern "C" fn bc_int2num(mut num: *mut bc_num, mut val: ::core::ffi::c_int) {
     let mut buffer: [::core::ffi::c_char; 30] = [0; 30];
     let mut bptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

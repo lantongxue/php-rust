@@ -1,4 +1,3 @@
-#[no_mangle]
 pub static mut FrenchMonthName: [*const ::core::ffi::c_char; 14] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"Vendemiaire\0" as *const u8 as *const ::core::ffi::c_char,

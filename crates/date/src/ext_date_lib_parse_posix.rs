@@ -1,8 +1,8 @@
 extern "C" {
+    fn timelib_unixtime2gmt(tm: *mut timelib_time, ts: timelib_sll);
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
-    fn timelib_unixtime2gmt(tm: *mut timelib_time, ts: timelib_sll);
 }
 pub type size_t = usize;
 pub type __int32_t = i32;
@@ -247,7 +247,6 @@ unsafe fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
 unsafe fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_trans_info) {
     _efree(ts as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) {
     if php_zend_type_core::ptr_is_present((*ps).std.is_null()) {
         _efree((*ps).std as *mut ::core::ffi::c_void);
@@ -263,7 +262,6 @@ pub unsafe extern "C" fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) 
     }
     _efree(ps as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_parse_posix_str(
     mut posix: *const ::core::ffi::c_char,
 ) -> *mut timelib_posix_str {
@@ -477,7 +475,6 @@ pub unsafe extern "C" fn timelib_get_transitions_for_year(
     }
     (*transitions).count = (*transitions).count.wrapping_add(2 as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_fetch_posix_timezone_offset(
     mut tz: *mut timelib_tzinfo,
     mut ts: timelib_sll,

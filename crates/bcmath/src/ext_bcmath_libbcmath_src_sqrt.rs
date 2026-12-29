@@ -1,23 +1,18 @@
+use crate::ext_bcmath_bcmath::bcmath_globals;
+use crate::ext_bcmath_libbcmath_src_add::bc_add;
+use crate::ext_bcmath_libbcmath_src_compare::bc_compare;
+use crate::ext_bcmath_libbcmath_src_div::bc_divide;
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_ex;
+use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
+use crate::ext_bcmath_libbcmath_src_init::bc_init_num;
+use crate::ext_bcmath_libbcmath_src_int2num::bc_int2num;
+use crate::ext_bcmath_libbcmath_src_nearzero::bc_is_near_zero;
+use crate::ext_bcmath_libbcmath_src_neg::bc_is_neg;
+use crate::ext_bcmath_libbcmath_src_raise::bc_raise_bc_exponent;
+use crate::ext_bcmath_libbcmath_src_recmul::bc_multiply;
+use crate::ext_bcmath_libbcmath_src_sub::bc_sub;
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 extern "C" {
-    static mut bcmath_globals: zend_bcmath_globals;
-    fn _bc_new_num_ex(length: size_t, scale: size_t, persistent: bool) -> bc_num;
-    fn _bc_free_num_ex(num: *mut bc_num, persistent: bool);
-    fn bc_init_num(num: *mut bc_num);
-    fn bc_int2num(num: *mut bc_num, val: ::core::ffi::c_int);
-    fn bc_compare(n1: bc_num, n2: bc_num, scale: size_t) -> bcmath_compare_result;
-    fn bc_is_zero(num: bc_num) -> bool;
-    fn bc_is_near_zero(num: bc_num, scale: size_t) -> bool;
-    fn bc_is_neg(num: bc_num) -> bool;
-    fn bc_add(n1: bc_num, n2: bc_num, scale_min: size_t) -> bc_num;
-    fn bc_sub(n1: bc_num, n2: bc_num, scale_min: size_t) -> bc_num;
-    fn bc_multiply(n1: bc_num, n2: bc_num, scale: size_t) -> bc_num;
-    fn bc_divide(n1: bc_num, n2: bc_num, quot: *mut bc_num, scale: size_t) -> bool;
-    fn bc_raise_bc_exponent(
-        base: bc_num,
-        exponent: bc_num,
-        resul: *mut bc_num,
-        scale: size_t,
-    );
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -31,7 +26,6 @@ pub type bcmath_compare_result = ::core::ffi::c_int;
 pub const BCMATH_RIGHT_GREATER: bcmath_compare_result = -1;
 pub const BCMATH_LEFT_GREATER: bcmath_compare_result = 1;
 pub const BCMATH_EQUAL: bcmath_compare_result = 0;
-#[no_mangle]
 pub unsafe extern "C" fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> bool {
     let local_num: bc_num = *num;
     if bc_is_neg(local_num) {

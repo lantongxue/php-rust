@@ -1654,7 +1654,6 @@ pub unsafe extern "C" fn ftp_mlsd(
         path_len,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn ftp_mlsd_parse_line(
     mut ht: *mut HashTable,
     mut input: *const ::core::ffi::c_char,

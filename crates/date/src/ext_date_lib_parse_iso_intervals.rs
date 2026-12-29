@@ -1,4 +1,9 @@
 extern "C" {
+    fn timelib_time_dtor(t: *mut timelib_time);
+    fn timelib_time_ctor() -> *mut timelib_time;
+    fn timelib_rel_time_dtor(t: *mut timelib_rel_time);
+    fn timelib_rel_time_ctor() -> *mut timelib_rel_time;
+    fn timelib_error_container_dtor(errors: *mut timelib_error_container);
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -51,11 +56,6 @@ extern "C" {
     fn _emalloc_32() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn timelib_rel_time_ctor() -> *mut timelib_rel_time;
-    fn timelib_rel_time_dtor(t: *mut timelib_rel_time);
-    fn timelib_time_ctor() -> *mut timelib_time;
-    fn timelib_time_dtor(t: *mut timelib_time);
-    fn timelib_error_container_dtor(errors: *mut timelib_error_container);
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
 pub type size_t = usize;

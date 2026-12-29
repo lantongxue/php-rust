@@ -1,3 +1,6 @@
+use crate::ext_bcmath_bcmath::bcmath_globals;
+use crate::ext_bcmath_libbcmath_src_convert::bc_copy_and_toggle_bcd;
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, _mm_add_epi8, _mm_cmpeq_epi8, _mm_cmpgt_epi8, _mm_cmplt_epi8,
@@ -13,17 +16,6 @@ pub use ::core::arch::x86_64::{
 // (round 529, after ext_mbstring_mbstring).
 pub type __m128i_u = __m128i;
 extern "C" {
-    static mut bcmath_globals: zend_bcmath_globals;
-    fn bc_copy_and_toggle_bcd(
-        dest: *mut ::core::ffi::c_char,
-        source: *const ::core::ffi::c_char,
-        source_end: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn _bc_new_num_nonzeroed_ex(
-        length: size_t,
-        scale: size_t,
-        persistent: bool,
-    ) -> bc_num;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -97,7 +89,6 @@ unsafe fn bc_skip_zero_reverse(
     }
     return scanner;
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_str2num(
     mut num: *mut bc_num,
     mut str: *const ::core::ffi::c_char,

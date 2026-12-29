@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_ftp_ftp::ftp_mlsd_parse_line;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -16,6 +17,145 @@ pub struct ssl_session_st {
     _private: [u8; 0],
 }
 extern "C" {
+    fn ftp_syst(ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char;
+    fn ftp_size(
+        ftp: *mut ftpbuf_t,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+    ) -> zend_long;
+    fn ftp_site(
+        ftp: *mut ftpbuf_t,
+        cmd: *const ::core::ffi::c_char,
+        cmd_len: size_t,
+    ) -> bool;
+    fn ftp_rmdir(
+        ftp: *mut ftpbuf_t,
+        dir: *const ::core::ffi::c_char,
+        dir_len: size_t,
+    ) -> bool;
+    fn ftp_rename(
+        ftp: *mut ftpbuf_t,
+        src: *const ::core::ffi::c_char,
+        src_len: size_t,
+        dest: *const ::core::ffi::c_char,
+        dest_len: size_t,
+    ) -> bool;
+    fn ftp_raw(
+        ftp: *mut ftpbuf_t,
+        cmd: *const ::core::ffi::c_char,
+        cmd_len: size_t,
+        return_value: *mut zval,
+    );
+    fn ftp_quit(ftp: *mut ftpbuf_t) -> bool;
+    fn ftp_pwd(ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char;
+    fn ftp_put(
+        ftp: *mut ftpbuf_t,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+        instream: *mut php_stream,
+        type_0: ftptype_t,
+        startpos: zend_long,
+    ) -> bool;
+    fn ftp_pasv(ftp: *mut ftpbuf_t, pasv: ::core::ffi::c_int) -> bool;
+    fn ftp_open(
+        host: *const ::core::ffi::c_char,
+        port: ::core::ffi::c_short,
+        timeout_sec: zend_long,
+    ) -> *mut ftpbuf_t;
+    fn ftp_nlist(
+        ftp: *mut ftpbuf_t,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+    ) -> *mut *mut ::core::ffi::c_char;
+    fn ftp_nb_put(
+        ftp: *mut ftpbuf_t,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+        instream: *mut php_stream,
+        type_0: ftptype_t,
+        startpos: zend_long,
+    ) -> ::core::ffi::c_int;
+    fn ftp_nb_get(
+        ftp: *mut ftpbuf_t,
+        outstream: *mut php_stream,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+        type_0: ftptype_t,
+        resumepos: zend_long,
+    ) -> ::core::ffi::c_int;
+    fn ftp_nb_continue_write(ftp: *mut ftpbuf_t) -> ::core::ffi::c_int;
+    fn ftp_nb_continue_read(ftp: *mut ftpbuf_t) -> ::core::ffi::c_int;
+    fn ftp_mlsd(
+        ftp: *mut ftpbuf_t,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+    ) -> *mut *mut ::core::ffi::c_char;
+    fn ftp_mkdir(
+        ftp: *mut ftpbuf_t,
+        dir: *const ::core::ffi::c_char,
+        dir_len: size_t,
+    ) -> *mut zend_string;
+    fn ftp_mdtm(
+        ftp: *mut ftpbuf_t,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+    ) -> time_t;
+    fn ftp_login(
+        ftp: *mut ftpbuf_t,
+        user: *const ::core::ffi::c_char,
+        user_len: size_t,
+        pass: *const ::core::ffi::c_char,
+        pass_len: size_t,
+    ) -> bool;
+    fn ftp_list(
+        ftp: *mut ftpbuf_t,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+        recursive: ::core::ffi::c_int,
+    ) -> *mut *mut ::core::ffi::c_char;
+    fn ftp_get(
+        ftp: *mut ftpbuf_t,
+        outstream: *mut php_stream,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+        type_0: ftptype_t,
+        resumepos: zend_long,
+    ) -> bool;
+    fn ftp_exec(
+        ftp: *mut ftpbuf_t,
+        cmd: *const ::core::ffi::c_char,
+        cmd_len: size_t,
+    ) -> bool;
+    fn ftp_delete(
+        ftp: *mut ftpbuf_t,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+    ) -> bool;
+    fn ftp_close(ftp: *mut ftpbuf_t);
+    fn ftp_chmod(
+        ftp: *mut ftpbuf_t,
+        mode: ::core::ffi::c_int,
+        filename: *const ::core::ffi::c_char,
+        filename_len: size_t,
+    ) -> bool;
+    fn ftp_chdir(
+        ftp: *mut ftpbuf_t,
+        dir: *const ::core::ffi::c_char,
+        dir_len: size_t,
+    ) -> bool;
+    fn ftp_cdup(ftp: *mut ftpbuf_t) -> bool;
+    fn ftp_append(
+        ftp: *mut ftpbuf_t,
+        path: *const ::core::ffi::c_char,
+        path_len: size_t,
+        instream: *mut php_stream,
+        type_0: ftptype_t,
+    ) -> bool;
+    fn ftp_alloc(
+        ftp: *mut ftpbuf_t,
+        size: zend_long,
+        response: *mut *mut zend_string,
+    ) -> bool;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -202,149 +342,6 @@ extern "C" {
         message: *const ::core::ffi::c_char,
         code: zend_long,
     ) -> *mut zend_object;
-    fn ftp_open(
-        host: *const ::core::ffi::c_char,
-        port: ::core::ffi::c_short,
-        timeout_sec: zend_long,
-    ) -> *mut ftpbuf_t;
-    fn ftp_quit(ftp: *mut ftpbuf_t) -> bool;
-    fn ftp_close(ftp: *mut ftpbuf_t);
-    fn ftp_login(
-        ftp: *mut ftpbuf_t,
-        user: *const ::core::ffi::c_char,
-        user_len: size_t,
-        pass: *const ::core::ffi::c_char,
-        pass_len: size_t,
-    ) -> bool;
-    fn ftp_syst(ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char;
-    fn ftp_pwd(ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char;
-    fn ftp_exec(
-        ftp: *mut ftpbuf_t,
-        cmd: *const ::core::ffi::c_char,
-        cmd_len: size_t,
-    ) -> bool;
-    fn ftp_raw(
-        ftp: *mut ftpbuf_t,
-        cmd: *const ::core::ffi::c_char,
-        cmd_len: size_t,
-        return_value: *mut zval,
-    );
-    fn ftp_chdir(
-        ftp: *mut ftpbuf_t,
-        dir: *const ::core::ffi::c_char,
-        dir_len: size_t,
-    ) -> bool;
-    fn ftp_cdup(ftp: *mut ftpbuf_t) -> bool;
-    fn ftp_mkdir(
-        ftp: *mut ftpbuf_t,
-        dir: *const ::core::ffi::c_char,
-        dir_len: size_t,
-    ) -> *mut zend_string;
-    fn ftp_rmdir(
-        ftp: *mut ftpbuf_t,
-        dir: *const ::core::ffi::c_char,
-        dir_len: size_t,
-    ) -> bool;
-    fn ftp_chmod(
-        ftp: *mut ftpbuf_t,
-        mode: ::core::ffi::c_int,
-        filename: *const ::core::ffi::c_char,
-        filename_len: size_t,
-    ) -> bool;
-    fn ftp_alloc(
-        ftp: *mut ftpbuf_t,
-        size: zend_long,
-        response: *mut *mut zend_string,
-    ) -> bool;
-    fn ftp_nlist(
-        ftp: *mut ftpbuf_t,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-    ) -> *mut *mut ::core::ffi::c_char;
-    fn ftp_list(
-        ftp: *mut ftpbuf_t,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-        recursive: ::core::ffi::c_int,
-    ) -> *mut *mut ::core::ffi::c_char;
-    fn ftp_mlsd_parse_line(
-        ht: *mut HashTable,
-        input: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn ftp_mlsd(
-        ftp: *mut ftpbuf_t,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-    ) -> *mut *mut ::core::ffi::c_char;
-    fn ftp_pasv(ftp: *mut ftpbuf_t, pasv: ::core::ffi::c_int) -> bool;
-    fn ftp_get(
-        ftp: *mut ftpbuf_t,
-        outstream: *mut php_stream,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-        type_0: ftptype_t,
-        resumepos: zend_long,
-    ) -> bool;
-    fn ftp_put(
-        ftp: *mut ftpbuf_t,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-        instream: *mut php_stream,
-        type_0: ftptype_t,
-        startpos: zend_long,
-    ) -> bool;
-    fn ftp_append(
-        ftp: *mut ftpbuf_t,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-        instream: *mut php_stream,
-        type_0: ftptype_t,
-    ) -> bool;
-    fn ftp_size(
-        ftp: *mut ftpbuf_t,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-    ) -> zend_long;
-    fn ftp_mdtm(
-        ftp: *mut ftpbuf_t,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-    ) -> time_t;
-    fn ftp_rename(
-        ftp: *mut ftpbuf_t,
-        src: *const ::core::ffi::c_char,
-        src_len: size_t,
-        dest: *const ::core::ffi::c_char,
-        dest_len: size_t,
-    ) -> bool;
-    fn ftp_delete(
-        ftp: *mut ftpbuf_t,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-    ) -> bool;
-    fn ftp_site(
-        ftp: *mut ftpbuf_t,
-        cmd: *const ::core::ffi::c_char,
-        cmd_len: size_t,
-    ) -> bool;
-    fn ftp_nb_get(
-        ftp: *mut ftpbuf_t,
-        outstream: *mut php_stream,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-        type_0: ftptype_t,
-        resumepos: zend_long,
-    ) -> ::core::ffi::c_int;
-    fn ftp_nb_put(
-        ftp: *mut ftpbuf_t,
-        path: *const ::core::ffi::c_char,
-        path_len: size_t,
-        instream: *mut php_stream,
-        type_0: ftptype_t,
-        startpos: zend_long,
-    ) -> ::core::ffi::c_int;
-    fn ftp_nb_continue_read(ftp: *mut ftpbuf_t) -> ::core::ffi::c_int;
-    fn ftp_nb_continue_write(ftp: *mut ftpbuf_t) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

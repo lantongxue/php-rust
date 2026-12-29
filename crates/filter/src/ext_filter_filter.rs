@@ -1,3 +1,23 @@
+use crate::ext_filter_callback_filter::php_filter_callback;
+use crate::ext_filter_logical_filters::php_filter_int;
+use crate::ext_filter_logical_filters::php_filter_boolean;
+use crate::ext_filter_logical_filters::php_filter_float;
+use crate::ext_filter_logical_filters::php_filter_validate_regexp;
+use crate::ext_filter_logical_filters::php_filter_validate_domain;
+use crate::ext_filter_logical_filters::php_filter_validate_url;
+use crate::ext_filter_logical_filters::php_filter_validate_email;
+use crate::ext_filter_logical_filters::php_filter_validate_ip;
+use crate::ext_filter_logical_filters::php_filter_validate_mac;
+use crate::ext_filter_sanitizing_filters::php_filter_string;
+use crate::ext_filter_sanitizing_filters::php_filter_encoded;
+use crate::ext_filter_sanitizing_filters::php_filter_special_chars;
+use crate::ext_filter_sanitizing_filters::php_filter_full_special_chars;
+use crate::ext_filter_sanitizing_filters::php_filter_unsafe_raw;
+use crate::ext_filter_sanitizing_filters::php_filter_email;
+use crate::ext_filter_sanitizing_filters::php_filter_url;
+use crate::ext_filter_sanitizing_filters::php_filter_number_int;
+use crate::ext_filter_sanitizing_filters::php_filter_number_float;
+use crate::ext_filter_sanitizing_filters::php_filter_add_slashes;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -207,126 +227,6 @@ extern "C" {
         ...
     );
     static mut core_globals: _php_core_globals;
-    fn php_filter_int(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_boolean(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_float(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_validate_regexp(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_validate_domain(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_validate_url(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_validate_email(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_validate_ip(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_validate_mac(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_string(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_encoded(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_special_chars(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_full_special_chars(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_unsafe_raw(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_email(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_url(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_number_int(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_number_float(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_add_slashes(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_filter_callback(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
     fn sapi_register_input_filter(
         input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
         input_filter_init: php_zend_layout::OptExternFn0<::core::ffi::c_uint>,

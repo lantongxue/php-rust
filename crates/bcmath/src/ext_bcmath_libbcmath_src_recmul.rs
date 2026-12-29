@@ -1,3 +1,6 @@
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
+use crate::ext_bcmath_libbcmath_src_rmzero::_bc_rm_leading_zeros;
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 extern "C" {
     fn _safe_emalloc(
         nmemb: size_t,
@@ -5,15 +8,8 @@ extern "C" {
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _bc_rm_leading_zeros(num: bc_num);
     fn bc_write_bcd_representation(value: uint32_t, str: *mut ::core::ffi::c_char);
     fn bc_parse_chunk_chars(str: *const ::core::ffi::c_char) -> BC_VECTOR;
-    fn _bc_new_num_nonzeroed_ex(
-        length: size_t,
-        scale: size_t,
-        persistent: bool,
-    ) -> bc_num;
-    fn bc_is_zero(num: bc_num) -> bool;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -181,7 +177,6 @@ unsafe fn bc_standard_mul(
         _efree(n1_vector as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_multiply(
     mut n1: bc_num,
     mut n2: bc_num,
@@ -233,7 +228,6 @@ pub unsafe extern "C" fn bc_multiply(
     }
     return prod;
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_multiply_vector(
     mut n1_vector: *const BC_VECTOR,
     mut n1_arr_size: size_t,

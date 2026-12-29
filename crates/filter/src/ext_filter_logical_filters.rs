@@ -1,3 +1,4 @@
+use crate::ext_filter_sanitizing_filters::php_filter_url;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -99,12 +100,6 @@ extern "C" {
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     static mut executor_globals: zend_executor_globals;
     fn get_active_function_name() -> *const ::core::ffi::c_char;
-    fn php_filter_url(
-        value: *mut zval,
-        flags: zend_long,
-        option_array: *mut zval,
-        charset: *mut ::core::ffi::c_char,
-    ) -> zend_result;
     // Round 508: bundled-pcre2 rename, mapped like ext_pcre (build.rs).
     #[link_name = "pcre2_match_8"]
     fn php_pcre2_match(
@@ -491,7 +486,6 @@ unsafe extern "C" fn php_filter_parse_hex(
         None => false_0 != 0,
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_int(
     mut value: *mut zval,
     mut flags: zend_long,
@@ -690,7 +684,6 @@ pub unsafe extern "C" fn php_filter_int(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_boolean(
     mut value: *mut zval,
     mut flags: zend_long,
@@ -727,7 +720,6 @@ pub unsafe extern "C" fn php_filter_boolean(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_float(
     mut value: *mut zval,
     mut flags: zend_long,
@@ -1141,7 +1133,6 @@ pub unsafe extern "C" fn php_filter_float(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_validate_regexp(
     mut value: *mut zval,
     mut flags: zend_long,
@@ -1275,7 +1266,6 @@ unsafe extern "C" fn php_filter_validate_domain_ex(
         },
     )
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_validate_domain(
     mut value: *mut zval,
     mut flags: zend_long,
@@ -1332,7 +1322,6 @@ unsafe extern "C" fn php_filter_is_valid_ipv6_hostname(
         None => false,
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_validate_url(
     mut value: *mut zval,
     mut flags: zend_long,
@@ -1481,7 +1470,6 @@ pub unsafe extern "C" fn php_filter_validate_url(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_validate_email(
     mut value: *mut zval,
     mut flags: zend_long,
@@ -1629,7 +1617,6 @@ unsafe extern "C" fn ipv6_get_status_flags(
     *private = p;
     ret
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_validate_ip(
     mut value: *mut zval,
     mut flags: zend_long,
@@ -1825,7 +1812,6 @@ pub unsafe extern "C" fn php_filter_validate_ip(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_filter_validate_mac(
     mut value: *mut zval,
     mut flags: zend_long,

@@ -1,3 +1,30 @@
+use crate::ext_curl_curl_file::curl_CURLFile_class;
+use crate::ext_curl_curl_file::curl_CURLStringFile_class;
+use crate::ext_curl_curl_file::zif_curl_file_create;
+use crate::ext_curl_curl_file::curlfile_register_class;
+use crate::ext_curl_multi::curl_multi_ce;
+use crate::ext_curl_multi::zif_curl_multi_init;
+use crate::ext_curl_multi::zif_curl_multi_add_handle;
+use crate::ext_curl_multi::zif_curl_multi_remove_handle;
+use crate::ext_curl_multi::zif_curl_multi_get_handles;
+use crate::ext_curl_multi::zif_curl_multi_select;
+use crate::ext_curl_multi::zif_curl_multi_exec;
+use crate::ext_curl_multi::zif_curl_multi_getcontent;
+use crate::ext_curl_multi::zif_curl_multi_info_read;
+use crate::ext_curl_multi::zif_curl_multi_close;
+use crate::ext_curl_multi::zif_curl_multi_errno;
+use crate::ext_curl_multi::zif_curl_multi_strerror;
+use crate::ext_curl_multi::zif_curl_multi_setopt;
+use crate::ext_curl_multi::curl_multi_register_handlers;
+use crate::ext_curl_share::zif_curl_share_init;
+use crate::ext_curl_share::zif_curl_share_close;
+use crate::ext_curl_share::zif_curl_share_setopt;
+use crate::ext_curl_share::zif_curl_share_errno;
+use crate::ext_curl_share::zif_curl_share_strerror;
+use crate::ext_curl_share::zif_curl_share_init_persistent;
+use crate::ext_curl_share::curl_share_free_persistent_curlsh;
+use crate::ext_curl_share::curl_share_register_handlers;
+use crate::ext_curl_share::curl_share_persistent_register_handlers;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -452,14 +479,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static mut curl_multi_ce: *mut zend_class_entry;
-    static mut curl_CURLFile_class: *mut zend_class_entry;
-    static mut curl_CURLStringFile_class: *mut zend_class_entry;
-    fn curl_multi_register_handlers();
-    fn curl_share_register_handlers();
-    fn curl_share_persistent_register_handlers();
-    fn curl_share_free_persistent_curlsh(data: *mut zval);
-    fn curlfile_register_class();
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -468,82 +487,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    fn zif_curl_multi_setopt(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_file_create(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_add_handle(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_get_handles(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_close(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_errno(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_exec(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_getcontent(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_info_read(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_init(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_remove_handle(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_select(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_multi_strerror(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_share_close(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_share_errno(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_share_init(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_share_setopt(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_share_strerror(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_curl_share_init_persistent(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2102,7 +2045,6 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-#[no_mangle]
 pub static mut curl_globals: zend_curl_globals = _zend_curl_globals {
     persistent_curlsh: _zend_array {
         gc: _zend_refcounted_h {
@@ -2359,14 +2301,11 @@ pub unsafe extern "C" fn zm_globals_dtor_curl(
 ) {
     zend_hash_destroy(&raw mut (*curl_globals_0).persistent_curlsh);
 }
-#[no_mangle]
 pub static mut curl_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
-#[no_mangle]
 pub static mut curl_share_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut curl_share_persistent_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2841,7 +2780,6 @@ unsafe extern "C" fn curl_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn curl_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
@@ -4462,7 +4400,6 @@ pub unsafe extern "C" fn _php_setup_easy_copy_handlers(
     (*ch).clone = (*source).clone;
     *(*source).clone = (*(*source).clone).wrapping_add(1);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_curl_get_long(mut zv: *mut zval) -> zend_long {
     if (zval_get_type(zv) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
     {

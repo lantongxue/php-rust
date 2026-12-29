@@ -1,6 +1,15 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_date_lib_dow::timelib_iso_day_of_week;
+use crate::ext_date_lib_dow::timelib_days_in_month;
+use crate::ext_date_lib_dow::timelib_isoweek_from_date;
+use crate::ext_date_lib_dow::timelib_valid_date;
+use crate::ext_date_lib_parse_date_core::timelib_timezone_id_from_abbr;
+use crate::ext_date_lib_parse_date_core::timelib_timezone_abbreviations_list;
+use crate::ext_date_lib_parse_tz::timelib_timezone_identifiers_list;
+use crate::ext_date_lib_parse_tz::timelib_timezone_id_is_valid;
+use crate::ext_date_lib_unixtime2tm::timelib_unixtime2date;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -29,6 +38,95 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn timelib_update_ts(time_0: *mut timelib_time, tzi: *mut timelib_tzinfo);
+    fn timelib_update_from_sse(tm: *mut timelib_time);
+    fn timelib_unixtime2local(tm: *mut timelib_time, ts: timelib_sll);
+    fn timelib_unixtime2gmt(tm: *mut timelib_time, ts: timelib_sll);
+    fn timelib_tzinfo_dtor(tz: *mut timelib_tzinfo);
+    fn timelib_time_offset_ctor() -> *mut timelib_time_offset;
+    fn timelib_time_dtor(t: *mut timelib_time);
+    fn timelib_time_ctor() -> *mut timelib_time;
+    fn timelib_time_compare(t1: *mut timelib_time, t2: *mut timelib_time) -> ::core::ffi::c_int;
+    fn timelib_time_clone(orig: *mut timelib_time) -> *mut timelib_time;
+    fn timelib_sub_wall(t: *mut timelib_time, interval: *mut timelib_rel_time)
+        -> *mut timelib_time;
+    fn timelib_sub(t: *mut timelib_time, interval: *mut timelib_rel_time) -> *mut timelib_time;
+    fn timelib_strtotime(
+        s: *const ::core::ffi::c_char,
+        len: size_t,
+        errors: *mut *mut timelib_error_container,
+        tzdb: *const timelib_tzdb,
+        tz_get_wrapper: timelib_tz_get_wrapper,
+    ) -> *mut timelib_time;
+    fn timelib_strtointerval(
+        s: *const ::core::ffi::c_char,
+        len: size_t,
+        begin: *mut *mut timelib_time,
+        end: *mut *mut timelib_time,
+        period: *mut *mut timelib_rel_time,
+        recurrences: *mut ::core::ffi::c_int,
+        errors: *mut *mut timelib_error_container,
+    );
+    fn timelib_set_timezone_from_offset(t: *mut timelib_time, utc_offset: timelib_sll);
+    fn timelib_set_timezone_from_abbr(t: *mut timelib_time, abbr_info: timelib_abbr_info);
+    fn timelib_set_timezone(t: *mut timelib_time, tz: *mut timelib_tzinfo);
+    fn timelib_rel_time_dtor(t: *mut timelib_rel_time);
+    fn timelib_rel_time_ctor() -> *mut timelib_rel_time;
+    fn timelib_rel_time_clone(tz: *mut timelib_rel_time) -> *mut timelib_rel_time;
+    fn timelib_parse_zone(
+        ptr: *mut *const ::core::ffi::c_char,
+        dst: *mut ::core::ffi::c_int,
+        t: *mut timelib_time,
+        tz_not_found: *mut ::core::ffi::c_int,
+        tzdb: *const timelib_tzdb,
+        tz_wrapper: timelib_tz_get_wrapper,
+    ) -> timelib_long;
+    fn timelib_parse_tzfile(
+        timezone: *const ::core::ffi::c_char,
+        tzdb: *const timelib_tzdb,
+        error_code: *mut ::core::ffi::c_int,
+    ) -> *mut timelib_tzinfo;
+    fn timelib_parse_from_format(
+        format: *const ::core::ffi::c_char,
+        s: *const ::core::ffi::c_char,
+        len: size_t,
+        errors: *mut *mut timelib_error_container,
+        tzdb: *const timelib_tzdb,
+        tz_get_wrapper: timelib_tz_get_wrapper,
+    ) -> *mut timelib_time;
+    fn timelib_get_transitions_for_year(
+        tz: *mut timelib_tzinfo,
+        year: timelib_sll,
+        transitions: *mut timelib_posix_transitions,
+    );
+    fn timelib_get_current_offset(t: *mut timelib_time) -> timelib_sll;
+    fn timelib_fill_holes(
+        parsed: *mut timelib_time,
+        now: *mut timelib_time,
+        options: ::core::ffi::c_int,
+    );
+    fn timelib_error_container_dtor(errors: *mut timelib_error_container);
+    fn timelib_diff(one: *mut timelib_time, two: *mut timelib_time) -> *mut timelib_rel_time;
+    fn timelib_daynr_from_weeknr(iy: timelib_sll, iw: timelib_sll, id: timelib_sll) -> timelib_sll;
+    fn timelib_day_of_year(y: timelib_sll, m: timelib_sll, d: timelib_sll) -> timelib_sll;
+    fn timelib_day_of_week(y: timelib_sll, m: timelib_sll, d: timelib_sll) -> timelib_sll;
+    fn timelib_date_to_int(d: *mut timelib_time, error: *mut ::core::ffi::c_int) -> timelib_long;
+    fn timelib_builtin_db() -> *const timelib_tzdb;
+    fn timelib_astro_rise_set_altitude(
+        time_0: *mut timelib_time,
+        lon: ::core::ffi::c_double,
+        lat: ::core::ffi::c_double,
+        altit: ::core::ffi::c_double,
+        upper_limb: ::core::ffi::c_int,
+        h_rise: *mut ::core::ffi::c_double,
+        h_set: *mut ::core::ffi::c_double,
+        ts_rise: *mut timelib_sll,
+        ts_set: *mut timelib_sll,
+        ts_transit: *mut timelib_sll,
+    ) -> ::core::ffi::c_int;
+    fn timelib_add_wall(t: *mut timelib_time, interval: *mut timelib_rel_time)
+        -> *mut timelib_time;
+    fn timelib_add(t: *mut timelib_time, interval: *mut timelib_rel_time) -> *mut timelib_time;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -492,130 +590,11 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         _: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn timelib_day_of_week(y: timelib_sll, m: timelib_sll, d: timelib_sll) -> timelib_sll;
-    fn timelib_iso_day_of_week(y: timelib_sll, m: timelib_sll, d: timelib_sll) -> timelib_sll;
-    fn timelib_day_of_year(y: timelib_sll, m: timelib_sll, d: timelib_sll) -> timelib_sll;
-    fn timelib_daynr_from_weeknr(iy: timelib_sll, iw: timelib_sll, id: timelib_sll) -> timelib_sll;
-    fn timelib_days_in_month(y: timelib_sll, m: timelib_sll) -> timelib_sll;
-    fn timelib_isoweek_from_date(
-        y: timelib_sll,
-        m: timelib_sll,
-        d: timelib_sll,
-        iw: *mut timelib_sll,
-        iy: *mut timelib_sll,
-    );
-    fn timelib_valid_date(y: timelib_sll, m: timelib_sll, d: timelib_sll) -> ::core::ffi::c_int;
-    fn timelib_strtotime(
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        errors: *mut *mut timelib_error_container,
-        tzdb: *const timelib_tzdb,
-        tz_get_wrapper: timelib_tz_get_wrapper,
-    ) -> *mut timelib_time;
-    fn timelib_parse_from_format(
-        format: *const ::core::ffi::c_char,
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        errors: *mut *mut timelib_error_container,
-        tzdb: *const timelib_tzdb,
-        tz_get_wrapper: timelib_tz_get_wrapper,
-    ) -> *mut timelib_time;
-    fn timelib_fill_holes(
-        parsed: *mut timelib_time,
-        now: *mut timelib_time,
-        options: ::core::ffi::c_int,
-    );
-    fn timelib_timezone_id_from_abbr(
-        abbr: *const ::core::ffi::c_char,
-        gmtoffset: timelib_long,
-        isdst: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_char;
-    fn timelib_timezone_abbreviations_list() -> *const timelib_tz_lookup_table;
-    fn timelib_parse_zone(
-        ptr: *mut *const ::core::ffi::c_char,
-        dst: *mut ::core::ffi::c_int,
-        t: *mut timelib_time,
-        tz_not_found: *mut ::core::ffi::c_int,
-        tzdb: *const timelib_tzdb,
-        tz_wrapper: timelib_tz_get_wrapper,
-    ) -> timelib_long;
-    fn timelib_strtointerval(
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        begin: *mut *mut timelib_time,
-        end: *mut *mut timelib_time,
-        period: *mut *mut timelib_rel_time,
-        recurrences: *mut ::core::ffi::c_int,
-        errors: *mut *mut timelib_error_container,
-    );
-    fn timelib_update_ts(time_0: *mut timelib_time, tzi: *mut timelib_tzinfo);
-    fn timelib_unixtime2date(
-        ts: timelib_sll,
-        y: *mut timelib_sll,
-        m: *mut timelib_sll,
-        d: *mut timelib_sll,
-    );
-    fn timelib_unixtime2gmt(tm: *mut timelib_time, ts: timelib_sll);
-    fn timelib_unixtime2local(tm: *mut timelib_time, ts: timelib_sll);
-    fn timelib_update_from_sse(tm: *mut timelib_time);
-    fn timelib_set_timezone_from_offset(t: *mut timelib_time, utc_offset: timelib_sll);
-    fn timelib_set_timezone_from_abbr(t: *mut timelib_time, abbr_info: timelib_abbr_info);
-    fn timelib_set_timezone(t: *mut timelib_time, tz: *mut timelib_tzinfo);
-    fn timelib_timezone_id_is_valid(
-        timezone: *const ::core::ffi::c_char,
-        tzdb: *const timelib_tzdb,
-    ) -> ::core::ffi::c_int;
-    fn timelib_parse_tzfile(
-        timezone: *const ::core::ffi::c_char,
-        tzdb: *const timelib_tzdb,
-        error_code: *mut ::core::ffi::c_int,
-    ) -> *mut timelib_tzinfo;
-    fn timelib_tzinfo_dtor(tz: *mut timelib_tzinfo);
     fn timelib_get_time_zone_info(
         ts: timelib_sll,
         tz: *mut timelib_tzinfo,
     ) -> *mut timelib_time_offset;
-    fn timelib_get_current_offset(t: *mut timelib_time) -> timelib_sll;
-    fn timelib_builtin_db() -> *const timelib_tzdb;
-    fn timelib_timezone_identifiers_list(
-        tzdb: *const timelib_tzdb,
-        count: *mut ::core::ffi::c_int,
-    ) -> *const timelib_tzdb_index_entry;
-    fn timelib_rel_time_ctor() -> *mut timelib_rel_time;
-    fn timelib_rel_time_dtor(t: *mut timelib_rel_time);
-    fn timelib_rel_time_clone(tz: *mut timelib_rel_time) -> *mut timelib_rel_time;
-    fn timelib_time_ctor() -> *mut timelib_time;
-    fn timelib_time_dtor(t: *mut timelib_time);
-    fn timelib_time_clone(orig: *mut timelib_time) -> *mut timelib_time;
-    fn timelib_time_compare(t1: *mut timelib_time, t2: *mut timelib_time) -> ::core::ffi::c_int;
-    fn timelib_time_offset_ctor() -> *mut timelib_time_offset;
     fn timelib_time_offset_dtor(t: *mut timelib_time_offset);
-    fn timelib_error_container_dtor(errors: *mut timelib_error_container);
-    fn timelib_date_to_int(d: *mut timelib_time, error: *mut ::core::ffi::c_int) -> timelib_long;
-    fn timelib_astro_rise_set_altitude(
-        time_0: *mut timelib_time,
-        lon: ::core::ffi::c_double,
-        lat: ::core::ffi::c_double,
-        altit: ::core::ffi::c_double,
-        upper_limb: ::core::ffi::c_int,
-        h_rise: *mut ::core::ffi::c_double,
-        h_set: *mut ::core::ffi::c_double,
-        ts_rise: *mut timelib_sll,
-        ts_set: *mut timelib_sll,
-        ts_transit: *mut timelib_sll,
-    ) -> ::core::ffi::c_int;
-    fn timelib_diff(one: *mut timelib_time, two: *mut timelib_time) -> *mut timelib_rel_time;
-    fn timelib_add(t: *mut timelib_time, interval: *mut timelib_rel_time) -> *mut timelib_time;
-    fn timelib_add_wall(t: *mut timelib_time, interval: *mut timelib_rel_time)
-        -> *mut timelib_time;
-    fn timelib_sub(t: *mut timelib_time, interval: *mut timelib_rel_time) -> *mut timelib_time;
-    fn timelib_sub_wall(t: *mut timelib_time, interval: *mut timelib_rel_time)
-        -> *mut timelib_time;
-    fn timelib_get_transitions_for_year(
-        tz: *mut timelib_tzinfo,
-        year: timelib_sll,
-        transitions: *mut timelib_posix_transitions,
-    );
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,

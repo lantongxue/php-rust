@@ -1,10 +1,10 @@
+use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero_for_scale;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn bc_is_zero_for_scale(num: bc_num, scale: size_t) -> bool;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -43,7 +43,6 @@ extern "C" fn bc_compare_get_result_val(
         return BCMATH_LEFT_GREATER
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn _bc_do_compare(
     mut n1: bc_num,
     mut n2: bc_num,
@@ -164,7 +163,6 @@ pub unsafe extern "C" fn _bc_do_compare(
     }
     return BCMATH_EQUAL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_compare(
     mut n1: bc_num,
     mut n2: bc_num,

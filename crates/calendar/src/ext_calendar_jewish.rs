@@ -1,4 +1,3 @@
-#[no_mangle]
 pub static monthsPerYear: [::core::ffi::c_int; 19] = [
     12 as ::core::ffi::c_int,
     12 as ::core::ffi::c_int,
@@ -20,7 +19,6 @@ pub static monthsPerYear: [::core::ffi::c_int; 19] = [
     12 as ::core::ffi::c_int,
     13 as ::core::ffi::c_int,
 ];
-#[no_mangle]
 pub static mut JewishMonthNameLeap: [*const ::core::ffi::c_char; 14] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"Tishri\0" as *const u8 as *const ::core::ffi::c_char,
@@ -37,7 +35,6 @@ pub static mut JewishMonthNameLeap: [*const ::core::ffi::c_char; 14] = [
     b"Av\0" as *const u8 as *const ::core::ffi::c_char,
     b"Elul\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut JewishMonthName: [*const ::core::ffi::c_char; 14] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"Tishri\0" as *const u8 as *const ::core::ffi::c_char,
@@ -54,7 +51,6 @@ pub static mut JewishMonthName: [*const ::core::ffi::c_char; 14] = [
     b"Av\0" as *const u8 as *const ::core::ffi::c_char,
     b"Elul\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut JewishMonthHebNameLeap: [*const ::core::ffi::c_char; 14] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xFA\xF9\xF8\xE9\0" as *const u8 as *const ::core::ffi::c_char,
@@ -71,7 +67,6 @@ pub static mut JewishMonthHebNameLeap: [*const ::core::ffi::c_char; 14] = [
     b"\xE0\xE1\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE0\xEC\xE5\xEC\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub static mut JewishMonthHebName: [*const ::core::ffi::c_char; 14] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xFA\xF9\xF8\xE9\0" as *const u8 as *const ::core::ffi::c_char,

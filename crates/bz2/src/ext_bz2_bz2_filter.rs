@@ -1164,7 +1164,6 @@ unsafe extern "C" fn php_bz2_filter_create(
     }
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
 }
-#[no_mangle]
 pub static php_bz2_filter_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {
         create_filter: Some(

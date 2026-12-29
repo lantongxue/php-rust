@@ -1,3 +1,6 @@
+use crate::ext_curl_interface::curl_ce;
+use crate::ext_curl_interface::curl_cast_object;
+use crate::ext_curl_interface::php_curl_get_long;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -11,6 +14,10 @@ pub struct curl_pushheaders {
     _private: [u8; 0],
 }
 extern "C" {
+    fn init_curl_handle_into_zval(curl: *mut zval) -> *mut php_curl;
+    fn _php_setup_easy_copy_handlers(ch: *mut php_curl, source: *mut php_curl);
+    fn _php_curl_verify_handlers(ch: *mut php_curl, reporterror: bool);
+    fn _php_curl_cleanup_handle(_: *mut php_curl);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -193,7 +200,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mut curl_ce: *mut zend_class_entry;
     fn curl_multi_init() -> *mut ::core::ffi::c_void;
     fn curl_multi_add_handle(
         multi_handle: *mut ::core::ffi::c_void,
@@ -229,16 +235,6 @@ extern "C" {
         h: *mut curl_pushheaders,
         num: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn init_curl_handle_into_zval(curl: *mut zval) -> *mut php_curl;
-    fn _php_curl_cleanup_handle(_: *mut php_curl);
-    fn _php_curl_verify_handlers(ch: *mut php_curl, reporterror: bool);
-    fn _php_setup_easy_copy_handlers(ch: *mut php_curl, source: *mut php_curl);
-    fn php_curl_get_long(zv: *mut zval) -> zend_long;
-    fn curl_cast_object(
-        obj: *mut zend_object,
-        result: *mut zval,
-        type_0: ::core::ffi::c_int,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -856,7 +852,6 @@ use php_zend_helpers::zend_object_alloc;
 
 use php_zend_helpers::smart_str_0;
 
-#[no_mangle]
 pub static mut curl_multi_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -865,7 +860,6 @@ extern "C" fn curl_multi_from_obj(obj: &mut zend_object) -> *mut php_curlm {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
         .wrapping_offset(-(112 as ::core::ffi::c_ulong as isize)) as *mut php_curlm;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -903,7 +897,6 @@ pub unsafe extern "C" fn zif_curl_multi_init(
         0 as ::core::ffi::c_uchar,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_add_handle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1082,7 +1075,6 @@ unsafe fn _php_curl_multi_find_easy_handle(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_remove_handle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1236,7 +1228,6 @@ pub unsafe extern "C" fn zif_curl_multi_remove_handle(
     (*__z_1).value.lval = error as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_get_handles(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1349,7 +1340,6 @@ pub unsafe extern "C" fn zif_curl_multi_get_handles(
         pz_ch = zend_llist_get_next_ex(&raw mut (*mh).easyh, &raw mut pos) as *mut zval;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_select(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1499,7 +1489,6 @@ pub unsafe extern "C" fn zif_curl_multi_select(
     (*__z_2).value.lval = numfds as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1654,7 +1643,6 @@ pub unsafe extern "C" fn zif_curl_multi_exec(
     (*__z_2).value.lval = error as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_getcontent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1762,7 +1750,6 @@ pub unsafe extern "C" fn zif_curl_multi_getcontent(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_info_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1948,7 +1935,6 @@ pub unsafe extern "C" fn zif_curl_multi_info_read(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2047,7 +2033,6 @@ pub unsafe extern "C" fn zif_curl_multi_close(
     }
     zend_llist_clean(&raw mut (*mh).easyh);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_errno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2137,7 +2122,6 @@ pub unsafe extern "C" fn zif_curl_multi_errno(
     (*__z_0).value.lval = (*mh).err.no as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_strerror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2382,7 +2366,6 @@ unsafe fn _php_curl_multi_setopt(
     (*mh).err.no = error as ::core::ffi::c_int;
     return error as ::core::ffi::c_int == CURLM_OK as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_curl_multi_setopt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2641,7 +2624,6 @@ static mut curl_multi_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn curl_multi_register_handlers() {
     (*curl_multi_ce).c2rust_unnamed_0.create_object = Some(
         curl_multi_create_object

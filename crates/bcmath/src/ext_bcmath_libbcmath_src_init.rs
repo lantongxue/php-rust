@@ -1,3 +1,4 @@
+use crate::ext_bcmath_bcmath::bcmath_globals;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
@@ -45,7 +46,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    static mut bcmath_globals: zend_bcmath_globals;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -168,7 +168,6 @@ unsafe fn _bc_new_num_nonzeroed_ex_internal(
         .offset(::core::mem::size_of::<bc_struct>() as usize as isize);
     return temp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _bc_new_num_ex(
     mut length: size_t,
     mut scale: size_t,
@@ -182,7 +181,6 @@ pub unsafe extern "C" fn _bc_new_num_ex(
     );
     return temp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _bc_new_num_nonzeroed_ex(
     mut length: size_t,
     mut scale: size_t,
@@ -190,7 +188,6 @@ pub unsafe extern "C" fn _bc_new_num_nonzeroed_ex(
 ) -> bc_num {
     return _bc_new_num_nonzeroed_ex_internal(length, scale, persistent);
 }
-#[no_mangle]
 pub unsafe extern "C" fn _bc_free_num_ex(mut num: *mut bc_num, mut persistent: bool) {
     if php_zend_type_core::ptr_is_absent((*num).is_null()) {
         return;
@@ -205,7 +202,6 @@ pub unsafe extern "C" fn _bc_free_num_ex(mut num: *mut bc_num, mut persistent: b
     }
     *num = ::core::ptr::null_mut::<bc_struct>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_init_numbers() {
     bcmath_globals._zero_ = _bc_new_num_ex(
         1 as size_t,
@@ -227,7 +223,6 @@ pub unsafe extern "C" fn bc_init_numbers() {
     *(*bcmath_globals._two_).n_value.offset(0 as ::core::ffi::c_int as isize) = 2
         as ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_force_free_number(mut num: *mut bc_num) {
     if true {
         free(*num as *mut ::core::ffi::c_void);
@@ -236,7 +231,6 @@ pub unsafe extern "C" fn bc_force_free_number(mut num: *mut bc_num) {
     };
     *num = ::core::ptr::null_mut::<bc_struct>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn bc_init_num(mut num: *mut bc_num) {
     *num = bc_copy_num(bcmath_globals._zero_);
 }

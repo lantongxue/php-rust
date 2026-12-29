@@ -1,15 +1,11 @@
+use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
+use crate::ext_bcmath_libbcmath_src_rmzero::_bc_rm_leading_zeros;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn _bc_rm_leading_zeros(num: bc_num);
-    fn _bc_new_num_nonzeroed_ex(
-        length: size_t,
-        scale: size_t,
-        persistent: bool,
-    ) -> bc_num;
 }
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
@@ -22,7 +18,6 @@ pub type uint64_t = __uint64_t;
 pub type BC_VECTOR = uint64_t;
 pub const SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);
-#[no_mangle]
 pub unsafe extern "C" fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
     let mut sum: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut sum_len: size_t = (if (*n1).n_len > (*n2).n_len {
@@ -189,7 +184,6 @@ pub unsafe extern "C" fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
     _bc_rm_leading_zeros(sum);
     return sum;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _bc_do_sub(mut n1: bc_num, mut n2: bc_num) -> bc_num {
     let mut diff: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut diff_len: size_t = if ((*n1).n_len >= (*n2).n_len) as ::core::ffi::c_int

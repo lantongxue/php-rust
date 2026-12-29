@@ -1,3 +1,6 @@
+use crate::ext_date_lib_parse_date_scan_b::timelib_scan_b;
+use crate::ext_date_lib_timelib::timelib_time_tz_abbr_update;
+use crate::ext_date_lib_timelib::timelib_strncasecmp;
 extern "C" {
     fn strtod(
         __nptr: *const ::core::ffi::c_char,
@@ -38,23 +41,9 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn timelib_time_tz_abbr_update(
-        tm: *mut timelib_time,
-        tz_abbr: *const ::core::ffi::c_char,
-    );
     fn timelib_strcasecmp(
         s1: *const ::core::ffi::c_char,
         s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn timelib_strncasecmp(
-        s1: *const ::core::ffi::c_char,
-        s2: *const ::core::ffi::c_char,
-        n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn timelib_scan_b(
-        s: *mut Scanner,
-        tz_get_wrapper: timelib_tz_get_wrapper,
-        entry: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
@@ -58447,7 +58436,6 @@ unsafe fn timelib_scan_a(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_scan(
     mut s: *mut Scanner,
     mut tz_get_wrapper: timelib_tz_get_wrapper,
