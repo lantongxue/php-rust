@@ -80,7 +80,6 @@ pub struct phpdbg_btree_position {
     pub cur: zend_ulong,
     pub end: zend_ulong,
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_init(
     mut tree: *mut phpdbg_btree,
     mut depth: zend_ulong,
@@ -90,7 +89,6 @@ pub unsafe extern "C" fn phpdbg_btree_init(
     (*tree).persistent = false;
     (*tree).count = 0 as zend_ulong;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_find(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,
@@ -124,7 +122,6 @@ pub unsafe extern "C" fn phpdbg_btree_find(
     }
     return &raw mut (*branch).result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_find_closest(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,
@@ -236,7 +233,6 @@ pub unsafe extern "C" fn phpdbg_btree_next(
     (*pos).cur = (*result).idx.wrapping_sub(1 as zend_ulong);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_insert_or_update(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,
@@ -474,7 +470,6 @@ pub unsafe extern "C" fn phpdbg_btree_insert_or_update(
     (**branch).result.ptr = ptr;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_delete(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,
@@ -635,7 +630,6 @@ pub unsafe extern "C" fn phpdbg_btree_clean_recursive(
         _efree(start as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_clean(mut tree: *mut phpdbg_btree) {
     if php_zend_type_core::ptr_is_present((*tree).branch.is_null()) {
         phpdbg_btree_clean_recursive((*tree).branch, (*tree).depth, (*tree).persistent);

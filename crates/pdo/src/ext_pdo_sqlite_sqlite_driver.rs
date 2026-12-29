@@ -1,4 +1,9 @@
+use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
+use crate::ext_pdo_sqlite_sqlite_sql_parser::pdo_sqlite_scanner;
 extern "C" {
+    static sqlite_stmt_methods: pdo_stmt_methods;
+    fn php_pdo_get_exception() -> *mut zend_class_entry;
+    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
 
 
 
@@ -145,13 +150,6 @@ extern "C" {
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
-    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn pdo_throw_exception(
-        driver_errcode: ::core::ffi::c_uint,
-        driver_errmsg: *mut ::core::ffi::c_char,
-        pdo_error: *mut pdo_error_type,
-    );
     fn sqlite3_libversion() -> *const ::core::ffi::c_char;
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_exec(
@@ -236,8 +234,6 @@ extern "C" {
         xCompare: php_zend_layout::OptExternFn5<*mut ::core::ffi::c_void, ::core::ffi::c_int, *const ::core::ffi::c_void, ::core::ffi::c_int, *const ::core::ffi::c_void, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn sqlite3_get_autocommit(_: *mut sqlite3) -> ::core::ffi::c_int;
-    fn pdo_sqlite_scanner(s: *mut pdo_scanner_t) -> ::core::ffi::c_int;
-    static sqlite_stmt_methods: pdo_stmt_methods;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
@@ -1782,7 +1778,6 @@ unsafe extern "C" fn php_sqlite3_func_callback(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2028,7 +2023,6 @@ pub unsafe extern "C" fn zim_PDO_SQLite_Ext_sqliteCreateFunction(
 ) {
     pdo_sqlite_create_function_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2289,7 +2283,6 @@ pub unsafe extern "C" fn zim_PDO_SQLite_Ext_sqliteCreateAggregate(
 ) {
     pdo_sqlite_create_aggregate_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

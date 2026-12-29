@@ -5,6 +5,33 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg_bp::phpdbg_export_breakpoints_to_string;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_file;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_method;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_opline_ex;
+use crate::phpdbg_help::phpdbg_do_help_cmd;
+use crate::phpdbg_list::phpdbg_list_file;
+use crate::phpdbg_list::phpdbg_init_list;
+use crate::phpdbg_list::phpdbg_list_update;
+use crate::phpdbg_out::phpdbg_process_print;
+use crate::phpdbg_out::phpdbg_out_internal;
+use crate::phpdbg_print::phpdbg_print_opcodes;
+use crate::phpdbg_prompt::phpdbg_string_init;
+use crate::phpdbg_prompt::phpdbg_init;
+use crate::phpdbg_prompt::phpdbg_compile_stdin;
+use crate::phpdbg_prompt::phpdbg_compile;
+use crate::phpdbg_prompt::phpdbg_execute_ex;
+use crate::phpdbg_prompt::phpdbg_force_interruption;
+use crate::phpdbg_sigsafe::phpdbg_set_sigsafe_mem;
+use crate::phpdbg_sigsafe::phpdbg_clear_sigsafe_mem;
+use crate::phpdbg_utils::phpdbg_resolve_path;
+use crate::phpdbg_utils::phpdbg_set_color_ex;
+use crate::phpdbg_utils::phpdbg_set_prompt;
+use crate::phpdbg_utils::phpdbg_get_terminal_height;
+use crate::phpdbg_watch::phpdbg_watch_efree;
+use crate::phpdbg_watch::phpdbg_setup_watchpoints;
+use crate::phpdbg_watch::phpdbg_destroy_watchpoints;
+use crate::phpdbg_watch::phpdbg_release_watch_elements;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -16,6 +43,27 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn phpdbg_watchpoint_segfault_handler(
+        info: *mut siginfo_t,
+        context: *mut ::core::ffi::c_void,
+    ) -> zend_result;
+    fn phpdbg_set_breakpoint_symbol(
+        func_name: *const ::core::ffi::c_char,
+        func_name_len: size_t,
+    );
+    fn phpdbg_purge_watchpoint_tree();
+    fn phpdbg_print(
+        severity: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+        strfmt: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    fn phpdbg_interactive(
+        allow_async_unsafe: bool,
+        input: *mut ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn phpdbg_do_stdin(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn realloc(
@@ -296,83 +344,6 @@ extern "C" {
     fn php_module_shutdown_wrapper(
         sapi_globals_0: *mut sapi_module_struct,
     ) -> ::core::ffi::c_int;
-    fn phpdbg_set_sigsafe_mem(mem: *mut ::core::ffi::c_char);
-    fn phpdbg_clear_sigsafe_mem();
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_out_internal(
-        fd: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_process_print(
-        fd: ::core::ffi::c_int,
-        type_0: ::core::ffi::c_int,
-        msg: *const ::core::ffi::c_char,
-        msglen: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_resolve_path(_: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn phpdbg_set_color_ex(
-        element: ::core::ffi::c_int,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-    );
-    fn phpdbg_set_prompt(_: *const ::core::ffi::c_char);
-    fn phpdbg_get_terminal_height() -> uint32_t;
-    fn phpdbg_setup_watchpoints();
-    fn phpdbg_destroy_watchpoints();
-    fn phpdbg_release_watch_elements();
-    fn phpdbg_purge_watchpoint_tree();
-    fn phpdbg_watchpoint_segfault_handler(
-        info: *mut siginfo_t,
-        context: *mut ::core::ffi::c_void,
-    ) -> zend_result;
-    fn phpdbg_watch_efree(ptr: *mut ::core::ffi::c_void);
-    fn phpdbg_set_breakpoint_file(
-        filename: *const ::core::ffi::c_char,
-        path_len: size_t,
-        lineno: zend_ulong,
-    );
-    fn phpdbg_set_breakpoint_symbol(
-        func_name: *const ::core::ffi::c_char,
-        func_name_len: size_t,
-    );
-    fn phpdbg_set_breakpoint_method(
-        class_name: *const ::core::ffi::c_char,
-        func_name: *const ::core::ffi::c_char,
-    );
-    fn phpdbg_set_breakpoint_opline_ex(opline: phpdbg_opline_ptr_t);
-    fn phpdbg_export_breakpoints_to_string(str: *mut *mut ::core::ffi::c_char);
-    fn phpdbg_string_init(buffer: *mut ::core::ffi::c_char);
-    fn phpdbg_init(
-        init_file: *mut ::core::ffi::c_char,
-        init_file_len: size_t,
-        use_default: bool,
-    );
-    fn phpdbg_interactive(
-        allow_async_unsafe: bool,
-        input: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_compile() -> ::core::ffi::c_int;
-    fn phpdbg_compile_stdin(code: *mut zend_string) -> ::core::ffi::c_int;
-    fn phpdbg_force_interruption();
-    fn phpdbg_do_stdin(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_execute_ex(execute_data: *mut zend_execute_data);
-    fn phpdbg_list_file(
-        _: *mut zend_string,
-        _: uint32_t,
-        _: ::core::ffi::c_int,
-        _: uint32_t,
-    );
-    fn phpdbg_init_list();
-    fn phpdbg_list_update();
-    fn phpdbg_print_opcodes(function: *const ::core::ffi::c_char);
-    fn phpdbg_do_help_cmd(type_0: *const ::core::ffi::c_char);
     fn zend_vm_kind() -> ::core::ffi::c_int;
     fn php_ini_builder_prepend(
         b: *mut php_ini_builder,
@@ -1403,7 +1374,6 @@ pub static mut phpdbg_globals: zend_phpdbg_globals = _zend_phpdbg_globals {
         as *mut ::core::ffi::c_char,
     lines: 0,
 };
-#[no_mangle]
 pub static mut phpdbg_startup_run: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut phpdbg_booted: bool = false;
 static mut phpdbg_fully_started: bool = false;
@@ -3038,7 +3008,6 @@ unsafe extern "C" fn phpdbg_stdiop_write(
         .php_stdiop_write
         .expect("non-null function pointer")(stream, buf, count);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_register_file_handles() {
     let mut zin: zval = _zval_struct {
         value: _zend_value { lval: 0 },

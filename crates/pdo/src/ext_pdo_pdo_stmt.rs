@@ -1,4 +1,20 @@
+use crate::ext_pdo_pdo::pdo_dbstmt_ce;
+use crate::ext_pdo_pdo::pdo_row_ce;
 extern "C" {
+    fn php_pdo_get_exception() -> *mut zend_class_entry;
+    fn pdo_raise_impl_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        sqlstate: *mut ::core::ffi::c_char,
+        supp: *const ::core::ffi::c_char,
+    );
+    fn pdo_parse_params(
+        stmt: *mut pdo_stmt_t,
+        inquery: *mut zend_string,
+        outquery: *mut *mut zend_string,
+    ) -> ::core::ffi::c_int;
+    fn pdo_hash_methods(dbh: *mut pdo_dbh_object_t, kind: ::core::ffi::c_int) -> bool;
+    fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
 
 
 
@@ -354,22 +370,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     fn _php_stream_memory_open(mode: ::core::ffi::c_int, buf: *mut zend_string) -> *mut php_stream;
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
-    fn pdo_parse_params(
-        stmt: *mut pdo_stmt_t,
-        inquery: *mut zend_string,
-        outquery: *mut *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
-    static mut pdo_dbstmt_ce: *mut zend_class_entry;
-    static mut pdo_row_ce: *mut zend_class_entry;
-    fn pdo_hash_methods(dbh: *mut pdo_dbh_object_t, kind: ::core::ffi::c_int) -> bool;
-    fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
@@ -6603,7 +6603,6 @@ unsafe extern "C" fn pdo_row_new(mut ce: *mut zend_class_entry) -> *mut zend_obj
     object_properties_init(&raw mut (*row).std, ce);
     return &raw mut (*row).std;
 }
-#[no_mangle]
 pub unsafe extern "C" fn pdo_stmt_init() {
     pdo_dbstmt_ce = register_class_PDOStatement(zend_ce_aggregate);
     (*pdo_dbstmt_ce).get_iterator = Some(

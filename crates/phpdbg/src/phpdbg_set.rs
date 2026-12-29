@@ -5,6 +5,16 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg_bp::phpdbg_enable_breakpoint;
+use crate::phpdbg_bp::phpdbg_disable_breakpoint;
+use crate::phpdbg_bp::phpdbg_enable_breakpoints;
+use crate::phpdbg_bp::phpdbg_disable_breakpoints;
+use crate::phpdbg_bp::phpdbg_find_breakbase;
+use crate::phpdbg_utils::phpdbg_get_color;
+use crate::phpdbg_utils::phpdbg_set_color;
+use crate::phpdbg_utils::phpdbg_get_element;
+use crate::phpdbg_utils::phpdbg_set_prompt;
+use crate::phpdbg_utils::phpdbg_get_prompt;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -12,37 +22,21 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
+    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
     fn phpdbg_print(
         severity: ::core::ffi::c_int,
         fd: ::core::ffi::c_int,
         strfmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    fn phpdbg_get_color(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-    ) -> *const phpdbg_color_t;
-    fn phpdbg_set_color(element: ::core::ffi::c_int, color: *const phpdbg_color_t);
-    fn phpdbg_get_element(
-        name: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_set_prompt(_: *const ::core::ffi::c_char);
-    fn phpdbg_get_prompt() -> *const ::core::ffi::c_char;
-    fn phpdbg_enable_breakpoints();
-    fn phpdbg_enable_breakpoint(id: zend_ulong);
-    fn phpdbg_disable_breakpoint(id: zend_ulong);
-    fn phpdbg_disable_breakpoints();
-    fn phpdbg_find_breakbase(id: zend_ulong) -> *mut phpdbg_breakbase_t;
     static mut phpdbg_globals: zend_phpdbg_globals;
-    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
+    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
+    fn free(__ptr: *mut ::core::ffi::c_void);
+    fn memcmp(
+        __s1: *const ::core::ffi::c_void,
+        __s2: *const ::core::ffi::c_void,
+        __n: size_t,
+    ) -> ::core::ffi::c_int;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -385,7 +379,6 @@ pub const PHPDBG_SHOW_REFCOUNTS: ::core::ffi::c_ulonglong = (1
 pub const PHPDBG_HAS_PAGINATION: ::core::ffi::c_ulonglong = (1
     as ::core::ffi::c_ulonglong) << 33 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut phpdbg_set_commands: [phpdbg_command_t; 11] = [_phpdbg_command_t {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     name_len: 0,

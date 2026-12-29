@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg_io::phpdbg_mixed_write;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -12,6 +13,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
+    static mut phpdbg_globals: zend_phpdbg_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
@@ -31,12 +33,6 @@ extern "C" {
     fn gettimeofday(
         __tv: *mut timeval,
         __tz: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    static mut phpdbg_globals: zend_phpdbg_globals;
-    fn phpdbg_mixed_write(
-        fd: ::core::ffi::c_int,
-        ptr: *const ::core::ffi::c_char,
-        len: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
@@ -365,7 +361,6 @@ pub type zend_generator_node = _zend_generator_node;
 pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
 pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35V6<zend_generator>;
 pub type C2RustUnnamed_36 = php_zend_layout::C2rustunnamed36V5<HashTable, zend_generator>;
-#[no_mangle]
 pub unsafe extern "C" fn _phpdbg_asprintf(
     mut buf: *mut *mut ::core::ffi::c_char,
     mut format: *const ::core::ffi::c_char,
@@ -377,7 +372,6 @@ pub unsafe extern "C" fn _phpdbg_asprintf(
     ret = vasprintf(buf, format, va.as_va_list());
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_process_print(
     mut fd: ::core::ffi::c_int,
     mut type_0: ::core::ffi::c_int,
@@ -570,7 +564,6 @@ pub unsafe extern "C" fn phpdbg_free_err_buf() {
 pub unsafe extern "C" fn phpdbg_activate_err_buf(mut active: bool) {
     phpdbg_globals.err_buf.active = active;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_output_err_buf(
     mut strfmt: *const ::core::ffi::c_char,
     mut args: ...
@@ -627,7 +620,6 @@ pub unsafe extern "C" fn phpdbg_log_internal(
     free(buffer as *mut ::core::ffi::c_void);
     return len;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_out_internal(
     mut fd: ::core::ffi::c_int,
     mut fmt: *const ::core::ffi::c_char,

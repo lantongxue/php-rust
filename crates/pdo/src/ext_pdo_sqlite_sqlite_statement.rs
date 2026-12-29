@@ -1,4 +1,17 @@
 extern "C" {
+    fn php_pdo_stmt_set_column_count(stmt: *mut pdo_stmt_t, new_count: ::core::ffi::c_int);
+    fn pdo_raise_impl_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        sqlstate: *mut ::core::ffi::c_char,
+        supp: *const ::core::ffi::c_char,
+    );
+    fn _pdo_sqlite_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        file: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
 
 
 
@@ -112,13 +125,6 @@ extern "C" {
         maxlen: size_t,
         persistent: bool,
     ) -> *mut zend_string;
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
-    fn php_pdo_stmt_set_column_count(stmt: *mut pdo_stmt_t, new_count: ::core::ffi::c_int);
     fn sqlite3_changes(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_stmt_readonly(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
     fn sqlite3_stmt_isexplain(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
@@ -183,12 +189,6 @@ extern "C" {
     fn sqlite3_column_type(_: *mut sqlite3_stmt, iCol: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn sqlite3_finalize(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
     fn sqlite3_reset(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
-    fn _pdo_sqlite_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -12,6 +12,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
+    static mut phpdbg_globals: zend_phpdbg_globals;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -39,7 +40,6 @@ extern "C" {
         __n: size_t,
     ) -> ssize_t;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    static mut phpdbg_globals: zend_phpdbg_globals;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -360,7 +360,6 @@ pub const PHPDBG_HAS_PAGINATION: ::core::ffi::c_ulonglong = (1
     as ::core::ffi::c_ulonglong) << 33 as ::core::ffi::c_int;
 pub const PHPDBG_STDIN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_consume_stdin_line(
     mut buf: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -438,7 +437,6 @@ pub unsafe extern "C" fn phpdbg_consume_stdin_line(
     }
     return bytes;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_mixed_read(
     mut fd: ::core::ffi::c_int,
     mut ptr: *mut ::core::ffi::c_char,
@@ -536,7 +534,6 @@ unsafe fn phpdbg_output_pager(
     }
     return bytes;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_mixed_write(
     mut fd: ::core::ffi::c_int,
     mut ptr: *const ::core::ffi::c_char,

@@ -15,6 +15,13 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn phpdbg_print(
+        severity: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+        strfmt: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    static mut phpdbg_globals: zend_phpdbg_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -152,13 +159,6 @@ extern "C" {
         __cmd: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    static mut phpdbg_globals: zend_phpdbg_globals;
     fn php_addcslashes(
         str: *mut zend_string,
         what: *const ::core::ffi::c_char,
@@ -831,7 +831,6 @@ pub unsafe extern "C" fn phpdbg_is_class_method(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_resolve_path(
     mut path: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -843,7 +842,6 @@ pub unsafe extern "C" fn phpdbg_resolve_path(
     }
     return strdup(&raw mut resolved_name as *mut ::core::ffi::c_char);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_current_file() -> *const ::core::ffi::c_char {
     let mut file: *const ::core::ffi::c_char = zend_get_executed_filename();
     if memcmp(
@@ -857,7 +855,6 @@ pub unsafe extern "C" fn phpdbg_current_file() -> *const ::core::ffi::c_char {
     }
     return file;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_get_function(
     mut fname: *const ::core::ffi::c_char,
     mut cname: *const ::core::ffi::c_char,
@@ -942,7 +939,6 @@ pub unsafe extern "C" fn phpdbg_trim(
     }
     return new;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_get_color(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
@@ -962,14 +958,12 @@ pub unsafe extern "C" fn phpdbg_get_color(
     }
     return ::core::ptr::null::<phpdbg_color_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_set_color(
     mut element: ::core::ffi::c_int,
     mut color: *const phpdbg_color_t,
 ) {
     phpdbg_globals.colors[element as usize] = color;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_set_color_ex(
     mut element: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
@@ -986,7 +980,6 @@ pub unsafe extern "C" fn phpdbg_set_color_ex(
 pub extern "C" fn phpdbg_get_colors() -> *const phpdbg_color_t {
     return &raw const colors as *const phpdbg_color_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_get_element(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -1003,7 +996,6 @@ pub unsafe extern "C" fn phpdbg_get_element(
     }
     return PHPDBG_COLOR_INVALID;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_set_prompt(mut prompt: *const ::core::ffi::c_char) {
     if !phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize].is_null() {
         free(
@@ -1025,7 +1017,6 @@ pub unsafe extern "C" fn phpdbg_set_prompt(mut prompt: *const ::core::ffi::c_cha
     }
     phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize] = strdup(prompt);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_get_prompt() -> *const ::core::ffi::c_char {
     if !phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize].is_null() {
         return phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize];
@@ -1080,7 +1071,6 @@ pub unsafe extern "C" fn phpdbg_get_prompt() -> *const ::core::ffi::c_char {
     }
     return phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize];
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null())
         || php_zend_type_core::ptr_is_absent((*executor_globals.current_execute_data).func.is_null())
@@ -1102,7 +1092,6 @@ pub unsafe extern "C" fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int {
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_get_terminal_width() -> uint32_t {
     let mut columns: uint32_t = 0;
     let mut w: winsize = winsize {
@@ -1120,7 +1109,6 @@ pub unsafe extern "C" fn phpdbg_get_terminal_width() -> uint32_t {
     }) as uint32_t;
     return columns;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_get_terminal_height() -> uint32_t {
     let mut lines: uint32_t = 0;
     let mut w: winsize = winsize {
@@ -1144,7 +1132,6 @@ pub unsafe extern "C" fn phpdbg_set_async_io(mut fd: ::core::ffi::c_int) {
     flags = fcntl(STDIN_FILENO, F_GETFL);
     fcntl(STDIN_FILENO, F_SETFL, flags | FASYNC);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_safe_class_lookup(
     mut name: *const ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_int,
@@ -1202,7 +1189,6 @@ pub unsafe extern "C" fn phpdbg_safe_class_lookup(
         FAILURE as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_get_property_key(
     mut key: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -1224,7 +1210,6 @@ unsafe extern "C" fn phpdbg_parse_variable_arg_wrapper(
     return callback
         .expect("non-null function pointer")(name, len, keyname, keylen, parent, zv);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_parse_variable(
     mut input: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -1255,7 +1240,6 @@ pub unsafe extern "C" fn phpdbg_parse_variable(
         >(callback),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
     mut input: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -1870,14 +1854,12 @@ pub unsafe extern "C" fn phpdbg_parse_variable_with_arg(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_is_auto_global(
     mut name: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return zend_is_auto_global_str(name, len as size_t) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_check_caught_ex(
     mut execute_data: *mut zend_execute_data,
     mut exception: *mut zend_object,
@@ -1967,7 +1949,6 @@ pub unsafe extern "C" fn phpdbg_check_caught_ex(
     }
     return (*op).opcode as ::core::ffi::c_int == ZEND_CATCH;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_short_zval_print(
     mut zv: *mut zval,
     mut maxlen: ::core::ffi::c_int,

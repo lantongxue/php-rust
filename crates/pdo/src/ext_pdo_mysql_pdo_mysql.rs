@@ -1,4 +1,14 @@
 extern "C" {
+    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
+    fn php_pdo_register_driver_specific_ce(
+        driver: *const pdo_driver_t,
+        ce: *mut zend_class_entry,
+    ) -> zend_result;
+    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
+    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
+    static pdo_mysql_driver: pdo_driver_t;
+    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
+    static mut pdo_dbh_ce: *mut zend_class_entry;
 
 
 
@@ -96,17 +106,7 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
-    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
-    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
-    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
-    fn php_pdo_register_driver_specific_ce(
-        driver: *const pdo_driver_t,
-        ce: *mut zend_class_entry,
-    ) -> zend_result;
-    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
-    static pdo_mysql_driver: pdo_driver_t;
     fn mysqlnd_reverse_api_register_api(apiext: *const MYSQLND_REVERSE_API);
 }
 pub type size_t = usize;
@@ -1546,7 +1546,6 @@ pub(crate) unsafe extern "C" fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_objec
 
 static mut pdo_mysql_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut pdo_mysql_globals: zend_pdo_mysql_globals = _zend_pdo_mysql_globals {
     default_socket: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 };

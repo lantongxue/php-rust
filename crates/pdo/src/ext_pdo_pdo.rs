@@ -1,3 +1,8 @@
+use crate::ext_pdo_pdo_dbh::pdo_dbh_init;
+use crate::ext_pdo_pdo_dbh::php_pdo_pdbh_dtor;
+use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_fini_error_table;
+use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_init_error_table;
+use crate::ext_pdo_pdo_stmt::pdo_stmt_init;
 extern "C" {
 
 
@@ -125,11 +130,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn pdo_dbh_init(module_number: ::core::ffi::c_int);
-    fn pdo_stmt_init();
-    fn php_pdo_pdbh_dtor(res: *mut zend_resource);
-    fn pdo_sqlstate_init_error_table();
-    fn pdo_sqlstate_fini_error_table();
     static mut spl_ce_RuntimeException: *mut zend_class_entry;
 }
 pub type __uint8_t = u8;
@@ -682,20 +682,16 @@ use php_zend_helpers::zend_hash_str_exists;
 use php_zend_helpers::zend_hash_str_add_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
-
 #[no_mangle]
+
 pub static mut pdo_dbh_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut pdo_dbstmt_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut pdo_row_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut pdo_exception_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut pdo_driver_hash: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -720,7 +716,6 @@ pub static mut pdo_driver_hash: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub static mut pdo_driver_specific_ce_hash: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -746,7 +741,6 @@ pub static mut pdo_driver_specific_ce_hash: HashTable = _zend_array {
     pDestructor: None,
 };
 static mut le_ppdo: ::core::ffi::c_int = 0;
-#[no_mangle]
 pub unsafe extern "C" fn php_pdo_list_entry() -> ::core::ffi::c_int {
     return le_ppdo;
 }
@@ -950,7 +944,6 @@ pub unsafe extern "C" fn pdo_find_driver(
     return zend_hash_str_find_ptr(&raw mut pdo_driver_hash, name, namelen as size_t)
         as *mut pdo_driver_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_pdo_parse_data_source(
     mut data_source: *const ::core::ffi::c_char,
     mut data_source_len: zend_ulong,

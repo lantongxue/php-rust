@@ -5,6 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg_bp::phpdbg_print_breakpoints;
+use crate::phpdbg_out::phpdbg_out_internal;
+use crate::phpdbg_sigsafe::phpdbg_original_heap_sigsafe_mem;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -16,6 +19,14 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
+    fn phpdbg_print(
+        severity: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+        strfmt: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    static mut phpdbg_globals: zend_phpdbg_globals;
     fn zend_print_zval(expr: *mut zval, indent: ::core::ffi::c_int) -> size_t;
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
@@ -48,21 +59,6 @@ extern "C" {
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
-    fn phpdbg_original_heap_sigsafe_mem() -> *mut zend_mm_heap;
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_out_internal(
-        fd: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_print_breakpoints(type_0: zend_ulong);
-    static mut phpdbg_globals: zend_phpdbg_globals;
-    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -508,7 +504,6 @@ pub const PHPDBG_BREAK_FILE_OPLINE: ::core::ffi::c_int = 9 as ::core::ffi::c_int
 pub const PHPDBG_IN_SIGNAL_HANDLER: ::core::ffi::c_ulonglong = (1
     as ::core::ffi::c_ulonglong) << 31 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut phpdbg_info_commands: [phpdbg_command_t; 11] = [_phpdbg_command_t {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     name_len: 0,

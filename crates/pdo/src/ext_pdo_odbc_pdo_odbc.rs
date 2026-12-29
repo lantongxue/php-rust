@@ -4,6 +4,16 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
+    fn php_pdo_register_driver_specific_ce(
+        driver: *const pdo_driver_t,
+        ce: *mut zend_class_entry,
+    ) -> zend_result;
+    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
+    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
+    static pdo_odbc_driver: pdo_driver_t;
+    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
+    static mut pdo_dbh_ce: *mut zend_class_entry;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -67,15 +77,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
-    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
-    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
-    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
-    fn php_pdo_register_driver_specific_ce(
-        driver: *const pdo_driver_t,
-        ce: *mut zend_class_entry,
-    ) -> zend_result;
-    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     fn cfg_get_string(
         varname: *const ::core::ffi::c_char,
         result: *mut *mut ::core::ffi::c_char,
@@ -86,7 +87,6 @@ extern "C" {
         Value: SQLPOINTER,
         StringLength: SQLINTEGER,
     ) -> SQLRETURN;
-    static pdo_odbc_driver: pdo_driver_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

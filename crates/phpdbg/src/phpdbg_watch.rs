@@ -5,6 +5,17 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg_btree::phpdbg_btree_init;
+use crate::phpdbg_btree::phpdbg_btree_find;
+use crate::phpdbg_btree::phpdbg_btree_find_closest;
+use crate::phpdbg_btree::phpdbg_btree_insert_or_update;
+use crate::phpdbg_btree::phpdbg_btree_delete;
+use crate::phpdbg_btree::phpdbg_btree_clean;
+use crate::phpdbg_out::phpdbg_out_internal;
+use crate::phpdbg_utils::phpdbg_rebuild_symtable;
+use crate::phpdbg_utils::phpdbg_get_property_key;
+use crate::phpdbg_utils::phpdbg_parse_variable_with_arg;
+use crate::phpdbg_utils::phpdbg_is_auto_global;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -15,6 +26,21 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
+    fn phpdbg_print(
+        severity: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+        strfmt: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    static mut phpdbg_globals: zend_phpdbg_globals;
+    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
+    fn phpdbg_btree_next(pos: *mut phpdbg_btree_position) -> *mut phpdbg_btree_result;
+    fn phpdbg_btree_find_between(
+        tree: *mut phpdbg_btree,
+        lower_idx: zend_ulong,
+        higher_idx: zend_ulong,
+    ) -> phpdbg_btree_position;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -118,64 +144,6 @@ extern "C" {
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_scope() -> *mut zend_class_entry;
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_out_internal(
-        fd: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int;
-    fn phpdbg_get_property_key(
-        key: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn phpdbg_parse_variable_with_arg(
-        input: *mut ::core::ffi::c_char,
-        len: size_t,
-        parent: *mut HashTable,
-        i: size_t,
-        callback: phpdbg_parse_var_with_arg_func,
-        step_cb: phpdbg_parse_var_with_arg_func,
-        silent: bool,
-        arg: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_is_auto_global(
-        name: *mut ::core::ffi::c_char,
-        len: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_btree_init(tree: *mut phpdbg_btree, depth: zend_ulong);
-    fn phpdbg_btree_clean(tree: *mut phpdbg_btree);
-    fn phpdbg_btree_find(
-        tree: *mut phpdbg_btree,
-        idx: zend_ulong,
-    ) -> *mut phpdbg_btree_result;
-    fn phpdbg_btree_find_closest(
-        tree: *mut phpdbg_btree,
-        idx: zend_ulong,
-    ) -> *mut phpdbg_btree_result;
-    fn phpdbg_btree_find_between(
-        tree: *mut phpdbg_btree,
-        lower_idx: zend_ulong,
-        higher_idx: zend_ulong,
-    ) -> phpdbg_btree_position;
-    fn phpdbg_btree_next(pos: *mut phpdbg_btree_position) -> *mut phpdbg_btree_result;
-    fn phpdbg_btree_delete(
-        tree: *mut phpdbg_btree,
-        idx: zend_ulong,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_btree_insert_or_update(
-        tree: *mut phpdbg_btree,
-        idx: zend_ulong,
-        ptr: *mut ::core::ffi::c_void,
-        flags: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    static mut phpdbg_globals: zend_phpdbg_globals;
-    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
     fn mprotect(
         __addr: *mut ::core::ffi::c_void,
         __len: size_t,
@@ -1019,7 +987,6 @@ use php_zend_helpers::zend_hash_index_find_ptr;
 pub const __O_CLOEXEC: ::core::ffi::c_int = 0o2000000 as ::core::ffi::c_int;
 pub const O_CLOEXEC: ::core::ffi::c_int = __O_CLOEXEC;
 pub const PHPDBG_BTREE_INSERT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut phpdbg_watch_commands: [phpdbg_command_t; 4] = [_phpdbg_command_t {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     name_len: 0,
@@ -4013,7 +3980,6 @@ pub unsafe extern "C" fn phpdbg_reenable_memory_watches() {
     }
     zend_hash_clean(phpdbg_globals.watchlist_mem);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut page: zend_ulong = 0;
@@ -4093,7 +4059,6 @@ pub unsafe extern "C" fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
     phpdbg_globals.watchpoint_hit = false;
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
     let mut result: *mut phpdbg_btree_result = ::core::ptr::null_mut::<
         phpdbg_btree_result,
@@ -4665,7 +4630,6 @@ pub unsafe extern "C" fn phpdbg_do_watch_array(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_setup_watchpoints() {
     phpdbg_pagesize = sysconf(_SC_PAGESIZE as ::core::ffi::c_int);
     phpdbg_btree_init(
@@ -4775,7 +4739,6 @@ pub unsafe extern "C" fn phpdbg_setup_watchpoints() {
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_destroy_watchpoints() {
     let mut element: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
@@ -4820,7 +4783,6 @@ pub unsafe extern "C" fn phpdbg_destroy_watchpoints() {
     zend_hash_destroy(phpdbg_globals.watchlist_mem_backup);
     free(phpdbg_globals.watchlist_mem_backup as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_release_watch_elements() {
     let mut element: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,

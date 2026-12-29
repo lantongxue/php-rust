@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_lob_stream_ops;
+use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_create_lob_stream;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -13,6 +15,17 @@ pub struct pg_cancel {
     _private: [u8; 0],
 }
 extern "C" {
+    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
+    fn pdo_pgsql_close_lob_streams(dbh: *mut pdo_dbh_t);
+    fn _pdo_pgsql_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        errcode: ::core::ffi::c_int,
+        sqlstate: *const ::core::ffi::c_char,
+        msg: *const ::core::ffi::c_char,
+        file: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     fn strtoul(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -146,7 +159,6 @@ extern "C" {
         mode: ::core::ffi::c_int,
         buf: *mut zend_string,
     ) -> *mut php_stream;
-    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
     fn PQgetCancel(conn: *mut PGconn) -> *mut PGcancel;
     fn PQfreeCancel(cancel: *mut PGcancel);
     fn PQcancel(
@@ -263,22 +275,6 @@ extern "C" {
         lobjId: Oid,
         mode: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _pdo_pgsql_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        errcode: ::core::ffi::c_int,
-        sqlstate: *const ::core::ffi::c_char,
-        msg: *const ::core::ffi::c_char,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn pdo_pgsql_create_lob_stream(
-        pdh: *mut zend_object,
-        lfd: ::core::ffi::c_int,
-        oid: Oid,
-    ) -> *mut php_stream;
-    static pdo_pgsql_lob_stream_ops: php_stream_ops;
-    fn pdo_pgsql_close_lob_streams(dbh: *mut pdo_dbh_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

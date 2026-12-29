@@ -5,6 +5,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg_bp::phpdbg_resolve_pending_file_break;
+use crate::phpdbg_out::phpdbg_out_internal;
+use crate::phpdbg_utils::phpdbg_current_file;
+use crate::phpdbg_utils::phpdbg_safe_class_lookup;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -15,6 +19,15 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
+    fn phpdbg_print(
+        severity: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+        strfmt: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    static mut phpdbg_globals: zend_phpdbg_globals;
+    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -107,27 +120,6 @@ extern "C" {
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_out_internal(
-        fd: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    fn phpdbg_current_file() -> *const ::core::ffi::c_char;
-    fn phpdbg_safe_class_lookup(
-        name: *const ::core::ffi::c_char,
-        name_length: ::core::ffi::c_int,
-        ce: *mut *mut zend_class_entry,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_resolve_pending_file_break(file: *const ::core::ffi::c_char);
-    static mut phpdbg_globals: zend_phpdbg_globals;
-    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -531,7 +523,6 @@ use php_zend_helpers::zend_string_release;
 pub const PHPDBG_IN_EVAL: ::core::ffi::c_ulonglong = (1 as ::core::ffi::c_ulonglong)
     << 12 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut phpdbg_list_commands: [phpdbg_command_t; 5] = [_phpdbg_command_t {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     name_len: 0,
@@ -719,7 +710,6 @@ pub unsafe extern "C" fn phpdbg_do_list_class(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_list_file(
     mut filename: *mut zend_string,
     mut count: uint32_t,
@@ -1636,7 +1626,6 @@ pub unsafe extern "C" fn phpdbg_compile_string(
     }
     return op_array;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_init_list() {
     phpdbg_globals.compile_file = zend_compile_file
        ;
@@ -1652,7 +1641,6 @@ pub unsafe extern "C" fn phpdbg_init_list() {
     )
        ;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_list_update() {
     phpdbg_globals.init_compile_file = zend_compile_file
        ;

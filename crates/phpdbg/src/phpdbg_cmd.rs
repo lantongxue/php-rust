@@ -5,6 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg_io::phpdbg_consume_stdin_line;
+use crate::phpdbg_out::phpdbg_out_internal;
+use crate::phpdbg_utils::phpdbg_get_prompt;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -12,6 +15,19 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
+    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
+    fn phpdbg_print(
+        severity: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+        strfmt: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    static mut phpdbg_globals: zend_phpdbg_globals;
+    fn phpdbg_free_err_buf();
+    fn phpdbg_do_sh(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_do_ev(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_activate_err_buf(active: bool);
     fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -87,26 +103,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_out_internal(
-        fd: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_free_err_buf();
-    fn phpdbg_activate_err_buf(active: bool);
-    static mut phpdbg_globals: zend_phpdbg_globals;
-    fn phpdbg_get_prompt() -> *const ::core::ffi::c_char;
-    fn phpdbg_consume_stdin_line(buf: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_ev(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_sh(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -2316,7 +2312,6 @@ pub unsafe extern "C" fn phpdbg_stack_execute(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_read_input(
     mut buffered: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -2377,7 +2372,6 @@ pub unsafe extern "C" fn phpdbg_read_input(
 pub unsafe extern "C" fn phpdbg_destroy_input(mut input: *mut *mut ::core::ffi::c_char) {
     _efree(*input as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_ask_user_permission(
     mut question: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {

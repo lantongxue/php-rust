@@ -15,6 +15,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    static mut phpdbg_globals: zend_phpdbg_globals;
     fn zend_mm_set_heap(new_heap: *mut zend_mm_heap) -> *mut zend_mm_heap;
     fn zend_mm_startup_ex(
         handlers: *const zend_mm_handlers,
@@ -28,7 +29,6 @@ extern "C" {
     ) -> ssize_t;
     fn siglongjmp(__env: *mut __jmp_buf_tag, __val: ::core::ffi::c_int) -> !;
     static mut executor_globals: zend_executor_globals;
-    static mut phpdbg_globals: zend_phpdbg_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -442,7 +442,6 @@ extern "C" fn zend_mm_mem_free(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {}
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_char) {
     let mut mem: *mut phpdbg_signal_safe_mem = &raw mut phpdbg_globals.sigsafe_mem;
     let phpdbg_handlers: zend_mm_handlers = _zend_mm_handlers {
@@ -462,11 +461,9 @@ pub unsafe extern "C" fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_
     (*mem).heap = zend_mm_startup_ex(&raw const phpdbg_handlers, NULL, 0 as size_t);
     (*mem).old_heap = zend_mm_set_heap((*mem).heap);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_original_heap_sigsafe_mem() -> *mut zend_mm_heap {
     return phpdbg_globals.sigsafe_mem.old_heap;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_clear_sigsafe_mem() {
     zend_mm_set_heap(phpdbg_original_heap_sigsafe_mem());
     phpdbg_globals.sigsafe_mem.mem = ::core::ptr::null_mut::<::core::ffi::c_char>();

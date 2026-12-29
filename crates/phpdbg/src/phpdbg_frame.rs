@@ -5,6 +5,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg_list::phpdbg_list_file;
+use crate::phpdbg_out::phpdbg_out_internal;
+use crate::phpdbg_utils::phpdbg_get_function;
+use crate::phpdbg_utils::phpdbg_short_zval_print;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -15,6 +19,13 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn phpdbg_print(
+        severity: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+        strfmt: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    static mut phpdbg_globals: zend_phpdbg_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -84,38 +95,12 @@ extern "C" {
         options: ::core::ffi::c_int,
         limit: ::core::ffi::c_int,
     );
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_out_internal(
-        fd: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn zend_generator_restore_call_stack(generator: *mut zend_generator);
     fn zend_generator_freeze_call_stack(
         execute_data: *mut zend_execute_data,
     ) -> *mut zend_execute_data;
-    fn phpdbg_get_function(
-        _: *const ::core::ffi::c_char,
-        _: *const ::core::ffi::c_char,
-    ) -> *const zend_function;
-    fn phpdbg_short_zval_print(
-        zv: *mut zval,
-        maxlen: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    static mut phpdbg_globals: zend_phpdbg_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn phpdbg_list_file(
-        _: *mut zend_string,
-        _: uint32_t,
-        _: ::core::ffi::c_int,
-        _: uint32_t,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -680,7 +665,6 @@ unsafe fn phpdbg_append_individual_arg(
     smart_str_appends(s, arg_print);
     _efree(arg_print as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_compile_stackframe(
     mut ex: *mut zend_execute_data,
 ) -> *mut zend_string {
@@ -760,7 +744,6 @@ pub unsafe extern "C" fn phpdbg_print_cur_frame_info() {
     );
     _efree(file as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_restore_frame() {
     if phpdbg_globals.frame.num == 0 as ::core::ffi::c_int {
         return;
@@ -777,7 +760,6 @@ pub unsafe extern "C" fn phpdbg_restore_frame() {
     executor_globals.current_execute_data = phpdbg_globals.frame.execute_data
         as *mut _zend_execute_data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
     let mut execute_data: *mut zend_execute_data = if php_zend_type_core::value_is_nonzero(phpdbg_globals.frame.num) {
         phpdbg_globals.frame.execute_data
@@ -1049,7 +1031,6 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         b")\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_dump_backtrace(mut num: size_t) {
     let mut zbacktrace: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1210,7 +1191,6 @@ pub unsafe extern "C" fn phpdbg_dump_backtrace(mut num: size_t) {
     php_output_deactivate();
     *output_globals_ptr = original_output_globals;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
     let mut s: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if executor_globals.current_execute_data == (*gen).execute_data {

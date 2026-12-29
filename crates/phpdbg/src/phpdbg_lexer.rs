@@ -12,6 +12,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
+    static mut phpdbg_globals: zend_phpdbg_globals;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -28,7 +29,6 @@ extern "C" {
         s: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    static mut phpdbg_globals: zend_phpdbg_globals;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -368,8 +368,8 @@ pub const PHPDBG_error: phpdbg_tokentype = 256;
 pub const END: phpdbg_tokentype = 0;
 pub const PHPDBG_EMPTY: phpdbg_tokentype = -2;
 use php_zend_helpers::atoi;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn phpdbg_init_lexer(
     mut stack: *mut phpdbg_param_t,
     mut input: *mut ::core::ffi::c_char,

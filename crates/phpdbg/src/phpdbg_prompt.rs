@@ -5,6 +5,43 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg::phpdbg_startup_run;
+use crate::phpdbg::phpdbg_register_file_handles;
+use crate::phpdbg_bp::phpdbg_reset_breakpoints;
+use crate::phpdbg_bp::phpdbg_export_breakpoints;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_file;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_method;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_opline;
+use crate::phpdbg_bp::phpdbg_resolve_op_array_breaks;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_method_opline;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_function_opline;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_file_opline;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_expression;
+use crate::phpdbg_bp::phpdbg_find_breakpoint;
+use crate::phpdbg_bp::phpdbg_hit_breakpoint;
+use crate::phpdbg_break::phpdbg_break_commands;
+use crate::phpdbg_cmd::phpdbg_read_input;
+use crate::phpdbg_cmd::phpdbg_ask_user_permission;
+use crate::phpdbg_frame::phpdbg_compile_stackframe;
+use crate::phpdbg_frame::phpdbg_restore_frame;
+use crate::phpdbg_frame::phpdbg_switch_frame;
+use crate::phpdbg_frame::phpdbg_dump_backtrace;
+use crate::phpdbg_frame::phpdbg_open_generator_frame;
+use crate::phpdbg_info::phpdbg_info_commands;
+use crate::phpdbg_io::phpdbg_mixed_read;
+use crate::phpdbg_list::phpdbg_list_commands;
+use crate::phpdbg_list::phpdbg_list_file;
+use crate::phpdbg_out::phpdbg_output_err_buf;
+use crate::phpdbg_out::phpdbg_out_internal;
+use crate::phpdbg_print::phpdbg_print_commands;
+use crate::phpdbg_print::phpdbg_print_opline;
+use crate::phpdbg_set::phpdbg_set_commands;
+use crate::phpdbg_utils::phpdbg_resolve_path;
+use crate::phpdbg_utils::phpdbg_current_file;
+use crate::phpdbg_utils::phpdbg_parse_variable;
+use crate::phpdbg_utils::phpdbg_check_caught_ex;
+use crate::phpdbg_watch::phpdbg_watch_commands;
+use crate::phpdbg_watch::phpdbg_print_changed_zvals;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -16,6 +53,48 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn phpdbg_stack_free(stack: *mut phpdbg_param_t);
+    fn phpdbg_stack_execute(
+        stack: *mut phpdbg_param_t,
+        allow_async_unsafe: bool,
+    ) -> ::core::ffi::c_int;
+    fn phpdbg_set_breakpoint_symbol(
+        func_name: *const ::core::ffi::c_char,
+        func_name_len: size_t,
+    );
+    fn phpdbg_set_breakpoint_opcode(
+        opname: *const ::core::ffi::c_char,
+        opname_len: size_t,
+    );
+    fn phpdbg_print(
+        severity: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+        strfmt: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    fn phpdbg_list_watchpoints();
+    fn phpdbg_list_function_byname(_: *const ::core::ffi::c_char, _: size_t);
+    static phpdbg_help_commands: [phpdbg_command_t; 0];
+    static mut phpdbg_globals: zend_phpdbg_globals;
+    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
+    fn phpdbg_free_err_buf();
+    fn phpdbg_do_print_stack(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_do_print_method(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_do_print_func(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_do_parse(
+        stack: *mut phpdbg_param_t,
+        input: *mut ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn phpdbg_do_list_method(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_do_list_lines(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_do_help(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_destroy_input(input: *mut *mut ::core::ffi::c_char);
+    fn phpdbg_create_var_watchpoint(
+        input: *mut ::core::ffi::c_char,
+        len: size_t,
+    ) -> ::core::ffi::c_int;
+    fn phpdbg_clear_breakpoints();
+    fn phpdbg_activate_err_buf(active: bool);
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,
@@ -345,136 +424,6 @@ extern "C" {
         handle: *mut zend_file_handle,
         mode: ::core::ffi::c_int,
     ) -> zend_result;
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_out_internal(
-        fd: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_free_err_buf();
-    fn phpdbg_activate_err_buf(active: bool);
-    fn phpdbg_output_err_buf(
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_read_input(
-        buffered: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn phpdbg_destroy_input(input: *mut *mut ::core::ffi::c_char);
-    fn phpdbg_ask_user_permission(
-        question: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_stack_execute(
-        stack: *mut phpdbg_param_t,
-        allow_async_unsafe: bool,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_stack_free(stack: *mut phpdbg_param_t);
-    fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    fn phpdbg_current_file() -> *const ::core::ffi::c_char;
-    fn phpdbg_resolve_path(_: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn phpdbg_parse_variable(
-        input: *mut ::core::ffi::c_char,
-        len: size_t,
-        parent: *mut HashTable,
-        i: size_t,
-        callback: phpdbg_parse_var_func,
-        silent: bool,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_check_caught_ex(
-        ex: *mut zend_execute_data,
-        exception: *mut zend_object,
-    ) -> bool;
-    static phpdbg_watch_commands: [phpdbg_command_t; 0];
-    fn phpdbg_create_var_watchpoint(
-        input: *mut ::core::ffi::c_char,
-        len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int;
-    fn phpdbg_list_watchpoints();
-    fn phpdbg_resolve_op_array_breaks(op_array: *mut zend_op_array);
-    fn phpdbg_set_breakpoint_file(
-        filename: *const ::core::ffi::c_char,
-        path_len: size_t,
-        lineno: zend_ulong,
-    );
-    fn phpdbg_set_breakpoint_symbol(
-        func_name: *const ::core::ffi::c_char,
-        func_name_len: size_t,
-    );
-    fn phpdbg_set_breakpoint_method(
-        class_name: *const ::core::ffi::c_char,
-        func_name: *const ::core::ffi::c_char,
-    );
-    fn phpdbg_set_breakpoint_opcode(
-        opname: *const ::core::ffi::c_char,
-        opname_len: size_t,
-    );
-    fn phpdbg_set_breakpoint_opline(opline: zend_ulong);
-    fn phpdbg_set_breakpoint_method_opline(
-        class: *const ::core::ffi::c_char,
-        method: *const ::core::ffi::c_char,
-        opline: zend_ulong,
-    );
-    fn phpdbg_set_breakpoint_function_opline(
-        function: *const ::core::ffi::c_char,
-        opline: zend_ulong,
-    );
-    fn phpdbg_set_breakpoint_file_opline(
-        file: *const ::core::ffi::c_char,
-        opline: zend_ulong,
-    );
-    fn phpdbg_set_breakpoint_expression(
-        expression: *const ::core::ffi::c_char,
-        expression_len: size_t,
-    );
-    fn phpdbg_find_breakpoint(_: *mut zend_execute_data) -> *mut phpdbg_breakbase_t;
-    fn phpdbg_hit_breakpoint(brake: *mut phpdbg_breakbase_t, output: bool);
-    fn phpdbg_reset_breakpoints();
-    fn phpdbg_clear_breakpoints();
-    fn phpdbg_export_breakpoints(handle: *mut FILE);
-    fn phpdbg_do_parse(
-        stack: *mut phpdbg_param_t,
-        input: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_register_file_handles();
-    fn phpdbg_mixed_read(
-        fd: ::core::ffi::c_int,
-        ptr: *mut ::core::ffi::c_char,
-        len: ::core::ffi::c_int,
-        tmo: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    static phpdbg_help_commands: [phpdbg_command_t; 0];
-    fn phpdbg_do_print_method(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_print_func(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_print_stack(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    static phpdbg_print_commands: [phpdbg_command_t; 0];
-    fn phpdbg_print_opline(execute_data: *mut zend_execute_data, ignore_flags: bool);
-    static phpdbg_break_commands: [phpdbg_command_t; 0];
-    static phpdbg_info_commands: [phpdbg_command_t; 0];
-    fn phpdbg_do_list_lines(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_list_method(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_list_function_byname(_: *const ::core::ffi::c_char, _: size_t);
-    fn phpdbg_list_file(
-        _: *mut zend_string,
-        _: uint32_t,
-        _: ::core::ffi::c_int,
-        _: uint32_t,
-    );
-    static phpdbg_list_commands: [phpdbg_command_t; 0];
-    static mut phpdbg_globals: zend_phpdbg_globals;
-    static mut phpdbg_startup_run: ::core::ffi::c_int;
-    fn phpdbg_do_help(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    static phpdbg_set_commands: [phpdbg_command_t; 0];
-    fn phpdbg_compile_stackframe(_: *mut zend_execute_data) -> *mut zend_string;
-    fn phpdbg_restore_frame();
-    fn phpdbg_switch_frame(_: ::core::ffi::c_int);
-    fn phpdbg_dump_backtrace(_: size_t);
-    fn phpdbg_open_generator_frame(_: *mut zend_generator);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1598,7 +1547,6 @@ unsafe fn phpdbg_line_init(
         executor_globals.bailout = __orig_bailout;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_string_init(mut buffer: *mut ::core::ffi::c_char) {
     let mut state: phpdbg_init_state = phpdbg_init_state {
         line: 0 as ::core::ffi::c_int,
@@ -1686,7 +1634,6 @@ pub unsafe extern "C" fn phpdbg_try_file_init(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_init(
     mut init_file: *mut ::core::ffi::c_char,
     mut init_file_len: size_t,
@@ -2035,7 +1982,6 @@ pub unsafe extern "C" fn phpdbg_do_stdin(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_compile_stdin(
     mut code: *mut zend_string,
 ) -> ::core::ffi::c_int {
@@ -2105,7 +2051,6 @@ pub unsafe extern "C" fn phpdbg_compile_stdin(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_compile() -> ::core::ffi::c_int {
     let mut fh: zend_file_handle = _zend_file_handle {
         handle: C2RustUnnamed_15 {
@@ -4489,7 +4434,6 @@ unsafe fn list_code() {
         _efree(file as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
     let mut current_block: u64;
     let mut original_in_execution: bool = phpdbg_globals.in_execution;
@@ -5101,7 +5045,6 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_force_interruption() {
     let mut exception: *mut zend_object = executor_globals.exception;
     let mut data: *mut zend_execute_data = executor_globals.current_execute_data

@@ -1,4 +1,10 @@
 extern "C" {
+    fn pdo_raise_impl_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        sqlstate: *mut ::core::ffi::c_char,
+        supp: *const ::core::ffi::c_char,
+    );
 
 
 
@@ -118,12 +124,6 @@ extern "C" {
         maxlen: size_t,
         persistent: bool,
     ) -> *mut zend_string;
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

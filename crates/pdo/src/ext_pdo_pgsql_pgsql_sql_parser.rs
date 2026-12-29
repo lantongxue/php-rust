@@ -1,6 +1,5 @@
 pub type pdo_scanner_t = _pdo_scanner_t;
 pub type _pdo_scanner_t = php_zend_layout::PdoScanner;
-#[no_mangle]
 pub unsafe extern "C" fn pdo_pgsql_scanner(
     mut s: *mut pdo_scanner_t,
 ) -> ::core::ffi::c_int {

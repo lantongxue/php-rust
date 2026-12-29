@@ -1,4 +1,24 @@
+use crate::ext_pdo_pdo::pdo_dbstmt_ce;
+use crate::ext_pdo_pdo::pdo_exception_ce;
+use crate::ext_pdo_pdo::pdo_driver_hash;
+use crate::ext_pdo_pdo::pdo_driver_specific_ce_hash;
+use crate::ext_pdo_pdo::php_pdo_list_entry;
+use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_state_to_description;
 extern "C" {
+    fn php_pdo_get_exception() -> *mut zend_class_entry;
+    fn pdo_stmt_setup_fetch_mode(
+        stmt: *mut pdo_stmt_t,
+        mode: zend_long,
+        mode_arg_num: uint32_t,
+        args: *mut zval,
+        variadic_num_args: uint32_t,
+    ) -> bool;
+    fn pdo_stmt_describe_columns(stmt: *mut pdo_stmt_t) -> bool;
+    fn pdo_find_driver(
+        name: *const ::core::ffi::c_char,
+        namelen: ::core::ffi::c_int,
+    ) -> *mut pdo_driver_t;
+    static mut pdo_dbh_ce: *mut zend_class_entry;
 
 
 
@@ -302,28 +322,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
-    static mut pdo_driver_hash: HashTable;
-    static mut pdo_driver_specific_ce_hash: HashTable;
-    static mut pdo_exception_ce: *mut zend_class_entry;
-    fn php_pdo_list_entry() -> ::core::ffi::c_int;
-    static mut pdo_dbstmt_ce: *mut zend_class_entry;
-    fn pdo_stmt_describe_columns(stmt: *mut pdo_stmt_t) -> bool;
-    fn pdo_stmt_setup_fetch_mode(
-        stmt: *mut pdo_stmt_t,
-        mode: zend_long,
-        mode_arg_num: uint32_t,
-        args: *mut zval,
-        variadic_num_args: uint32_t,
-    ) -> bool;
-    fn pdo_find_driver(
-        name: *const ::core::ffi::c_char,
-        namelen: ::core::ffi::c_int,
-    ) -> *mut pdo_driver_t;
-    fn pdo_sqlstate_state_to_description(
-        state: *mut ::core::ffi::c_char,
-    ) -> *const ::core::ffi::c_char;
     static mut zend_ce_exception: *mut zend_class_entry;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
@@ -1233,7 +1231,6 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_parameter_attribute;
 
-#[no_mangle]
 pub unsafe extern "C" fn pdo_throw_exception(
     mut driver_errcode: ::core::ffi::c_uint,
     mut driver_errmsg: *mut ::core::ffi::c_char,
@@ -4732,7 +4729,6 @@ static mut pdo_dbh_object_handlers: zend_object_handlers = _zend_object_handlers
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
     pdo_dbh_ce = register_class_PDO();
     (*pdo_dbh_ce).c2rust_unnamed_0.create_object =
@@ -4877,7 +4873,6 @@ pub unsafe extern "C" fn pdo_dbh_new(mut ce: *mut zend_class_entry) -> *mut zend
     (*(*dbh).inner).def_stmt_ce = pdo_dbstmt_ce;
     return &raw mut (*dbh).std;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_pdo_pdbh_dtor(mut res: *mut zend_resource) {
     if php_zend_type_core::ptr_is_present((*res).ptr.is_null()) {
         let mut dbh: *mut pdo_dbh_t = (*res).ptr as *mut pdo_dbh_t;

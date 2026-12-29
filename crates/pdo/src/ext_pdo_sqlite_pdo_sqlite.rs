@@ -1,4 +1,18 @@
+use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_function_internal;
+use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_aggregate_internal;
+use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_collation_internal;
 extern "C" {
+    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
+    fn php_pdo_register_driver_specific_ce(
+        driver: *const pdo_driver_t,
+        ce: *mut zend_class_entry,
+    ) -> zend_result;
+    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
+    fn php_pdo_get_exception() -> *mut zend_class_entry;
+    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
+    static pdo_sqlite_driver: pdo_driver_t;
+    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
+    static mut pdo_dbh_ce: *mut zend_class_entry;
 
 
 
@@ -153,16 +167,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
-    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
-    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
-    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
-    fn php_pdo_register_driver_specific_ce(
-        driver: *const pdo_driver_t,
-        ce: *mut zend_class_entry,
-    ) -> zend_result;
-    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn sqlite3_libversion() -> *const ::core::ffi::c_char;
     fn sqlite3_db_config(_: *mut sqlite3, op: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn sqlite3_free(_: *mut ::core::ffi::c_void);
@@ -196,20 +200,6 @@ extern "C" {
         n: ::core::ffi::c_int,
         iOffset: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static pdo_sqlite_driver: pdo_driver_t;
-    fn pdo_sqlite_create_function_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pdo_sqlite_create_aggregate_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pdo_sqlite_create_collation_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        callback: Option<pdo_sqlite_create_collation_callback>,
-    );
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,

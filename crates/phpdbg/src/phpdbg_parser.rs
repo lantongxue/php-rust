@@ -12,6 +12,18 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
+    fn phpdbg_stack_separate(param: *mut phpdbg_param_t);
+    fn phpdbg_stack_push(stack: *mut phpdbg_param_t, param: *mut phpdbg_param_t);
+    fn phpdbg_print(
+        severity: ::core::ffi::c_int,
+        fd: ::core::ffi::c_int,
+        strfmt: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    fn phpdbg_param_debug(param: *const phpdbg_param_t, msg: *const ::core::ffi::c_char);
+    fn phpdbg_lex(yylval: *mut phpdbg_param_t) -> ::core::ffi::c_int;
+    fn phpdbg_init_lexer(stack: *mut phpdbg_param_t, input: *mut ::core::ffi::c_char);
+    static mut phpdbg_globals: zend_phpdbg_globals;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -25,18 +37,6 @@ extern "C" {
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn phpdbg_init_lexer(stack: *mut phpdbg_param_t, input: *mut ::core::ffi::c_char);
-    fn phpdbg_lex(yylval: *mut phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_stack_push(stack: *mut phpdbg_param_t, param: *mut phpdbg_param_t);
-    fn phpdbg_stack_separate(param: *mut phpdbg_param_t);
-    fn phpdbg_param_debug(param: *const phpdbg_param_t, msg: *const ::core::ffi::c_char);
-    static mut phpdbg_globals: zend_phpdbg_globals;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

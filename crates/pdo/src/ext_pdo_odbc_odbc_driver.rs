@@ -4,6 +4,22 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn php_pdo_get_exception() -> *mut zend_class_entry;
+    fn pdo_raise_impl_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        sqlstate: *mut ::core::ffi::c_char,
+        supp: *const ::core::ffi::c_char,
+    );
+    fn pdo_parse_params(
+        stmt: *mut pdo_stmt_t,
+        inquery: *mut zend_string,
+        outquery: *mut *mut zend_string,
+    ) -> ::core::ffi::c_int;
+    static mut pdo_odbc_pool_on: zend_ulong;
+    static mut pdo_odbc_pool_mode: zend_ulong;
+    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
+    static odbc_stmt_methods: pdo_stmt_methods;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -87,19 +103,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
-    fn pdo_parse_params(
-        stmt: *mut pdo_stmt_t,
-        inquery: *mut zend_string,
-        outquery: *mut *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
-    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     fn php_odbc_connstr_is_quoted(str: *const ::core::ffi::c_char) -> bool;
     fn php_odbc_connstr_should_quote(str: *const ::core::ffi::c_char) -> bool;
     fn php_odbc_connstr_estimate_quote_length(
@@ -194,9 +197,6 @@ extern "C" {
         pcbConnStrOut: *mut SQLSMALLINT,
         fDriverCompletion: SQLUSMALLINT,
     ) -> SQLRETURN;
-    static odbc_stmt_methods: pdo_stmt_methods;
-    static mut pdo_odbc_pool_on: zend_ulong;
-    static mut pdo_odbc_pool_mode: zend_ulong;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,

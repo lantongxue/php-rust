@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
+use crate::ext_pdo_pgsql_pgsql_sql_parser::pdo_pgsql_scanner;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -12,6 +14,15 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type pg_conn = php_zend_layout::PgConn;
 pub type pg_result = php_zend_layout::PgResult;
 extern "C" {
+    static pgsql_stmt_methods: pdo_stmt_methods;
+    fn pdo_parse_params(
+        stmt: *mut pdo_stmt_t,
+        inquery: *mut zend_string,
+        outquery: *mut *mut zend_string,
+    ) -> ::core::ffi::c_int;
+    fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
+    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
+    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     fn strtoul(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -259,19 +270,6 @@ extern "C" {
         __nfds: nfds_t,
         __timeout: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
-    fn pdo_parse_params(
-        stmt: *mut pdo_stmt_t,
-        inquery: *mut zend_string,
-        outquery: *mut *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
-    fn pdo_throw_exception(
-        driver_errcode: ::core::ffi::c_uint,
-        driver_errmsg: *mut ::core::ffi::c_char,
-        pdo_error: *mut pdo_error_type,
-    );
     static mut file_globals: php_file_globals;
     fn PQconnectdb(conninfo: *const ::core::ffi::c_char) -> *mut PGconn;
     fn PQfinish(conn: *mut PGconn);
@@ -377,8 +375,6 @@ extern "C" {
     fn lo_creat(conn: *mut PGconn, mode: ::core::ffi::c_int) -> Oid;
     fn lo_unlink(conn: *mut PGconn, lobjId: Oid) -> ::core::ffi::c_int;
     fn PQlibVersion() -> ::core::ffi::c_int;
-    fn pdo_pgsql_scanner(s: *mut pdo_scanner_t) -> ::core::ffi::c_int;
-    static pgsql_stmt_methods: pdo_stmt_methods;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_append_printf(
@@ -1649,7 +1645,6 @@ unsafe extern "C" fn pgsql_lob_seek(
         -(1 as ::core::ffi::c_int)
     };
 }
-#[no_mangle]
 pub static pdo_pgsql_lob_stream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
@@ -1678,7 +1673,6 @@ pub static pdo_pgsql_lob_stream_ops: php_zend_helpers::SyncStatic<php_stream_ops
         set_option: None,
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn pdo_pgsql_create_lob_stream(
     mut dbh: *mut zend_object,
     mut lfd: ::core::ffi::c_int,
@@ -2142,7 +2136,6 @@ unsafe extern "C" fn pdo_pgsql_last_insert_id(
     }
     return id;
 }
-#[no_mangle]
 pub unsafe extern "C" fn pdo_libpq_version(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -2471,7 +2464,6 @@ unsafe fn _pdo_pgsql_send_copy_data(
     zend_string_release_ex(query as *mut zend_string, false_0 != 0);
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2992,7 +2984,6 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyFromArray(
 ) {
     pgsqlCopyFromArray_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3280,7 +3271,6 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyFromFile(
 ) {
     pgsqlCopyFromFile_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pgsqlCopyToFile_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3542,7 +3532,6 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyToFile(
 ) {
     pgsqlCopyToFile_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pgsqlCopyToArray_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3749,7 +3738,6 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyToArray(
 ) {
     pgsqlCopyToArray_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pgsqlLOBCreate_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3828,7 +3816,6 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlLOBCreate(
 ) {
     pgsqlLOBCreate_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pgsqlLOBOpen_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3933,7 +3920,6 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlLOBOpen(
 ) {
     pgsqlLOBOpen_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pgsqlLOBUnlink_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4016,7 +4002,6 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlLOBUnlink(
 ) {
     pgsqlLOBUnlink_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pgsqlGetNotify_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4193,7 +4178,6 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlGetNotify(
 ) {
     pgsqlGetNotify_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pgsqlGetPid_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -1,6 +1,16 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_pgsql_pgsql_driver::pdo_libpq_version;
+use crate::ext_pdo_pgsql_pgsql_driver::pgsqlCopyFromArray_internal;
+use crate::ext_pdo_pgsql_pgsql_driver::pgsqlCopyFromFile_internal;
+use crate::ext_pdo_pgsql_pgsql_driver::pgsqlCopyToFile_internal;
+use crate::ext_pdo_pgsql_pgsql_driver::pgsqlCopyToArray_internal;
+use crate::ext_pdo_pgsql_pgsql_driver::pgsqlLOBCreate_internal;
+use crate::ext_pdo_pgsql_pgsql_driver::pgsqlLOBOpen_internal;
+use crate::ext_pdo_pgsql_pgsql_driver::pgsqlLOBUnlink_internal;
+use crate::ext_pdo_pgsql_pgsql_driver::pgsqlGetNotify_internal;
+use crate::ext_pdo_pgsql_pgsql_driver::pgsqlGetPid_internal;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -9,6 +19,27 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type pg_conn = php_zend_layout::PgConn;
 pub type pg_result = php_zend_layout::PgResult;
 extern "C" {
+    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
+    fn php_pdo_register_driver_specific_ce(
+        driver: *const pdo_driver_t,
+        ce: *mut zend_class_entry,
+    ) -> zend_result;
+    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
+    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
+    static pdo_pgsql_driver: pdo_driver_t;
+    fn pdo_pgsql_cleanup_notice_callback(H: *mut pdo_pgsql_db_handle);
+    fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
+    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
+    static mut pdo_dbh_ce: *mut zend_class_entry;
+    fn _pdo_pgsql_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        errcode: ::core::ffi::c_int,
+        sqlstate: *const ::core::ffi::c_char,
+        msg: *const ::core::ffi::c_char,
+        file: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -109,70 +140,12 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
-    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
-    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
-    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
-    fn php_pdo_register_driver_specific_ce(
-        driver: *const pdo_driver_t,
-        ce: *mut zend_class_entry,
-    ) -> zend_result;
-    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
-    fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
     fn PQfreemem(ptr: *mut ::core::ffi::c_void);
     fn PQescapeIdentifier(
         conn: *mut PGconn,
         str: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut ::core::ffi::c_char;
-    static pdo_pgsql_driver: pdo_driver_t;
-    fn _pdo_pgsql_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        errcode: ::core::ffi::c_int,
-        sqlstate: *const ::core::ffi::c_char,
-        msg: *const ::core::ffi::c_char,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn pdo_pgsql_cleanup_notice_callback(H: *mut pdo_pgsql_db_handle);
-    fn pdo_libpq_version(buf: *mut ::core::ffi::c_char, len: size_t);
-    fn pgsqlCopyFromArray_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pgsqlCopyFromFile_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pgsqlCopyToArray_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pgsqlCopyToFile_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pgsqlLOBCreate_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pgsqlLOBOpen_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pgsqlLOBUnlink_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pgsqlGetNotify_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn pgsqlGetPid_internal(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

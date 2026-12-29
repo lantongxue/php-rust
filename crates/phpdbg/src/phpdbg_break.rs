@@ -2,9 +2,9 @@
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::phpdbg_bp::phpdbg_delete_breakpoint;
 extern "C" {
     fn phpdbg_set_breakpoint_at(param: *const phpdbg_param_t);
-    fn phpdbg_delete_breakpoint(num: zend_ulong);
     static phpdbg_prompt_commands: [phpdbg_command_t; 0];
 }
 pub type __int64_t = i64;
@@ -41,7 +41,6 @@ pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V15;
 pub type phpdbg_command_handler_t = php_zend_layout::PhpdbgCommandHandlerT<phpdbg_param_t>;
 pub type _phpdbg_command_t = php_zend_layout::PhpdbgCommand<phpdbg_command_handler_t>;
 pub type phpdbg_command_t = _phpdbg_command_t;
-#[no_mangle]
 pub static mut phpdbg_break_commands: [phpdbg_command_t; 3] = [_phpdbg_command_t {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     name_len: 0,

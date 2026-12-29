@@ -7,6 +7,15 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
+    fn pdo_odbc_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        statement: HSTMT,
+        what: *mut ::core::ffi::c_char,
+        file: *const ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+    );
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -157,7 +166,6 @@ extern "C" {
         stream: *mut php_stream,
         ssb: *mut php_stream_statbuf,
     ) -> ::core::ffi::c_int;
-    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
     fn SQLBindCol(
         StatementHandle: SQLHSTMT,
         ColumnNumber: SQLUSMALLINT,
@@ -246,14 +254,6 @@ extern "C" {
         cbValueMax: SQLINTEGER,
         pcbValue: *mut SQLINTEGER,
     ) -> SQLRETURN;
-    fn pdo_odbc_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        statement: HSTMT,
-        what: *mut ::core::ffi::c_char,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
