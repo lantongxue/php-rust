@@ -349,7 +349,6 @@ pub unsafe extern "C" fn zif_numfmt_create(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_NumberFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,

@@ -1562,7 +1562,6 @@ pub unsafe extern "C" fn zm_startup_intl(
     return SUCCESS;
 }
 pub const EXPLICIT_CLEANUP_ENV_VAR: [::core::ffi::c_char; 22] = { const __S: &[u8; 22] = b"INTL_EXPLICIT_CLEANUP\0"; let mut __a = [0 as ::core::ffi::c_char; 22]; let mut __i = 0usize; while __i < 22 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1582,7 +1581,6 @@ pub unsafe extern "C" fn zm_shutdown_intl(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub extern "C" fn zm_activate_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1602,7 +1600,6 @@ pub unsafe extern "C" fn zm_deactivate_intl(
     intl_error_reset(::core::ptr::null_mut::<intl_error>());
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_intl(mut zend_module: *mut zend_module_entry) {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let mut tzdata_ver: *const ::core::ffi::c_char = ::core::ptr::null::<

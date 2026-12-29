@@ -120,7 +120,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 use php_lexbor_helpers::lxb_html_document_original_ref;
 
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_media_element_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_media_element_t {
@@ -139,7 +138,6 @@ pub unsafe extern "C" fn lxb_html_media_element_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_ELEMENT;
     return element;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_media_element_interface_destroy(
     mut media_element: *mut lxb_html_media_element_t,
 ) -> *mut lxb_html_media_element_t {

@@ -36,13 +36,11 @@ static KeccakF1600RoundConstants: php_zend_helpers::SyncStatic<[UINT64; 24]> = p
     0x80000001 as ::core::ffi::c_ulonglong,
     0x8000000080008008 as ::core::ffi::c_ulonglong,
 ]);
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_Initialize(state: *mut ::core::ffi::c_void) {
     // Initialization never reads potentially uninitialized caller storage.
     let lanes = php_hash_algorithms::keccak::initialized_lanes();
     { state.cast::<[u64; 25]>().write_unaligned(lanes) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_AddBytesInLane(
     state: *mut ::core::ffi::c_void,
     lanePosition: ::core::ffi::c_uint,
@@ -55,7 +53,6 @@ pub unsafe extern "C" fn KeccakP1600_AddBytesInLane(
     }
     { KeccakP1600_AddBytes(state, data, 8 * lanePosition + offset, length) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_AddLanes(
     state: *mut ::core::ffi::c_void,
     data: *const ::core::ffi::c_uchar,
@@ -86,7 +83,6 @@ pub unsafe extern "C" fn KeccakP1600_AddBytes(
         { p.write_unaligned(lanes) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_OverwriteBytesInLane(
     state: *mut ::core::ffi::c_void,
     lanePosition: ::core::ffi::c_uint,
@@ -99,7 +95,6 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteBytesInLane(
     }
     { KeccakP1600_OverwriteBytes(state, data, 8 * lanePosition + offset, length) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_OverwriteLanes(
     state: *mut ::core::ffi::c_void,
     data: *const ::core::ffi::c_uchar,
@@ -128,7 +123,6 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteBytes(
         { p.write_unaligned(lanes) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_OverwriteWithZeroes(
     state: *mut ::core::ffi::c_void,
     byteCount: ::core::ffi::c_uint,
@@ -146,7 +140,6 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteWithZeroes(
         { p.write_unaligned(lanes) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_Permute_Nrounds(
     state: *mut ::core::ffi::c_void,
     rounds: ::core::ffi::c_uint,
@@ -162,7 +155,6 @@ pub unsafe extern "C" fn KeccakP1600_Permute_Nrounds(
         { lane_state.write_unaligned(lanes) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_Permute_24rounds(state: *mut ::core::ffi::c_void) {
     // The callers provide 200 initialized bytes in the PHP lane representation.
     let lane_state = state.cast::<[u64; 25]>();
@@ -170,12 +162,10 @@ pub unsafe extern "C" fn KeccakP1600_Permute_24rounds(state: *mut ::core::ffi::c
     php_hash_algorithms::keccak::permute_complemented(&mut lanes);
     { lane_state.write_unaligned(lanes); }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_Permute_12rounds(state: *mut ::core::ffi::c_void) {
     // Use the same checked adapter and the final twelve round constants.
     { KeccakP1600_Permute_Nrounds(state, 12) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractBytesInLane(
     state: *const ::core::ffi::c_void,
     lanePosition: ::core::ffi::c_uint,
@@ -188,7 +178,6 @@ pub unsafe extern "C" fn KeccakP1600_ExtractBytesInLane(
     }
     { KeccakP1600_ExtractBytes(state, data, 8 * lanePosition + offset, length) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractLanes(
     state: *const ::core::ffi::c_void,
     data: *mut ::core::ffi::c_uchar,
@@ -216,7 +205,6 @@ pub unsafe extern "C" fn KeccakP1600_ExtractBytes(
         { std::ptr::copy_nonoverlapping(output.as_ptr(), data, len) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractAndAddBytesInLane(
     state: *const ::core::ffi::c_void,
     lanePosition: ::core::ffi::c_uint,
@@ -230,7 +218,6 @@ pub unsafe extern "C" fn KeccakP1600_ExtractAndAddBytesInLane(
     }
     { KeccakP1600_ExtractAndAddBytes(state, input, output, 8 * lanePosition + offset, length) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractAndAddLanes(
     state: *const ::core::ffi::c_void,
     input: *const ::core::ffi::c_uchar,
@@ -262,7 +249,6 @@ pub unsafe extern "C" fn KeccakP1600_ExtractAndAddBytes(
         { std::ptr::copy_nonoverlapping(bytes.as_ptr(), output, len) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakF1600_FastLoop_Absorb(
     state: *mut ::core::ffi::c_void,
     lane_count: ::core::ffi::c_uint,

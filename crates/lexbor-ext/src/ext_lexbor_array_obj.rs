@@ -200,7 +200,6 @@ pub unsafe extern "C" fn lexbor_array_obj_push_wo_cls(
     (*array).length = (*array).length.wrapping_add(1);
     return entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_push_n(
     mut array: *mut lexbor_array_obj_t,
     mut count: size_t,
@@ -233,7 +232,6 @@ pub unsafe extern "C" fn lexbor_array_obj_pop(
         .offset((*array).length.wrapping_mul((*array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_delete(
     mut array: *mut lexbor_array_obj_t,
     mut begin: size_t,
@@ -259,36 +257,30 @@ pub unsafe extern "C" fn lexbor_array_obj_delete(
     );
     (*array).length = (*array).length.wrapping_sub(length);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_erase_noi(mut array: *mut lexbor_array_obj_t) {
     lexbor_array_obj_erase(array);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_get_noi(
     mut array: *mut lexbor_array_obj_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
     return lexbor_array_obj_get(array, idx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_length_noi(
     mut array: *mut lexbor_array_obj_t,
 ) -> size_t {
     return lexbor_array_obj_length(array);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_size_noi(
     mut array: *mut lexbor_array_obj_t,
 ) -> size_t {
     return lexbor_array_obj_size(&*(array));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_struct_size_noi(
     mut array: *mut lexbor_array_obj_t,
 ) -> size_t {
     return lexbor_array_obj_struct_size(&*(array));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_last_noi(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {

@@ -3259,7 +3259,6 @@ pub unsafe extern "C" fn zm_startup_ldap(
     ldap_module_entry.type_0 = type_0 as ::core::ffi::c_uchar;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3267,7 +3266,6 @@ pub unsafe extern "C" fn zm_shutdown_ldap(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_ldap(mut zend_module: *mut zend_module_entry) {
     let mut tmp: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
@@ -3332,7 +3330,6 @@ pub unsafe extern "C" fn zm_info_ldap(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3533,7 +3530,6 @@ unsafe fn _get_lderrno(mut ldap: *mut LDAP) -> ::core::ffi::c_int {
     );
     return lderr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_bind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3601,7 +3597,6 @@ pub unsafe extern "C" fn zif_ldap_bind(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_bind_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3845,7 +3840,6 @@ unsafe extern "C" fn _php_sasl_interact(
     }
     return LDAP_SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_sasl_bind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5103,28 +5097,24 @@ unsafe fn php_ldap_do_search(
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_search(execute_data, return_value, LDAP_SCOPE_BASE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_search(execute_data, return_value, LDAP_SCOPE_ONELEVEL);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_search(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_search(execute_data, return_value, LDAP_SCOPE_SUBTREE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_free_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5154,7 +5144,6 @@ pub unsafe extern "C" fn zif_ldap_free_result(
     ldap_result_free(ldap_result_0);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_count_entries(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5199,7 +5188,6 @@ pub unsafe extern "C" fn zif_ldap_count_entries(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_first_entry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5261,7 +5249,6 @@ pub unsafe extern "C" fn zif_ldap_first_entry(
         (*resultentry).ber = ::core::ptr::null_mut::<BerElement>();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_next_entry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5317,7 +5304,6 @@ pub unsafe extern "C" fn zif_ldap_next_entry(
         (*resultentry_next).ber = ::core::ptr::null_mut::<BerElement>();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_get_entries(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5506,7 +5492,6 @@ pub unsafe extern "C" fn zif_ldap_get_entries(
         num_entries as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_first_attribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5564,7 +5549,6 @@ pub unsafe extern "C" fn zif_ldap_first_attribute(
         ldap_memfree(attribute as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_next_attribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5632,7 +5616,6 @@ pub unsafe extern "C" fn zif_ldap_next_attribute(
         ldap_memfree(attribute as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_get_attributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5828,7 +5811,6 @@ pub unsafe extern "C" fn zif_ldap_get_values_len(
     );
     ldap_value_free_len(ldap_value_len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_get_dn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5882,7 +5864,6 @@ pub unsafe extern "C" fn zif_ldap_get_dn(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_explode_dn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5941,7 +5922,6 @@ pub unsafe extern "C" fn zif_ldap_explode_dn(
     }
     ldap_memvfree(ldap_value as *mut *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_dn2ufn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6832,14 +6812,12 @@ unsafe fn php_ldap_do_modify(
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_modify(execute_data, return_value, PHP_LD_FULL_ADD, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_add_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6853,35 +6831,30 @@ pub unsafe extern "C" fn zif_ldap_mod_replace(
 ) {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_REPLACE, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_mod_replace_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_REPLACE, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_mod_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_ADD, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_mod_add_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_ADD, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_mod_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_DELETE, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_mod_del_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7004,21 +6977,18 @@ unsafe fn php_ldap_do_delete(
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_delete(execute_data, return_value, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_delete_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_delete(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_modify_batch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7522,7 +7492,6 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_errno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7551,7 +7520,6 @@ pub unsafe extern "C" fn zif_ldap_errno(
     (*__z).value.lval = _get_lderrno((*ld).link) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_err2str(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7577,7 +7545,6 @@ pub unsafe extern "C" fn zif_ldap_err2str(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7614,7 +7581,6 @@ pub unsafe extern "C" fn zif_ldap_error(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7715,7 +7681,6 @@ pub unsafe extern "C" fn zif_ldap_compare(
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_get_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7978,7 +7943,6 @@ pub unsafe extern "C" fn zif_ldap_get_option(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_set_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8203,7 +8167,6 @@ pub unsafe extern "C" fn zif_ldap_set_option(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_parse_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8492,7 +8455,6 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_parse_exop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8715,7 +8677,6 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_count_references(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8760,7 +8721,6 @@ pub unsafe extern "C" fn zif_ldap_count_references(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_first_reference(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8822,7 +8782,6 @@ pub unsafe extern "C" fn zif_ldap_first_reference(
         (*resultentry).ber = ::core::ptr::null_mut::<BerElement>();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_next_reference(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8878,7 +8837,6 @@ pub unsafe extern "C" fn zif_ldap_next_reference(
         (*resultentry_next).ber = ::core::ptr::null_mut::<BerElement>();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_parse_reference(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9073,14 +9031,12 @@ unsafe fn php_ldap_do_rename(
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_do_rename(execute_data, return_value, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_rename_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9166,7 +9122,6 @@ unsafe fn _php_ldap_tls_newctx(mut ld: *mut LDAP) -> ::core::ffi::c_int {
         &raw mut val as *const ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_start_tls(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9300,7 +9255,6 @@ unsafe extern "C" fn _ldap_rebind_proc(
     );
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_set_rebind_proc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9380,7 +9334,6 @@ unsafe fn php_ldap_do_escape(
     (*ret).len = p;
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_escape(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10026,21 +9979,18 @@ unsafe fn php_ldap_exop(
         _php_ldap_controls_free(&raw mut lserverctrls);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_exop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_exop(execute_data, return_value, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_exop_sync(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_ldap_exop(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_exop_passwd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10253,7 +10203,6 @@ pub unsafe extern "C" fn zif_ldap_exop_passwd(
         ldap_memfree(errmsg as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_exop_whoami(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10316,7 +10265,6 @@ pub unsafe extern "C" fn zif_ldap_exop_whoami(
         ldap_memfree(lauthzid as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_exop_refresh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -270,7 +270,6 @@ pub static php_hash_ripemd128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD128Init(
     context: *mut PHP_RIPEMD128_CTX,
     _args: *mut HashTable,
@@ -278,7 +277,6 @@ pub unsafe extern "C" fn PHP_RIPEMD128Init(
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_RIPEMD128_CTX::new()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD128Update(
     context: *mut PHP_RIPEMD128_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -291,7 +289,6 @@ pub unsafe extern "C" fn PHP_RIPEMD128Update(
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD128Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_RIPEMD128_CTX,
@@ -350,7 +347,6 @@ pub static php_hash_ripemd160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD160Init(
     context: *mut PHP_RIPEMD160_CTX,
     _args: *mut HashTable,
@@ -358,7 +354,6 @@ pub unsafe extern "C" fn PHP_RIPEMD160Init(
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_RIPEMD160_CTX::new()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD160Update(
     context: *mut PHP_RIPEMD160_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -371,7 +366,6 @@ pub unsafe extern "C" fn PHP_RIPEMD160Update(
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD160Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_RIPEMD160_CTX,
@@ -430,7 +424,6 @@ pub static php_hash_ripemd256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD256Init(
     context: *mut PHP_RIPEMD256_CTX,
     _args: *mut HashTable,
@@ -438,7 +431,6 @@ pub unsafe extern "C" fn PHP_RIPEMD256Init(
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_RIPEMD256_CTX::new()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD256Update(
     context: *mut PHP_RIPEMD256_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -451,7 +443,6 @@ pub unsafe extern "C" fn PHP_RIPEMD256Update(
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD256Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_RIPEMD256_CTX,
@@ -510,7 +501,6 @@ pub static php_hash_ripemd320_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD320Init(
     context: *mut PHP_RIPEMD320_CTX,
     _args: *mut HashTable,
@@ -518,7 +508,6 @@ pub unsafe extern "C" fn PHP_RIPEMD320Init(
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_RIPEMD320_CTX::new()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD320Update(
     context: *mut PHP_RIPEMD320_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -531,7 +520,6 @@ pub unsafe extern "C" fn PHP_RIPEMD320Update(
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_RIPEMD320Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_RIPEMD320_CTX,

@@ -229,7 +229,6 @@ pub unsafe extern "C" fn lexbor_mem_alloc(
         .offset((*(*mem).chunk).length.wrapping_sub(length) as isize) as *mut uint8_t
         as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_calloc(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,
@@ -240,29 +239,24 @@ pub unsafe extern "C" fn lexbor_mem_calloc(
     }
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_current_length_noi(
     mut mem: *mut lexbor_mem_t,
 ) -> size_t {
     return lexbor_mem_current_length(mem);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_current_size_noi(
     mut mem: *mut lexbor_mem_t,
 ) -> size_t {
     return lexbor_mem_current_size(mem);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_chunk_length_noi(
     mut mem: *mut lexbor_mem_t,
 ) -> size_t {
     return lexbor_mem_chunk_length(&*(mem));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mem_align_noi(mut size: size_t) -> size_t {
     return lexbor_mem_align(size);
 }
-#[no_mangle]
 pub extern "C" fn lexbor_mem_align_floor_noi(mut size: size_t) -> size_t {
     return lexbor_mem_align_floor(size);
 }

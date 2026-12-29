@@ -607,7 +607,6 @@ pub unsafe extern "C" fn zif_datefmt_create(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlDateFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -942,7 +941,6 @@ pub unsafe extern "C" fn zif_datefmt_set_timezone(
     set_timezone_impl(dfo, tz_obj, tz_str, return_value);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlDateFormatter_setTimeZone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1738,7 +1736,6 @@ pub unsafe extern "C" fn zif_datefmt_parse(
     parse_common(execute_data, return_value, false, false, None);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlDateFormatter_parseToCalendar(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

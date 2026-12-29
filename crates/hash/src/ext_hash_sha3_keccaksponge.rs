@@ -26,7 +26,6 @@ pub struct KeccakWidth1600_12rounds_SpongeInstanceStruct {
     pub squeezing: ::core::ffi::c_int,
 }
 pub type KeccakWidth1600_12rounds_SpongeInstance = KeccakWidth1600_12rounds_SpongeInstanceStruct;
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_Sponge(
     rate: ::core::ffi::c_uint,
     capacity: ::core::ffi::c_uint,
@@ -80,7 +79,6 @@ pub unsafe extern "C" fn KeccakWidth1600_Sponge(
     }
     0
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_SpongeInitialize(
     instance: *mut KeccakWidth1600_SpongeInstance,
     rate: ::core::ffi::c_uint,
@@ -101,7 +99,6 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeInitialize(
     0
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorb(
     instance: *mut KeccakWidth1600_SpongeInstance,
     data: *const ::core::ffi::c_uchar,
@@ -128,7 +125,6 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorb(
     instance.byteIOIndex = next;
     0
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorbLastFewBits(
     instance: *mut KeccakWidth1600_SpongeInstance,
     suffix: ::core::ffi::c_uchar,
@@ -150,7 +146,6 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorbLastFewBits(
     0
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_SpongeSqueeze(
     instance: *mut KeccakWidth1600_SpongeInstance,
     data: *mut ::core::ffi::c_uchar,
@@ -182,7 +177,6 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeSqueeze(
     }
     0
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_12rounds_Sponge(
     rate: ::core::ffi::c_uint,
     capacity: ::core::ffi::c_uint,
@@ -236,7 +230,6 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_Sponge(
     }
     0
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeInitialize(
     instance: *mut KeccakWidth1600_12rounds_SpongeInstance,
     rate: ::core::ffi::c_uint,
@@ -257,7 +250,6 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeInitialize(
     0
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeAbsorb(
     instance: *mut KeccakWidth1600_12rounds_SpongeInstance,
     data: *const ::core::ffi::c_uchar,
@@ -284,7 +276,6 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeAbsorb(
     instance.byteIOIndex = next;
     0
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits(
     instance: *mut KeccakWidth1600_12rounds_SpongeInstance,
     suffix: ::core::ffi::c_uchar,
@@ -306,7 +297,6 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits(
     0
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeSqueeze(
     instance: *mut KeccakWidth1600_12rounds_SpongeInstance,
     data: *mut ::core::ffi::c_uchar,

@@ -152,7 +152,6 @@ pub unsafe extern "C" fn lexbor_dobject_destroy(
     }
     return dobject;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_alloc(
     mut dobject: *mut lexbor_dobject_t,
 ) -> *mut ::core::ffi::c_void {
@@ -196,7 +195,6 @@ pub unsafe extern "C" fn lexbor_dobject_free(
     }
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_by_absolute_position(
     mut dobject: *mut lexbor_dobject_t,
     mut pos: size_t,
@@ -221,13 +219,11 @@ pub unsafe extern "C" fn lexbor_dobject_by_absolute_position(
     return (*chunk).data.offset(chunk_pos.wrapping_rem((*chunk).size) as isize)
         as *mut uint8_t as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_allocated_noi(
     mut dobject: *mut lexbor_dobject_t,
 ) -> size_t {
     return lexbor_dobject_allocated(&*(dobject));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_cache_length_noi(
     mut dobject: *mut lexbor_dobject_t,
 ) -> size_t {

@@ -773,7 +773,6 @@ unsafe fn convert_hash_item_utf16_to_utf8(
         zend_hash_index_update(hash, hash_index, &raw mut znew_val);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn collator_convert_hash_from_utf8_to_utf16(
     hash: *mut zend_array,
     status: *mut UErrorCode,
@@ -783,7 +782,6 @@ pub unsafe extern "C" fn collator_convert_hash_from_utf8_to_utf16(
         *status <= 0
     });
 }
-#[no_mangle]
 pub unsafe extern "C" fn collator_convert_hash_from_utf16_to_utf8(
     hash: *mut zend_array,
     status: *mut UErrorCode,
@@ -914,7 +912,6 @@ pub unsafe extern "C" fn collator_convert_string_to_number_if_possible(
     rv
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn collator_convert_string_to_number(
     str_: *mut zval,
     rv: *mut zval,

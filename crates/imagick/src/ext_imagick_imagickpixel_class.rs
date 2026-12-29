@@ -1384,7 +1384,6 @@ pub unsafe extern "C" fn zim_ImagickPixel_getColorAsString(
         color_string = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixel_clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

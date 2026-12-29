@@ -212,7 +212,6 @@ unsafe fn check_status_or_null(
     false
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_chr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -226,7 +225,6 @@ pub unsafe extern "C" fn zim_IntlChar_chr(
     };
     retval_cp_string(return_value, cp);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_ord(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -260,7 +258,6 @@ unsafe fn cp_and_long(
     Some((convert_cp(s, l)?, prop))
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_hasBinaryProperty(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -274,7 +271,6 @@ pub unsafe extern "C" fn zim_IntlChar_hasBinaryProperty(
     };
     retval_bool(&mut *(return_value), u_hasBinaryProperty(cp, prop as i32) != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getIntPropertyValue(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -288,7 +284,6 @@ pub unsafe extern "C" fn zim_IntlChar_getIntPropertyValue(
     };
     retval_long(&mut *(return_value), u_getIntPropertyValue(cp, prop as i32) as i64);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getIntPropertyMinValue(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -305,7 +300,6 @@ pub unsafe extern "C" fn zim_IntlChar_getIntPropertyMinValue(
     }
     retval_long(&mut *(return_value), u_getIntPropertyMinValue(prop as i32) as i64);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getIntPropertyMaxValue(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -322,7 +316,6 @@ pub unsafe extern "C" fn zim_IntlChar_getIntPropertyMaxValue(
     }
     retval_long(&mut *(return_value), u_getIntPropertyMaxValue(prop as i32) as i64);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getNumericValue(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -336,7 +329,6 @@ pub unsafe extern "C" fn zim_IntlChar_getNumericValue(
     };
     retval_double(&mut *(return_value), u_getNumericValue(cp));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getBlockCode(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -392,7 +384,6 @@ unsafe extern "C" fn enum_char_type_callback(
     zval_ptr_dtor(&raw mut retval);
     1
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_enumCharTypes(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -455,7 +446,6 @@ unsafe extern "C" fn enum_char_names_callback(
     zval_ptr_dtor(&raw mut args[2]);
     1
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_enumCharNames(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -510,7 +500,6 @@ pub unsafe extern "C" fn zim_IntlChar_enumCharNames(
     retval_bool(&mut *(return_value), true);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_charName(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -561,7 +550,6 @@ pub unsafe extern "C" fn zim_IntlChar_charName(
     retval_str(return_value, buffer);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_charFromName(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -588,7 +576,6 @@ pub unsafe extern "C" fn zim_IntlChar_charFromName(
     retval_long(&mut *(return_value), ret as i64);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getPropertyName(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -617,7 +604,6 @@ pub unsafe extern "C" fn zim_IntlChar_getPropertyName(
         retval_bool(&mut *(return_value), false);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getPropertyEnum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -636,7 +622,6 @@ pub unsafe extern "C" fn zim_IntlChar_getPropertyEnum(
     }
     retval_long(&mut *(return_value), u_getPropertyEnum(alias) as i64);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getPropertyValueName(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -667,7 +652,6 @@ pub unsafe extern "C" fn zim_IntlChar_getPropertyValueName(
         retval_bool(&mut *(return_value), false);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getPropertyValueEnum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -709,7 +693,6 @@ unsafe fn cp_and_opt_long(
     Some((convert_cp(s, l)?, php_zend_type_core::ptr_is_present(s.is_null()), opt))
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_foldCase(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -728,7 +711,6 @@ pub unsafe extern "C" fn zim_IntlChar_foldCase(
         retval_long(&mut *(return_value), ret as i64);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_digit(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -752,7 +734,6 @@ pub unsafe extern "C" fn zim_IntlChar_digit(
     }
     retval_long(&mut *(return_value), ret as i64);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_forDigit(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -778,7 +759,6 @@ unsafe fn retval_version(return_value: *mut zval, version: [u8; 4]) {
         add_next_index_long(return_value, v as i64);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_charAge(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -794,7 +774,6 @@ pub unsafe extern "C" fn zim_IntlChar_charAge(
     u_charAge(cp, version.as_mut_ptr());
     retval_version(return_value, version);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getUnicodeVersion(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -812,7 +791,6 @@ pub unsafe extern "C" fn zim_IntlChar_getUnicodeVersion(
     retval_version(return_value, version);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlChar_getFC_NFKC_Closure(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

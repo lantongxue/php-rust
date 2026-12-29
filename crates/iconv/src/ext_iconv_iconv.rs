@@ -1035,7 +1035,6 @@ pub unsafe extern "C" fn zm_startup_miconv(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_miconv(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1044,7 +1043,6 @@ pub unsafe extern "C" fn zm_shutdown_miconv(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_miconv(mut zend_module: *mut zend_module_entry) {
     let mut iconv_impl: *const zval = ::core::ptr::null::<zval>();
     let mut iconv_ver: *const zval = ::core::ptr::null::<zval>();
@@ -3576,7 +3574,6 @@ unsafe fn _php_iconv_show_error(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv_strlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3632,7 +3629,6 @@ pub unsafe extern "C" fn zif_iconv_strlen(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv_substr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3710,7 +3706,6 @@ pub unsafe extern "C" fn zif_iconv_substr(
     smart_str_free(&raw mut retval);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv_strpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3808,7 +3803,6 @@ pub unsafe extern "C" fn zif_iconv_strpos(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv_strrpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3875,7 +3869,6 @@ pub unsafe extern "C" fn zif_iconv_strrpos(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv_mime_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4041,7 +4034,6 @@ pub unsafe extern "C" fn zif_iconv_mime_encode(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv_mime_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4111,7 +4103,6 @@ pub unsafe extern "C" fn zif_iconv_mime_decode(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv_mime_decode_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4304,7 +4295,6 @@ pub unsafe extern "C" fn zif_iconv_mime_decode_headers(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4369,7 +4359,6 @@ pub unsafe extern "C" fn zif_iconv(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv_set_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4437,7 +4426,6 @@ pub unsafe extern "C" fn zif_iconv_set_encoding(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iconv_get_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -420,7 +420,6 @@ pub unsafe extern "C" fn zif_msgfmt_create(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_MessageFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,

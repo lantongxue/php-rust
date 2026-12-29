@@ -2076,7 +2076,6 @@ pub static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-#[no_mangle]
 pub static lexbor_str_res_map_hex_to_char: [lxb_char_t; 17] = [
     0x30 as ::core::ffi::c_int as lxb_char_t,
     0x31 as ::core::ffi::c_int as lxb_char_t,
@@ -2636,7 +2635,6 @@ pub static mut lexbor_str_res_char_to_two_hex_value_lowercase: [*const ::core::f
     b"ff\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_create() -> *mut lexbor_str_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_str_t>() as size_t)
         as *mut lexbor_str_t;
@@ -2679,7 +2677,6 @@ pub unsafe extern "C" fn lexbor_str_init_append(
     (*str).length = length;
     return p;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_clean(mut str: *mut lexbor_str_t) {
     (*str).length = 0 as size_t;
 }
@@ -2793,7 +2790,6 @@ pub unsafe extern "C" fn lexbor_str_append(
     *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
     return data_begin;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_append_before(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
@@ -2908,7 +2904,6 @@ pub unsafe extern "C" fn lexbor_str_append_lowercase(
     (*str).length = (*str).length.wrapping_add(length);
     return data_begin;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_append_with_rep_null_chars(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
@@ -3081,7 +3076,6 @@ pub unsafe extern "C" fn lexbor_str_strip_collapse_whitespace(
         (*target).length = offset;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_crop_whitespace_from_begin(
     mut target: *mut lexbor_str_t,
 ) -> size_t {
@@ -3130,7 +3124,6 @@ pub unsafe extern "C" fn lexbor_str_whitespace_from_begin(
     }
     return i;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_whitespace_from_end(
     mut target: *mut lexbor_str_t,
 ) -> size_t {
@@ -3149,7 +3142,6 @@ pub unsafe extern "C" fn lexbor_str_whitespace_from_end(
     }
     return 0 as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_copy_to(
     mut str: *mut lexbor_str_t,
     mut buff: *const lxb_char_t,
@@ -3375,7 +3367,6 @@ pub unsafe extern "C" fn lexbor_str_data_cmp(
         sec = sec.offset(1);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_data_cmp_ws(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,
@@ -3397,7 +3388,6 @@ pub unsafe extern "C" fn lexbor_str_data_cmp_ws(
         sec = sec.offset(1);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_data_to_lowercase(
     mut to: *mut lxb_char_t,
     mut from: *const lxb_char_t,
@@ -3409,7 +3399,6 @@ pub unsafe extern "C" fn lexbor_str_data_to_lowercase(
             .offset(len as isize) as usize];
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_data_to_uppercase(
     mut to: *mut lxb_char_t,
     mut from: *const lxb_char_t,
@@ -3421,7 +3410,6 @@ pub unsafe extern "C" fn lexbor_str_data_to_uppercase(
             .offset(len as isize) as usize];
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_data_find_lowercase(
     mut data: *const lxb_char_t,
     mut len: size_t,
@@ -3437,7 +3425,6 @@ pub unsafe extern "C" fn lexbor_str_data_find_lowercase(
     }
     return ::core::ptr::null::<lxb_char_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_data_find_uppercase(
     mut data: *const lxb_char_t,
     mut len: size_t,
@@ -3453,28 +3440,23 @@ pub unsafe extern "C" fn lexbor_str_data_find_uppercase(
     }
     return ::core::ptr::null::<lxb_char_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_data_noi(
     mut str: *mut lexbor_str_t,
 ) -> *mut lxb_char_t {
     return lexbor_str_data(&*(str));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_length_noi(mut str: *mut lexbor_str_t) -> size_t {
     return lexbor_str_length(&*(str));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_size_noi(mut str: *mut lexbor_str_t) -> size_t {
     return lexbor_str_size(str);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_data_set_noi(
     mut str: *mut lexbor_str_t,
     mut data: *mut lxb_char_t,
 ) {
     lexbor_str_data_set(&mut *(str), data);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_str_length_set_noi(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,

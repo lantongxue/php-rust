@@ -324,7 +324,6 @@ pub static php_hash_murmur3a_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3AInit(
     mut ctx: *mut PHP_MURMUR3A_CTX,
     mut args: *mut HashTable,
@@ -357,7 +356,6 @@ pub unsafe extern "C" fn PHP_MURMUR3AInit(
     (*ctx).carry = 0 as uint32_t;
     (*ctx).len = 0 as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3AUpdate(
     mut ctx: *mut PHP_MURMUR3A_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
@@ -373,7 +371,6 @@ pub unsafe extern "C" fn PHP_MURMUR3AUpdate(
     ((*ctx).h, (*ctx).carry) =
         php_hash_algorithms::murmur3a::update((*ctx).h, (*ctx).carry, input);
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3AFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_MURMUR3A_CTX,
@@ -388,7 +385,6 @@ pub unsafe extern "C" fn PHP_MURMUR3AFinal(
     *digest.offset(3 as ::core::ffi::c_int as isize) =
         ((*ctx).h & 0xff as uint32_t) as ::core::ffi::c_uchar;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3ACopy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_MURMUR3A_CTX,
@@ -450,7 +446,6 @@ pub static php_hash_murmur3c_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3CInit(
     mut ctx: *mut PHP_MURMUR3C_CTX,
     mut args: *mut HashTable,
@@ -503,7 +498,6 @@ pub unsafe extern "C" fn PHP_MURMUR3CInit(
     );
     (*ctx).len = 0 as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3CUpdate(
     mut ctx: *mut PHP_MURMUR3C_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
@@ -517,7 +511,6 @@ pub unsafe extern "C" fn PHP_MURMUR3CUpdate(
         len as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3CFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_MURMUR3C_CTX,
@@ -579,7 +572,6 @@ pub unsafe extern "C" fn PHP_MURMUR3CFinal(
     *digest.offset(15 as ::core::ffi::c_int as isize) =
         (h[3 as ::core::ffi::c_int as usize] & 0xff as uint32_t) as ::core::ffi::c_uchar;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3CCopy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_MURMUR3C_CTX,
@@ -649,7 +641,6 @@ pub static php_hash_murmur3f_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3FInit(
     mut ctx: *mut PHP_MURMUR3F_CTX,
     mut args: *mut HashTable,
@@ -700,7 +691,6 @@ pub unsafe extern "C" fn PHP_MURMUR3FInit(
     );
     (*ctx).len = 0 as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3FUpdate(
     mut ctx: *mut PHP_MURMUR3F_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
@@ -714,7 +704,6 @@ pub unsafe extern "C" fn PHP_MURMUR3FUpdate(
         len as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3FFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_MURMUR3F_CTX,
@@ -776,7 +765,6 @@ pub unsafe extern "C" fn PHP_MURMUR3FFinal(
     *digest.offset(15 as ::core::ffi::c_int as isize) =
         (h[1 as ::core::ffi::c_int as usize] & 0xff as uint64_t) as ::core::ffi::c_uchar;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3FCopy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_MURMUR3F_CTX,

@@ -84,7 +84,6 @@ pub unsafe extern "C" fn lexbor_conv_int64_to_data(
     }
     return length;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_conv_data_to_double(
     mut start: *mut *const lxb_char_t,
     mut len: size_t,
@@ -201,7 +200,6 @@ pub unsafe extern "C" fn lexbor_conv_data_to_double(
     }
     return num;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_conv_data_to_ulong(
     mut data: *mut *const lxb_char_t,
     mut length: size_t,
@@ -283,7 +281,6 @@ pub unsafe extern "C" fn lexbor_conv_data_to_long(
         number
     }) as ::core::ffi::c_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_conv_data_to_uint(
     mut data: *mut *const lxb_char_t,
     mut length: size_t,

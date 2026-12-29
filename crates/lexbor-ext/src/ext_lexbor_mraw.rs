@@ -719,20 +719,17 @@ pub unsafe extern "C" fn lexbor_mraw_free(
     (*mraw).ref_count = (*mraw).ref_count.wrapping_sub(1);
     return NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mraw_data_size_noi(
     mut data: *mut ::core::ffi::c_void,
 ) -> size_t {
     return lexbor_mraw_data_size(data);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mraw_data_size_set_noi(
     mut data: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
     lexbor_mraw_data_size_set(data, size);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_mraw_dup_noi(
     mut mraw: *mut lexbor_mraw_t,
     mut src: *const ::core::ffi::c_void,

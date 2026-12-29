@@ -18,7 +18,6 @@ pub const BAD_HASHLEN: HashReturn = 2;
 pub const FAIL: HashReturn = 1;
 pub const SUCCESS: HashReturn = 0;
 pub type Keccak_HashInstance = php_hash_algorithms::sha3::KeccakHashContext;
-#[no_mangle]
 pub unsafe extern "C" fn Keccak_HashInitialize(
     mut instance: *mut Keccak_HashInstance,
     mut rate: ::core::ffi::c_uint,
@@ -28,7 +27,6 @@ pub unsafe extern "C" fn Keccak_HashInitialize(
 ) -> HashReturn {
     (*instance).initialize(rate, capacity, hashbitlen, delimitedSuffix)
 }
-#[no_mangle]
 pub unsafe extern "C" fn Keccak_HashUpdate(
     mut instance: *mut Keccak_HashInstance,
     mut data: *const BitSequence,
@@ -42,7 +40,6 @@ pub unsafe extern "C" fn Keccak_HashUpdate(
     };
     (*instance).update(input, databitlen)
 }
-#[no_mangle]
 pub unsafe extern "C" fn Keccak_HashFinal(
     mut instance: *mut Keccak_HashInstance,
     mut hashval: *mut BitSequence,
@@ -50,7 +47,6 @@ pub unsafe extern "C" fn Keccak_HashFinal(
     let len = ((*instance).fixed_output_length / 8) as usize;
     (*instance).finalize(::core::slice::from_raw_parts_mut(hashval, len))
 }
-#[no_mangle]
 pub unsafe extern "C" fn Keccak_HashSqueeze(
     mut instance: *mut Keccak_HashInstance,
     mut data: *mut BitSequence,

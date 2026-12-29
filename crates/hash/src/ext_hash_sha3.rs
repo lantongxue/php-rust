@@ -253,7 +253,6 @@ unsafe extern "C" fn php_keccak_unserialize(
         CONTEXT_VALIDATION_FAILURE as ::core::ffi::c_int
     }) as hash_spec_result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3224Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_SHA3_224_CTX,
@@ -261,7 +260,6 @@ pub unsafe extern "C" fn PHP_SHA3224Final(
     let len = ((*ctx).fixed_output_length / 8) as usize;
     (*ctx).finalize(::core::slice::from_raw_parts_mut(digest, len));
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3224Update(
     mut ctx: *mut PHP_SHA3_224_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -320,7 +318,6 @@ pub static php_hash_sha3_224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3224Init(mut ctx: *mut PHP_SHA3_224_CTX, mut args: *mut HashTable) {
     (*ctx).initialize(1152, 448, 224, 0x6);
 }
@@ -374,7 +371,6 @@ pub static php_hash_sha3_256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3256Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_SHA3_256_CTX,
@@ -382,7 +378,6 @@ pub unsafe extern "C" fn PHP_SHA3256Final(
     let len = ((*ctx).fixed_output_length / 8) as usize;
     (*ctx).finalize(::core::slice::from_raw_parts_mut(digest, len));
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3256Update(
     mut ctx: *mut PHP_SHA3_256_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -391,7 +386,6 @@ pub unsafe extern "C" fn PHP_SHA3256Update(
     let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3256Init(mut ctx: *mut PHP_SHA3_256_CTX, mut args: *mut HashTable) {
     (*ctx).initialize(1088, 512, 256, 0x6);
 }
@@ -445,7 +439,6 @@ pub static php_hash_sha3_384_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3384Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_SHA3_384_CTX,
@@ -453,11 +446,9 @@ pub unsafe extern "C" fn PHP_SHA3384Final(
     let len = ((*ctx).fixed_output_length / 8) as usize;
     (*ctx).finalize(::core::slice::from_raw_parts_mut(digest, len));
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3384Init(mut ctx: *mut PHP_SHA3_384_CTX, mut args: *mut HashTable) {
     (*ctx).initialize(832, 768, 384, 0x6);
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3384Update(
     mut ctx: *mut PHP_SHA3_384_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -466,7 +457,6 @@ pub unsafe extern "C" fn PHP_SHA3384Update(
     let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3512Init(mut ctx: *mut PHP_SHA3_512_CTX, mut args: *mut HashTable) {
     (*ctx).initialize(576, 1024, 512, 0x6);
 }
@@ -520,7 +510,6 @@ pub static php_hash_sha3_512_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3512Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_SHA3_512_CTX,
@@ -528,7 +517,6 @@ pub unsafe extern "C" fn PHP_SHA3512Final(
     let len = ((*ctx).fixed_output_length / 8) as usize;
     (*ctx).finalize(::core::slice::from_raw_parts_mut(digest, len));
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA3512Update(
     mut ctx: *mut PHP_SHA3_512_CTX,
     mut input: *const ::core::ffi::c_uchar,

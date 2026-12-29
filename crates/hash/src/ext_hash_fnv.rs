@@ -412,7 +412,6 @@ pub unsafe extern "C" fn PHP_FNV132Init(
 ) {
     (*context).state = PHP_FNV1_32_INIT;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_FNV132Update(
     mut context: *mut PHP_FNV132_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -426,7 +425,6 @@ pub unsafe extern "C" fn PHP_FNV132Update(
     };
     (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_FNV1a32Update(
     mut context: *mut PHP_FNV132_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -457,7 +455,6 @@ pub unsafe extern "C" fn PHP_FNV164Init(
 ) {
     (*context).state = PHP_FNV1_64_INIT;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_FNV164Update(
     mut context: *mut PHP_FNV164_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -471,7 +468,6 @@ pub unsafe extern "C" fn PHP_FNV164Update(
     };
     (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_FNV1a64Update(
     mut context: *mut PHP_FNV164_CTX,
     mut input: *const ::core::ffi::c_uchar,

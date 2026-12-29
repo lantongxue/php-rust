@@ -189,7 +189,6 @@ pub unsafe extern "C" fn lexbor_bst_insert(
     }
     return ::core::ptr::null_mut::<lexbor_bst_entry_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_insert_not_exists(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut *mut lexbor_bst_entry_t,
@@ -224,7 +223,6 @@ pub unsafe extern "C" fn lexbor_bst_insert_not_exists(
     }
     return ::core::ptr::null_mut::<lexbor_bst_entry_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_search(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut lexbor_bst_entry_t,
@@ -241,7 +239,6 @@ pub unsafe extern "C" fn lexbor_bst_search(
     }
     return ::core::ptr::null_mut::<lexbor_bst_entry_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_search_close(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut lexbor_bst_entry_t,
@@ -260,7 +257,6 @@ pub unsafe extern "C" fn lexbor_bst_search_close(
     }
     return max;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_remove(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut *mut lexbor_bst_entry_t,
@@ -417,7 +413,6 @@ pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
     }
     return value;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_serialize(
     mut bst: *mut lexbor_bst_t,
     mut callback: lexbor_callback_f,

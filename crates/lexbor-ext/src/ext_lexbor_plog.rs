@@ -117,15 +117,12 @@ pub unsafe extern "C" fn lexbor_plog_destroy(
     }
     return plog;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_plog_create_noi() -> *mut lexbor_plog_t {
     return lexbor_plog_create();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_plog_clean_noi(mut plog: *mut lexbor_plog_t) {
     lexbor_plog_clean(plog);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_plog_push_noi(
     mut plog: *mut lexbor_plog_t,
     mut data: *const lxb_char_t,
@@ -134,7 +131,6 @@ pub unsafe extern "C" fn lexbor_plog_push_noi(
 ) -> *mut ::core::ffi::c_void {
     return lexbor_plog_push(plog, data, ctx, id);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_plog_length_noi(mut plog: *mut lexbor_plog_t) -> size_t {
     return lexbor_plog_length(plog);
 }

@@ -259,11 +259,9 @@ pub static php_hash_joaat_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_JOAATInit(mut context: *mut PHP_JOAAT_CTX, mut args: *mut HashTable) {
     (*context).state = 0 as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_JOAATUpdate(
     mut context: *mut PHP_JOAAT_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -277,7 +275,6 @@ pub unsafe extern "C" fn PHP_JOAATUpdate(
     };
     (*context).state = php_hash_algorithms::joaat_update((*context).state, input);
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_JOAATFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_JOAAT_CTX,

@@ -203,7 +203,6 @@ pub unsafe extern "C" fn lexbor_array_insert(
     (*array).length = (*array).length.wrapping_add(1);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_set(
     mut array: *mut lexbor_array_t,
     mut idx: size_t,
@@ -256,20 +255,17 @@ pub unsafe extern "C" fn lexbor_array_delete(
     );
     (*array).length = (*array).length.wrapping_sub(length);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_get_noi(
     mut array: *mut lexbor_array_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
     return lexbor_array_get(array, idx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_length_noi(
     mut array: *mut lexbor_array_t,
 ) -> size_t {
     return lexbor_array_length(array);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_size_noi(
     mut array: *mut lexbor_array_t,
 ) -> size_t {

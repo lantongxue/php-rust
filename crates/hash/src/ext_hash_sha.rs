@@ -668,7 +668,6 @@ extern "C" fn SHA256Transform(state: *mut uint32_t, block: *const ::core::ffi::c
         php_hash_algorithms::sha256::compress(&mut *state.cast::<[u32; 8]>(), &*block.cast::<[u8; 64]>());
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA224InitArgs(
     mut context: *mut PHP_SHA224_CTX,
     mut args: *mut HashTable,
@@ -744,7 +743,6 @@ pub unsafe extern "C" fn PHP_SHA224Update(
         inputLen.wrapping_sub(i),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA224Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA224_CTX,
@@ -941,7 +939,6 @@ unsafe fn SHAEncode64(
         j = j.wrapping_add(8 as ::core::ffi::c_uint);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA384InitArgs(
     mut context: *mut PHP_SHA384_CTX,
     mut args: *mut HashTable,
@@ -1009,7 +1006,6 @@ pub unsafe extern "C" fn PHP_SHA384Update(
         inputLen.wrapping_sub(i),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA384Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA384_CTX,
@@ -1142,7 +1138,6 @@ pub unsafe extern "C" fn PHP_SHA512InitArgs(
     (*context).count = [0; 2];
     (*context).state = php_hash_algorithms::sha512::SHA512_IV;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA512_256InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
@@ -1150,7 +1145,6 @@ pub unsafe extern "C" fn PHP_SHA512_256InitArgs(
     (*context).count = [0; 2];
     (*context).state = php_hash_algorithms::sha512::SHA512_256_IV;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA512_224InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
@@ -1290,7 +1284,6 @@ pub unsafe extern "C" fn PHP_SHA512Final(
         ::core::mem::size_of::<PHP_SHA512_CTX>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA512_256Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA512_CTX,
@@ -1303,7 +1296,6 @@ pub unsafe extern "C" fn PHP_SHA512_256Final(
         32 as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA512_224Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA512_CTX,

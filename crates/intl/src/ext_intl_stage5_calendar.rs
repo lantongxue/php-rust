@@ -421,7 +421,6 @@ pub unsafe fn open_calendar(
     ucal_open(u.as_ptr(), u.len() as i32, locale, type_, status)
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlCalendar___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -814,7 +813,6 @@ pub unsafe extern "C" fn zif_intlcal_set_time_zone(
     set_time_zone_impl(co, timezone_object, timezone_string, return_value);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlCalendar_setTimeZone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1013,7 +1011,6 @@ pub unsafe extern "C" fn zif_intlcal_set(
     retval_bool(&mut *(return_value), true);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlCalendar_setDate(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -1050,7 +1047,6 @@ pub unsafe extern "C" fn zim_IntlCalendar_setDate(
     );
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlCalendar_setDateTime(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -2454,7 +2450,6 @@ pub unsafe extern "C" fn zif_intlgregcal_create_instance(
     greg_constructor_body(execute_data, return_value, false);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlGregorianCalendar___construct(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2472,7 +2467,6 @@ pub unsafe extern "C" fn zim_IntlGregorianCalendar___construct(
     let _ = return_value;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlGregorianCalendar_createFromDate(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2503,7 +2497,6 @@ pub unsafe extern "C" fn zim_IntlGregorianCalendar_createFromDate(
     greg_create_from_fields(&[year, month, day, 0, 0, 0], 3, return_value);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlGregorianCalendar_createFromDateTime(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

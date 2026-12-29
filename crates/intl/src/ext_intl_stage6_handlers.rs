@@ -260,7 +260,6 @@ unsafe fn rb_ctor(
     true
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_ResourceBundle___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -475,7 +474,6 @@ pub unsafe extern "C" fn zif_resourcebundle_get(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_ResourceBundle_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -637,7 +635,6 @@ pub unsafe extern "C" fn zif_resourcebundle_get_error_message(
     retval_str(return_value, message);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_ResourceBundle_getIterator(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -932,7 +929,6 @@ unsafe fn dtpg_ctor(execute_data: *mut zend_execute_data, object: *mut zval) -> 
     true
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlDatePatternGenerator_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -943,7 +939,6 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator_create(
         retval_null(&mut *(return_value));
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlDatePatternGenerator___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -952,7 +947,6 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator___construct(
     dtpg_ctor(execute_data, this_ptr(execute_data));
     ctor_exceptions_restore(old);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlDatePatternGenerator_getBestPattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1071,7 +1065,6 @@ struct spoof_layout {
 const SPOOF_ZO_OFFSET: usize = 32;
 const SPOOF_OBJECT_SIZE: usize = 88;
 
-#[no_mangle]
 pub static mut Spoofchecker_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 static mut SPOOF_HANDLERS: zend_object_handlers = handlers_box();
 
@@ -1174,7 +1167,6 @@ pub unsafe extern "C" fn spoofchecker_register_Spoofchecker_class() {
     );
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Spoofchecker___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -1221,7 +1213,6 @@ unsafe fn spoof_warn(co: *mut spoof_layout) {
     );
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Spoofchecker_isSuspicious(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1272,7 +1263,6 @@ pub unsafe extern "C" fn zim_Spoofchecker_isSuspicious(
     retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Spoofchecker_areConfusable(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1319,7 +1309,6 @@ pub unsafe extern "C" fn zim_Spoofchecker_areConfusable(
     retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Spoofchecker_setAllowedLocales(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -1344,7 +1333,6 @@ pub unsafe extern "C" fn zim_Spoofchecker_setAllowedLocales(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Spoofchecker_setChecks(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -1369,7 +1357,6 @@ pub unsafe extern "C" fn zim_Spoofchecker_setChecks(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Spoofchecker_setRestrictionLevel(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -1411,7 +1398,6 @@ pub unsafe extern "C" fn zim_Spoofchecker_setRestrictionLevel(
     uspoof_setRestrictionLevel((*co).uspoof, level as i32);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Spoofchecker_setAllowedChars(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,

@@ -50,7 +50,6 @@ pub unsafe extern "C" fn PMurHash128x86_Process(
     php_hash_algorithms::murmur128::process_x86(h, carry, input);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn PMurHash128x86(
     key: *const ::core::ffi::c_void,
     len: ::core::ffi::c_int,
@@ -93,7 +92,6 @@ pub unsafe extern "C" fn PMurHash128x64_Process(
     php_hash_algorithms::murmur128::process_x64(h, carry, input);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn PMurHash128x64(
     key: *const ::core::ffi::c_void,
     len: ::core::ffi::c_int,

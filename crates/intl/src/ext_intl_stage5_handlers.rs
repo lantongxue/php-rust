@@ -264,7 +264,6 @@ pub unsafe extern "C" fn timezone_register_IntlTimeZone_class() {
 
 // ---- IntlTimeZone methods/functions ----
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlTimeZone___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -1560,7 +1559,6 @@ unsafe fn iterator_fetch_constructed(
     ii
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlIterator_current(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1586,7 +1584,6 @@ pub unsafe extern "C" fn zim_IntlIterator_current(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlIterator_key(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1606,7 +1603,6 @@ pub unsafe extern "C" fn zim_IntlIterator_key(
     retval_long(&mut *(return_value), (*iter).index as i64);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlIterator_next(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -1627,7 +1623,6 @@ pub unsafe extern "C" fn zim_IntlIterator_next(
     (*iter).index += 1;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlIterator_rewind(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -1647,7 +1642,6 @@ pub unsafe extern "C" fn zim_IntlIterator_rewind(
     string_enum_rewind(iter);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_IntlIterator_valid(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

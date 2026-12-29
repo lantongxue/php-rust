@@ -806,7 +806,6 @@ unsafe fn instanceof_transliterator(mut ce: *mut zend_class_entry) -> bool {
     false
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Transliterator___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,

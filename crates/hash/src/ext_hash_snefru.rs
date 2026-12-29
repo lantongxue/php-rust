@@ -225,12 +225,10 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // validation below are unchanged.
 pub type PHP_SNEFRU_CTX = php_hash_algorithms::snefru::SnefruContext;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SNEFRUInit(context: *mut PHP_SNEFRU_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_SNEFRU_CTX::new()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SNEFRUUpdate(
     context: *mut PHP_SNEFRU_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -243,7 +241,6 @@ pub unsafe extern "C" fn PHP_SNEFRUUpdate(
     let bytes = { ::core::slice::from_raw_parts(input, len) };
     { (&mut *context).update(bytes) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SNEFRUFinal(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_SNEFRU_CTX,

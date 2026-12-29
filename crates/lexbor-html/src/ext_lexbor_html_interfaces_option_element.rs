@@ -485,7 +485,6 @@ pub unsafe extern "C" fn lxb_html_option_maybe_clone_to_selectedcontent(
     }
     return lxb_html_selectedcontent_clone_option(sel_content, option);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_option_element_selectedness(
     mut option: *mut lxb_html_option_element_t,
 ) -> bool {

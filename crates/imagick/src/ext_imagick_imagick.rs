@@ -2843,15 +2843,12 @@ static mut imagickkernel_object_handlers: zend_object_handlers = _zend_object_ha
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_imagick_get_class_entry() -> *mut zend_class_entry {
     return php_imagick_sc_entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_imagickdraw_get_class_entry() -> *mut zend_class_entry {
     return php_imagickdraw_sc_entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_imagickpixel_get_class_entry() -> *mut zend_class_entry {
     return php_imagickpixel_sc_entry;
 }
@@ -2866,23 +2863,18 @@ static mut php_imagick_functions: [zend_function_entry; 1] = [
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
     },
 ];
-#[no_mangle]
 pub static mut php_imagickdraw_class_methods: *const zend_function_entry = {
     &raw const class_ImagickDraw_methods as *const zend_function_entry
 };
-#[no_mangle]
 pub static mut php_imagickpixeliterator_class_methods: *const zend_function_entry = {
     &raw const class_ImagickPixelIterator_methods as *const zend_function_entry
 };
-#[no_mangle]
 pub static mut php_imagickpixel_class_methods: *const zend_function_entry = {
     &raw const class_ImagickPixel_methods as *const zend_function_entry
 };
-#[no_mangle]
 pub static mut php_imagick_class_methods: *const zend_function_entry = {
     &raw const class_Imagick_methods as *const zend_function_entry
 };
-#[no_mangle]
 pub static mut php_imagickkernel_class_methods: *const zend_function_entry = {
     &raw const class_ImagickKernel_methods as *const zend_function_entry
 };
@@ -3841,7 +3833,6 @@ pub unsafe extern "C" fn zm_startup_imagick(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_imagick(mut zend_module: *mut zend_module_entry) {
     let mut formats: smart_string = smart_string {
         c: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -3957,7 +3948,6 @@ pub unsafe extern "C" fn zm_info_imagick(mut zend_module: *mut zend_module_entry
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -4062,7 +4052,6 @@ pub static mut imagick_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub extern "C" fn get_module_imagick() -> *mut zend_module_entry {
     return &raw mut imagick_module_entry;
 }

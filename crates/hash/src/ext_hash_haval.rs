@@ -266,7 +266,6 @@ pub static php_hash_3haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL128Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -321,7 +320,6 @@ pub static php_hash_3haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL160Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -376,7 +374,6 @@ pub static php_hash_3haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL192Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -431,7 +428,6 @@ pub static php_hash_3haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL224Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -486,7 +482,6 @@ pub static php_hash_3haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL256Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -541,7 +536,6 @@ pub static php_hash_4haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL128Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -596,7 +590,6 @@ pub static php_hash_4haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL160Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -651,7 +644,6 @@ pub static php_hash_4haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL192Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -706,7 +698,6 @@ pub static php_hash_4haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL224Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -761,7 +752,6 @@ pub static php_hash_4haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL256Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -816,7 +806,6 @@ pub static php_hash_5haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL128Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -871,7 +860,6 @@ pub static php_hash_5haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL160Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -926,7 +914,6 @@ pub static php_hash_5haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL192Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -981,7 +968,6 @@ pub static php_hash_5haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL224Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
@@ -1036,7 +1022,6 @@ pub static php_hash_5haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL256Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,

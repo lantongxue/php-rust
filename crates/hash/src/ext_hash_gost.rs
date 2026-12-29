@@ -225,12 +225,10 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // unchanged.
 pub type PHP_GOST_CTX = php_hash_algorithms::gost::GostContext;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn PHP_GOSTInit(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_GOST_CTX::new(false)) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_GOSTInitCrypto(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
     { context.write(PHP_GOST_CTX::new(true)) };
 }

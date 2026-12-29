@@ -360,13 +360,11 @@ pub static php_hash_md2_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_ze
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MD4InitArgs(context: *mut PHP_MD4_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_MD4_CTX::new()) };
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MD4Update(
     context: *mut PHP_MD4_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -380,7 +378,6 @@ pub unsafe extern "C" fn PHP_MD4Update(
     { (&mut *context).update(bytes) };
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MD4Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_MD4_CTX,
@@ -389,13 +386,11 @@ pub unsafe extern "C" fn PHP_MD4Final(
     // Zend reserves 16 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MD2InitArgs(context: *mut PHP_MD2_CTX, _args: *mut HashTable) {
     // Zend provides writable storage for the C-layout context.
     { context.write(PHP_MD2_CTX::new()) };
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MD2Update(
     context: *mut PHP_MD2_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -409,7 +404,6 @@ pub unsafe extern "C" fn PHP_MD2Update(
     { (&mut *context).update(bytes) };
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn PHP_MD2Final(
     output: *mut ::core::ffi::c_uchar,
     context: *mut PHP_MD2_CTX,

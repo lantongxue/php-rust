@@ -1334,7 +1334,6 @@ pub unsafe extern "C" fn zm_startup_igbinary(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_igbinary(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1342,7 +1341,6 @@ pub unsafe extern "C" fn zm_shutdown_igbinary(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_igbinary(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -1958,7 +1956,6 @@ pub unsafe extern "C" fn igbinary_serialize(
         ::core::ptr::null_mut::<igbinary_memory_manager>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn igbinary_serialize_ex(
     mut ret: *mut *mut uint8_t,
     mut ret_len: *mut size_t,
@@ -2477,7 +2474,6 @@ unsafe fn igbinary_parse_unserialize_options(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_igbinary_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2602,7 +2598,6 @@ pub unsafe extern "C" fn zif_igbinary_unserialize(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_igbinary_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2635,7 +2630,6 @@ pub unsafe extern "C" fn zif_igbinary_serialize(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     _efree(string as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_srlzr_encode_igbinary() -> *mut zend_string {
     let mut session_vars: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2701,7 +2695,6 @@ pub unsafe extern "C" fn ps_srlzr_encode_igbinary() -> *mut zend_string {
     igbinary_serialize_data_deinit(&raw mut igsd);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_srlzr_decode_igbinary(
     mut val: *const ::core::ffi::c_char,
     mut vallen: size_t,

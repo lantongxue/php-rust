@@ -695,7 +695,6 @@ pub unsafe extern "C" fn lxb_html_document_destroy(
 ) -> *mut lxb_html_document_t {
     return lxb_html_document_interface_destroy(document);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_parse(
     mut document: *mut lxb_html_document_t,
     mut html: *const lxb_char_t,
@@ -879,7 +878,6 @@ unsafe fn lxb_html_document_parser_prepare(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_title(
     mut document: *mut lxb_html_document_t,
     mut len: *mut size_t,
@@ -900,7 +898,6 @@ pub unsafe extern "C" fn lxb_html_document_title(
     }
     return lxb_html_title_element_strict_text(title, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_title_set(
     mut document: *mut lxb_html_document_t,
     mut title: *const lxb_char_t,
@@ -944,7 +941,6 @@ pub unsafe extern "C" fn lxb_html_document_title_set(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_title_raw(
     mut document: *mut lxb_html_document_t,
     mut len: *mut size_t,
@@ -978,7 +974,6 @@ unsafe extern "C" fn lxb_html_document_title_walker(
     }
     return LEXBOR_ACTION_OK;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_import_node(
     mut doc: *mut lxb_html_document_t,
     mut node: *mut lxb_dom_node_t,
@@ -986,70 +981,59 @@ pub unsafe extern "C" fn lxb_html_document_import_node(
 ) -> *mut lxb_dom_node_t {
     return lxb_dom_document_import_node(&raw mut (*doc).dom_document, node, deep);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_head_element_noi(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_head_element_t {
     return lxb_html_document_head_element(&*(document));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_body_element_noi(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_body_element_t {
     return lxb_html_document_body_element(&*(document));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_original_ref_noi(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_document_t {
     return lxb_html_document_original_ref(document);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_is_original_noi(
     mut document: *mut lxb_html_document_t,
 ) -> bool {
     return lxb_html_document_is_original(document);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_mraw_noi(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lexbor_mraw_t {
     return lxb_html_document_mraw(document);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_mraw_text_noi(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lexbor_mraw_t {
     return lxb_html_document_mraw_text(document);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_opt_set_noi(
     mut document: *mut lxb_html_document_t,
     mut opt: lxb_html_document_opt_t,
 ) {
     lxb_html_document_opt_set(&mut *(document), opt);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_opt_noi(
     mut document: *mut lxb_html_document_t,
 ) -> lxb_html_document_opt_t {
     return lxb_html_document_opt(&*(document));
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_create_struct_noi(
     mut document: *mut lxb_html_document_t,
     mut struct_size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return lxb_html_document_create_struct(document, struct_size);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_destroy_struct_noi(
     mut document: *mut lxb_html_document_t,
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     return lxb_html_document_destroy_struct(document, data);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_create_element_noi(
     mut document: *mut lxb_html_document_t,
     mut local_name: *const lxb_char_t,
@@ -1063,7 +1047,6 @@ pub unsafe extern "C" fn lxb_html_document_create_element_noi(
         reserved_for_opt,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_destroy_element_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {

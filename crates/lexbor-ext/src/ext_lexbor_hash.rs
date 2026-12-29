@@ -120,7 +120,6 @@ pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const LEXBOR_HASH_TABLE_MIN_SIZE: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 use php_lexbor_helpers::lexbor_hash_entry_str;
 
-#[no_mangle]
 pub static lexbor_hash_insert_var: lexbor_hash_insert_t = {
     lexbor_hash_insert {
         hash: Some(
@@ -137,7 +136,6 @@ pub static lexbor_hash_insert_var: lexbor_hash_insert_t = {
         ),
     }
 };
-#[no_mangle]
 pub static lexbor_hash_insert_lower_var: lexbor_hash_insert_t = {
     lexbor_hash_insert {
         hash: Some(
@@ -154,7 +152,6 @@ pub static lexbor_hash_insert_lower_var: lexbor_hash_insert_t = {
         ),
     }
 };
-#[no_mangle]
 pub static lexbor_hash_insert_upper_var: lexbor_hash_insert_t = {
     lexbor_hash_insert {
         hash: Some(
@@ -183,7 +180,6 @@ pub static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t = {
 pub static mut lexbor_hash_insert_upper: *const lexbor_hash_insert_t = {
     &raw const lexbor_hash_insert_upper_var
 };
-#[no_mangle]
 pub static lexbor_hash_search_var: lexbor_hash_search_t = {
     lexbor_hash_search {
         hash: Some(
@@ -196,7 +192,6 @@ pub static lexbor_hash_search_var: lexbor_hash_search_t = {
         ),
     }
 };
-#[no_mangle]
 pub static lexbor_hash_search_lower_var: lexbor_hash_search_t = {
     lexbor_hash_search {
         hash: Some(
@@ -209,7 +204,6 @@ pub static lexbor_hash_search_lower_var: lexbor_hash_search_t = {
         ),
     }
 };
-#[no_mangle]
 pub static lexbor_hash_search_upper_var: lexbor_hash_search_t = {
     lexbor_hash_search {
         hash: Some(
@@ -230,7 +224,6 @@ pub static mut lexbor_hash_search_raw: *const lexbor_hash_search_t = {
 pub static mut lexbor_hash_search_lower: *const lexbor_hash_search_t = {
     &raw const lexbor_hash_search_lower_var
 };
-#[no_mangle]
 pub static mut lexbor_hash_search_upper: *const lexbor_hash_search_t = {
     &raw const lexbor_hash_search_upper_var
 };
@@ -381,7 +374,6 @@ pub unsafe extern "C" fn lexbor_hash_insert(
     (*entry).next = _lexbor_hash_entry_create(hash, (*insert).copy, key, length);
     return (*entry).next as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_insert_by_entry(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
@@ -419,7 +411,6 @@ pub unsafe extern "C" fn lexbor_hash_insert_by_entry(
     (*item).next = entry;
     return entry as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_remove(
     mut hash: *mut lexbor_hash_t,
     mut search: *const lexbor_hash_search_t,
@@ -449,7 +440,6 @@ pub unsafe extern "C" fn lexbor_hash_search(
         (*search).cmp,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_remove_by_hash_id(
     mut hash: *mut lexbor_hash_t,
     mut hash_id: uint32_t,
@@ -493,7 +483,6 @@ pub unsafe extern "C" fn lexbor_hash_remove_by_hash_id(
         entry = (*entry).next;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_search_by_hash_id(
     mut hash: *mut lexbor_hash_t,
     mut hash_id: uint32_t,
@@ -588,7 +577,6 @@ pub unsafe extern "C" fn lexbor_hash_make_id_upper(
     hash_id = hash_id.wrapping_add(hash_id << 15 as ::core::ffi::c_int);
     return hash_id;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_copy(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
@@ -613,7 +601,6 @@ pub unsafe extern "C" fn lexbor_hash_copy(
     *to.offset(length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_copy_lower(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
@@ -643,7 +630,6 @@ pub unsafe extern "C" fn lexbor_hash_copy_lower(
     *to.offset(length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_copy_upper(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,

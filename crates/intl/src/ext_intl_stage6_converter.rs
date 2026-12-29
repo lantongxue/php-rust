@@ -117,7 +117,6 @@ unsafe fn default_callback(
     );
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_toUCallback(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -139,7 +138,6 @@ pub unsafe extern "C" fn zim_UConverter_toUCallback(
     }
     default_callback(return_value, this_ptr(execute_data), reason, error);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_fromUCallback(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -613,14 +611,12 @@ unsafe fn do_set_encoding(
     };
     retval_bool(&mut *(return_value), set_encoding(objval, pcnv, enc));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_setSourceEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
     do_set_encoding(execute_data, return_value, true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_setDestinationEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -655,14 +651,12 @@ unsafe fn do_get_encoding(
     }
     retval_stringl(return_value, name, libc_strlen(name));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getSourceEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
     do_get_encoding(execute_data, return_value, true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getDestinationEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -697,14 +691,12 @@ unsafe fn do_get_type(
     }
     retval_long(&mut *(return_value), t as i64);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getSourceType(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
     do_get_type(execute_data, return_value, true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getDestinationType(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -712,7 +704,6 @@ pub unsafe extern "C" fn zim_UConverter_getDestinationType(
     do_get_type(execute_data, return_value, false);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -749,7 +740,6 @@ pub unsafe extern "C" fn zim_UConverter___construct(
     ctor_exceptions_restore(old);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_setSubstChars(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -801,7 +791,6 @@ pub unsafe extern "C" fn zim_UConverter_setSubstChars(
     retval_bool(&mut *(return_value), ret);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getSubstChars(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -918,7 +907,6 @@ unsafe fn do_convert(
     ret
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_reasonText(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -956,7 +944,6 @@ pub unsafe extern "C" fn zim_UConverter_reasonText(
     );
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_convert(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -992,7 +979,6 @@ pub unsafe extern "C" fn zim_UConverter_convert(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_transcode(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1087,7 +1073,6 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getErrorCode(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1102,7 +1087,6 @@ pub unsafe extern "C" fn zim_UConverter_getErrorCode(
     }
     retval_long(&mut *(return_value), intl_error_get_code(conv_err(objval) as *mut intl_error) as i64);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getErrorMessage(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1123,7 +1107,6 @@ pub unsafe extern "C" fn zim_UConverter_getErrorMessage(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getAvailable(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1144,7 +1127,6 @@ pub unsafe extern "C" fn zim_UConverter_getAvailable(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getAliases(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1183,7 +1165,6 @@ pub unsafe extern "C" fn zim_UConverter_getAliases(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_UConverter_getStandards(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
