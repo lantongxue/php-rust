@@ -1716,11 +1716,11 @@ unsafe fn autoload_func_info_from_fci(
     (*alfi).func_ptr = (*fcc).function_handler;
     (*alfi).obj = (*fcc).object;
     if php_zend_type_core::ptr_is_present((*alfi).obj.is_null()) {
-        zend_gc_addref(&raw mut (*(*alfi).obj).gc);
+        zend_gc_addref(&mut (*(*alfi).obj).gc);
     }
     if zval_get_type(&raw mut (*fci).function_name) as ::core::ffi::c_int == IS_OBJECT {
         (*alfi).closure = (*fci).function_name.value.obj as *mut zend_object;
-        zend_gc_addref(&raw mut (*(*alfi).closure).gc);
+        zend_gc_addref(&mut (*(*alfi).closure).gc);
     } else {
         (*alfi).closure = ::core::ptr::null_mut::<zend_object>();
     }
@@ -2648,7 +2648,7 @@ pub unsafe extern "C" fn zif_spl_autoload_functions(
             {
                 alfi = (*_z).value.ptr as *mut autoload_func_info;
                 if php_zend_type_core::ptr_is_present((*alfi).closure.is_null()) {
-                    zend_gc_addref(&raw mut (*(*alfi).closure).gc);
+                    zend_gc_addref(&mut (*(*alfi).closure).gc);
                     add_next_index_object(return_value, (*alfi).closure);
                 } else if !(*(*alfi).func_ptr).common.scope.is_null() {
                     let mut tmp: zval = _zval_struct {
@@ -2669,7 +2669,7 @@ pub unsafe extern "C" fn zif_spl_autoload_functions(
                     (*__z_0).value.arr = __arr_0 as *mut zend_array;
                     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
                     if php_zend_type_core::ptr_is_present((*alfi).obj.is_null()) {
-                        zend_gc_addref(&raw mut (*(*alfi).obj).gc);
+                        zend_gc_addref(&mut (*(*alfi).obj).gc);
                         add_next_index_object(&raw mut tmp, (*alfi).obj);
                     } else {
                         add_next_index_str(

@@ -1186,7 +1186,7 @@ use php_zend_helpers::zend_hash_num_elements;
 #[inline(always)]
 unsafe fn zend_hash_release(mut array: *mut zend_array) {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
-        if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
+        if zend_gc_delref(&mut (*array).gc) == 0 as uint32_t {
             zend_hash_destroy(array as *mut HashTable);
             if zval_gc_flags((*array).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2661,7 +2661,7 @@ pub unsafe extern "C" fn zim_PDO_prepare(
     (*stmt).query_string = zend_string_copy(statement as *mut zend_string) as *mut zend_string;
     (*stmt).default_fetch_type = (*dbh).default_fetch_type as pdo_fetch_type;
     (*stmt).dbh = dbh;
-    zend_gc_addref(&raw mut (*dbh_obj).std.gc);
+    zend_gc_addref(&mut (*dbh_obj).std.gc);
     (*stmt).database_object_handle = &raw mut (*dbh_obj).std;
     if (*(*dbh).methods)
         .preparer
@@ -3130,7 +3130,7 @@ unsafe fn pdo_dbh_attribute_set(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
             }
             return true_0 != 0;
@@ -3937,7 +3937,7 @@ pub unsafe extern "C" fn zim_PDO_query(
         zend_string_copy((*stmt).query_string as *mut zend_string) as *mut zend_string;
     (*stmt).default_fetch_type = (*dbh).default_fetch_type as pdo_fetch_type;
     (*stmt).dbh = dbh;
-    zend_gc_addref(&raw mut (*dbh_obj).std.gc);
+    zend_gc_addref(&mut (*dbh_obj).std.gc);
     (*stmt).database_object_handle = &raw mut (*dbh_obj).std;
     if (*(*dbh).methods)
         .preparer
@@ -3995,7 +3995,7 @@ pub unsafe extern "C" fn zim_PDO_query(
         }
         (*dbh).query_stmt = stmt;
         (*dbh).query_stmt_obj = (*return_value).value.obj as *mut zend_object;
-        zend_gc_delref(&raw mut (*(*stmt).database_object_handle).gc);
+        zend_gc_delref(&mut (*(*stmt).database_object_handle).gc);
         (*stmt).database_object_handle = ::core::ptr::null_mut::<zend_object>();
         if strcmp(
             &raw mut (*stmt).error_code as *mut ::core::ffi::c_char,

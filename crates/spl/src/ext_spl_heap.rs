@@ -854,7 +854,7 @@ unsafe fn spl_pqueue_extract_helper(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         return;
     }
@@ -866,7 +866,7 @@ unsafe fn spl_pqueue_extract_helper(
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
         if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_0).gc);
+            zend_gc_addref(&mut (*_gc_0).gc);
         }
         return;
     }
@@ -1875,7 +1875,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_insert(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     let mut _z1_0: *mut zval = &raw mut elem.priority;
     let mut _z2_0: *const zval = priority;
@@ -1884,7 +1884,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_insert(
     (*_z1_0).value.counted = _gc_0;
     (*_z1_0).u1.type_info = _t_0;
     if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc_0).gc);
+        zend_gc_addref(&mut (*_gc_0).gc);
     }
     if php_zend_type_core::ptr_is_absent((*intern).fptr_cmp.is_null()) {
         let mut type_0: ::core::ffi::c_int =
@@ -2743,7 +2743,7 @@ unsafe fn spl_heap_unserialize_internal_state(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 let mut _z1_0: *mut zval = &raw mut elem.priority;
                 let mut _z2_0: *const zval = priority_val;
@@ -2752,7 +2752,7 @@ unsafe fn spl_heap_unserialize_internal_state(
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
                 if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc_0).gc);
+                    zend_gc_addref(&mut (*_gc_0).gc);
                 }
                 spl_ptr_heap_insert(
                     (*intern).heap,
@@ -3270,7 +3270,7 @@ unsafe extern "C" fn spl_heap_get_iterator(
     zend_iterator_init(&raw mut (*iterator).it);
     let mut __z: *mut zval = &raw mut (*iterator).it.data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).it.funcs = &raw const spl_heap_it_funcs;
@@ -3363,7 +3363,7 @@ unsafe extern "C" fn spl_pqueue_get_iterator(
     zend_iterator_init(&raw mut (*iterator).it);
     let mut __z: *mut zval = &raw mut (*iterator).it.data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).it.funcs = &raw const spl_pqueue_it_funcs;

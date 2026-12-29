@@ -1122,7 +1122,7 @@ unsafe fn php_exec_ex(
                 let mut __z_2: *mut zval = __zv_2;
                 (*__z_2).value.arr = __arr_2 as *mut zend_array;
                 (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
-                zend_gc_try_delref(&raw mut (*_arr_2).gc);
+                zend_gc_try_delref(&mut (*_arr_2).gc);
             }
         } else {
             ret_array = zend_try_array_init(ret_array);

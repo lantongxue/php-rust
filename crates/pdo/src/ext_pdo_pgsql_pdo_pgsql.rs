@@ -3283,7 +3283,7 @@ unsafe fn register_class_Pdo_Pgsql(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_9).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_2).gc);
+        zend_gc_addref(&mut (*__s_2).gc);
         (*__z_9).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh5 = (*(&raw mut (*attribute_Deprecated_const_TRANSACTION_ACTIVE_0)
@@ -3328,7 +3328,7 @@ unsafe fn register_class_Pdo_Pgsql(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_11).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_4).gc);
+        zend_gc_addref(&mut (*__s_4).gc);
         (*__z_11).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh7 = (*(&raw mut (*attribute_Deprecated_const_TRANSACTION_INTRANS_0)
@@ -3373,7 +3373,7 @@ unsafe fn register_class_Pdo_Pgsql(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_13).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_6).gc);
+        zend_gc_addref(&mut (*__s_6).gc);
         (*__z_13).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh9 = (*(&raw mut (*attribute_Deprecated_const_TRANSACTION_INERROR_0)
@@ -3418,7 +3418,7 @@ unsafe fn register_class_Pdo_Pgsql(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_15).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_8).gc);
+        zend_gc_addref(&mut (*__s_8).gc);
         (*__z_15).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh11 = (*(&raw mut (*attribute_Deprecated_const_TRANSACTION_UNKNOWN_0)

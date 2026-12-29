@@ -1821,7 +1821,7 @@ pub unsafe extern "C" fn sdl_set_uri_credentials(
                         (*_z1).value.counted = _gc;
                         (*_z1).u1.type_info = _t;
                         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc).gc);
+                            zend_gc_addref(&mut (*_gc).gc);
                         }
                         php_stream_context_set_option(
                             (*ctx).context,
@@ -15116,7 +15116,7 @@ pub unsafe extern "C" fn get_sdl(
                             file_globals.default_context
                         }) as *mut ::core::ffi::c_void
                     }) as *mut php_stream_context;
-                    zend_gc_addref(&raw mut (*(*context).res).gc);
+                    zend_gc_addref(&mut (*(*context).res).gc);
                 }
                 tmp = (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                     .offset(24 as ::core::ffi::c_int as isize) as *mut zval as *mut zval;

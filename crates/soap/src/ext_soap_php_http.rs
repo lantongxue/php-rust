@@ -1282,7 +1282,7 @@ unsafe fn http_connect(
             if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             }
             php_stream_context_set_option(
@@ -1540,7 +1540,7 @@ pub unsafe extern "C" fn make_http_soap_request(
             if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             }
             let mut __z_0: *mut zval = (&raw mut params as *mut zval)
@@ -3135,7 +3135,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                     {
                         (*__z_7).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
-                        zend_gc_addref(&raw mut (*__s_3).gc);
+                        zend_gc_addref(&mut (*__s_3).gc);
                         (*__z_7).u1.type_info = IS_STRING_EX as uint32_t;
                     }
                 }
@@ -3240,7 +3240,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                 let mut __z_8: *mut zval = __zv;
                 (*__z_8).value.arr = __arr as *mut zend_array;
                 (*__z_8).u1.type_info = IS_ARRAY_EX as uint32_t;
-                zend_gc_try_delref(&raw mut (*_arr).gc);
+                zend_gc_try_delref(&mut (*_arr).gc);
             }
             let mut cookie: *mut ::core::ffi::c_char = _estrndup(cookie_itt, cookie_len);
             let mut eqpos: *mut ::core::ffi::c_char = strstr(
@@ -3386,7 +3386,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                 }
                 if !zend_hash_index_exists(zcookie.value.arr, 2 as zend_ulong) {
                     add_index_str(&raw mut zcookie, 2 as zend_ulong, (*uri).host);
-                    zend_gc_addref(&raw mut (*(*uri).host).gc);
+                    zend_gc_addref(&mut (*(*uri).host).gc);
                 }
                 zend_symtable_update(
                     (*cookies_0).value.arr as *mut HashTable,

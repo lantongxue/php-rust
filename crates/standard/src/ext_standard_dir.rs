@@ -796,7 +796,7 @@ unsafe fn php_set_default_dir(mut res: *mut zend_resource) {
         zend_list_delete(dir_globals.default_dir);
     }
     if php_zend_type_core::ptr_is_present(res.is_null()) {
-        zend_gc_addref(&raw mut (*res).gc);
+        zend_gc_addref(&mut (*res).gc);
     }
     dir_globals.default_dir = res;
 }

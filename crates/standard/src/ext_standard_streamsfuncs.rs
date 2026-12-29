@@ -4632,7 +4632,7 @@ pub unsafe extern "C" fn zif_stream_context_get_options(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
 }
 #[no_mangle]
@@ -5308,7 +5308,7 @@ pub unsafe extern "C" fn zif_stream_context_get_default(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.res = (*context).res;
     (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
-    zend_gc_addref(&raw mut (*(*context).res).gc);
+    zend_gc_addref(&mut (*(*context).res).gc);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_stream_context_set_default(
@@ -5392,7 +5392,7 @@ pub unsafe extern "C" fn zif_stream_context_set_default(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.res = (*context).res;
     (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
-    zend_gc_addref(&raw mut (*(*context).res).gc);
+    zend_gc_addref(&mut (*(*context).res).gc);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_stream_context_create(
@@ -5780,7 +5780,7 @@ unsafe fn apply_filter_to_stream(
             filter as *mut ::core::ffi::c_void,
             php_file_le_stream_filter(),
         );
-        zend_gc_addref(&raw mut (*(*filter).res).gc);
+        zend_gc_addref(&mut (*(*filter).res).gc);
         let mut __z_3: *mut zval = return_value;
         (*__z_3).value.res = (*filter).res;
         (*__z_3).u1.type_info = IS_RESOURCE_EX as uint32_t;

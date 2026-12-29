@@ -5428,7 +5428,7 @@ pub unsafe extern "C" fn php_sxe_get_iterator(
     zend_iterator_init(&raw mut (*iterator).intern);
     let mut __z: *mut zval = &raw mut (*iterator).intern.data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).intern.funcs = &raw const php_sxe_iterator_funcs;

@@ -1704,7 +1704,7 @@ pub unsafe extern "C" fn pdo_pgsql_create_lob_stream(
         b"r+b\0" as *const u8 as *const ::core::ffi::c_char,
     );
     if php_zend_type_core::ptr_is_present(stm.is_null()) {
-        zend_gc_addref(&raw mut (*dbh).gc);
+        zend_gc_addref(&mut (*dbh).gc);
         zend_hash_index_add_ptr(
             (*H).lob_streams,
             (*(*stm).res).handle as zend_ulong,

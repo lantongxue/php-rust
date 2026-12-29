@@ -3344,7 +3344,7 @@ pub unsafe extern "C" fn zif_constant(
             == 0
             || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
         {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         } else {
             zval_copy_ctor_func(_z1 as *mut zval);
         }
@@ -5653,7 +5653,7 @@ pub unsafe extern "C" fn zif_error_get_last(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_hash_update(
@@ -5667,7 +5667,7 @@ pub unsafe extern "C" fn zif_error_get_last(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_0).gc);
+            zend_gc_addref(&mut (*__s_0).gc);
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_hash_update(
@@ -5694,7 +5694,7 @@ pub unsafe extern "C" fn zif_error_get_last(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             zend_hash_update(
                 (*return_value).value.arr as *mut HashTable,
@@ -6825,7 +6825,7 @@ pub unsafe extern "C" fn zif_register_shutdown_function(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             i = i.wrapping_add(1);
         }
@@ -7912,7 +7912,7 @@ pub unsafe extern "C" fn zif_ini_get_all(
                         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                             (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                         } else {
-                            zend_gc_addref(&raw mut (*__s).gc);
+                            zend_gc_addref(&mut (*__s).gc);
                             (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
                         }
                         zend_symtable_update(
@@ -8322,7 +8322,7 @@ pub unsafe extern "C" fn zif_get_include_path(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s).gc);
+        zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
@@ -9009,7 +9009,7 @@ pub unsafe extern "C" fn zif_register_tick_function(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             i = i.wrapping_add(1);
         }
@@ -53093,7 +53093,7 @@ pub unsafe extern "C" fn register_basic_functions_symbols(mut module_number: ::c
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_5).gc);
+        zend_gc_addref(&mut (*__s_5).gc);
         (*__z_5).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh6 = (*(&raw mut (*attribute_Deprecated_func_utf8_decode_0).args
@@ -53278,7 +53278,7 @@ pub unsafe extern "C" fn register_basic_functions_symbols(mut module_number: ::c
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_11).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_11).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_11).gc);
+        zend_gc_addref(&mut (*__s_11).gc);
         (*__z_11).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh12 = (*(&raw mut (*attribute_Deprecated_const_ASSERT_CALLBACK_0).args
@@ -53324,7 +53324,7 @@ pub unsafe extern "C" fn register_basic_functions_symbols(mut module_number: ::c
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_13).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_13).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_13).gc);
+        zend_gc_addref(&mut (*__s_13).gc);
         (*__z_13).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh14 = (*(&raw mut (*attribute_Deprecated_const_ASSERT_BAIL_0).args
@@ -53372,7 +53372,7 @@ pub unsafe extern "C" fn register_basic_functions_symbols(mut module_number: ::c
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_15).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_15).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_15).gc);
+        zend_gc_addref(&mut (*__s_15).gc);
         (*__z_15).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh16 = (*(&raw mut (*attribute_Deprecated_const_ASSERT_WARNING_0).args
@@ -53420,7 +53420,7 @@ pub unsafe extern "C" fn register_basic_functions_symbols(mut module_number: ::c
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_17).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_17).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_17).gc);
+        zend_gc_addref(&mut (*__s_17).gc);
         (*__z_17).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh18 = (*(&raw mut (*attribute_Deprecated_const_ASSERT_EXCEPTION_0).args

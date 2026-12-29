@@ -1644,7 +1644,7 @@ unsafe fn php_stream_url_wrap_http_ex(
             if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
-                zend_gc_addref(&raw mut (*__s).gc);
+                zend_gc_addref(&mut (*__s).gc);
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             }
             php_stream_context_set_option(
@@ -2014,7 +2014,7 @@ unsafe fn php_stream_url_wrap_http_ex(
                         false,
                     ) as *mut zend_string;
                 } else if zend_gc_refcount(&(*tmp).gc) > 1 as uint32_t {
-                    zend_gc_delref(&raw mut (*tmp).gc);
+                    zend_gc_delref(&mut (*tmp).gc);
                     tmp = zend_string_init(
                         &raw mut (*tmp).val as *mut ::core::ffi::c_char,
                         (*tmp).len,
@@ -3042,7 +3042,7 @@ unsafe fn php_stream_url_wrap_http_ex(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
         }
         if php_zend_type_core::ptr_is_present(context.is_null()) && php_zend_type_core::ptr_is_present((*context).notifier.is_null()) {
@@ -3149,7 +3149,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_http(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     if !(zval_get_type(&raw mut headers) as ::core::ffi::c_int == IS_UNDEF) {
         if FAILURE as ::core::ffi::c_int

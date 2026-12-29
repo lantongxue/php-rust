@@ -1073,7 +1073,7 @@ pub unsafe extern "C" fn zif_get_debug_type(
                     }
                     match current_block_106 {
                         7297078374430259003 => {
-                            zend_gc_addref(&raw mut (*__s_6).gc);
+                            zend_gc_addref(&mut (*__s_6).gc);
                             (*__z_7).u1.type_info = IS_STRING_EX as uint32_t;
                         }
                         _ => {
@@ -1324,7 +1324,7 @@ pub unsafe extern "C" fn zif_settype(
             }
             match current_block_85 {
                 14329534724295951598 => {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 _ => {}
             }

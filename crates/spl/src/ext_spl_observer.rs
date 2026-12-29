@@ -1156,7 +1156,7 @@ unsafe fn spl_object_storage_create_element(
         _emalloc(::core::mem::size_of::<spl_SplObjectStorageElement>() as size_t)
     }) as *mut spl_SplObjectStorageElement;
     (*pelement).obj = obj;
-    zend_gc_addref(&raw mut (*obj).gc);
+    zend_gc_addref(&mut (*obj).gc);
     if php_zend_type_core::ptr_is_present(inf.is_null()) {
         let mut _z1: *mut zval = &raw mut (*pelement).inf;
         let mut _z2: *const zval = inf;
@@ -1165,7 +1165,7 @@ unsafe fn spl_object_storage_create_element(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     } else {
         (*pelement).inf.u1.type_info = IS_NULL as uint32_t;
@@ -1203,7 +1203,7 @@ unsafe fn spl_object_storage_attach_handle(
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
             if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc_0).gc);
+                zend_gc_addref(&mut (*_gc_0).gc);
             }
         } else {
             (*pelement).inf.u1.type_info = IS_NULL as uint32_t;
@@ -1265,7 +1265,7 @@ unsafe fn spl_object_storage_attach(
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
             if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc_0).gc);
+                zend_gc_addref(&mut (*_gc_0).gc);
             }
         } else {
             (*pelement).inf.u1.type_info = IS_NULL as uint32_t;
@@ -1275,7 +1275,7 @@ unsafe fn spl_object_storage_attach(
         return pelement;
     }
     element.obj = obj;
-    zend_gc_addref(&raw mut (*obj).gc);
+    zend_gc_addref(&mut (*obj).gc);
     if php_zend_type_core::ptr_is_present(inf.is_null()) {
         let mut _z1_1: *mut zval = &raw mut element.inf;
         let mut _z2_1: *const zval = inf;
@@ -1284,7 +1284,7 @@ unsafe fn spl_object_storage_attach(
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_1).gc);
+            zend_gc_addref(&mut (*_gc_1).gc);
         }
     } else {
         element.inf.u1.type_info = IS_NULL as uint32_t;
@@ -1351,7 +1351,7 @@ unsafe fn spl_object_storage_addall(
                 u2: C2RustUnnamed { next: 0 },
             };
             let mut obj: *mut zend_object = (*element).obj;
-            zend_gc_addref(&raw mut (*obj).gc);
+            zend_gc_addref(&mut (*obj).gc);
             let mut _z1: *mut zval = &raw mut zv;
             let mut _z2: *const zval = &raw mut (*element).inf;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -1359,7 +1359,7 @@ unsafe fn spl_object_storage_addall(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             spl_object_storage_attach(intern, obj, &raw mut zv);
             zval_ptr_dtor(&raw mut zv);
@@ -1545,7 +1545,7 @@ unsafe fn spl_object_storage_debug_info(mut obj: *mut zend_object) -> *mut HashT
             };
             let mut __z_1: *mut zval = &raw mut obj_0;
             let mut __o: *mut zend_object = (*element).obj;
-            zend_gc_addref(&raw mut (*__o).gc);
+            zend_gc_addref(&mut (*__o).gc);
             (*__z_1).value.obj = __o as *mut zend_object;
             (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
             add_assoc_zval_ex(
@@ -2285,7 +2285,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_removeAllExcept(
         {
             element = (*_z).value.ptr as *mut spl_SplObjectStorageElement;
             let mut elem_obj: *mut zend_object = (*element).obj;
-            zend_gc_addref(&raw mut (*elem_obj).gc);
+            zend_gc_addref(&mut (*elem_obj).gc);
             if !spl_object_storage_contains(other, elem_obj) {
                 spl_object_storage_detach(intern, elem_obj);
             }
@@ -2530,7 +2530,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_current(
     }
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = (*element).obj;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
@@ -2568,7 +2568,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_getInfo(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
 }
 #[no_mangle]
@@ -2614,7 +2614,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_setInfo(
     (*_z1_0).value.counted = _gc_0;
     (*_z1_0).u1.type_info = _t_0;
     if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc_0).gc);
+        zend_gc_addref(&mut (*_gc_0).gc);
     }
     zval_ptr_dtor(&raw mut garbage);
 }
@@ -2781,7 +2781,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_serialize(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         php_var_serialize(&raw mut buf, &raw mut obj, &raw mut var_hash);
         smart_str_appendc(&raw mut buf, ',' as i32 as ::core::ffi::c_char);
@@ -3086,7 +3086,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___serialize(
             };
             let mut __z_1: *mut zval = &raw mut obj;
             let mut __o: *mut zend_object = (*elem).obj;
-            zend_gc_addref(&raw mut (*__o).gc);
+            zend_gc_addref(&mut (*__o).gc);
             (*__z_1).value.obj = __o as *mut zend_object;
             (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
             zend_hash_next_index_insert(tmp.value.arr as *mut HashTable, &raw mut obj);
@@ -3553,7 +3553,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_rewind(
             break;
         }
         let mut it: *mut zend_object = (*element).obj;
-        zend_gc_addref(&raw mut (*it).gc);
+        zend_gc_addref(&mut (*it).gc);
         zend_call_known_instance_method_with_0_params(
             (*(*(*it).ce).iterator_funcs_ptr).zf_rewind as *mut zend_function,
             it,
@@ -3593,7 +3593,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_next(
             break;
         }
         let mut it: *mut zend_object = (*element).obj;
-        zend_gc_addref(&raw mut (*it).gc);
+        zend_gc_addref(&mut (*it).gc);
         zend_call_known_instance_method_with_0_params(
             (*(*(*it).ce).iterator_funcs_ptr).zf_next as *mut zend_function,
             it,
@@ -3649,7 +3649,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_valid(
             break;
         }
         let mut it: *mut zend_object = (*element).obj;
-        zend_gc_addref(&raw mut (*it).gc);
+        zend_gc_addref(&mut (*it).gc);
         zend_call_known_instance_method_with_0_params(
             (*(*(*it).ce).iterator_funcs_ptr).zf_valid as *mut zend_function,
             it,
@@ -3726,7 +3726,7 @@ unsafe fn spl_multiple_iterator_get_all(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        zend_gc_addref(&raw mut (*it).gc);
+        zend_gc_addref(&mut (*it).gc);
         let mut _z1: *mut zval = &raw mut inf;
         let mut _z2: *const zval = &raw mut (*element).inf;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -3734,7 +3734,7 @@ unsafe fn spl_multiple_iterator_get_all(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         zend_call_known_instance_method_with_0_params(
             (*(*(*it).ce).iterator_funcs_ptr).zf_valid as *mut zend_function,

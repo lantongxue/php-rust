@@ -1172,7 +1172,7 @@ unsafe fn browscap_entry_add_kv_to_existing_array(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_hash_add(
@@ -1252,7 +1252,7 @@ unsafe fn browscap_entry_to_array(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_0).gc);
+        zend_gc_addref(&mut (*__s_0).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     key = zend_string_init(
@@ -1273,7 +1273,7 @@ unsafe fn browscap_entry_to_array(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s_1).gc);
+            zend_gc_addref(&mut (*__s_1).gc);
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_hash_add_new(

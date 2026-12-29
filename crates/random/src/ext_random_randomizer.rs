@@ -663,7 +663,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer___construct(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     } else {
         object_init_ex(&raw mut engine, random_ce_Random_Engine_Secure);
@@ -1448,7 +1448,7 @@ pub unsafe extern "C" fn zim_Random_Randomizer_shuffleBytes(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;

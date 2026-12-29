@@ -1892,7 +1892,7 @@ unsafe fn php_snmp_getvalue(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     }
     zval_ptr_dtor(&raw mut val);
@@ -6447,7 +6447,7 @@ pub unsafe extern "C" fn php_snmp_write_property(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
             if !zend_verify_property_type(
                 prop,
@@ -6793,7 +6793,7 @@ unsafe extern "C" fn php_snmp_write_quick_print(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     convert_to_boolean(&raw mut ztmp);
     newval = &raw mut ztmp;
@@ -6822,7 +6822,7 @@ unsafe extern "C" fn php_snmp_write_enum_print(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     convert_to_boolean(&raw mut ztmp);
     newval = &raw mut ztmp;
@@ -6850,7 +6850,7 @@ unsafe extern "C" fn php_snmp_write_oid_increasing_check(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     convert_to_boolean(&raw mut ztmp);
     newval = &raw mut ztmp;

@@ -978,7 +978,7 @@ unsafe fn spl_array_get_hash_table_ptr(
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                 == 0)
             {
-                zend_gc_delref(&raw mut (*(*obj).properties).gc);
+                zend_gc_delref(&mut (*(*obj).properties).gc);
             }
             (*obj).properties = zend_array_dup((*obj).properties);
         }
@@ -1070,7 +1070,7 @@ unsafe fn spl_array_object_new_ex(
             } else {
                 let mut __z_0: *mut zval = &raw mut (*intern).array;
                 let mut __o: *mut zend_object = orig;
-                zend_gc_addref(&raw mut (*__o).gc);
+                zend_gc_addref(&mut (*__o).gc);
                 (*__z_0).value.obj = __o as *mut zend_object;
                 (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
                 (*intern).ar_flags |= SPL_ARRAY_USE_OTHER;
@@ -1078,7 +1078,7 @@ unsafe fn spl_array_object_new_ex(
         } else {
             let mut __z_1: *mut zval = &raw mut (*intern).array;
             let mut __o_0: *mut zend_object = orig;
-            zend_gc_addref(&raw mut (*__o_0).gc);
+            zend_gc_addref(&mut (*__o_0).gc);
             (*__z_1).value.obj = __o_0 as *mut zend_object;
             (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
             (*intern).ar_flags |= SPL_ARRAY_USE_OTHER;
@@ -2058,7 +2058,7 @@ unsafe extern "C" fn spl_array_get_properties_for(
     if dup {
         ht = zend_array_dup(ht);
     } else {
-        zend_gc_addref(&raw mut (*ht).gc);
+        zend_gc_addref(&mut (*ht).gc);
     }
     return ht;
 }
@@ -2410,7 +2410,7 @@ unsafe fn spl_array_set_array(
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
             if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc_0).gc);
+                zend_gc_addref(&mut (*_gc_0).gc);
             }
         } else {
             let mut __arr: *mut zend_array = zend_array_dup((*array).value.arr) as *mut zend_array;
@@ -2462,7 +2462,7 @@ unsafe fn spl_array_set_array(
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
                 if php_zend_type_core::flags_any_set(_t_2, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc_2).gc);
+                    zend_gc_addref(&mut (*_gc_2).gc);
                 }
             }
         } else {
@@ -2513,7 +2513,7 @@ unsafe fn spl_array_set_array(
             (*_z1_4).value.counted = _gc_4;
             (*_z1_4).u1.type_info = _t_4;
             if php_zend_type_core::flags_any_set(_t_4, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc_4).gc);
+                zend_gc_addref(&mut (*_gc_4).gc);
             }
         }
     }
@@ -3014,7 +3014,7 @@ unsafe fn spl_array_method(
         .val;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    zend_gc_addref(&raw mut (*aht).gc);
+    zend_gc_addref(&mut (*aht).gc);
     if use_arg as ::core::ffi::c_uint == SPL_NAT_SORT as ::core::ffi::c_int as ::core::ffi::c_uint {
         if !((if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -3108,7 +3108,7 @@ unsafe fn spl_array_method(
         let mut __z_1: *mut zval = __zv;
         (*__z_1).value.arr = __arr_0 as *mut zend_array;
         (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-        zend_gc_try_delref(&raw mut (*_arr).gc);
+        zend_gc_try_delref(&mut (*_arr).gc);
     }
     *ht_ptr = (*ht_zv).value.arr as *mut HashTable;
     (*ht_zv).u1.type_info = IS_NULL as uint32_t;
@@ -3377,7 +3377,7 @@ pub unsafe extern "C" fn zim_ArrayObject_unserialize(
                                 let mut __z: *mut zval = __zv;
                                 (*__z).value.arr = __arr as *mut zend_array;
                                 (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-                                zend_gc_try_delref(&raw mut (*_arr).gc);
+                                zend_gc_try_delref(&mut (*_arr).gc);
                             }
                         } else {
                             spl_array_set_array(
@@ -3485,7 +3485,7 @@ pub unsafe extern "C" fn zim_ArrayObject___serialize(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     }
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut tmp);
@@ -3506,7 +3506,7 @@ pub unsafe extern "C" fn zim_ArrayObject___serialize(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
         }
     }
@@ -3938,7 +3938,7 @@ unsafe extern "C" fn spl_array_get_iterator(
     zend_iterator_init(&raw mut (*iterator).it);
     let mut __z: *mut zval = &raw mut (*iterator).it.data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).it.funcs = &raw const spl_array_it_funcs;
@@ -4300,7 +4300,7 @@ pub unsafe extern "C" fn zim_RecursiveArrayIterator_getChildren(
         ) {
             let mut __z: *mut zval = return_value;
             let mut __o: *mut zend_object = (*entry).value.obj as *mut zend_object;
-            zend_gc_addref(&raw mut (*__o).gc);
+            zend_gc_addref(&mut (*__o).gc);
             (*__z).value.obj = __o as *mut zend_object;
             (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
             return;

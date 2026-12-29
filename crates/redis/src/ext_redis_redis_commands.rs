@@ -13394,7 +13394,7 @@ unsafe fn redis_cmd_cat_hash_fields(
 #[no_mangle]
 pub unsafe extern "C" fn redis_cmd_ctx_hash_dtor(mut ptr: *mut ::core::ffi::c_void) {
     let mut ht: *mut HashTable = ptr as *mut HashTable;
-    if zend_gc_delref(&raw mut (*ht).gc) == 0 as uint32_t {
+    if zend_gc_delref(&mut (*ht).gc) == 0 as uint32_t {
         zend_array_destroy(ht);
     }
 }
@@ -34221,7 +34221,7 @@ pub unsafe extern "C" fn redis_unserialize_handler(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
         } else {
             let mut _z1_0: *mut zval = __z_1;
@@ -34239,7 +34239,7 @@ pub unsafe extern "C" fn redis_unserialize_handler(
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_1).gc);
+            zend_gc_addref(&mut (*_gc_1).gc);
         }
         if false || 0 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv_0 as *mut zval);
@@ -34434,7 +34434,7 @@ pub unsafe extern "C" fn redis_uncompress_handler(
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
-            zend_gc_addref(&raw mut (*__s).gc);
+            zend_gc_addref(&mut (*__s).gc);
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;

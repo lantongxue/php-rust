@@ -608,7 +608,7 @@ unsafe fn zend_safe_assign_to_variable_noref(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         let mut _p: *mut zend_refcounted_h = &raw mut (*ref_0).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if zend_gc_delref(&mut *(_p)) == 0 as uint32_t {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -1894,7 +1894,7 @@ unsafe fn spl_fixedarray_copy_range(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
     }
 }
@@ -2552,7 +2552,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 index += 1;
             }
@@ -3214,7 +3214,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_offsetGet(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc).gc);
+            zend_gc_addref(&mut (*_gc).gc);
         }
         return;
     } else {
@@ -3438,7 +3438,7 @@ unsafe extern "C" fn spl_fixedarray_get_iterator(
     zend_iterator_init(iterator as *mut zend_object_iterator);
     let mut __z: *mut zval = &raw mut (*iterator).intern.data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
-    zend_gc_addref(&raw mut (*__o).gc);
+    zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).intern.funcs = &raw const spl_fixedarray_it_funcs;

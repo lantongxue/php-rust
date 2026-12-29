@@ -9525,7 +9525,7 @@ unsafe fn serialize_metadata_or_throw(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     (*tracker).str_0 = main_metadata_str.s;
     return SUCCESS;

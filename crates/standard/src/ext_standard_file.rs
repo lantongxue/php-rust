@@ -10221,7 +10221,7 @@ pub unsafe extern "C" fn register_file_symbols(mut module_number: ::core::ffi::c
     if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
-        zend_gc_addref(&raw mut (*__s_2).gc);
+        zend_gc_addref(&mut (*__s_2).gc);
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
     }
     let ref mut fresh3 = (*(&raw mut (*attribute_Deprecated_const_FILE_BINARY_0).args

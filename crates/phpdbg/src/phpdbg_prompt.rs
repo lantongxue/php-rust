@@ -4652,7 +4652,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                 backup_opline = (*executor_globals.current_execute_data)
                                     .opline as *const zend_op;
                             }
-                            zend_gc_addref(&raw mut (*exception).gc);
+                            zend_gc_addref(&mut (*exception).gc);
                             zend_clear_exception();
                             list_code();
                             match phpdbg_interactive(
@@ -4788,7 +4788,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                                         backup_opline_0 = (*executor_globals.current_execute_data)
                                                             .opline as *const zend_op;
                                                     }
-                                                    zend_gc_addref(&raw mut (*exception).gc);
+                                                    zend_gc_addref(&mut (*exception).gc);
                                                     zend_clear_exception();
                                                     list_code();
                                                     match phpdbg_interactive(
@@ -4866,7 +4866,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                                         backup_opline_2 = (*executor_globals.current_execute_data)
                                                             .opline as *const zend_op;
                                                     }
-                                                    zend_gc_addref(&raw mut (*exception).gc);
+                                                    zend_gc_addref(&mut (*exception).gc);
                                                     zend_clear_exception();
                                                     list_code();
                                                     match phpdbg_interactive(
@@ -4931,7 +4931,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                                             backup_opline_3 = (*executor_globals.current_execute_data)
                                                                 .opline as *const zend_op;
                                                         }
-                                                        zend_gc_addref(&raw mut (*exception).gc);
+                                                        zend_gc_addref(&mut (*exception).gc);
                                                         zend_clear_exception();
                                                         list_code();
                                                         match phpdbg_interactive(
@@ -4996,7 +4996,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                                             backup_opline_4 = (*executor_globals.current_execute_data)
                                                                 .opline as *const zend_op;
                                                         }
-                                                        zend_gc_addref(&raw mut (*exception).gc);
+                                                        zend_gc_addref(&mut (*exception).gc);
                                                         zend_clear_exception();
                                                         list_code();
                                                         match phpdbg_interactive(
@@ -5059,7 +5059,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
                                                 backup_opline_1 = (*executor_globals.current_execute_data)
                                                     .opline as *const zend_op;
                                             }
-                                            zend_gc_addref(&raw mut (*exception).gc);
+                                            zend_gc_addref(&mut (*exception).gc);
                                             zend_clear_exception();
                                             list_code();
                                             match phpdbg_interactive(
@@ -5197,7 +5197,7 @@ pub unsafe extern "C" fn phpdbg_force_interruption() {
             backup_opline = (*executor_globals.current_execute_data).opline
                 as *const zend_op;
         }
-        zend_gc_addref(&raw mut (*exception).gc);
+        zend_gc_addref(&mut (*exception).gc);
         zend_clear_exception();
         list_code();
         match phpdbg_interactive(

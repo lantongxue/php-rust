@@ -2380,7 +2380,7 @@ pub unsafe extern "C" fn redis_unsubscribe_response(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
         } else {
             let mut _z1_0: *mut zval = __z_0;
@@ -2398,7 +2398,7 @@ pub unsafe extern "C" fn redis_unsubscribe_response(
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_1).gc);
+            zend_gc_addref(&mut (*_gc_1).gc);
         }
         if true || 0 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv as *mut zval);
@@ -5192,7 +5192,7 @@ unsafe fn array_zip_values_and_scores(
                                 (*_z1).value.counted = _gc;
                                 (*_z1).u1.type_info = _t;
                                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                    zend_gc_addref(&raw mut (*_gc).gc);
+                                    zend_gc_addref(&mut (*_gc).gc);
                                 }
                             } else {
                                 let mut _z1_0: *mut zval = __z_2;
@@ -5213,7 +5213,7 @@ unsafe fn array_zip_values_and_scores(
                             (*_z1_1).value.counted = _gc_1;
                             (*_z1_1).u1.type_info = _t_1;
                             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                zend_gc_addref(&raw mut (*_gc_1).gc);
+                                zend_gc_addref(&mut (*_gc_1).gc);
                             }
                             if false
                                 || false
@@ -5238,7 +5238,7 @@ unsafe fn array_zip_values_and_scores(
                             (*_z1_2).value.counted = _gc_2;
                             (*_z1_2).u1.type_info = _t_2;
                             if php_zend_type_core::flags_any_set(_t_2, Z_TYPE_FLAGS_MASK as uint32_t) {
-                                zend_gc_addref(&raw mut (*_gc_2).gc);
+                                zend_gc_addref(&mut (*_gc_2).gc);
                             }
                         } else {
                             let mut _z1_3: *mut zval = __z_3;
@@ -5257,7 +5257,7 @@ unsafe fn array_zip_values_and_scores(
                         (*_z1_4).value.counted = _gc_4;
                         (*_z1_4).u1.type_info = _t_4;
                         if php_zend_type_core::flags_any_set(_t_4, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc_4).gc);
+                            zend_gc_addref(&mut (*_gc_4).gc);
                         }
                         if false || 1 as ::core::ffi::c_int == 0 {
                             zval_ptr_dtor(__zv_0 as *mut zval);
@@ -5290,7 +5290,7 @@ unsafe fn array_zip_values_and_scores(
             (*_z1_5).value.counted = _gc_5;
             (*_z1_5).u1.type_info = _t_5;
             if php_zend_type_core::flags_any_set(_t_5, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc_5).gc);
+                zend_gc_addref(&mut (*_gc_5).gc);
             }
         } else {
             let mut _z1_6: *mut zval = __z_4;
@@ -5308,7 +5308,7 @@ unsafe fn array_zip_values_and_scores(
         (*_z1_7).value.counted = _gc_7;
         (*_z1_7).u1.type_info = _t_7;
         if php_zend_type_core::flags_any_set(_t_7, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_7).gc);
+            zend_gc_addref(&mut (*_gc_7).gc);
         }
         if false || 0 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv_1 as *mut zval);
@@ -5381,7 +5381,7 @@ unsafe fn array_zip_values_recursive(
                         (*_z1).value.counted = _gc;
                         (*_z1).u1.type_info = _t;
                         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc).gc);
+                            zend_gc_addref(&mut (*_gc).gc);
                         }
                     } else {
                         let mut _z1_0: *mut zval = __z_0;
@@ -5399,7 +5399,7 @@ unsafe fn array_zip_values_recursive(
                     (*_z1_1).value.counted = _gc_1;
                     (*_z1_1).u1.type_info = _t_1;
                     if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc_1).gc);
+                        zend_gc_addref(&mut (*_gc_1).gc);
                     }
                     if false || 1 as ::core::ffi::c_int == 0 {
                         zval_ptr_dtor(__zv as *mut zval);
@@ -5436,7 +5436,7 @@ unsafe fn array_zip_values_recursive(
                         (*_z1_2).value.counted = _gc_2;
                         (*_z1_2).u1.type_info = _t_2;
                         if php_zend_type_core::flags_any_set(_t_2, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc_2).gc);
+                            zend_gc_addref(&mut (*_gc_2).gc);
                         }
                     } else {
                         let mut _z1_3: *mut zval = __z_1;
@@ -5454,7 +5454,7 @@ unsafe fn array_zip_values_recursive(
                     (*_z1_4).value.counted = _gc_4;
                     (*_z1_4).u1.type_info = _t_4;
                     if php_zend_type_core::flags_any_set(_t_4, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc_4).gc);
+                        zend_gc_addref(&mut (*_gc_4).gc);
                     }
                     if false || 1 as ::core::ffi::c_int == 0 {
                         zval_ptr_dtor(__zv_0 as *mut zval);
@@ -5484,7 +5484,7 @@ unsafe fn array_zip_values_recursive(
             (*_z1_5).value.counted = _gc_5;
             (*_z1_5).u1.type_info = _t_5;
             if php_zend_type_core::flags_any_set(_t_5, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc_5).gc);
+                zend_gc_addref(&mut (*_gc_5).gc);
             }
         } else {
             let mut _z1_6: *mut zval = __z_2;
@@ -5502,7 +5502,7 @@ unsafe fn array_zip_values_recursive(
         (*_z1_7).value.counted = _gc_7;
         (*_z1_7).u1.type_info = _t_7;
         if php_zend_type_core::flags_any_set(_t_7, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_7).gc);
+            zend_gc_addref(&mut (*_gc_7).gc);
         }
         if false || 0 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv_1 as *mut zval);
@@ -6179,7 +6179,7 @@ unsafe fn redis_hello_response(
                 {
                     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s).gc);
+                    zend_gc_addref(&mut (*__s).gc);
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             } else if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
@@ -6192,7 +6192,7 @@ unsafe fn redis_hello_response(
                 {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    zend_gc_addref(&raw mut (*__s_0).gc);
+                    zend_gc_addref(&mut (*__s_0).gc);
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
                 }
             } else {
@@ -6213,7 +6213,7 @@ unsafe fn redis_hello_response(
                         (*_z1).value.counted = _gc;
                         (*_z1).u1.type_info = _t;
                         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                            zend_gc_addref(&raw mut (*_gc).gc);
+                            zend_gc_addref(&mut (*_gc).gc);
                         }
                     } else {
                         let mut _z1_0: *mut zval = __z_1;
@@ -6231,7 +6231,7 @@ unsafe fn redis_hello_response(
                     (*_z1_1).value.counted = _gc_1;
                     (*_z1_1).u1.type_info = _t_1;
                     if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        zend_gc_addref(&raw mut (*_gc_1).gc);
+                        zend_gc_addref(&mut (*_gc_1).gc);
                     }
                     if true || 0 as ::core::ffi::c_int == 0 {
                         zval_ptr_dtor(__zv as *mut zval);
@@ -8022,7 +8022,7 @@ pub unsafe extern "C" fn redis_bulk_withmeta_response(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
             } else {
                 let mut _z1_0: *mut zval = __z;
@@ -8040,7 +8040,7 @@ pub unsafe extern "C" fn redis_bulk_withmeta_response(
             (*_z1_1).value.counted = _gc_1;
             (*_z1_1).u1.type_info = _t_1;
             if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc_1).gc);
+                zend_gc_addref(&mut (*_gc_1).gc);
             }
             if true || 0 as ::core::ffi::c_int == 0 {
                 zval_ptr_dtor(__zv as *mut zval);
@@ -10495,7 +10495,7 @@ pub unsafe extern "C" fn redis_mbulk_reply_assoc(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    zend_gc_addref(&raw mut (*htctx).gc);
+    zend_gc_addref(&mut (*htctx).gc);
     let mut __ht: *const HashTable = htctx;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -12816,7 +12816,7 @@ pub unsafe extern "C" fn redis_conf_zval(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&raw mut (*_gc).gc);
+                zend_gc_addref(&mut (*_gc).gc);
             }
         } else {
             let mut _z1_0: *mut zval = __z;
@@ -12834,7 +12834,7 @@ pub unsafe extern "C" fn redis_conf_zval(
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&raw mut (*_gc_1).gc);
+            zend_gc_addref(&mut (*_gc_1).gc);
         }
         if php_zend_type_core::value_is_nonzero(dtor) || php_zend_type_core::value_is_zero(copy) {
             zval_ptr_dtor(__zv as *mut zval);

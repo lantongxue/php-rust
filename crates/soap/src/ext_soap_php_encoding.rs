@@ -2638,7 +2638,7 @@ unsafe fn soap_check_xml_ref(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t as uint32_t;
                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+                    zend_gc_addref(&mut (*_gc).gc);
                 }
                 return true;
             }
@@ -5539,7 +5539,7 @@ unsafe fn to_zval_object_ex(
                             let mut __z_1: *mut zval = __zv;
                             (*__z_1).value.arr = __arr_1 as *mut zend_array;
                             (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-                            zend_gc_try_delref(&raw mut (*_arr).gc);
+                            zend_gc_try_delref(&mut (*_arr).gc);
                         }
                     }
                     add_next_index_zval(prop, &raw mut tmpVal);

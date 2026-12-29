@@ -1198,7 +1198,7 @@ unsafe extern "C" fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
                 zend_list_delete(*(*proc_0).pipes.offset(i as isize));
                 pipe_kept_open = php_zend_type_core::value_is_nonzero(true_0);
             } else {
-                zend_gc_delref(&raw mut (**(*proc_0).pipes.offset(i as isize)).gc);
+                zend_gc_delref(&mut (**(*proc_0).pipes.offset(i as isize)).gc);
                 zend_list_close(*(*proc_0).pipes.offset(i as isize));
             }
             let ref mut fresh0 = *(*proc_0).pipes.offset(i as isize);

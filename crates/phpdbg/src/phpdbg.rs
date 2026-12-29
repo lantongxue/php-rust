@@ -2308,10 +2308,10 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
                 _count = _count.wrapping_sub(1);
             }
         } else {
-            zend_gc_addref(&raw mut (*files).gc);
+            zend_gc_addref(&mut (*files).gc);
         }
     } else {
-        zend_gc_addref(&raw mut (*files).gc);
+        zend_gc_addref(&mut (*files).gc);
     }
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -2489,7 +2489,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
         }
         _p_2 = _p_2.offset(1);
     }
-    if zend_gc_delref(&raw mut (*files).gc) == 0 {
+    if zend_gc_delref(&mut (*files).gc) == 0 {
         zend_hash_destroy(files);
     }
 }

@@ -1230,7 +1230,7 @@ pub unsafe extern "C" fn php_readline_completion_cb(
                 let mut __z_1: *mut zval = __zv;
                 (*__z_1).value.arr = __arr as *mut zend_array;
                 (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-                zend_gc_try_delref(&raw mut (*_arr).gc);
+                zend_gc_try_delref(&mut (*_arr).gc);
             }
             if zend_hash_num_elements(&*(_readline_array.value.arr)) != 0 {
                 matches = rl_completion_matches(
@@ -1303,7 +1303,7 @@ pub unsafe extern "C" fn zif_readline_completion_function(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     rl_attempted_completion_function = Some(
         php_readline_completion_cb
@@ -1398,7 +1398,7 @@ pub unsafe extern "C" fn zif_readline_callback_handler_install(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-        zend_gc_addref(&raw mut (*_gc).gc);
+        zend_gc_addref(&mut (*_gc).gc);
     }
     rl_callback_handler_install(
         prompt,
