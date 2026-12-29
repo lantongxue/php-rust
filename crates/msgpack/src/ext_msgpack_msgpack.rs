@@ -1238,7 +1238,7 @@ pub unsafe extern "C" fn php_msgpack_unserialize(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zif_msgpack_serialize(
+unsafe fn zif_msgpack_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1276,7 +1276,7 @@ unsafe extern "C" fn zif_msgpack_serialize(
         return;
     };
 }
-unsafe extern "C" fn zif_msgpack_unserialize(
+unsafe fn zif_msgpack_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

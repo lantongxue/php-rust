@@ -171,7 +171,7 @@ pub type zend_mysqli_globals = _zend_mysqli_globals;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const SERVER_QUERY_NO_GOOD_INDEX_USED: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const SERVER_QUERY_NO_INDEX_USED: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zif_mysqli_report(
+pub unsafe fn zif_mysqli_report(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

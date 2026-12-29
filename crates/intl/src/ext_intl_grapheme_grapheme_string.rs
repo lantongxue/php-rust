@@ -99,7 +99,7 @@ fn outside_string(offset: i64, max_len: usize) -> bool {
 
 /// PHP_FUNCTION(grapheme_strlen)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_strlen(
+pub unsafe fn zif_grapheme_strlen(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -181,7 +181,7 @@ unsafe fn parse_strpos(
 
 /// PHP_FUNCTION(grapheme_strpos)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_strpos(
+pub unsafe fn zif_grapheme_strpos(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -258,7 +258,7 @@ pub unsafe extern "C" fn zif_grapheme_strpos(
 
 /// PHP_FUNCTION(grapheme_stripos)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_stripos(
+pub unsafe fn zif_grapheme_stripos(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -345,7 +345,7 @@ pub unsafe extern "C" fn zif_grapheme_stripos(
 
 /// PHP_FUNCTION(grapheme_strrpos)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_strrpos(
+pub unsafe fn zif_grapheme_strrpos(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -412,7 +412,7 @@ pub unsafe extern "C" fn zif_grapheme_strrpos(
 
 /// PHP_FUNCTION(grapheme_strripos)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_strripos(
+pub unsafe fn zif_grapheme_strripos(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -485,7 +485,7 @@ pub unsafe extern "C" fn zif_grapheme_strripos(
 
 /// PHP_FUNCTION(grapheme_substr)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_substr(
+pub unsafe fn zif_grapheme_substr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -782,7 +782,7 @@ unsafe fn strstr_common_handler(
 
 /// PHP_FUNCTION(grapheme_strstr)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_strstr(
+pub unsafe fn zif_grapheme_strstr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -791,7 +791,7 @@ pub unsafe extern "C" fn zif_grapheme_strstr(
 
 /// PHP_FUNCTION(grapheme_stristr)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_stristr(
+pub unsafe fn zif_grapheme_stristr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -883,7 +883,7 @@ unsafe fn grapheme_extract_count_iter(
 
 /// PHP_FUNCTION(grapheme_extract)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_extract(
+pub unsafe fn zif_grapheme_extract(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1023,7 +1023,7 @@ pub unsafe extern "C" fn zif_grapheme_extract(
 
 /// PHP_FUNCTION(grapheme_str_split)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_str_split(
+pub unsafe fn zif_grapheme_str_split(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1112,7 +1112,7 @@ pub unsafe extern "C" fn zif_grapheme_str_split(
 
 /// PHP_FUNCTION(grapheme_levenshtein)
 #[no_mangle]
-pub unsafe extern "C" fn zif_grapheme_levenshtein(
+pub unsafe fn zif_grapheme_levenshtein(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

@@ -1578,7 +1578,7 @@ static pdo_mysql_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> 
         ),
     }
 });
-pub unsafe extern "C" fn zim_Pdo_Mysql_getWarningCount(
+pub unsafe fn zim_Pdo_Mysql_getWarningCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

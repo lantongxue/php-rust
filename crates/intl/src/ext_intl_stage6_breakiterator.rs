@@ -562,7 +562,7 @@ pub unsafe extern "C" fn breakiterator_register_IntlPartsIterator_class() {
 
 // ---- IntlBreakIterator methods ----
 
-pub unsafe extern "C" fn zim_IntlBreakIterator___construct(
+pub unsafe fn zim_IntlBreakIterator___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -626,7 +626,7 @@ unsafe fn bi_factory(
 macro_rules! factory {
     ($name:ident, $type:expr) => {
         #[no_mangle]
-        pub unsafe extern "C" fn $name(
+        pub unsafe fn $name(
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
@@ -640,7 +640,7 @@ factory!(zim_IntlBreakIterator_createLineInstance, 2);
 factory!(zim_IntlBreakIterator_createSentenceInstance, 3);
 factory!(zim_IntlBreakIterator_createTitleInstance, 4);
 
-pub unsafe extern "C" fn zim_IntlBreakIterator_createCodePointInstance(
+pub unsafe fn zim_IntlBreakIterator_createCodePointInstance(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -669,7 +669,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_createCodePointInstance(
     }));
 }
 
-pub unsafe extern "C" fn zim_IntlBreakIterator_getText(
+pub unsafe fn zim_IntlBreakIterator_getText(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -693,7 +693,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getText(
     }
 }
 
-pub unsafe extern "C" fn zim_IntlBreakIterator_setText(
+pub unsafe fn zim_IntlBreakIterator_setText(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -829,7 +829,7 @@ unsafe fn bi_int32_arg(
 macro_rules! no_args_method {
     ($name:ident, $f:ident) => {
         #[no_mangle]
-        pub unsafe extern "C" fn $name(
+        pub unsafe fn $name(
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
@@ -845,7 +845,7 @@ no_args_method!(zim_IntlBreakIterator_current, bi_current);
 macro_rules! int32_method {
     ($name:ident, $f:ident) => {
         #[no_mangle]
-        pub unsafe extern "C" fn $name(
+        pub unsafe fn $name(
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
@@ -856,7 +856,7 @@ macro_rules! int32_method {
 int32_method!(zim_IntlBreakIterator_following, bi_following);
 int32_method!(zim_IntlBreakIterator_preceding, bi_preceding);
 
-pub unsafe extern "C" fn zim_IntlBreakIterator_next(
+pub unsafe fn zim_IntlBreakIterator_next(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -882,7 +882,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_next(
     }
 }
 
-pub unsafe extern "C" fn zim_IntlBreakIterator_isBoundary(
+pub unsafe fn zim_IntlBreakIterator_isBoundary(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -912,7 +912,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_isBoundary(
     retval_bool(&mut *(return_value), bi_is_boundary(bio, offset as i32));
 }
 
-pub unsafe extern "C" fn zim_IntlBreakIterator_getLocale(
+pub unsafe fn zim_IntlBreakIterator_getLocale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -967,7 +967,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getLocale(
     }
 }
 
-pub unsafe extern "C" fn zim_IntlBreakIterator_getPartsIterator(
+pub unsafe fn zim_IntlBreakIterator_getPartsIterator(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1000,7 +1000,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getPartsIterator(
     );
 }
 
-pub unsafe extern "C" fn zim_IntlBreakIterator_getErrorCode(
+pub unsafe fn zim_IntlBreakIterator_getErrorCode(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1015,7 +1015,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getErrorCode(
     let bio = bio_fetch(this_ptr(execute_data));
     retval_long(&mut *(return_value), (*bio).err.code as i64);
 }
-pub unsafe extern "C" fn zim_IntlBreakIterator_getErrorMessage(
+pub unsafe fn zim_IntlBreakIterator_getErrorMessage(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1031,7 +1031,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getErrorMessage(
     let message = intl_error_get_message(bio_err(&mut *(bio)));
     retval_str(return_value, message);
 }
-pub unsafe extern "C" fn zim_IntlBreakIterator_getIterator(
+pub unsafe fn zim_IntlBreakIterator_getIterator(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1047,7 +1047,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getIterator(
 
 // ---- IntlRuleBasedBreakIterator methods ----
 
-pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator___construct(
+pub unsafe fn zim_IntlRuleBasedBreakIterator___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -1157,7 +1157,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator___construct(
     }
 }
 
-pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRules(
+pub unsafe fn zim_IntlRuleBasedBreakIterator_getRules(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1201,7 +1201,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRules(
     );
 }
 
-pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRuleStatus(
+pub unsafe fn zim_IntlRuleBasedBreakIterator_getRuleStatus(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1220,7 +1220,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRuleStatus(
     retval_long(&mut *(return_value), ubrk_getRuleStatus((*(*bio).biter).ubrk) as i64);
 }
 
-pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRuleStatusVec(
+pub unsafe fn zim_IntlRuleBasedBreakIterator_getRuleStatusVec(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1268,7 +1268,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRuleStatusVec(
     }
 }
 
-pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getBinaryRules(
+pub unsafe fn zim_IntlRuleBasedBreakIterator_getBinaryRules(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1300,7 +1300,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getBinaryRules(
     );
 }
 
-pub unsafe extern "C" fn zim_IntlCodePointBreakIterator_getLastCodePoint(
+pub unsafe fn zim_IntlCodePointBreakIterator_getLastCodePoint(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1549,7 +1549,7 @@ unsafe fn parts_fetch_constructed(
     ii
 }
 
-pub unsafe extern "C" fn zim_IntlPartsIterator_getBreakIterator(
+pub unsafe fn zim_IntlPartsIterator_getBreakIterator(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1564,7 +1564,7 @@ pub unsafe extern "C" fn zim_IntlPartsIterator_getBreakIterator(
     z_try_addref(return_value);
 }
 
-pub unsafe extern "C" fn zim_IntlPartsIterator_getRuleStatus(
+pub unsafe fn zim_IntlPartsIterator_getRuleStatus(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

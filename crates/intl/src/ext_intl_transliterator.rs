@@ -287,7 +287,7 @@ unsafe fn check_status_or_null(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_transliterator_create(
+pub unsafe fn zif_transliterator_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -312,7 +312,7 @@ pub unsafe extern "C" fn zif_transliterator_create(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_transliterator_create_from_rules(
+pub unsafe fn zif_transliterator_create_from_rules(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -404,7 +404,7 @@ pub unsafe extern "C" fn zif_transliterator_create_from_rules(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_transliterator_create_inverse(
+pub unsafe fn zif_transliterator_create_inverse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -442,7 +442,7 @@ pub unsafe extern "C" fn zif_transliterator_create_inverse(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_transliterator_list_ids(
+pub unsafe fn zif_transliterator_list_ids(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -494,7 +494,7 @@ pub unsafe extern "C" fn zif_transliterator_list_ids(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_transliterator_transliterate(
+pub unsafe fn zif_transliterator_transliterate(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -804,7 +804,7 @@ unsafe fn instanceof_transliterator(mut ce: *mut zend_class_entry) -> bool {
     false
 }
 
-pub unsafe extern "C" fn zim_Transliterator___construct(
+pub unsafe fn zim_Transliterator___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -817,7 +817,7 @@ pub unsafe extern "C" fn zim_Transliterator___construct(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_transliterator_get_error_code(
+pub unsafe fn zif_transliterator_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -838,7 +838,7 @@ pub unsafe extern "C" fn zif_transliterator_get_error_code(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_transliterator_get_error_message(
+pub unsafe fn zif_transliterator_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

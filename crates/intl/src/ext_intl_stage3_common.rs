@@ -465,3 +465,25 @@ pub unsafe fn hash_foreach_key_val<F: FnMut(u64, *mut zend_string, *mut zval) ->
         }
     }
 }
+
+/// Anchor-type handler cast (round 152): V2-typed handler into nominal table.
+pub const fn nominal_handler(
+    f: unsafe fn(*mut zend_execute_data, *mut zval),
+) -> php_zend_layout::NominalZifHandler {
+    Some(unsafe { ::core::mem::transmute(f) })
+}
+/// Anchor-type handler cast (round 152): nominal handler into V2 table.
+pub const fn v2_handler(
+    f: unsafe fn(
+        *mut php_zend_layout::NominalExecuteData,
+        *mut php_zend_layout::NominalZval,
+    ),
+) -> zif_handler {
+    Some(unsafe { ::core::mem::transmute(f) })
+}
+/// Generic anchor handler cast (round 152).
+pub const fn nominal_handler_g<A, B>(
+    f: unsafe fn(*mut A, *mut B),
+) -> php_zend_layout::NominalZifHandler {
+    Some(unsafe { ::core::mem::transmute(f) })
+}

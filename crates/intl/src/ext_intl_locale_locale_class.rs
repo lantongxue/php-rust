@@ -1,3 +1,24 @@
+use crate::ext_intl_locale_locale_methods::zif_locale_accept_from_http;
+use crate::ext_intl_locale_locale_methods::zif_locale_add_likely_subtags;
+use crate::ext_intl_locale_locale_methods::zif_locale_canonicalize;
+use crate::ext_intl_locale_locale_methods::zif_locale_compose;
+use crate::ext_intl_locale_locale_methods::zif_locale_filter_matches;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_all_variants;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_default;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_language;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_name;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_region;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_script;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_variant;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_keywords;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_primary_language;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_region;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_script;
+use crate::ext_intl_locale_locale_methods::zif_locale_is_right_to_left;
+use crate::ext_intl_locale_locale_methods::zif_locale_lookup;
+use crate::ext_intl_locale_locale_methods::zif_locale_minimize_subtags;
+use crate::ext_intl_locale_locale_methods::zif_locale_parse;
+use crate::ext_intl_locale_locale_methods::zif_locale_set_default;
 // Round 519 stage 2: hand translation of
 // ext/intl/locale/locale_class.cpp + locale/locale_arginfo.h
 // (generated from locale.stub.php; 21 static methods aliasing
@@ -18,28 +39,6 @@ pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler,
 pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 
 extern "C" {
-    fn zif_locale_set_default(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_minimize_subtags(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_lookup(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_is_right_to_left(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_script(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_region(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_primary_language(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_keywords(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_variant(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_script(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_region(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_name(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_language(execute_data: *mut zend_execute_data, return_value: *mut zval);
-
-    fn zif_locale_get_default(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_all_variants(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_filter_matches(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_compose(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_canonicalize(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_add_likely_subtags(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_accept_from_http(execute_data: *mut zend_execute_data, return_value: *mut zval);
     static mut zend_string_init_interned: php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,

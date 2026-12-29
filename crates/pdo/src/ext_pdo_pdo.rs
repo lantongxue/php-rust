@@ -752,7 +752,7 @@ pub unsafe extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
 pub unsafe extern "C" fn php_pdo_get_exception() -> *mut zend_class_entry {
     return pdo_exception_ce;
 }
-pub unsafe extern "C" fn zif_pdo_drivers(
+pub unsafe fn zif_pdo_drivers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

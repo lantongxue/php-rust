@@ -2460,7 +2460,7 @@ unsafe fn igbinary_parse_unserialize_options(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zif_igbinary_unserialize(
+pub unsafe fn zif_igbinary_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2584,7 +2584,7 @@ pub unsafe extern "C" fn zif_igbinary_unserialize(
         }
     }
 }
-pub unsafe extern "C" fn zif_igbinary_serialize(
+pub unsafe fn zif_igbinary_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

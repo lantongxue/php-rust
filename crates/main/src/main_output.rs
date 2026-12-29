@@ -2420,7 +2420,7 @@ extern "C" fn php_output_handler_devnull_func(
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe extern "C" fn zif_ob_start(
+pub unsafe fn zif_ob_start(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2458,7 +2458,7 @@ pub unsafe extern "C" fn zif_ob_start(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_ob_flush(
+pub unsafe fn zif_ob_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2497,7 +2497,7 @@ pub unsafe extern "C" fn zif_ob_flush(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_ob_clean(
+pub unsafe fn zif_ob_clean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2536,7 +2536,7 @@ pub unsafe extern "C" fn zif_ob_clean(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_ob_end_flush(
+pub unsafe fn zif_ob_end_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2569,7 +2569,7 @@ pub unsafe extern "C" fn zif_ob_end_flush(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_ob_end_clean(
+pub unsafe fn zif_ob_end_clean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2602,7 +2602,7 @@ pub unsafe extern "C" fn zif_ob_end_clean(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_ob_get_flush(
+pub unsafe fn zif_ob_get_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2639,7 +2639,7 @@ pub unsafe extern "C" fn zif_ob_get_flush(
         );
     }
 }
-pub unsafe extern "C" fn zif_ob_get_clean(
+pub unsafe fn zif_ob_get_clean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2680,7 +2680,7 @@ pub unsafe extern "C" fn zif_ob_get_clean(
         );
     }
 }
-pub unsafe extern "C" fn zif_ob_get_contents(
+pub unsafe fn zif_ob_get_contents(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2702,7 +2702,7 @@ pub unsafe extern "C" fn zif_ob_get_contents(
         return;
     }
 }
-pub unsafe extern "C" fn zif_ob_get_level(
+pub unsafe fn zif_ob_get_level(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2722,7 +2722,7 @@ pub unsafe extern "C" fn zif_ob_get_level(
     (*__z).value.lval = php_output_get_level() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_ob_get_length(
+pub unsafe fn zif_ob_get_length(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2743,7 +2743,7 @@ pub unsafe extern "C" fn zif_ob_get_length(
         return;
     }
 }
-pub unsafe extern "C" fn zif_ob_list_handlers(
+pub unsafe fn zif_ob_list_handlers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2784,7 +2784,7 @@ pub unsafe extern "C" fn zif_ob_list_handlers(
         return_value as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zif_ob_get_status(
+pub unsafe fn zif_ob_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2839,7 +2839,7 @@ pub unsafe extern "C" fn zif_ob_get_status(
         php_output_handler_status(output_globals.active, return_value);
     };
 }
-pub unsafe extern "C" fn zif_ob_implicit_flush(
+pub unsafe fn zif_ob_implicit_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2855,7 +2855,7 @@ pub unsafe extern "C" fn zif_ob_implicit_flush(
     }
     php_output_set_implicit_flush(flag as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_output_reset_rewrite_vars(
+pub unsafe fn zif_output_reset_rewrite_vars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2879,7 +2879,7 @@ pub unsafe extern "C" fn zif_output_reset_rewrite_vars(
         return;
     };
 }
-pub unsafe extern "C" fn zif_output_add_rewrite_var(
+pub unsafe fn zif_output_add_rewrite_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

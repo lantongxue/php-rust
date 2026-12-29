@@ -1585,7 +1585,7 @@ use php_zend_helpers::php_imagickdraw_fetch_object;
 
 use php_zend_helpers::php_imagickpixel_fetch_object;
 
-pub unsafe extern "C" fn zim_ImagickDraw_resetVectorGraphics(
+pub unsafe fn zim_ImagickDraw_resetVectorGraphics(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1617,7 +1617,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_resetVectorGraphics(
     DrawResetVectorGraphics((*internd).drawing_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getTextKerning(
+pub unsafe fn zim_ImagickDraw_getTextKerning(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1650,7 +1650,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextKerning(
     (*__z).value.dval = DrawGetTextKerning((*internd).drawing_wand);
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setTextKerning(
+pub unsafe fn zim_ImagickDraw_setTextKerning(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1680,7 +1680,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextKerning(
     DrawSetTextKerning((*internd).drawing_wand, kerning);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getTextInterwordSpacing(
+pub unsafe fn zim_ImagickDraw_getTextInterwordSpacing(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1713,7 +1713,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextInterwordSpacing(
     (*__z).value.dval = DrawGetTextInterwordSpacing((*internd).drawing_wand);
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setTextInterwordSpacing(
+pub unsafe fn zim_ImagickDraw_setTextInterwordSpacing(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1743,7 +1743,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextInterwordSpacing(
     DrawSetTextInterwordSpacing((*internd).drawing_wand, spacing);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getTextInterlineSpacing(
+pub unsafe fn zim_ImagickDraw_getTextInterlineSpacing(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1776,7 +1776,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextInterlineSpacing(
     (*__z).value.dval = DrawGetTextInterlineSpacing((*internd).drawing_wand);
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setTextInterlineSpacing(
+pub unsafe fn zim_ImagickDraw_setTextInterlineSpacing(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1806,11 +1806,11 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextInterlineSpacing(
     DrawSetTextInterlineSpacing((*internd).drawing_wand, spacing);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub extern "C" fn zim_ImagickDraw___construct(
+pub fn zim_ImagickDraw___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {}
-pub unsafe extern "C" fn zim_ImagickDraw_circle(
+pub unsafe fn zim_ImagickDraw_circle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1846,7 +1846,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_circle(
     DrawCircle((*internd).drawing_wand, ox, oy, px, py);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_rectangle(
+pub unsafe fn zim_ImagickDraw_rectangle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1882,7 +1882,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_rectangle(
     DrawRectangle((*internd).drawing_wand, x1, y1, x2, y2);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_roundRectangle(
+pub unsafe fn zim_ImagickDraw_roundRectangle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1922,7 +1922,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_roundRectangle(
     DrawRoundRectangle((*internd).drawing_wand, x1, y1, x2, y2, rx, ry);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_ellipse(
+pub unsafe fn zim_ImagickDraw_ellipse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1962,7 +1962,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_ellipse(
     DrawEllipse((*internd).drawing_wand, ox, oy, rx, ry, start, end);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_skewX(
+pub unsafe fn zim_ImagickDraw_skewX(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1992,7 +1992,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_skewX(
     DrawSkewX((*internd).drawing_wand, degrees);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_skewY(
+pub unsafe fn zim_ImagickDraw_skewY(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2022,7 +2022,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_skewY(
     DrawSkewY((*internd).drawing_wand, degrees);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_translate(
+pub unsafe fn zim_ImagickDraw_translate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2054,7 +2054,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_translate(
     DrawTranslate((*internd).drawing_wand, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFillColor(
+pub unsafe fn zim_ImagickDraw_setFillColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2098,7 +2098,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFillColor(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setResolution(
+pub unsafe fn zim_ImagickDraw_setResolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2162,7 +2162,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setResolution(
     php_imagick_replace_drawingwand(internd, d_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeColor(
+pub unsafe fn zim_ImagickDraw_setStrokeColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2206,7 +2206,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeColor(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFillAlpha(
+pub unsafe fn zim_ImagickDraw_setFillAlpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2243,7 +2243,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFillAlpha(
     DrawSetFillOpacity((*internd).drawing_wand, opacity);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setTextAntialias(
+pub unsafe fn zim_ImagickDraw_setTextAntialias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2273,7 +2273,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextAntialias(
     DrawSetTextAntialias((*internd).drawing_wand, antialias as MagickBooleanType);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setTextEncoding(
+pub unsafe fn zim_ImagickDraw_setTextEncoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2307,7 +2307,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextEncoding(
     DrawSetTextEncoding((*internd).drawing_wand, encoding);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeAlpha(
+pub unsafe fn zim_ImagickDraw_setStrokeAlpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2344,7 +2344,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeAlpha(
     DrawSetStrokeOpacity((*internd).drawing_wand, opacity);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeWidth(
+pub unsafe fn zim_ImagickDraw_setStrokeWidth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2374,7 +2374,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeWidth(
     DrawSetStrokeWidth((*internd).drawing_wand, width);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFont(
+pub unsafe fn zim_ImagickDraw_setFont(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2455,7 +2455,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFont(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFontFamily(
+pub unsafe fn zim_ImagickDraw_setFontFamily(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2514,7 +2514,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFontFamily(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFontSize(
+pub unsafe fn zim_ImagickDraw_setFontSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2544,7 +2544,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFontSize(
     DrawSetFontSize((*internd).drawing_wand, font_size);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFontStyle(
+pub unsafe fn zim_ImagickDraw_setFontStyle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2574,7 +2574,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFontStyle(
     DrawSetFontStyle((*internd).drawing_wand, style_id as StyleType);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFontWeight(
+pub unsafe fn zim_ImagickDraw_setFontWeight(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2612,7 +2612,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFontWeight(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFontStretch(
+pub unsafe fn zim_ImagickDraw_getFontStretch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2634,7 +2634,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontStretch(
     (*__z).value.lval = DrawGetFontStretch((*internd).drawing_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFontStretch(
+pub unsafe fn zim_ImagickDraw_setFontStretch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2664,7 +2664,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFontStretch(
     DrawSetFontStretch((*internd).drawing_wand, stretch as StretchType);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeAntialias(
+pub unsafe fn zim_ImagickDraw_setStrokeAntialias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2694,7 +2694,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeAntialias(
     DrawSetStrokeAntialias((*internd).drawing_wand, antialias as MagickBooleanType);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setTextAlignment(
+pub unsafe fn zim_ImagickDraw_setTextAlignment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2724,7 +2724,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextAlignment(
     DrawSetTextAlignment((*internd).drawing_wand, align as AlignType);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setTextDecoration(
+pub unsafe fn zim_ImagickDraw_setTextDecoration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2754,7 +2754,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextDecoration(
     DrawSetTextDecoration((*internd).drawing_wand, decoration as DecorationType);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setTextUnderColor(
+pub unsafe fn zim_ImagickDraw_setTextUnderColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2798,7 +2798,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextUnderColor(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setViewbox(
+pub unsafe fn zim_ImagickDraw_setViewbox(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2840,7 +2840,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setViewbox(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFont(
+pub unsafe fn zim_ImagickDraw_getFont(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2892,7 +2892,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFont(
         }
     };
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFontFamily(
+pub unsafe fn zim_ImagickDraw_getFontFamily(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2944,7 +2944,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontFamily(
         }
     };
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFontSize(
+pub unsafe fn zim_ImagickDraw_getFontSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2979,7 +2979,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontSize(
     (*__z).value.dval = font_size;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFontStyle(
+pub unsafe fn zim_ImagickDraw_getFontStyle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3014,7 +3014,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontStyle(
     (*__z).value.lval = font_style as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFontWeight(
+pub unsafe fn zim_ImagickDraw_getFontWeight(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3049,7 +3049,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontWeight(
     (*__z).value.lval = weight as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_clear(
+pub unsafe fn zim_ImagickDraw_clear(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3081,7 +3081,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_clear(
     ClearDrawingWand((*internd).drawing_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getTextDecoration(
+pub unsafe fn zim_ImagickDraw_getTextDecoration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3116,7 +3116,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextDecoration(
     (*__z).value.lval = decoration as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getTextEncoding(
+pub unsafe fn zim_ImagickDraw_getTextEncoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3168,7 +3168,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextEncoding(
         }
     };
 }
-pub unsafe extern "C" fn zim_ImagickDraw_annotation(
+pub unsafe fn zim_ImagickDraw_annotation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3206,7 +3206,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_annotation(
     DrawAnnotation((*internd).drawing_wand, x, y, text);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_arc(
+pub unsafe fn zim_ImagickDraw_arc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3246,7 +3246,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_arc(
     DrawArc((*internd).drawing_wand, sx, sy, ex, ey, sd, ed);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_matte(
+pub unsafe fn zim_ImagickDraw_matte(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3280,7 +3280,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_matte(
     DrawMatte((*internd).drawing_wand, x, y, paint_method as PaintMethod);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_polygon(
+pub unsafe fn zim_ImagickDraw_polygon(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3325,7 +3325,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_polygon(
     _efree(coordinates as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_bezier(
+pub unsafe fn zim_ImagickDraw_bezier(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3370,7 +3370,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_bezier(
     _efree(coordinates as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_point(
+pub unsafe fn zim_ImagickDraw_point(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3402,7 +3402,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_point(
     DrawPoint((*internd).drawing_wand, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_line(
+pub unsafe fn zim_ImagickDraw_line(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3438,7 +3438,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_line(
     DrawLine((*internd).drawing_wand, sx, sy, ex, ey);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_clone(
+pub unsafe fn zim_ImagickDraw_clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3493,7 +3493,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_clone(
     );
     php_imagick_replace_drawingwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_ImagickDraw_affine(
+pub unsafe fn zim_ImagickDraw_affine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3612,7 +3612,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_affine(
     DrawAffine((*internd).drawing_wand, &raw mut matrix);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_composite(
+pub unsafe fn zim_ImagickDraw_composite(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3680,7 +3680,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_composite(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_color(
+pub unsafe fn zim_ImagickDraw_color(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3714,7 +3714,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_color(
     DrawColor((*internd).drawing_wand, x, y, paint_method as PaintMethod);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_comment(
+pub unsafe fn zim_ImagickDraw_comment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3748,7 +3748,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_comment(
     DrawComment((*internd).drawing_wand, comment);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getClipPath(
+pub unsafe fn zim_ImagickDraw_getClipPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3800,7 +3800,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getClipPath(
         }
     };
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getClipRule(
+pub unsafe fn zim_ImagickDraw_getClipRule(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3835,7 +3835,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getClipRule(
     (*__z).value.lval = clip_rule as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getClipUnits(
+pub unsafe fn zim_ImagickDraw_getClipUnits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3870,7 +3870,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getClipUnits(
     (*__z).value.lval = units as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFillColor(
+pub unsafe fn zim_ImagickDraw_getFillColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3911,7 +3911,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFillColor(
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFillOpacity(
+pub unsafe fn zim_ImagickDraw_getFillOpacity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3946,7 +3946,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFillOpacity(
     (*__z).value.dval = opacity;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFillRule(
+pub unsafe fn zim_ImagickDraw_getFillRule(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3981,7 +3981,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFillRule(
     (*__z).value.lval = fill_rule as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getGravity(
+pub unsafe fn zim_ImagickDraw_getGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4016,7 +4016,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getGravity(
     (*__z).value.lval = gravity as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getStrokeAntialias(
+pub unsafe fn zim_ImagickDraw_getStrokeAntialias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4057,7 +4057,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeAntialias(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getStrokeColor(
+pub unsafe fn zim_ImagickDraw_getStrokeColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4098,7 +4098,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeColor(
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getStrokeDashArray(
+pub unsafe fn zim_ImagickDraw_getStrokeDashArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4158,7 +4158,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeDashArray(
         stroke_array = ::core::ptr::null_mut::<::core::ffi::c_double>();
     }
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeDashArray(
+pub unsafe fn zim_ImagickDraw_setStrokeDashArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4226,7 +4226,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeDashArray(
     _efree(double_array as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getStrokeDashOffset(
+pub unsafe fn zim_ImagickDraw_getStrokeDashOffset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4261,7 +4261,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeDashOffset(
     (*__z).value.dval = offset;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getStrokeLineCap(
+pub unsafe fn zim_ImagickDraw_getStrokeLineCap(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4296,7 +4296,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeLineCap(
     (*__z).value.lval = line_cap as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getStrokeLineJoin(
+pub unsafe fn zim_ImagickDraw_getStrokeLineJoin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4331,7 +4331,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeLineJoin(
     (*__z).value.lval = line_join as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getStrokeMiterLimit(
+pub unsafe fn zim_ImagickDraw_getStrokeMiterLimit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4367,7 +4367,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeMiterLimit(
     (*__z).value.lval = miter_limit as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getStrokeOpacity(
+pub unsafe fn zim_ImagickDraw_getStrokeOpacity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4402,7 +4402,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeOpacity(
     (*__z).value.dval = opacity;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getStrokeWidth(
+pub unsafe fn zim_ImagickDraw_getStrokeWidth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4437,7 +4437,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getStrokeWidth(
     (*__z).value.dval = width;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getTextAlignment(
+pub unsafe fn zim_ImagickDraw_getTextAlignment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4472,7 +4472,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextAlignment(
     (*__z).value.lval = align_type as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getTextAntialias(
+pub unsafe fn zim_ImagickDraw_getTextAntialias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4513,7 +4513,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextAntialias(
         return;
     };
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getVectorGraphics(
+pub unsafe fn zim_ImagickDraw_getVectorGraphics(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4560,7 +4560,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getVectorGraphics(
         vector = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getTextUnderColor(
+pub unsafe fn zim_ImagickDraw_getTextUnderColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4609,7 +4609,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextUnderColor(
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathClose(
+pub unsafe fn zim_ImagickDraw_pathClose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4641,7 +4641,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathClose(
     DrawPathClose((*internd).drawing_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToAbsolute(
+pub unsafe fn zim_ImagickDraw_pathCurveToAbsolute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4681,7 +4681,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToAbsolute(
     DrawPathCurveToAbsolute((*internd).drawing_wand, x1, y1, x2, y2, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToRelative(
+pub unsafe fn zim_ImagickDraw_pathCurveToRelative(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4721,7 +4721,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToRelative(
     DrawPathCurveToRelative((*internd).drawing_wand, x1, y1, x2, y2, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToQuadraticBezierAbsolute(
+pub unsafe fn zim_ImagickDraw_pathCurveToQuadraticBezierAbsolute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4757,7 +4757,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToQuadraticBezierAbsolute(
     DrawPathCurveToQuadraticBezierAbsolute((*internd).drawing_wand, x1, y1, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToQuadraticBezierRelative(
+pub unsafe fn zim_ImagickDraw_pathCurveToQuadraticBezierRelative(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4793,7 +4793,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToQuadraticBezierRelative(
     DrawPathCurveToQuadraticBezierRelative((*internd).drawing_wand, x1, y1, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToQuadraticBezierSmoothAbsolute(
+pub unsafe fn zim_ImagickDraw_pathCurveToQuadraticBezierSmoothAbsolute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4825,7 +4825,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToQuadraticBezierSmoothAbsolut
     DrawPathCurveToQuadraticBezierSmoothAbsolute((*internd).drawing_wand, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToQuadraticBezierSmoothRelative(
+pub unsafe fn zim_ImagickDraw_pathCurveToQuadraticBezierSmoothRelative(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4857,7 +4857,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToQuadraticBezierSmoothRelativ
     DrawPathCurveToQuadraticBezierSmoothRelative((*internd).drawing_wand, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToSmoothAbsolute(
+pub unsafe fn zim_ImagickDraw_pathCurveToSmoothAbsolute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4893,7 +4893,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToSmoothAbsolute(
     DrawPathCurveToSmoothAbsolute((*internd).drawing_wand, x1, y1, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToSmoothRelative(
+pub unsafe fn zim_ImagickDraw_pathCurveToSmoothRelative(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4929,7 +4929,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathCurveToSmoothRelative(
     DrawPathCurveToSmoothRelative((*internd).drawing_wand, x1, y1, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathEllipticArcAbsolute(
+pub unsafe fn zim_ImagickDraw_pathEllipticArcAbsolute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4980,7 +4980,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathEllipticArcAbsolute(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathEllipticArcRelative(
+pub unsafe fn zim_ImagickDraw_pathEllipticArcRelative(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5031,7 +5031,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathEllipticArcRelative(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathFinish(
+pub unsafe fn zim_ImagickDraw_pathFinish(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5063,7 +5063,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathFinish(
     DrawPathFinish((*internd).drawing_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathLineToAbsolute(
+pub unsafe fn zim_ImagickDraw_pathLineToAbsolute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5095,7 +5095,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathLineToAbsolute(
     DrawPathLineToAbsolute((*internd).drawing_wand, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathLineToRelative(
+pub unsafe fn zim_ImagickDraw_pathLineToRelative(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5127,7 +5127,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathLineToRelative(
     DrawPathLineToRelative((*internd).drawing_wand, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathLineToHorizontalAbsolute(
+pub unsafe fn zim_ImagickDraw_pathLineToHorizontalAbsolute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5157,7 +5157,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathLineToHorizontalAbsolute(
     DrawPathLineToHorizontalAbsolute((*internd).drawing_wand, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathLineToHorizontalRelative(
+pub unsafe fn zim_ImagickDraw_pathLineToHorizontalRelative(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5187,7 +5187,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathLineToHorizontalRelative(
     DrawPathLineToHorizontalRelative((*internd).drawing_wand, x);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathLineToVerticalAbsolute(
+pub unsafe fn zim_ImagickDraw_pathLineToVerticalAbsolute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5217,7 +5217,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathLineToVerticalAbsolute(
     DrawPathLineToVerticalAbsolute((*internd).drawing_wand, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathLineToVerticalRelative(
+pub unsafe fn zim_ImagickDraw_pathLineToVerticalRelative(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5247,7 +5247,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathLineToVerticalRelative(
     DrawPathLineToVerticalRelative((*internd).drawing_wand, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathMoveToAbsolute(
+pub unsafe fn zim_ImagickDraw_pathMoveToAbsolute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5279,7 +5279,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathMoveToAbsolute(
     DrawPathMoveToAbsolute((*internd).drawing_wand, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathMoveToRelative(
+pub unsafe fn zim_ImagickDraw_pathMoveToRelative(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5311,7 +5311,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathMoveToRelative(
     DrawPathMoveToRelative((*internd).drawing_wand, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pathStart(
+pub unsafe fn zim_ImagickDraw_pathStart(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5343,7 +5343,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pathStart(
     DrawPathStart((*internd).drawing_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_polyline(
+pub unsafe fn zim_ImagickDraw_polyline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5388,7 +5388,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_polyline(
     _efree(coordinates as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_popClipPath(
+pub unsafe fn zim_ImagickDraw_popClipPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5420,7 +5420,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_popClipPath(
     DrawPopClipPath((*internd).drawing_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_popDefs(
+pub unsafe fn zim_ImagickDraw_popDefs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5452,7 +5452,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_popDefs(
     DrawPopDefs((*internd).drawing_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_popPattern(
+pub unsafe fn zim_ImagickDraw_popPattern(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5495,7 +5495,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_popPattern(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pushClipPath(
+pub unsafe fn zim_ImagickDraw_pushClipPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5529,7 +5529,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pushClipPath(
     DrawPushClipPath((*internd).drawing_wand, clip_mask);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pushDefs(
+pub unsafe fn zim_ImagickDraw_pushDefs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5561,7 +5561,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pushDefs(
     DrawPushDefs((*internd).drawing_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pushPattern(
+pub unsafe fn zim_ImagickDraw_pushPattern(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5603,7 +5603,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pushPattern(
     DrawPushPattern((*internd).drawing_wand, pattern_id, x, y, width, height);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_render(
+pub unsafe fn zim_ImagickDraw_render(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5654,7 +5654,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_render(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_rotate(
+pub unsafe fn zim_ImagickDraw_rotate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5684,7 +5684,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_rotate(
     DrawRotate((*internd).drawing_wand, degrees);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_scale(
+pub unsafe fn zim_ImagickDraw_scale(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5716,7 +5716,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_scale(
     DrawScale((*internd).drawing_wand, x, y);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setClipPath(
+pub unsafe fn zim_ImagickDraw_setClipPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5760,7 +5760,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setClipPath(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setClipRule(
+pub unsafe fn zim_ImagickDraw_setClipRule(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5790,7 +5790,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setClipRule(
     DrawSetClipRule((*internd).drawing_wand, fill_rule as FillRule);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setClipUnits(
+pub unsafe fn zim_ImagickDraw_setClipUnits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5820,7 +5820,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setClipUnits(
     DrawSetClipUnits((*internd).drawing_wand, units as ClipPathUnits);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFillOpacity(
+pub unsafe fn zim_ImagickDraw_setFillOpacity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5850,7 +5850,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFillOpacity(
     DrawSetFillOpacity((*internd).drawing_wand, fillOpacity);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFillPatternUrl(
+pub unsafe fn zim_ImagickDraw_setFillPatternUrl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5895,7 +5895,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFillPatternUrl(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFillRule(
+pub unsafe fn zim_ImagickDraw_setFillRule(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5925,7 +5925,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFillRule(
     DrawSetFillRule((*internd).drawing_wand, fill_rule as FillRule);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setGravity(
+pub unsafe fn zim_ImagickDraw_setGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5955,7 +5955,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setGravity(
     DrawSetGravity((*internd).drawing_wand, gravity as GravityType);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokePatternUrl(
+pub unsafe fn zim_ImagickDraw_setStrokePatternUrl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6000,7 +6000,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokePatternUrl(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeDashOffset(
+pub unsafe fn zim_ImagickDraw_setStrokeDashOffset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6030,7 +6030,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeDashOffset(
     DrawSetStrokeDashOffset((*internd).drawing_wand, offset);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeLineCap(
+pub unsafe fn zim_ImagickDraw_setStrokeLineCap(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6060,7 +6060,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeLineCap(
     DrawSetStrokeLineCap((*internd).drawing_wand, line_cap as LineCap);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeLineJoin(
+pub unsafe fn zim_ImagickDraw_setStrokeLineJoin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6090,7 +6090,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeLineJoin(
     DrawSetStrokeLineJoin((*internd).drawing_wand, line_join as LineJoin);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeMiterLimit(
+pub unsafe fn zim_ImagickDraw_setStrokeMiterLimit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6120,7 +6120,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeMiterLimit(
     DrawSetStrokeMiterLimit((*internd).drawing_wand, miter_limit as size_t);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setStrokeOpacity(
+pub unsafe fn zim_ImagickDraw_setStrokeOpacity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6150,7 +6150,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setStrokeOpacity(
     DrawSetStrokeOpacity((*internd).drawing_wand, opacity);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setVectorGraphics(
+pub unsafe fn zim_ImagickDraw_setVectorGraphics(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6195,7 +6195,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setVectorGraphics(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_pop(
+pub unsafe fn zim_ImagickDraw_pop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6238,7 +6238,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_pop(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_push(
+pub unsafe fn zim_ImagickDraw_push(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6281,7 +6281,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_push(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getOpacity(
+pub unsafe fn zim_ImagickDraw_getOpacity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6316,7 +6316,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getOpacity(
     (*__z).value.dval = opacity;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setOpacity(
+pub unsafe fn zim_ImagickDraw_setOpacity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6346,7 +6346,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setOpacity(
     DrawSetOpacity((*internd).drawing_wand, opacity);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getFontResolution(
+pub unsafe fn zim_ImagickDraw_getFontResolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6404,7 +6404,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getFontResolution(
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setFontResolution(
+pub unsafe fn zim_ImagickDraw_setFontResolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6447,7 +6447,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setFontResolution(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getBorderColor(
+pub unsafe fn zim_ImagickDraw_getBorderColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6488,7 +6488,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getBorderColor(
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setBorderColor(
+pub unsafe fn zim_ImagickDraw_setBorderColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6532,7 +6532,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setBorderColor(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getTextDirection(
+pub unsafe fn zim_ImagickDraw_getTextDirection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6567,7 +6567,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_getTextDirection(
     (*__z).value.lval = direction;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setTextDirection(
+pub unsafe fn zim_ImagickDraw_setTextDirection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6597,7 +6597,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setTextDirection(
     DrawSetTextDirection((*internd).drawing_wand, direction as DirectionType);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_setDensity(
+pub unsafe fn zim_ImagickDraw_setDensity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6642,7 +6642,7 @@ pub unsafe extern "C" fn zim_ImagickDraw_setDensity(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_ImagickDraw_getDensity(
+pub unsafe fn zim_ImagickDraw_getDensity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

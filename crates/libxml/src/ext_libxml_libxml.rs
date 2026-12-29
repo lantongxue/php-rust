@@ -3715,7 +3715,7 @@ unsafe extern "C" fn zm_info_libxml(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zif_libxml_set_streams_context(
+pub unsafe fn zif_libxml_set_streams_context(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3828,7 +3828,7 @@ pub unsafe fn php_libxml_uses_internal_errors() -> bool {
                ,
         );
 }
-pub unsafe extern "C" fn zif_libxml_use_internal_errors(
+pub unsafe fn zif_libxml_use_internal_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4076,7 +4076,7 @@ unsafe fn php_libxml_create_error_object(
         (*error).line as zend_long,
     );
 }
-pub unsafe extern "C" fn zif_libxml_get_last_error(
+pub unsafe fn zif_libxml_get_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4099,7 +4099,7 @@ pub unsafe extern "C" fn zif_libxml_get_last_error(
         return;
     };
 }
-pub unsafe extern "C" fn zif_libxml_get_errors(
+pub unsafe fn zif_libxml_get_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4147,7 +4147,7 @@ pub unsafe extern "C" fn zif_libxml_get_errors(
         return;
     };
 }
-pub unsafe extern "C" fn zif_libxml_clear_errors(
+pub unsafe fn zif_libxml_clear_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4167,7 +4167,7 @@ pub unsafe fn php_libxml_disable_entity_loader(mut disable: bool) -> bool {
     libxml_globals.entity_loader_disabled = disable;
     return old;
 }
-pub unsafe extern "C" fn zif_libxml_disable_entity_loader(
+pub unsafe fn zif_libxml_disable_entity_loader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4250,7 +4250,7 @@ pub unsafe extern "C" fn zif_libxml_disable_entity_loader(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_libxml_set_external_entity_loader(
+pub unsafe fn zif_libxml_set_external_entity_loader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4360,7 +4360,7 @@ pub unsafe extern "C" fn zif_libxml_set_external_entity_loader(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_libxml_get_external_entity_loader(
+pub unsafe fn zif_libxml_get_external_entity_loader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

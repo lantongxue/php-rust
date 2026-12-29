@@ -1158,7 +1158,7 @@ pub unsafe extern "C" fn php_get_warnings(
     );
     return first;
 }
-pub unsafe extern "C" fn zim_mysqli_warning_next(
+pub unsafe fn zim_mysqli_warning_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1289,7 +1289,7 @@ unsafe extern "C" fn mysqli_warning_errno(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_mysqli_warning___construct(
+pub unsafe fn zim_mysqli_warning___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

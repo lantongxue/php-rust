@@ -489,7 +489,7 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-pub unsafe extern "C" fn zif_intl_get_error_code(
+pub unsafe fn zif_intl_get_error_code(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -504,7 +504,7 @@ pub unsafe extern "C" fn zif_intl_get_error_code(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_intl_get_error_message(
+pub unsafe fn zif_intl_get_error_message(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -526,7 +526,7 @@ pub unsafe extern "C" fn zif_intl_get_error_message(
         IS_STRING_EX
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_intl_is_failure(
+pub unsafe fn zif_intl_is_failure(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -608,7 +608,7 @@ pub unsafe extern "C" fn zif_intl_is_failure(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_intl_error_name(
+pub unsafe fn zif_intl_error_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -2848,7 +2848,7 @@ use php_zend_helpers::php_imagickpixel_fetch_object;
 
 use php_zend_helpers::php_imagickkernel_fetch_object;
 
-pub unsafe extern "C" fn zim_Imagick_pingImageFile(
+pub unsafe fn zim_Imagick_pingImageFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2909,7 +2909,7 @@ pub unsafe extern "C" fn zim_Imagick_pingImageFile(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_pingImageBlob(
+pub unsafe fn zim_Imagick_pingImageBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2964,7 +2964,7 @@ pub unsafe extern "C" fn zim_Imagick_pingImageBlob(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_vignetteImage(
+pub unsafe fn zim_Imagick_vignetteImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3022,7 +3022,7 @@ pub unsafe extern "C" fn zim_Imagick_vignetteImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_transposeImage(
+pub unsafe fn zim_Imagick_transposeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3069,7 +3069,7 @@ pub unsafe extern "C" fn zim_Imagick_transposeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_transverseImage(
+pub unsafe fn zim_Imagick_transverseImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3116,7 +3116,7 @@ pub unsafe extern "C" fn zim_Imagick_transverseImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_adaptiveBlurImage(
+pub unsafe fn zim_Imagick_adaptiveBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3170,7 +3170,7 @@ pub unsafe extern "C" fn zim_Imagick_adaptiveBlurImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_uniqueImageColors(
+pub unsafe fn zim_Imagick_uniqueImageColors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3218,7 +3218,7 @@ pub unsafe extern "C" fn zim_Imagick_uniqueImageColors(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_contrastStretchImage(
+pub unsafe fn zim_Imagick_contrastStretchImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3273,7 +3273,7 @@ pub unsafe extern "C" fn zim_Imagick_contrastStretchImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageMatte(
+pub unsafe fn zim_Imagick_getImageMatte(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3326,7 +3326,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageMatte(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Imagick_setImageMatte(
+pub unsafe fn zim_Imagick_setImageMatte(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3371,7 +3371,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageMatte(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_adaptiveResizeImage(
+pub unsafe fn zim_Imagick_adaptiveResizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3444,7 +3444,7 @@ pub unsafe extern "C" fn zim_Imagick_adaptiveResizeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_sketchImage(
+pub unsafe fn zim_Imagick_sketchImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3493,7 +3493,7 @@ pub unsafe extern "C" fn zim_Imagick_sketchImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_shadeImage(
+pub unsafe fn zim_Imagick_shadeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3547,7 +3547,7 @@ pub unsafe extern "C" fn zim_Imagick_shadeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getSizeOffset(
+pub unsafe fn zim_Imagick_getSizeOffset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3592,7 +3592,7 @@ pub unsafe extern "C" fn zim_Imagick_getSizeOffset(
     (*__z).value.lval = offset as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setSizeOffset(
+pub unsafe fn zim_Imagick_setSizeOffset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3641,7 +3641,7 @@ pub unsafe extern "C" fn zim_Imagick_setSizeOffset(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_adaptiveSharpenImage(
+pub unsafe fn zim_Imagick_adaptiveSharpenImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3696,7 +3696,7 @@ pub unsafe extern "C" fn zim_Imagick_adaptiveSharpenImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_randomThresholdImage(
+pub unsafe fn zim_Imagick_randomThresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3751,7 +3751,7 @@ pub unsafe extern "C" fn zim_Imagick_randomThresholdImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
+pub unsafe fn zim_Imagick_roundCornersImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4010,7 +4010,7 @@ pub unsafe extern "C" fn zim_Imagick_roundCornersImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getIteratorIndex(
+pub unsafe fn zim_Imagick_getIteratorIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4045,7 +4045,7 @@ pub unsafe extern "C" fn zim_Imagick_getIteratorIndex(
     (*__z).value.lval = status as ::core::ffi::c_long as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setIteratorIndex(
+pub unsafe fn zim_Imagick_setIteratorIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4086,7 +4086,7 @@ pub unsafe extern "C" fn zim_Imagick_setIteratorIndex(
     (*intern).next_out_of_bound = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_transformImage(
+pub unsafe fn zim_Imagick_transformImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4146,7 +4146,7 @@ pub unsafe extern "C" fn zim_Imagick_transformImage(
     );
     php_imagick_replace_magickwand(intern_return, transformed);
 }
-pub unsafe extern "C" fn zim_Imagick_setImageOpacity(
+pub unsafe fn zim_Imagick_setImageOpacity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4191,7 +4191,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageOpacity(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_orderedPosterizeImage(
+pub unsafe fn zim_Imagick_orderedPosterizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4246,7 +4246,7 @@ pub unsafe extern "C" fn zim_Imagick_orderedPosterizeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_polaroidImage(
+pub unsafe fn zim_Imagick_polaroidImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4298,7 +4298,7 @@ pub unsafe extern "C" fn zim_Imagick_polaroidImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageProperty(
+pub unsafe fn zim_Imagick_getImageProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4356,7 +4356,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperty(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageProperty(
+pub unsafe fn zim_Imagick_setImageProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4411,7 +4411,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageProperty(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_deleteImageProperty(
+pub unsafe fn zim_Imagick_deleteImageProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4459,7 +4459,7 @@ pub unsafe extern "C" fn zim_Imagick_deleteImageProperty(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_identifyFormat(
+pub unsafe fn zim_Imagick_identifyFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4522,7 +4522,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyFormat(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageInterpolateMethod(
+pub unsafe fn zim_Imagick_getImageInterpolateMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4563,7 +4563,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageInterpolateMethod(
     (*__z).value.lval = interpolate as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageInterpolateMethod(
+pub unsafe fn zim_Imagick_setImageInterpolateMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4612,7 +4612,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageInterpolateMethod(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_linearStretchImage(
+pub unsafe fn zim_Imagick_linearStretchImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4659,7 +4659,7 @@ pub unsafe extern "C" fn zim_Imagick_linearStretchImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageLength(
+pub unsafe fn zim_Imagick_getImageLength(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4710,7 +4710,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageLength(
     (*__z).value.lval = length as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_extentImage(
+pub unsafe fn zim_Imagick_extentImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4767,7 +4767,7 @@ pub unsafe extern "C" fn zim_Imagick_extentImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageOrientation(
+pub unsafe fn zim_Imagick_getImageOrientation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4805,7 +4805,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageOrientation(
     (*__z).value.lval = MagickGetImageOrientation((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageOrientation(
+pub unsafe fn zim_Imagick_setImageOrientation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4854,7 +4854,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageOrientation(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_paintFloodfillImage(
+pub unsafe fn zim_Imagick_paintFloodfillImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4966,7 +4966,7 @@ pub unsafe extern "C" fn zim_Imagick_paintFloodfillImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_clutImage(
+pub unsafe fn zim_Imagick_clutImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5028,7 +5028,7 @@ pub unsafe extern "C" fn zim_Imagick_clutImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageProperties(
+pub unsafe fn zim_Imagick_getImageProperties(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5124,7 +5124,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperties(
         properties = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImageProfiles(
+pub unsafe fn zim_Imagick_getImageProfiles(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5226,7 +5226,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfiles(
         profiles = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_distortImage(
+pub unsafe fn zim_Imagick_distortImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5294,7 +5294,7 @@ pub unsafe extern "C" fn zim_Imagick_distortImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_writeImageFile(
+pub unsafe fn zim_Imagick_writeImageFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5377,7 +5377,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImageFile(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_writeImagesFile(
+pub unsafe fn zim_Imagick_writeImagesFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5460,7 +5460,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImagesFile(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_resetImagePage(
+pub unsafe fn zim_Imagick_resetImagePage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5509,7 +5509,7 @@ pub unsafe extern "C" fn zim_Imagick_resetImagePage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageClipMask(
+pub unsafe fn zim_Imagick_getImageClipMask(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5561,7 +5561,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageClipMask(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_setImageClipMask(
+pub unsafe fn zim_Imagick_setImageClipMask(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5616,7 +5616,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageClipMask(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_animateImages(
+pub unsafe fn zim_Imagick_animateImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5666,7 +5666,7 @@ pub unsafe extern "C" fn zim_Imagick_animateImages(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_recolorImage(
+pub unsafe fn zim_Imagick_recolorImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5743,7 +5743,7 @@ pub unsafe extern "C" fn zim_Imagick_recolorImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setFont(
+pub unsafe fn zim_Imagick_setFont(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5819,7 +5819,7 @@ pub unsafe extern "C" fn zim_Imagick_setFont(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getFont(
+pub unsafe fn zim_Imagick_getFont(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5870,7 +5870,7 @@ pub unsafe extern "C" fn zim_Imagick_getFont(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setPointSize(
+pub unsafe fn zim_Imagick_setPointSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5910,7 +5910,7 @@ pub unsafe extern "C" fn zim_Imagick_setPointSize(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getPointSize(
+pub unsafe fn zim_Imagick_getPointSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5943,7 +5943,7 @@ pub unsafe extern "C" fn zim_Imagick_getPointSize(
     (*__z).value.dval = MagickGetPointsize((*intern).magick_wand);
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_mergeImageLayers(
+pub unsafe fn zim_Imagick_mergeImageLayers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5997,7 +5997,7 @@ pub unsafe extern "C" fn zim_Imagick_mergeImageLayers(
     );
     php_imagick_replace_magickwand(intern_return, merged);
 }
-pub unsafe extern "C" fn zim_Imagick_floodfillPaintImage(
+pub unsafe fn zim_Imagick_floodfillPaintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6093,7 +6093,7 @@ pub unsafe extern "C" fn zim_Imagick_floodfillPaintImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_opaquePaintImage(
+pub unsafe fn zim_Imagick_opaquePaintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6182,7 +6182,7 @@ pub unsafe extern "C" fn zim_Imagick_opaquePaintImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_transparentPaintImage(
+pub unsafe fn zim_Imagick_transparentPaintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6253,7 +6253,7 @@ pub unsafe extern "C" fn zim_Imagick_transparentPaintImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageAlphaChannel(
+pub unsafe fn zim_Imagick_setImageAlphaChannel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6302,7 +6302,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageAlphaChannel(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_liquidRescaleImage(
+pub unsafe fn zim_Imagick_liquidRescaleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6360,7 +6360,7 @@ pub unsafe extern "C" fn zim_Imagick_liquidRescaleImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_decipherImage(
+pub unsafe fn zim_Imagick_decipherImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6409,7 +6409,7 @@ pub unsafe extern "C" fn zim_Imagick_decipherImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_encipherImage(
+pub unsafe fn zim_Imagick_encipherImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6458,7 +6458,7 @@ pub unsafe extern "C" fn zim_Imagick_encipherImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setGravity(
+pub unsafe fn zim_Imagick_setGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6497,7 +6497,7 @@ pub unsafe extern "C" fn zim_Imagick_setGravity(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getGravity(
+pub unsafe fn zim_Imagick_getGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6530,7 +6530,7 @@ pub unsafe extern "C" fn zim_Imagick_getGravity(
     (*__z).value.lval = MagickGetGravity((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageChannelRange(
+pub unsafe fn zim_Imagick_getImageChannelRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6595,7 +6595,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelRange(
         maxima,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getImageAlphaChannel(
+pub unsafe fn zim_Imagick_getImageAlphaChannel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6637,7 +6637,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageAlphaChannel(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageChannelDistortions(
+pub unsafe fn zim_Imagick_getImageChannelDistortions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6708,7 +6708,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelDistortions(
     (*__z).value.dval = distortion;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageGravity(
+pub unsafe fn zim_Imagick_getImageGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6746,7 +6746,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGravity(
     (*__z).value.lval = MagickGetImageGravity((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageGravity(
+pub unsafe fn zim_Imagick_setImageGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6791,7 +6791,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageGravity(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_importImagePixels(
+pub unsafe fn zim_Imagick_importImagePixels(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6980,7 +6980,7 @@ pub unsafe extern "C" fn zim_Imagick_importImagePixels(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_deskewImage(
+pub unsafe fn zim_Imagick_deskewImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7025,7 +7025,7 @@ pub unsafe extern "C" fn zim_Imagick_deskewImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_segmentImage(
+pub unsafe fn zim_Imagick_segmentImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7082,7 +7082,7 @@ pub unsafe extern "C" fn zim_Imagick_segmentImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_sparseColorImage(
+pub unsafe fn zim_Imagick_sparseColorImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7151,7 +7151,7 @@ pub unsafe extern "C" fn zim_Imagick_sparseColorImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_remapImage(
+pub unsafe fn zim_Imagick_remapImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7214,7 +7214,7 @@ pub unsafe extern "C" fn zim_Imagick_remapImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
+pub unsafe fn zim_Imagick_exportImagePixels(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8704,7 +8704,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImageChannelKurtosis(
+pub unsafe fn zim_Imagick_getImageChannelKurtosis(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8778,7 +8778,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelKurtosis(
         skewness,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_functionImage(
+pub unsafe fn zim_Imagick_functionImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8848,7 +8848,7 @@ pub unsafe extern "C" fn zim_Imagick_functionImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_transformImageColorspace(
+pub unsafe fn zim_Imagick_transformImageColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8897,7 +8897,7 @@ pub unsafe extern "C" fn zim_Imagick_transformImageColorspace(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_haldClutImage(
+pub unsafe fn zim_Imagick_haldClutImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8958,7 +8958,7 @@ pub unsafe extern "C" fn zim_Imagick_haldClutImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_autoLevelImage(
+pub unsafe fn zim_Imagick_autoLevelImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9003,7 +9003,7 @@ pub unsafe extern "C" fn zim_Imagick_autoLevelImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_blueShiftImage(
+pub unsafe fn zim_Imagick_blueShiftImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9048,7 +9048,7 @@ pub unsafe extern "C" fn zim_Imagick_blueShiftImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageArtifact(
+pub unsafe fn zim_Imagick_setImageArtifact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9103,7 +9103,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageArtifact(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageArtifact(
+pub unsafe fn zim_Imagick_getImageArtifact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9161,7 +9161,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageArtifact(
         }
     };
 }
-pub unsafe extern "C" fn zim_Imagick_deleteImageArtifact(
+pub unsafe fn zim_Imagick_deleteImageArtifact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9211,7 +9211,7 @@ pub unsafe extern "C" fn zim_Imagick_deleteImageArtifact(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getColorspace(
+pub unsafe fn zim_Imagick_getColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9244,7 +9244,7 @@ pub unsafe extern "C" fn zim_Imagick_getColorspace(
     (*__z).value.lval = MagickGetColorspace((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setColorspace(
+pub unsafe fn zim_Imagick_setColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9281,7 +9281,7 @@ pub unsafe extern "C" fn zim_Imagick_setColorspace(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_clampImage(
+pub unsafe fn zim_Imagick_clampImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9326,7 +9326,7 @@ pub unsafe extern "C" fn zim_Imagick_clampImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_smushImages(
+pub unsafe fn zim_Imagick_smushImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9386,7 +9386,7 @@ pub unsafe extern "C" fn zim_Imagick_smushImages(
     );
     php_imagick_replace_magickwand(intern_return, retwand);
 }
-pub unsafe extern "C" fn zim_Imagick___construct(
+pub unsafe fn zim_Imagick___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9526,7 +9526,7 @@ pub unsafe extern "C" fn zim_Imagick___construct(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick___toString(
+pub unsafe fn zim_Imagick___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9606,7 +9606,7 @@ pub unsafe extern "C" fn zim_Imagick___toString(
         image = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_count(
+pub unsafe fn zim_Imagick_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9637,7 +9637,7 @@ pub unsafe extern "C" fn zim_Imagick_count(
     (*__z).value.lval = MagickGetNumberImages((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_queryFormats(
+pub unsafe fn zim_Imagick_queryFormats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9688,7 +9688,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFormats(
         supported_formats = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_queryFonts(
+pub unsafe fn zim_Imagick_queryFonts(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9739,7 +9739,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFonts(
         fonts = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
+pub unsafe fn zim_Imagick_queryFontMetrics(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9960,7 +9960,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Imagick_valid(
+pub unsafe fn zim_Imagick_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10000,7 +10000,7 @@ pub unsafe extern "C" fn zim_Imagick_valid(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_current(
+pub unsafe fn zim_Imagick_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10058,7 +10058,7 @@ pub unsafe extern "C" fn zim_Imagick_current(
         }
     };
 }
-pub unsafe extern "C" fn zim_Imagick_readImage(
+pub unsafe fn zim_Imagick_readImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10114,7 +10114,7 @@ pub unsafe extern "C" fn zim_Imagick_readImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_readImages(
+pub unsafe fn zim_Imagick_readImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10200,7 +10200,7 @@ pub unsafe extern "C" fn zim_Imagick_readImages(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_pingImage(
+pub unsafe fn zim_Imagick_pingImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10256,7 +10256,7 @@ pub unsafe extern "C" fn zim_Imagick_pingImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_readImageFile(
+pub unsafe fn zim_Imagick_readImageFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10317,7 +10317,7 @@ pub unsafe extern "C" fn zim_Imagick_readImageFile(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_displayImage(
+pub unsafe fn zim_Imagick_displayImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10366,7 +10366,7 @@ pub unsafe extern "C" fn zim_Imagick_displayImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_displayImages(
+pub unsafe fn zim_Imagick_displayImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10415,7 +10415,7 @@ pub unsafe extern "C" fn zim_Imagick_displayImages(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_readImageBlob(
+pub unsafe fn zim_Imagick_readImageBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10478,7 +10478,7 @@ pub unsafe extern "C" fn zim_Imagick_readImageBlob(
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_blurImage(
+pub unsafe fn zim_Imagick_blurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10532,7 +10532,7 @@ pub unsafe extern "C" fn zim_Imagick_blurImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_waveImage(
+pub unsafe fn zim_Imagick_waveImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10579,7 +10579,7 @@ pub unsafe extern "C" fn zim_Imagick_waveImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_clear(
+pub unsafe fn zim_Imagick_clear(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10615,7 +10615,7 @@ pub unsafe extern "C" fn zim_Imagick_clear(
     ClearMagickWand((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_scaleImage(
+pub unsafe fn zim_Imagick_scaleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10687,7 +10687,7 @@ pub unsafe extern "C" fn zim_Imagick_scaleImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_cropImage(
+pub unsafe fn zim_Imagick_cropImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10744,7 +10744,7 @@ pub unsafe extern "C" fn zim_Imagick_cropImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_spreadImage(
+pub unsafe fn zim_Imagick_spreadImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10789,7 +10789,7 @@ pub unsafe extern "C" fn zim_Imagick_spreadImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_swirlImage(
+pub unsafe fn zim_Imagick_swirlImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10834,7 +10834,7 @@ pub unsafe extern "C" fn zim_Imagick_swirlImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_stripImage(
+pub unsafe fn zim_Imagick_stripImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10881,7 +10881,7 @@ pub unsafe extern "C" fn zim_Imagick_stripImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_trimImage(
+pub unsafe fn zim_Imagick_trimImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10926,7 +10926,7 @@ pub unsafe extern "C" fn zim_Imagick_trimImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_chopImage(
+pub unsafe fn zim_Imagick_chopImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10983,7 +10983,7 @@ pub unsafe extern "C" fn zim_Imagick_chopImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_clipImage(
+pub unsafe fn zim_Imagick_clipImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11030,7 +11030,7 @@ pub unsafe extern "C" fn zim_Imagick_clipImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_clipPathImage(
+pub unsafe fn zim_Imagick_clipPathImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11085,7 +11085,7 @@ pub unsafe extern "C" fn zim_Imagick_clipPathImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_coalesceImages(
+pub unsafe fn zim_Imagick_coalesceImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11137,7 +11137,7 @@ pub unsafe extern "C" fn zim_Imagick_coalesceImages(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_colorFloodfillImage(
+pub unsafe fn zim_Imagick_colorFloodfillImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11234,7 +11234,7 @@ pub unsafe extern "C" fn zim_Imagick_colorFloodfillImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_combineImages(
+pub unsafe fn zim_Imagick_combineImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11284,7 +11284,7 @@ pub unsafe extern "C" fn zim_Imagick_combineImages(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_setImage(
+pub unsafe fn zim_Imagick_setImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11339,7 +11339,7 @@ pub unsafe extern "C" fn zim_Imagick_setImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImage(
+pub unsafe fn zim_Imagick_getImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11391,7 +11391,7 @@ pub unsafe extern "C" fn zim_Imagick_getImage(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_addImage(
+pub unsafe fn zim_Imagick_addImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11442,7 +11442,7 @@ pub unsafe extern "C" fn zim_Imagick_addImage(
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_newImage(
+pub unsafe fn zim_Imagick_newImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11520,7 +11520,7 @@ pub unsafe extern "C" fn zim_Imagick_newImage(
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_newPseudoImage(
+pub unsafe fn zim_Imagick_newPseudoImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11617,7 +11617,7 @@ pub unsafe extern "C" fn zim_Imagick_newPseudoImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageTotalInkDensity(
+pub unsafe fn zim_Imagick_getImageTotalInkDensity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11657,7 +11657,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageTotalInkDensity(
     (*__z).value.dval = ink_density;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_implodeImage(
+pub unsafe fn zim_Imagick_implodeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11702,7 +11702,7 @@ pub unsafe extern "C" fn zim_Imagick_implodeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_inverseFourierTransformImage(
+pub unsafe fn zim_Imagick_inverseFourierTransformImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11761,7 +11761,7 @@ pub unsafe extern "C" fn zim_Imagick_inverseFourierTransformImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_levelImage(
+pub unsafe fn zim_Imagick_levelImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11818,7 +11818,7 @@ pub unsafe extern "C" fn zim_Imagick_levelImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_magnifyImage(
+pub unsafe fn zim_Imagick_magnifyImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11865,7 +11865,7 @@ pub unsafe extern "C" fn zim_Imagick_magnifyImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_mapImage(
+pub unsafe fn zim_Imagick_mapImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11928,7 +11928,7 @@ pub unsafe extern "C" fn zim_Imagick_mapImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_matteFloodfillImage(
+pub unsafe fn zim_Imagick_matteFloodfillImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12005,7 +12005,7 @@ pub unsafe extern "C" fn zim_Imagick_matteFloodfillImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_medianFilterImage(
+pub unsafe fn zim_Imagick_medianFilterImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12057,7 +12057,7 @@ pub unsafe extern "C" fn zim_Imagick_medianFilterImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_negateImage(
+pub unsafe fn zim_Imagick_negateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12108,7 +12108,7 @@ pub unsafe extern "C" fn zim_Imagick_negateImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_paintOpaqueImage(
+pub unsafe fn zim_Imagick_paintOpaqueImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12201,7 +12201,7 @@ pub unsafe extern "C" fn zim_Imagick_paintOpaqueImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_optimizeImageLayers(
+pub unsafe fn zim_Imagick_optimizeImageLayers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12253,7 +12253,7 @@ pub unsafe extern "C" fn zim_Imagick_optimizeImageLayers(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_paintTransparentImage(
+pub unsafe fn zim_Imagick_paintTransparentImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12319,7 +12319,7 @@ pub unsafe extern "C" fn zim_Imagick_paintTransparentImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_previewImages(
+pub unsafe fn zim_Imagick_previewImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12369,7 +12369,7 @@ pub unsafe extern "C" fn zim_Imagick_previewImages(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_profileImage(
+pub unsafe fn zim_Imagick_profileImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12429,7 +12429,7 @@ pub unsafe extern "C" fn zim_Imagick_profileImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_quantizeImage(
+pub unsafe fn zim_Imagick_quantizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12489,7 +12489,7 @@ pub unsafe extern "C" fn zim_Imagick_quantizeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_quantizeImages(
+pub unsafe fn zim_Imagick_quantizeImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12549,7 +12549,7 @@ pub unsafe extern "C" fn zim_Imagick_quantizeImages(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_reduceNoiseImage(
+pub unsafe fn zim_Imagick_reduceNoiseImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12601,7 +12601,7 @@ pub unsafe extern "C" fn zim_Imagick_reduceNoiseImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_removeImageProfile(
+pub unsafe fn zim_Imagick_removeImageProfile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12668,7 +12668,7 @@ pub unsafe extern "C" fn zim_Imagick_removeImageProfile(
         profile = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_separateImageChannel(
+pub unsafe fn zim_Imagick_separateImageChannel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12714,7 +12714,7 @@ pub unsafe extern "C" fn zim_Imagick_separateImageChannel(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_sepiaToneImage(
+pub unsafe fn zim_Imagick_sepiaToneImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12811,19 +12811,19 @@ unsafe fn s_set_image_bias(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageBiasQuantum(
+pub unsafe fn zim_Imagick_setImageBiasQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     s_set_image_bias(execute_data, return_value, true);
 }
-pub unsafe extern "C" fn zim_Imagick_setImageBias(
+pub unsafe fn zim_Imagick_setImageBias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     s_set_image_bias(execute_data, return_value, false);
 }
-pub unsafe extern "C" fn zim_Imagick_setImageBluePrimary(
+pub unsafe fn zim_Imagick_setImageBluePrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12871,7 +12871,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageBluePrimary(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageBorderColor(
+pub unsafe fn zim_Imagick_setImageBorderColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12926,7 +12926,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageBorderColor(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageChannelDepth(
+pub unsafe fn zim_Imagick_setImageChannelDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12978,7 +12978,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageChannelDepth(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageColormapColor(
+pub unsafe fn zim_Imagick_setImageColormapColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13039,7 +13039,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageColormapColor(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageColorspace(
+pub unsafe fn zim_Imagick_setImageColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13088,7 +13088,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageColorspace(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageDispose(
+pub unsafe fn zim_Imagick_setImageDispose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13133,7 +13133,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageDispose(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageExtent(
+pub unsafe fn zim_Imagick_setImageExtent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13184,7 +13184,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageExtent(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageGreenPrimary(
+pub unsafe fn zim_Imagick_setImageGreenPrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13232,7 +13232,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageGreenPrimary(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageInterlaceScheme(
+pub unsafe fn zim_Imagick_setImageInterlaceScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13281,7 +13281,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageInterlaceScheme(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageProfile(
+pub unsafe fn zim_Imagick_setImageProfile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13341,7 +13341,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageProfile(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageRedPrimary(
+pub unsafe fn zim_Imagick_setImageRedPrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13389,7 +13389,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageRedPrimary(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageRenderingIntent(
+pub unsafe fn zim_Imagick_setImageRenderingIntent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13438,7 +13438,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageRenderingIntent(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageVirtualPixelMethod(
+pub unsafe fn zim_Imagick_setImageVirtualPixelMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13476,7 +13476,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageVirtualPixelMethod(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageWhitePoint(
+pub unsafe fn zim_Imagick_setImageWhitePoint(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13524,7 +13524,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageWhitePoint(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_sigmoidalContrastImage(
+pub unsafe fn zim_Imagick_sigmoidalContrastImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13582,7 +13582,7 @@ pub unsafe extern "C" fn zim_Imagick_sigmoidalContrastImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_stereoImage(
+pub unsafe fn zim_Imagick_stereoImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13644,7 +13644,7 @@ pub unsafe extern "C" fn zim_Imagick_stereoImage(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_textureImage(
+pub unsafe fn zim_Imagick_textureImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13706,7 +13706,7 @@ pub unsafe extern "C" fn zim_Imagick_textureImage(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_tintImage(
+pub unsafe fn zim_Imagick_tintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13792,7 +13792,7 @@ pub unsafe extern "C" fn zim_Imagick_tintImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_unsharpMaskImage(
+pub unsafe fn zim_Imagick_unsharpMaskImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13852,7 +13852,7 @@ pub unsafe extern "C" fn zim_Imagick_unsharpMaskImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_convolveImage(
+pub unsafe fn zim_Imagick_convolveImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13919,7 +13919,7 @@ pub unsafe extern "C" fn zim_Imagick_convolveImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_cycleColormapImage(
+pub unsafe fn zim_Imagick_cycleColormapImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13965,7 +13965,7 @@ pub unsafe extern "C" fn zim_Imagick_cycleColormapImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_deconstructImages(
+pub unsafe fn zim_Imagick_deconstructImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14017,7 +14017,7 @@ pub unsafe extern "C" fn zim_Imagick_deconstructImages(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageRegion(
+pub unsafe fn zim_Imagick_getImageRegion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14079,7 +14079,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageRegion(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_despeckleImage(
+pub unsafe fn zim_Imagick_despeckleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14126,7 +14126,7 @@ pub unsafe extern "C" fn zim_Imagick_despeckleImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_edgeImage(
+pub unsafe fn zim_Imagick_edgeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14171,7 +14171,7 @@ pub unsafe extern "C" fn zim_Imagick_edgeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_embossImage(
+pub unsafe fn zim_Imagick_embossImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14218,7 +14218,7 @@ pub unsafe extern "C" fn zim_Imagick_embossImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_enhanceImage(
+pub unsafe fn zim_Imagick_enhanceImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14265,7 +14265,7 @@ pub unsafe extern "C" fn zim_Imagick_enhanceImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_equalizeImage(
+pub unsafe fn zim_Imagick_equalizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14312,7 +14312,7 @@ pub unsafe extern "C" fn zim_Imagick_equalizeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_evaluateImage(
+pub unsafe fn zim_Imagick_evaluateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14366,7 +14366,7 @@ pub unsafe extern "C" fn zim_Imagick_evaluateImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_evaluateImages(
+pub unsafe fn zim_Imagick_evaluateImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14430,7 +14430,7 @@ pub unsafe extern "C" fn zim_Imagick_evaluateImages(
     );
     php_imagick_replace_magickwand(intern_return, evaluated_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_forwardFourierTransformImage(
+pub unsafe fn zim_Imagick_forwardFourierTransformImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14479,7 +14479,7 @@ pub unsafe extern "C" fn zim_Imagick_forwardFourierTransformImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageGeometry(
+pub unsafe fn zim_Imagick_getImageGeometry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14540,7 +14540,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGeometry(
         height as zend_long,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getImageAttribute(
+pub unsafe fn zim_Imagick_getImageAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14600,7 +14600,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageAttribute(
         attribute = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImageBackgroundColor(
+pub unsafe fn zim_Imagick_getImageBackgroundColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14666,7 +14666,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBackgroundColor(
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageBluePrimary(
+pub unsafe fn zim_Imagick_getImageBluePrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14729,7 +14729,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBluePrimary(
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageBorderColor(
+pub unsafe fn zim_Imagick_getImageBorderColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14795,7 +14795,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBorderColor(
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageChannelDepth(
+pub unsafe fn zim_Imagick_getImageChannelDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14836,7 +14836,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelDepth(
     (*__z).value.lval = channel_depth;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageChannelDistortion(
+pub unsafe fn zim_Imagick_getImageChannelDistortion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14905,7 +14905,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelDistortion(
     (*__z).value.dval = distortion;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageChannelExtrema(
+pub unsafe fn zim_Imagick_getImageChannelExtrema(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14986,7 +14986,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelExtrema(
         maxima as zend_long,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getImageChannelMean(
+pub unsafe fn zim_Imagick_getImageChannelMean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15060,7 +15060,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelMean(
         standard_deviation,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getImageChannelStatistics(
+pub unsafe fn zim_Imagick_getImageChannelStatistics(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15173,7 +15173,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelStatistics(
     }
     MagickRelinquishMemory(statistics as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageColormapColor(
+pub unsafe fn zim_Imagick_getImageColormapColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15241,7 +15241,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageColormapColor(
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageColorspace(
+pub unsafe fn zim_Imagick_getImageColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15281,7 +15281,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageColorspace(
     (*__z).value.lval = colorSpace as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageCompose(
+pub unsafe fn zim_Imagick_getImageCompose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15321,7 +15321,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageCompose(
     (*__z).value.lval = composite as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageDelay(
+pub unsafe fn zim_Imagick_getImageDelay(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15361,7 +15361,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageDelay(
     (*__z).value.lval = delay as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageDepth(
+pub unsafe fn zim_Imagick_getImageDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15401,7 +15401,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageDepth(
     (*__z).value.lval = depth as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageDistortion(
+pub unsafe fn zim_Imagick_getImageDistortion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15467,7 +15467,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageDistortion(
     (*__z).value.dval = distortion;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageExtrema(
+pub unsafe fn zim_Imagick_getImageExtrema(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15544,7 +15544,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageExtrema(
         max as zend_long,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getImageDispose(
+pub unsafe fn zim_Imagick_getImageDispose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15584,7 +15584,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageDispose(
     (*__z).value.lval = dispose as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageGamma(
+pub unsafe fn zim_Imagick_getImageGamma(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15624,7 +15624,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGamma(
     (*__z).value.dval = gamma;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageGreenPrimary(
+pub unsafe fn zim_Imagick_getImageGreenPrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15687,7 +15687,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGreenPrimary(
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageHeight(
+pub unsafe fn zim_Imagick_getImageHeight(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15727,7 +15727,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageHeight(
     (*__z).value.lval = height as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageHistogram(
+pub unsafe fn zim_Imagick_getImageHistogram(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15802,7 +15802,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageHistogram(
         wand_array = ::core::ptr::null_mut::<*mut PixelWand>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImageInterlaceScheme(
+pub unsafe fn zim_Imagick_getImageInterlaceScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15843,7 +15843,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageInterlaceScheme(
     (*__z).value.lval = interlace as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageIterations(
+pub unsafe fn zim_Imagick_getImageIterations(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15883,7 +15883,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageIterations(
     (*__z).value.lval = iterations as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageMatteColor(
+pub unsafe fn zim_Imagick_getImageMatteColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15948,7 +15948,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageMatteColor(
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_getImagePage(
+pub unsafe fn zim_Imagick_getImagePage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16036,7 +16036,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagePage(
         y as zend_long,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getImagePixelColor(
+pub unsafe fn zim_Imagick_getImagePixelColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16106,7 +16106,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagePixelColor(
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageProfile(
+pub unsafe fn zim_Imagick_getImageProfile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16168,7 +16168,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfile(
         b"Can not get image profile\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getImageRedPrimary(
+pub unsafe fn zim_Imagick_getImageRedPrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16231,7 +16231,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageRedPrimary(
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageRenderingIntent(
+pub unsafe fn zim_Imagick_getImageRenderingIntent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16272,7 +16272,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageRenderingIntent(
     (*__z).value.lval = renderingIntent as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageResolution(
+pub unsafe fn zim_Imagick_getImageResolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16335,7 +16335,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageResolution(
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageScene(
+pub unsafe fn zim_Imagick_getImageScene(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16375,7 +16375,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageScene(
     (*__z).value.lval = scene as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageSignature(
+pub unsafe fn zim_Imagick_getImageSignature(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16427,7 +16427,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageSignature(
         signature = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImageTicksPerSecond(
+pub unsafe fn zim_Imagick_getImageTicksPerSecond(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16467,7 +16467,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageTicksPerSecond(
     (*__z).value.lval = ticks as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageType(
+pub unsafe fn zim_Imagick_getImageType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16507,7 +16507,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageType(
     (*__z).value.lval = imageType as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageUnits(
+pub unsafe fn zim_Imagick_getImageUnits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16547,7 +16547,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageUnits(
     (*__z).value.lval = resolutionType as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageVirtualPixelMethod(
+pub unsafe fn zim_Imagick_getImageVirtualPixelMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16588,7 +16588,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageVirtualPixelMethod(
     (*__z).value.lval = pixelMethod as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageWhitePoint(
+pub unsafe fn zim_Imagick_getImageWhitePoint(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16651,7 +16651,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageWhitePoint(
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
 }
-pub unsafe extern "C" fn zim_Imagick_getImageWidth(
+pub unsafe fn zim_Imagick_getImageWidth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16691,7 +16691,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageWidth(
     (*__z).value.lval = width as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getNumberImages(
+pub unsafe fn zim_Imagick_getNumberImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16779,7 +16779,7 @@ unsafe fn s_resize_bounding_box(
     }
     return true;
 }
-pub unsafe extern "C" fn zim_Imagick_thumbnailImage(
+pub unsafe fn zim_Imagick_thumbnailImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16923,7 +16923,7 @@ unsafe fn s_calculate_crop(
     *offset_y = ((temp_new_height as zend_long - desired_height) / 2 as zend_long)
         as ::core::ffi::c_long as zend_long;
 }
-pub unsafe extern "C" fn zim_Imagick_calculateCrop(
+pub unsafe fn zim_Imagick_calculateCrop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17058,7 +17058,7 @@ unsafe fn s_crop_thumbnail_image(
     );
     return true;
 }
-pub unsafe extern "C" fn zim_Imagick_cropThumbnailImage(
+pub unsafe fn zim_Imagick_cropThumbnailImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17104,7 +17104,7 @@ pub unsafe extern "C" fn zim_Imagick_cropThumbnailImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_resetIterator(
+pub unsafe fn zim_Imagick_resetIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17139,7 +17139,7 @@ pub unsafe extern "C" fn zim_Imagick_resetIterator(
     (*intern).next_out_of_bound = false;
     MagickResetIterator((*intern).magick_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_rewind(
+pub unsafe fn zim_Imagick_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17174,7 +17174,7 @@ pub unsafe extern "C" fn zim_Imagick_rewind(
     (*intern).next_out_of_bound = false;
     MagickSetFirstIterator((*intern).magick_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_setFirstIterator(
+pub unsafe fn zim_Imagick_setFirstIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17211,7 +17211,7 @@ pub unsafe extern "C" fn zim_Imagick_setFirstIterator(
     MagickSetFirstIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setLastIterator(
+pub unsafe fn zim_Imagick_setLastIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17248,7 +17248,7 @@ pub unsafe extern "C" fn zim_Imagick_setLastIterator(
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_previousImage(
+pub unsafe fn zim_Imagick_previousImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17288,7 +17288,7 @@ pub unsafe extern "C" fn zim_Imagick_previousImage(
     (*intern).next_out_of_bound = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_next(
+pub unsafe fn zim_Imagick_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17325,7 +17325,7 @@ pub unsafe extern "C" fn zim_Imagick_next(
         (*intern).next_out_of_bound = true;
     }
 }
-pub unsafe extern "C" fn zim_Imagick_nextImage(
+pub unsafe fn zim_Imagick_nextImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17365,7 +17365,7 @@ pub unsafe extern "C" fn zim_Imagick_nextImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_hasPreviousImage(
+pub unsafe fn zim_Imagick_hasPreviousImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17404,7 +17404,7 @@ pub unsafe extern "C" fn zim_Imagick_hasPreviousImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_hasNextImage(
+pub unsafe fn zim_Imagick_hasNextImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17443,7 +17443,7 @@ pub unsafe extern "C" fn zim_Imagick_hasNextImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageIndex(
+pub unsafe fn zim_Imagick_getImageIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17478,7 +17478,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageIndex(
     (*__z).value.lval = status as ::core::ffi::c_long as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageIndex(
+pub unsafe fn zim_Imagick_setImageIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17519,7 +17519,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageIndex(
     (*intern).next_out_of_bound = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_removeImage(
+pub unsafe fn zim_Imagick_removeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17568,7 +17568,7 @@ pub unsafe extern "C" fn zim_Imagick_removeImage(
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageFilename(
+pub unsafe fn zim_Imagick_getImageFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17623,7 +17623,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageFilename(
         filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImageSize(
+pub unsafe fn zim_Imagick_getImageSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17663,7 +17663,7 @@ unsafe fn s_image_has_format(mut magick_wand: *mut MagickWand) -> zend_bool {
     }
     return ret;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageBlob(
+pub unsafe fn zim_Imagick_getImageBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17730,7 +17730,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBlob(
         image_contents = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImagesBlob(
+pub unsafe fn zim_Imagick_getImagesBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17814,7 +17814,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagesBlob(
         image_contents = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImageFormat(
+pub unsafe fn zim_Imagick_getImageFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -17873,7 +17873,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageFormat(
         format = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImageMimeType(
+pub unsafe fn zim_Imagick_getImageMimeType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18045,7 +18045,7 @@ unsafe fn s_add_named_strings(
     }
     _efree(buffer as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_Imagick_identifyImage(
+pub unsafe fn zim_Imagick_identifyImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18238,7 +18238,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
         identify = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getImageColors(
+pub unsafe fn zim_Imagick_getImageColors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18277,7 +18277,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageColors(
         as ::core::ffi::c_long as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_commentImage(
+pub unsafe fn zim_Imagick_commentImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18326,7 +18326,7 @@ pub unsafe extern "C" fn zim_Imagick_commentImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageFilename(
+pub unsafe fn zim_Imagick_setImageFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18375,7 +18375,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageFilename(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageAttribute(
+pub unsafe fn zim_Imagick_setImageAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18437,7 +18437,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageAttribute(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageBackgroundColor(
+pub unsafe fn zim_Imagick_setImageBackgroundColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18492,7 +18492,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageBackgroundColor(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageCompose(
+pub unsafe fn zim_Imagick_setImageCompose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18538,7 +18538,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageCompose(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageCompression(
+pub unsafe fn zim_Imagick_getImageCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18571,7 +18571,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageCompression(
     (*__z).value.lval = MagickGetImageCompression((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageCompression(
+pub unsafe fn zim_Imagick_setImageCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18620,7 +18620,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageCompression(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageDelay(
+pub unsafe fn zim_Imagick_setImageDelay(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18665,7 +18665,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageDelay(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_colorizeImage(
+pub unsafe fn zim_Imagick_colorizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18767,7 +18767,7 @@ pub unsafe extern "C" fn zim_Imagick_colorizeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_compareImageChannels(
+pub unsafe fn zim_Imagick_compareImageChannels(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18857,7 +18857,7 @@ pub unsafe extern "C" fn zim_Imagick_compareImageChannels(
     add_next_index_zval(return_value, pNewWand);
     add_next_index_double(return_value, distortion);
 }
-pub unsafe extern "C" fn zim_Imagick_compareImageLayers(
+pub unsafe fn zim_Imagick_compareImageLayers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18910,7 +18910,7 @@ pub unsafe extern "C" fn zim_Imagick_compareImageLayers(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_flattenImages(
+pub unsafe fn zim_Imagick_flattenImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18963,7 +18963,7 @@ pub unsafe extern "C" fn zim_Imagick_flattenImages(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_flipImage(
+pub unsafe fn zim_Imagick_flipImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19010,7 +19010,7 @@ pub unsafe extern "C" fn zim_Imagick_flipImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_flopImage(
+pub unsafe fn zim_Imagick_flopImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19057,7 +19057,7 @@ pub unsafe extern "C" fn zim_Imagick_flopImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_frameImage(
+pub unsafe fn zim_Imagick_frameImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19126,7 +19126,7 @@ pub unsafe extern "C" fn zim_Imagick_frameImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_fxImage(
+pub unsafe fn zim_Imagick_fxImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19186,7 +19186,7 @@ pub unsafe extern "C" fn zim_Imagick_fxImage(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_gammaImage(
+pub unsafe fn zim_Imagick_gammaImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19237,7 +19237,7 @@ pub unsafe extern "C" fn zim_Imagick_gammaImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_gaussianBlurImage(
+pub unsafe fn zim_Imagick_gaussianBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19291,7 +19291,7 @@ pub unsafe extern "C" fn zim_Imagick_gaussianBlurImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_compareImages(
+pub unsafe fn zim_Imagick_compareImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19378,7 +19378,7 @@ pub unsafe extern "C" fn zim_Imagick_compareImages(
     add_next_index_zval(return_value, pNewWand);
     add_next_index_double(return_value, distortion);
 }
-pub unsafe extern "C" fn zim_Imagick_contrastImage(
+pub unsafe fn zim_Imagick_contrastImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19423,7 +19423,7 @@ pub unsafe extern "C" fn zim_Imagick_contrastImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageDepth(
+pub unsafe fn zim_Imagick_setImageDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19468,7 +19468,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageDepth(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageGamma(
+pub unsafe fn zim_Imagick_setImageGamma(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19513,7 +19513,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageGamma(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageIterations(
+pub unsafe fn zim_Imagick_setImageIterations(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19559,7 +19559,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageIterations(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageMatteColor(
+pub unsafe fn zim_Imagick_setImageMatteColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19614,7 +19614,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageMatteColor(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImagePage(
+pub unsafe fn zim_Imagick_setImagePage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19671,7 +19671,7 @@ pub unsafe extern "C" fn zim_Imagick_setImagePage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageResolution(
+pub unsafe fn zim_Imagick_setImageResolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19719,7 +19719,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageResolution(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageScene(
+pub unsafe fn zim_Imagick_setImageScene(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19764,7 +19764,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageScene(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageTicksPerSecond(
+pub unsafe fn zim_Imagick_setImageTicksPerSecond(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19813,7 +19813,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageTicksPerSecond(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageType(
+pub unsafe fn zim_Imagick_setImageType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19858,7 +19858,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageType(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageUnits(
+pub unsafe fn zim_Imagick_setImageUnits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19903,7 +19903,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageUnits(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageFormat(
+pub unsafe fn zim_Imagick_setImageFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19952,7 +19952,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageFormat(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_charcoalImage(
+pub unsafe fn zim_Imagick_charcoalImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19999,7 +19999,7 @@ pub unsafe extern "C" fn zim_Imagick_charcoalImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_oilPaintImage(
+pub unsafe fn zim_Imagick_oilPaintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20044,7 +20044,7 @@ pub unsafe extern "C" fn zim_Imagick_oilPaintImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_normalizeImage(
+pub unsafe fn zim_Imagick_normalizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20089,7 +20089,7 @@ pub unsafe extern "C" fn zim_Imagick_normalizeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_labelImage(
+pub unsafe fn zim_Imagick_labelImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20138,7 +20138,7 @@ pub unsafe extern "C" fn zim_Imagick_labelImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_writeImage(
+pub unsafe fn zim_Imagick_writeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20238,7 +20238,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_writeImages(
+pub unsafe fn zim_Imagick_writeImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20309,7 +20309,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImages(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_drawImage(
+pub unsafe fn zim_Imagick_drawImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20367,7 +20367,7 @@ pub unsafe extern "C" fn zim_Imagick_drawImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_annotateImage(
+pub unsafe fn zim_Imagick_annotateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20436,7 +20436,7 @@ pub unsafe extern "C" fn zim_Imagick_annotateImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getImageCompressionQuality(
+pub unsafe fn zim_Imagick_getImageCompressionQuality(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20470,7 +20470,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageCompressionQuality(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageCompressionQuality(
+pub unsafe fn zim_Imagick_setImageCompressionQuality(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20516,7 +20516,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageCompressionQuality(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_compositeImage(
+pub unsafe fn zim_Imagick_compositeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20576,7 +20576,7 @@ pub unsafe extern "C" fn zim_Imagick_compositeImage(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_modulateImage(
+pub unsafe fn zim_Imagick_modulateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20625,7 +20625,7 @@ pub unsafe extern "C" fn zim_Imagick_modulateImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_addNoiseImage(
+pub unsafe fn zim_Imagick_addNoiseImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20676,7 +20676,7 @@ pub unsafe extern "C" fn zim_Imagick_addNoiseImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_montageImage(
+pub unsafe fn zim_Imagick_montageImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20758,7 +20758,7 @@ pub unsafe extern "C" fn zim_Imagick_montageImage(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_affineTransformImage(
+pub unsafe fn zim_Imagick_affineTransformImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20809,7 +20809,7 @@ pub unsafe extern "C" fn zim_Imagick_affineTransformImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_averageImages(
+pub unsafe fn zim_Imagick_averageImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20861,7 +20861,7 @@ pub unsafe extern "C" fn zim_Imagick_averageImages(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_borderImage(
+pub unsafe fn zim_Imagick_borderImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20924,7 +20924,7 @@ pub unsafe extern "C" fn zim_Imagick_borderImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_thresholdImage(
+pub unsafe fn zim_Imagick_thresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20975,7 +20975,7 @@ pub unsafe extern "C" fn zim_Imagick_thresholdImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_adaptiveThresholdImage(
+pub unsafe fn zim_Imagick_adaptiveThresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21030,7 +21030,7 @@ pub unsafe extern "C" fn zim_Imagick_adaptiveThresholdImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_sharpenImage(
+pub unsafe fn zim_Imagick_sharpenImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21084,7 +21084,7 @@ pub unsafe extern "C" fn zim_Imagick_sharpenImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_shaveImage(
+pub unsafe fn zim_Imagick_shaveImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21131,7 +21131,7 @@ pub unsafe extern "C" fn zim_Imagick_shaveImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_shearImage(
+pub unsafe fn zim_Imagick_shearImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21189,7 +21189,7 @@ pub unsafe extern "C" fn zim_Imagick_shearImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_spliceImage(
+pub unsafe fn zim_Imagick_spliceImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21246,7 +21246,7 @@ pub unsafe extern "C" fn zim_Imagick_spliceImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_steganoImage(
+pub unsafe fn zim_Imagick_steganoImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21312,7 +21312,7 @@ pub unsafe extern "C" fn zim_Imagick_steganoImage(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_clone(
+pub unsafe fn zim_Imagick_clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21366,7 +21366,7 @@ pub unsafe extern "C" fn zim_Imagick_clone(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_rotateImage(
+pub unsafe fn zim_Imagick_rotateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21422,7 +21422,7 @@ pub unsafe extern "C" fn zim_Imagick_rotateImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_sampleImage(
+pub unsafe fn zim_Imagick_sampleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21469,7 +21469,7 @@ pub unsafe extern "C" fn zim_Imagick_sampleImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_solarizeImage(
+pub unsafe fn zim_Imagick_solarizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21517,7 +21517,7 @@ pub unsafe extern "C" fn zim_Imagick_solarizeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_shadowImage(
+pub unsafe fn zim_Imagick_shadowImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21574,7 +21574,7 @@ pub unsafe extern "C" fn zim_Imagick_shadowImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_motionBlurImage(
+pub unsafe fn zim_Imagick_motionBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21631,7 +21631,7 @@ pub unsafe extern "C" fn zim_Imagick_motionBlurImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_mosaicImages(
+pub unsafe fn zim_Imagick_mosaicImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21691,7 +21691,7 @@ pub unsafe extern "C" fn zim_Imagick_mosaicImages(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_morphImages(
+pub unsafe fn zim_Imagick_morphImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21741,7 +21741,7 @@ pub unsafe extern "C" fn zim_Imagick_morphImages(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_minifyImage(
+pub unsafe fn zim_Imagick_minifyImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21788,7 +21788,7 @@ pub unsafe extern "C" fn zim_Imagick_minifyImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_posterizeImage(
+pub unsafe fn zim_Imagick_posterizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21839,7 +21839,7 @@ pub unsafe extern "C" fn zim_Imagick_posterizeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_radialBlurImage(
+pub unsafe fn zim_Imagick_radialBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21890,7 +21890,7 @@ pub unsafe extern "C" fn zim_Imagick_radialBlurImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_raiseImage(
+pub unsafe fn zim_Imagick_raiseImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -21950,7 +21950,7 @@ pub unsafe extern "C" fn zim_Imagick_raiseImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_blackThresholdImage(
+pub unsafe fn zim_Imagick_blackThresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22005,7 +22005,7 @@ pub unsafe extern "C" fn zim_Imagick_blackThresholdImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_resampleImage(
+pub unsafe fn zim_Imagick_resampleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22062,7 +22062,7 @@ pub unsafe extern "C" fn zim_Imagick_resampleImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_resizeImage(
+pub unsafe fn zim_Imagick_resizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22140,7 +22140,7 @@ pub unsafe extern "C" fn zim_Imagick_resizeImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_rollImage(
+pub unsafe fn zim_Imagick_rollImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22187,7 +22187,7 @@ pub unsafe extern "C" fn zim_Imagick_rollImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_appendImages(
+pub unsafe fn zim_Imagick_appendImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22237,7 +22237,7 @@ pub unsafe extern "C" fn zim_Imagick_appendImages(
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_whiteThresholdImage(
+pub unsafe fn zim_Imagick_whiteThresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22292,7 +22292,7 @@ pub unsafe extern "C" fn zim_Imagick_whiteThresholdImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getPixelIterator(
+pub unsafe fn zim_Imagick_getPixelIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22338,7 +22338,7 @@ pub unsafe extern "C" fn zim_Imagick_getPixelIterator(
     }
     php_imagick_pixel_iterator_new(pixel_it, return_value);
 }
-pub unsafe extern "C" fn zim_Imagick_getPixelRegionIterator(
+pub unsafe fn zim_Imagick_getPixelRegionIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22394,7 +22394,7 @@ pub unsafe extern "C" fn zim_Imagick_getPixelRegionIterator(
     }
     php_imagick_pixel_iterator_new(pixel_it, return_value);
 }
-pub unsafe extern "C" fn zim_Imagick_getCompression(
+pub unsafe fn zim_Imagick_getCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22427,7 +22427,7 @@ pub unsafe extern "C" fn zim_Imagick_getCompression(
     (*__z).value.lval = MagickGetCompression((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getCompressionQuality(
+pub unsafe fn zim_Imagick_getCompressionQuality(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22460,7 +22460,7 @@ pub unsafe extern "C" fn zim_Imagick_getCompressionQuality(
     (*__z).value.lval = MagickGetCompressionQuality((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getCopyright(
+pub unsafe fn zim_Imagick_getCopyright(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22489,7 +22489,7 @@ pub unsafe extern "C" fn zim_Imagick_getCopyright(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getConfigureOptions(
+pub unsafe fn zim_Imagick_getConfigureOptions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22536,7 +22536,7 @@ pub unsafe extern "C" fn zim_Imagick_getConfigureOptions(
     }
     RelinquishMagickMemory(result as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_Imagick_getFeatures(
+pub unsafe fn zim_Imagick_getFeatures(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22565,7 +22565,7 @@ pub unsafe extern "C" fn zim_Imagick_getFeatures(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getFilename(
+pub unsafe fn zim_Imagick_getFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22614,7 +22614,7 @@ pub unsafe extern "C" fn zim_Imagick_getFilename(
         }
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getFormat(
+pub unsafe fn zim_Imagick_getFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22663,7 +22663,7 @@ pub unsafe extern "C" fn zim_Imagick_getFormat(
         }
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getHomeURL(
+pub unsafe fn zim_Imagick_getHomeURL(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22698,7 +22698,7 @@ pub unsafe extern "C" fn zim_Imagick_getHomeURL(
         }
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getInterlaceScheme(
+pub unsafe fn zim_Imagick_getInterlaceScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22731,7 +22731,7 @@ pub unsafe extern "C" fn zim_Imagick_getInterlaceScheme(
     (*__z).value.lval = MagickGetInterlaceScheme((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getOption(
+pub unsafe fn zim_Imagick_getOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22782,7 +22782,7 @@ pub unsafe extern "C" fn zim_Imagick_getOption(
         }
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getPackageName(
+pub unsafe fn zim_Imagick_getPackageName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22811,7 +22811,7 @@ pub unsafe extern "C" fn zim_Imagick_getPackageName(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getPage(
+pub unsafe fn zim_Imagick_getPage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22894,7 +22894,7 @@ pub unsafe extern "C" fn zim_Imagick_getPage(
         y as zend_long,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getHdriEnabled(
+pub unsafe fn zim_Imagick_getHdriEnabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22911,7 +22911,7 @@ pub unsafe extern "C" fn zim_Imagick_getHdriEnabled(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getQuantum(
+pub unsafe fn zim_Imagick_getQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22932,7 +22932,7 @@ pub unsafe extern "C" fn zim_Imagick_getQuantum(
     (*__z).value.lval = range as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getQuantumDepth(
+pub unsafe fn zim_Imagick_getQuantumDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -22975,7 +22975,7 @@ pub unsafe extern "C" fn zim_Imagick_getQuantumDepth(
         quantum_depth as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getQuantumRange(
+pub unsafe fn zim_Imagick_getQuantumRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23018,7 +23018,7 @@ pub unsafe extern "C" fn zim_Imagick_getQuantumRange(
         quantum_range as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getReleaseDate(
+pub unsafe fn zim_Imagick_getReleaseDate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23047,7 +23047,7 @@ pub unsafe extern "C" fn zim_Imagick_getReleaseDate(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getResource(
+pub unsafe fn zim_Imagick_getResource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23064,7 +23064,7 @@ pub unsafe extern "C" fn zim_Imagick_getResource(
     (*__z).value.lval = MagickGetResource(resource_type as ResourceType) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getResourceLimit(
+pub unsafe fn zim_Imagick_getResourceLimit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23082,7 +23082,7 @@ pub unsafe extern "C" fn zim_Imagick_getResourceLimit(
         as ::core::ffi::c_double;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getSamplingFactors(
+pub unsafe fn zim_Imagick_getSamplingFactors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23139,7 +23139,7 @@ pub unsafe extern "C" fn zim_Imagick_getSamplingFactors(
     }
     MagickRelinquishMemory(sampling_factors as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_Imagick_getSize(
+pub unsafe fn zim_Imagick_getSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23204,7 +23204,7 @@ pub unsafe extern "C" fn zim_Imagick_getSize(
         rows as zend_long,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_getVersion(
+pub unsafe fn zim_Imagick_getVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23248,7 +23248,7 @@ pub unsafe extern "C" fn zim_Imagick_getVersion(
         version_string,
     );
 }
-pub unsafe extern "C" fn zim_Imagick_setBackgroundColor(
+pub unsafe fn zim_Imagick_setBackgroundColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23302,7 +23302,7 @@ pub unsafe extern "C" fn zim_Imagick_setBackgroundColor(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setCompression(
+pub unsafe fn zim_Imagick_setCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23342,7 +23342,7 @@ pub unsafe extern "C" fn zim_Imagick_setCompression(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setCompressionQuality(
+pub unsafe fn zim_Imagick_setCompressionQuality(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23383,7 +23383,7 @@ pub unsafe extern "C" fn zim_Imagick_setCompressionQuality(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setFilename(
+pub unsafe fn zim_Imagick_setFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23427,7 +23427,7 @@ pub unsafe extern "C" fn zim_Imagick_setFilename(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setFormat(
+pub unsafe fn zim_Imagick_setFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23471,7 +23471,7 @@ pub unsafe extern "C" fn zim_Imagick_setFormat(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setInterlaceScheme(
+pub unsafe fn zim_Imagick_setInterlaceScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23512,7 +23512,7 @@ pub unsafe extern "C" fn zim_Imagick_setInterlaceScheme(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setOption(
+pub unsafe fn zim_Imagick_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23562,7 +23562,7 @@ pub unsafe extern "C" fn zim_Imagick_setOption(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setPage(
+pub unsafe fn zim_Imagick_setPage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23614,7 +23614,7 @@ pub unsafe extern "C" fn zim_Imagick_setPage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setImageProgressMonitor(
+pub unsafe fn zim_Imagick_setImageProgressMonitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23675,7 +23675,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageProgressMonitor(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setProgressMonitor(
+pub unsafe fn zim_Imagick_setProgressMonitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23851,7 +23851,7 @@ pub unsafe extern "C" fn zim_Imagick_setProgressMonitor(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setResourceLimit(
+pub unsafe fn zim_Imagick_setResourceLimit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23879,7 +23879,7 @@ pub unsafe extern "C" fn zim_Imagick_setResourceLimit(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setResolution(
+pub unsafe fn zim_Imagick_setResolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23921,7 +23921,7 @@ pub unsafe extern "C" fn zim_Imagick_setResolution(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setSamplingFactors(
+pub unsafe fn zim_Imagick_setSamplingFactors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -23979,7 +23979,7 @@ pub unsafe extern "C" fn zim_Imagick_setSamplingFactors(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setSize(
+pub unsafe fn zim_Imagick_setSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24021,7 +24021,7 @@ pub unsafe extern "C" fn zim_Imagick_setSize(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setType(
+pub unsafe fn zim_Imagick_setType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24061,7 +24061,7 @@ pub unsafe extern "C" fn zim_Imagick_setType(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_brightnessContrastImage(
+pub unsafe fn zim_Imagick_brightnessContrastImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24140,7 +24140,7 @@ unsafe fn php_imagick_getKernelInfo(
     );
     return kernel_info;
 }
-pub unsafe extern "C" fn zim_Imagick_colorMatrixImage(
+pub unsafe fn zim_Imagick_colorMatrixImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24217,7 +24217,7 @@ pub unsafe extern "C" fn zim_Imagick_colorMatrixImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_selectiveBlurImage(
+pub unsafe fn zim_Imagick_selectiveBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24274,7 +24274,7 @@ pub unsafe extern "C" fn zim_Imagick_selectiveBlurImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_rotationalBlurImage(
+pub unsafe fn zim_Imagick_rotationalBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24326,7 +24326,7 @@ pub unsafe extern "C" fn zim_Imagick_rotationalBlurImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_statisticImage(
+pub unsafe fn zim_Imagick_statisticImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24383,7 +24383,7 @@ pub unsafe extern "C" fn zim_Imagick_statisticImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_subimageMatch(
+pub unsafe fn zim_Imagick_subimageMatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24501,7 +24501,7 @@ pub unsafe extern "C" fn zim_Imagick_subimageMatch(
     );
     php_imagick_replace_magickwand(intern_return, new_wand);
 }
-pub unsafe extern "C" fn zim_Imagick_setRegistry(
+pub unsafe fn zim_Imagick_setRegistry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24539,7 +24539,7 @@ pub unsafe extern "C" fn zim_Imagick_setRegistry(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_getRegistry(
+pub unsafe fn zim_Imagick_getRegistry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24593,7 +24593,7 @@ pub unsafe extern "C" fn zim_Imagick_getRegistry(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_listRegistry(
+pub unsafe fn zim_Imagick_listRegistry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24644,7 +24644,7 @@ pub unsafe extern "C" fn zim_Imagick_listRegistry(
         }
     };
 }
-pub unsafe extern "C" fn zim_Imagick_morphology(
+pub unsafe fn zim_Imagick_morphology(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24710,7 +24710,7 @@ pub unsafe extern "C" fn zim_Imagick_morphology(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_filter(
+pub unsafe fn zim_Imagick_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24781,7 +24781,7 @@ pub unsafe extern "C" fn zim_Imagick_filter(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_setAntialias(
+pub unsafe fn zim_Imagick_setAntialias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24820,7 +24820,7 @@ pub unsafe extern "C" fn zim_Imagick_setAntialias(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Imagick_getAntialias(
+pub unsafe fn zim_Imagick_getAntialias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24861,7 +24861,7 @@ pub unsafe extern "C" fn zim_Imagick_getAntialias(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Imagick_colorDecisionListImage(
+pub unsafe fn zim_Imagick_colorDecisionListImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24909,7 +24909,7 @@ pub unsafe extern "C" fn zim_Imagick_colorDecisionListImage(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_optimizeImageTransparency(
+pub unsafe fn zim_Imagick_optimizeImageTransparency(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -24956,7 +24956,7 @@ pub unsafe extern "C" fn zim_Imagick_optimizeImageTransparency(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Imagick_autoGammaImage(
+pub unsafe fn zim_Imagick_autoGammaImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -25000,7 +25000,7 @@ pub unsafe extern "C" fn zim_Imagick_autoGammaImage(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Imagick_autoOrient(
+pub unsafe fn zim_Imagick_autoOrient(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -25046,7 +25046,7 @@ pub unsafe extern "C" fn zim_Imagick_autoOrient(
         return;
     }
 }
-pub unsafe extern "C" fn zim_Imagick_compositeImageGravity(
+pub unsafe fn zim_Imagick_compositeImageGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -25113,7 +25113,7 @@ pub unsafe extern "C" fn zim_Imagick_compositeImageGravity(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Imagick_localContrastImage(
+pub unsafe fn zim_Imagick_localContrastImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

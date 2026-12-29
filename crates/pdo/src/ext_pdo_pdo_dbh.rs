@@ -2331,7 +2331,7 @@ pub unsafe fn php_pdo_internal_construct_driver(
     }
     zend_restore_error_handling(&raw mut zeh);
 }
-pub unsafe extern "C" fn zim_PDO___construct(
+pub unsafe fn zim_PDO___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2343,7 +2343,7 @@ pub unsafe extern "C" fn zim_PDO___construct(
         ::core::ptr::null_mut::<zval>(),
     );
 }
-pub unsafe extern "C" fn zim_PDO_connect(
+pub unsafe fn zim_PDO_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2429,7 +2429,7 @@ unsafe fn pdo_stmt_construct(
         );
     }
 }
-pub unsafe extern "C" fn zim_PDO_prepare(
+pub unsafe fn zim_PDO_prepare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2692,7 +2692,7 @@ unsafe fn pdo_is_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
     }
     return (*dbh).in_txn();
 }
-pub unsafe extern "C" fn zim_PDO_beginTransaction(
+pub unsafe fn zim_PDO_beginTransaction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2745,7 +2745,7 @@ pub unsafe extern "C" fn zim_PDO_beginTransaction(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDO_commit(
+pub unsafe fn zim_PDO_commit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2789,7 +2789,7 @@ pub unsafe extern "C" fn zim_PDO_commit(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDO_rollBack(
+pub unsafe fn zim_PDO_rollBack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2836,7 +2836,7 @@ pub unsafe extern "C" fn zim_PDO_rollBack(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDO_inTransaction(
+pub unsafe fn zim_PDO_inTransaction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3158,7 +3158,7 @@ unsafe fn pdo_dbh_attribute_set(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn zim_PDO_setAttribute(
+pub unsafe fn zim_PDO_setAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3278,7 +3278,7 @@ pub unsafe extern "C" fn zim_PDO_setAttribute(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDO_getAttribute(
+pub unsafe fn zim_PDO_getAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3490,7 +3490,7 @@ pub unsafe extern "C" fn zim_PDO_getAttribute(
         _ => return,
     };
 }
-pub unsafe extern "C" fn zim_PDO_exec(
+pub unsafe fn zim_PDO_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3596,7 +3596,7 @@ pub unsafe extern "C" fn zim_PDO_exec(
         return;
     };
 }
-pub unsafe extern "C" fn zim_PDO_lastInsertId(
+pub unsafe fn zim_PDO_lastInsertId(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3715,7 +3715,7 @@ pub unsafe extern "C" fn zim_PDO_lastInsertId(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDO_errorCode(
+pub unsafe fn zim_PDO_errorCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3759,7 +3759,7 @@ pub unsafe extern "C" fn zim_PDO_errorCode(
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDO_errorInfo(
+pub unsafe fn zim_PDO_errorInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3851,7 +3851,7 @@ pub unsafe extern "C" fn zim_PDO_errorInfo(
         }
     }
 }
-pub unsafe extern "C" fn zim_PDO_query(
+pub unsafe fn zim_PDO_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3995,7 +3995,7 @@ pub unsafe extern "C" fn zim_PDO_query(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDO_quote(
+pub unsafe fn zim_PDO_quote(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4153,7 +4153,7 @@ pub unsafe extern "C" fn zim_PDO_quote(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDO_getAvailableDrivers(
+pub unsafe fn zim_PDO_getAvailableDrivers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

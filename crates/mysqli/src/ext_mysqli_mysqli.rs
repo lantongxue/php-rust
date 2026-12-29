@@ -1,3 +1,4 @@
+use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_reverse_api::mysqlnd_reverse_api_register_api;
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
@@ -119,7 +120,6 @@ use crate::ext_mysqli_mysqli_warning::zim_mysqli_warning_next;
 use crate::ext_mysqli_mysqli_warning::zim_mysqli_warning___construct;
 use crate::ext_mysqli_mysqli_warning::mysqli_warning_property_entries;
 extern "C" {
-    fn zif_mysqli_close(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn php_mysqli_close(
         mysql: *mut MY_MYSQL,
         close_type: ::core::ffi::c_int,
@@ -2855,7 +2855,7 @@ pub static mut mysqli_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zim_mysqli_stmt___construct(
+pub unsafe fn zim_mysqli_stmt___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2968,7 +2968,7 @@ pub unsafe extern "C" fn zim_mysqli_stmt___construct(
         (*mysqli_resource).status = MYSQLI_STATUS_VALID;
     }
 }
-pub unsafe extern "C" fn zim_mysqli_result___construct(
+pub unsafe fn zim_mysqli_result___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3090,7 +3090,7 @@ pub unsafe extern "C" fn zim_mysqli_result___construct(
     .ptr;
     *fresh45 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn zim_mysqli_result_getIterator(
+pub unsafe fn zim_mysqli_result_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

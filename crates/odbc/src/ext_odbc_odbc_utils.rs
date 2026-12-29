@@ -316,7 +316,7 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-pub unsafe extern "C" fn zif_odbc_connection_string_is_quoted(
+pub unsafe fn zif_odbc_connection_string_is_quoted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -398,7 +398,7 @@ pub unsafe extern "C" fn zif_odbc_connection_string_is_quoted(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_odbc_connection_string_should_quote(
+pub unsafe fn zif_odbc_connection_string_should_quote(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -480,7 +480,7 @@ pub unsafe extern "C" fn zif_odbc_connection_string_should_quote(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_odbc_connection_string_quote(
+pub unsafe fn zif_odbc_connection_string_quote(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

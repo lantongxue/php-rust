@@ -294,7 +294,7 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
     );
     zend_throw_exception_object(&raw mut sql_ex);
 }
-pub unsafe extern "C" fn zim_mysqli_sql_exception_getSqlState(
+pub unsafe fn zim_mysqli_sql_exception_getSqlState(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -1759,7 +1759,7 @@ unsafe fn really_register_bound_param(
     }
     return true;
 }
-pub unsafe extern "C" fn zim_PDOStatement_execute(
+pub unsafe fn zim_PDOStatement_execute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2985,7 +2985,7 @@ unsafe fn pdo_verify_fetch_mode(
         }
     };
 }
-pub unsafe extern "C" fn zim_PDOStatement_fetch(
+pub unsafe fn zim_PDOStatement_fetch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3208,7 +3208,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetch(
         return;
     }
 }
-pub unsafe extern "C" fn zim_PDOStatement_fetchObject(
+pub unsafe fn zim_PDOStatement_fetchObject(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3357,7 +3357,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchObject(
     (*stmt).fetch.cls.ce = old_ce;
     (*stmt).fetch.cls.ctor_args = old_ctor_args;
 }
-pub unsafe extern "C" fn zim_PDOStatement_fetchColumn(
+pub unsafe fn zim_PDOStatement_fetchColumn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3497,7 +3497,7 @@ unsafe fn pdo_get_fcc_from_zval(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
+pub unsafe fn zim_PDOStatement_fetchAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4182,7 +4182,7 @@ unsafe fn register_bound_param(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDOStatement_bindValue(
+pub unsafe fn zim_PDOStatement_bindValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4385,19 +4385,19 @@ pub unsafe extern "C" fn zim_PDOStatement_bindValue(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDOStatement_bindParam(
+pub unsafe fn zim_PDOStatement_bindParam(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     register_bound_param(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_PDOStatement_bindColumn(
+pub unsafe fn zim_PDOStatement_bindColumn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     register_bound_param(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_PDOStatement_rowCount(
+pub unsafe fn zim_PDOStatement_rowCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4423,7 +4423,7 @@ pub unsafe extern "C" fn zim_PDOStatement_rowCount(
     (*__z).value.lval = (*stmt).row_count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDOStatement_errorCode(
+pub unsafe fn zim_PDOStatement_errorCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4457,7 +4457,7 @@ pub unsafe extern "C" fn zim_PDOStatement_errorCode(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDOStatement_errorInfo(
+pub unsafe fn zim_PDOStatement_errorInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4521,7 +4521,7 @@ pub unsafe extern "C" fn zim_PDOStatement_errorInfo(
         }
     }
 }
-pub unsafe extern "C" fn zim_PDOStatement_setAttribute(
+pub unsafe fn zim_PDOStatement_setAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4677,7 +4677,7 @@ fn generic_stmt_attr_get(
     }
     return false;
 }
-pub unsafe extern "C" fn zim_PDOStatement_getAttribute(
+pub unsafe fn zim_PDOStatement_getAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4808,7 +4808,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getAttribute(
         _ => return,
     };
 }
-pub unsafe extern "C" fn zim_PDOStatement_columnCount(
+pub unsafe fn zim_PDOStatement_columnCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4834,7 +4834,7 @@ pub unsafe extern "C" fn zim_PDOStatement_columnCount(
     (*__z).value.lval = (*stmt).column_count as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDOStatement_getColumnMeta(
+pub unsafe fn zim_PDOStatement_getColumnMeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5264,7 +5264,7 @@ pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn zim_PDOStatement_setFetchMode(
+pub unsafe fn zim_PDOStatement_setFetchMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5319,7 +5319,7 @@ unsafe fn pdo_stmt_do_next_rowset(mut stmt: *mut pdo_stmt_t) -> bool {
     pdo_stmt_describe_columns(stmt);
     return true;
 }
-pub unsafe extern "C" fn zim_PDOStatement_nextRowset(
+pub unsafe fn zim_PDOStatement_nextRowset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5370,7 +5370,7 @@ pub unsafe extern "C" fn zim_PDOStatement_nextRowset(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDOStatement_closeCursor(
+pub unsafe fn zim_PDOStatement_closeCursor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5437,7 +5437,7 @@ pub unsafe extern "C" fn zim_PDOStatement_closeCursor(
     (*stmt).set_executed(0 as uint16_t as uint16_t);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_PDOStatement_debugDumpParams(
+pub unsafe fn zim_PDOStatement_debugDumpParams(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5605,7 +5605,7 @@ pub unsafe extern "C" fn zim_PDOStatement_debugDumpParams(
     }
     _php_stream_free(out, PHP_STREAM_FREE_CLOSE);
 }
-pub unsafe extern "C" fn zim_PDOStatement_getIterator(
+pub unsafe fn zim_PDOStatement_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

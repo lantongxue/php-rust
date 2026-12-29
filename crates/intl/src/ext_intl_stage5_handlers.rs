@@ -261,7 +261,7 @@ pub unsafe fn timezone_register_IntlTimeZone_class() {
 
 // ---- IntlTimeZone methods/functions ----
 
-pub unsafe extern "C" fn zim_IntlTimeZone___construct(
+pub unsafe fn zim_IntlTimeZone___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -292,7 +292,7 @@ unsafe fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_create_time_zone(
+pub unsafe fn zif_intltz_create_time_zone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -318,7 +318,7 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_from_date_time_zone(
+pub unsafe fn zif_intltz_from_date_time_zone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -350,7 +350,7 @@ pub unsafe extern "C" fn zif_intltz_from_date_time_zone(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_create_default(
+pub unsafe fn zif_intltz_create_default(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -373,7 +373,7 @@ pub unsafe extern "C" fn zif_intltz_create_default(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_gmt(
+pub unsafe fn zif_intltz_get_gmt(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -389,7 +389,7 @@ pub unsafe extern "C" fn zif_intltz_get_gmt(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_unknown(
+pub unsafe fn zif_intltz_get_unknown(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -405,7 +405,7 @@ pub unsafe extern "C" fn zif_intltz_get_unknown(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_create_enumeration(
+pub unsafe fn zif_intltz_create_enumeration(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -472,7 +472,7 @@ pub unsafe extern "C" fn zif_intltz_create_enumeration(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_count_equivalent_ids(
+pub unsafe fn zif_intltz_count_equivalent_ids(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -498,7 +498,7 @@ pub unsafe extern "C" fn zif_intltz_count_equivalent_ids(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_create_time_zone_id_enumeration(
+pub unsafe fn zif_intltz_create_time_zone_id_enumeration(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -562,7 +562,7 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone_id_enumeration(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_canonical_id(
+pub unsafe fn zif_intltz_get_canonical_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -607,7 +607,7 @@ pub unsafe extern "C" fn zif_intltz_get_canonical_id(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_region(
+pub unsafe fn zif_intltz_get_region(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -646,7 +646,7 @@ pub unsafe extern "C" fn zif_intltz_get_region(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_tz_data_version(
+pub unsafe fn zif_intltz_get_tz_data_version(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -667,7 +667,7 @@ pub unsafe extern "C" fn zif_intltz_get_tz_data_version(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_equivalent_id(
+pub unsafe fn zif_intltz_get_equivalent_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -719,7 +719,7 @@ pub unsafe extern "C" fn zif_intltz_get_equivalent_id(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_iana_id(
+pub unsafe fn zif_intltz_get_iana_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -753,7 +753,7 @@ pub unsafe extern "C" fn zif_intltz_get_iana_id(
 #[no_mangle]
 
 
-pub unsafe extern "C" fn zif_intltz_get_id(
+pub unsafe fn zif_intltz_get_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -778,7 +778,7 @@ pub unsafe extern "C" fn zif_intltz_get_id(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_use_daylight_time(
+pub unsafe fn zif_intltz_use_daylight_time(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -802,7 +802,7 @@ pub unsafe extern "C" fn zif_intltz_use_daylight_time(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_offset(
+pub unsafe fn zif_intltz_get_offset(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -841,7 +841,7 @@ pub unsafe extern "C" fn zif_intltz_get_offset(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_raw_offset(
+pub unsafe fn zif_intltz_get_raw_offset(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -865,7 +865,7 @@ pub unsafe extern "C" fn zif_intltz_get_raw_offset(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_has_same_rules(
+pub unsafe fn zif_intltz_has_same_rules(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -913,7 +913,7 @@ pub unsafe extern "C" fn zif_intltz_has_same_rules(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_display_name(
+pub unsafe fn zif_intltz_get_display_name(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1079,7 +1079,7 @@ pub fn format_gmt_id(offset_ms: i32) -> String {
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_dst_savings(
+pub unsafe fn zif_intltz_get_dst_savings(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1103,7 +1103,7 @@ pub unsafe extern "C" fn zif_intltz_get_dst_savings(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_to_date_time_zone(
+pub unsafe fn zif_intltz_to_date_time_zone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1129,7 +1129,7 @@ pub unsafe extern "C" fn zif_intltz_to_date_time_zone(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_error_code(
+pub unsafe fn zif_intltz_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1150,7 +1150,7 @@ pub unsafe extern "C" fn zif_intltz_get_error_code(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_error_message(
+pub unsafe fn zif_intltz_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1172,7 +1172,7 @@ pub unsafe extern "C" fn zif_intltz_get_error_message(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_windows_id(
+pub unsafe fn zif_intltz_get_windows_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1217,7 +1217,7 @@ pub unsafe extern "C" fn zif_intltz_get_windows_id(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_intltz_get_id_for_windows_id(
+pub unsafe fn zif_intltz_get_id_for_windows_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1555,7 +1555,7 @@ unsafe fn iterator_fetch_constructed(
     ii
 }
 
-pub unsafe extern "C" fn zim_IntlIterator_current(
+pub unsafe fn zim_IntlIterator_current(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1580,7 +1580,7 @@ pub unsafe extern "C" fn zim_IntlIterator_current(
     }
 }
 
-pub unsafe extern "C" fn zim_IntlIterator_key(
+pub unsafe fn zim_IntlIterator_key(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1599,7 +1599,7 @@ pub unsafe extern "C" fn zim_IntlIterator_key(
     retval_long(&mut *(return_value), (*iter).index as i64);
 }
 
-pub unsafe extern "C" fn zim_IntlIterator_next(
+pub unsafe fn zim_IntlIterator_next(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -1619,7 +1619,7 @@ pub unsafe extern "C" fn zim_IntlIterator_next(
     (*iter).index += 1;
 }
 
-pub unsafe extern "C" fn zim_IntlIterator_rewind(
+pub unsafe fn zim_IntlIterator_rewind(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -1638,7 +1638,7 @@ pub unsafe extern "C" fn zim_IntlIterator_rewind(
     string_enum_rewind(iter);
 }
 
-pub unsafe extern "C" fn zim_IntlIterator_valid(
+pub unsafe fn zim_IntlIterator_valid(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

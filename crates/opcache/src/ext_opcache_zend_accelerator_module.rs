@@ -1884,7 +1884,7 @@ unsafe fn accel_file_in_cache(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn accel_file_exists(
+unsafe fn accel_file_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1895,7 +1895,7 @@ unsafe extern "C" fn accel_file_exists(
         orig_file_exists.expect("non-null function pointer")(execute_data, return_value);
     };
 }
-unsafe extern "C" fn accel_is_file(
+unsafe fn accel_is_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1906,7 +1906,7 @@ unsafe extern "C" fn accel_is_file(
         orig_is_file.expect("non-null function pointer")(execute_data, return_value);
     };
 }
-unsafe extern "C" fn accel_is_readable(
+unsafe fn accel_is_readable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2513,7 +2513,7 @@ unsafe fn accelerator_get_scripts(mut return_value: *mut zval) -> ::core::ffi::c
     accelerator_shm_read_unlock();
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zif_opcache_get_status(
+pub unsafe fn zif_opcache_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2962,7 +2962,7 @@ unsafe extern "C" fn add_blacklist_path(
     add_next_index_stringl(return_value, (*p).path, (*p).path_length as size_t);
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zif_opcache_get_configuration(
+pub unsafe fn zif_opcache_get_configuration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3385,7 +3385,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
         &raw mut blacklist,
     );
 }
-pub unsafe extern "C" fn zif_opcache_reset(
+pub unsafe fn zif_opcache_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3414,7 +3414,7 @@ pub unsafe extern "C" fn zif_opcache_reset(
     zend_shared_alloc_unlock();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_opcache_invalidate(
+pub unsafe fn zif_opcache_invalidate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3444,7 +3444,7 @@ pub unsafe extern "C" fn zif_opcache_invalidate(
         return;
     };
 }
-pub unsafe extern "C" fn zif_opcache_compile_file(
+pub unsafe fn zif_opcache_compile_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3525,7 +3525,7 @@ pub unsafe extern "C" fn zif_opcache_compile_file(
     }
     zend_destroy_file_handle(&raw mut handle);
 }
-pub unsafe extern "C" fn zif_opcache_is_script_cached(
+pub unsafe fn zif_opcache_is_script_cached(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3606,7 +3606,7 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_opcache_is_script_cached_in_file_cache(
+pub unsafe fn zif_opcache_is_script_cached_in_file_cache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4970,7 +4970,7 @@ struct ZendFuncInfoHead {
     flags: uint32_t,
 }
 
-pub unsafe extern "C" fn zif_opcache_jit_blacklist(
+pub unsafe fn zif_opcache_jit_blacklist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

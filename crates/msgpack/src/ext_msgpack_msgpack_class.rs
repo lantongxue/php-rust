@@ -2118,7 +2118,7 @@ unsafe extern "C" fn php_msgpack_unpacker_free(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*intern).object);
 }
-unsafe extern "C" fn zim_msgpack___construct(
+unsafe fn zim_msgpack___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2148,7 +2148,7 @@ unsafe extern "C" fn zim_msgpack___construct(
     (*base).assoc = assoc;
     (*base).force_f32 = force_f32;
 }
-unsafe extern "C" fn zim_msgpack_setOption(
+unsafe fn zim_msgpack_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2198,7 +2198,7 @@ unsafe extern "C" fn zim_msgpack_setOption(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn zim_msgpack_pack(
+unsafe fn zim_msgpack_pack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2257,7 +2257,7 @@ unsafe extern "C" fn zim_msgpack_pack(
         return;
     };
 }
-unsafe extern "C" fn zim_msgpack_unpack(
+unsafe fn zim_msgpack_unpack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2318,7 +2318,7 @@ unsafe extern "C" fn zim_msgpack_unpack(
     msgpack_globals.php_only = php_only;
     msgpack_globals.assoc = assoc;
 }
-unsafe extern "C" fn zim_msgpack_unpacker(
+unsafe fn zim_msgpack_unpacker(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2374,7 +2374,7 @@ unsafe extern "C" fn zim_msgpack_unpacker(
     );
     zval_ptr_dtor(&raw mut func_name);
 }
-unsafe extern "C" fn zim_msgpack_unpacker___construct(
+unsafe fn zim_msgpack_unpacker___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2408,7 +2408,7 @@ unsafe extern "C" fn zim_msgpack_unpacker___construct(
     (*unpacker).error = 0 as ::core::ffi::c_int;
     msgpack_unserialize_init(&raw mut (*unpacker).mp);
 }
-unsafe extern "C" fn zim_msgpack_unpacker___destruct(
+unsafe fn zim_msgpack_unpacker___destruct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2430,7 +2430,7 @@ unsafe extern "C" fn zim_msgpack_unpacker___destruct(
         (*unpacker).error != 0,
     );
 }
-unsafe extern "C" fn zim_msgpack_unpacker_setOption(
+unsafe fn zim_msgpack_unpacker_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2477,7 +2477,7 @@ unsafe extern "C" fn zim_msgpack_unpacker_setOption(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn zim_msgpack_unpacker_feed(
+unsafe fn zim_msgpack_unpacker_feed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2512,7 +2512,7 @@ unsafe extern "C" fn zim_msgpack_unpacker_feed(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn zim_msgpack_unpacker_execute(
+unsafe fn zim_msgpack_unpacker_execute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2609,7 +2609,7 @@ unsafe extern "C" fn zim_msgpack_unpacker_execute(
         }
     };
 }
-unsafe extern "C" fn zim_msgpack_unpacker_data(
+unsafe fn zim_msgpack_unpacker_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2669,7 +2669,7 @@ unsafe extern "C" fn zim_msgpack_unpacker_data(
     }
     zim_msgpack_unpacker_reset(execute_data, return_value);
 }
-unsafe extern "C" fn zim_msgpack_unpacker_reset(
+unsafe fn zim_msgpack_unpacker_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

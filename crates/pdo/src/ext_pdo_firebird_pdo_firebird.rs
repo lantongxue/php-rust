@@ -774,7 +774,7 @@ pub unsafe extern "C" fn zm_info_pdo_firebird(mut zend_module: *mut zend_module_
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zim_Pdo_Firebird_getApiVersion(
+pub unsafe fn zim_Pdo_Firebird_getApiVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

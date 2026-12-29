@@ -3550,7 +3550,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
         }
     };
 }
-pub unsafe extern "C" fn zif_preg_match(
+pub unsafe fn zif_preg_match(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3663,7 +3663,7 @@ pub unsafe extern "C" fn zflf_preg_match_2(
         zval_ptr_dtor(arg2 as *mut zval);
     }
 }
-pub unsafe extern "C" fn zif_preg_match_all(
+pub unsafe fn zif_preg_match_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5364,7 +5364,7 @@ unsafe fn preg_replace_common(
         is_filter,
     );
 }
-pub unsafe extern "C" fn zif_preg_replace(
+pub unsafe fn zif_preg_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5527,7 +5527,7 @@ pub unsafe extern "C" fn zflf_preg_replace_3(
         zval_ptr_dtor(arg3 as *mut zval);
     }
 }
-pub unsafe extern "C" fn zif_preg_replace_callback(
+pub unsafe fn zif_preg_replace_callback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5845,7 +5845,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback(
         }
     }
 }
-pub unsafe extern "C" fn zif_preg_replace_callback_array(
+pub unsafe fn zif_preg_replace_callback_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6254,13 +6254,13 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
         }
     };
 }
-pub unsafe extern "C" fn zif_preg_filter(
+pub unsafe fn zif_preg_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     preg_replace_common(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zif_preg_split(
+pub unsafe fn zif_preg_split(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6797,7 +6797,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
         }
     }
 }
-pub unsafe extern "C" fn zif_preg_quote(
+pub unsafe fn zif_preg_quote(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6951,7 +6951,7 @@ pub unsafe extern "C" fn zif_preg_quote(
     (*__z_3).value.str_0 = __s_1 as *mut zend_string;
     (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zif_preg_grep(
+pub unsafe fn zif_preg_grep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7266,7 +7266,7 @@ pub unsafe fn php_pcre_grep_impl(
     }
     mdata_used = old_mdata_used;
 }
-pub unsafe extern "C" fn zif_preg_last_error(
+pub unsafe fn zif_preg_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7281,7 +7281,7 @@ pub unsafe extern "C" fn zif_preg_last_error(
     (*__z).value.lval = pcre_globals.error_code as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_preg_last_error_msg(
+pub unsafe fn zif_preg_last_error_msg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -257,7 +257,7 @@ unsafe fn get_singleton_pos(str_: *const ::core::ffi::c_char) -> i64 {
 
 /// PHP_FUNCTION(locale_get_default)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_default(
+pub unsafe fn zif_locale_get_default(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -275,7 +275,7 @@ pub unsafe extern "C" fn zif_locale_get_default(
 
 /// PHP_FUNCTION(locale_set_default)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_set_default(
+pub unsafe fn zif_locale_set_default(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -469,7 +469,7 @@ unsafe fn get_icu_value_src_php(
 
 /// PHP_FUNCTION(locale_get_script)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_script(
+pub unsafe fn zif_locale_get_script(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -477,7 +477,7 @@ pub unsafe extern "C" fn zif_locale_get_script(
 }
 /// PHP_FUNCTION(locale_get_region)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_region(
+pub unsafe fn zif_locale_get_region(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -485,7 +485,7 @@ pub unsafe extern "C" fn zif_locale_get_region(
 }
 /// PHP_FUNCTION(locale_get_primary_language)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_primary_language(
+pub unsafe fn zif_locale_get_primary_language(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -493,7 +493,7 @@ pub unsafe extern "C" fn zif_locale_get_primary_language(
 }
 /// PHP_FUNCTION(locale_canonicalize)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_canonicalize(
+pub unsafe fn zif_locale_canonicalize(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -632,7 +632,7 @@ unsafe fn get_icu_disp_value_src_php(
 
 /// PHP_FUNCTION(locale_get_display_name)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_display_name(
+pub unsafe fn zif_locale_get_display_name(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -640,7 +640,7 @@ pub unsafe extern "C" fn zif_locale_get_display_name(
 }
 /// PHP_FUNCTION(locale_get_display_language)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_display_language(
+pub unsafe fn zif_locale_get_display_language(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -648,7 +648,7 @@ pub unsafe extern "C" fn zif_locale_get_display_language(
 }
 /// PHP_FUNCTION(locale_get_display_script)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_display_script(
+pub unsafe fn zif_locale_get_display_script(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -656,7 +656,7 @@ pub unsafe extern "C" fn zif_locale_get_display_script(
 }
 /// PHP_FUNCTION(locale_get_display_region)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_display_region(
+pub unsafe fn zif_locale_get_display_region(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -664,7 +664,7 @@ pub unsafe extern "C" fn zif_locale_get_display_region(
 }
 /// PHP_FUNCTION(locale_get_display_variant)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_display_variant(
+pub unsafe fn zif_locale_get_display_variant(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -673,7 +673,7 @@ pub unsafe extern "C" fn zif_locale_get_display_variant(
 
 /// PHP_FUNCTION(locale_get_keywords)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_keywords(
+pub unsafe fn zif_locale_get_keywords(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -891,7 +891,7 @@ unsafe fn handle_append_result(result: i32) -> bool {
 
 /// PHP_FUNCTION(locale_compose)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_compose(
+pub unsafe fn zif_locale_compose(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1077,7 +1077,7 @@ unsafe fn add_array_entry(
 
 /// PHP_FUNCTION(locale_parse)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_parse(
+pub unsafe fn zif_locale_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1114,7 +1114,7 @@ pub unsafe extern "C" fn zif_locale_parse(
 
 /// PHP_FUNCTION(locale_get_all_variants)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_get_all_variants(
+pub unsafe fn zif_locale_get_all_variants(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1180,7 +1180,7 @@ unsafe fn str_to_match(str_: *const ::core::ffi::c_char, retstr: *mut ::core::ff
 
 /// PHP_FUNCTION(locale_filter_matches)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_filter_matches(
+pub unsafe fn zif_locale_filter_matches(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1480,7 +1480,7 @@ unsafe fn lookup_loc_range(
 
 /// PHP_FUNCTION(locale_lookup)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_lookup(
+pub unsafe fn zif_locale_lookup(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1549,7 +1549,7 @@ pub unsafe extern "C" fn zif_locale_lookup(
 
 /// PHP_FUNCTION(locale_accept_from_http)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_accept_from_http(
+pub unsafe fn zif_locale_accept_from_http(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1641,7 +1641,7 @@ pub unsafe extern "C" fn zif_locale_accept_from_http(
 
 /// PHP_FUNCTION(locale_is_right_to_left)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_is_right_to_left(
+pub unsafe fn zif_locale_is_right_to_left(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1665,7 +1665,7 @@ pub unsafe extern "C" fn zif_locale_is_right_to_left(
 
 /// PHP_FUNCTION(locale_add_likely_subtags)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_add_likely_subtags(
+pub unsafe fn zif_locale_add_likely_subtags(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1713,7 +1713,7 @@ pub unsafe extern "C" fn zif_locale_add_likely_subtags(
 
 /// PHP_FUNCTION(locale_minimize_subtags)
 #[no_mangle]
-pub unsafe extern "C" fn zif_locale_minimize_subtags(
+pub unsafe fn zif_locale_minimize_subtags(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

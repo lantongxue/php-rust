@@ -3463,7 +3463,7 @@ pub unsafe fn php_get_current_user() -> *mut ::core::ffi::c_char {
         return sapi_globals.request_info.current_user;
     };
 }
-pub unsafe extern "C" fn zif_set_time_limit(
+pub unsafe fn zif_set_time_limit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

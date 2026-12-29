@@ -204,7 +204,7 @@ unsafe fn php_intl_idn_handoff(
 
 /// PHP_FUNCTION(idn_to_ascii)
 #[no_mangle]
-pub unsafe extern "C" fn zif_idn_to_ascii(
+pub unsafe fn zif_idn_to_ascii(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -213,7 +213,7 @@ pub unsafe extern "C" fn zif_idn_to_ascii(
 
 /// PHP_FUNCTION(idn_to_utf8)
 #[no_mangle]
-pub unsafe extern "C" fn zif_idn_to_utf8(
+pub unsafe fn zif_idn_to_utf8(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

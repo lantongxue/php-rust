@@ -259,7 +259,7 @@ unsafe fn rb_ctor(
     true
 }
 
-pub unsafe extern "C" fn zim_ResourceBundle___construct(
+pub unsafe fn zim_ResourceBundle___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -269,7 +269,7 @@ pub unsafe extern "C" fn zim_ResourceBundle___construct(
     ctor_exceptions_restore(old);
 }
 
-pub unsafe extern "C" fn zif_resourcebundle_create(
+pub unsafe fn zif_resourcebundle_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -471,7 +471,7 @@ pub unsafe fn zif_resourcebundle_get(
     }
 }
 
-pub unsafe extern "C" fn zim_ResourceBundle_get(
+pub unsafe fn zim_ResourceBundle_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -534,7 +534,7 @@ unsafe fn rb_method_fetch(
     rb
 }
 
-pub unsafe extern "C" fn zif_resourcebundle_count(
+pub unsafe fn zif_resourcebundle_count(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -546,7 +546,7 @@ pub unsafe extern "C" fn zif_resourcebundle_count(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_resourcebundle_locales(
+pub unsafe fn zif_resourcebundle_locales(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -606,7 +606,7 @@ pub unsafe extern "C" fn zif_resourcebundle_locales(
     uenum_close(icuenum);
 }
 
-pub unsafe extern "C" fn zif_resourcebundle_get_error_code(
+pub unsafe fn zif_resourcebundle_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -618,7 +618,7 @@ pub unsafe extern "C" fn zif_resourcebundle_get_error_code(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_resourcebundle_get_error_message(
+pub unsafe fn zif_resourcebundle_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -630,7 +630,7 @@ pub unsafe extern "C" fn zif_resourcebundle_get_error_message(
     retval_str(return_value, message);
 }
 
-pub unsafe extern "C" fn zim_ResourceBundle_getIterator(
+pub unsafe fn zim_ResourceBundle_getIterator(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -922,7 +922,7 @@ unsafe fn dtpg_ctor(execute_data: *mut zend_execute_data, object: *mut zval) -> 
     true
 }
 
-pub unsafe extern "C" fn zim_IntlDatePatternGenerator_create(
+pub unsafe fn zim_IntlDatePatternGenerator_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -932,7 +932,7 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator_create(
         retval_null(&mut *(return_value));
     }
 }
-pub unsafe extern "C" fn zim_IntlDatePatternGenerator___construct(
+pub unsafe fn zim_IntlDatePatternGenerator___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -940,7 +940,7 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator___construct(
     dtpg_ctor(execute_data, this_ptr(execute_data));
     ctor_exceptions_restore(old);
 }
-pub unsafe extern "C" fn zim_IntlDatePatternGenerator_getBestPattern(
+pub unsafe fn zim_IntlDatePatternGenerator_getBestPattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1158,7 +1158,7 @@ pub unsafe extern "C" fn spoofchecker_register_Spoofchecker_class() {
     );
 }
 
-pub unsafe extern "C" fn zim_Spoofchecker___construct(
+pub unsafe fn zim_Spoofchecker___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -1204,7 +1204,7 @@ unsafe fn spoof_warn(co: *mut spoof_layout) {
     );
 }
 
-pub unsafe extern "C" fn zim_Spoofchecker_isSuspicious(
+pub unsafe fn zim_Spoofchecker_isSuspicious(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1254,7 +1254,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_isSuspicious(
     retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
 }
 
-pub unsafe extern "C" fn zim_Spoofchecker_areConfusable(
+pub unsafe fn zim_Spoofchecker_areConfusable(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1300,7 +1300,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_areConfusable(
     retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
 }
 
-pub unsafe extern "C" fn zim_Spoofchecker_setAllowedLocales(
+pub unsafe fn zim_Spoofchecker_setAllowedLocales(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -1324,7 +1324,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setAllowedLocales(
     }
 }
 
-pub unsafe extern "C" fn zim_Spoofchecker_setChecks(
+pub unsafe fn zim_Spoofchecker_setChecks(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -1348,7 +1348,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setChecks(
     }
 }
 
-pub unsafe extern "C" fn zim_Spoofchecker_setRestrictionLevel(
+pub unsafe fn zim_Spoofchecker_setRestrictionLevel(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -1389,7 +1389,7 @@ pub unsafe extern "C" fn zim_Spoofchecker_setRestrictionLevel(
     uspoof_setRestrictionLevel((*co).uspoof, level as i32);
 }
 
-pub unsafe extern "C" fn zim_Spoofchecker_setAllowedChars(
+pub unsafe fn zim_Spoofchecker_setAllowedChars(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {

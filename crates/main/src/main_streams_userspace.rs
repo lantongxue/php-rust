@@ -1211,7 +1211,7 @@ unsafe extern "C" fn user_wrapper_opendir(
     }
     return stream;
 }
-pub unsafe extern "C" fn zif_stream_wrapper_register(
+pub unsafe fn zif_stream_wrapper_register(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1277,7 +1277,7 @@ pub unsafe extern "C" fn zif_stream_wrapper_register(
     zend_list_delete(rsrc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_wrapper_unregister(
+pub unsafe fn zif_stream_wrapper_unregister(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1313,7 +1313,7 @@ pub unsafe extern "C" fn zif_stream_wrapper_unregister(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_stream_wrapper_restore(
+pub unsafe fn zif_stream_wrapper_restore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

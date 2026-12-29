@@ -802,7 +802,7 @@ pub unsafe fn php_json_validate_ex(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn zif_json_encode(
+pub unsafe fn zif_json_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -991,7 +991,7 @@ pub unsafe extern "C" fn zif_json_encode(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_json_decode(
+pub unsafe fn zif_json_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1222,7 +1222,7 @@ pub unsafe extern "C" fn zif_json_decode(
     }
     php_json_decode_ex(return_value, str, str_len, options, depth);
 }
-pub unsafe extern "C" fn zif_json_validate(
+pub unsafe fn zif_json_validate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1404,7 +1404,7 @@ pub unsafe extern "C" fn zif_json_validate(
             IS_FALSE
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_json_last_error(
+pub unsafe fn zif_json_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1419,7 +1419,7 @@ pub unsafe extern "C" fn zif_json_last_error(
     (*__z).value.lval = json_globals.error_code as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_json_last_error_msg(
+pub unsafe fn zif_json_last_error_msg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -1,3 +1,182 @@
+use crate::ext_intl_collator_methods::zif_collator_compare;
+use crate::ext_intl_collator_methods::zif_collator_create;
+use crate::ext_intl_collator_methods::zif_collator_get_attribute;
+use crate::ext_intl_collator_methods::zif_collator_get_error_code;
+use crate::ext_intl_collator_methods::zif_collator_get_error_message;
+use crate::ext_intl_collator_methods::zif_collator_get_locale;
+use crate::ext_intl_collator_methods::zif_collator_get_sort_key;
+use crate::ext_intl_collator_methods::zif_collator_get_strength;
+use crate::ext_intl_collator_methods::zif_collator_set_attribute;
+use crate::ext_intl_collator_methods::zif_collator_set_strength;
+use crate::ext_intl_collator_methods::zif_collator_sort_with_sort_keys;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_extract;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_levenshtein;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_str_split;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_stripos;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_stristr;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_strlen;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_strpos;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_strripos;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_strrpos;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_strstr;
+use crate::ext_intl_grapheme_grapheme_string::zif_grapheme_substr;
+use crate::ext_intl_locale_locale_methods::zif_locale_accept_from_http;
+use crate::ext_intl_locale_locale_methods::zif_locale_add_likely_subtags;
+use crate::ext_intl_locale_locale_methods::zif_locale_canonicalize;
+use crate::ext_intl_locale_locale_methods::zif_locale_filter_matches;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_all_variants;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_default;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_language;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_name;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_region;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_script;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_display_variant;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_keywords;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_primary_language;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_region;
+use crate::ext_intl_locale_locale_methods::zif_locale_get_script;
+use crate::ext_intl_locale_locale_methods::zif_locale_is_right_to_left;
+use crate::ext_intl_locale_locale_methods::zif_locale_minimize_subtags;
+use crate::ext_intl_locale_locale_methods::zif_locale_set_default;
+use crate::ext_intl_messageformatter::zif_msgfmt_format_message;
+use crate::ext_intl_messageformatter::zif_msgfmt_get_error_code;
+use crate::ext_intl_messageformatter::zif_msgfmt_get_error_message;
+use crate::ext_intl_messageformatter::zif_msgfmt_get_locale;
+use crate::ext_intl_messageformatter::zif_msgfmt_get_pattern;
+use crate::ext_intl_messageformatter::zif_msgfmt_parse_message;
+use crate::ext_intl_messageformatter::zif_msgfmt_set_pattern;
+use crate::ext_intl_normalizer_normalizer_normalize::zif_normalizer_get_raw_decomposition;
+use crate::ext_intl_normalizer_normalizer_normalize::zif_normalizer_is_normalized;
+use crate::ext_intl_normalizer_normalizer_normalize::zif_normalizer_normalize;
+use crate::ext_intl_numberformatter::zif_numfmt_format_currency;
+use crate::ext_intl_numberformatter::zif_numfmt_get_attribute;
+use crate::ext_intl_numberformatter::zif_numfmt_get_error_code;
+use crate::ext_intl_numberformatter::zif_numfmt_get_error_message;
+use crate::ext_intl_numberformatter::zif_numfmt_get_locale;
+use crate::ext_intl_numberformatter::zif_numfmt_get_pattern;
+use crate::ext_intl_numberformatter::zif_numfmt_get_symbol;
+use crate::ext_intl_numberformatter::zif_numfmt_get_text_attribute;
+use crate::ext_intl_numberformatter::zif_numfmt_parse_currency;
+use crate::ext_intl_numberformatter::zif_numfmt_set_attribute;
+use crate::ext_intl_numberformatter::zif_numfmt_set_pattern;
+use crate::ext_intl_numberformatter::zif_numfmt_set_symbol;
+use crate::ext_intl_numberformatter::zif_numfmt_set_text_attribute;
+use crate::ext_intl_stage5_calendar::zif_intlcal_create_instance;
+use crate::ext_intl_stage5_calendar::zif_intlcal_field_difference;
+use crate::ext_intl_stage5_calendar::zif_intlcal_from_date_time;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_actual_maximum;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_actual_minimum;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_available_locales;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_day_of_week_type;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_error_code;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_error_message;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_first_day_of_week;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_greatest_minimum;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_keyword_values_for_locale;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_least_maximum;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_locale;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_maximum;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_minimal_days_in_first_week;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_minimum;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_now;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_repeated_wall_time_option;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_skipped_wall_time_option;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_time;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_time_zone;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_type;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get_weekend_transition;
+use crate::ext_intl_stage5_calendar::zif_intlcal_in_daylight_time;
+use crate::ext_intl_stage5_calendar::zif_intlcal_is_equivalent_to;
+use crate::ext_intl_stage5_calendar::zif_intlcal_is_lenient;
+use crate::ext_intl_stage5_calendar::zif_intlcal_is_weekend;
+use crate::ext_intl_stage5_calendar::zif_intlcal_set_first_day_of_week;
+use crate::ext_intl_stage5_calendar::zif_intlcal_set_lenient;
+use crate::ext_intl_stage5_calendar::zif_intlcal_set_minimal_days_in_first_week;
+use crate::ext_intl_stage5_calendar::zif_intlcal_set_repeated_wall_time_option;
+use crate::ext_intl_stage5_calendar::zif_intlcal_set_skipped_wall_time_option;
+use crate::ext_intl_stage5_calendar::zif_intlcal_set_time;
+use crate::ext_intl_stage5_calendar::zif_intlcal_set_time_zone;
+use crate::ext_intl_stage5_calendar::zif_intlcal_to_date_time;
+use crate::ext_intl_stage5_calendar::zif_intlgregcal_create_instance;
+use crate::ext_intl_stage5_calendar::zif_intlgregcal_get_gregorian_change;
+use crate::ext_intl_stage5_calendar::zif_intlgregcal_is_leap_year;
+use crate::ext_intl_stage5_calendar::zif_intlgregcal_set_gregorian_change;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_format_object;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_calendar;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_calendar_object;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_datetype;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_error_code;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_error_message;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_locale;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_pattern;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_timetype;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_timezone;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_get_timezone_id;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_is_lenient;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_localtime;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_set_calendar;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_set_lenient;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_set_pattern;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_set_timezone;
+use crate::ext_intl_stage5_handlers::zif_intltz_count_equivalent_ids;
+use crate::ext_intl_stage5_handlers::zif_intltz_create_default;
+use crate::ext_intl_stage5_handlers::zif_intltz_create_enumeration;
+use crate::ext_intl_stage5_handlers::zif_intltz_create_time_zone;
+use crate::ext_intl_stage5_handlers::zif_intltz_create_time_zone_id_enumeration;
+use crate::ext_intl_stage5_handlers::zif_intltz_from_date_time_zone;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_canonical_id;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_display_name;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_dst_savings;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_equivalent_id;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_error_code;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_error_message;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_iana_id;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_id_for_windows_id;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_offset;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_raw_offset;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_region;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_tz_data_version;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_unknown;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_windows_id;
+use crate::ext_intl_stage5_handlers::zif_intltz_has_same_rules;
+use crate::ext_intl_stage5_handlers::zif_intltz_to_date_time_zone;
+use crate::ext_intl_stage5_handlers::zif_intltz_use_daylight_time;
+use crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_message;
+use crate::ext_intl_stage6_handlers::zif_resourcebundle_locales;
+use crate::ext_intl_transliterator::zif_transliterator_create;
+use crate::ext_intl_transliterator::zif_transliterator_create_from_rules;
+use crate::ext_intl_transliterator::zif_transliterator_create_inverse;
+use crate::ext_intl_transliterator::zif_transliterator_get_error_code;
+use crate::ext_intl_transliterator::zif_transliterator_get_error_message;
+use crate::ext_intl_transliterator::zif_transliterator_list_ids;
+use crate::ext_intl_transliterator::zif_transliterator_transliterate;
+use crate::ext_intl_collator_methods::zif_collator_asort;
+use crate::ext_intl_collator_methods::zif_collator_sort;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_create;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_format;
+use crate::ext_intl_stage5_dateformatter::zif_datefmt_parse;
+use crate::ext_intl_idn_idn::zif_idn_to_ascii;
+use crate::ext_intl_idn_idn::zif_idn_to_utf8;
+use crate::ext_intl_stage5_calendar::zif_intlcal_add;
+use crate::ext_intl_stage5_calendar::zif_intlcal_after;
+use crate::ext_intl_stage5_calendar::zif_intlcal_before;
+use crate::ext_intl_stage5_calendar::zif_intlcal_clear;
+use crate::ext_intl_stage5_calendar::zif_intlcal_equals;
+use crate::ext_intl_stage5_calendar::zif_intlcal_get;
+use crate::ext_intl_stage5_calendar::zif_intlcal_is_set;
+use crate::ext_intl_stage5_calendar::zif_intlcal_roll;
+use crate::ext_intl_stage5_calendar::zif_intlcal_set;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_gmt;
+use crate::ext_intl_stage5_handlers::zif_intltz_get_id;
+use crate::ext_intl_locale_locale_methods::zif_locale_compose;
+use crate::ext_intl_locale_locale_methods::zif_locale_lookup;
+use crate::ext_intl_locale_locale_methods::zif_locale_parse;
+use crate::ext_intl_messageformatter::zif_msgfmt_create;
+use crate::ext_intl_messageformatter::zif_msgfmt_format;
+use crate::ext_intl_messageformatter::zif_msgfmt_parse;
+use crate::ext_intl_numberformatter::zif_numfmt_create;
+use crate::ext_intl_numberformatter::zif_numfmt_format;
+use crate::ext_intl_numberformatter::zif_numfmt_parse;
 // Round 518 stage 1: c2rust translation of ext/intl/php_intl.c
 // (+ php_intl_arginfo.h). Stage-1 fixups: REGISTER_INI_ENTRIES
 // stripped (harness registers Once), absent class registrars
@@ -45,641 +224,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type UBreakIterator = php_zend_layout::Ubreakiterator;
 pub type UCollator = php_zend_layout::Ucollator;
 extern "C" {
-    fn zif_transliterator_transliterate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_list_ids(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_create_inverse(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_create_from_rules(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_create(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_resourcebundle_locales(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_resourcebundle_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_set_text_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_set_symbol(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_set_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_set_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_parse_currency(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_numfmt_get_text_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_symbol(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_format_currency(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_numfmt_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_normalizer_normalize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_normalizer_is_normalized(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_normalizer_get_raw_decomposition(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_set_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_parse_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_msgfmt_get_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_format_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_msgfmt_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_set_default(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_minimize_subtags(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_lookup(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_is_right_to_left(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_script(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_region(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_primary_language(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_keywords(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_variant(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_script(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_region(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_name(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_language(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_default(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_all_variants(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_filter_matches(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_compose(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_canonicalize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_add_likely_subtags(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_accept_from_http(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_use_daylight_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_to_date_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_has_same_rules(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_windows_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_unknown(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_tz_data_version(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_region(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_raw_offset(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_offset(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_id_for_windows_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_id(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intltz_get_iana_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_gmt(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intltz_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_equivalent_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_dst_savings(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_display_name(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_canonical_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_from_date_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_create_time_zone_id_enumeration(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_create_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_create_enumeration(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_create_default(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_count_equivalent_ids(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlgregcal_set_gregorian_change(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlgregcal_is_leap_year(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlgregcal_get_gregorian_change(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlgregcal_create_instance(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_to_date_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_skipped_wall_time_option(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_repeated_wall_time_option(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_minimal_days_in_first_week(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_lenient(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_first_day_of_week(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_roll(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_is_weekend(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_is_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_is_lenient(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_is_equivalent_to(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_in_daylight_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_weekend_transition(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_type(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_skipped_wall_time_option(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_repeated_wall_time_option(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_now(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_minimum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_minimal_days_in_first_week(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_maximum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_least_maximum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_keyword_values_for_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_greatest_minimum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_first_day_of_week(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_day_of_week_type(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_available_locales(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_actual_minimum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_actual_maximum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_from_date_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_field_difference(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_equals(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_create_instance(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_clear(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_before(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_after(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_add(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_idn_to_utf8(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_idn_to_ascii(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_grapheme_substr(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strstr(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strrpos(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strripos(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strpos(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strlen(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_stristr(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_stripos(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_str_split(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_levenshtein(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_extract(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_set_timezone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_set_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_set_lenient(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_set_calendar(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_datefmt_localtime(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_is_lenient(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_timezone_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_timezone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_timetype(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_datetype(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_calendar_object(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_calendar(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_format_object(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_datefmt_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_collator_sort_with_sort_keys(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_sort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_collator_set_strength(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_set_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_strength(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_sort_key(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_create(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_compare(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_asort(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn intl_error_reset(err: *mut intl_error);
     fn intl_error_init(err: *mut intl_error);
     static mut IntlException_ce_ptr: *mut zend_class_entry;
@@ -2849,7 +2393,7 @@ unsafe extern "C" fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {
             fname: b"intlcal_create_instance\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_create_instance
                    ,
             ),
@@ -2864,7 +2408,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_keyword_values_for_locale\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_keyword_values_for_locale
                    ,
             ),
@@ -2879,7 +2423,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_now\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_now
                    ,
             ),
@@ -2894,7 +2438,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_available_locales\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_available_locales
                    ,
             ),
@@ -2909,7 +2453,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get
                    ,
             ),
@@ -2924,7 +2468,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_time\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_time
                    ,
             ),
@@ -2939,7 +2483,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_set_time\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_set_time
                    ,
             ),
@@ -2954,7 +2498,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_add\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_add
                    ,
             ),
@@ -2969,7 +2513,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_set_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_set_time_zone
                    ,
             ),
@@ -2984,7 +2528,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_after\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_after
                    ,
             ),
@@ -2999,7 +2543,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_before\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_before
                    ,
             ),
@@ -3014,7 +2558,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_set\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_set
                    ,
             ),
@@ -3029,7 +2573,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_roll\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_roll
                    ,
             ),
@@ -3044,7 +2588,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_clear\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_clear
                    ,
             ),
@@ -3059,7 +2603,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_field_difference\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_field_difference
                    ,
             ),
@@ -3074,7 +2618,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_actual_maximum\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_actual_maximum
                    ,
             ),
@@ -3089,7 +2633,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_actual_minimum\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_actual_minimum
                    ,
             ),
@@ -3104,7 +2648,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_day_of_week_type\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_day_of_week_type
                    ,
             ),
@@ -3119,7 +2663,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_first_day_of_week\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_first_day_of_week
                    ,
             ),
@@ -3134,7 +2678,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_least_maximum\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_least_maximum
                    ,
             ),
@@ -3149,7 +2693,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_greatest_minimum\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_greatest_minimum
                    ,
             ),
@@ -3164,7 +2708,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_locale
                    ,
             ),
@@ -3179,7 +2723,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_maximum\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_maximum
                    ,
             ),
@@ -3194,7 +2738,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_minimal_days_in_first_week\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_minimal_days_in_first_week
                    ,
             ),
@@ -3209,7 +2753,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_set_minimal_days_in_first_week\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_set_minimal_days_in_first_week
                    ,
             ),
@@ -3224,7 +2768,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_minimum\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_minimum
                    ,
             ),
@@ -3239,7 +2783,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_time_zone
                    ,
             ),
@@ -3254,7 +2798,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_type\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_type
                    ,
             ),
@@ -3269,7 +2813,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_weekend_transition\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_weekend_transition
                    ,
             ),
@@ -3284,7 +2828,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_in_daylight_time\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_in_daylight_time
                    ,
             ),
@@ -3299,7 +2843,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_is_lenient\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_is_lenient
                    ,
             ),
@@ -3314,7 +2858,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_is_set\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_is_set
                    ,
             ),
@@ -3329,7 +2873,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_is_equivalent_to\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_is_equivalent_to
                    ,
             ),
@@ -3344,7 +2888,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_is_weekend\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_is_weekend
                    ,
             ),
@@ -3359,7 +2903,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_set_first_day_of_week\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_set_first_day_of_week
                    ,
             ),
@@ -3374,7 +2918,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_set_lenient\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_set_lenient
                    ,
             ),
@@ -3389,7 +2933,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_repeated_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_repeated_wall_time_option
                    ,
             ),
@@ -3404,7 +2948,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_equals\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_equals
                    ,
             ),
@@ -3419,7 +2963,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_skipped_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_skipped_wall_time_option
                    ,
             ),
@@ -3434,7 +2978,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_set_repeated_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_set_repeated_wall_time_option
                    ,
             ),
@@ -3449,7 +2993,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_set_skipped_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_set_skipped_wall_time_option
                    ,
             ),
@@ -3464,7 +3008,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_from_date_time\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_from_date_time
                    ,
             ),
@@ -3479,7 +3023,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_to_date_time\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_to_date_time
                    ,
             ),
@@ -3494,7 +3038,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_error_code
                    ,
             ),
@@ -3509,7 +3053,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlcal_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlcal_get_error_message
                    ,
             ),
@@ -3524,7 +3068,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlgregcal_create_instance\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlgregcal_create_instance
                    ,
             ),
@@ -3539,7 +3083,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlgregcal_set_gregorian_change\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlgregcal_set_gregorian_change
                    ,
             ),
@@ -3554,7 +3098,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlgregcal_get_gregorian_change\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlgregcal_get_gregorian_change
                    ,
             ),
@@ -3569,7 +3113,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intlgregcal_is_leap_year\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intlgregcal_is_leap_year
                    ,
             ),
@@ -3584,7 +3128,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_create\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_create
                    ,
             ),
@@ -3599,7 +3143,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_compare\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_compare
                    ,
             ),
@@ -3614,7 +3158,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_get_attribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_get_attribute
                    ,
             ),
@@ -3629,7 +3173,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_set_attribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_set_attribute
                    ,
             ),
@@ -3644,7 +3188,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_get_strength\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_get_strength
                    ,
             ),
@@ -3659,7 +3203,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_set_strength\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_set_strength
                    ,
             ),
@@ -3674,7 +3218,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_sort\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_sort
                    ,
             ),
@@ -3689,7 +3233,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_sort_with_sort_keys\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_sort_with_sort_keys
                    ,
             ),
@@ -3704,7 +3248,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_asort\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_asort
                    ,
             ),
@@ -3719,7 +3263,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_get_locale
                    ,
             ),
@@ -3734,7 +3278,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_get_error_code
                    ,
             ),
@@ -3749,7 +3293,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_get_error_message
                    ,
             ),
@@ -3764,7 +3308,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"collator_get_sort_key\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_collator_get_sort_key
                    ,
             ),
@@ -3848,7 +3392,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_create\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_create
                    ,
             ),
@@ -3863,7 +3407,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_datetype\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_datetype
                    ,
             ),
@@ -3878,7 +3422,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_timetype\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_timetype
                    ,
             ),
@@ -3893,7 +3437,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_calendar\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_calendar
                    ,
             ),
@@ -3908,7 +3452,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_set_calendar\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_set_calendar
                    ,
             ),
@@ -3923,7 +3467,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_timezone_id\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_timezone_id
                    ,
             ),
@@ -3938,7 +3482,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_calendar_object\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_calendar_object
                    ,
             ),
@@ -3953,7 +3497,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_timezone\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_timezone
                    ,
             ),
@@ -3968,7 +3512,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_set_timezone\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_set_timezone
                    ,
             ),
@@ -3983,7 +3527,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_set_pattern\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_set_pattern
                    ,
             ),
@@ -3998,7 +3542,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_pattern\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_pattern
                    ,
             ),
@@ -4013,7 +3557,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_locale
                    ,
             ),
@@ -4028,7 +3572,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_set_lenient\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_set_lenient
                    ,
             ),
@@ -4043,7 +3587,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_is_lenient\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_is_lenient
                    ,
             ),
@@ -4058,7 +3602,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_format\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_format
                    ,
             ),
@@ -4073,7 +3617,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_format_object\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_format_object
                    ,
             ),
@@ -4088,7 +3632,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_parse\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_parse
                    ,
             ),
@@ -4103,7 +3647,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_localtime\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_localtime
                    ,
             ),
@@ -4118,7 +3662,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_error_code
                    ,
             ),
@@ -4133,7 +3677,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"datefmt_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_datefmt_get_error_message
                    ,
             ),
@@ -4148,7 +3692,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_create\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_create
                    ,
             ),
@@ -4163,7 +3707,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_format\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_format
                    ,
             ),
@@ -4178,7 +3722,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_parse\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_parse
                    ,
             ),
@@ -4193,7 +3737,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_format_currency\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_format_currency
                    ,
             ),
@@ -4208,7 +3752,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_parse_currency\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_parse_currency
                    ,
             ),
@@ -4223,7 +3767,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_set_attribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_set_attribute
                    ,
             ),
@@ -4238,7 +3782,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_get_attribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_get_attribute
                    ,
             ),
@@ -4253,7 +3797,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_set_text_attribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_set_text_attribute
                    ,
             ),
@@ -4268,7 +3812,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_get_text_attribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_get_text_attribute
                    ,
             ),
@@ -4283,7 +3827,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_set_symbol\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_set_symbol
                    ,
             ),
@@ -4298,7 +3842,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_get_symbol\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_get_symbol
                    ,
             ),
@@ -4313,7 +3857,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_set_pattern\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_set_pattern
                    ,
             ),
@@ -4328,7 +3872,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_get_pattern\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_get_pattern
                    ,
             ),
@@ -4343,7 +3887,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_get_locale
                    ,
             ),
@@ -4358,7 +3902,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_get_error_code
                    ,
             ),
@@ -4373,7 +3917,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"numfmt_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_numfmt_get_error_message
                    ,
             ),
@@ -4388,7 +3932,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_strlen\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_strlen
                    ,
             ),
@@ -4403,7 +3947,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_strpos\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_strpos
                    ,
             ),
@@ -4418,7 +3962,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_stripos\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_stripos
                    ,
             ),
@@ -4433,7 +3977,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_strrpos\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_strrpos
                    ,
             ),
@@ -4448,7 +3992,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_strripos\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_strripos
                    ,
             ),
@@ -4463,7 +4007,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_substr\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_substr
                    ,
             ),
@@ -4478,7 +4022,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_strstr\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_strstr
                    ,
             ),
@@ -4493,7 +4037,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_stristr\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_stristr
                    ,
             ),
@@ -4508,7 +4052,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_str_split\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_str_split
                    ,
             ),
@@ -4523,7 +4067,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_levenshtein\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_levenshtein
                    ,
             ),
@@ -4538,7 +4082,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"grapheme_extract\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_grapheme_extract
                    ,
             ),
@@ -4553,7 +4097,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"idn_to_ascii\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_idn_to_ascii
                    ,
             ),
@@ -4568,7 +4112,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"idn_to_utf8\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_idn_to_utf8
                    ,
             ),
@@ -4583,7 +4127,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_default\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_default
                    ,
             ),
@@ -4598,7 +4142,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_set_default\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_set_default
                    ,
             ),
@@ -4613,7 +4157,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_primary_language\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_primary_language
                    ,
             ),
@@ -4628,7 +4172,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_script\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_script
                    ,
             ),
@@ -4643,7 +4187,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_region\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_region
                    ,
             ),
@@ -4658,7 +4202,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_keywords\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_keywords
                    ,
             ),
@@ -4673,7 +4217,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_display_script\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_display_script
                    ,
             ),
@@ -4688,7 +4232,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_display_region\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_display_region
                    ,
             ),
@@ -4703,7 +4247,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_display_name\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_display_name
                    ,
             ),
@@ -4718,7 +4262,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_display_language\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_display_language
                    ,
             ),
@@ -4733,7 +4277,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_display_variant\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_display_variant
                    ,
             ),
@@ -4748,7 +4292,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_compose\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_compose
                    ,
             ),
@@ -4763,7 +4307,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_parse\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_parse
                    ,
             ),
@@ -4778,7 +4322,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_get_all_variants\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_get_all_variants
                    ,
             ),
@@ -4793,7 +4337,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_filter_matches\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_filter_matches
                    ,
             ),
@@ -4808,7 +4352,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_canonicalize\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_canonicalize
                    ,
             ),
@@ -4823,7 +4367,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_lookup\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_lookup
                    ,
             ),
@@ -4838,7 +4382,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_accept_from_http\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_accept_from_http
                    ,
             ),
@@ -4853,7 +4397,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_is_right_to_left\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_is_right_to_left
                    ,
             ),
@@ -4868,7 +4412,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_add_likely_subtags\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_add_likely_subtags
                    ,
             ),
@@ -4883,7 +4427,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"locale_minimize_subtags\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_locale_minimize_subtags
                    ,
             ),
@@ -4898,7 +4442,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_create\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_create
                    ,
             ),
@@ -4913,7 +4457,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_format\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_format
                    ,
             ),
@@ -4928,7 +4472,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_format_message\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_format_message
                    ,
             ),
@@ -4943,7 +4487,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_parse\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_parse
                    ,
             ),
@@ -4958,7 +4502,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_parse_message\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_parse_message
                    ,
             ),
@@ -4973,7 +4517,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_set_pattern\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_set_pattern
                    ,
             ),
@@ -4988,7 +4532,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_get_pattern\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_get_pattern
                    ,
             ),
@@ -5003,7 +4547,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_get_locale
                    ,
             ),
@@ -5018,7 +4562,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_get_error_code
                    ,
             ),
@@ -5033,7 +4577,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"msgfmt_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_msgfmt_get_error_message
                    ,
             ),
@@ -5048,7 +4592,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"normalizer_normalize\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler_g(
                 zif_normalizer_normalize
                    ,
             ),
@@ -5066,7 +4610,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"normalizer_is_normalized\0" as *const u8
                 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler_g(
                 zif_normalizer_is_normalized
                    ,
             ),
@@ -5084,7 +4628,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_function_entry {
             fname: b"normalizer_get_raw_decomposition\0" as *const u8
                 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler_g(
                 zif_normalizer_get_raw_decomposition
                    ,
             ),
@@ -5185,7 +4729,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_count_equivalent_ids\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_count_equivalent_ids
                    ,
             ),
@@ -5200,7 +4744,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_create_default\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_create_default
                    ,
             ),
@@ -5215,7 +4759,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_create_enumeration\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_create_enumeration
                    ,
             ),
@@ -5230,7 +4774,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_create_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_create_time_zone
                    ,
             ),
@@ -5245,7 +4789,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_create_time_zone_id_enumeration\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_create_time_zone_id_enumeration
                    ,
             ),
@@ -5260,7 +4804,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_from_date_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_from_date_time_zone
                    ,
             ),
@@ -5275,7 +4819,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_canonical_id\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_canonical_id
                    ,
             ),
@@ -5290,7 +4834,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_display_name\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_display_name
                    ,
             ),
@@ -5305,7 +4849,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_dst_savings\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_dst_savings
                    ,
             ),
@@ -5320,7 +4864,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_equivalent_id\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_equivalent_id
                    ,
             ),
@@ -5335,7 +4879,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_error_code
                    ,
             ),
@@ -5350,7 +4894,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_error_message
                    ,
             ),
@@ -5365,7 +4909,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_gmt\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_gmt
                    ,
             ),
@@ -5380,7 +4924,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_id\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_id
                    ,
             ),
@@ -5395,7 +4939,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_offset\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_offset
                    ,
             ),
@@ -5410,7 +4954,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_raw_offset\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_raw_offset
                    ,
             ),
@@ -5425,7 +4969,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_region\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_region
                    ,
             ),
@@ -5440,7 +4984,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_tz_data_version\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_tz_data_version
                    ,
             ),
@@ -5455,7 +4999,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_unknown\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_unknown
                    ,
             ),
@@ -5470,7 +5014,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_windows_id\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_windows_id
                    ,
             ),
@@ -5485,7 +5029,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_id_for_windows_id\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_id_for_windows_id
                    ,
             ),
@@ -5500,7 +5044,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_has_same_rules\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_has_same_rules
                    ,
             ),
@@ -5515,7 +5059,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_to_date_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_to_date_time_zone
                    ,
             ),
@@ -5530,7 +5074,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_use_daylight_time\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_use_daylight_time
                    ,
             ),
@@ -5545,7 +5089,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"intltz_get_iana_id\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_intltz_get_iana_id
                    ,
             ),
@@ -5560,7 +5104,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"transliterator_create\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_transliterator_create
                    ,
             ),
@@ -5575,7 +5119,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"transliterator_create_from_rules\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_transliterator_create_from_rules
                    ,
             ),
@@ -5590,7 +5134,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"transliterator_list_ids\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_transliterator_list_ids
                    ,
             ),
@@ -5605,7 +5149,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"transliterator_create_inverse\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_transliterator_create_inverse
                    ,
             ),
@@ -5620,7 +5164,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"transliterator_transliterate\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_transliterator_transliterate
                    ,
             ),
@@ -5635,7 +5179,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"transliterator_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_transliterator_get_error_code
                    ,
             ),
@@ -5650,7 +5194,7 @@ unsafe extern "C" fn run_static_initializers() {
         },
         _zend_function_entry {
             fname: b"transliterator_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
+            handler: crate::ext_intl_stage3_common::nominal_handler(
                 zif_transliterator_get_error_message
                    ,
             ),

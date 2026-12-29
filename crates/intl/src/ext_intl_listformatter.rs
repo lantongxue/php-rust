@@ -72,7 +72,7 @@ unsafe extern "C" fn listformatter_create_object(
     zo_ptr(obj)
 }
 
-pub unsafe extern "C" fn zim_IntlListFormatter___construct(
+pub unsafe fn zim_IntlListFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -151,7 +151,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter___construct(
     }
 }
 
-pub unsafe extern "C" fn zim_IntlListFormatter_format(
+pub unsafe fn zim_IntlListFormatter_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -292,7 +292,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
     _efree(item_lengths as *mut ::core::ffi::c_void);
 }
 
-pub unsafe extern "C" fn zim_IntlListFormatter_getErrorCode(
+pub unsafe fn zim_IntlListFormatter_getErrorCode(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -307,7 +307,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_getErrorCode(
     retval_long(&mut *(return_value), err_code(obj) as i64);
 }
 
-pub unsafe extern "C" fn zim_IntlListFormatter_getErrorMessage(
+pub unsafe fn zim_IntlListFormatter_getErrorMessage(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

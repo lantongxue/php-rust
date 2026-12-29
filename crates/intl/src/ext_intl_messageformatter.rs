@@ -409,7 +409,7 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_create(
+pub unsafe fn zif_msgfmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -420,7 +420,7 @@ pub unsafe extern "C" fn zif_msgfmt_create(
     }
 }
 
-pub unsafe extern "C" fn zim_MessageFormatter___construct(
+pub unsafe fn zim_MessageFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -436,7 +436,7 @@ pub unsafe extern "C" fn zim_MessageFormatter___construct(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_get_error_code(
+pub unsafe fn zif_msgfmt_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -449,7 +449,7 @@ pub unsafe extern "C" fn zif_msgfmt_get_error_code(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_get_error_message(
+pub unsafe fn zif_msgfmt_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -465,7 +465,7 @@ pub unsafe extern "C" fn zif_msgfmt_get_error_message(
 // ---- msgformat_attr.cpp ----
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_get_pattern(
+pub unsafe fn zif_msgfmt_get_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -486,7 +486,7 @@ pub unsafe extern "C" fn zif_msgfmt_get_pattern(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_set_pattern(
+pub unsafe fn zif_msgfmt_set_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -549,7 +549,7 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_get_locale(
+pub unsafe fn zif_msgfmt_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1751,7 +1751,7 @@ unsafe fn msgfmt_do_format(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_format(
+pub unsafe fn zif_msgfmt_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1769,7 +1769,7 @@ pub unsafe extern "C" fn zif_msgfmt_format(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_format_message(
+pub unsafe fn zif_msgfmt_format_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -2291,7 +2291,7 @@ unsafe fn msgfmt_do_parse(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_parse(
+pub unsafe fn zif_msgfmt_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -2310,7 +2310,7 @@ pub unsafe extern "C" fn zif_msgfmt_parse(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_msgfmt_parse_message(
+pub unsafe fn zif_msgfmt_parse_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

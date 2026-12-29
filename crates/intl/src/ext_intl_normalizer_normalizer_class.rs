@@ -1,3 +1,6 @@
+use crate::ext_intl_normalizer_normalizer_normalize::zif_normalizer_get_raw_decomposition;
+use crate::ext_intl_normalizer_normalizer_normalize::zif_normalizer_is_normalized;
+use crate::ext_intl_normalizer_normalizer_normalize::zif_normalizer_normalize;
 // Round 518 stage 1: hand translation of
 // ext/intl/normalizer/normalizer_class.cpp +
 // normalizer/normalizer_arginfo.h (generated from
@@ -22,18 +25,6 @@ pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_
 
 extern "C" {
     // ext_intl_normalizer_normalizer_normalize.rs
-    fn zif_normalizer_normalize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_normalizer_is_normalized(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_normalizer_get_raw_decomposition(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
     // zend_string_init_interned is a function-pointer variable
     // in Zend (zend_string.h), not a function.
     static mut zend_string_init_interned: php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;

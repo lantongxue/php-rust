@@ -1937,19 +1937,19 @@ pub unsafe fn mysqli_common_connect(
         return;
     };
 }
-pub unsafe extern "C" fn zif_mysqli_connect(
+pub unsafe fn zif_mysqli_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     mysqli_common_connect(execute_data, return_value, false_0 != 0, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_mysqli___construct(
+pub unsafe fn zim_mysqli___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     mysqli_common_connect(execute_data, return_value, false_0 != 0, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_mysqli_init(
+pub unsafe fn zim_mysqli_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1962,7 +1962,7 @@ pub unsafe extern "C" fn zim_mysqli_init(
     }
     php_mysqli_init(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zif_mysqli_connect_errno(
+pub unsafe fn zif_mysqli_connect_errno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1982,7 +1982,7 @@ pub unsafe extern "C" fn zif_mysqli_connect_errno(
     (*__z).value.lval = mysqli_globals.error_no;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_mysqli_connect_error(
+pub unsafe fn zif_mysqli_connect_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2011,7 +2011,7 @@ pub unsafe extern "C" fn zif_mysqli_connect_error(
         return;
     };
 }
-pub unsafe extern "C" fn zif_mysqli_fetch_array(
+pub unsafe fn zif_mysqli_fetch_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2022,7 +2022,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_array(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zif_mysqli_fetch_assoc(
+pub unsafe fn zif_mysqli_fetch_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2033,7 +2033,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_assoc(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zif_mysqli_fetch_column(
+pub unsafe fn zif_mysqli_fetch_column(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2124,7 +2124,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_column(
     }
     zval_ptr_dtor_nogc(&raw mut row_array);
 }
-pub unsafe extern "C" fn zif_mysqli_fetch_all(
+pub unsafe fn zif_mysqli_fetch_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2218,7 +2218,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_all(
         }
     }
 }
-pub unsafe extern "C" fn zif_mysqli_get_client_stats(
+pub unsafe fn zif_mysqli_get_client_stats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2236,7 +2236,7 @@ pub unsafe extern "C" fn zif_mysqli_get_client_stats(
     }
     _mysqlnd_get_client_stats(mysqlnd_global_stats, return_value);
 }
-pub unsafe extern "C" fn zif_mysqli_get_connection_stats(
+pub unsafe fn zif_mysqli_get_connection_stats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2292,7 +2292,7 @@ pub unsafe extern "C" fn zif_mysqli_get_connection_stats(
         .get_statistics
         .expect("non-null function pointer")((*(*mysql).mysql).data, return_value);
 }
-pub unsafe extern "C" fn zif_mysqli_error_list(
+pub unsafe fn zif_mysqli_error_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2409,7 +2409,7 @@ pub unsafe extern "C" fn zif_mysqli_error_list(
         ) as *mut MYSQLND_ERROR_LIST_ELEMENT;
     }
 }
-pub unsafe extern "C" fn zif_mysqli_stmt_error_list(
+pub unsafe fn zif_mysqli_stmt_error_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2528,7 +2528,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_error_list(
         return;
     };
 }
-pub unsafe extern "C" fn zif_mysqli_fetch_object(
+pub unsafe fn zif_mysqli_fetch_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2539,7 +2539,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_object(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zif_mysqli_multi_query(
+pub unsafe fn zif_mysqli_multi_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2650,7 +2650,7 @@ pub unsafe extern "C" fn zif_mysqli_multi_query(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_mysqli_query(
+pub unsafe fn zif_mysqli_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3106,7 +3106,7 @@ unsafe fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe extern "C" fn zif_mysqli_poll(
+pub unsafe fn zif_mysqli_poll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3212,7 +3212,7 @@ pub unsafe extern "C" fn zif_mysqli_poll(
         return;
     };
 }
-pub unsafe extern "C" fn zif_mysqli_reap_async_query(
+pub unsafe fn zif_mysqli_reap_async_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3353,7 +3353,7 @@ pub unsafe extern "C" fn zif_mysqli_reap_async_query(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh6 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn zif_mysqli_stmt_get_result(
+pub unsafe fn zif_mysqli_stmt_get_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3438,7 +3438,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_get_result(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh7 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn zif_mysqli_get_warnings(
+pub unsafe fn zif_mysqli_get_warnings(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3517,7 +3517,7 @@ pub unsafe extern "C" fn zif_mysqli_get_warnings(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh8 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn zif_mysqli_stmt_get_warnings(
+pub unsafe fn zif_mysqli_stmt_get_warnings(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3588,7 +3588,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_get_warnings(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh9 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn zif_mysqli_set_charset(
+pub unsafe fn zif_mysqli_set_charset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3673,7 +3673,7 @@ pub unsafe extern "C" fn zif_mysqli_set_charset(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_mysqli_get_charset(
+pub unsafe fn zif_mysqli_get_charset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3810,7 +3810,7 @@ pub unsafe extern "C" fn zif_mysqli_get_charset(
         },
     );
 }
-pub unsafe extern "C" fn zif_mysqli_begin_transaction(
+pub unsafe fn zif_mysqli_begin_transaction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3923,7 +3923,7 @@ pub unsafe extern "C" fn zif_mysqli_begin_transaction(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_mysqli_savepoint(
+pub unsafe fn zif_mysqli_savepoint(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4019,7 +4019,7 @@ pub unsafe extern "C" fn zif_mysqli_savepoint(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_mysqli_release_savepoint(
+pub unsafe fn zif_mysqli_release_savepoint(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4115,7 +4115,7 @@ pub unsafe extern "C" fn zif_mysqli_release_savepoint(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_mysqli_get_links_stats(
+pub unsafe fn zif_mysqli_get_links_stats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -607,7 +607,7 @@ pub const MATRIX_ERROR_EMPTY: [::core::ffi::c_char; 39] = { const __S: &[u8; 39]
 pub const MATRIX_ERROR_UNEVEN: [::core::ffi::c_char; 68] = { const __S: &[u8; 68] = b"Values must be matrix, with the same number of columns in each row.\0"; let mut __a = [0 as ::core::ffi::c_char; 68]; let mut __i = 0usize; while __i < 68 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MATRIX_ERROR_BAD_VALUE: [::core::ffi::c_char; 59] = { const __S: &[u8; 59] = b"Only numbers or false are valid values in a kernel matrix.\0"; let mut __a = [0 as ::core::ffi::c_char; 59]; let mut __i = 0usize; while __i < 59 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MATRIX_ORIGIN_REQUIRED: [::core::ffi::c_char; 87] = { const __S: &[u8; 87] = b"For kernels with even numbered rows or columns, the origin position must be specified.\0"; let mut __a = [0 as ::core::ffi::c_char; 87]; let mut __i = 0usize; while __i < 87 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
+pub unsafe fn zim_ImagickKernel_fromMatrix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -951,7 +951,7 @@ fn imagick_fiddle_with_geometry_info(
         _ => {}
     };
 }
-pub unsafe extern "C" fn zim_ImagickKernel_fromBuiltin(
+pub unsafe fn zim_ImagickKernel_fromBuiltin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -987,7 +987,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromBuiltin(
     );
     createKernelZval(return_value, kernel_info);
 }
-pub unsafe extern "C" fn zim_ImagickKernel_addKernel(
+pub unsafe fn zim_ImagickKernel_addKernel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1045,7 +1045,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_addKernel(
     kernel_info_add_clone = CloneKernelInfo((*kernel).kernel_info);
     (*kernel_info_target).next = kernel_info_add_clone as *mut KernelInfo;
 }
-pub unsafe extern "C" fn zim_ImagickKernel_separate(
+pub unsafe fn zim_ImagickKernel_separate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1134,7 +1134,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_separate(
         kernel_info = (*kernel_info).next as *mut KernelInfo;
     }
 }
-pub unsafe extern "C" fn zim_ImagickKernel_getMatrix(
+pub unsafe fn zim_ImagickKernel_getMatrix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1186,7 +1186,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_getMatrix(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     php_imagickkernelvalues_to_zval(return_value, (*internp).kernel_info);
 }
-pub unsafe extern "C" fn zim_ImagickKernel_scale(
+pub unsafe fn zim_ImagickKernel_scale(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1226,7 +1226,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_scale(
     }
     ScaleKernelInfo((*internp).kernel_info, scale, normalize_flag as GeometryFlags);
 }
-pub unsafe extern "C" fn zim_ImagickKernel_addUnityKernel(
+pub unsafe fn zim_ImagickKernel_addUnityKernel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -1509,7 +1509,7 @@ unsafe fn is_cacheable_stream_path(mut filename: *const zend_string) -> bool {
         ) as ::core::ffi::c_int
             != 0;
 }
-unsafe extern "C" fn zif_accel_chdir(
+unsafe fn zif_accel_chdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

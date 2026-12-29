@@ -332,7 +332,7 @@ unsafe fn numfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_create(
+pub unsafe fn zif_numfmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -343,7 +343,7 @@ pub unsafe extern "C" fn zif_numfmt_create(
     }
 }
 
-pub unsafe extern "C" fn zim_NumberFormatter___construct(
+pub unsafe fn zim_NumberFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
@@ -359,7 +359,7 @@ pub unsafe extern "C" fn zim_NumberFormatter___construct(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_get_error_code(
+pub unsafe fn zif_numfmt_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -380,7 +380,7 @@ pub unsafe extern "C" fn zif_numfmt_get_error_code(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_get_error_message(
+pub unsafe fn zif_numfmt_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -404,7 +404,7 @@ pub unsafe extern "C" fn zif_numfmt_get_error_message(
 // ---- formatter_format.c ----
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_format(
+pub unsafe fn zif_numfmt_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -515,7 +515,7 @@ pub unsafe extern "C" fn zif_numfmt_format(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_format_currency(
+pub unsafe fn zif_numfmt_format_currency(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -574,7 +574,7 @@ pub unsafe extern "C" fn zif_numfmt_format_currency(
 // ---- formatter_parse.c ----
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_parse(
+pub unsafe fn zif_numfmt_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -674,7 +674,7 @@ pub unsafe extern "C" fn zif_numfmt_parse(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_parse_currency(
+pub unsafe fn zif_numfmt_parse_currency(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -752,7 +752,7 @@ fn is_int_attribute(attribute: i64) -> bool {
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_get_attribute(
+pub unsafe fn zif_numfmt_get_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -787,7 +787,7 @@ pub unsafe extern "C" fn zif_numfmt_get_attribute(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_set_attribute(
+pub unsafe fn zif_numfmt_set_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -847,7 +847,7 @@ unsafe fn get_utf16_value<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_get_text_attribute(
+pub unsafe fn zif_numfmt_get_text_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -865,7 +865,7 @@ pub unsafe extern "C" fn zif_numfmt_get_text_attribute(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_set_text_attribute(
+pub unsafe fn zif_numfmt_set_text_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -898,7 +898,7 @@ pub unsafe extern "C" fn zif_numfmt_set_text_attribute(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_get_symbol(
+pub unsafe fn zif_numfmt_get_symbol(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -921,7 +921,7 @@ pub unsafe extern "C" fn zif_numfmt_get_symbol(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_set_symbol(
+pub unsafe fn zif_numfmt_set_symbol(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -959,7 +959,7 @@ pub unsafe extern "C" fn zif_numfmt_set_symbol(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_get_pattern(
+pub unsafe fn zif_numfmt_get_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -976,7 +976,7 @@ pub unsafe extern "C" fn zif_numfmt_get_pattern(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_set_pattern(
+pub unsafe fn zif_numfmt_set_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
@@ -1014,7 +1014,7 @@ pub unsafe extern "C" fn zif_numfmt_set_pattern(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zif_numfmt_get_locale(
+pub unsafe fn zif_numfmt_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
