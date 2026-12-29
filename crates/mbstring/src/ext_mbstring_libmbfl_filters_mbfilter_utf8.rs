@@ -1450,7 +1450,7 @@ unsafe fn mb_utf8_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_utf8(
+unsafe fn mb_wchar_to_utf8(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1587,7 +1587,7 @@ unsafe extern "C" fn mb_wchar_to_utf8(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn mb_cut_utf8(
+unsafe fn mb_cut_utf8(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,
@@ -2239,7 +2239,7 @@ unsafe fn mb_utf8_docomo_to_wchar(
         4 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn mb_wchar_to_utf8_docomo(
+unsafe fn mb_wchar_to_utf8_docomo(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -2700,7 +2700,7 @@ unsafe fn mb_wchar_to_utf8_kddi(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn mb_wchar_to_utf8_kddi_a(
+unsafe fn mb_wchar_to_utf8_kddi_a(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -2740,7 +2740,7 @@ unsafe fn mb_utf8_kddi_b_to_wchar(
         8 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn mb_wchar_to_utf8_kddi_b(
+unsafe fn mb_wchar_to_utf8_kddi_b(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -2780,7 +2780,7 @@ unsafe fn mb_utf8_sb_to_wchar(
         6 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn mb_wchar_to_utf8_sb(
+unsafe fn mb_wchar_to_utf8_sb(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,

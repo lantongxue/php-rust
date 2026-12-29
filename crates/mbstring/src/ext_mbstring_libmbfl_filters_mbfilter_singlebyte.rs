@@ -392,7 +392,7 @@ unsafe fn mb_ascii_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_ascii(
+unsafe fn mb_wchar_to_ascii(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -562,7 +562,7 @@ unsafe fn mb_8859_1_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_8859_1(
+unsafe fn mb_wchar_to_8859_1(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -739,7 +739,7 @@ pub static mbfl_encoding_8859_2: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe extern "C" fn mb_wchar_to_8859_2(
+unsafe fn mb_wchar_to_8859_2(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1101,7 +1101,7 @@ pub static mbfl_encoding_8859_3: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe extern "C" fn mb_wchar_to_8859_3(
+unsafe fn mb_wchar_to_8859_3(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1319,7 +1319,7 @@ pub static mbfl_encoding_8859_4: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe extern "C" fn mb_wchar_to_8859_4(
+unsafe fn mb_wchar_to_8859_4(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1677,7 +1677,7 @@ static vtbl_8859_5_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe extern "C" fn mb_wchar_to_8859_5(
+unsafe fn mb_wchar_to_8859_5(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1887,7 +1887,7 @@ unsafe fn mbfl_filt_conv_wchar_8859_6(
         &raw const iso8859_6_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-unsafe extern "C" fn mb_wchar_to_8859_6(
+unsafe fn mb_wchar_to_8859_6(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -2189,7 +2189,7 @@ pub static mbfl_encoding_8859_7: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe extern "C" fn mb_wchar_to_8859_7(
+unsafe fn mb_wchar_to_8859_7(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -2547,7 +2547,7 @@ unsafe fn mbfl_filt_conv_8859_8_wchar(
         &raw const iso8859_8_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-unsafe extern "C" fn mb_wchar_to_8859_8(
+unsafe fn mb_wchar_to_8859_8(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -2769,7 +2769,7 @@ pub static mbfl_encoding_8859_9: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe extern "C" fn mb_wchar_to_8859_9(
+unsafe fn mb_wchar_to_8859_9(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -3151,7 +3151,7 @@ unsafe fn mbfl_filt_conv_8859_10_wchar(
         &raw const iso8859_10_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-unsafe extern "C" fn mb_wchar_to_8859_10(
+unsafe fn mb_wchar_to_8859_10(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -3326,7 +3326,7 @@ static iso8859_13_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x17e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2019 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe extern "C" fn mb_wchar_to_8859_13(
+unsafe fn mb_wchar_to_8859_13(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -3709,7 +3709,7 @@ unsafe fn mbfl_filt_conv_8859_14_wchar(
         &raw const iso8859_14_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-unsafe extern "C" fn mb_wchar_to_8859_14(
+unsafe fn mb_wchar_to_8859_14(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -4022,7 +4022,7 @@ unsafe fn mbfl_filt_conv_8859_15_wchar(
         &raw const iso8859_15_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-unsafe extern "C" fn mb_wchar_to_8859_15(
+unsafe fn mb_wchar_to_8859_15(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -4197,7 +4197,7 @@ static iso8859_16_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x21b as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe extern "C" fn mb_wchar_to_8859_16(
+unsafe fn mb_wchar_to_8859_16(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -4521,7 +4521,7 @@ static cp1251_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x44e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x44f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe extern "C" fn mb_wchar_to_cp1251(
+unsafe fn mb_wchar_to_cp1251(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -4920,7 +4920,7 @@ unsafe fn mb_cp1252_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_cp1252(
+unsafe fn mb_wchar_to_cp1252(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -5179,7 +5179,7 @@ pub static mbfl_encoding_cp1254: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe extern "C" fn mb_wchar_to_cp1254(
+unsafe fn mb_wchar_to_cp1254(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -5570,7 +5570,7 @@ unsafe fn mbfl_filt_conv_cp866_wchar(
         &raw const cp866_ucs_table as *const ::core::ffi::c_ushort,
     );
 }
-unsafe extern "C" fn mb_wchar_to_cp866(
+unsafe fn mb_wchar_to_cp866(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -5825,7 +5825,7 @@ pub static mbfl_encoding_cp850: php_zend_helpers::SyncStatic<mbfl_encoding> = ph
         cut: None,
     }
 });
-unsafe extern "C" fn mb_wchar_to_cp850(
+unsafe fn mb_wchar_to_cp850(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -6177,7 +6177,7 @@ pub static mbfl_encoding_koi8r: php_zend_helpers::SyncStatic<mbfl_encoding> = ph
         cut: None,
     }
 });
-unsafe extern "C" fn mb_wchar_to_koi8r(
+unsafe fn mb_wchar_to_koi8r(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -6467,7 +6467,7 @@ pub static mbfl_encoding_koi8u: php_zend_helpers::SyncStatic<mbfl_encoding> = ph
         cut: None,
     }
 });
-unsafe extern "C" fn mb_wchar_to_koi8u(
+unsafe fn mb_wchar_to_koi8u(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -6919,7 +6919,7 @@ unsafe fn mb_armscii8_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_armscii8(
+unsafe fn mb_wchar_to_armscii8(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,

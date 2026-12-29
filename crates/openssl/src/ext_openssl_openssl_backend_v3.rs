@@ -2750,7 +2750,7 @@ unsafe fn php_openssl_add_cipher(
 ) {
     php_openssl_add_cipher_name(EVP_CIPHER_get0_name(cipher), arg);
 }
-unsafe extern "C" fn php_openssl_compare_func(
+unsafe fn php_openssl_compare_func(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {

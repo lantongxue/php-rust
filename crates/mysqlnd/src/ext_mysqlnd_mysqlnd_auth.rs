@@ -2226,7 +2226,7 @@ pub unsafe fn php_mysqlnd_scramble(
         SHA1_MAX_LENGTH as size_t,
     );
 }
-unsafe extern "C" fn mysqlnd_native_auth_get_auth_data(
+unsafe fn mysqlnd_native_auth_get_auth_data(
     mut self_0: *mut st_mysqlnd_authentication_plugin,
     mut auth_data_len: *mut size_t,
     mut conn: *mut MYSQLND_CONN_DATA,
@@ -2303,7 +2303,7 @@ static mut mysqlnd_native_auth_plugin: st_mysqlnd_authentication_plugin = {
         },
     }
 };
-unsafe extern "C" fn mysqlnd_pam_auth_get_auth_data(
+unsafe fn mysqlnd_pam_auth_get_auth_data(
     mut self_0: *mut st_mysqlnd_authentication_plugin,
     mut auth_data_len: *mut size_t,
     mut conn: *mut MYSQLND_CONN_DATA,

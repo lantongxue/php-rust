@@ -333,7 +333,7 @@ struct ir_loader_layout {
     _pad: u32,
     _fns: [*mut c_void; 12],
     resolve_sym_name:
-        php_zend_layout::OptExternFn3<*mut c_void, *const c_char, u32, *mut c_void>,
+        php_zend_layout::OptRustFn3<*mut c_void, *const c_char, u32, *mut c_void>,
 }
 pub const IR_RESOLVE_SYM_ADD_THUNK: u32 = 1 << 0; // ir.h:916
 
@@ -30209,7 +30209,7 @@ pub fn ir_get_free_reg(type_: ir_type, mut available: ir_regset) -> ir_reg
 }
 
 /// ir_fix_dessa_tmps (ir_emit_x86.h:29865-29893).
-pub unsafe extern "C" fn ir_fix_dessa_tmps(ctx: *mut ir_ctx, type_: u8, from: ir_ref, to: ir_ref, dessa_from_block: *mut c_void) -> c_int
+pub unsafe fn ir_fix_dessa_tmps(ctx: *mut ir_ctx, type_: u8, from: ir_ref, to: ir_ref, dessa_from_block: *mut c_void) -> c_int
 {
     let ref_: ir_ref = (*(*ctx).cfg_blocks.offset(dessa_from_block as isize)).end;
 
@@ -30621,7 +30621,7 @@ struct ir_loader_add_label_layout {
     default_func_flags: u32,
     _pad: u32,
     _fns: [*mut c_void; 15],
-    add_label: php_zend_layout::OptExternFn3<*mut c_void, *const c_char, *mut c_void, bool>,
+    add_label: php_zend_layout::OptRustFn3<*mut c_void, *const c_char, *mut c_void, bool>,
 }
 
 /// _ir_next_block (ir_emit_x86.h:30292-30301).

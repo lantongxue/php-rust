@@ -1368,7 +1368,7 @@ unsafe fn pdo_mysql_free_result(mut S: *mut pdo_mysql_stmt) {
         (*S).result = ::core::ptr::null_mut::<MYSQLND_RES>();
     }
 }
-unsafe extern "C" fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+unsafe fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
     PDO_DBG_ENTER(
         b"pdo_mysql_stmt_dtor\0" as *const u8 as *const ::core::ffi::c_char
@@ -1562,7 +1562,7 @@ unsafe extern "C" fn pdo_mysql_stmt_execute_prepared_mysqlnd(
     }
     return pdo_mysql_stmt_after_execute_prepared(stmt) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_mysql_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+unsafe fn pdo_mysql_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
     let mut H: *mut pdo_mysql_db_handle = (*S).H;
     PDO_DBG_ENTER(
@@ -1611,7 +1611,7 @@ unsafe extern "C" fn pdo_mysql_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core
     }
     return pdo_mysql_fill_stmt_from_result(stmt);
 }
-unsafe extern "C" fn pdo_mysql_stmt_next_rowset(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+unsafe fn pdo_mysql_stmt_next_rowset(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
     let mut H: *mut pdo_mysql_db_handle = (*S).H;
     PDO_DBG_ENTER(
@@ -1668,7 +1668,7 @@ static pdo_param_event_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::
     b"PDO_PARAM_EVT_FETCH_POST\0" as *const u8 as *const ::core::ffi::c_char,
     b"PDO_PARAM_EVT_NORMALIZE\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-unsafe extern "C" fn pdo_mysql_stmt_param_hook(
+unsafe fn pdo_mysql_stmt_param_hook(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,
     mut event_type: pdo_param_event,
@@ -1834,7 +1834,7 @@ unsafe extern "C" fn pdo_mysql_stmt_param_hook(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_mysql_stmt_fetch(
+unsafe fn pdo_mysql_stmt_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
@@ -1911,7 +1911,7 @@ unsafe extern "C" fn pdo_mysql_stmt_fetch(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_mysql_stmt_describe(
+unsafe fn pdo_mysql_stmt_describe(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1957,7 +1957,7 @@ unsafe extern "C" fn pdo_mysql_stmt_describe(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_mysql_stmt_get_col(
+unsafe fn pdo_mysql_stmt_get_col(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut result: *mut zval,
@@ -2116,7 +2116,7 @@ fn type_to_name_native(
         _ => return ::core::ptr::null_mut::<::core::ffi::c_char>(),
     };
 }
-unsafe extern "C" fn pdo_mysql_stmt_col_meta(
+unsafe fn pdo_mysql_stmt_col_meta(
     mut stmt: *mut pdo_stmt_t,
     mut colno: zend_long,
     mut return_value: *mut zval,
@@ -2240,7 +2240,7 @@ unsafe extern "C" fn pdo_mysql_stmt_col_meta(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_mysql_stmt_cursor_closer(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+unsafe fn pdo_mysql_stmt_cursor_closer(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
     PDO_DBG_ENTER(
         b"pdo_mysql_stmt_cursor_closer\0" as *const u8 as *const ::core::ffi::c_char
@@ -2290,39 +2290,39 @@ unsafe extern "C" fn pdo_mysql_stmt_cursor_closer(mut stmt: *mut pdo_stmt_t) -> 
 pub static mysql_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
-            pdo_mysql_stmt_dtor,
+            php_zend_helpers::transmute_const(pdo_mysql_stmt_dtor as *const ()),
         ),
         executer: Some(
-            pdo_mysql_stmt_execute,
+            php_zend_helpers::transmute_const(pdo_mysql_stmt_execute as *const ()),
         ),
         fetcher: Some(
-            pdo_mysql_stmt_fetch
+            php_zend_helpers::transmute_const(pdo_mysql_stmt_fetch as *const ())
                ,
         ),
         describer: Some(
-            pdo_mysql_stmt_describe
+            php_zend_helpers::transmute_const(pdo_mysql_stmt_describe as *const ())
                ,
         ),
         get_col: Some(
-            pdo_mysql_stmt_get_col
+            php_zend_helpers::transmute_const(pdo_mysql_stmt_get_col as *const ())
                ,
         ),
         param_hook: Some(
-            pdo_mysql_stmt_param_hook
+            php_zend_helpers::transmute_const(pdo_mysql_stmt_param_hook as *const ())
                ,
         ),
         set_attribute: None,
         get_attribute: None,
         get_column_meta: Some(
-            pdo_mysql_stmt_col_meta
+            php_zend_helpers::transmute_const(pdo_mysql_stmt_col_meta as *const ())
                ,
         ),
         next_rowset: Some(
-            pdo_mysql_stmt_next_rowset
+            php_zend_helpers::transmute_const(pdo_mysql_stmt_next_rowset as *const ())
                ,
         ),
         cursor_closer: Some(
-            pdo_mysql_stmt_cursor_closer
+            php_zend_helpers::transmute_const(pdo_mysql_stmt_cursor_closer as *const ())
                ,
         ),
     }

@@ -928,7 +928,7 @@ fn pdo_dblib_get_field_name(
         }
     };
 }
-unsafe extern "C" fn pdo_dblib_stmt_cursor_closer(
+unsafe fn pdo_dblib_stmt_cursor_closer(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
@@ -938,7 +938,7 @@ unsafe extern "C" fn pdo_dblib_stmt_cursor_closer(
     pdo_dblib_err_dtor(&raw mut (*H).err);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_dblib_stmt_dtor(
+unsafe fn pdo_dblib_stmt_dtor(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
@@ -985,7 +985,7 @@ unsafe fn pdo_dblib_stmt_next_rowset_no_cancel(
     (*stmt).column_count = num_fields as int32_t;
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_dblib_stmt_next_rowset(
+unsafe fn pdo_dblib_stmt_next_rowset(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
@@ -1008,7 +1008,7 @@ unsafe extern "C" fn pdo_dblib_stmt_next_rowset(
     }
     return pdo_dblib_stmt_next_rowset_no_cancel(stmt);
 }
-unsafe extern "C" fn pdo_dblib_stmt_execute(
+unsafe fn pdo_dblib_stmt_execute(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
@@ -1032,7 +1032,7 @@ unsafe extern "C" fn pdo_dblib_stmt_execute(
     (*stmt).column_count = dbnumcols((*H).link) as int32_t;
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_dblib_stmt_fetch(
+unsafe fn pdo_dblib_stmt_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
@@ -1058,7 +1058,7 @@ unsafe extern "C" fn pdo_dblib_stmt_fetch(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_dblib_stmt_describe(
+unsafe fn pdo_dblib_stmt_describe(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1270,7 +1270,7 @@ unsafe fn pdo_dblib_stmt_stringify_col(
     }
     _efree(tmp_data as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn pdo_dblib_stmt_get_col(
+unsafe fn pdo_dblib_stmt_get_col(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut zv: *mut zval,
@@ -1465,7 +1465,7 @@ unsafe extern "C" fn pdo_dblib_stmt_get_col(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pdo_dblib_stmt_get_column_meta(
+unsafe fn pdo_dblib_stmt_get_column_meta(
     mut stmt: *mut pdo_stmt_t,
     mut colno: zend_long,
     mut return_value: *mut zval,
@@ -1556,38 +1556,38 @@ unsafe extern "C" fn pdo_dblib_stmt_get_column_meta(
 pub static dblib_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
-            pdo_dblib_stmt_dtor
+            php_zend_helpers::transmute_const(pdo_dblib_stmt_dtor as *const ())
                ,
         ),
         executer: Some(
-            pdo_dblib_stmt_execute
+            php_zend_helpers::transmute_const(pdo_dblib_stmt_execute as *const ())
                ,
         ),
         fetcher: Some(
-            pdo_dblib_stmt_fetch
+            php_zend_helpers::transmute_const(pdo_dblib_stmt_fetch as *const ())
                ,
         ),
         describer: Some(
-            pdo_dblib_stmt_describe
+            php_zend_helpers::transmute_const(pdo_dblib_stmt_describe as *const ())
                ,
         ),
         get_col: Some(
-            pdo_dblib_stmt_get_col
+            php_zend_helpers::transmute_const(pdo_dblib_stmt_get_col as *const ())
                ,
         ),
         param_hook: None,
         set_attribute: None,
         get_attribute: None,
         get_column_meta: Some(
-            pdo_dblib_stmt_get_column_meta
+            php_zend_helpers::transmute_const(pdo_dblib_stmt_get_column_meta as *const ())
                ,
         ),
         next_rowset: Some(
-            pdo_dblib_stmt_next_rowset
+            php_zend_helpers::transmute_const(pdo_dblib_stmt_next_rowset as *const ())
                ,
         ),
         cursor_closer: Some(
-            pdo_dblib_stmt_cursor_closer
+            php_zend_helpers::transmute_const(pdo_dblib_stmt_cursor_closer as *const ())
                ,
         ),
     }

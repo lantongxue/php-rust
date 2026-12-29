@@ -3484,7 +3484,7 @@ pub static mut mysqlnd_charsets: [MYSQLND_CHARSET; 247] = [
     },
 ];
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_find_charset_nr(
+pub unsafe fn mysqlnd_find_charset_nr(
     charsetnr: ::core::ffi::c_uint,
 ) -> *const MYSQLND_CHARSET {
     let mut c: *const MYSQLND_CHARSET = &raw const mysqlnd_charsets as *const MYSQLND_CHARSET;
@@ -3499,7 +3499,7 @@ pub unsafe extern "C" fn mysqlnd_find_charset_nr(
     }
     return ::core::ptr::null::<MYSQLND_CHARSET>();
 }
-pub unsafe extern "C" fn mysqlnd_find_charset_name(
+pub unsafe fn mysqlnd_find_charset_name(
     name: *const ::core::ffi::c_char,
 ) -> *const MYSQLND_CHARSET {
     if php_zend_type_core::ptr_is_present(name.is_null()) {
@@ -3517,7 +3517,7 @@ pub unsafe extern "C" fn mysqlnd_find_charset_name(
     return ::core::ptr::null::<MYSQLND_CHARSET>();
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_cset_escape_quotes(
+pub unsafe fn mysqlnd_cset_escape_quotes(
     cset: *const MYSQLND_CHARSET,
     mut newstr: *mut ::core::ffi::c_char,
     mut escapestr: *const ::core::ffi::c_char,
@@ -3569,7 +3569,7 @@ pub unsafe extern "C" fn mysqlnd_cset_escape_quotes(
     return newstr.offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_cset_escape_slashes(
+pub unsafe fn mysqlnd_cset_escape_slashes(
     cset: *const MYSQLND_CHARSET,
     mut newstr: *mut ::core::ffi::c_char,
     mut escapestr: *const ::core::ffi::c_char,

@@ -89,7 +89,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
+        _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);

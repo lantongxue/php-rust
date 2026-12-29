@@ -57,8 +57,7 @@ pub unsafe extern "C" fn php_signal4(
         sa_flags: 0,
         sa_restorer: None,
     };
-    act.__sigaction_handler.sa_sigaction = func
-        as php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>;
+    act.__sigaction_handler.sa_sigaction = php_zend_helpers::transmute_const(func);
     if php_zend_type_core::value_is_nonzero(mask_all) {
         sigfillset(&raw mut act.sa_mask);
     } else {
@@ -72,7 +71,7 @@ pub unsafe extern "C" fn php_signal4(
         act.sa_flags |= SA_RESTART;
     }
     zend_sigaction(signo, &raw mut act, &raw mut oact);
-    return oact.__sigaction_handler.sa_sigaction as Option<Sigfunc>;
+    return php_zend_helpers::transmute_const(oact.__sigaction_handler.sa_sigaction);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_signal(

@@ -1246,7 +1246,7 @@ pub unsafe extern "C" fn mysqlnd_library_init() {
         mysqlnd_reverse_api_init();
     }
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_connection_pub(
+unsafe fn mysqlnd_mysqlnd_object_factory_get_connection_pub(
     mut factory: *mut st_mysqlnd_object_factory_methods,
     persistent: bool,
 ) -> *mut MYSQLND {
@@ -1338,7 +1338,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_connection_pub(
     }
     return new_object;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_clone_connection_object_pub(
+unsafe fn mysqlnd_mysqlnd_object_factory_clone_connection_object_pub(
     mut to_be_cloned: *mut MYSQLND,
 ) -> *mut MYSQLND {
     let alloc_size_ret: size_t = (::core::mem::size_of::<MYSQLND>() as size_t).wrapping_add(
@@ -1377,7 +1377,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_clone_connection_object_pub(
     }
     return new_object;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_prepared_statement_pub(
+unsafe fn mysqlnd_mysqlnd_object_factory_get_prepared_statement_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> *mut MYSQLND_STMT {
     let alloc_size: size_t = (::core::mem::size_of::<MYSQLND_STMT>() as size_t).wrapping_add(
@@ -1428,7 +1428,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_prepared_statement_pub(
         .expect("non-null function pointer")(conn);
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_pfc_pub(
+unsafe fn mysqlnd_mysqlnd_object_factory_get_pfc_pub(
     persistent: bool,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
@@ -1472,7 +1472,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_pfc_pub(
     }
     return pfc;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_vio_pub(
+unsafe fn mysqlnd_mysqlnd_object_factory_get_vio_pub(
     persistent: bool,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
@@ -1515,7 +1515,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_vio_pub(
     }
     return vio;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder_factory_pub(
+unsafe fn mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder_factory_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
     persistent: bool,
 ) -> *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY {

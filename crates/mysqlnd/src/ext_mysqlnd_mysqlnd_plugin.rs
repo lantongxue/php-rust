@@ -245,7 +245,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_subsystem_init() {
         true,
     );
 }
-pub unsafe extern "C" fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::core::ffi::c_int {
+pub unsafe fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::core::ffi::c_int {
     let mut plugin_header: *mut st_mysqlnd_plugin_header =
         (*el).value.ptr as *mut st_mysqlnd_plugin_header;
     if (*plugin_header).m.plugin_shutdown.is_some() {
@@ -307,7 +307,7 @@ pub unsafe fn mysqlnd_plugin_find(
     }
     return NULL_0;
 }
-pub unsafe extern "C" fn mysqlnd_plugin_apply_with_argument(
+pub unsafe fn mysqlnd_plugin_apply_with_argument(
     mut apply_func: apply_func_arg_t,
     mut argument: *mut ::core::ffi::c_void,
 ) {

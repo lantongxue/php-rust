@@ -1436,7 +1436,7 @@ unsafe fn mb_utf7_to_wchar(
 extern "C" fn should_direct_encode(mut c: uint32_t) -> bool {
     return crate::mbstring_core::should_direct_encode(c);
 }
-unsafe extern "C" fn mb_wchar_to_utf7(
+unsafe fn mb_wchar_to_utf7(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,

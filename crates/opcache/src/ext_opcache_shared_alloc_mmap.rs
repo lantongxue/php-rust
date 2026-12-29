@@ -263,7 +263,7 @@ unsafe fn find_preferred_mmap_base(
             }
         }
         if ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>,
             uintptr_t,
         >(Some(
             php_zend_helpers::transmute_const(execute_ex as *const ()),
@@ -285,7 +285,7 @@ unsafe fn find_preferred_mmap_base(
                 }
             }
             if ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>,
+                php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>,
                 uintptr_t,
             >(Some(
                 php_zend_helpers::transmute_const(execute_ex as *const ()),
@@ -515,13 +515,13 @@ extern "C" fn segment_type_size() -> size_t {
 pub static zend_alloc_mmap_handlers: php_zend_helpers::SyncStatic<zend_shared_memory_handlers> = php_zend_helpers::SyncStatic({
     zend_shared_memory_handlers {
         create_segments: Some(
-            create_segments
+            php_zend_helpers::transmute_const(create_segments as *const ())
                ,
         ),
         detach_segment: Some(
-            detach_segment,
+            php_zend_helpers::transmute_const(detach_segment as *const ()),
         ),
-        segment_type_size: Some(segment_type_size),
+        segment_type_size: Some(php_zend_helpers::transmute_const(segment_type_size as *const ())),
     }
 });
 pub const MAP_HUGETLB: ::core::ffi::c_int = 0x40000 as ::core::ffi::c_int;

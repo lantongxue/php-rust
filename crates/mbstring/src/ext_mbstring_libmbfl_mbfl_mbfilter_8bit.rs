@@ -273,7 +273,7 @@ unsafe fn mb_8bit_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_8bit(
+unsafe fn mb_wchar_to_8bit(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,

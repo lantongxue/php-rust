@@ -485,7 +485,7 @@ extern "C" {
     fn OPENSSL_sk_free(_: *mut OPENSSL_STACK);
     fn OPENSSL_sk_pop_free(
         st: *mut OPENSSL_STACK,
-        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     );
     fn OPENSSL_sk_push(
         st: *mut OPENSSL_STACK,
@@ -4983,7 +4983,7 @@ pub unsafe fn zif_openssl_x509_checkpurpose(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(untrustedchain),
             ossl_check_X509_freefunc_type(
-                Some(X509_free),
+                Some(php_zend_helpers::transmute_const(X509_free as *const ())),
             ),
         );
     }
@@ -6018,7 +6018,7 @@ pub unsafe fn zif_openssl_pkcs12_read(
             OPENSSL_sk_pop_free(
                 ossl_check_X509_sk_type(ca),
                 ossl_check_X509_freefunc_type(
-                    Some(X509_free),
+                    Some(php_zend_helpers::transmute_const(X509_free as *const ())),
                 ),
             );
         } else {
@@ -8821,7 +8821,7 @@ pub unsafe fn zif_openssl_pkcs7_verify(
     OPENSSL_sk_pop_free(
         ossl_check_X509_sk_type(others),
         ossl_check_X509_freefunc_type(
-            Some(X509_free),
+            Some(php_zend_helpers::transmute_const(X509_free as *const ())),
         ),
     );
 }
@@ -9128,7 +9128,7 @@ pub unsafe fn zif_openssl_pkcs7_encrypt(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(recipcerts),
             ossl_check_X509_freefunc_type(
-                Some(X509_free),
+                Some(php_zend_helpers::transmute_const(X509_free as *const ())),
             ),
         );
     }
@@ -9812,7 +9812,7 @@ pub unsafe fn zif_openssl_pkcs7_sign(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(others),
             ossl_check_X509_freefunc_type(
-                Some(X509_free),
+                Some(php_zend_helpers::transmute_const(X509_free as *const ())),
             ),
         );
     }
@@ -10365,7 +10365,7 @@ pub unsafe fn zif_openssl_cms_verify(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(others),
             ossl_check_X509_freefunc_type(
-                Some(X509_free),
+                Some(php_zend_helpers::transmute_const(X509_free as *const ())),
             ),
         );
     }
@@ -11039,7 +11039,7 @@ pub unsafe fn zif_openssl_cms_encrypt(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(recipcerts),
             ossl_check_X509_freefunc_type(
-                Some(X509_free),
+                Some(php_zend_helpers::transmute_const(X509_free as *const ())),
             ),
         );
     }
@@ -11192,7 +11192,7 @@ pub unsafe fn zif_openssl_cms_read(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(certs),
             ossl_check_X509_freefunc_type(
-                Some(X509_free),
+                Some(php_zend_helpers::transmute_const(X509_free as *const ())),
             ),
         );
     }
@@ -11882,7 +11882,7 @@ pub unsafe fn zif_openssl_cms_sign(
         OPENSSL_sk_pop_free(
             ossl_check_X509_sk_type(others),
             ossl_check_X509_freefunc_type(
-                Some(X509_free),
+                Some(php_zend_helpers::transmute_const(X509_free as *const ())),
             ),
         );
     }
@@ -14988,7 +14988,7 @@ pub const RSA_PKCS1_PADDING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const RSA_PKCS1_OAEP_PADDING: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const RSA_PKCS1_PSS_PADDING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe fn ossl_check_X509_freefunc_type(
+pub(crate) unsafe extern "C" fn ossl_check_X509_freefunc_type(
     mut fr: sk_X509_freefunc,
 ) -> OPENSSL_sk_freefunc {
     return ::core::mem::transmute::<sk_X509_freefunc, OPENSSL_sk_freefunc>(fr);
@@ -15000,7 +15000,7 @@ fn ossl_check_const_X509_sk_type(
     return sk as *const OPENSSL_STACK;
 }
 #[inline]
-fn ossl_check_X509_sk_type(
+extern "C" fn ossl_check_X509_sk_type(
     mut sk: *mut stack_st_X509,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;

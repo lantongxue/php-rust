@@ -1964,7 +1964,7 @@ pub unsafe fn php_mysqli_dtor_p_elements(mut data: *mut ::core::ffi::c_void) {
     let mut mysql: *mut MYSQLND = data as *mut MYSQLND;
     (*(*mysql).m).close.expect("non-null function pointer")(mysql, MYSQLND_CLOSE_IMPLICIT);
 }
-pub unsafe extern "C" fn php_mysqli_dtor(mut res: *mut zend_resource) {
+pub unsafe fn php_mysqli_dtor(mut res: *mut zend_resource) {
     if php_zend_type_core::ptr_is_present((*res).ptr.is_null()) {
         let mut plist: *mut mysqli_plist_entry = (*res).ptr as *mut mysqli_plist_entry;
         zend_ptr_stack_clean(
@@ -2354,7 +2354,7 @@ pub unsafe fn mysqli_objects_new(
     (*intern).zo.handlers = handlers;
     return &raw mut (*intern).zo;
 }
-unsafe extern "C" fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
+unsafe fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
         && instanceof_function((*(*zv).value.obj).ce, mysqli_link_class_entry) as ::core::ffi::c_int
             != 0
@@ -2385,7 +2385,7 @@ static mysqli_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> = p
     st_mysqlnd_reverse_api {
         module: &raw const mysqli_module_entry as *mut zend_module_entry,
         conversion_cb: Some(
-            mysqli_convert_zv_to_mysqlnd,
+            php_zend_helpers::transmute_const(mysqli_convert_zv_to_mysqlnd as *const ()),
         ),
     }
 });
@@ -2504,7 +2504,7 @@ pub unsafe fn zm_startup_mysqli(
     );
     le_pmysqli = zend_register_list_destructors_ex(
         None,
-        Some(php_mysqli_dtor),
+        Some(php_zend_helpers::transmute_const(php_mysqli_dtor as *const ())),
         b"MySqli persistent connection\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );

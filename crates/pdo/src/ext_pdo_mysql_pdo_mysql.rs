@@ -1550,7 +1550,7 @@ static mut pdo_mysql_ce: *mut zend_class_entry =
 pub static mut pdo_mysql_globals: zend_pdo_mysql_globals = _zend_pdo_mysql_globals {
     default_socket: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 };
-unsafe extern "C" fn pdo_mysql_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
+unsafe fn pdo_mysql_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
         && instanceof_function((*(*zv).value.obj).ce, php_pdo_get_dbh_ce()) as ::core::ffi::c_int
             != 0
@@ -1574,7 +1574,7 @@ static pdo_mysql_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> 
     st_mysqlnd_reverse_api {
         module: &raw const pdo_mysql_module_entry as *mut zend_module_entry,
         conversion_cb: Some(
-            pdo_mysql_convert_zv_to_mysqlnd,
+            php_zend_helpers::transmute_const(pdo_mysql_convert_zv_to_mysqlnd as *const ()),
         ),
     }
 });

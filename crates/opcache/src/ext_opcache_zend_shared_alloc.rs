@@ -895,7 +895,7 @@ pub unsafe fn zend_shared_alloc_safe_unlock() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_shared_alloc_lock() {
+pub unsafe fn zend_shared_alloc_lock() {
     let mut mem_write_lock: flock = flock {
         l_type: 0,
         l_whence: 0,

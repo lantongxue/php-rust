@@ -1018,7 +1018,7 @@ unsafe fn php_mysqlnd_free_field_metadata(mut meta: *mut MYSQLND_FIELD) {
         }
     }
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_read_metadata_pub(
+unsafe fn mysqlnd_mysqlnd_res_meta_read_metadata_pub(
     meta: *mut MYSQLND_RES_METADATA,
     mut conn: *mut MYSQLND_CONN_DATA,
     mut result: *mut MYSQLND_RES,
@@ -1163,7 +1163,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_read_metadata_pub(
     }
     return PASS;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_free_pub(mut meta: *mut MYSQLND_RES_METADATA) {
+unsafe fn mysqlnd_mysqlnd_res_meta_free_pub(mut meta: *mut MYSQLND_RES_METADATA) {
     let mut i: ::core::ffi::c_int = 0;
     let mut fields: *mut MYSQLND_FIELD = ::core::ptr::null_mut::<MYSQLND_FIELD>();
     DBG_ENTER(b"mysqlnd_res_meta::free\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1185,7 +1185,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_free_pub(mut meta: *mut MYSQLND_RE
     }
     DBG_INF(b"Freeing metadata structure\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
+unsafe fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
     mut result: *mut MYSQLND_RES,
     meta: *const MYSQLND_RES_METADATA,
 ) -> *mut MYSQLND_RES_METADATA {
@@ -1365,7 +1365,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
     }
     return ::core::ptr::null_mut::<MYSQLND_RES_METADATA>();
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_fetch_field_pub(
+unsafe fn mysqlnd_mysqlnd_res_meta_fetch_field_pub(
     meta: *mut MYSQLND_RES_METADATA,
 ) -> *const MYSQLND_FIELD {
     DBG_ENTER(b"mysqlnd_res_meta::fetch_field\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1388,7 +1388,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_fetch_field_pub(
     (*meta).current_field = (*meta).current_field.wrapping_add(1);
     return (*meta).fields.offset(fresh13 as isize) as *mut MYSQLND_FIELD;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_fetch_field_direct_pub(
+unsafe fn mysqlnd_mysqlnd_res_meta_fetch_field_direct_pub(
     meta: *const MYSQLND_RES_METADATA,
     fieldnr: MYSQLND_FIELD_OFFSET,
 ) -> *const MYSQLND_FIELD {
@@ -1410,18 +1410,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_fetch_field_direct_pub(
     );
     return (*meta).fields.offset(fieldnr as isize) as *mut MYSQLND_FIELD;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_fetch_fields_pub(
+unsafe fn mysqlnd_mysqlnd_res_meta_fetch_fields_pub(
     meta: *mut MYSQLND_RES_METADATA,
 ) -> *const MYSQLND_FIELD {
     DBG_ENTER(b"mysqlnd_res_meta::fetch_fields\0" as *const u8 as *const ::core::ffi::c_char);
     return (*meta).fields;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_field_tell_pub(
+unsafe fn mysqlnd_mysqlnd_res_meta_field_tell_pub(
     meta: *const MYSQLND_RES_METADATA,
 ) -> MYSQLND_FIELD_OFFSET {
     return (*meta).current_field as MYSQLND_FIELD_OFFSET;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_field_seek_pub(
+unsafe fn mysqlnd_mysqlnd_res_meta_field_seek_pub(
     meta: *mut MYSQLND_RES_METADATA,
     field_offset: MYSQLND_FIELD_OFFSET,
 ) -> MYSQLND_FIELD_OFFSET {
@@ -1468,7 +1468,7 @@ static mut mysqlnd_mysqlnd_res_meta_methods: st_mysqlnd_res_meta_methods = {
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_result_meta_init(
+pub unsafe fn mysqlnd_result_meta_init(
     mut result: *mut MYSQLND_RES,
     mut field_count: ::core::ffi::c_uint,
 ) -> *mut MYSQLND_RES_METADATA {

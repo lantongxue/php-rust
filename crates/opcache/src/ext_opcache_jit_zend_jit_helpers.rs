@@ -903,7 +903,7 @@ pub unsafe extern "C" fn zend_jit_find_static_method_helper(
 
         debug_assert!(helpa_z_type_p(function_name) == IS_STRING);
         let get_static_method = *((ce as *const u8).add(CE_GET_STATIC_METHOD_OFFSET)
-            as *const php_zend_layout::OptExternFn2<*mut zend_class_entry, *mut zend_string, *mut zend_function>);
+            as *const php_zend_layout::OptRustFn2<*mut zend_class_entry, *mut zend_string, *mut zend_function>);
         if let Some(get_static_method) = get_static_method {
             fbc = get_static_method(
                 ce,
@@ -5504,7 +5504,7 @@ extern "C" {
     fn zend_hash_merge(
         target: *mut HashTable,
         source: *const HashTable,
-        p_copy_constructor: php_zend_layout::OptExternFn1<*mut zval, ()>,
+        p_copy_constructor: php_zend_layout::OptRustFn1<*mut zval, ()>,
         overwrite: bool,
     );
     // zend_gc.h:49 (behind GC_REMOVE_FROM_BUFFER,

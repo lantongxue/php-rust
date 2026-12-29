@@ -1657,7 +1657,7 @@ pub unsafe fn zm_deactivate_pcre(
     pcre_globals.unmatched_empty_pair.u1.type_info = IS_UNDEF as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn pcre_clean_cache(
+unsafe fn pcre_clean_cache(
     mut data: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

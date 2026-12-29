@@ -2325,23 +2325,23 @@ unsafe fn php_mb_parse_encoding_array(
     *return_size = n;
     return SUCCESS;
 }
-unsafe extern "C" fn php_mb_zend_encoding_fetcher(
+unsafe fn php_mb_zend_encoding_fetcher(
     mut encoding_name: *const ::core::ffi::c_char,
 ) -> *const zend_encoding {
     return mbfl_name2encoding(encoding_name) as *const zend_encoding;
 }
-unsafe extern "C" fn php_mb_zend_encoding_name_getter(
+unsafe fn php_mb_zend_encoding_name_getter(
     mut encoding: *const zend_encoding,
 ) -> *const ::core::ffi::c_char {
     return (*(encoding as *const mbfl_encoding)).name;
 }
-unsafe extern "C" fn php_mb_zend_encoding_lexer_compatibility_checker(
+unsafe fn php_mb_zend_encoding_lexer_compatibility_checker(
     mut _encoding: *const zend_encoding,
 ) -> bool {
     let mut encoding: *const mbfl_encoding = _encoding as *const mbfl_encoding;
     return php_zend_type_core::flags_are_clear((*encoding).flag, MBFL_ENCTYPE_GL_UNSAFE as ::core::ffi::c_uint);
 }
-unsafe extern "C" fn php_mb_zend_encoding_detector(
+unsafe fn php_mb_zend_encoding_detector(
     mut arg_string: *const ::core::ffi::c_uchar,
     mut arg_length: size_t,
     mut list: *mut *const zend_encoding,
@@ -2365,7 +2365,7 @@ unsafe extern "C" fn php_mb_zend_encoding_detector(
         php_zend_type_core::value_is_nonzero(false_0),
     ) as *const zend_encoding;
 }
-unsafe extern "C" fn php_mb_zend_encoding_converter(
+unsafe fn php_mb_zend_encoding_converter(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
@@ -2461,7 +2461,7 @@ unsafe extern "C" fn php_mb_zend_encoding_converter(
     zend_string_free(result as *mut zend_string);
     return from_length;
 }
-unsafe extern "C" fn php_mb_zend_encoding_list_parser(
+unsafe fn php_mb_zend_encoding_list_parser(
     mut encoding_list: *const ::core::ffi::c_char,
     mut encoding_list_len: size_t,
     mut return_list: *mut *mut *const zend_encoding,
@@ -2477,10 +2477,10 @@ unsafe extern "C" fn php_mb_zend_encoding_list_parser(
         0 as uint32_t,
     );
 }
-unsafe extern "C" fn php_mb_zend_internal_encoding_getter() -> *const zend_encoding {
+unsafe fn php_mb_zend_internal_encoding_getter() -> *const zend_encoding {
     return mbstring_globals.internal_encoding as *const zend_encoding;
 }
-unsafe extern "C" fn php_mb_zend_internal_encoding_setter(
+unsafe fn php_mb_zend_internal_encoding_setter(
     mut encoding: *const zend_encoding,
 ) -> zend_result {
     mbstring_globals.internal_encoding = encoding as *const mbfl_encoding;
@@ -2726,7 +2726,7 @@ unsafe fn php_mb_rfc1867_substring_conf(
     *resp = '\0' as i32 as ::core::ffi::c_char;
     return result;
 }
-unsafe extern "C" fn php_mb_rfc1867_getword(
+unsafe fn php_mb_rfc1867_getword(
     mut encoding: *const zend_encoding,
     mut line: *mut *mut ::core::ffi::c_char,
     mut stop: ::core::ffi::c_char,
@@ -2791,7 +2791,7 @@ unsafe extern "C" fn php_mb_rfc1867_getword(
     *line = pos;
     return res;
 }
-unsafe extern "C" fn php_mb_rfc1867_getword_conf(
+unsafe fn php_mb_rfc1867_getword_conf(
     mut encoding: *const zend_encoding,
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -2829,7 +2829,7 @@ unsafe extern "C" fn php_mb_rfc1867_getword_conf(
         );
     };
 }
-unsafe extern "C" fn php_mb_rfc1867_basename(
+unsafe fn php_mb_rfc1867_basename(
     mut encoding: *const zend_encoding,
     mut filename: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -15256,14 +15256,14 @@ pub unsafe fn php_mb_stripos(
     zend_string_free(needle_conv as *mut zend_string);
     return n;
 }
-unsafe extern "C" fn php_mb_gpc_get_detect_order(
+unsafe fn php_mb_gpc_get_detect_order(
     mut list: *mut *mut *const zend_encoding,
     mut list_size: *mut size_t,
 ) {
     *list = mbstring_globals.http_input_list as *mut *const zend_encoding;
     *list_size = mbstring_globals.http_input_list_size;
 }
-unsafe extern "C" fn php_mb_gpc_set_input_encoding(mut encoding: *const zend_encoding) {
+unsafe fn php_mb_gpc_set_input_encoding(mut encoding: *const zend_encoding) {
     mbstring_globals.http_input_identify = encoding as *const mbfl_encoding;
 }
 static base64_table: [::core::ffi::c_uchar; 65] = [

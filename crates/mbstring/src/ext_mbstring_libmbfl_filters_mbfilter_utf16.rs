@@ -302,7 +302,7 @@ unsafe fn mb_utf16be_to_wchar(
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
 }
-unsafe extern "C" fn mb_wchar_to_utf16be(
+unsafe fn mb_wchar_to_utf16be(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -325,7 +325,7 @@ unsafe fn mb_utf16le_to_wchar(
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
 }
-unsafe extern "C" fn mb_wchar_to_utf16le(
+unsafe fn mb_wchar_to_utf16le(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1181,7 +1181,7 @@ unsafe fn mb_utf16be_to_wchar_default(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_utf16be_default(
+unsafe fn mb_wchar_to_utf16be_default(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1357,7 +1357,7 @@ unsafe fn mb_utf16le_to_wchar_default(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_utf16le_default(
+unsafe fn mb_wchar_to_utf16le_default(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1448,7 +1448,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le_default(
     (*buf).limit = limit;
 }
 #[cfg(target_arch = "x86_64")]
-unsafe extern "C" fn mb_wchar_to_utf16be_avx2(
+unsafe fn mb_wchar_to_utf16be_avx2(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1614,7 +1614,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be_avx2(
     }
 }
 #[cfg(target_arch = "x86_64")]
-unsafe extern "C" fn mb_wchar_to_utf16le_avx2(
+unsafe fn mb_wchar_to_utf16le_avx2(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1779,7 +1779,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le_avx2(
         mb_wchar_to_utf16le_default(in_0, len, buf, end);
     }
 }
-unsafe extern "C" fn mb_cut_utf16be(
+unsafe fn mb_cut_utf16be(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,
@@ -1828,7 +1828,7 @@ unsafe extern "C" fn mb_cut_utf16be(
         _end.offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut zend_string;
 }
-unsafe extern "C" fn mb_cut_utf16le(
+unsafe fn mb_cut_utf16le(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,
@@ -1878,7 +1878,7 @@ unsafe extern "C" fn mb_cut_utf16le(
         _end.offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut zend_string;
 }
-unsafe extern "C" fn mb_cut_utf16(
+unsafe fn mb_cut_utf16(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,

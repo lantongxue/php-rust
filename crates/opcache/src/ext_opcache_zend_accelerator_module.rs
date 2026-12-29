@@ -69,7 +69,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static mut zend_resolve_path:
-        php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>;
+        php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn destroy_op_array(op_array: *mut zend_op_array);
     static mut module_registry: HashTable;
@@ -2955,7 +2955,7 @@ pub unsafe fn zif_opcache_get_status(
     }
     zend_jit_status(return_value);
 }
-unsafe extern "C" fn add_blacklist_path(
+unsafe fn add_blacklist_path(
     mut p: *mut zend_blacklist_entry,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {

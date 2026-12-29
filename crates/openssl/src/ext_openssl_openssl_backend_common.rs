@@ -251,7 +251,7 @@ extern "C" {
     fn OPENSSL_sk_free(_: *mut OPENSSL_STACK);
     fn OPENSSL_sk_pop_free(
         st: *mut OPENSSL_STACK,
-        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     );
     fn OPENSSL_sk_push(
         st: *mut OPENSSL_STACK,
@@ -1194,13 +1194,13 @@ fn ossl_check_const_X509_sk_type(
     return sk as *const OPENSSL_STACK;
 }
 #[inline]
-fn ossl_check_X509_sk_type(
+extern "C" fn ossl_check_X509_sk_type(
     mut sk: *mut stack_st_X509,
 ) -> *mut OPENSSL_STACK {
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe fn ossl_check_X509_freefunc_type(
+unsafe extern "C" fn ossl_check_X509_freefunc_type(
     mut fr: sk_X509_freefunc,
 ) -> OPENSSL_sk_freefunc {
     return ::core::mem::transmute::<sk_X509_freefunc, OPENSSL_sk_freefunc>(fr);
@@ -2427,7 +2427,7 @@ pub unsafe extern "C" fn openssl_x509v3_subjectAltName(
     OPENSSL_sk_pop_free(
         ossl_check_GENERAL_NAME_sk_type(names as *mut stack_st_GENERAL_NAME),
         ossl_check_GENERAL_NAME_freefunc_type(
-            Some(GENERAL_NAME_free),
+            Some(php_zend_helpers::transmute_const(GENERAL_NAME_free as *const ())),
         ),
     );
     return 0 as ::core::ffi::c_int;
@@ -2542,7 +2542,7 @@ pub unsafe fn php_openssl_load_all_certs_from_file(
     OPENSSL_sk_pop_free(
         ossl_check_X509_sk_type(stack),
         ossl_check_X509_freefunc_type(
-            Some(X509_free),
+            Some(php_zend_helpers::transmute_const(X509_free as *const ())),
         ),
     );
     return ret;

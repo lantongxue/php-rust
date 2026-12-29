@@ -1580,7 +1580,7 @@ pub static mut mysqlnd_mysqlnd_debug_methods: st_mysqlnd_debug_methods = {
 unsafe fn free_ptr(mut zv: *mut zval) {
     _efree((*zv).value.ptr);
 }
-pub unsafe extern "C" fn mysqlnd_debug_init(
+pub unsafe fn mysqlnd_debug_init(
     mut skip_functions: *mut *const ::core::ffi::c_char,
 ) -> *mut MYSQLND_DEBUG {
     let mut ret: *mut MYSQLND_DEBUG = calloc(

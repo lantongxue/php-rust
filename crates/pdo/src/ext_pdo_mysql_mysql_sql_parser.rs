@@ -1,6 +1,6 @@
 pub type pdo_scanner_t = _pdo_scanner_t;
 pub type _pdo_scanner_t = php_zend_layout::PdoScanner;
-pub unsafe extern "C" fn pdo_mysql_scanner(mut s: *mut pdo_scanner_t) -> ::core::ffi::c_int {
+pub unsafe fn pdo_mysql_scanner(mut s: *mut pdo_scanner_t) -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut cursor: *const ::core::ffi::c_char = (*s).cur;
     (*s).tok = cursor;

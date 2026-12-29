@@ -771,7 +771,7 @@ pub const DBSETAPP: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const DBSETCHARSET: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const DBSETDBNAME: ::core::ffi::c_int = 14 as ::core::ffi::c_int;
 pub static pdo_dblib_datatypes: php_zend_helpers::SyncStatic<*mut zval> = php_zend_helpers::SyncStatic(::core::ptr::null::<zval>() as *mut zval);
-unsafe extern "C" fn dblib_fetch_error(
+unsafe fn dblib_fetch_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut info: *mut zval,
@@ -826,7 +826,7 @@ unsafe extern "C" fn dblib_fetch_error(
         add_next_index_string(info, (*einfo).oserrstr);
     }
 }
-unsafe extern "C" fn dblib_handle_closer(mut dbh: *mut pdo_dbh_t) {
+unsafe fn dblib_handle_closer(mut dbh: *mut pdo_dbh_t) {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     if php_zend_type_core::ptr_is_present(H.is_null()) {
         if php_zend_type_core::ptr_is_present((*H).link.is_null()) {
@@ -1020,13 +1020,13 @@ unsafe extern "C" fn dblib_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
         dbh,
     );
 }
-unsafe extern "C" fn dblib_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+unsafe fn dblib_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
     return pdo_dblib_transaction_cmd(
         b"ROLLBACK TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
     );
 }
-pub unsafe extern "C" fn dblib_handle_last_id(
+pub unsafe fn dblib_handle_last_id(
     mut dbh: *mut pdo_dbh_t,
     mut name: *const zend_string,
 ) -> *mut zend_string {
@@ -1079,7 +1079,7 @@ pub unsafe extern "C" fn dblib_handle_last_id(
         false,
     ) as *mut zend_string;
 }
-unsafe extern "C" fn dblib_set_attr(
+unsafe fn dblib_set_attr(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut val: *mut zval,
@@ -1365,44 +1365,44 @@ static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_h
     pdo_dbh_methods {
         closer: Some(php_zend_helpers::transmute_const(dblib_handle_closer as *const ())),
         preparer: Some(
-            dblib_handle_preparer
+            php_zend_helpers::transmute_const(dblib_handle_preparer as *const ())
                ,
         ),
         doer: Some(
-            dblib_handle_doer
+            php_zend_helpers::transmute_const(dblib_handle_doer as *const ())
                ,
         ),
         quoter: Some(
-            dblib_handle_quoter
+            php_zend_helpers::transmute_const(dblib_handle_quoter as *const ())
                ,
         ),
-        begin: Some(dblib_handle_begin),
+        begin: Some(php_zend_helpers::transmute_const(dblib_handle_begin as *const ())),
         commit: Some(
-            dblib_handle_commit,
+            php_zend_helpers::transmute_const(dblib_handle_commit as *const ()),
         ),
         rollback: Some(
-            dblib_handle_rollback,
+            php_zend_helpers::transmute_const(dblib_handle_rollback as *const ()),
         ),
         set_attribute: Some(
-            dblib_set_attr
+            php_zend_helpers::transmute_const(dblib_set_attr as *const ())
                ,
         ),
         last_id: Some(
-            dblib_handle_last_id
+            php_zend_helpers::transmute_const(dblib_handle_last_id as *const ())
                ,
         ),
         fetch_err: Some(
-            dblib_fetch_error
+            php_zend_helpers::transmute_const(dblib_fetch_error as *const ())
                ,
         ),
         get_attribute: Some(
-            dblib_get_attribute
+            php_zend_helpers::transmute_const(dblib_get_attribute as *const ())
                ,
         ),
         check_liveness: None,
         get_driver_methods: None,
         persistent_shutdown: Some(
-            dblib_handle_request_shutdown,
+            php_zend_helpers::transmute_const(dblib_handle_request_shutdown as *const ()),
         ),
         in_transaction: None,
         get_gc: None,

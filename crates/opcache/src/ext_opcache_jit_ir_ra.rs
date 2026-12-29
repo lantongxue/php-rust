@@ -368,7 +368,7 @@ pub struct ir_reg_alloc_data {
     pub handled: *mut *mut ir_live_interval,
 }
 
-pub type emit_copy_t = php_zend_layout::OptExternFn5<*mut ir_ctx, u8, ir_ref, ir_ref, *mut c_void, c_int>;
+pub type emit_copy_t = php_zend_layout::OptRustFn5<*mut ir_ctx, u8, ir_ref, ir_ref, *mut c_void, c_int>;
 
 use crate::ext_opcache_jit_ir::base_insn as base;
 fn bb_at(ctx: &ir_ctx, b: u32) -> *mut ir_block {
@@ -692,7 +692,7 @@ struct ir_loader_layout {
     _pad: u32,
     _fns: [*mut c_void; 12],
     resolve_sym_name:
-        php_zend_layout::OptExternFn3<*mut c_void, *const c_char, u32, *mut c_void>,
+        php_zend_layout::OptRustFn3<*mut c_void, *const c_char, u32, *mut c_void>,
 }
 pub const IR_RESOLVE_SYM_SILENT: u32 = 1 << 1;
 
@@ -3411,7 +3411,7 @@ pub unsafe fn ir_compute_dessa_moves(ctx: *mut ir_ctx) -> c_int {
 }
 
 /// ir_gen_dessa_moves (ir_ra.c:2164-2337).
-pub unsafe extern "C" fn ir_gen_dessa_moves(
+pub unsafe fn ir_gen_dessa_moves(
     ctx: *mut ir_ctx,
     b: u32,
     emit_copy: emit_copy_t,
@@ -4614,7 +4614,7 @@ unsafe fn ir_allocate_blocked_reg(
 
 /// ir_fix_dessa_tmps (ir_ra.c:3379-3417). The to==0 and
 /// from!=0 arms are identical in C; kept verbatim.
-unsafe extern "C" fn ir_fix_dessa_tmps(
+unsafe fn ir_fix_dessa_tmps(
     ctx: *mut ir_ctx,
     type_: u8,
     from: ir_ref,

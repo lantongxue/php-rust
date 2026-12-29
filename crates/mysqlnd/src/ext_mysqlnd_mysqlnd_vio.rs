@@ -1430,7 +1430,7 @@ unsafe extern "C" fn mysqlnd_set_sock_keepalive(mut stream: *mut php_stream) -> 
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_read_pub(
+unsafe fn mysqlnd_mysqlnd_vio_network_read_pub(
     vio: *mut MYSQLND_VIO,
     buffer: *mut zend_uchar,
     count: size_t,
@@ -1485,7 +1485,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_read_pub(
     }
     return return_value;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_write_pub(
+unsafe fn mysqlnd_mysqlnd_vio_network_write_pub(
     vio: *mut MYSQLND_VIO,
     buffer: *const zend_uchar,
     count: size_t,
@@ -1519,7 +1519,7 @@ unsafe fn mysqlnd_fixup_regular_list(mut net_stream: *mut php_stream) {
     _efree((*net_stream).res as *mut ::core::ffi::c_void);
     (*net_stream).res = ::core::ptr::null_mut::<zend_resource>();
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_pipe_pub(
+unsafe fn mysqlnd_mysqlnd_vio_open_pipe_pub(
     vio: *mut MYSQLND_VIO,
     scheme: MYSQLND_CSTRING,
     persistent: bool,
@@ -1596,7 +1596,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_pipe_pub(
     mysqlnd_fixup_regular_list(net_stream);
     return net_stream;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub(
+unsafe fn mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub(
     vio: *mut MYSQLND_VIO,
     scheme: MYSQLND_CSTRING,
     persistent: bool,
@@ -1705,7 +1705,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub(
     mysqlnd_fixup_regular_list(net_stream);
     return net_stream;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_post_connect_set_opt_pub(
+unsafe fn mysqlnd_mysqlnd_vio_post_connect_set_opt_pub(
     vio: *mut MYSQLND_VIO,
     scheme: MYSQLND_CSTRING,
     conn_stats: *mut MYSQLND_STATS,
@@ -1750,7 +1750,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_post_connect_set_opt_pub(
         (*net_stream).flags |= PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t;
     }
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_get_open_stream_pub(
+unsafe fn mysqlnd_mysqlnd_vio_get_open_stream_pub(
     vio: *mut MYSQLND_VIO,
     scheme: MYSQLND_CSTRING,
     error_info: *mut MYSQLND_ERROR_INFO,
@@ -1803,7 +1803,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_get_open_stream_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_connect_pub(
+unsafe fn mysqlnd_mysqlnd_vio_connect_pub(
     vio: *mut MYSQLND_VIO,
     scheme: MYSQLND_CSTRING,
     persistent: bool,
@@ -1844,7 +1844,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_connect_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_client_option_pub(
+unsafe fn mysqlnd_mysqlnd_vio_set_client_option_pub(
     net: *mut MYSQLND_VIO,
     mut option: enum_mysqlnd_client_option,
     value: *const ::core::ffi::c_char,
@@ -2015,13 +2015,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_client_option_pub(
     }
     return PASS;
 }
-pub extern "C" fn mysqlnd_mysqlnd_vio_consume_uneaten_data_pub(
+pub fn mysqlnd_mysqlnd_vio_consume_uneaten_data_pub(
     net: *mut MYSQLND_VIO,
     mut cmd: php_mysqlnd_server_command,
 ) -> size_t {
     return 0 as size_t;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -> enum_func_status {
+unsafe fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -> enum_func_status {
     let mut context: *mut php_stream_context = php_stream_context_alloc();
     let mut net_stream: *mut php_stream = (*(*net).data)
         .m
@@ -2255,13 +2255,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
     }
     return PASS;
 }
-extern "C" fn mysqlnd_mysqlnd_vio_disable_ssl_pub(
+fn mysqlnd_mysqlnd_vio_disable_ssl_pub(
     vio: *mut MYSQLND_VIO,
 ) -> enum_func_status {
     DBG_ENTER(b"mysqlnd_vio::disable_ssl\0" as *const u8 as *const ::core::ffi::c_char);
     return PASS;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_free_contents_pub(mut net: *mut MYSQLND_VIO) {
+unsafe fn mysqlnd_mysqlnd_vio_free_contents_pub(mut net: *mut MYSQLND_VIO) {
     let mut pers: bool = (*net).persistent;
     DBG_ENTER(b"mysqlnd_vio::free_contents\0" as *const u8 as *const ::core::ffi::c_char);
     if !(*(*net).data).options.ssl_key.is_null() {
@@ -2310,7 +2310,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_free_contents_pub(mut net: *mut MYSQLND
         (*(*net).data).options.ssl_cipher = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_close_stream_pub(
+unsafe fn mysqlnd_mysqlnd_vio_close_stream_pub(
     net: *mut MYSQLND_VIO,
     stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
@@ -2375,7 +2375,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_init_pub(
         &raw mut buf_size as *mut ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_dtor_pub(
+unsafe fn mysqlnd_mysqlnd_vio_dtor_pub(
     vio: *mut MYSQLND_VIO,
     stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
@@ -2398,7 +2398,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_dtor_pub(
         );
     }
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_get_stream_pub(
+unsafe fn mysqlnd_mysqlnd_vio_get_stream_pub(
     net: *const MYSQLND_VIO,
 ) -> *mut php_stream {
     DBG_ENTER(b"mysqlnd_vio::get_stream\0" as *const u8 as *const ::core::ffi::c_char);
@@ -2416,7 +2416,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_get_stream_pub(
         ::core::ptr::null_mut::<php_stream>()
     };
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_stream_pub(
+unsafe fn mysqlnd_mysqlnd_vio_set_stream_pub(
     vio: *mut MYSQLND_VIO,
     mut net_stream: *mut php_stream,
 ) -> enum_func_status {
@@ -2427,7 +2427,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_stream_pub(
     }
     return FAIL;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_has_valid_stream_pub(vio: *const MYSQLND_VIO) -> bool {
+unsafe fn mysqlnd_mysqlnd_vio_has_valid_stream_pub(vio: *const MYSQLND_VIO) -> bool {
     DBG_ENTER(b"mysqlnd_vio::has_valid_stream\0" as *const u8 as *const ::core::ffi::c_char);
     DBG_INF_FMT(
         b"%p %p\0" as *const u8 as *const ::core::ffi::c_char,

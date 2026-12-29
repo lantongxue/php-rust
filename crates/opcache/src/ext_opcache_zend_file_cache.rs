@@ -591,13 +591,13 @@ pub struct _zend_file_cache_metainfo {
     pub timestamp: accel_time_t,
     pub checksum: uint32_t,
 }
-pub type serialize_callback_t = php_zend_layout::OptExternFn4<*mut zval, *mut zend_persistent_script, *mut zend_file_cache_metainfo, *mut ::core::ffi::c_void, ()>;
+pub type serialize_callback_t = php_zend_layout::OptRustFn4<*mut zval, *mut zend_persistent_script, *mut zend_file_cache_metainfo, *mut ::core::ffi::c_void, ()>;
 pub type zend_jit_globals = _zend_jit_globals;
 pub type _zend_jit_globals = php_zend_layout::ZendJitGlobals<zend_sym_node, zend_jit_trace_rec, zend_jit_trace_stack_frame, zend_op>;
 pub type zend_jit_trace_stack_frame = _zend_jit_trace_stack_frame;
 pub type zend_jit_trace_rec = _zend_jit_trace_rec;
 pub type zend_sym_node = _sym_node;
-pub type unserialize_callback_t = php_zend_layout::OptExternFn3<*mut zval, *mut zend_persistent_script, *mut ::core::ffi::c_void, ()>;
+pub type unserialize_callback_t = php_zend_layout::OptRustFn3<*mut zval, *mut zend_persistent_script, *mut ::core::ffi::c_void, ()>;
 pub type zend_smm_shared_globals = _zend_smm_shared_globals;
 pub type _zend_smm_shared_globals = php_zend_layout::ZendSmmSharedGlobals<zend_shared_segment, zend_shared_memory_state>;
 pub type zend_shared_memory_state = _zend_shared_memory_state;
@@ -977,7 +977,7 @@ unsafe fn zend_file_cache_serialize_ast(
         }
     };
 }
-unsafe extern "C" fn zend_file_cache_serialize_zval(
+unsafe fn zend_file_cache_serialize_zval(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut info: *mut zend_file_cache_metainfo,
@@ -1077,7 +1077,7 @@ unsafe extern "C" fn zend_file_cache_serialize_zval(
         IS_PTR | _ => {}
     };
 }
-unsafe extern "C" fn zend_file_cache_serialize_attribute(
+unsafe fn zend_file_cache_serialize_attribute(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut info: *mut zend_file_cache_metainfo,
@@ -1742,7 +1742,7 @@ unsafe fn zend_file_cache_serialize_op_array(
             as *const zend_property_info;
     }
 }
-unsafe extern "C" fn zend_file_cache_serialize_func(
+unsafe fn zend_file_cache_serialize_func(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut info: *mut zend_file_cache_metainfo,
@@ -1761,7 +1761,7 @@ unsafe extern "C" fn zend_file_cache_serialize_func(
     }
     zend_file_cache_serialize_op_array(&raw mut (*func).op_array, script, info, buf);
 }
-unsafe extern "C" fn zend_file_cache_serialize_prop_info(
+unsafe fn zend_file_cache_serialize_prop_info(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut info: *mut zend_file_cache_metainfo,
@@ -1904,7 +1904,7 @@ unsafe extern "C" fn zend_file_cache_serialize_prop_info(
         }
     }
 }
-unsafe extern "C" fn zend_file_cache_serialize_class_constant(
+unsafe fn zend_file_cache_serialize_class_constant(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut info: *mut zend_file_cache_metainfo,
@@ -1984,7 +1984,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class_constant(
         }
     }
 }
-unsafe extern "C" fn zend_file_cache_serialize_class(
+unsafe fn zend_file_cache_serialize_class(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut info: *mut zend_file_cache_metainfo,
@@ -3649,7 +3649,7 @@ unsafe fn zend_file_cache_unserialize_ast(
         }
     };
 }
-unsafe extern "C" fn zend_file_cache_unserialize_zval(
+unsafe fn zend_file_cache_unserialize_zval(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut buf: *mut ::core::ffi::c_void,
@@ -3749,7 +3749,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_zval(
         IS_PTR | _ => {}
     };
 }
-unsafe extern "C" fn zend_file_cache_unserialize_attribute(
+unsafe fn zend_file_cache_unserialize_attribute(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut buf: *mut ::core::ffi::c_void,
@@ -4435,7 +4435,7 @@ unsafe fn zend_file_cache_unserialize_op_array(
                 as *mut ::core::ffi::c_void as *const zend_property_info;
     }
 }
-unsafe extern "C" fn zend_file_cache_unserialize_func(
+unsafe fn zend_file_cache_unserialize_func(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut buf: *mut ::core::ffi::c_void,
@@ -4449,7 +4449,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_func(
     func = (*zv).value.ptr as *mut zend_function;
     zend_file_cache_unserialize_op_array(&raw mut (*func).op_array, script, buf);
 }
-unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
+unsafe fn zend_file_cache_unserialize_prop_info(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut buf: *mut ::core::ffi::c_void,
@@ -4590,7 +4590,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
         }
     }
 }
-unsafe extern "C" fn zend_file_cache_unserialize_class_constant(
+unsafe fn zend_file_cache_unserialize_class_constant(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut buf: *mut ::core::ffi::c_void,
@@ -4681,7 +4681,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class_constant(
         }
     }
 }
-unsafe extern "C" fn zend_file_cache_unserialize_class(
+unsafe fn zend_file_cache_unserialize_class(
     mut zv: *mut zval,
     mut script: *mut zend_persistent_script,
     mut buf: *mut ::core::ffi::c_void,

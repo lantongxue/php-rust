@@ -1320,7 +1320,7 @@ unsafe fn zif_msgpack_unserialize(
         zval_ptr_dtor(&raw mut zv);
     };
 }
-unsafe extern "C" fn msgpack_apc_serializer(
+unsafe fn msgpack_apc_serializer(
     mut buf: *mut *mut ::core::ffi::c_uchar,
     mut buf_len: *mut size_t,
     mut value: *const zval,
@@ -1340,7 +1340,7 @@ unsafe extern "C" fn msgpack_apc_serializer(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn msgpack_apc_unserializer(
+unsafe fn msgpack_apc_unserializer(
     mut value: *mut zval,
     mut buf: *mut ::core::ffi::c_uchar,
     mut buf_len: size_t,

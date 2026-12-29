@@ -1358,7 +1358,7 @@ fn odbc_link_from_obj(mut obj: *mut zend_object) -> *mut odbc_link {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut odbc_link;
 }
-unsafe extern "C" fn _close_pconn_with_res(
+unsafe fn _close_pconn_with_res(
     mut zv: *mut zval,
     mut p: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -1368,7 +1368,7 @@ unsafe extern "C" fn _close_pconn_with_res(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn _close_pconn(mut zv: *mut zval) -> ::core::ffi::c_int {
+unsafe fn _close_pconn(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut le: *mut zend_resource = (*zv).value.res;
     if (*le).type_0 == le_pconn {
         return ZEND_HASH_APPLY_REMOVE
@@ -1658,7 +1658,7 @@ unsafe fn close_results_with_connection(mut conn: *mut odbc_connection) {
     }
     zend_hash_clean(&raw mut (*conn).results);
 }
-unsafe extern "C" fn _close_odbc_pconn(mut rsrc: *mut zend_resource) {
+unsafe fn _close_odbc_pconn(mut rsrc: *mut zend_resource) {
     let mut conn: *mut odbc_connection = (*rsrc).ptr as *mut odbc_connection;
     close_results_with_connection(conn);
     free_connection(conn, true_0 != 0);

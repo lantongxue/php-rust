@@ -621,7 +621,7 @@ unsafe fn mb_ucs2be_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_ucs2be(
+unsafe fn mb_wchar_to_ucs2be(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -721,7 +721,7 @@ unsafe fn mb_ucs2le_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_ucs2le(
+unsafe fn mb_wchar_to_ucs2le(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,

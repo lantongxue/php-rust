@@ -1562,7 +1562,7 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
     }
     *row = (*row).offset(byte_count as isize);
 }
-unsafe extern "C" fn ps_fetch_null(
+unsafe fn ps_fetch_null(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -1570,7 +1570,7 @@ unsafe extern "C" fn ps_fetch_null(
 ) {
     (*zv).u1.type_info = IS_NULL as uint32_t;
 }
-unsafe extern "C" fn ps_fetch_int8(
+unsafe fn ps_fetch_int8(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -1578,7 +1578,7 @@ unsafe extern "C" fn ps_fetch_int8(
 ) {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 1 as ::core::ffi::c_uint);
 }
-unsafe extern "C" fn ps_fetch_int16(
+unsafe fn ps_fetch_int16(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -1586,7 +1586,7 @@ unsafe extern "C" fn ps_fetch_int16(
 ) {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 2 as ::core::ffi::c_uint);
 }
-unsafe extern "C" fn ps_fetch_int32(
+unsafe fn ps_fetch_int32(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -1594,7 +1594,7 @@ unsafe extern "C" fn ps_fetch_int32(
 ) {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 4 as ::core::ffi::c_uint);
 }
-unsafe extern "C" fn ps_fetch_int64(
+unsafe fn ps_fetch_int64(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -1602,7 +1602,7 @@ unsafe extern "C" fn ps_fetch_int64(
 ) {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 8 as ::core::ffi::c_uint);
 }
-unsafe extern "C" fn ps_fetch_float(
+unsafe fn ps_fetch_float(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -1640,7 +1640,7 @@ unsafe extern "C" fn ps_fetch_float(
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
 pub const NOT_FIXED_DEC: ::core::ffi::c_int = 31 as ::core::ffi::c_int;
-unsafe extern "C" fn ps_fetch_double(
+unsafe fn ps_fetch_double(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -1668,7 +1668,7 @@ unsafe extern "C" fn ps_fetch_double(
         value,
     );
 }
-unsafe extern "C" fn ps_fetch_time(
+unsafe fn ps_fetch_time(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -1819,7 +1819,7 @@ unsafe extern "C" fn ps_fetch_time(
             }) as uint32_t;
     };
 }
-unsafe extern "C" fn ps_fetch_date(
+unsafe fn ps_fetch_date(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -1893,7 +1893,7 @@ unsafe extern "C" fn ps_fetch_date(
             IS_STRING_EX
         }) as uint32_t;
 }
-unsafe extern "C" fn ps_fetch_datetime(
+unsafe fn ps_fetch_datetime(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -2025,7 +2025,7 @@ unsafe extern "C" fn ps_fetch_datetime(
             }) as uint32_t;
     };
 }
-unsafe extern "C" fn ps_fetch_string(
+unsafe fn ps_fetch_string(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -2061,7 +2061,7 @@ unsafe extern "C" fn ps_fetch_string(
         }) as uint32_t;
     *row = (*row).offset(length as isize);
 }
-unsafe extern "C" fn ps_fetch_bit(
+unsafe fn ps_fetch_bit(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
@@ -3656,7 +3656,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_store_params(
     return ret;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_stmt_execute_generate_request(
+pub unsafe fn mysqlnd_stmt_execute_generate_request(
     s: *mut MYSQLND_STMT,
     mut request: *mut *mut zend_uchar,
     mut request_len: *mut size_t,

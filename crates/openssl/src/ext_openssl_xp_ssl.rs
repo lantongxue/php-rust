@@ -283,7 +283,7 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn OPENSSL_sk_pop_free(
         st: *mut OPENSSL_STACK,
-        func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+        func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     );
     fn ERR_get_error() -> ::core::ffi::c_ulong;
     fn ERR_peek_error() -> ::core::ffi::c_ulong;
@@ -1433,7 +1433,7 @@ unsafe fn php_openssl_handle_ssl_error(
     }
     return retry as ::core::ffi::c_int;
 }
-unsafe extern "C" fn verify_callback(
+unsafe fn verify_callback(
     mut preverify_ok: ::core::ffi::c_int,
     mut ctx: *mut X509_STORE_CTX,
 ) -> ::core::ffi::c_int {
@@ -1778,7 +1778,7 @@ unsafe fn php_openssl_matches_san_list(
                             ),
                             ossl_check_GENERAL_NAME_freefunc_type(
                                 Some(
-                                    GENERAL_NAME_free
+                                    php_zend_helpers::transmute_const(GENERAL_NAME_free as *const ())
                                        ,
                                 ),
                             )
@@ -1821,7 +1821,7 @@ unsafe fn php_openssl_matches_san_list(
                         ),
                         ossl_check_GENERAL_NAME_freefunc_type(
                             Some(
-                                GENERAL_NAME_free
+                                php_zend_helpers::transmute_const(GENERAL_NAME_free as *const ())
                                    ,
                             ),
                         ),
@@ -1899,7 +1899,7 @@ unsafe fn php_openssl_matches_san_list(
                         ),
                         ossl_check_GENERAL_NAME_freefunc_type(
                             Some(
-                                GENERAL_NAME_free
+                                php_zend_helpers::transmute_const(GENERAL_NAME_free as *const ())
                                    ,
                             ),
                         ),
@@ -1931,7 +1931,7 @@ unsafe fn php_openssl_matches_san_list(
     OPENSSL_sk_pop_free(
         ossl_check_GENERAL_NAME_sk_type(alt_names as *mut stack_st_GENERAL_NAME),
         ossl_check_GENERAL_NAME_freefunc_type(
-            Some(GENERAL_NAME_free),
+            Some(php_zend_helpers::transmute_const(GENERAL_NAME_free as *const ())),
         ),
     );
     return false;

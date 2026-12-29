@@ -1095,7 +1095,7 @@ pub unsafe fn mysqlnd_minfo_print_hash(mut values: *mut zval) {
         _p = _p.offset(1);
     }
 }
-unsafe extern "C" fn mysqlnd_minfo_dump_loaded_plugins(
+unsafe fn mysqlnd_minfo_dump_loaded_plugins(
     mut el: *mut zval,
     mut buf: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

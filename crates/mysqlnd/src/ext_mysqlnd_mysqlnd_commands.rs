@@ -1141,7 +1141,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_set_option_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_debug_pub(
+unsafe fn mysqlnd_mysqlnd_command_debug_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
@@ -1179,7 +1179,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_debug_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_init_db_pub(
+unsafe fn mysqlnd_mysqlnd_command_init_db_pub(
     conn: *mut MYSQLND_CONN_DATA,
     db: MYSQLND_CSTRING,
 ) -> enum_func_status {
@@ -1221,7 +1221,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_init_db_pub(
         .expect("non-null function pointer")((*conn).upsert_status);
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_ping_pub(
+unsafe fn mysqlnd_mysqlnd_command_ping_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
@@ -1262,7 +1262,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_ping_pub(
         .expect("non-null function pointer")((*conn).upsert_status);
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_statistics_pub(
+unsafe fn mysqlnd_mysqlnd_command_statistics_pub(
     conn: *mut MYSQLND_CONN_DATA,
     mut message: *mut *mut zend_string,
 ) -> enum_func_status {
@@ -1327,7 +1327,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_statistics_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_process_kill_pub(
+unsafe fn mysqlnd_mysqlnd_command_process_kill_pub(
     conn: *mut MYSQLND_CONN_DATA,
     process_id: ::core::ffi::c_uint,
     read_response: bool,
@@ -1392,7 +1392,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_process_kill_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_refresh_pub(
+unsafe fn mysqlnd_mysqlnd_command_refresh_pub(
     conn: *mut MYSQLND_CONN_DATA,
     options: uint8_t,
 ) -> enum_func_status {
@@ -1433,7 +1433,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_refresh_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_quit_pub(
+unsafe fn mysqlnd_mysqlnd_command_quit_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
@@ -1455,7 +1455,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_quit_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_query_pub(
+unsafe fn mysqlnd_mysqlnd_command_query_pub(
     conn: *mut MYSQLND_CONN_DATA,
     mut query: MYSQLND_CSTRING,
 ) -> enum_func_status {
@@ -1484,7 +1484,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_query_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_change_user_pub(
+unsafe fn mysqlnd_mysqlnd_command_change_user_pub(
     conn: *mut MYSQLND_CONN_DATA,
     payload: MYSQLND_CSTRING,
     silent: bool,
@@ -1508,7 +1508,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_change_user_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_reap_result_pub(
+unsafe fn mysqlnd_mysqlnd_command_reap_result_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
     let state: enum_mysqlnd_connection_state =
@@ -1540,7 +1540,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_reap_result_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_prepare_pub(
+unsafe fn mysqlnd_mysqlnd_command_stmt_prepare_pub(
     conn: *mut MYSQLND_CONN_DATA,
     query: MYSQLND_CSTRING,
 ) -> enum_func_status {
@@ -1563,7 +1563,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_prepare_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_execute_pub(
+unsafe fn mysqlnd_mysqlnd_command_stmt_execute_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
     payload: MYSQLND_CSTRING,
 ) -> enum_func_status {
@@ -1586,7 +1586,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_execute_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_fetch_pub(
+unsafe fn mysqlnd_mysqlnd_command_stmt_fetch_pub(
     conn: *mut MYSQLND_CONN_DATA,
     payload: MYSQLND_CSTRING,
 ) -> enum_func_status {
@@ -1609,7 +1609,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_fetch_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_reset_pub(
+unsafe fn mysqlnd_mysqlnd_command_stmt_reset_pub(
     conn: *mut MYSQLND_CONN_DATA,
     stmt_id: zend_ulong,
 ) -> enum_func_status {
@@ -1660,7 +1660,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_reset_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_send_long_data_pub(
+unsafe fn mysqlnd_mysqlnd_command_stmt_send_long_data_pub(
     conn: *mut MYSQLND_CONN_DATA,
     payload: MYSQLND_CSTRING,
 ) -> enum_func_status {
@@ -1683,7 +1683,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_send_long_data_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_close_pub(
+unsafe fn mysqlnd_mysqlnd_command_stmt_close_pub(
     conn: *mut MYSQLND_CONN_DATA,
     stmt_id: zend_ulong,
 ) -> enum_func_status {
@@ -1718,7 +1718,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_stmt_close_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
+unsafe fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     conn: *mut MYSQLND_CONN_DATA,
     client_capabilities: size_t,
     server_capabilities: size_t,
@@ -2078,7 +2078,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_enable_ssl_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_command_handshake_pub(
+unsafe fn mysqlnd_mysqlnd_command_handshake_pub(
     conn: *mut MYSQLND_CONN_DATA,
     username: MYSQLND_CSTRING,
     password: MYSQLND_CSTRING,

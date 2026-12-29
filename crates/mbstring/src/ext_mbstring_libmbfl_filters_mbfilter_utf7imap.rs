@@ -1508,7 +1508,7 @@ static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x2c as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe extern "C" fn mb_wchar_to_utf7imap(
+unsafe fn mb_wchar_to_utf7imap(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,

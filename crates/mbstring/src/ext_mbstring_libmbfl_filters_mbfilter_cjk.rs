@@ -1319,7 +1319,7 @@ unsafe fn mb_iso2022jp_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_iso2022jp(
+unsafe fn mb_wchar_to_iso2022jp(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -1558,7 +1558,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn mb_wchar_to_jis(
+unsafe fn mb_wchar_to_jis(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -2891,7 +2891,7 @@ unsafe fn mb_iso2022jp_kddi_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_iso2022jp_kddi(
+unsafe fn mb_wchar_to_iso2022jp_kddi(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -4779,7 +4779,7 @@ unsafe fn mb_iso2022jp2004_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
+unsafe fn mb_wchar_to_iso2022jp2004(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -7218,7 +7218,7 @@ unsafe fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
     }
     return s;
 }
-unsafe extern "C" fn mb_wchar_to_cp50220(
+unsafe fn mb_wchar_to_cp50220(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -7420,7 +7420,7 @@ unsafe extern "C" fn mb_wchar_to_cp50220(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn mb_wchar_to_cp50221(
+unsafe fn mb_wchar_to_cp50221(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -7594,7 +7594,7 @@ unsafe extern "C" fn mb_wchar_to_cp50221(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn mb_wchar_to_cp50222(
+unsafe fn mb_wchar_to_cp50222(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -8714,7 +8714,7 @@ unsafe fn mb_iso2022jpms_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_iso2022jpms(
+unsafe fn mb_wchar_to_iso2022jpms(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -9476,7 +9476,7 @@ unsafe fn mb_iso2022kr_to_wchar(
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
 pub const EMITTED_ESC_SEQUENCE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
-unsafe extern "C" fn mb_wchar_to_iso2022kr(
+unsafe fn mb_wchar_to_iso2022kr(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -11035,7 +11035,7 @@ unsafe fn mb_sjis_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_sjis(
+unsafe fn mb_wchar_to_sjis(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -12660,7 +12660,7 @@ static transcoding_hint_cp_width: [::core::ffi::c_int; 3] = [
     4 as ::core::ffi::c_int,
     5 as ::core::ffi::c_int,
 ];
-unsafe extern "C" fn mb_wchar_to_sjismac(
+unsafe fn mb_wchar_to_sjismac(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -14554,7 +14554,7 @@ unsafe fn mb_sjis_docomo_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_sjis_docomo(
+unsafe fn mb_wchar_to_sjis_docomo(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -15025,7 +15025,7 @@ unsafe fn mb_sjis_kddi_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_sjis_kddi(
+unsafe fn mb_wchar_to_sjis_kddi(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -15747,7 +15747,7 @@ unsafe fn mb_sjis_sb_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_sjis_sb(
+unsafe fn mb_wchar_to_sjis_sb(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -16260,7 +16260,7 @@ unsafe fn mb_sjis2004_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_sjis2004(
+unsafe fn mb_wchar_to_sjis2004(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -16940,7 +16940,7 @@ unsafe fn mb_cp932_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_cp932(
+unsafe fn mb_wchar_to_cp932(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -17105,7 +17105,7 @@ unsafe extern "C" fn mb_wchar_to_cp932(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn mb_wchar_to_sjiswin(
+unsafe fn mb_wchar_to_sjiswin(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -19240,7 +19240,7 @@ unsafe fn mb_eucjp_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_eucjp(
+unsafe fn mb_wchar_to_eucjp(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -19956,7 +19956,7 @@ unsafe fn mb_eucjpwin_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_eucjpwin(
+unsafe fn mb_wchar_to_eucjpwin(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -20529,7 +20529,7 @@ unsafe fn mb_cp51932_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_cp51932(
+unsafe fn mb_wchar_to_cp51932(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -20896,7 +20896,7 @@ unsafe fn mb_eucjp2004_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_eucjp2004(
+unsafe fn mb_wchar_to_eucjp2004(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -21414,7 +21414,7 @@ unsafe fn mb_euccn_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_euccn(
+unsafe fn mb_wchar_to_euccn(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -22000,7 +22000,7 @@ unsafe fn mb_euctw_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_euctw(
+unsafe fn mb_wchar_to_euctw(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -22365,7 +22365,7 @@ unsafe fn mb_euckr_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_euckr(
+unsafe fn mb_wchar_to_euckr(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -22697,7 +22697,7 @@ unsafe fn mb_uhc_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_uhc(
+unsafe fn mb_wchar_to_uhc(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -24977,7 +24977,7 @@ unsafe fn mb_gb18030_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_gb18030(
+unsafe fn mb_wchar_to_gb18030(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -25715,7 +25715,7 @@ unsafe fn mb_cp936_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_cp936(
+unsafe fn mb_wchar_to_cp936(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -26267,7 +26267,7 @@ unsafe fn mb_gb18030_2022_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_gb18030_2022(
+unsafe fn mb_wchar_to_gb18030_2022(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -26627,7 +26627,7 @@ unsafe fn step_through_gb18030_str(
     }
     return p;
 }
-unsafe extern "C" fn mb_cut_gb18030(
+unsafe fn mb_cut_gb18030(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,
@@ -27301,7 +27301,7 @@ unsafe fn mb_big5_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_big5(
+unsafe fn mb_wchar_to_big5(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -27553,7 +27553,7 @@ unsafe fn mb_cp950_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_cp950(
+unsafe fn mb_wchar_to_cp950(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
@@ -28352,7 +28352,7 @@ unsafe fn mb_hz_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_wchar_to_hz(
+unsafe fn mb_wchar_to_hz(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,

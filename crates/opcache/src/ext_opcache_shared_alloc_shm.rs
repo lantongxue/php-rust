@@ -186,20 +186,20 @@ extern "C" fn segment_type_size() -> size_t {
 pub static mut zend_alloc_shm_handlers: zend_shared_memory_handlers = unsafe {
     zend_shared_memory_handlers {
         create_segments: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn4<size_t, *mut *mut *mut zend_shared_segment_shm, *mut ::core::ffi::c_int, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn4<size_t, *mut *mut *mut zend_shared_segment_shm, *mut ::core::ffi::c_int, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
             create_segments_t,
         >(Some(
-            create_segments
+            php_zend_helpers::transmute_const(create_segments as *const ())
                ,
         )),
         detach_segment: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_shared_segment_shm, ::core::ffi::c_int>,
+            php_zend_layout::OptRustFn1<*mut zend_shared_segment_shm, ::core::ffi::c_int>,
             detach_segment_t,
         >(Some(
-            detach_segment
+            php_zend_helpers::transmute_const(detach_segment as *const ())
                ,
         )),
-        segment_type_size: Some(segment_type_size),
+        segment_type_size: Some(php_zend_helpers::transmute_const(segment_type_size as *const ())),
     }
 };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
