@@ -2789,14 +2789,14 @@ pub unsafe extern "C" fn zif_imagecreatetruecolor(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(x_size) || x_size >= INT_MAX as zend_long {
+    if !crate::gd_core::image_size_valid(x_size) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(y_size) || y_size >= INT_MAX as zend_long {
+    if !crate::gd_core::image_size_valid(y_size) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3062,9 +3062,7 @@ pub unsafe extern "C" fn zif_imagetruecolortopalette(
         return;
     }
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
-    if php_zend_type_core::value_is_nonpositive(ncolors)
-        || (ncolors > 2147483647 as ::core::ffi::c_int as zend_long)
-    {
+    if !crate::gd_core::ncolors_valid(ncolors) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between 1 and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3741,10 +3739,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(w)
-        || (w > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-    {
+    if !crate::gd_core::ellipse_width_valid(w) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6233,9 +6228,7 @@ pub unsafe extern "C" fn zif_imagerotate(
         }
         return;
     }
-    if degrees < (INT_MIN / 100 as ::core::ffi::c_int) as ::core::ffi::c_double
-        || degrees > (INT_MAX / 100 as ::core::ffi::c_int) as ::core::ffi::c_double
-    {
+    if !crate::gd_core::rotate_degrees_valid(degrees) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between %d and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6663,14 +6656,14 @@ pub unsafe extern "C" fn zif_imagecreate(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(x_size) || x_size >= INT_MAX as zend_long {
+    if !crate::gd_core::image_size_valid(x_size) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(y_size) || y_size >= INT_MAX as zend_long {
+    if !crate::gd_core::image_size_valid(y_size) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6986,7 +6979,7 @@ unsafe fn _php_image_create_from(
         {
             return;
         }
-        if width < 1 as zend_long {
+        if !crate::gd_core::dimension_positive(width) {
             zend_argument_value_error(
                 4 as uint32_t,
                 b"must be greater than or equal to 1\0" as *const u8
@@ -6994,7 +6987,7 @@ unsafe fn _php_image_create_from(
             );
             return;
         }
-        if height < 1 as zend_long {
+        if !crate::gd_core::dimension_positive(height) {
             zend_argument_value_error(
                 5 as uint32_t,
                 b"must be greater than or equal to 1\0" as *const u8
@@ -7819,7 +7812,7 @@ pub unsafe extern "C" fn zif_imagepng(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if quality < -(1 as ::core::ffi::c_int) as zend_long || quality > 9 as zend_long {
+    if !crate::gd_core::quality_valid(quality, 9) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between -1 and 9\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7858,7 +7851,7 @@ pub unsafe extern "C" fn zif_imagewebp(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if quality < -(1 as ::core::ffi::c_int) as zend_long {
+    if !crate::gd_core::webp_quality_valid(quality) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be greater than or equal to -1\0" as *const u8
@@ -7898,7 +7891,7 @@ pub unsafe extern "C" fn zif_imagejpeg(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if quality < -(1 as ::core::ffi::c_int) as zend_long || quality > 100 as zend_long {
+    if !crate::gd_core::quality_valid(quality, 100) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be at between -1 and 100\0" as *const u8 as *const ::core::ffi::c_char,

@@ -52,6 +52,47 @@ pub fn alpha_component_valid(value: i64) -> bool {
     (0..=127).contains(&value)
 }
 
+
+/// Image dimension for imagecreate/imagecreatetruecolor:
+/// greater than 0 and below INT_MAX (upper bound exclusive,
+/// upstream quirk).
+pub fn image_size_valid(value: i64) -> bool {
+    value > 0 && value < 2_147_483_647
+}
+
+/// imagetruecolortopalette ncolors range 1..=INT_MAX.
+pub fn ncolors_valid(value: i64) -> bool {
+    (1..=2_147_483_647).contains(&value)
+}
+
+/// imagefilledellipse width range 0..=INT_MAX.
+pub fn ellipse_width_valid(value: i64) -> bool {
+    (0..=2_147_483_647).contains(&value)
+}
+
+/// imagerotate degrees range INT_MIN/100..=INT_MAX/100
+/// (integer division bounds, NaN passes both comparisons
+/// upstream and is rejected later by libgd).
+pub fn rotate_degrees_valid(degrees: f64) -> bool {
+    !(degrees < -21_474_836.0 || degrees > 21_474_836.0)
+}
+
+/// Output quality range -1..=max (png 9, jpeg 100).
+pub fn quality_valid(value: i64, max: i64) -> bool {
+    (-1..=max).contains(&value)
+}
+
+/// imagewebp quality: only the -1 lower bound is checked.
+pub fn webp_quality_valid(value: i64) -> bool {
+    value >= -1
+}
+
+/// imagescale width/height must be at least 1 (no upper
+/// bound checked at this site).
+pub fn dimension_positive(value: i64) -> bool {
+    value >= 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -83,5 +124,30 @@ mod tests {
         assert!(alpha_component_valid(0));
         assert!(alpha_component_valid(127));
         assert!(!alpha_component_valid(128));
+
+        assert!(!image_size_valid(0));
+        assert!(image_size_valid(1));
+        assert!(image_size_valid(2_147_483_646));
+        assert!(!image_size_valid(2_147_483_647));
+        assert!(!ncolors_valid(0));
+        assert!(ncolors_valid(2_147_483_647));
+        assert!(!ncolors_valid(2_147_483_648));
+        assert!(ellipse_width_valid(0));
+        assert!(!ellipse_width_valid(-1));
+        assert!(rotate_degrees_valid(0.0));
+        assert!(rotate_degrees_valid(21_474_836.0));
+        assert!(!rotate_degrees_valid(21_474_837.0));
+        assert!(!rotate_degrees_valid(-21_474_837.0));
+        assert!(rotate_degrees_valid(f64::NAN));
+        assert!(quality_valid(-1, 9));
+        assert!(quality_valid(9, 9));
+        assert!(!quality_valid(10, 9));
+        assert!(!quality_valid(-2, 100));
+        assert!(webp_quality_valid(-1));
+        assert!(webp_quality_valid(1000));
+        assert!(!webp_quality_valid(-2));
+        assert!(dimension_positive(1));
+        assert!(!dimension_positive(0));
+
     }
 }
