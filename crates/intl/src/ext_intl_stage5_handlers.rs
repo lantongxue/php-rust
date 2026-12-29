@@ -61,7 +61,7 @@ unsafe fn tz_fetch(object: *mut zval) -> *mut timezone_object_layout {
 unsafe fn tz_fetch_no_reset(object: *mut zval) -> *mut timezone_object_layout {
     (obj_of_zval(object) as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout
 }
-unsafe fn tz_id(to: *mut timezone_object_layout) -> String {
+unsafe fn tz_id(mut to: *mut timezone_object_layout) -> String {
     (&*((*to).handle as *const String)).clone()
 }
 

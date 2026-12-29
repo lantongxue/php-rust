@@ -10313,8 +10313,8 @@ pub unsafe extern "C" fn zend_vm_stack_copy_call_frame(
     return new_call as *mut zend_execute_data;
 }
 #[inline(always)]
-unsafe fn zend_get_running_generator(
-    mut execute_data: *mut zend_execute_data,
+fn zend_get_running_generator(
+    execute_data: &mut zend_execute_data,
 ) -> *mut zend_generator {
     let mut generator: *mut zend_generator = (*execute_data).return_value as *mut zend_generator;
     return generator;
@@ -18845,7 +18845,7 @@ unsafe fn zend_dispatch_try_catch_finally_helper_SPEC(
         & ((1 as ::core::ffi::c_int) << 24 as ::core::ffi::c_int) as uint32_t
         != 0 as uint32_t)
     {
-        let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+        let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
         executor_globals.current_execute_data =
             (*execute_data).prev_execute_data as *mut _zend_execute_data;
         zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
@@ -18942,7 +18942,7 @@ unsafe extern "C" fn ZEND_USER_OPCODE_SPEC_HANDLER(
                 & ((1 as ::core::ffi::c_int) << 24 as ::core::ffi::c_int) as uint32_t
                 != 0 as uint32_t)
             {
-                let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+                let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
                 executor_globals.current_execute_data =
                     (*execute_data).prev_execute_data as *mut _zend_execute_data;
                 zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
@@ -22746,7 +22746,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     retval = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
@@ -22896,7 +22896,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     retval = _get_zval_ptr(
         (*opline).op1_type as ::core::ffi::c_int,
@@ -25659,7 +25659,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     val = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
@@ -31167,7 +31167,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -37261,7 +37261,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -39235,7 +39235,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -43186,7 +43186,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -48992,7 +48992,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     val = _get_zval_ptr_var((*opline).op1.var, execute_data);
@@ -60679,7 +60679,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     retval = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
     if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
@@ -63263,7 +63263,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -64776,7 +64776,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -66227,7 +66227,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -67270,7 +67270,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -68692,7 +68692,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     retval = _get_zval_ptr_var((*opline).op1.var, execute_data);
     if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
@@ -79799,7 +79799,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -87682,7 +87682,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -93544,7 +93544,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -100989,7 +100989,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -107597,7 +107597,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -113751,7 +113751,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -114710,7 +114710,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -120814,7 +120814,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -122475,7 +122475,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     retval = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
     if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
@@ -124657,7 +124657,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     val = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
@@ -135942,7 +135942,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -146699,7 +146699,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -151789,7 +151789,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);
@@ -162129,7 +162129,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
+    let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         return zend_yield_in_closed_generator_helper_SPEC(execute_data, opline);

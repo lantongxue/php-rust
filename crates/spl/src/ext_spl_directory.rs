@@ -1073,8 +1073,8 @@ unsafe fn spl_filesystem_object_to_iterator(
     return it;
 }
 #[inline]
-unsafe fn spl_filesystem_iterator_to_object(
-    mut it: *mut spl_filesystem_iterator,
+fn spl_filesystem_iterator_to_object(
+    it: &mut spl_filesystem_iterator,
 ) -> *mut spl_filesystem_object {
     return (*it).object as *mut spl_filesystem_object;
 }
@@ -4410,7 +4410,7 @@ unsafe extern "C" fn spl_filesystem_dir_it_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
     let mut object: *mut spl_filesystem_object =
-        spl_filesystem_iterator_to_object(iter as *mut spl_filesystem_iterator);
+        spl_filesystem_iterator_to_object(&mut *(iter as *mut spl_filesystem_iterator));
     return (if (*object).u.dir.entry.d_name[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
         != '\0' as i32
     {
@@ -4430,14 +4430,14 @@ unsafe extern "C" fn spl_filesystem_dir_it_current_key(
     mut key: *mut zval,
 ) {
     let mut object: *mut spl_filesystem_object =
-        spl_filesystem_iterator_to_object(iter as *mut spl_filesystem_iterator);
+        spl_filesystem_iterator_to_object(&mut *(iter as *mut spl_filesystem_iterator));
     let mut __z: *mut zval = key;
     (*__z).value.lval = (*object).u.dir.index as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 unsafe extern "C" fn spl_filesystem_dir_it_move_forward(mut iter: *mut zend_object_iterator) {
     let mut object: *mut spl_filesystem_object =
-        spl_filesystem_iterator_to_object(iter as *mut spl_filesystem_iterator);
+        spl_filesystem_iterator_to_object(&mut *(iter as *mut spl_filesystem_iterator));
     (*object).u.dir.index += 1;
     spl_filesystem_dir_read(object);
     if php_zend_type_core::ptr_is_present((*object).file_name.is_null()) {
@@ -4447,7 +4447,7 @@ unsafe extern "C" fn spl_filesystem_dir_it_move_forward(mut iter: *mut zend_obje
 }
 unsafe extern "C" fn spl_filesystem_dir_it_rewind(mut iter: *mut zend_object_iterator) {
     let mut object: *mut spl_filesystem_object =
-        spl_filesystem_iterator_to_object(iter as *mut spl_filesystem_iterator);
+        spl_filesystem_iterator_to_object(&mut *(iter as *mut spl_filesystem_iterator));
     (*object).u.dir.index = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present((*object).u.dir.dirp.is_null()) {
         _php_stream_seek((*object).u.dir.dirp, 0 as zend_off_t, SEEK_SET);
@@ -4463,7 +4463,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
     let mut iterator: *mut spl_filesystem_iterator = iter as *mut spl_filesystem_iterator;
-    let mut object: *mut spl_filesystem_object = spl_filesystem_iterator_to_object(iterator);
+    let mut object: *mut spl_filesystem_object = spl_filesystem_iterator_to_object(&mut *(iterator));
     if (*object).flags & SPL_FILE_DIR_CURRENT_MODE_MASK as zend_long == 0x20 as zend_long {
         if zval_get_type(&raw mut (*iterator).current) as ::core::ffi::c_int == IS_UNDEF {
             if spl_filesystem_object_get_file_name(object) as ::core::ffi::c_int
@@ -4507,7 +4507,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_current_key(
     mut key: *mut zval,
 ) {
     let mut object: *mut spl_filesystem_object =
-        spl_filesystem_iterator_to_object(iter as *mut spl_filesystem_iterator);
+        spl_filesystem_iterator_to_object(&mut *(iter as *mut spl_filesystem_iterator));
     if (*object).flags & SPL_FILE_DIR_KEY_MODE_MASK as zend_long == 0x100 as zend_long {
         let mut _s: *const ::core::ffi::c_char =
             &raw mut (*object).u.dir.entry.d_name as *mut ::core::ffi::c_char;
@@ -4535,7 +4535,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_current_key(
 }
 unsafe extern "C" fn spl_filesystem_tree_it_move_forward(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut spl_filesystem_iterator = iter as *mut spl_filesystem_iterator;
-    let mut object: *mut spl_filesystem_object = spl_filesystem_iterator_to_object(iterator);
+    let mut object: *mut spl_filesystem_object = spl_filesystem_iterator_to_object(&mut *(iterator));
     let mut skip_dots: bool = if (*object).flags & 0x1000 as zend_long != 0 {
         1 as ::core::ffi::c_int
     } else {
@@ -4564,7 +4564,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_move_forward(mut iter: *mut zend_obj
 }
 unsafe extern "C" fn spl_filesystem_tree_it_rewind(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut spl_filesystem_iterator = iter as *mut spl_filesystem_iterator;
-    let mut object: *mut spl_filesystem_object = spl_filesystem_iterator_to_object(iterator);
+    let mut object: *mut spl_filesystem_object = spl_filesystem_iterator_to_object(&mut *(iterator));
     let mut skip_dots: bool = if (*object).flags & 0x1000 as zend_long != 0 {
         1 as ::core::ffi::c_int
     } else {

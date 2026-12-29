@@ -4090,7 +4090,7 @@ unsafe fn ir_add_to_unhandled_spill(
     }
 }
 
-unsafe fn scratch_regset_of(ctx: *mut ir_ctx) -> ir_regset {
+unsafe fn scratch_regset_of(mut ctx: *mut ir_ctx) -> ir_regset {
     let data = (*ctx).data as *mut ir_reg_alloc_data;
     ir_scratch_regset[((*(*data).cc).scratch_reg - IR_REG_NUM) as usize]
 }

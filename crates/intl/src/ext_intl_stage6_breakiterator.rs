@@ -87,7 +87,7 @@ unsafe fn bio_from_zo(zo: *mut ::core::ffi::c_void) -> *mut breakiter_layout {
 unsafe fn bio_fetch(object: *mut zval) -> *mut breakiter_layout {
     bio_from_zo(obj_of_zval(object))
 }
-unsafe fn bio_err(bio: *mut breakiter_layout) -> *mut intl_error_layout {
+fn bio_err(bio: &mut breakiter_layout) -> *mut intl_error_layout {
     &raw mut (*bio).err
 }
 /// BREAKITER_METHOD_FETCH_OBJECT (after INIT_VARS global reset)
@@ -95,7 +95,7 @@ unsafe fn bio_fetch_constructed(
     execute_data: *mut zend_execute_data,
 ) -> *mut breakiter_layout {
     let bio = bio_fetch(this_ptr(execute_data));
-    intl_error_reset(bio_err(bio) as *mut intl_error);
+    intl_error_reset(bio_err(&mut *(bio)) as *mut intl_error);
     if php_zend_type_core::ptr_is_absent((*bio).biter.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
@@ -130,7 +130,7 @@ unsafe extern "C" fn bi_free_obj(object: *mut ::core::ffi::c_void) {
         zend_string_release_ex((*bio).compiled_rules, false);
         (*bio).compiled_rules = ::core::ptr::null_mut();
     }
-    intl_error_reset(bio_err(bio) as *mut intl_error);
+    intl_error_reset(bio_err(&mut *(bio)) as *mut intl_error);
     zend_object_std_dtor(object);
 }
 unsafe extern "C" fn bi_create_object(
@@ -138,7 +138,7 @@ unsafe extern "C" fn bi_create_object(
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(BI_OBJECT_SIZE, BI_ZO_OFFSET, ce);
     let bio = obj as *mut breakiter_layout;
-    intl_error_init(bio_err(bio));
+    intl_error_init(bio_err(&mut *(bio)));
     (*bio).biter = ::core::ptr::null_mut();
     (*bio).compiled_rules = ::core::ptr::null_mut();
     (*bio).text.u1 = IS_UNDEF;
@@ -775,7 +775,7 @@ unsafe fn bi_check_status(
 ) -> bool {
     intl_error_set_code(::core::ptr::null_mut(), (*bio).err.code);
     if php_zend_type_core::value_is_positive((*bio).err.code) {
-        intl_errors_set_custom_msg(bio_err(bio), msg.as_ptr() as *const ::core::ffi::c_char);
+        intl_errors_set_custom_msg(bio_err(&mut *(bio)), msg.as_ptr() as *const ::core::ffi::c_char);
         retval_bool(return_value, false);
         return true;
     }
@@ -1043,7 +1043,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_getErrorMessage(
         return;
     }
     let bio = bio_fetch(this_ptr(execute_data));
-    let message = intl_error_get_message(bio_err(bio));
+    let message = intl_error_get_message(bio_err(&mut *(bio)));
     retval_str(return_value, message);
 }
 #[no_mangle]
@@ -1082,7 +1082,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator___construct(
         return;
     }
     let bio = bio_fetch(this_ptr(execute_data));
-    intl_error_reset(bio_err(bio) as *mut intl_error);
+    intl_error_reset(bio_err(&mut *(bio)) as *mut intl_error);
     if php_zend_type_core::ptr_is_present((*bio).biter.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
@@ -1194,7 +1194,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRules(
     // Rule source from the binary-rules header (see file doc).
     let Some(bin) = binary_rules((*bio).biter) else {
         intl_errors_set(
-            bio_err(bio),
+            bio_err(&mut *(bio)),
             (*bio).err.code,
             b"Error converting result to UTF-8 string\0".as_ptr()
                 as *const ::core::ffi::c_char,
@@ -1277,7 +1277,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getRuleStatusVec(
     );
     if php_zend_type_core::value_is_positive((*bio).err.code) {
         intl_errors_set(
-            bio_err(bio),
+            bio_err(&mut *(bio)),
             (*bio).err.code,
             b"failed obtaining the status values\0".as_ptr() as *const ::core::ffi::c_char,
         );
@@ -1310,7 +1310,7 @@ pub unsafe extern "C" fn zim_IntlRuleBasedBreakIterator_getBinaryRules(
     }
     let Some(bin) = binary_rules((*bio).biter) else {
         intl_errors_set(
-            bio_err(bio),
+            bio_err(&mut *(bio)),
             (*bio).err.code,
             b"the rules are too large\0".as_ptr() as *const ::core::ffi::c_char,
         );
@@ -1351,10 +1351,10 @@ unsafe fn bi_iter_prolog(
     iter: *mut zend_object_iterator_layout,
 ) -> *mut breakiter_layout {
     let bio = bio_fetch(&raw mut (*iter).data);
-    intl_errors_reset(bio_err(bio));
+    intl_errors_reset(bio_err(&mut *(bio)));
     if php_zend_type_core::ptr_is_absent((*bio).biter.is_null()) {
         intl_errors_set(
-            bio_err(bio),
+            bio_err(&mut *(bio)),
             U_INVALID_STATE_ERROR,
             b"The BreakIterator object backing the PHP iterator is not properly constructed\0"
                 .as_ptr() as *const ::core::ffi::c_char,

@@ -194,7 +194,7 @@ static mut NUMBERFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers
     rest: [::core::ptr::null_mut(); 22],
 };
 
-unsafe fn unum_of(nfo: *mut intl_object_layout) -> *mut UNumberFormat {
+fn unum_of(nfo: &mut intl_object_layout) -> *mut UNumberFormat {
     (*nfo).handle as *mut UNumberFormat
 }
 unsafe fn fetch_fmt(object: *mut zval) -> *mut intl_object_layout {
@@ -209,7 +209,7 @@ unsafe fn formatter_data_init(nfo: *mut intl_object_layout) {
 }
 unsafe fn formatter_data_free(nfo: *mut intl_object_layout) {
     if php_zend_type_core::ptr_is_present((*nfo).handle.is_null()) {
-        unum_close(unum_of(nfo));
+        unum_close(unum_of(&mut *(nfo)));
     }
     (*nfo).handle = ::core::ptr::null_mut();
     intl_error_reset(err_ptr(nfo) as *mut intl_error);
@@ -238,7 +238,7 @@ unsafe extern "C" fn numberformatter_object_clone(
     zend_objects_clone_members(zo_ptr(new_nfo), zo_ptr(nfo));
     if php_zend_type_core::ptr_is_present((*nfo).handle.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
-        (*new_nfo).handle = unum_clone(unum_of(nfo), &raw mut error) as *mut ::core::ffi::c_void;
+        (*new_nfo).handle = unum_clone(unum_of(&mut *(nfo)), &raw mut error) as *mut ::core::ffi::c_void;
         if php_zend_type_core::value_is_positive(error) {
             zend_throw_error(
                 ::core::ptr::null_mut(),
@@ -448,11 +448,11 @@ pub unsafe extern "C" fn zif_numfmt_format(
     match type_ {
         FORMAT_TYPE_INT32 => {
             convert_to_long(number);
-            formatted_len = unum_format(unum_of(nfo), (*number).value.lval as i32, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
+            formatted_len = unum_format(unum_of(&mut *(nfo)), (*number).value.lval as i32, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
             if err_code(nfo) == U_BUFFER_OVERFLOW_ERROR {
                 intl_error_reset(err_ptr(nfo) as *mut intl_error);
                 formatted = eumalloc(formatted_len);
-                formatted_len = unum_format(unum_of(nfo), (*number).value.lval as i32, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
+                formatted_len = unum_format(unum_of(&mut *(nfo)), (*number).value.lval as i32, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
                 if err_code(nfo) > 0 {
                     _efree(formatted as *mut ::core::ffi::c_void);
                     formatted = format_buf.as_mut_ptr();
@@ -468,11 +468,11 @@ pub unsafe extern "C" fn zif_numfmt_format(
             } else {
                 (*number).value.lval
             };
-            formatted_len = unum_formatInt64(unum_of(nfo), value, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
+            formatted_len = unum_formatInt64(unum_of(&mut *(nfo)), value, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
             if err_code(nfo) == U_BUFFER_OVERFLOW_ERROR {
                 intl_error_reset(err_ptr(nfo) as *mut intl_error);
                 formatted = eumalloc(formatted_len);
-                formatted_len = unum_formatInt64(unum_of(nfo), value, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
+                formatted_len = unum_formatInt64(unum_of(&mut *(nfo)), value, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
                 if err_code(nfo) > 0 {
                     _efree(formatted as *mut ::core::ffi::c_void);
                     formatted = format_buf.as_mut_ptr();
@@ -485,11 +485,11 @@ pub unsafe extern "C" fn zif_numfmt_format(
         FORMAT_TYPE_DOUBLE => {
             convert_to_double(number);
             let value = f64::from_bits((*number).value.lval as u64);
-            formatted_len = unum_formatDouble(unum_of(nfo), value, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
+            formatted_len = unum_formatDouble(unum_of(&mut *(nfo)), value, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
             if err_code(nfo) == U_BUFFER_OVERFLOW_ERROR {
                 intl_error_reset(err_ptr(nfo) as *mut intl_error);
                 formatted = eumalloc(formatted_len);
-                unum_formatDouble(unum_of(nfo), value, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
+                unum_formatDouble(unum_of(&mut *(nfo)), value, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
                 if err_code(nfo) > 0 {
                     _efree(formatted as *mut ::core::ffi::c_void);
                     formatted = format_buf.as_mut_ptr();
@@ -557,11 +557,11 @@ pub unsafe extern "C" fn zif_numfmt_format_currency(
     if check_status(nfo, b"Currency conversion to UTF-16 failed\0", return_value) {
         return;
     }
-    formatted_len = unum_formatDoubleCurrency(unum_of(nfo), number, scurrency, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
+    formatted_len = unum_formatDoubleCurrency(unum_of(&mut *(nfo)), number, scurrency, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
     if err_code(nfo) == U_BUFFER_OVERFLOW_ERROR {
         intl_error_reset(err_ptr(nfo) as *mut intl_error);
         formatted = eumalloc(formatted_len);
-        unum_formatDoubleCurrency(unum_of(nfo), number, scurrency, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
+        unum_formatDoubleCurrency(unum_of(&mut *(nfo)), number, scurrency, formatted, formatted_len, ::core::ptr::null_mut(), err_code_ptr(nfo));
     }
     if err_code(nfo) > 0 {
         intl_error_set_code(::core::ptr::null_mut(), err_code(nfo));
@@ -636,15 +636,15 @@ pub unsafe extern "C" fn zif_numfmt_parse(
     let mut bad_type = false;
     match type_ {
         FORMAT_TYPE_INT32 => {
-            let val32 = unum_parse(unum_of(nfo), sstr, sstr_len, position_p, err_code_ptr(nfo));
+            let val32 = unum_parse(unum_of(&mut *(nfo)), sstr, sstr_len, position_p, err_code_ptr(nfo));
             retval_long(return_value, val32 as i64);
         }
         FORMAT_TYPE_INT64 => {
-            let val64 = unum_parseInt64(unum_of(nfo), sstr, sstr_len, position_p, err_code_ptr(nfo));
+            let val64 = unum_parseInt64(unum_of(&mut *(nfo)), sstr, sstr_len, position_p, err_code_ptr(nfo));
             retval_long(return_value, val64);
         }
         FORMAT_TYPE_DOUBLE => {
-            let val = unum_parseDouble(unum_of(nfo), sstr, sstr_len, position_p, err_code_ptr(nfo));
+            let val = unum_parseDouble(unum_of(&mut *(nfo)), sstr, sstr_len, position_p, err_code_ptr(nfo));
             retval_double(return_value, val);
         }
         FORMAT_TYPE_CURRENCY => {
@@ -729,7 +729,7 @@ pub unsafe extern "C" fn zif_numfmt_parse_currency(
         }
     }
     let position_p: *mut i32 = if php_zend_type_core::ptr_is_absent(zposition.is_null()) { ::core::ptr::null_mut() } else { &raw mut position };
-    let number = unum_parseDoubleCurrency(unum_of(nfo), sstr, sstr_len, position_p, currency.as_mut_ptr(), err_code_ptr(nfo));
+    let number = unum_parseDoubleCurrency(unum_of(&mut *(nfo)), sstr, sstr_len, position_p, currency.as_mut_ptr(), err_code_ptr(nfo));
     if php_zend_type_core::ptr_is_present(zposition.is_null()) {
         position = intl_convert_utf16_offset_to_utf8(sstr, sstr_len, position);
         try_assign_ref_long(zposition, position as i64);
@@ -774,14 +774,14 @@ pub unsafe extern "C" fn zif_numfmt_get_attribute(
         return;
     }
     if is_int_attribute(attribute) {
-        let value = unum_getAttribute(unum_of(nfo), attribute as i32);
+        let value = unum_getAttribute(unum_of(&mut *(nfo)), attribute as i32);
         if value == -1 {
             *err_code_ptr(nfo) = U_UNSUPPORTED_ERROR;
         } else {
             retval_long(return_value, value as i64);
         }
     } else if attribute == UNUM_ROUNDING_INCREMENT {
-        let value = unum_getDoubleAttribute(unum_of(nfo), attribute as i32);
+        let value = unum_getDoubleAttribute(unum_of(&mut *(nfo)), attribute as i32);
         if value == -1.0 {
             *err_code_ptr(nfo) = U_UNSUPPORTED_ERROR;
         } else {
@@ -810,9 +810,9 @@ pub unsafe extern "C" fn zif_numfmt_set_attribute(
         return;
     }
     if is_int_attribute(attribute) {
-        unum_setAttribute(unum_of(nfo), attribute as i32, zval_get_long(value) as i32);
+        unum_setAttribute(unum_of(&mut *(nfo)), attribute as i32, zval_get_long(value) as i32);
     } else if attribute == UNUM_ROUNDING_INCREMENT {
-        unum_setDoubleAttribute(unum_of(nfo), attribute as i32, zval_get_double(value));
+        unum_setDoubleAttribute(unum_of(&mut *(nfo)), attribute as i32, zval_get_double(value));
     } else {
         *err_code_ptr(nfo) = U_UNSUPPORTED_ERROR;
     }
@@ -868,7 +868,7 @@ pub unsafe extern "C" fn zif_numfmt_get_text_attribute(
     if php_zend_type_core::ptr_is_absent(nfo.is_null()) {
         return;
     }
-    get_utf16_value(nfo, 64, |buf, size, status| unum_getTextAttribute(unum_of(nfo), attribute as i32, buf, size, status), b"Error getting attribute value\0", return_value);
+    get_utf16_value(nfo, 64, |buf, size, status| unum_getTextAttribute(unum_of(&mut *(nfo)), attribute as i32, buf, size, status), b"Error getting attribute value\0", return_value);
 }
 
 #[no_mangle]
@@ -894,7 +894,7 @@ pub unsafe extern "C" fn zif_numfmt_set_text_attribute(
     if check_status(nfo, b"Error converting attribute value to UTF-16\0", return_value) {
         return;
     }
-    unum_setTextAttribute(unum_of(nfo), attribute as i32, svalue, slength, err_code_ptr(nfo));
+    unum_setTextAttribute(unum_of(&mut *(nfo)), attribute as i32, svalue, slength, err_code_ptr(nfo));
     if php_zend_type_core::ptr_is_present(svalue.is_null()) {
         _efree(svalue as *mut ::core::ffi::c_void);
     }
@@ -924,7 +924,7 @@ pub unsafe extern "C" fn zif_numfmt_get_symbol(
     if php_zend_type_core::ptr_is_absent(nfo.is_null()) {
         return;
     }
-    get_utf16_value(nfo, 4, |buf, size, status| unum_getSymbol(unum_of(nfo), symbol as i32, buf, size, status), b"Error getting symbol value\0", return_value);
+    get_utf16_value(nfo, 4, |buf, size, status| unum_getSymbol(unum_of(&mut *(nfo)), symbol as i32, buf, size, status), b"Error getting symbol value\0", return_value);
 }
 
 #[no_mangle]
@@ -955,7 +955,7 @@ pub unsafe extern "C" fn zif_numfmt_set_symbol(
     if check_status(nfo, b"Error converting symbol value to UTF-16\0", return_value) {
         return;
     }
-    unum_setSymbol(unum_of(nfo), symbol as i32, svalue, slength, err_code_ptr(nfo));
+    unum_setSymbol(unum_of(&mut *(nfo)), symbol as i32, svalue, slength, err_code_ptr(nfo));
     if php_zend_type_core::ptr_is_present(svalue.is_null()) {
         _efree(svalue as *mut ::core::ffi::c_void);
     }
@@ -979,7 +979,7 @@ pub unsafe extern "C" fn zif_numfmt_get_pattern(
     if php_zend_type_core::ptr_is_absent(nfo.is_null()) {
         return;
     }
-    get_utf16_value(nfo, 64, |buf, size, status| unum_toPattern(unum_of(nfo), false, buf, size, status), b"Error getting formatter pattern\0", return_value);
+    get_utf16_value(nfo, 64, |buf, size, status| unum_toPattern(unum_of(&mut *(nfo)), false, buf, size, status), b"Error getting formatter pattern\0", return_value);
 }
 
 #[no_mangle]
@@ -1005,7 +1005,7 @@ pub unsafe extern "C" fn zif_numfmt_set_pattern(
     if check_status(nfo, b"Error converting pattern to UTF-16\0", return_value) {
         return;
     }
-    unum_applyPattern(unum_of(nfo), false, svalue, slength, &raw mut spattern_error, err_code_ptr(nfo));
+    unum_applyPattern(unum_of(&mut *(nfo)), false, svalue, slength, &raw mut spattern_error, err_code_ptr(nfo));
     if php_zend_type_core::ptr_is_present(svalue.is_null()) {
         _efree(svalue as *mut ::core::ffi::c_void);
     }
@@ -1035,7 +1035,7 @@ pub unsafe extern "C" fn zif_numfmt_get_locale(
     if php_zend_type_core::ptr_is_absent(nfo.is_null()) {
         return;
     }
-    let loc = unum_getLocaleByType(unum_of(nfo), type_ as i32, err_code_ptr(nfo));
+    let loc = unum_getLocaleByType(unum_of(&mut *(nfo)), type_ as i32, err_code_ptr(nfo));
     if check_status(nfo, b"Error getting locale\0", return_value) {
         return;
     }

@@ -1083,7 +1083,7 @@ pub unsafe extern "C" fn zend_cfg_remark_reachable_blocks(
     }
     zend_mark_reachable_blocks(op_array, cfg, start);
 }
-unsafe fn initialize_block(mut block: *mut zend_basic_block) {
+fn initialize_block(block: &mut zend_basic_block) {
     (*block).flags = 0 as uint32_t;
     (*block).successors = &raw mut (*block).successors_storage as *mut ::core::ffi::c_int;
     (*block).successors_count = 0 as ::core::ffi::c_int;
@@ -1590,7 +1590,7 @@ pub unsafe extern "C" fn zend_build_cfg(
     (*cfg).blocks = blocks;
     blocks_count = -(1 as ::core::ffi::c_int);
     if extra_entry_block {
-        initialize_block(blocks.offset(0 as ::core::ffi::c_int as isize) as *mut zend_basic_block);
+        initialize_block(&mut *(blocks.offset(0 as ::core::ffi::c_int as isize) as *mut zend_basic_block));
         (*blocks.offset(0 as ::core::ffi::c_int as isize)).start = 0 as uint32_t;
         (*blocks.offset(0 as ::core::ffi::c_int as isize)).len = 0 as uint32_t;
         blocks_count += 1;
@@ -1603,7 +1603,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                     i.wrapping_sub((*blocks.offset(blocks_count as isize)).start);
             }
             blocks_count += 1;
-            initialize_block(blocks.offset(blocks_count as isize) as *mut zend_basic_block);
+            initialize_block(&mut *(blocks.offset(blocks_count as isize) as *mut zend_basic_block));
             (*blocks.offset(blocks_count as isize)).start = i;
         }
         *block_map.offset(i as isize) = blocks_count as uint32_t;

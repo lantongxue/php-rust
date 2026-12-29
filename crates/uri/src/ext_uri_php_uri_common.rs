@@ -473,8 +473,8 @@ unsafe extern "C" fn php_uri_object_from_obj(mut object: *mut zend_object) -> *m
         as *mut php_uri_object;
 }
 #[inline]
-unsafe fn php_uri_parser_property_handler_by_name(
-    mut parser: *const php_uri_parser,
+fn php_uri_parser_property_handler_by_name(
+    parser: &php_uri_parser,
     mut property_name: php_uri_property_name,
 ) -> *const php_uri_property_handler {
     match property_name as ::core::ffi::c_uint {
@@ -549,7 +549,7 @@ pub unsafe extern "C" fn php_uri_property_read_helper(
     let mut uri_object: *mut php_uri_object =
         php_uri_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut property_handler: *const php_uri_property_handler =
-        php_uri_parser_property_handler_by_name((*uri_object).parser, property_name);
+        php_uri_parser_property_handler_by_name(&*((*uri_object).parser), property_name);
     if ((*property_handler).read.expect("non-null function pointer")(
         (*uri_object).uri,
         component_read_mode,
@@ -595,7 +595,7 @@ unsafe fn php_uri_property_write_helper(
     (*__z).value.obj = new_object as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     let mut property_handler: *const php_uri_property_handler =
-        php_uri_parser_property_handler_by_name((*old_uri_object).parser, property_name);
+        php_uri_parser_property_handler_by_name(&*((*old_uri_object).parser), property_name);
     let mut new_uri_object: *mut php_uri_object = php_uri_object_from_obj(new_object);
     if (*property_handler).write.is_none() {
         zend_readonly_property_modification_error_ex(

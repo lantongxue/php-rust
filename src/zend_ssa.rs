@@ -632,16 +632,7 @@ unsafe fn pi_range_equals(
     mut var: ::core::ffi::c_int,
     mut val: zend_long,
 ) {
-    pi_range(
-        phi,
-        var,
-        var,
-        val,
-        val,
-        0 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_char,
-    );
+    pi_range(phi, var, var, val, val, 0 as ::core::ffi::c_char, 0 as ::core::ffi::c_char, 0 as ::core::ffi::c_char);
 }
 #[inline]
 unsafe fn pi_range_not_equals(
@@ -649,16 +640,7 @@ unsafe fn pi_range_not_equals(
     mut var: ::core::ffi::c_int,
     mut val: zend_long,
 ) {
-    pi_range(
-        phi,
-        var,
-        var,
-        val,
-        val,
-        0 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_char,
-        1 as ::core::ffi::c_char,
-    );
+    pi_range(phi, var, var, val, val, 0 as ::core::ffi::c_char, 0 as ::core::ffi::c_char, 1 as ::core::ffi::c_char);
 }
 #[inline]
 unsafe fn pi_range_min(
@@ -666,16 +648,7 @@ unsafe fn pi_range_min(
     mut var: ::core::ffi::c_int,
     mut val: zend_long,
 ) {
-    pi_range(
-        phi,
-        var,
-        -(1 as ::core::ffi::c_int),
-        val,
-        ZEND_LONG_MAX as zend_long,
-        0 as ::core::ffi::c_char,
-        1 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_char,
-    );
+    pi_range(phi, var, -(1 as ::core::ffi::c_int), val, ZEND_LONG_MAX as zend_long, 0 as ::core::ffi::c_char, 1 as ::core::ffi::c_char, 0 as ::core::ffi::c_char);
 }
 #[inline]
 unsafe fn pi_range_max(
@@ -683,16 +656,7 @@ unsafe fn pi_range_max(
     mut var: ::core::ffi::c_int,
     mut val: zend_long,
 ) {
-    pi_range(
-        phi,
-        -(1 as ::core::ffi::c_int),
-        var,
-        ZEND_LONG_MIN as zend_long,
-        val,
-        1 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_char,
-    );
+    pi_range(phi, -(1 as ::core::ffi::c_int), var, ZEND_LONG_MIN as zend_long, val, 1 as ::core::ffi::c_char, 0 as ::core::ffi::c_char, 0 as ::core::ffi::c_char);
 }
 unsafe fn pi_type_mask(mut phi: *mut zend_ssa_phi, mut type_mask: uint32_t) {
     (*phi).has_range_constraint = false_0 != 0;

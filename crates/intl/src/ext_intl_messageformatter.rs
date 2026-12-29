@@ -210,19 +210,19 @@ unsafe fn msg_fetch(object: *mut zval) -> *mut msg_object_layout {
 fn msg_as_intl(mfo: *mut msg_object_layout) -> *mut intl_object_layout {
     mfo as *mut intl_object_layout
 }
-unsafe fn msg_err_ptr(mfo: *mut msg_object_layout) -> *mut intl_error_layout {
+fn msg_err_ptr(mfo: &mut msg_object_layout) -> *mut intl_error_layout {
     &raw mut (*mfo).err
 }
 fn msg_err_code(mfo: &mut msg_object_layout) -> UErrorCode {
     (*mfo).err.code
 }
-unsafe fn msg_err_code_ptr(mfo: *mut msg_object_layout) -> *mut UErrorCode {
+fn msg_err_code_ptr(mfo: &mut msg_object_layout) -> *mut UErrorCode {
     &raw mut (*mfo).err.code
 }
 /// MSG_FORMAT_METHOD_FETCH_OBJECT
 unsafe fn msg_fetch_constructed(object: *mut zval) -> *mut msg_object_layout {
     let mfo = msg_fetch(object);
-    intl_error_reset(msg_err_ptr(mfo) as *mut intl_error);
+    intl_error_reset(msg_err_ptr(&mut *(mfo)) as *mut intl_error);
     if php_zend_type_core::ptr_is_absent((*mfo).umsgf.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
@@ -259,7 +259,7 @@ unsafe fn msgformat_data_init(mfo: *mut msg_object_layout) {
     (*mfo).orig_format_len = 0;
     (*mfo).arg_types = ::core::ptr::null_mut();
     (*mfo).tz_set = 0;
-    intl_error_reset(msg_err_ptr(mfo) as *mut intl_error);
+    intl_error_reset(msg_err_ptr(&mut *(mfo)) as *mut intl_error);
 }
 unsafe fn msgformat_data_free(mfo: *mut msg_object_layout) {
     if php_zend_type_core::ptr_is_present((*mfo).umsgf.is_null()) {
@@ -276,7 +276,7 @@ unsafe fn msgformat_data_free(mfo: *mut msg_object_layout) {
     }
     (*mfo).umsgf = ::core::ptr::null_mut();
     (*mfo).tz_set = 0;
-    intl_error_reset(msg_err_ptr(mfo) as *mut intl_error);
+    intl_error_reset(msg_err_ptr(&mut *(mfo)) as *mut intl_error);
 }
 
 // ---- msgformat_class.cpp ----
@@ -362,9 +362,9 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
         return FAILURE;
     }
     let mfo = msg_fetch(return_value);
-    intl_error_reset(msg_err_ptr(mfo) as *mut intl_error);
+    intl_error_reset(msg_err_ptr(&mut *(mfo)) as *mut intl_error);
     if php_zend_type_core::ptr_is_present(pattern.is_null()) && php_zend_type_core::value_is_positive(pattern_len) {
-        intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(mfo));
+        intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(&mut *(mfo)));
         if ctor_check_status(msg_as_intl(mfo), b"error converting pattern to UTF-16\0") {
             return FAILURE;
         }
@@ -372,7 +372,7 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
     if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
-    let umsgf = umsg_open(spattern, spattern_len, locale, &raw mut parse_error, msg_err_code_ptr(mfo));
+    let umsgf = umsg_open(spattern, spattern_len, locale, &raw mut parse_error, msg_err_code_ptr(&mut *(mfo)));
     if php_zend_type_core::ptr_is_present(spattern.is_null()) {
         _efree(spattern as *mut ::core::ffi::c_void);
     }
@@ -398,7 +398,7 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
         zend_spprintf(&raw mut msg, 0, b"pattern syntax error (%s)\0".as_ptr() as *const ::core::ffi::c_char, detail);
         if php_zend_type_core::ptr_is_present(parse_error_str.s.is_null()) { zend_string_release_ex(parse_error_str.s, false); }
         intl_error_set_code(::core::ptr::null_mut(), msg_err_code(&mut *(mfo)));
-        intl_errors_set_custom_msg(msg_err_ptr(mfo), msg);
+        intl_errors_set_custom_msg(msg_err_ptr(&mut *(mfo)), msg);
         _efree(msg as *mut ::core::ffi::c_void);
         return FAILURE;
     }
@@ -459,7 +459,7 @@ pub unsafe extern "C" fn zif_msgfmt_get_error_message(
         return;
     }
     let mfo = msg_fetch(object);
-    let message = intl_error_get_message(msg_err_ptr(mfo));
+    let message = intl_error_get_message(msg_err_ptr(&mut *(mfo)));
     retval_str(return_value, message);
 }
 
@@ -505,7 +505,7 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
     if php_zend_type_core::ptr_is_absent(mfo.is_null()) {
         return;
     }
-    intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, value, value_len, msg_err_code_ptr(mfo));
+    intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, value, value_len, msg_err_code_ptr(&mut *(mfo)));
     if check_status(msg_as_intl(mfo), b"Error converting pattern to UTF-16\0", return_value) {
         return;
     }
@@ -515,9 +515,9 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
     let mut clone_status: UErrorCode = U_ZERO_ERROR;
     let new_mf = umsg_clone((*mfo).umsgf, &raw mut clone_status);
     if php_zend_type_core::ptr_is_absent(new_mf.is_null()) || php_zend_type_core::value_is_positive(clone_status) {
-        *msg_err_code_ptr(mfo) = U_MEMORY_ALLOCATION_ERROR;
+        *msg_err_code_ptr(&mut *(mfo)) = U_MEMORY_ALLOCATION_ERROR;
     } else {
-        umsg_applyPattern(new_mf, spattern, spattern_len, &raw mut spattern_error, msg_err_code_ptr(mfo));
+        umsg_applyPattern(new_mf, spattern, spattern_len, &raw mut spattern_error, msg_err_code_ptr(&mut *(mfo)));
     }
     if php_zend_type_core::ptr_is_present(spattern.is_null()) {
         _efree(spattern as *mut ::core::ffi::c_void);
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
         let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
         zend_spprintf(&raw mut msg, 0, b"Error setting symbol value at line %d, offset %d\0".as_ptr() as *const ::core::ffi::c_char, spattern_error.line, spattern_error.offset);
         intl_error_set_code(::core::ptr::null_mut(), msg_err_code(&mut *(mfo)));
-        intl_errors_set_custom_msg(msg_err_ptr(mfo), msg);
+        intl_errors_set_custom_msg(msg_err_ptr(&mut *(mfo)), msg);
         _efree(msg as *mut ::core::ffi::c_void);
         retval_bool(return_value, false);
         return;
@@ -1073,14 +1073,14 @@ unsafe fn set_err_msg(
     arg: *const ::core::ffi::c_char,
 ) {
     if php_zend_type_core::ptr_is_absent(arg.is_null()) {
-        intl_errors_set(msg_err_ptr(mfo), code, fmt.as_ptr() as *const ::core::ffi::c_char);
+        intl_errors_set(msg_err_ptr(&mut *(mfo)), code, fmt.as_ptr() as *const ::core::ffi::c_char);
     } else {
         let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
         zend_spprintf(&raw mut msg, 0, fmt.as_ptr() as *const ::core::ffi::c_char, arg);
-        intl_errors_set(msg_err_ptr(mfo), code, msg);
+        intl_errors_set(msg_err_ptr(&mut *(mfo)), code, msg);
         _efree(msg as *mut ::core::ffi::c_void);
     }
-    *msg_err_code_ptr(mfo) = code;
+    *msg_err_code_ptr(&mut *(mfo)) = code;
 }
 
 /// Convert one provided argument (helpers.cpp switch). Returns
@@ -1119,9 +1119,9 @@ unsafe fn convert_arg(
                 let mut value_c = bytes.clone();
                 value_c.push(0);
                 zend_spprintf(&raw mut msg, 0, b"Invalid UTF-8 data in string argument: '%s'\0".as_ptr() as *const ::core::ffi::c_char, value_c.as_ptr() as *const ::core::ffi::c_char);
-                intl_errors_set(msg_err_ptr(mfo), status, msg);
+                intl_errors_set(msg_err_ptr(&mut *(mfo)), status, msg);
                 _efree(msg as *mut ::core::ffi::c_void);
-                *msg_err_code_ptr(mfo) = status;
+                *msg_err_code_ptr(&mut *(mfo)) = status;
                 return None;
             }
             Some(Converted::Str(bytes))
@@ -1166,7 +1166,7 @@ unsafe fn convert_arg(
         }
         Some(ArgType::Date) => {
             let mut status: UErrorCode = U_ZERO_ERROR;
-            let millis = intl_zval_to_millis(elem, msg_err_ptr(mfo), &raw mut status);
+            let millis = intl_zval_to_millis(elem, msg_err_ptr(&mut *(mfo)), &raw mut status);
             if php_zend_type_core::value_is_positive(status) {
                 // Upstream wraps: the inner error message is
                 // replaced by this one (a second throw while
@@ -1745,7 +1745,7 @@ unsafe fn msgfmt_do_format(
         retval_bool(return_value, false);
         return;
     }
-    let u8str = intl_convert_utf16_to_utf8(result, result_len, msg_err_code_ptr(mfo));
+    let u8str = intl_convert_utf16_to_utf8(result, result_len, msg_err_code_ptr(&mut *(mfo)));
     if php_zend_type_core::ptr_is_present(result.is_null()) {
         _efree(result as *mut ::core::ffi::c_void);
     }
@@ -1808,7 +1808,7 @@ pub unsafe extern "C" fn zif_msgfmt_format_message(
     let mfo = &raw mut mfo_storage;
     msgformat_data_init(mfo);
     if php_zend_type_core::value_is_positive(pattern_len) {
-        intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(mfo));
+        intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(&mut *(mfo)));
     }
     if check_status(msg_as_intl(mfo), b"error converting pattern to UTF-16\0", return_value) {
         msgformat_data_free(mfo);
@@ -1817,7 +1817,7 @@ pub unsafe extern "C" fn zif_msgfmt_format_message(
     if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
-    (*mfo).umsgf = umsg_open(spattern, spattern_len, locale, &raw mut parse_error, msg_err_code_ptr(mfo));
+    (*mfo).umsgf = umsg_open(spattern, spattern_len, locale, &raw mut parse_error, msg_err_code_ptr(&mut *(mfo)));
     if php_zend_type_core::ptr_is_present(spattern.is_null()) {
         _efree(spattern as *mut ::core::ffi::c_void);
     }
@@ -1832,7 +1832,7 @@ pub unsafe extern "C" fn zif_msgfmt_format_message(
         zend_spprintf(&raw mut msg, 0, b"pattern syntax error (%s)\0".as_ptr() as *const ::core::ffi::c_char, detail);
         if php_zend_type_core::ptr_is_present(parse_error_str.s.is_null()) { zend_string_release_ex(parse_error_str.s, false); }
         intl_error_set_code(::core::ptr::null_mut(), msg_err_code(&mut *(mfo)));
-        intl_errors_set_custom_msg(msg_err_ptr(mfo), msg);
+        intl_errors_set_custom_msg(msg_err_ptr(&mut *(mfo)), msg);
         _efree(msg as *mut ::core::ffi::c_void);
         retval_bool(return_value, false);
         msgformat_data_free(mfo);
@@ -2231,7 +2231,7 @@ unsafe fn msgfmt_do_parse(
     // Converting parse string failed (UTF-16 validation).
     let mut sstr: *mut u16 = ::core::ptr::null_mut();
     let mut sstr_len: i32 = 0;
-    intl_convert_utf8_to_utf16(&raw mut sstr, &raw mut sstr_len, source, source_len, msg_err_code_ptr(mfo));
+    intl_convert_utf8_to_utf16(&raw mut sstr, &raw mut sstr_len, source, source_len, msg_err_code_ptr(&mut *(mfo)));
     if php_zend_type_core::ptr_is_present(sstr.is_null()) {
         _efree(sstr as *mut ::core::ffi::c_void);
     }
@@ -2242,7 +2242,7 @@ unsafe fn msgfmt_do_parse(
     let mut types = BTreeMap::new();
     collect_types(&pattern, (0, pattern.len()), &mut types);
     if types.keys().any(|name| is_named(name)) {
-        *msg_err_code_ptr(mfo) = U_ARGUMENT_TYPE_MISMATCH;
+        *msg_err_code_ptr(&mut *(mfo)) = U_ARGUMENT_TYPE_MISMATCH;
         check_status(msg_as_intl(mfo), b"Parsing failed\0", return_value);
         return;
     }
@@ -2265,7 +2265,7 @@ unsafe fn msgfmt_do_parse(
     }
     let mut match_max = -1i64;
     if !match_segments(&ctx, &segs, 0, &mut results, &mut match_max) {
-        *msg_err_code_ptr(mfo) = U_MESSAGE_PARSE_ERROR;
+        *msg_err_code_ptr(&mut *(mfo)) = U_MESSAGE_PARSE_ERROR;
         check_status(msg_as_intl(mfo), b"Parsing failed\0", return_value);
         return;
     }
@@ -2349,7 +2349,7 @@ pub unsafe extern "C" fn zif_msgfmt_parse_message(
     let mfo = &raw mut mfo_storage;
     msgformat_data_init(mfo);
     if php_zend_type_core::value_is_positive(pattern_len) {
-        intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(mfo));
+        intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(&mut *(mfo)));
     }
     if check_status(msg_as_intl(mfo), b"error converting pattern to UTF-16\0", return_value) {
         msgformat_data_free(mfo);
@@ -2358,7 +2358,7 @@ pub unsafe extern "C" fn zif_msgfmt_parse_message(
     if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
-    (*mfo).umsgf = umsg_open(spattern, spattern_len, locale, ::core::ptr::null_mut(), msg_err_code_ptr(mfo));
+    (*mfo).umsgf = umsg_open(spattern, spattern_len, locale, ::core::ptr::null_mut(), msg_err_code_ptr(&mut *(mfo)));
     if php_zend_type_core::ptr_is_present(spattern.is_null()) {
         _efree(spattern as *mut ::core::ffi::c_void);
     }

@@ -719,8 +719,8 @@ unsafe fn get_uri_for_reading(
         }
     };
 }
-unsafe fn get_uri_for_writing(
-    mut uriparser_uris: *mut php_uri_parser_rfc3986_uris,
+fn get_uri_for_writing(
+    uriparser_uris: &mut php_uri_parser_rfc3986_uris,
 ) -> *mut UriUriA {
     return &raw mut (*uriparser_uris).uri;
 }
@@ -754,7 +754,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_scheme_write(
     mut errors: *mut zval,
 ) -> zend_result {
     let mut uriparser_uri: *mut UriUriA =
-        get_uri_for_writing(uri as *mut php_uri_parser_rfc3986_uris);
+        get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
     if zval_get_type(value) as ::core::ffi::c_int == IS_NULL {
         result = uriSetSchemeMmA(
@@ -827,7 +827,7 @@ pub unsafe extern "C" fn php_uri_parser_rfc3986_userinfo_write(
     mut errors: *mut zval,
 ) -> zend_result {
     let mut uriparser_uri: *mut UriUriA =
-        get_uri_for_writing(uri as *mut php_uri_parser_rfc3986_uris);
+        get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
     if zval_get_type(value) as ::core::ffi::c_int == IS_NULL {
         result = uriSetUserInfoMmA(
@@ -1017,7 +1017,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_host_write(
     mut errors: *mut zval,
 ) -> zend_result {
     let mut uriparser_uri: *mut UriUriA =
-        get_uri_for_writing(uri as *mut php_uri_parser_rfc3986_uris);
+        get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
     if zval_get_type(value) as ::core::ffi::c_int == IS_NULL {
         result = uriSetHostAutoMmA(
@@ -1117,7 +1117,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_port_write(
     mut errors: *mut zval,
 ) -> zend_result {
     let mut uriparser_uri: *mut UriUriA =
-        get_uri_for_writing(uri as *mut php_uri_parser_rfc3986_uris);
+        get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
     if zval_get_type(value) as ::core::ffi::c_int == IS_NULL {
         result = uriSetPortTextMmA(
@@ -1222,7 +1222,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_path_write(
     mut errors: *mut zval,
 ) -> zend_result {
     let mut uriparser_uri: *mut UriUriA =
-        get_uri_for_writing(uri as *mut php_uri_parser_rfc3986_uris);
+        get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
     if (*(*value).value.str_0).len == 0 as size_t {
         result = uriSetPathMmA(
@@ -1293,7 +1293,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_query_write(
     mut errors: *mut zval,
 ) -> zend_result {
     let mut uriparser_uri: *mut UriUriA =
-        get_uri_for_writing(uri as *mut php_uri_parser_rfc3986_uris);
+        get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
     if zval_get_type(value) as ::core::ffi::c_int == IS_NULL {
         result = uriSetQueryMmA(
@@ -1364,7 +1364,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_fragment_write(
     mut errors: *mut zval,
 ) -> zend_result {
     let mut uriparser_uri: *mut UriUriA =
-        get_uri_for_writing(uri as *mut php_uri_parser_rfc3986_uris);
+        get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
     if zval_get_type(value) as ::core::ffi::c_int == IS_NULL {
         result = uriSetFragmentMmA(

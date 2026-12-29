@@ -127,8 +127,8 @@ unsafe fn lxb_html_encoding_meta_length(
     return lexbor_array_obj_length(&raw mut (*em).result);
 }
 #[inline]
-unsafe fn lxb_html_encoding_meta_result(
-    mut em: *mut lxb_html_encoding_t,
+fn lxb_html_encoding_meta_result(
+    em: &mut lxb_html_encoding_t,
 ) -> *mut lexbor_array_obj_t {
     return &raw mut (*em).result;
 }
@@ -927,7 +927,7 @@ pub unsafe extern "C" fn lxb_html_encoding_meta_length_noi(
 pub unsafe extern "C" fn lxb_html_encoding_meta_result_noi(
     mut em: *mut lxb_html_encoding_t,
 ) -> *mut lexbor_array_obj_t {
-    return lxb_html_encoding_meta_result(em);
+    return lxb_html_encoding_meta_result(&mut *(em));
 }
 unsafe extern "C" fn run_static_initializers() {
 }
