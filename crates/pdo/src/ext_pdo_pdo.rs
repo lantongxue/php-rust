@@ -8,12 +8,6 @@ extern "C" {
 
 
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -93,8 +87,6 @@ extern "C" {
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     fn _zend_hash_init(
@@ -104,22 +96,11 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_str_add(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_str_del(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_register_list_destructors_ex(

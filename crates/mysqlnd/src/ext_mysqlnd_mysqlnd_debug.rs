@@ -12,16 +12,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
-
-
-
-
-
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
     fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -94,11 +84,6 @@ extern "C" {
     ) -> *mut zval;
     fn zend_hash_str_add_empty_element(
         ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;

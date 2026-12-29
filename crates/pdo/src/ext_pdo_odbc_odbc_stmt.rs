@@ -31,38 +31,9 @@ extern "C" {
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_malloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc_56() -> *mut ::core::ffi::c_void;
     fn _emalloc_3072() -> *mut ::core::ffi::c_void;
     fn _emalloc_8() -> *mut ::core::ffi::c_void;
@@ -127,19 +98,6 @@ extern "C" {
     fn _efree_112(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn _zend_hash_init(
@@ -149,7 +107,6 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);

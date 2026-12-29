@@ -54,7 +54,6 @@ extern "C" {
     ) -> zend_result;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_llist_clean(l: *mut zend_llist);
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;

@@ -28,7 +28,6 @@ extern "C" {
         sqlstate: *mut ::core::ffi::c_char,
         supp: *const ::core::ffi::c_char,
     );
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -56,23 +55,7 @@ extern "C" {
         ...
     ) -> *mut zend_string;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_malloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_2048() -> *mut ::core::ffi::c_void;
@@ -139,13 +122,6 @@ extern "C" {
     fn _efree_640(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
@@ -154,17 +130,7 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn _is_numeric_string_ex(
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-        lval: *mut zend_long,
-        dval: *mut ::core::ffi::c_double,
-        allow_errors: bool,
-        oflow_info: *mut ::core::ffi::c_int,
-        trailing_data: *mut bool,
-    ) -> uint8_t;
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
-    fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_is_true(op: *const zval) -> bool;
     fn zend_binary_strncasecmp(
         s1: *const ::core::ffi::c_char,

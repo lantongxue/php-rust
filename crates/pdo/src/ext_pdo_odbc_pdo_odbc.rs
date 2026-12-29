@@ -15,7 +15,6 @@ extern "C" {
     static pdo_odbc_driver: pdo_driver_t;
     fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut pdo_dbh_ce: *mut zend_class_entry;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -44,14 +43,6 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_class_constant;
-    fn zend_declare_class_constant_ex(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-    ) -> *mut zend_class_constant;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_register_string_constant(
@@ -70,14 +61,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn zend_add_attribute(
-        attributes: *mut *mut HashTable,
-        name: *mut zend_string,
-        argc: uint32_t,
-        flags: uint32_t,
-        offset: uint32_t,
-        lineno: uint32_t,
-    ) -> *mut zend_attribute;
     fn SQLSetEnvAttr(
         EnvironmentHandle: SQLHENV,
         Attribute: SQLINTEGER,

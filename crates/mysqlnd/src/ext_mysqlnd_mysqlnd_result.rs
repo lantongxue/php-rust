@@ -37,7 +37,6 @@ extern "C" {
     fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn _convert_to_string(op: *mut zval);
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

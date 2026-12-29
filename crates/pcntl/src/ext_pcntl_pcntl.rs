@@ -18,7 +18,6 @@ extern "C" {
         func: Option<Sigfunc>,
         restart: ::core::ffi::c_int,
     ) -> Option<Sigfunc>;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -67,10 +66,6 @@ extern "C" {
         ref_0: *mut zend_reference,
         lval: zend_long,
     ) -> zend_result;
-    fn zend_try_assign_typed_ref_arr(
-        ref_0: *mut zend_reference,
-        arr: *mut zend_array,
-    ) -> zend_result;
     fn zend_wrong_parameters_none_error();
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(
@@ -91,36 +86,6 @@ extern "C" {
         ...
     );
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn zend_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(
         nmemb: size_t,
@@ -160,8 +125,6 @@ extern "C" {
     fn _emalloc_224() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn alarm(__seconds: ::core::ffi::c_uint) -> ::core::ffi::c_uint;
     fn execve(
@@ -194,11 +157,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn _zend_handle_numeric_str_ex(
-        key: *const ::core::ffi::c_char,
-        length: size_t,
-        idx: *mut zend_ulong,
-    ) -> bool;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     fn sigemptyset(__set: *mut sigset_t) -> ::core::ffi::c_int;
@@ -225,10 +183,7 @@ extern "C" {
     fn __libc_current_sigrtmin() -> ::core::ffi::c_int;
     fn __libc_current_sigrtmax() -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zval_try_get_long(op: *const zval, failed: *mut bool) -> zend_long;
-    fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
-    fn _try_convert_to_string(op: *mut zval) -> bool;
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_fiber_switch_block();

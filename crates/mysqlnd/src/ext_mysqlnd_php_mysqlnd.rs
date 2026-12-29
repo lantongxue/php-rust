@@ -5,39 +5,6 @@ use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_apply_with_argument;
 use crate::ext_mysqlnd_mysqlnd_reverse_api::mysqlnd_reverse_api_get_api_list;
 extern "C" {
     fn mysqlnd_library_init();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_register_ini_entries_ex(
         ini_entry: *const zend_ini_entry_def,
         module_number: ::core::ffi::c_int,
@@ -72,7 +39,6 @@ extern "C" {
         mh_arg3: *mut ::core::ffi::c_void,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _convert_to_string(op: *mut zval);
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
@@ -83,8 +49,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1328,8 +1292,7 @@ pub unsafe fn zm_startup_mysqlnd(
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
-    extern "C" {
-    }
+    
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_mysqlnd(&raw mut mysqlnd_globals);
         zend_register_ini_entries_ex(

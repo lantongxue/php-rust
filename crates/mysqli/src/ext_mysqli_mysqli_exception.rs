@@ -34,7 +34,6 @@ extern "C" {
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn zend_wrong_parameters_none_error();
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

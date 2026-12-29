@@ -20,11 +20,6 @@ extern "C" {
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     static firebird_stmt_methods: pdo_stmt_methods;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -133,10 +128,8 @@ extern "C" {
     fn _efree_3072(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_calloc(nmemb: size_t, len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,
@@ -150,9 +143,6 @@ extern "C" {
         len: size_t,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,

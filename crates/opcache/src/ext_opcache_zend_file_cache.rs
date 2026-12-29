@@ -25,19 +25,6 @@ extern "C" {
     ) -> accel_time_t;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut accel_globals: zend_accel_globals;
-
-
-
-
-
-
-
-
-
-
-
-
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -56,18 +43,6 @@ extern "C" {
     fn destroy_zend_class(zv: *mut zval);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc_40() -> *mut ::core::ffi::c_void;
     fn _emalloc_320() -> *mut ::core::ffi::c_void;
     fn _emalloc_384() -> *mut ::core::ffi::c_void;
@@ -100,14 +75,6 @@ extern "C" {
     fn _emalloc_128() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_extend(last: size_t);
     fn zend_alloc_ce_cache(type_name: *mut zend_string);

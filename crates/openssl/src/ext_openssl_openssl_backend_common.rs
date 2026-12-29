@@ -88,12 +88,6 @@ extern "C" {
     fn php_openssl_store_errors();
     fn php_openssl_pem_read_bio_x509_info(in_0: *mut BIO) -> *mut stack_st_X509_INFO;
     fn php_openssl_nconf_new() -> *mut CONF;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -131,25 +125,6 @@ extern "C" {
         name_length: size_t,
         orig: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
-    fn add_assoc_str_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *mut zend_string,
-    );
-    fn add_assoc_string_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-    );
-    fn add_assoc_stringl_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
     fn add_next_index_str(arg: *mut zval, str: *mut zend_string) -> zend_result;
     fn add_next_index_string(
         arg: *mut zval,
@@ -209,8 +184,6 @@ extern "C" {
     fn _emalloc_160() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_str_update(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,
@@ -228,8 +201,6 @@ extern "C" {
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
-    fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
-    fn _try_convert_to_string(op: *mut zval) -> bool;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -484,16 +455,6 @@ extern "C" {
         message: *const ::core::ffi::c_char,
         code: zend_long,
     ) -> *mut zend_object;
-    fn php_base64_encode_ex(
-        _: *const ::core::ffi::c_uchar,
-        _: size_t,
-        flags: zend_long,
-    ) -> *mut zend_string;
-    fn php_base64_decode_ex(
-        _: *const ::core::ffi::c_uchar,
-        _: size_t,
-        _: bool,
-    ) -> *mut zend_string;
     fn EVP_CIPHER_get_nid(cipher: *const EVP_CIPHER) -> ::core::ffi::c_int;
     fn EVP_CIPHER_get_block_size(cipher: *const EVP_CIPHER) -> ::core::ffi::c_int;
     fn EVP_CIPHER_get_key_length(cipher: *const EVP_CIPHER) -> ::core::ffi::c_int;

@@ -3,11 +3,6 @@ extern "C" {
 
 
     fn free(__ptr: *mut ::core::ffi::c_void);
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
     fn add_assoc_string_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,

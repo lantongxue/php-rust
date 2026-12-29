@@ -6,11 +6,6 @@ use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_get_xlat_entry;
 use crate::ext_opcache_zend_shared_alloc::zend_accel_in_shm;
 extern "C" {
     static mut accel_globals: zend_accel_globals;
-
-
-
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_hash_rehash(ht: *mut HashTable);
     fn zend_extensions_op_array_persist_calc(op_array: *mut zend_op_array) -> size_t;
 }

@@ -23,9 +23,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_malloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn zval_ptr_dtor(zval_ptr: *mut zval);
@@ -43,8 +40,6 @@ extern "C" {
     fn _convert_to_string(op: *mut zval);
     fn convert_to_long(op: *mut zval);
     fn convert_to_double(op: *mut zval);
-    fn zval_get_double_func(op: *const zval) -> ::core::ffi::c_double;
-    fn _try_convert_to_string(op: *mut zval) -> bool;
     fn zend_u64_to_str(num: uint64_t) -> *mut zend_string;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

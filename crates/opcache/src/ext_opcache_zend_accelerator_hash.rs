@@ -10,8 +10,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
