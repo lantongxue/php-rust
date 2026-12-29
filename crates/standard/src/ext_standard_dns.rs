@@ -3694,21 +3694,23 @@ pub unsafe extern "C" fn zif_dns_get_record(
             return;
         }
     }
-    if !raw {
-        if type_param & !PHP_DNS_ALL as zend_long != 0 && type_param != PHP_DNS_ANY as zend_long {
+    match crate::dns_core::dns_get_record_type_error(raw, type_param) {
+        1 => {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be a DNS_* constant\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return;
         }
-    } else if type_param < 1 as zend_long || type_param > 0xffff as zend_long {
-        zend_argument_value_error(
-            2 as uint32_t,
-            b"must be between 1 and 65535 when argument #5 ($raw) is true\0" as *const u8
-                as *const ::core::ffi::c_char,
-        );
-        return;
+        2 => {
+            zend_argument_value_error(
+                2 as uint32_t,
+                b"must be between 1 and 65535 when argument #5 ($raw) is true\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            return;
+        }
+        _ => {}
     }
     let mut __arr_4: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
