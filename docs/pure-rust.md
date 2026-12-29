@@ -5398,3 +5398,43 @@ standard offset 2880。php-test
   crate 化解锁 src 定义跨界）、锚点型名义化、W4 sys 按库
   隔离、W6 dl 217 登记；standard offset 1920。php-test
   不刷新。
+
+- 第 151 轮（2026-12-29，128 计划 ABI 内化：已剥
+  no_mangle 的 pub 定义剥 extern "C" 改 Rust ABI）：
+  主线仍 R630 `dd6139db` 无新合并。普查（流式两遍，
+  全 token 索引曾 OOM 如实保留）：行首 extern fn 19,937
+  （no_mangle 3,208），唯一名非 no_mangle 15,783，
+  值使用守卫后 call-only 4,126，剔除他处 extern 声明
+  引用 138 与变参 54，候选 3,934。b1 lexbor 家族+
+  uriparser 787 全保留（`f629ffee` offset1960 40 过，
+  构建 228s；VPS target 8.1G 超阈值持锁 cargo clean，
+  盘 8.1G→17G）；b2 xdebug/opcache/main/phpdbg/fpm/
+  zend-helpers 候选 1,136 保留 1,134（变参 php_syslog/
+  php_closelog 恢复，`e39dbba6` offset2000 37 过/双边
+  同失败 2/跳 1）；b3 standard/ffi/dom/intl/redis/
+  openssl/phar/fileinfo/date/mbstring/apcu/hash 候选
+  1,048 保留 953（首验 check 假绿、validate 构建失败
+  如实保留：限定路径值使用 `crate::mod::zim_*` 漏检，
+  编译器引导恢复 intl handler 94 + zif_dl 1，
+  `4039309d` offset2040 37/3；推送首试超时、核远端未
+  动后只重推）；b4 src+小 crate 候选 957 保留 949
+  （sapi cgi/fcgi 与 apache handler 8 恢复，
+  `915dd40b` offset2080 32/8；推送首试 HTTP 503、核
+  远端未动后只重推）。各批冒烟逐字节一致，php -m
+  79 行差仅 oracle 缺 PECL，standard Rust 独有失败
+  各批 0。度量拆分：extern "C" 21,335→17,512
+  （-3,823 ABI 内化，不降 unsafe 本身不冒充），
+  unsafe 27,383、*mut 285,687、transmute 1,166、
+  static mut 3,967、no_mangle 3,832、export_name 83
+  持平，forbid 15+64、crate 96。尚未真正纯 Rust。
+  W5/W4/W6 评估登记：src no_mangle 定义 978 处被各
+  crate extern 引用，src 模块同时 use 75 处 ext crate
+  与 standard/xdebug 等，整抽 zend-core crate 须先解
+  依赖环（ext/standard 反向引用），登记单线分阶段；
+  extern 块 1,122 处为系统边界声明面，sys 按库隔离
+  须与声明去重同做否则纯搬运；dl 并集 217=
+  静态 199/不做 6/评估 12、zend_test 159 全可静态，
+  口径已登记、集成在 W6。下一轮按 128 计划：
+  handler 表型改 Rust fn 型解锁 zim/zif extern、
+  锚点型名义化分片、sys 声明去重隔离、src 核心
+  依赖环拆解；standard offset 2120。php-test 不刷新。
