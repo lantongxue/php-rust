@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{memcpy, memset};
 extern "C" {
     fn timelib_time_dtor(t: *mut timelib_time);
     fn timelib_time_ctor() -> *mut timelib_time;
@@ -9,16 +10,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;

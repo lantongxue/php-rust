@@ -1,4 +1,5 @@
 use crate::ext_apcu_apc_mmap::apc_unmap;
+use php_zend_helpers::sys::{memmove};
 extern "C" {
     fn apc_mutex_unlock(lock: *mut apc_mutex_t) -> zend_bool;
     fn apc_mutex_lock(lock: *mut apc_mutex_t) -> zend_bool;
@@ -14,11 +15,6 @@ extern "C" {
         __line: ::core::ffi::c_uint,
         __function: *const ::core::ffi::c_char,
     ) -> !;
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;

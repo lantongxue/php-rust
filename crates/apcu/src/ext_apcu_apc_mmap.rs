@@ -1,12 +1,6 @@
+use php_zend_helpers::sys::{close, strcmp, strlen, unlink};
 extern "C" {
     fn mkstemp(__template: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn unlink(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn ftruncate(__fd: ::core::ffi::c_int, __length: __off_t) -> ::core::ffi::c_int;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc::_apc_register_serializer;
+use php_zend_helpers::sys::{strcmp};
 use crate::ext_apcu_apc::apc_get_serializers;
 use crate::ext_apcu_apc::apc_find_serializer;
 use crate::ext_apcu_apc_cache::php_apc_serializer;
@@ -44,10 +45,6 @@ extern "C" {
         __line: ::core::ffi::c_uint,
         __function: *const ::core::ffi::c_char,
     ) -> !;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_unregister_ini_entries_ex(
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,

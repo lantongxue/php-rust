@@ -12,11 +12,6 @@ extern "C" {
         iw: timelib_sll,
         id: timelib_sll,
     ) -> timelib_sll;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn timelib_strcasecmp(
@@ -695,6 +690,7 @@ static timelib_month_lookup: php_zend_helpers::SyncStatic<[timelib_lookup_table;
     },
 ]);
 use crate::ext_date_lib_parse_date_core::alloc_error_message as alloc_error_message;
+use php_zend_helpers::sys::{memcpy};
 
 use crate::ext_date_lib_parse_date_core::add_error as add_error;
 

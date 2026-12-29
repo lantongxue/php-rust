@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams::_php_stream_tell;
+use php_zend_helpers::sys::{free, memset, strcmp};
 use crate::ext_dba_libcdb_cdb::cdb_version;
 use crate::ext_dba_libcdb_cdb_make::cdb_make_version;
 use crate::ext_dba_libcdb_uint32::uint32_unpack;
@@ -47,16 +48,6 @@ extern "C" {
         _: *mut cdb,
         _: *mut ::core::ffi::c_char,
         _: ::core::ffi::c_uint,
-    ) -> ::core::ffi::c_int;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);

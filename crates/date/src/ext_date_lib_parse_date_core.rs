@@ -1,4 +1,5 @@
 use crate::ext_date_lib_dow::timelib_date_from_isodate;
+use php_zend_helpers::sys::{memcpy, memset, strchr};
 use crate::ext_date_lib_dow::timelib_valid_time;
 use crate::ext_date_lib_dow::timelib_valid_date;
 use crate::ext_date_lib_parse_date_scan_a::timelib_scan;
@@ -27,20 +28,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     fn pow(
         __x: ::core::ffi::c_double,
         __y: ::core::ffi::c_double,

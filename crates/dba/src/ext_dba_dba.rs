@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_zend_helpers::sys::{free, memcpy, memset, strcasecmp, strchr, strcmp, strlen};
 use php_c2rust_main::main_streams::_php_stream_set_option;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -280,30 +281,6 @@ extern "C" {
     fn dba_close_db4(info: *mut dba_info);
     fn dba_close_db1(info: *mut dba_info);
     fn dba_close_cdb(info: *mut dba_info);
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_cast_object_tostring(
         object: *mut zend_object,

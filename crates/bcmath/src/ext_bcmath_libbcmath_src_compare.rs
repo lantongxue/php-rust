@@ -1,11 +1,6 @@
 use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero_for_scale;
-extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+use php_zend_helpers::sys::{memcpy};
+
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
 pub const MINUS: sign = 1;

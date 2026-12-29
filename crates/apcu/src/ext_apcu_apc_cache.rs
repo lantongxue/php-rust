@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc::apc_find_serializer;
+use php_zend_helpers::sys::{free, getpid, malloc, memcmp, memset, strcmp, strlen, strrchr};
 use crate::ext_apcu_apc_lock::apc_lock_create;
 use crate::ext_apcu_apc_lock::apc_lock_wunlock;
 use crate::ext_apcu_apc_lock::apc_lock_runlock;
@@ -73,27 +74,6 @@ extern "C" {
         __n: size_t,
         __stream: *mut FILE,
     ) -> ::core::ffi::c_ulong;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strlcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
@@ -101,7 +81,6 @@ extern "C" {
     ) -> size_t;
     fn time(__timer: *mut time_t) -> time_t;
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn getpid() -> __pid_t;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,

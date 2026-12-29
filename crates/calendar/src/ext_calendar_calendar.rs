@@ -1,4 +1,5 @@
 use crate::ext_calendar_cal_unix::zif_unixtojd;
+use php_zend_helpers::sys::{strlen};
 use crate::ext_calendar_cal_unix::zif_jdtounix;
 use crate::ext_calendar_dow::DayNameShort;
 use crate::ext_calendar_dow::DayNameLong;
@@ -22,7 +23,6 @@ use php_calendar_algorithms::{day_of_week, gregorian_to_sdn, sdn_to_gregorian};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,

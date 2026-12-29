@@ -7,17 +7,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -618,6 +607,7 @@ pub const GC_STRING: ::core::ffi::c_int = IS_STRING
     | GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 use php_zend_helpers::zend_gc_set_refcount;
+use php_zend_helpers::sys::{free, memchr, memset};
 
 use php_zend_helpers::zend_string_falloc;
 

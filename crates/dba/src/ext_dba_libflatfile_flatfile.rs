@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams::_php_stream_putc;
+use php_zend_helpers::sys::{memcmp};
 use php_c2rust_main::main_streams::_php_stream_flush;
 use php_c2rust_main::main_streams::_php_stream_printf;
 use php_c2rust_main::main_streams::_php_stream_tell;
@@ -33,11 +34,6 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(
         nmemb: size_t,

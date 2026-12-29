@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc::apc_flip_hash;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_apcu_apc_cache::apc_cache_entry_fetch_zval;
 use crate::ext_apcu_apc_lock::apc_lock_runlock;
 use crate::ext_apcu_apc_lock::apc_lock_rlock;
@@ -48,17 +49,6 @@ extern "C" {
     fn apc_cache_entry_release(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
     fn apc_cache_entry_incref(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
     fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_throw_error(

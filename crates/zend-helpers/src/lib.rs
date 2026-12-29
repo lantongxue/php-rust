@@ -6625,3 +6625,49 @@ pub type mbfl_convert_filter = _mbfl_convert_filter;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type FlushFunctionT = OptRustFn1<*mut core::ffi::c_void, core::ffi::c_int>;
 pub type OutputFunctionT = OptRustFn2<core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>;
+
+/// System-boundary isolation: canonical libc declarations,
+/// defined once (pure-Rust round 155). TU copies of these
+/// extern declarations are replaced by `use` of this module;
+/// unsafe remains only at the call sites and here.
+pub mod sys {
+    use ::core::ffi::{c_char, c_int, c_long, c_void};
+    extern "C" {
+        pub fn memcpy(__dest: *mut c_void, __src: *const c_void, __n: usize) -> *mut c_void;
+        pub fn memmove(__dest: *mut c_void, __src: *const c_void, __n: usize) -> *mut c_void;
+        pub fn memset(__s: *mut c_void, __c: c_int, __n: usize) -> *mut c_void;
+        pub fn memcmp(__s1: *const c_void, __s2: *const c_void, __n: usize) -> c_int;
+        pub fn memchr(__s: *const c_void, __c: c_int, __n: usize) -> *mut c_void;
+        pub fn strlen(__s: *const c_char) -> usize;
+        pub fn strcmp(__s1: *const c_char, __s2: *const c_char) -> c_int;
+        pub fn strncmp(__s1: *const c_char, __s2: *const c_char, __n: usize) -> c_int;
+        pub fn strchr(__s: *const c_char, __c: c_int) -> *mut c_char;
+        pub fn strrchr(__s: *const c_char, __c: c_int) -> *mut c_char;
+        pub fn strstr(__haystack: *const c_char, __needle: *const c_char) -> *mut c_char;
+        pub fn strdup(__s: *const c_char) -> *mut c_char;
+        pub fn strerror(__errnum: c_int) -> *mut c_char;
+        pub fn strcasecmp(__s1: *const c_char, __s2: *const c_char) -> c_int;
+        pub fn strncasecmp(__s1: *const c_char, __s2: *const c_char, __n: usize) -> c_int;
+        pub fn malloc(__size: usize) -> *mut c_void;
+        pub fn calloc(__nmemb: usize, __size: usize) -> *mut c_void;
+        pub fn realloc(__ptr: *mut c_void, __size: usize) -> *mut c_void;
+        pub fn free(__ptr: *mut c_void);
+        pub fn abort() -> !;
+        pub fn exit(__status: c_int) -> !;
+        pub fn getenv(__name: *const c_char) -> *mut c_char;
+        pub fn atol(__nptr: *const c_char) -> c_long;
+        pub fn abs(__x: c_int) -> c_int;
+        pub fn labs(__x: c_long) -> c_long;
+        pub fn close(__fd: c_int) -> c_int;
+        pub fn read(__fd: c_int, __buf: *mut c_void, __nbytes: usize) -> isize;
+        pub fn write(__fd: c_int, __buf: *const c_void, __n: usize) -> isize;
+        pub fn lseek(__fd: c_int, __offset: i64, __whence: c_int) -> i64;
+        pub fn unlink(__name: *const c_char) -> c_int;
+        pub fn access(__name: *const c_char, __type: c_int) -> c_int;
+        pub fn isatty(__fd: c_int) -> c_int;
+        pub fn getpid() -> i32;
+        pub fn sleep(__seconds: u32) -> u32;
+        pub fn usleep(__useconds: u32) -> c_int;
+        pub fn raise(__sig: c_int) -> c_int;
+    }
+}

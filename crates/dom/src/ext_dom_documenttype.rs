@@ -1,4 +1,5 @@
 use crate::ext_dom_domexception::php_dom_throw_error;
+use php_zend_helpers::sys::{strlen};
 use crate::ext_dom_php_dom::dom_namednodemap_class_entry;
 use crate::ext_dom_php_dom::dom_modern_dtd_namednodemap_class_entry;
 use crate::ext_dom_php_dom::dom_modern_documenttype_class_entry;
@@ -20,7 +21,6 @@ extern "C" {
         ns: *mut zend_string,
         handler: *const php_dom_obj_map_handler,
     );
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     static mut zend_empty_string: *mut zend_string;
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;

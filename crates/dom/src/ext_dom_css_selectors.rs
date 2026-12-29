@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{memset};
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_php_dom::dom_modern_nodelist_class_entry;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -37,11 +38,6 @@ extern "C" {
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
     fn lxb_selectors_destroy(selectors: *mut lxb_selectors_t);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

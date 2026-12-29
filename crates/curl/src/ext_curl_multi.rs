@@ -1,4 +1,5 @@
 use crate::ext_curl_interface::curl_ce;
+use php_zend_helpers::sys::{memcpy, strlen};
 use crate::ext_curl_interface::curl_cast_object;
 use crate::ext_curl_interface::php_curl_get_long;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -18,12 +19,6 @@ extern "C" {
     fn _php_setup_easy_copy_handlers(ch: *mut php_curl, source: *mut php_curl);
     fn _php_curl_verify_handlers(ch: *mut php_curl, reporterror: bool);
     fn _php_curl_cleanup_handle(_: *mut php_curl);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
     fn zend_throw_error(

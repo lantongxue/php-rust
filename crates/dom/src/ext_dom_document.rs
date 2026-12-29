@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{strlen, strncasecmp};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_warning;
@@ -77,12 +78,6 @@ extern "C" {
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,

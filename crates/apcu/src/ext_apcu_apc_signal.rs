@@ -2,13 +2,12 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc_sma::apc_sma_detach;
+use php_zend_helpers::sys::{free, getpid};
 use crate::ext_apcu_php_apc::apcu_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut apc_user_cache: *mut _apc_cache_t;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn getpid() -> __pid_t;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _erealloc(
         ptr: *mut ::core::ffi::c_void,

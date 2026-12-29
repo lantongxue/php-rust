@@ -1,4 +1,5 @@
 use crate::ext_date_lib_parse_date_scan_b::timelib_scan_b;
+use php_zend_helpers::sys::{memcpy, strchr, strcmp};
 use crate::ext_date_lib_timelib::timelib_time_tz_abbr_update;
 use crate::ext_date_lib_timelib::timelib_strncasecmp;
 extern "C" {
@@ -11,19 +12,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_long;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     fn pow(
         __x: ::core::ffi::c_double,
         __y: ::core::ffi::c_double,

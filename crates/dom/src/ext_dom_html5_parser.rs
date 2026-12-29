@@ -1,4 +1,5 @@
 use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_push_wo_cls;
+use php_zend_helpers::sys::{memcpy, memset, strchr, strcmp};
 use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns;
 use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_get_ns;
 use crate::ext_dom_php_dom::php_dom_create_html_doc;
@@ -54,24 +55,6 @@ extern "C" {
     static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     fn xmlCreateIntSubset(
         doc: xmlDocPtr,
         name: *const xmlChar,

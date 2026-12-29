@@ -1,4 +1,5 @@
 use crate::ext_dom_domexception::php_dom_throw_error;
+use php_zend_helpers::sys::{strlen};
 use crate::ext_dom_php_dom::dom_globals;
 use crate::ext_dom_php_dom::dom_object_get_node;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -8,7 +9,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;

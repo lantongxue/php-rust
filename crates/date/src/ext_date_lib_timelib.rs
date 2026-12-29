@@ -1,11 +1,5 @@
 extern "C" {
     fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn printf(__format: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn fabs(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
@@ -855,6 +849,7 @@ pub unsafe fn timelib_dump_rel_time(mut d: *mut timelib_rel_time) {
     printf(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
 use php_zend_helpers::toupper;
+use php_zend_helpers::sys::{memcpy, strlen};
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

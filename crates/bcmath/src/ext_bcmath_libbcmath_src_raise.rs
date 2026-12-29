@@ -1,4 +1,5 @@
 use crate::ext_bcmath_bcmath::bcmath_globals;
+use php_zend_helpers::sys::{memset};
 use crate::ext_bcmath_libbcmath_src_div::bc_divide;
 use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
 use crate::ext_bcmath_libbcmath_src_init::_bc_free_num_ex;
@@ -7,11 +8,6 @@ use crate::ext_bcmath_libbcmath_src_recmul::bc_multiply_vector;
 use crate::ext_bcmath_libbcmath_src_rmzero::_bc_rm_leading_zeros;
 use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(
         nmemb: size_t,
         size: size_t,

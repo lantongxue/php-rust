@@ -1,11 +1,6 @@
 use crate::ext_bcmath_bcmath::bcmath_globals;
+use php_zend_helpers::sys::{free, memset};
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_1792() -> *mut ::core::ffi::c_void;

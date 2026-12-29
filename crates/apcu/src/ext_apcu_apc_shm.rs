@@ -1,6 +1,6 @@
+use php_zend_helpers::sys::{strerror};
 extern "C" {
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,

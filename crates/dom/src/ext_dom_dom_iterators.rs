@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{memset};
 use crate::ext_dom_node::dom_node_get_node_name_attribute_or_element;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -7,11 +8,6 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
     static php_dom_obj_map_attributes: php_dom_obj_map_handler;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,
