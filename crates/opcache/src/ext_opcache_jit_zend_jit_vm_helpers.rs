@@ -1855,7 +1855,6 @@ macro_rules! vmh_fetch_obj_val_info {
 // execute_data/opline; the locals below
 // shadow them exactly as the C #else branch
 // declares its own execute_data/opline).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_trace_execute(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,

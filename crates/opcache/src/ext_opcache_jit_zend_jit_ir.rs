@@ -70,6 +70,120 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_init_func_run_time_cache_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_find_func_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_jmp_frameless_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_find_ns_func_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_invalid_method_call;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_invalid_method_call_tmp;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_unref_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_find_method_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_find_method_tmp_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_find_class_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_find_static_method_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_push_this_method_call_frame;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_push_static_method_call_frame;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_push_static_method_call_frame_tmp;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_extend_stack_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_int_extend_stack_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_symtable_find;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_hash_index_lookup_rw_no_packed;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_hash_index_lookup_rw;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_hash_lookup_rw;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_symtable_lookup_rw;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_symtable_lookup_w;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_undefined_op_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_r_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_is_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_isset_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_rw_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_w_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_str_offset_r_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_str_r_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_str_is_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_obj_r_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_obj_is_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_obj_w_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_dim_obj_rw_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_dim_fetch_w_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_dim_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_dim_op_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fast_assign_concat_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fast_concat_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fast_concat_tmp_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_isset_dim_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_free_call_frame;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_global_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_verify_arg_slow;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_verify_return_slow;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_obj_r_slow;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_obj_r_dynamic;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_obj_is_slow;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_obj_is_dynamic;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_obj_r_slow_ex;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_obj_r_dynamic_ex;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_obj_is_dynamic_ex;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_handle_fetch_obj_flags;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_fetch_obj_w_slow;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_check_array_promotion;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_create_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_extract_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_vm_stack_free_args_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_const_to_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_tmp_to_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_var_to_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_cv_to_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_const_to_typed_ref2;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_tmp_to_typed_ref2;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_var_to_typed_ref2;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_cv_to_typed_ref2;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_pre_inc_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_pre_dec_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_post_inc_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_post_dec_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_op_to_typed_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_op_to_typed_ref_tmp;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_only_vars_by_reference;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_invalid_array_use;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_invalid_array_access;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_nan_coerced_to_type_warning;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_invalid_property_read;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_invalid_property_write;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_invalid_property_incdec;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_invalid_property_assign;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_invalid_property_assign_op;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_prepare_assign_dim_ref;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_pre_inc;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_pre_dec;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_array_free;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_zval_array_dup;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_add_arrays_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_obj_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_to_typed_prop;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_op_to_typed_prop;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_assign_obj_op_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_inc_typed_prop;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_dec_typed_prop;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_pre_inc_typed_prop;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_pre_dec_typed_prop;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_post_inc_typed_prop;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_post_dec_typed_prop;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_pre_inc_obj_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_pre_dec_obj_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_post_inc_obj_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_post_dec_obj_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_uninit_static_prop;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_free_trampoline_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_exception_in_interrupt_handler_helper;
+use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_rope_end;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_trace_execute;
+use crate::ext_opcache_zend_accelerator::accel_shared_globals;
+use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_unlock;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_register_xlat_entry;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_get_xlat_entry;
+use crate::ext_opcache_zend_shared_alloc::zend_accel_in_shm;
 use ::core::ffi::{c_char, c_int, c_void};
 
 use crate::ext_opcache_jit_ir::{
@@ -464,6 +578,12 @@ pub fn rc_may_be_n(info: u32) -> bool {
 pub type zend_vm_opcode_handler_t = php_zend_layout::OptExternFn1<*mut c_void, *mut c_void>;
 
 extern "C" {
+    // zend_shared_alloc.h (SHM_PROTECT /
+    // SHM_UNPROTECT, ZendAccelerator.h:357-370).
+    fn zend_accel_shared_protect(protected: bool);
+    // sizeof(zend_accel_globals) == 440
+    // (probed), only protect_memory@54 is read.
+    static mut accel_globals: [u8; 440];
     fn zend_hash_index_lookup(ht: *mut HashTable, h: zend_ulong) -> *mut zval;
     fn _erealloc(ptr: *mut c_void, size: usize) -> *mut c_void;
     /// executor_globals (zend_compile.c); EG(exception) is
@@ -1406,7 +1526,6 @@ pub fn zend_jit_ref_snapshot_equals(
     (*a).reg == (*b).reg && (!ir_reg_spilled((*a).reg) || (*a).ref_ == (*b).ref_)
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_snapshot_handler(
     ctx: *mut ir_ctx,
     snapshot_ref: ir_ref,
@@ -3104,7 +3223,6 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_accel_error_noreturn(level: c_int, format: *const c_char, ...) -> !;
     static mut stderr: *mut libc::FILE;
     fn fprintf(stream: *mut libc::FILE, format: *const c_char, ...) -> c_int;
 }
@@ -3133,41 +3251,6 @@ macro_rules! jit_deferred_abort {
 // the jit_deferred_abort! stubs of these names;
 // only their addresses are taken here.
 extern "C" {
-    fn zend_jit_jmp_frameless_helper();
-    fn zend_jit_undefined_op_helper();
-    fn zend_jit_extend_stack_helper();
-    fn zend_jit_int_extend_stack_helper();
-    fn zend_jit_init_func_run_time_cache_helper();
-    fn zend_jit_find_func_helper();
-    fn zend_jit_find_ns_func_helper();
-    fn zend_jit_invalid_method_call();
-    fn zend_jit_invalid_method_call_tmp();
-    fn zend_jit_unref_helper();
-    fn zend_jit_find_method_helper();
-    fn zend_jit_find_method_tmp_helper();
-    fn zend_jit_find_class_helper();
-    fn zend_jit_find_static_method_helper();
-    fn zend_jit_push_this_method_call_frame();
-    fn zend_jit_push_static_method_call_frame();
-    fn zend_jit_push_static_method_call_frame_tmp();
-    fn zend_jit_hash_index_lookup_rw();
-    fn zend_jit_hash_index_lookup_rw_no_packed();
-    fn zend_jit_symtable_find();
-    fn zend_jit_symtable_lookup_rw();
-    fn zend_jit_symtable_lookup_w();
-    fn zend_jit_hash_lookup_rw();
-    fn zend_jit_fetch_dim_r_helper();
-    fn zend_jit_fetch_dim_isset_helper();
-    fn zend_jit_fetch_dim_is_helper();
-    fn zend_jit_fetch_dim_rw_helper();
-    fn zend_jit_fetch_dim_w_helper();
-    fn zend_jit_fetch_dim_str_offset_r_helper();
-    fn zend_jit_fetch_dim_str_r_helper();
-    fn zend_jit_fetch_dim_str_is_helper();
-    fn zend_jit_fetch_dim_obj_r_helper();
-    fn zend_jit_fetch_dim_obj_is_helper();
-    fn zend_jit_fetch_dim_obj_w_helper();
-    fn zend_jit_fetch_dim_obj_rw_helper();
 }
 
 // Round 603: zend_jit_helpers.c remainder
@@ -3176,77 +3259,6 @@ extern "C" {
 // replacing all remaining jit_deferred_abort!
 // stubs; only addresses taken here.
 extern "C" {
-    fn zend_jit_exception_in_interrupt_handler_helper();
-    fn zend_jit_pre_inc();
-    fn zend_jit_pre_dec();
-    fn zend_jit_pre_inc_typed_ref();
-    fn zend_jit_pre_dec_typed_ref();
-    fn zend_jit_post_inc_typed_ref();
-    fn zend_jit_post_dec_typed_ref();
-    fn zend_jit_add_arrays_helper();
-    fn zend_jit_fast_assign_concat_helper();
-    fn zend_jit_fast_concat_helper();
-    fn zend_jit_fast_concat_tmp_helper();
-    fn zend_jit_assign_op_to_typed_ref();
-    fn zend_jit_assign_op_to_typed_ref_tmp();
-    fn zend_jit_assign_const_to_typed_ref();
-    fn zend_jit_assign_tmp_to_typed_ref();
-    fn zend_jit_assign_var_to_typed_ref();
-    fn zend_jit_assign_cv_to_typed_ref();
-    fn zend_jit_assign_const_to_typed_ref2();
-    fn zend_jit_assign_tmp_to_typed_ref2();
-    fn zend_jit_assign_var_to_typed_ref2();
-    fn zend_jit_assign_cv_to_typed_ref2();
-    fn zend_jit_nan_coerced_to_type_warning();
-    fn zend_jit_free_trampoline_helper();
-    fn zend_jit_only_vars_by_reference();
-    fn zend_jit_vm_stack_free_args_helper();
-    fn zend_jit_free_call_frame();
-    fn zend_jit_verify_arg_slow();
-    fn zend_jit_verify_return_slow();
-    fn zend_jit_fetch_global_helper();
-    fn zend_jit_rope_end();
-    fn zend_jit_assign_dim_fetch_w_helper();
-    fn zend_jit_invalid_array_use();
-    fn zend_jit_invalid_array_access();
-    fn zend_jit_prepare_assign_dim_ref();
-    fn zend_jit_zval_array_dup();
-    fn zend_jit_isset_dim_helper();
-    fn zend_jit_assign_dim_helper();
-    fn zend_jit_assign_dim_op_helper();
-    fn zend_jit_invalid_property_read();
-    fn zend_jit_invalid_property_write();
-    fn zend_jit_invalid_property_assign();
-    fn zend_jit_fetch_obj_r_slow();
-    fn zend_jit_fetch_obj_r_slow_ex();
-    fn zend_jit_fetch_obj_is_slow();
-    fn zend_jit_fetch_obj_r_dynamic();
-    fn zend_jit_fetch_obj_r_dynamic_ex();
-    fn zend_jit_fetch_obj_is_dynamic();
-    fn zend_jit_fetch_obj_is_dynamic_ex();
-    fn zend_jit_check_array_promotion();
-    fn zend_jit_create_typed_ref();
-    fn zend_jit_extract_helper();
-    fn zend_jit_fetch_obj_w_slow();
-    fn zend_jit_assign_to_typed_prop();
-    fn zend_jit_assign_obj_helper();
-    fn zend_jit_invalid_property_assign_op();
-    fn zend_jit_invalid_property_incdec();
-    fn zend_jit_assign_op_to_typed_prop();
-    fn zend_jit_assign_obj_op_helper();
-    fn zend_jit_inc_typed_prop();
-    fn zend_jit_dec_typed_prop();
-    fn zend_jit_pre_inc_typed_prop();
-    fn zend_jit_pre_dec_typed_prop();
-    fn zend_jit_post_inc_typed_prop();
-    fn zend_jit_post_dec_typed_prop();
-    fn zend_jit_pre_inc_obj_helper();
-    fn zend_jit_pre_dec_obj_helper();
-    fn zend_jit_post_inc_obj_helper();
-    fn zend_jit_post_dec_obj_helper();
-    fn zend_jit_uninit_static_prop();
-    fn zend_handle_fetch_obj_flags();
-    fn zend_jit_array_free();
 }
 
 // vm_helpers bodies (round 601 module); builders
@@ -13144,7 +13156,6 @@ pub const CLOSURE_THIS_PTR_TYPE_OFFSET: usize = 320;
 pub const CLOSURE_CALLED_SCOPE_OFFSET: usize = 328;
 
 extern "C" {
-    fn zend_accel_in_shm(ptr: *mut c_void) -> bool;
 }
 
 // zend_jit_helpers.c bodies land with the helpers
@@ -35588,10 +35599,6 @@ pub struct zend_accel_shared_globals {
 }
 
 extern "C" {
-    // zend_shared_alloc.h (ext/opcache).
-    fn zend_shared_alloc(size: usize) -> *mut c_void;
-    // ZendAccelerator.h:309 (ZCSG pointer).
-    static mut accel_shared_globals: *mut zend_accel_shared_globals;
     // zend_smart_str.h:27,29 (ZEND_FASTCALL is a no-op
     // on x86_64 SysV).
     fn smart_str_ferealloc(str_: *mut smart_str, len: usize, fallible: bool) -> bool;
@@ -56400,14 +56407,7 @@ pub struct zend_persistent_script {
 extern "C" {
     // zend_shared_alloc.h:179-180.
     fn zend_shared_alloc_lock();
-    fn zend_shared_alloc_unlock();
-    // zend_shared_alloc.h (SHM_PROTECT /
-    // SHM_UNPROTECT, ZendAccelerator.h:357-370).
-    fn zend_accel_shared_protect(protected: bool);
     // ZendAccelerator.h:321 (ZCG, non-ZTS);
-    // sizeof(zend_accel_globals) == 440
-    // (probed), only protect_memory@54 is read.
-    static mut accel_globals: [u8; 440];
     // zend_jit.h:158-159; bodies zend_jit.c:
     // 3618/3653 land with that chunk (see
     // header).
@@ -58091,14 +58091,6 @@ pub struct zend_execute_data {
 // vm_helpers module (extern symbol; declared here
 // for the trace callers below).
 extern "C" {
-    fn zend_jit_trace_execute(
-        execute_data: *mut zend_execute_data,
-        opline: *const zend_op,
-        trace_buffer: *mut zend_jit_trace_rec,
-        start: u8,
-        is_megamorphic: u32,
-        ret_depth: c_int,
-    ) -> zend_jit_trace_stop;
 }
 
 // shm_protect/shm_unprotect: part A above.
@@ -59824,10 +59816,6 @@ pub static mut zend_jit_func_trace_counter_handler: zend_vm_opcode_handler_t = N
 pub static mut zend_jit_loop_trace_counter_handler: zend_vm_opcode_handler_t = None;
 
 extern "C" {
-    fn zend_shared_alloc_register_xlat_entry(
-        key: *const c_void,
-        value: *const c_void,
-    );
     fn free(ptr: *mut c_void);
 }
 
@@ -67697,8 +67685,6 @@ extern "C" {
         script: *mut zend_script,
         call_graph: *mut zend_call_graph,
     );
-    // zend_shared_alloc.h:190.
-    fn zend_shared_alloc_get_xlat_entry(key: *const c_void) -> *mut c_void;
     // zend_errors.h (variadic).
     fn zend_error(level: c_int, format: *const c_char, ...);
     // zend_operators.h:513 (ZEND_FASTCALL: no-op on

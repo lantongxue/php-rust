@@ -1,3 +1,25 @@
+use crate::ext_mbstring_libmbfl_filters_mbfilter_utf16::init_convert_utf16;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_encoding::mbfl_no_encoding2name;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_language::mbfl_name2no_language;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_language::mbfl_no_language2name;
+use crate::ext_mbstring_mb_gpc::mbstr_treat_data;
+use crate::ext_mbstring_mb_gpc::php_mb_post_handler;
+use crate::ext_mbstring_php_mbregex::php_mb_oniguruma_version;
+use crate::ext_mbstring_php_mbregex::php_mb_regex_globals_alloc;
+use crate::ext_mbstring_php_mbregex::zm_startup_mb_regex;
+use crate::ext_mbstring_php_mbregex::zm_shutdown_mb_regex;
+use crate::ext_mbstring_php_mbregex::zif_mb_regex_encoding;
+use crate::ext_mbstring_php_mbregex::zif_mb_ereg;
+use crate::ext_mbstring_php_mbregex::zif_mb_eregi;
+use crate::ext_mbstring_php_mbregex::zif_mb_ereg_replace;
+use crate::ext_mbstring_php_mbregex::zif_mb_eregi_replace;
+use crate::ext_mbstring_php_mbregex::zif_mb_ereg_replace_callback;
+use crate::ext_mbstring_php_mbregex::zif_mb_split;
+use crate::ext_mbstring_php_mbregex::zif_mb_ereg_match;
+use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search_pos;
+use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search_regs;
+use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search_init;
+use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search_getpos;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, __m256i, _mm256_alignr_epi8, _mm256_and_si256, _mm256_cmpeq_epi8, _mm256_cmpgt_epi8,
@@ -32,6 +54,80 @@ pub type __m128i_u = __m128i;
 pub type __m256i_u = __m256i;
 
 extern "C" {
+    fn zm_info_mb_regex(zend_module: *mut zend_module_entry);
+    fn zm_deactivate_mb_regex(
+        type_0: ::core::ffi::c_int,
+        module_number: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn zm_activate_mb_regex(
+        type_0: ::core::ffi::c_int,
+        module_number: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn zif_mb_regex_set_options(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_mb_ereg_search_setpos(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_mb_ereg_search_getregs(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_mb_ereg_search(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn php_unicode_convert_case(
+        case_mode: php_case_mode,
+        srcstr: *const ::core::ffi::c_char,
+        srclen: size_t,
+        src_encoding: *const mbfl_encoding,
+        dst_encoding: *const mbfl_encoding,
+        illegal_mode: ::core::ffi::c_int,
+        illegal_substchar: uint32_t,
+    ) -> *mut zend_string;
+    fn php_mb_regex_set_mbctype(enc: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    fn php_mb_regex_set_default_mbctype(encname: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    fn php_mb_regex_globals_free(pglobals: *mut zend_mb_regex_globals);
+    fn mbfl_strcut(
+        string: *mut mbfl_string,
+        result: *mut mbfl_string,
+        from: size_t,
+        length: size_t,
+    ) -> *mut mbfl_string;
+    fn mbfl_no2language(no_language: mbfl_no_language) -> *const mbfl_language;
+    fn mbfl_no2encoding(no_encoding: mbfl_no_encoding) -> *const mbfl_encoding;
+    fn mbfl_name2encoding_ex(
+        name: *const ::core::ffi::c_char,
+        name_len: size_t,
+    ) -> *const mbfl_encoding;
+    fn mbfl_name2encoding(name: *const ::core::ffi::c_char) -> *const mbfl_encoding;
+    fn mbfl_get_supported_encodings() -> *mut *const mbfl_encoding;
+    static mbfl_encoding_uuencode: mbfl_encoding;
+    static mbfl_encoding_utf16le: mbfl_encoding;
+    static mbfl_encoding_utf16be: mbfl_encoding;
+    static mbfl_encoding_ucs4be: mbfl_encoding;
+    static mbfl_encoding_sjis_mac: mbfl_encoding;
+    static mbfl_encoding_qprint: mbfl_encoding;
+    fn mbfl_encoding_preferred_mime_name(
+        encoding: *const mbfl_encoding,
+    ) -> *const ::core::ffi::c_char;
+    static mbfl_encoding_pass: mbfl_encoding;
+    static mbfl_encoding_html_ent: mbfl_encoding;
+    static mbfl_encoding_base64: mbfl_encoding;
+    static mbfl_encoding_ascii: mbfl_encoding;
+    static mbfl_encoding_8bit: mbfl_encoding;
+    fn mb_fast_convert(
+        in_0: *mut ::core::ffi::c_uchar,
+        in_len: size_t,
+        from: *const mbfl_encoding,
+        to: *const mbfl_encoding,
+        replacement_char: uint32_t,
+        error_mode: ::core::ffi::c_uint,
+        num_errors: *mut ::core::ffi::c_uint,
+    ) -> *mut zend_string;
+    fn mb_convert_kana_codepoint(
+        c: uint32_t,
+        next: uint32_t,
+        consumed: *mut bool,
+        second: *mut uint32_t,
+        mode: ::core::ffi::c_int,
+    ) -> uint32_t;
+    fn _php_mb_encoding_handler_ex(
+        info: *const php_mb_encoding_handler_info_t,
+        arg: *mut zval,
+        res: *mut ::core::ffi::c_char,
+    ) -> *const mbfl_encoding;
 
 
 
@@ -424,42 +520,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn sapi_read_standard_form_data();
     static mbfl_encoding_utf8: mbfl_encoding;
-    fn mbfl_name2encoding(name: *const ::core::ffi::c_char) -> *const mbfl_encoding;
-    fn mbfl_name2encoding_ex(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-    ) -> *const mbfl_encoding;
-    fn mbfl_no2encoding(no_encoding: mbfl_no_encoding) -> *const mbfl_encoding;
-    fn mbfl_get_supported_encodings() -> *mut *const mbfl_encoding;
-    fn mbfl_no_encoding2name(no_encoding: mbfl_no_encoding) -> *const ::core::ffi::c_char;
-    fn mbfl_encoding_preferred_mime_name(
-        encoding: *const mbfl_encoding,
-    ) -> *const ::core::ffi::c_char;
-    fn mb_fast_convert(
-        in_0: *mut ::core::ffi::c_uchar,
-        in_len: size_t,
-        from: *const mbfl_encoding,
-        to: *const mbfl_encoding,
-        replacement_char: uint32_t,
-        error_mode: ::core::ffi::c_uint,
-        num_errors: *mut ::core::ffi::c_uint,
-    ) -> *mut zend_string;
-    fn mbfl_no2language(no_language: mbfl_no_language) -> *const mbfl_language;
-    fn mbfl_name2no_language(name: *const ::core::ffi::c_char) -> mbfl_no_language;
-    fn mbfl_no_language2name(no_language: mbfl_no_language) -> *const ::core::ffi::c_char;
-    fn mbfl_strcut(
-        string: *mut mbfl_string,
-        result: *mut mbfl_string,
-        from: size_t,
-        length: size_t,
-    ) -> *mut mbfl_string;
-    fn mb_convert_kana_codepoint(
-        c: uint32_t,
-        next: uint32_t,
-        consumed: *mut bool,
-        second: *mut uint32_t,
-        mode: ::core::ffi::c_int,
-    ) -> uint32_t;
     fn php_trim(
         str: *mut zend_string,
         what: *const ::core::ffi::c_char,
@@ -506,20 +566,10 @@ extern "C" {
         _: *mut pcre2_match_data_8,
         _: *mut pcre2_match_context_8,
     ) -> ::core::ffi::c_int;
-    static mbfl_encoding_8bit: mbfl_encoding;
-    static mbfl_encoding_pass: mbfl_encoding;
     fn php_pcre_mctx() -> *mut pcre2_match_context_8;
     fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
     fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
     fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    static mbfl_encoding_base64: mbfl_encoding;
-    static mbfl_encoding_qprint: mbfl_encoding;
-    static mbfl_encoding_html_ent: mbfl_encoding;
-    static mbfl_encoding_uuencode: mbfl_encoding;
-    static mbfl_encoding_ucs4be: mbfl_encoding;
-    static mbfl_encoding_utf16be: mbfl_encoding;
-    static mbfl_encoding_utf16le: mbfl_encoding;
-    fn init_convert_utf16();
     fn rfc1867_post_handler(
         content_type_dup: *mut ::core::ffi::c_char,
         arg: *mut ::core::ffi::c_void,
@@ -536,71 +586,8 @@ extern "C" {
         content_type_dup: *mut ::core::ffi::c_char,
         arg: *mut ::core::ffi::c_void,
     );
-    fn php_unicode_convert_case(
-        case_mode: php_case_mode,
-        srcstr: *const ::core::ffi::c_char,
-        srclen: size_t,
-        src_encoding: *const mbfl_encoding,
-        dst_encoding: *const mbfl_encoding,
-        illegal_mode: ::core::ffi::c_int,
-        illegal_substchar: uint32_t,
-    ) -> *mut zend_string;
-    static mbfl_encoding_ascii: mbfl_encoding;
-    fn php_mb_post_handler(
-        content_type_dup: *mut ::core::ffi::c_char,
-        arg: *mut ::core::ffi::c_void,
-    );
-    fn mbstr_treat_data(
-        arg: ::core::ffi::c_int,
-        str: *mut ::core::ffi::c_char,
-        destArray: *mut zval,
-    );
-    fn _php_mb_encoding_handler_ex(
-        info: *const php_mb_encoding_handler_info_t,
-        arg: *mut zval,
-        res: *mut ::core::ffi::c_char,
-    ) -> *const mbfl_encoding;
-    fn zm_startup_mb_regex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_mb_regex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_activate_mb_regex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_deactivate_mb_regex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_info_mb_regex(zend_module: *mut zend_module_entry);
-    static mut php_mb_oniguruma_version: [::core::ffi::c_char; 256];
-    fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals;
-    fn php_mb_regex_globals_free(pglobals: *mut zend_mb_regex_globals);
-    fn php_mb_regex_set_mbctype(enc: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn php_mb_regex_set_default_mbctype(encname: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn zif_mb_regex_encoding(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_eregi(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_replace(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_eregi_replace(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_replace_callback(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_split(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_match(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_search(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_search_pos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_search_regs(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_search_init(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_search_getregs(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_search_getpos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_ereg_search_setpos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mb_regex_set_options(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    static mbfl_encoding_sjis_mac: mbfl_encoding;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

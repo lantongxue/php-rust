@@ -1,4 +1,7 @@
+use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc;
 extern "C" {
+    static mut accel_globals: zend_accel_globals;
 
 
 
@@ -7,13 +10,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_accel_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    static mut accel_globals: zend_accel_globals;
-    fn zend_shared_alloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
 }
@@ -253,7 +249,6 @@ static prime_numbers: php_zend_helpers::SyncStatic<[uint32_t; 18]> = php_zend_he
     1048793 as ::core::ffi::c_int as uint32_t,
 ]);
 static mut num_prime_numbers: uint32_t = 0;
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_hash_clean(mut accel_hash: *mut zend_accel_hash) {
     (*accel_hash).num_entries = 0 as uint32_t;
     (*accel_hash).num_direct_entries = 0 as uint32_t;
@@ -264,7 +259,6 @@ pub unsafe extern "C" fn zend_accel_hash_clean(mut accel_hash: *mut zend_accel_h
             .wrapping_mul((*accel_hash).max_num_entries as size_t),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_hash_init(
     mut accel_hash: *mut zend_accel_hash,
     mut hash_size: uint32_t,
@@ -309,7 +303,6 @@ pub unsafe extern "C" fn zend_accel_hash_init(
             .wrapping_mul((*accel_hash).max_num_entries as size_t),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_hash_update(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
@@ -422,14 +415,12 @@ unsafe extern "C" fn zend_accel_hash_find_ex(
     }
     return NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_hash_find(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
 ) -> *mut ::core::ffi::c_void {
     return zend_accel_hash_find_ex(accel_hash, key, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_hash_find_entry(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,

@@ -1,4 +1,12 @@
 extern "C" {
+    fn php_mb_mbchar_bytes(s: *const ::core::ffi::c_char, enc: *const mbfl_encoding) -> size_t;
+    fn php_mb_check_encoding(
+        input: *const ::core::ffi::c_char,
+        length: size_t,
+        encoding: *const mbfl_encoding,
+    ) -> bool;
+    static mut mbstring_globals: zend_mbstring_globals;
+    fn mbfl_name2encoding(name: *const ::core::ffi::c_char) -> *const mbfl_encoding;
 
 
 
@@ -166,7 +174,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static mut mbstring_globals: zend_mbstring_globals;
     static mut OnigEncodingASCII: OnigEncodingType;
     static mut OnigEncodingISO_8859_1: OnigEncodingType;
     static mut OnigEncodingISO_8859_2: OnigEncodingType;
@@ -269,13 +276,6 @@ extern "C" {
         limit: ::core::ffi::c_ulong,
     ) -> ::core::ffi::c_int;
     static mbfl_encoding_utf8: mbfl_encoding;
-    fn mbfl_name2encoding(name: *const ::core::ffi::c_char) -> *const mbfl_encoding;
-    fn php_mb_mbchar_bytes(s: *const ::core::ffi::c_char, enc: *const mbfl_encoding) -> size_t;
-    fn php_mb_check_encoding(
-        input: *const ::core::ffi::c_char,
-        length: size_t,
-        encoding: *const mbfl_encoding,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -845,7 +845,6 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-#[no_mangle]
 pub static mut php_mb_oniguruma_version: [::core::ffi::c_char; 256] = [0; 256];
 unsafe extern "C" fn php_mb_regex_free_cache(mut el: *mut zval) {
     onig_free((*el).value.ptr as OnigRegex);
@@ -865,7 +864,6 @@ unsafe fn _php_mb_regex_globals_ctor(
     (*pglobals).regex_default_syntax = &raw mut OnigSyntaxRuby;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
     let mut pglobals: *mut zend_mb_regex_globals = (if true {
         __zend_malloc(::core::mem::size_of::<zend_mb_regex_globals>() as size_t)
@@ -960,7 +958,6 @@ pub unsafe extern "C" fn php_mb_regex_globals_free(mut pglobals: *mut zend_mb_re
         _efree(pglobals as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -976,7 +973,6 @@ pub unsafe extern "C" fn zm_startup_mb_regex(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1766,7 +1762,6 @@ unsafe fn mb_regex_substitute(
         smart_str_appendl(pbuf, p, eos.offset_from(p) as ::core::ffi::c_long as size_t);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_regex_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1960,14 +1955,12 @@ unsafe fn _php_mb_regex_ereg_exec(
         onig_region_free(regs, 1 as ::core::ffi::c_int);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_ereg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     _php_mb_regex_ereg_exec(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_eregi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2269,7 +2262,6 @@ unsafe fn _php_mb_regex_ereg_replace_exec(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_ereg_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2281,7 +2273,6 @@ pub unsafe extern "C" fn zif_mb_ereg_replace(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_eregi_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2293,7 +2284,6 @@ pub unsafe extern "C" fn zif_mb_eregi_replace(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_ereg_replace_callback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2305,7 +2295,6 @@ pub unsafe extern "C" fn zif_mb_ereg_replace_callback(
         1 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_split(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2442,7 +2431,6 @@ pub unsafe extern "C" fn zif_mb_split(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_ereg_match(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2743,21 +2731,18 @@ pub unsafe extern "C" fn zif_mb_ereg_search(
 ) {
     _php_mb_regex_ereg_search_exec(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_ereg_search_pos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     _php_mb_regex_ereg_search_exec(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_ereg_search_regs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     _php_mb_regex_ereg_search_exec(execute_data, return_value, 2 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_ereg_search_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2927,7 +2912,6 @@ pub unsafe extern "C" fn zif_mb_ereg_search_getregs(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mb_ereg_search_getpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

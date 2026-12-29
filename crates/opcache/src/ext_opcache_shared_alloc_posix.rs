@@ -122,7 +122,6 @@ unsafe extern "C" fn detach_segment(
 extern "C" fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment_posix>() as size_t;
 }
-#[no_mangle]
 pub static mut zend_alloc_posix_handlers: zend_shared_memory_handlers = unsafe {
     zend_shared_memory_handlers {
         create_segments: ::core::mem::transmute::<

@@ -1,4 +1,36 @@
+use crate::ext_opcache_zend_accelerator::accel_shared_globals;
+use crate::ext_opcache_zend_accelerator::accel_startup_ok;
+use crate::ext_opcache_zend_accelerator::zps_api_failure_reason;
+use crate::ext_opcache_zend_accelerator::file_cache_only;
+use crate::ext_opcache_zend_accelerator::accel_make_persistent_key;
+use crate::ext_opcache_zend_accelerator::zend_accel_invalidate;
+use crate::ext_opcache_zend_accelerator::zm_activate_zend_accelerator;
+use crate::ext_opcache_zend_accelerator::accel_post_deactivate;
+use crate::ext_opcache_zend_accelerator::start_accel_extension;
+use crate::ext_opcache_zend_accelerator::accel_shutdown;
+use crate::ext_opcache_zend_accelerator::zend_accel_schedule_restart;
+use crate::ext_opcache_zend_accelerator::accelerator_shm_read_lock;
+use crate::ext_opcache_zend_accelerator::accelerator_shm_read_unlock;
+use crate::ext_opcache_zend_accelerator_blacklist::accel_blacklist;
+use crate::ext_opcache_zend_accelerator_blacklist::zend_accel_blacklist_apply;
+use crate::ext_opcache_zend_accelerator_hash::zend_accel_hash_find;
+use crate::ext_opcache_zend_file_cache::zend_file_cache_script_load_ex;
+use crate::ext_opcache_zend_shared_alloc::smm_shared_globals;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_unlock;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_get_free_memory;
+use crate::ext_opcache_zend_shared_alloc::zend_accel_get_shared_model;
 extern "C" {
+    fn zend_jit_blacklist_function(op_array: *mut zend_op_array);
+    fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
+    fn validate_timestamp_and_record_ex(
+        persistent_script: *mut zend_persistent_script,
+        file_handle: *mut zend_file_handle,
+    ) -> zend_result;
+    fn persistent_compile_file(
+        file_handle: *mut zend_file_handle,
+        type_0: ::core::ffi::c_int,
+    ) -> *mut zend_op_array;
+    static mut accel_globals: zend_accel_globals;
 
 
 
@@ -227,52 +259,8 @@ extern "C" {
         str: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_accel_hash_find(
-        accel_hash: *mut zend_accel_hash,
-        key: *mut zend_string,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    static mut accel_startup_ok: bool;
-    static mut file_cache_only: bool;
-    static mut accel_shared_globals: *mut zend_accel_shared_globals;
-    static mut accel_globals: zend_accel_globals;
-    static mut zps_api_failure_reason: *const ::core::ffi::c_char;
-    fn start_accel_extension();
-    fn accel_shutdown();
-    fn zm_activate_zend_accelerator(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn accel_post_deactivate() -> zend_result;
-    fn zend_accel_schedule_restart(reason: zend_accel_restart_reason);
-    fn validate_timestamp_and_record_ex(
-        persistent_script: *mut zend_persistent_script,
-        file_handle: *mut zend_file_handle,
-    ) -> zend_result;
-    fn zend_accel_invalidate(filename: *mut zend_string, force: bool) -> zend_result;
-    fn accelerator_shm_read_lock() -> zend_result;
-    fn accelerator_shm_read_unlock();
-    fn accel_make_persistent_key(path: *mut zend_string) -> *mut zend_string;
-    fn persistent_compile_file(
-        file_handle: *mut zend_file_handle,
-        type_0: ::core::ffi::c_int,
-    ) -> *mut zend_op_array;
     fn zend_get_closure_method_def(obj: *mut zend_object) -> *const zend_function;
-    static mut smm_shared_globals: *mut zend_smm_shared_globals;
     fn zend_shared_alloc_lock();
-    fn zend_shared_alloc_unlock();
-    fn zend_shared_alloc_get_free_memory() -> size_t;
-    fn zend_accel_get_shared_model() -> *const ::core::ffi::c_char;
-    static mut accel_blacklist: zend_blacklist;
-    fn zend_accel_blacklist_apply(
-        blacklist: *mut zend_blacklist,
-        func: blacklist_apply_func_arg_t,
-        argument: *mut ::core::ffi::c_void,
-    );
-    fn zend_file_cache_script_load_ex(
-        file_handle: *mut zend_file_handle,
-        validate_only: bool,
-    ) -> *mut zend_persistent_script;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
@@ -295,7 +283,6 @@ extern "C" {
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn zend_jit_status(ret: *mut zval);
-    fn zend_jit_blacklist_function(op_array: *mut zend_op_array);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1937,7 +1924,6 @@ unsafe extern "C" fn zm_startup_zend_accelerator(
     start_accel_extension();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_register_ini_entries() {
     let mut module: *mut zend_module_entry = zend_hash_str_find_ptr_lc(
         &raw mut module_registry,
@@ -1950,7 +1936,6 @@ pub unsafe extern "C" fn zend_accel_register_ini_entries() {
         (*module).type_0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_override_file_functions() {
     let mut old_function: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)

@@ -1,6 +1,6 @@
 extern "C" {
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mbfl_encoding_pass: mbfl_encoding;
+    fn _efree(ptr: *mut ::core::ffi::c_void);
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

@@ -144,6 +144,8 @@
 
 #![allow(non_camel_case_types, non_snake_case, dead_code, unused_assignments)]
 
+use crate::ext_opcache_jit_ir_dasm::dasm_put;
+use crate::ext_opcache_jit_zend_jit_ir::zend_jit_snapshot_handler;
 use ::core::ffi::{c_char, c_int, c_void};
 
 use crate::ext_opcache_jit_ir::*;
@@ -207,15 +209,7 @@ use crate::ext_opcache_jit_ir_strtab::ir_strtab_find;
 // were externs in rounds 566-568 are real definitions
 // at the end of this file since round 569.
 extern "C" {
-    fn dasm_put(Dst: *mut *mut dasm_State, start: c_int, ...);
-    // IR_SNAPSHOT_HANDLER_DCL (ir_php.h:14-18); defined
-    // by the zend_jit TU, not yet translated.
-    fn zend_jit_snapshot_handler(
-        ctx: *mut ir_ctx,
-        snapshot_ref: ir_ref,
-        snapshot: *mut ir_insn,
-        addr: *mut c_void,
-    ) -> *mut c_void;
+    // IR_SNAPSHOT_HANDLER_DCL (ir_php.h:14-18);
 }
 
 /// `typedef uint64_t ir_mem` (ir_emit_x86.h:1483,

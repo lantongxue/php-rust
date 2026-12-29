@@ -172,7 +172,6 @@ pub struct _mbfl_wchar_device {
 pub type mbfl_wchar_device = _mbfl_wchar_device;
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 pub const MBFL_MEMORY_DEVICE_ALLOC_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_init(
     mut device: *mut mbfl_memory_device,
     mut initsz: size_t,

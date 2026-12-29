@@ -1,4 +1,20 @@
 extern "C" {
+    static vtbl_uuencode_8bit: mbfl_convert_vtbl;
+    static vtbl_qprint_8bit: mbfl_convert_vtbl;
+    static vtbl_pass: mbfl_convert_vtbl;
+    static vtbl_b64_8bit: mbfl_convert_vtbl;
+    static vtbl_8bit_qprint: mbfl_convert_vtbl;
+    static vtbl_8bit_b64: mbfl_convert_vtbl;
+    fn mbfl_no2encoding(no_encoding: mbfl_no_encoding) -> *const mbfl_encoding;
+    fn mbfl_filter_output_null(
+        c: ::core::ffi::c_int,
+        data: *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    static mbfl_encoding_wchar: mbfl_encoding;
+    static mbfl_encoding_uuencode: mbfl_encoding;
+    static mbfl_encoding_qprint: mbfl_encoding;
+    static mbfl_encoding_base64: mbfl_encoding;
+    static mbfl_encoding_8bit: mbfl_encoding;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _safe_erealloc(
@@ -46,22 +62,6 @@ extern "C" {
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
     static mbfl_encoding_utf8: mbfl_encoding;
-    fn mbfl_no2encoding(no_encoding: mbfl_no_encoding) -> *const mbfl_encoding;
-    fn mbfl_filter_output_null(
-        c: ::core::ffi::c_int,
-        data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    static vtbl_pass: mbfl_convert_vtbl;
-    static mbfl_encoding_8bit: mbfl_encoding;
-    static mbfl_encoding_wchar: mbfl_encoding;
-    static mbfl_encoding_base64: mbfl_encoding;
-    static vtbl_b64_8bit: mbfl_convert_vtbl;
-    static vtbl_8bit_b64: mbfl_convert_vtbl;
-    static mbfl_encoding_qprint: mbfl_encoding;
-    static vtbl_8bit_qprint: mbfl_convert_vtbl;
-    static vtbl_qprint_8bit: mbfl_convert_vtbl;
-    static mbfl_encoding_uuencode: mbfl_encoding;
-    static vtbl_uuencode_8bit: mbfl_convert_vtbl;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -1108,7 +1108,6 @@ unsafe fn mb_illegal_marker(
     }
     return out.offset_from(start) as ::core::ffi::c_long as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mb_illegal_output(
     mut bad_cp: uint32_t,
     mut fn_0: mb_from_wchar_fn,

@@ -1,4 +1,10 @@
+use crate::ext_opcache_shared_alloc_mmap::zend_alloc_mmap_handlers;
+use crate::ext_opcache_shared_alloc_posix::zend_alloc_posix_handlers;
+use crate::ext_opcache_shared_alloc_shm::zend_alloc_shm_handlers;
+use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
 extern "C" {
+    fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
+    static mut accel_globals: zend_accel_globals;
 
 
 
@@ -44,16 +50,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_accel_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    static mut accel_globals: zend_accel_globals;
-    static zend_alloc_mmap_handlers: zend_shared_memory_handlers;
-    static zend_alloc_shm_handlers: zend_shared_memory_handlers;
-    static zend_alloc_posix_handlers: zend_shared_memory_handlers;
     fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn open(
         __file: *const ::core::ffi::c_char,
@@ -272,10 +268,8 @@ pub const SEM_FILENAME_PREFIX: [::core::ffi::c_char; 10] =
 static mut g_shared_alloc_handler: *const zend_shared_memory_handlers =
     ::core::ptr::null::<zend_shared_memory_handlers>();
 static mut g_shared_model: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-#[no_mangle]
 pub static mut smm_shared_globals: *mut zend_smm_shared_globals =
     ::core::ptr::null::<zend_smm_shared_globals>() as *mut zend_smm_shared_globals;
-#[no_mangle]
 pub static mut lock_file: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut lockfile_name: [::core::ffi::c_char; 4096] = [0; 4096];
 static mut handler_table: [zend_shared_memory_handler_entry; 4] = {
@@ -440,7 +434,6 @@ unsafe extern "C" fn zend_shared_alloc_try(
     g_shared_alloc_handler = ::core::ptr::null::<zend_shared_memory_handlers>();
     return ALLOC_FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_startup(
     mut requested_size: size_t,
     mut reserved_size: size_t,
@@ -632,7 +625,6 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
     accel_globals.locked = false;
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_shutdown() {
     let mut tmp_shared_segments: *mut *mut zend_shared_segment =
         ::core::ptr::null_mut::<*mut zend_shared_segment>();
@@ -712,7 +704,6 @@ unsafe extern "C" fn zend_shared_alloc_get_largest_free_block() -> size_t {
 }
 pub const MIN_FREE_MEMORY: ::core::ffi::c_int =
     64 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut i: ::core::ffi::c_int = 0;
     let mut block_size: size_t = size.wrapping_add(
@@ -788,7 +779,6 @@ extern "C" fn zend_rotr3(mut key: zend_ulong) -> zend_ulong {
                 .wrapping_mul(8 as usize)
                 .wrapping_sub(3 as usize);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_memdup_size(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -869,14 +859,12 @@ pub unsafe extern "C" fn zend_shared_memdup_get_put_free(
 ) -> *mut ::core::ffi::c_void {
     return _zend_shared_memdup(source, size, true_0 != 0, true_0 != 0, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_memdup_put_free(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return _zend_shared_memdup(source, size, false_0 != 0, true_0 != 0, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_memdup_free(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -889,21 +877,18 @@ pub unsafe extern "C" fn zend_shared_memdup_get_put(
 ) -> *mut ::core::ffi::c_void {
     return _zend_shared_memdup(source, size, true_0 != 0, true_0 != 0, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_memdup_put(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return _zend_shared_memdup(source, size, false_0 != 0, true_0 != 0, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_memdup(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return _zend_shared_memdup(source, size, false_0 != 0, false_0 != 0, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_safe_unlock() {
     if accel_globals.locked {
         zend_shared_alloc_unlock();
@@ -935,7 +920,6 @@ pub unsafe extern "C" fn zend_shared_alloc_lock() {
     }
     accel_globals.locked = true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_unlock() {
     let mut mem_write_unlock: flock = flock {
         l_type: 0,
@@ -958,7 +942,6 @@ pub unsafe extern "C" fn zend_shared_alloc_unlock() {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_init_xlat_table() {
     _zend_hash_init(
         &raw mut accel_globals.xlat_table,
@@ -967,23 +950,18 @@ pub unsafe extern "C" fn zend_shared_alloc_init_xlat_table() {
         false,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_destroy_xlat_table() {
     zend_hash_destroy(&raw mut accel_globals.xlat_table);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_clear_xlat_table() {
     zend_hash_clean(&raw mut accel_globals.xlat_table);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_checkpoint_xlat_table() -> uint32_t {
     return accel_globals.xlat_table.nNumUsed;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_restore_xlat_table(mut checkpoint: uint32_t) {
     zend_hash_discard(&raw mut accel_globals.xlat_table, checkpoint);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_register_xlat_entry(
     mut key_pointer: *const ::core::ffi::c_void,
     mut value: *const ::core::ffi::c_void,
@@ -996,7 +974,6 @@ pub unsafe extern "C" fn zend_shared_alloc_register_xlat_entry(
         value as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_get_xlat_entry(
     mut key_pointer: *const ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
@@ -1009,11 +986,9 @@ pub unsafe extern "C" fn zend_shared_alloc_get_xlat_entry(
     }
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_get_free_memory() -> size_t {
     return (*smm_shared_globals).shared_free;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_save_state() {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
@@ -1026,7 +1001,6 @@ pub unsafe extern "C" fn zend_shared_alloc_save_state() {
     }
     (*smm_shared_globals).shared_memory_state.shared_free = (*smm_shared_globals).shared_free;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_restore_state() {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
@@ -1041,7 +1015,6 @@ pub unsafe extern "C" fn zend_shared_alloc_restore_state() {
     (*smm_shared_globals).memory_exhausted = false;
     (*smm_shared_globals).wasted_shared_memory = 0 as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_get_shared_model() -> *const ::core::ffi::c_char {
     return g_shared_model;
 }
@@ -1066,7 +1039,6 @@ pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_in_shm(mut ptr: *mut ::core::ffi::c_void) -> bool {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent(smm_shared_globals.is_null()) {

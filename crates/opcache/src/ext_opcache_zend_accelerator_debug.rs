@@ -1,5 +1,6 @@
 use crate::zend_API::VaListImpl;
 extern "C" {
+    static mut accel_globals: zend_accel_globals;
 
 
 
@@ -34,7 +35,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn getpid() -> __pid_t;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    static mut accel_globals: zend_accel_globals;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -308,7 +308,6 @@ pub unsafe extern "C" fn zend_accel_error(
     args_0 = VaListImpl::from_va_list(args);
     zend_accel_error_va_args(type_0, format, args_0.as_va_list());
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_error_noreturn(
     mut type_0: ::core::ffi::c_int,
     mut format: *const ::core::ffi::c_char,

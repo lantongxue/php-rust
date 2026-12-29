@@ -1,4 +1,29 @@
+use crate::ext_opcache_zend_accelerator::accel_shared_globals;
+use crate::ext_opcache_zend_accelerator::file_cache_only;
+use crate::ext_opcache_zend_accelerator::zend_accel_schedule_restart_if_necessary;
+use crate::ext_opcache_zend_accelerator::accelerator_shm_read_lock;
+use crate::ext_opcache_zend_accelerator::accel_new_interned_string;
+use crate::ext_opcache_zend_accelerator_hash::zend_accel_hash_update;
+use crate::ext_opcache_zend_accelerator_hash::zend_accel_hash_find_entry;
+use crate::ext_opcache_zend_accelerator_util_funcs::zend_adler32;
+use crate::ext_opcache_zend_persist::zend_accel_pending_ce_cache_begin;
+use crate::ext_opcache_zend_persist::zend_accel_pending_ce_cache_discard;
+use crate::ext_opcache_zend_persist::zend_accel_get_class_name_map_ptr;
+use crate::ext_opcache_zend_persist::zend_accel_pending_ce_cache_commit;
+use crate::ext_opcache_zend_shared_alloc::smm_shared_globals;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_unlock;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_init_xlat_table;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_destroy_xlat_table;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_register_xlat_entry;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_get_xlat_entry;
 extern "C" {
+    fn zend_get_file_handle_timestamp(
+        file_handle: *mut zend_file_handle,
+        size: *mut size_t,
+    ) -> accel_time_t;
+    fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
+    static mut accel_globals: zend_accel_globals;
 
 
 
@@ -106,49 +131,7 @@ extern "C" {
     fn zend_deserialize_opcode_handler(op: *mut zend_op);
     static mut zend_system_id: [::core::ffi::c_char; 32];
     static mut zend_enum_object_handlers: zend_object_handlers;
-    fn zend_accel_hash_update(
-        accel_hash: *mut zend_accel_hash,
-        key: *mut zend_string,
-        indirect: bool,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut zend_accel_hash_entry;
-    fn zend_accel_hash_find_entry(
-        accel_hash: *mut zend_accel_hash,
-        key: *mut zend_string,
-    ) -> *mut zend_accel_hash_entry;
-    fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    static mut file_cache_only: bool;
-    static mut accel_shared_globals: *mut zend_accel_shared_globals;
-    static mut accel_globals: zend_accel_globals;
-    fn zend_accel_schedule_restart_if_necessary(reason: zend_accel_restart_reason);
-    fn zend_get_file_handle_timestamp(
-        file_handle: *mut zend_file_handle,
-        size: *mut size_t,
-    ) -> accel_time_t;
-    fn accelerator_shm_read_lock() -> zend_result;
-    fn accel_new_interned_string(str: *mut zend_string) -> *mut zend_string;
-    fn zend_accel_get_class_name_map_ptr(type_name: *mut zend_string);
-    fn zend_accel_pending_ce_cache_begin();
-    fn zend_accel_pending_ce_cache_commit();
-    fn zend_accel_pending_ce_cache_discard();
-    static mut smm_shared_globals: *mut zend_smm_shared_globals;
-    fn zend_shared_alloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_shared_alloc_lock();
-    fn zend_shared_alloc_unlock();
-    fn zend_shared_alloc_init_xlat_table();
-    fn zend_shared_alloc_destroy_xlat_table();
-    fn zend_shared_alloc_register_xlat_entry(
-        key: *const ::core::ffi::c_void,
-        value: *const ::core::ffi::c_void,
-    );
-    fn zend_shared_alloc_get_xlat_entry(
-        key: *const ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_adler32(
-        checksum: ::core::ffi::c_uint,
-        buf: *mut ::core::ffi::c_uchar,
-        len: uint32_t,
-    ) -> ::core::ffi::c_uint;
     static mut jit_globals: zend_jit_globals;
     fn open(
         __file: *const ::core::ffi::c_char,
@@ -3287,7 +3270,6 @@ unsafe extern "C" fn zend_file_cache_script_write(
     };
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_file_cache_script_store(
     mut script: *mut zend_persistent_script,
     mut in_shm: bool,
@@ -5959,7 +5941,6 @@ pub unsafe extern "C" fn zend_file_cache_script_load(
 ) -> *mut zend_persistent_script {
     return zend_file_cache_script_load_ex(file_handle, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_file_cache_script_load_ex(
     mut file_handle: *mut zend_file_handle,
     mut validate_only: bool,
@@ -6263,7 +6244,6 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_file_cache_invalidate(mut full_path: *mut zend_string) {
     if accel_globals.accel_directives.file_cache_read_only {
         return;

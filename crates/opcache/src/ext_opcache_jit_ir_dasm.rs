@@ -321,7 +321,6 @@ pub unsafe extern "C" fn dasm_setup(
 /// Pass 1: Store actions and args, link
 /// branches/labels, estimate offsets.
 /// (CK/CKPL map to nothing: no DASM_CHECKS.)
-#[no_mangle]
 pub unsafe extern "C" fn dasm_put(
     Dst: *mut *mut dasm_State,
     start: c_int,

@@ -1,4 +1,5 @@
 extern "C" {
+    static mbfl_encoding_8859_9: mbfl_encoding;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_512() -> *mut ::core::ffi::c_void;
     fn _emalloc_80() -> *mut ::core::ffi::c_void;
@@ -33,7 +34,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     static mbfl_encoding_utf8: mbfl_encoding;
-    static mbfl_encoding_8859_9: mbfl_encoding;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

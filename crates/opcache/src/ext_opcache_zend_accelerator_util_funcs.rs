@@ -1,3 +1,4 @@
+use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, _mm_add_epi32, _mm_cvtsi128_si32, _mm_loadu_si128, _mm_madd_epi16, _mm_sad_epu8,
@@ -11,6 +12,7 @@ pub use ::core::arch::x86_64::{
 #[cfg(target_arch = "x86_64")]
 pub type __m128i_u = __m128i;
 extern "C" {
+    static mut accel_globals: zend_accel_globals;
 
 
 
@@ -116,8 +118,6 @@ extern "C" {
         name: *mut zend_string,
     );
     fn _zend_observer_class_linked_notify(ce: *mut zend_class_entry, name: *mut zend_string);
-    static mut accel_shared_globals: *mut zend_accel_shared_globals;
-    static mut accel_globals: zend_accel_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -511,7 +511,6 @@ unsafe extern "C" fn _zend_hash_append_ptr_ex(
 use php_zend_helpers::_zend_hash_append_ptr;
 
 pub const ADLER32_INIT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn create_persistent_script() -> *mut zend_persistent_script {
     let mut persistent_script: *mut zend_persistent_script = (if false {
         if ::core::mem::size_of::<zend_persistent_script>() as usize <= 8 as usize {
@@ -603,7 +602,6 @@ pub unsafe extern "C" fn create_persistent_script() -> *mut zend_persistent_scri
     );
     return persistent_script;
 }
-#[no_mangle]
 pub unsafe extern "C" fn free_persistent_script(
     mut persistent_script: *mut zend_persistent_script,
     mut destroy_elements: ::core::ffi::c_int,
@@ -625,7 +623,6 @@ pub unsafe extern "C" fn free_persistent_script(
     zend_accel_free_delayed_early_binding_list(persistent_script);
     _efree(persistent_script as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_move_user_functions(
     mut src: *mut HashTable,
     mut count: uint32_t,
@@ -671,7 +668,6 @@ pub unsafe extern "C" fn zend_accel_move_user_functions(
     }
     (*src).pDestructor = orig_dtor;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_move_user_classes(
     mut src: *mut HashTable,
     mut count: uint32_t,
@@ -909,7 +905,6 @@ unsafe extern "C" fn zend_accel_class_hash_copy_notify(
 ) {
     _zend_accel_class_hash_copy(target, source, true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_build_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
@@ -1124,7 +1119,6 @@ pub unsafe extern "C" fn zend_accel_build_delayed_early_binding_list(
         opline_0 = opline_0.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_finalize_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
@@ -1160,7 +1154,6 @@ pub unsafe extern "C" fn zend_accel_finalize_delayed_early_binding_list(
         opline = opline.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_free_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
@@ -1339,7 +1332,6 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
     compiler_globals.compiled_filename = orig_compiled_filename;
     compiler_globals.in_compilation = orig_in_compilation;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_load_script(
     mut persistent_script: *mut zend_persistent_script,
     mut from_shared_memory: ::core::ffi::c_int,
@@ -1482,7 +1474,6 @@ pub unsafe extern "C" fn zend_accel_load_script(
 }
 pub const ADLER32_BASE: ::core::ffi::c_int = 65521 as ::core::ffi::c_int;
 pub const ADLER32_NMAX: ::core::ffi::c_int = 5552 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zend_adler32(
     mut checksum: ::core::ffi::c_uint,
     mut buf: *mut ::core::ffi::c_uchar,

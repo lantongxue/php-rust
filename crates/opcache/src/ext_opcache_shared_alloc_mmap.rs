@@ -512,7 +512,6 @@ unsafe extern "C" fn detach_segment(
 extern "C" fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment>() as size_t;
 }
-#[no_mangle]
 pub static zend_alloc_mmap_handlers: php_zend_helpers::SyncStatic<zend_shared_memory_handlers> = php_zend_helpers::SyncStatic({
     zend_shared_memory_handlers {
         create_segments: Some(

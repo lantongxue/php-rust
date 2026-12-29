@@ -1,6 +1,6 @@
 extern "C" {
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
     fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
+    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

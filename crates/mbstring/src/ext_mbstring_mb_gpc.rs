@@ -1,4 +1,24 @@
 extern "C" {
+    static mut mbstring_globals: zend_mbstring_globals;
+    static mbfl_encoding_pass: mbfl_encoding;
+    fn mb_guess_encoding_for_strings(
+        strings: *mut *const ::core::ffi::c_uchar,
+        str_lengths: *mut size_t,
+        n: size_t,
+        elist: *mut *const mbfl_encoding,
+        elist_size: ::core::ffi::c_uint,
+        strict: bool,
+        order_significant: bool,
+    ) -> *const mbfl_encoding;
+    fn mb_fast_convert(
+        in_0: *mut ::core::ffi::c_uchar,
+        in_len: size_t,
+        from: *const mbfl_encoding,
+        to: *const mbfl_encoding,
+        replacement_char: uint32_t,
+        error_mode: ::core::ffi::c_uint,
+        num_errors: *mut ::core::ffi::c_uint,
+    ) -> *mut zend_string;
 
 
 
@@ -56,27 +76,7 @@ extern "C" {
         val_len: size_t,
         track_vars_array: *mut zval,
     );
-    fn mb_fast_convert(
-        in_0: *mut ::core::ffi::c_uchar,
-        in_len: size_t,
-        from: *const mbfl_encoding,
-        to: *const mbfl_encoding,
-        replacement_char: uint32_t,
-        error_mode: ::core::ffi::c_uint,
-        num_errors: *mut ::core::ffi::c_uint,
-    ) -> *mut zend_string;
-    static mbfl_encoding_pass: mbfl_encoding;
-    fn mb_guess_encoding_for_strings(
-        strings: *mut *const ::core::ffi::c_uchar,
-        str_lengths: *mut size_t,
-        n: size_t,
-        elist: *mut *const mbfl_encoding,
-        elist_size: ::core::ffi::c_uint,
-        strict: bool,
-        order_significant: bool,
-    ) -> *const mbfl_encoding;
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    static mut mbstring_globals: zend_mbstring_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -541,7 +541,6 @@ pub const PARSE_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PARSE_GET: ::core::ffi::c_int = 1;
 pub const PARSE_COOKIE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PARSE_STRING: ::core::ffi::c_int = 3;
-#[no_mangle]
 pub unsafe extern "C" fn mbstr_treat_data(
     mut arg: ::core::ffi::c_int,
     mut str: *mut ::core::ffi::c_char,
@@ -947,7 +946,6 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
     }
     return from_encoding;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mb_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,

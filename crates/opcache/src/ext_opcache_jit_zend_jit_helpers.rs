@@ -594,7 +594,6 @@ pub unsafe fn _zend_jit_init_func_run_time_cache(
 // zend_jit_init_func_run_time_cache_helper (43-53)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_init_func_run_time_cache_helper(
     op_array: *mut zend_op_array,
 ) -> *mut zend_op_array {
@@ -613,7 +612,6 @@ pub unsafe extern "C" fn zend_jit_init_func_run_time_cache_helper(
 // zend_jit_find_func_helper (56-70)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_find_func_helper(
     name: *mut zend_string,
     cache_slot: *mut *mut c_void,
@@ -639,7 +637,6 @@ pub unsafe extern "C" fn zend_jit_find_func_helper(
 // zend_jit_jmp_frameless_helper (72-78)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_jmp_frameless_helper(
     func_name: *mut zval,
     cache_slot: *mut *mut c_void,
@@ -659,7 +656,6 @@ pub unsafe extern "C" fn zend_jit_jmp_frameless_helper(
 // zend_jit_find_ns_func_helper (80-97)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_find_ns_func_helper(
     func_name: *mut zval,
     cache_slot: *mut *mut c_void,
@@ -691,7 +687,6 @@ pub unsafe extern "C" fn zend_jit_find_ns_func_helper(
 // zend_jit_invalid_method_call (99-116)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_invalid_method_call(mut object: *mut zval) {
     let execute_data = helpa_eg_current_execute_data();
     let opline = helpa_ex_opline(execute_data);
@@ -727,7 +722,6 @@ pub unsafe extern "C" fn zend_jit_invalid_method_call(mut object: *mut zval) {
 // zend_jit_invalid_method_call_tmp (118-125)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_invalid_method_call_tmp(object: *mut zval) {
     let execute_data = helpa_eg_current_execute_data();
     let opline = helpa_ex_opline(execute_data);
@@ -740,7 +734,6 @@ pub unsafe extern "C" fn zend_jit_invalid_method_call_tmp(object: *mut zval) {
 // zend_jit_unref_helper (127-139)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_unref_helper(zv: *mut zval) {
     debug_assert!(helpa_z_type_p(zv) == IS_REFERENCE);
     let ref_ = helpa_z_ptr_p(zv) as *mut zend_reference;
@@ -760,7 +753,6 @@ pub unsafe extern "C" fn zend_jit_unref_helper(zv: *mut zval) {
 // zend_jit_find_method_helper (141-169)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_find_method_helper(
     obj: *mut zend_object,
     function_name: *mut zval,
@@ -824,7 +816,6 @@ pub unsafe extern "C" fn zend_jit_find_method_helper(
 // zend_jit_find_method_tmp_helper (171-187)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_find_method_tmp_helper(
     obj: *mut zend_object,
     function_name: *mut zval,
@@ -848,7 +839,6 @@ pub unsafe extern "C" fn zend_jit_find_method_tmp_helper(
 // zend_jit_find_class_helper (190-207)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_find_class_helper(
     execute_data: *mut zend_execute_data,
 ) -> *mut zend_class_entry {
@@ -882,7 +872,6 @@ pub unsafe extern "C" fn zend_jit_find_class_helper(
 // zend_jit_find_static_method_helper (207-260)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_find_static_method_helper(
     execute_data: *mut zend_execute_data,
     ce: *mut zend_class_entry,
@@ -1005,7 +994,6 @@ pub unsafe extern "C" fn zend_jit_find_static_method_helper(
 // zend_jit_push_this_method_call_frame (262-273)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_push_this_method_call_frame(
     scope: *mut zend_class_entry,
     fbc: *mut zend_function,
@@ -1042,7 +1030,6 @@ pub unsafe extern "C" fn zend_jit_push_this_method_call_frame(
 // zend_jit_push_static_method_call_frame (275-280)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_push_static_method_call_frame(
     obj: *mut zend_object,
     fbc: *mut zend_function,
@@ -1062,7 +1049,6 @@ pub unsafe extern "C" fn zend_jit_push_static_method_call_frame(
 // zend_jit_push_static_method_call_frame_tmp (282-294)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_push_static_method_call_frame_tmp(
     obj: *mut zend_object,
     fbc: *mut zend_function,
@@ -1089,7 +1075,6 @@ pub unsafe extern "C" fn zend_jit_push_static_method_call_frame_tmp(
 // zend_jit_extend_stack_helper (296-302)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_extend_stack_helper(
     used_stack: u32,
     fbc: *mut zend_function,
@@ -1106,7 +1091,6 @@ pub unsafe extern "C" fn zend_jit_extend_stack_helper(
 // zend_jit_int_extend_stack_helper (304-309)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_int_extend_stack_helper(
     used_stack: u32,
 ) -> *mut zend_execute_data {
@@ -1161,7 +1145,6 @@ unsafe fn helpa_symtable_numeric_idx(str_: *mut zend_string) -> Option<zend_ulon
 // zend_jit_symtable_find (311-334)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_symtable_find(
     ht: *mut HashTable,
     str_: *mut zend_string,
@@ -1176,7 +1159,6 @@ pub unsafe extern "C" fn zend_jit_symtable_find(
 // zend_jit_hash_index_lookup_rw_no_packed (336-347)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_hash_index_lookup_rw_no_packed(
     ht: *mut HashTable,
     idx: zend_long,
@@ -1196,7 +1178,6 @@ pub unsafe extern "C" fn zend_jit_hash_index_lookup_rw_no_packed(
 // zend_jit_hash_index_lookup_rw (349-357)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_hash_index_lookup_rw(
     ht: *mut HashTable,
     idx: zend_long,
@@ -1213,7 +1194,6 @@ pub unsafe extern "C" fn zend_jit_hash_index_lookup_rw(
 // zend_jit_hash_lookup_rw (359-367)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_hash_lookup_rw(
     ht: *mut HashTable,
     str_: *mut zend_string,
@@ -1231,7 +1211,6 @@ pub unsafe extern "C" fn zend_jit_hash_lookup_rw(
 // zend_jit_symtable_lookup_rw (369-402)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_symtable_lookup_rw(
     ht: *mut HashTable,
     str_: *mut zend_string,
@@ -1257,7 +1236,6 @@ pub unsafe extern "C" fn zend_jit_symtable_lookup_rw(
 // zend_jit_symtable_lookup_w (404-427)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_symtable_lookup_w(
     ht: *mut HashTable,
     str_: *mut zend_string,
@@ -1272,7 +1250,6 @@ pub unsafe extern "C" fn zend_jit_symtable_lookup_w(
 // zend_jit_undefined_op_helper (429-436)
 // ============================================================
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_undefined_op_helper(var: u32) -> c_int {
     let execute_data = helpa_eg_current_execute_data();
     // EX(func)->op_array.vars[EX_VAR_TO_NUM(var)]
@@ -1650,7 +1627,6 @@ unsafe fn helpb_undef_result_if_exception(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_r_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
@@ -1828,7 +1804,6 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_r_helper(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_is_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
@@ -1988,7 +1963,6 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_is_helper(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_isset_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
@@ -2131,7 +2105,6 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_isset_helper(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_rw_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
@@ -2294,7 +2267,6 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_rw_helper(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_w_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
@@ -2985,7 +2957,6 @@ pub unsafe fn zend_jit_fetch_dim_str_offset(
 /// static zend_string* ZEND_FASTCALL
 /// zend_jit_fetch_dim_str_offset_r_helper(
 /// zend_string *str, zend_long offset)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_str_offset_r_helper(
     str_: *mut zend_string,
     offset: zend_long,
@@ -2998,7 +2969,6 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_str_offset_r_helper(
 /// static zend_string* ZEND_FASTCALL
 /// zend_jit_fetch_dim_str_r_helper(zend_string *str,
 /// zval *dim)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_str_r_helper(
     str_: *mut zend_string,
     dim: *mut zval,
@@ -3030,7 +3000,6 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_str_r_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_str_is_helper(zend_string *str,
 /// zval *dim, zval *result)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_str_is_helper(
     str_: *mut zend_string,
     mut dim: *mut zval,
@@ -3157,7 +3126,6 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_str_is_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_obj_r_helper(zval *container,
 /// zval *dim, zval *result)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_obj_r_helper(
     container: *mut zval,
     mut dim: *mut zval,
@@ -3187,7 +3155,6 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_obj_r_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_obj_is_helper(zval *container,
 /// zval *dim, zval *result)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_obj_is_helper(
     container: *mut zval,
     mut dim: *mut zval,
@@ -3532,7 +3499,6 @@ pub unsafe fn zend_jit_fetch_dim_obj_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_obj_w_helper(zval *object_ptr,
 /// zval *dim, zval *result)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_obj_w_helper(
     object_ptr: *mut zval,
     dim: *mut zval,
@@ -3544,7 +3510,6 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_obj_w_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_obj_rw_helper(zval *object_ptr,
 /// zval *dim, zval *result)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_dim_obj_rw_helper(
     object_ptr: *mut zval,
     dim: *mut zval,
@@ -4172,7 +4137,6 @@ unsafe fn help603a_obj_properties(mut zobj: *const zend_object) -> *mut HashTabl
 /// static zval* ZEND_FASTCALL
 /// zend_jit_assign_dim_fetch_w_helper(zend_array *ht,
 /// zval *dim)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_dim_fetch_w_helper(
     ht: *mut HashTable,
     dim: *mut zval,
@@ -4206,7 +4170,6 @@ pub unsafe extern "C" fn zend_jit_assign_dim_fetch_w_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_assign_dim_helper(zval *object_ptr,
 /// zval *dim, zval *value, zval *result)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_dim_helper(
     object_ptr: *mut zval,
     mut dim: *mut zval,
@@ -4340,7 +4303,6 @@ pub unsafe extern "C" fn zend_jit_assign_dim_helper(
 /// that reach it; a NULL binary_op is a null call
 /// upstream (UB), here it panics on unwrap instead of
 /// segfaulting -- callers always pass a real operator.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_dim_op_helper(
     container: *mut zval,
     mut dim: *mut zval,
@@ -4449,7 +4411,6 @@ pub unsafe extern "C" fn zend_jit_assign_dim_op_helper(
 /// and result_len wraps as C size_t does; the check
 /// itself is op1_len > ZSTR_MAX_LEN - op2_len with
 /// wrapping subtraction, exactly as written upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fast_assign_concat_helper(
     op1: *mut zval,
     op2: *mut zval,
@@ -4532,7 +4493,6 @@ pub unsafe extern "C" fn zend_jit_fast_assign_concat_helper(
 /// zval *op2)
 /// On overflow upstream returns without touching
 /// result; kept.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fast_concat_helper(
     result: *mut zval,
     op1: *mut zval,
@@ -4578,7 +4538,6 @@ pub unsafe extern "C" fn zend_jit_fast_concat_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_fast_concat_tmp_helper(zval *result,
 /// zval *op1, zval *op2)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fast_concat_tmp_helper(
     result: *mut zval,
     op1: *mut zval,
@@ -4650,7 +4609,6 @@ pub unsafe extern "C" fn zend_jit_fast_concat_tmp_helper(
 /// static int ZEND_FASTCALL
 /// zend_jit_isset_dim_helper(zval *container,
 /// zval *offset)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_isset_dim_helper(
     container: *mut zval,
     mut offset: *mut zval,
@@ -4720,7 +4678,6 @@ pub unsafe extern "C" fn zend_jit_isset_dim_helper(
 /// (ZEND_DEBUG=0, zend_execute.h:316-323) and is not
 /// reproduced; the call == ZEND_VM_STACK_ELEMENTS
 /// assert becomes debug_assert!.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_free_call_frame(call: *mut zend_execute_data) {
     let call_info =
         *((call as *const u8).add(EX_THIS_TYPE_INFO_OFFSET) as *const u32);
@@ -4759,7 +4716,6 @@ pub unsafe extern "C" fn zend_jit_free_call_frame(call: *mut zend_execute_data) 
 /// static zend_reference* ZEND_FASTCALL
 /// zend_jit_fetch_global_helper(zend_string *varname,
 /// void **cache_slot)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_global_helper(
     varname: *mut zend_string,
     cache_slot: *mut *mut c_void,
@@ -4862,7 +4818,6 @@ pub unsafe extern "C" fn zend_jit_fetch_global_helper(
 /// execute_data/opline are read from memory before the
 /// check; EX(func) is re-read after it, exactly as
 /// upstream (the check may run user code).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_verify_arg_slow(
     arg: *mut zval,
     arg_info: *mut zend_arg_info,
@@ -4895,7 +4850,6 @@ pub unsafe extern "C" fn zend_jit_verify_arg_slow(
 /// zend_jit_verify_return_slow(zval *arg,
 /// const zend_op_array *op_array,
 /// zend_arg_info *arg_info)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_verify_return_slow(
     arg: *mut zval,
     op_array: *const zend_op_array,
@@ -4940,7 +4894,6 @@ pub unsafe extern "C" fn zend_jit_verify_return_slow(
 /// memory: name is Z_STR_P(RT_CONSTANT(opline, op2)),
 /// result is EX_VAR(result.var), cache_slot is
 /// CACHE_ADDR(extended_value & ~ZEND_FETCH_OBJ_FLAGS).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_obj_r_slow(zobj: *mut zend_object) {
     let execute_data = help603a_eg_current_execute_data();
     let opline = help603a_ex_opline(execute_data);
@@ -4971,7 +4924,6 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_r_slow(zobj: *mut zend_object) {
 /// encode a Bucket byte offset as -(offset + 2).
 /// zobj->properties is re-read at each dereference,
 /// exactly where upstream writes it.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic(
     zobj: *mut zend_object,
     prop_offset: isize,
@@ -5040,7 +4992,6 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic(
 
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_obj_is_slow(zend_object *zobj)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_obj_is_slow(zobj: *mut zend_object) {
     let execute_data = help603a_eg_current_execute_data();
     let opline = help603a_ex_opline(execute_data);
@@ -5065,7 +5016,6 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_is_slow(zobj: *mut zend_object) {
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_obj_is_dynamic(zend_object *zobj,
 /// intptr_t prop_offset)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_obj_is_dynamic(
     zobj: *mut zend_object,
     prop_offset: isize,
@@ -5130,7 +5080,6 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_is_dynamic(
 /// for the caller's known-property shapes -- with the
 /// assert off a refcounted inner value is returned
 /// as-is, exactly as upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_obj_r_slow_ex(
     zobj: *mut zend_object,
 ) -> *mut zval {
@@ -5164,7 +5113,6 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_r_slow_ex(
 /// Bucket/hash hits return the stored zval pointer
 /// directly (no copy, no deref, no addref), unlike
 /// the non-_ex form.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic_ex(
     zobj: *mut zend_object,
     prop_offset: isize,
@@ -5247,7 +5195,6 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_is_slow_ex(
 /// static zval* ZEND_FASTCALL
 /// zend_jit_fetch_obj_is_dynamic_ex(zend_object *zobj,
 /// intptr_t prop_offset)
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_obj_is_dynamic_ex(
     zobj: *mut zend_object,
     prop_offset: isize,
@@ -6031,7 +5978,6 @@ pub unsafe fn zend_throw_access_uninit_prop_by_ref_error(prop: *mut zend_propert
 /// this ZEND_DEBUG=0 build; the Rust arm keeps the
 /// behaviour defined (debug_assert + return true)
 /// instead of invoking UB -- see partB-notes.txt.
-#[no_mangle]
 pub unsafe extern "C" fn zend_handle_fetch_obj_flags(
     result: *mut zval,
     ptr: *mut zval,
@@ -6096,7 +6042,6 @@ pub unsafe extern "C" fn zend_handle_fetch_obj_flags(
 /// CACHED_PTR_EX(slot) is slot[0] (545-546), here
 /// cache_slot[2]. The ZEND_ASSERT(cache_slot) is an
 /// assume in this build, kept as debug_assert!.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
     let execute_data = help603b_eg_current_execute_data();
     let opline = help603b_ex_opline(execute_data);
@@ -6170,7 +6115,6 @@ pub unsafe extern "C" fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
 /// out. Note this one does not go through
 /// zend_throw_auto_init_in_prop_error either: the
 /// message is inlined with "array" baked in.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_check_array_promotion(
     val: *mut zval,
     prop: *mut zend_property_info,
@@ -6199,7 +6143,6 @@ pub unsafe extern "C" fn zend_jit_check_array_promotion(
 }
 
 /// zend_jit_create_typed_ref (2402-2409).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_create_typed_ref(
     val: *mut zval,
     prop: *mut zend_property_info,
@@ -6220,7 +6163,6 @@ pub unsafe extern "C" fn zend_jit_create_typed_ref(
 /// (no such view in the IR module); rc_dtor_func
 /// takes it unconditionally, even when the result
 /// was not IS_INDIRECT.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_extract_helper(garbage: *mut c_void) {
     let execute_data = help603b_eg_current_execute_data();
     let opline = help603b_ex_opline(execute_data);
@@ -6234,7 +6176,6 @@ pub unsafe extern "C" fn zend_jit_extract_helper(garbage: *mut c_void) {
 
 /// zend_jit_vm_stack_free_args_helper (2423-2426):
 /// zend_vm_stack_free_args(call), expanded above.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_vm_stack_free_args_helper(
     call: *mut zend_execute_data,
 ) {
@@ -6273,7 +6214,6 @@ pub unsafe fn zend_jit_assign_to_typed_ref_helper(
 }
 
 /// zend_jit_assign_const_to_typed_ref (2436-2439).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_const_to_typed_ref(
     ref_: *mut zend_reference,
     value: *mut zval,
@@ -6282,7 +6222,6 @@ pub unsafe extern "C" fn zend_jit_assign_const_to_typed_ref(
 }
 
 /// zend_jit_assign_tmp_to_typed_ref (2441-2444).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_tmp_to_typed_ref(
     ref_: *mut zend_reference,
     value: *mut zval,
@@ -6291,7 +6230,6 @@ pub unsafe extern "C" fn zend_jit_assign_tmp_to_typed_ref(
 }
 
 /// zend_jit_assign_var_to_typed_ref (2446-2449).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_var_to_typed_ref(
     ref_: *mut zend_reference,
     value: *mut zval,
@@ -6316,7 +6254,6 @@ unsafe fn help603b_assign_cv_undef_var(mut opline: *const zend_op) -> u32 {
 }
 
 /// zend_jit_assign_cv_to_typed_ref (2451-2466).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_cv_to_typed_ref(
     ref_: *mut zend_reference,
     mut value: *mut zval,
@@ -6362,7 +6299,6 @@ pub unsafe fn zend_jit_assign_to_typed_ref2_helper(
 }
 
 /// zend_jit_assign_const_to_typed_ref2 (2482-2485).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_const_to_typed_ref2(
     ref_: *mut zend_reference,
     value: *mut zval,
@@ -6372,7 +6308,6 @@ pub unsafe extern "C" fn zend_jit_assign_const_to_typed_ref2(
 }
 
 /// zend_jit_assign_tmp_to_typed_ref2 (2487-2490).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_tmp_to_typed_ref2(
     ref_: *mut zend_reference,
     value: *mut zval,
@@ -6382,7 +6317,6 @@ pub unsafe extern "C" fn zend_jit_assign_tmp_to_typed_ref2(
 }
 
 /// zend_jit_assign_var_to_typed_ref2 (2492-2495).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_var_to_typed_ref2(
     ref_: *mut zend_reference,
     value: *mut zval,
@@ -6392,7 +6326,6 @@ pub unsafe extern "C" fn zend_jit_assign_var_to_typed_ref2(
 }
 
 /// zend_jit_assign_cv_to_typed_ref2 (2497-2512).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_cv_to_typed_ref2(
     ref_: *mut zend_reference,
     mut value: *mut zval,
@@ -6487,7 +6420,6 @@ pub unsafe fn zend_jit_throw_dec_ref_error(
 /// pre-increment long copy); kept. The
 /// increment_function zend_result is discarded, as
 /// upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_pre_inc_typed_ref(
     ref_: *mut zend_reference,
     ret: *mut zval,
@@ -6519,7 +6451,6 @@ pub unsafe extern "C" fn zend_jit_pre_inc_typed_ref(
 
 /// zend_jit_pre_dec_typed_ref (2575-2599). Same
 /// shape as pre_inc with decrement / ZEND_LONG_MIN.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_pre_dec_typed_ref(
     ref_: *mut zend_reference,
     ret: *mut zval,
@@ -6553,7 +6484,6 @@ pub unsafe extern "C" fn zend_jit_pre_dec_typed_ref(
 /// dereferenced unconditionally (unlike the pre
 /// forms); a NULL ret is upstream UB, kept. There
 /// is no tmp dtor arm: ret holds the old value.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_post_inc_typed_ref(
     ref_: *mut zend_reference,
     ret: *mut zval,
@@ -6578,7 +6508,6 @@ pub unsafe extern "C" fn zend_jit_post_inc_typed_ref(
 }
 
 /// zend_jit_post_dec_typed_ref (2620-2637).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_post_dec_typed_ref(
     ref_: *mut zend_reference,
     ret: *mut zval,
@@ -6610,7 +6539,6 @@ pub unsafe extern "C" fn zend_jit_post_dec_typed_ref(
 /// binary_op is upstream UB; unwrap_unchecked
 /// keeps that shape (caller invariant). The
 /// zend_result of the op is discarded, as upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_op_to_typed_ref(
     ref_: *mut zend_reference,
     val: *mut zval,
@@ -6645,7 +6573,6 @@ pub unsafe extern "C" fn zend_jit_assign_op_to_typed_ref(
 /// zend_jit_assign_op_to_typed_ref_tmp (2659-2671).
 /// No concat fast path here; val is dtored (nogc)
 /// on every path, as upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_op_to_typed_ref_tmp(
     ref_: *mut zend_reference,
     val: *mut zval,
@@ -6672,7 +6599,6 @@ pub unsafe extern "C" fn zend_jit_assign_op_to_typed_ref_tmp(
 /// zend_jit_only_vars_by_reference (2673-2677).
 /// The new reference is created before the notice,
 /// as upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_only_vars_by_reference(arg: *mut zval) {
     help603b_zval_new_ref(arg, arg);
     zend_error(
@@ -6683,7 +6609,6 @@ pub unsafe extern "C" fn zend_jit_only_vars_by_reference(arg: *mut zval) {
 
 /// zend_jit_invalid_array_use (2679-2685).
 /// Warning should not occur on null.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_invalid_array_use(container: *const zval) {
     if z_type_p(container) != IS_NULL {
         zend_error(
@@ -6695,7 +6620,6 @@ pub unsafe extern "C" fn zend_jit_invalid_array_use(container: *const zval) {
 }
 
 /// zend_jit_invalid_array_access (2687-2690).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_invalid_array_access(container: *mut zval) {
     zend_error(
         E_WARNING,
@@ -6707,13 +6631,11 @@ pub unsafe extern "C" fn zend_jit_invalid_array_access(container: *mut zval) {
 /// zend_jit_nan_coerced_to_type_warning
 /// (2692-2695): zend_nan_coerced_to_type_warning(
 /// _IS_BOOL).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_nan_coerced_to_type_warning() {
     zend_nan_coerced_to_type_warning(HELP603B_IS_BOOL);
 }
 
 /// zend_jit_invalid_property_read (2697-2700).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_invalid_property_read(
     container: *mut zval,
     property_name: *const c_char,
@@ -6727,7 +6649,6 @@ pub unsafe extern "C" fn zend_jit_invalid_property_read(
 }
 
 /// zend_jit_invalid_property_write (2702-2707).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_invalid_property_write(
     container: *mut zval,
     property_name: *const c_char,
@@ -6747,7 +6668,6 @@ pub unsafe extern "C" fn zend_jit_invalid_property_write(
 /// The throw happens before the op1 dtor, and the
 /// result UNDEF write before the throw, as
 /// upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_invalid_property_incdec(
     container: *mut zval,
     property_name: *const c_char,
@@ -6775,7 +6695,6 @@ pub unsafe extern "C" fn zend_jit_invalid_property_incdec(
 }
 
 /// zend_jit_invalid_property_assign (2730-2735).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_invalid_property_assign(
     container: *mut zval,
     property_name: *const c_char,
@@ -6791,7 +6710,6 @@ pub unsafe extern "C" fn zend_jit_invalid_property_assign(
 /// zend_jit_invalid_property_assign_op (2737-2745).
 /// EG(current_execute_data) is re-read for the
 /// undefined-op var, as upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_invalid_property_assign_op(
     container: *mut zval,
     property_name: *const c_char,
@@ -6813,7 +6731,6 @@ pub unsafe extern "C" fn zend_jit_invalid_property_assign_op(
 /// in place, as upstream. ref is a zval* (not a
 /// zend_reference*) upstream; Z_REF_P(ref) is its
 /// value word.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_prepare_assign_dim_ref(ref_: *mut zval) -> *mut zval {
     let val = help603b_z_refval_p(ref_);
     if z_type_p(val) <= IS_FALSE {
@@ -6849,14 +6766,12 @@ pub unsafe extern "C" fn zend_jit_prepare_assign_dim_ref(ref_: *mut zval) -> *mu
 /// zend_jit_pre_inc (2767-2771). ret is
 /// dereferenced unconditionally; the
 /// increment_function zend_result is discarded.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_pre_inc(var_ptr: *mut zval, ret: *mut zval) {
     increment_function(var_ptr);
     help603b_zval_copy(ret, var_ptr);
 }
 
 /// zend_jit_pre_dec (2773-2777).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_pre_dec(var_ptr: *mut zval, ret: *mut zval) {
     decrement_function(var_ptr);
     help603b_zval_copy(ret, var_ptr);
@@ -6894,7 +6809,6 @@ pub unsafe fn _zend_hash_iterators_remove(ht: *mut HashTable) {
 /// (zend_types.h:578-580,489-490). FREE_HASHTABLE
 /// is efree_size(ht, sizeof(HashTable))
 /// (zend_alloc.h:284-285), _efree here.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_array_free(ht: *mut HashTable) {
     if php_zend_type_core::flags_any_set(help603b_gc_type_info(ht as *const c_void), HELP603B_GC_INFO_MASK) {
         gc_remove_from_buffer(ht as *mut c_void);
@@ -6918,7 +6832,6 @@ pub unsafe extern "C" fn zend_jit_array_free(ht: *mut HashTable) {
 /// Z_TRY_DELREF_P(arr) (zend_types.h:1336-1342):
 /// GC_DELREF of the counted pointer iff refcounted
 /// (no dtor at zero -- the dup replaces it).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_zval_array_dup(arr: *mut zval) -> *mut HashTable {
     if php_zend_type_core::value_is_nonzero((*arr).u1.v.type_flags) {
         help603b_gc_delref((*arr).value.ptr);
@@ -6933,7 +6846,6 @@ pub unsafe extern "C" fn zend_jit_zval_array_dup(arr: *mut zval) -> *mut HashTab
 /// (zend_types.h:408); zend_hash_merge's overwrite
 /// argument is the int literal 0 upstream, false
 /// here.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_add_arrays_helper(
     op1: *mut HashTable,
     op2: *mut HashTable,
@@ -6949,7 +6861,6 @@ pub unsafe extern "C" fn zend_jit_add_arrays_helper(
 /// this build, kept as debug_assert!. ZVAL_DEREF
 /// (zend_types.h:1518-1523) reassigns the local
 /// value pointer to the reference's val.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
@@ -7020,7 +6931,6 @@ pub unsafe fn verify_readonly_and_avis(
 /// is cleared only after the type check passes,
 /// and ZVAL_COPY_DEREF(result, value) runs before
 /// the garbage GC_DTOR, as upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_to_typed_prop(
     property_val: *mut zval,
     info: *mut zend_property_info,
@@ -7537,7 +7447,6 @@ pub unsafe fn _zend_jit_assign_op_overloaded_property(
 
 /// zend_jit_assign_op_to_typed_prop
 /// (zend_jit_helpers.c:2926-2951).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_op_to_typed_prop(
     zptr: *mut zval,
     prop_info: *mut zend_property_info,
@@ -7587,7 +7496,6 @@ pub unsafe extern "C" fn zend_jit_assign_op_to_typed_prop(
 /// are comments upstream: prop_info always comes
 /// from CACHED_PTR_EX(cache_slot + 2) and no result
 /// slot is written.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_assign_obj_op_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
@@ -7679,7 +7587,6 @@ pub unsafe fn _zend_jit_throw_dec_prop_error(
 /// upstream order: verify_readonly_and_avis runs
 /// on the undereferenced var_ptr, before
 /// execute_data is read and before ZVAL_DEREF.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_inc_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
@@ -7720,7 +7627,6 @@ pub unsafe extern "C" fn zend_jit_inc_typed_prop(
 
 /// zend_jit_dec_typed_prop
 /// (zend_jit_helpers.c:3053-3083).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_dec_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
@@ -7762,7 +7668,6 @@ pub unsafe extern "C" fn zend_jit_dec_typed_prop(
 /// zend_jit_pre_inc_typed_prop
 /// (zend_jit_helpers.c:3085-3090). result is
 /// dereferenced unconditionally upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_pre_inc_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
@@ -7775,7 +7680,6 @@ pub unsafe extern "C" fn zend_jit_pre_inc_typed_prop(
 
 /// zend_jit_pre_dec_typed_prop
 /// (zend_jit_helpers.c:3092-3097).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_pre_dec_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
@@ -7790,7 +7694,6 @@ pub unsafe extern "C" fn zend_jit_pre_dec_typed_prop(
 /// (zend_jit_helpers.c:3099-3131). result is
 /// NULL-checked only in the verify-failure arm;
 /// the ZVAL_COPY below is unconditional upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_post_inc_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
@@ -7834,7 +7737,6 @@ pub unsafe extern "C" fn zend_jit_post_inc_typed_prop(
 
 /// zend_jit_post_dec_typed_prop
 /// (zend_jit_helpers.c:3133-3165).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_post_dec_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
@@ -7886,7 +7788,6 @@ pub unsafe extern "C" fn zend_jit_post_dec_typed_prop(
 /// copies *prop (the dereferenced pointer, when a
 /// reference was unwrapped) into result even after
 /// the typed-ref break.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_pre_inc_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
@@ -7978,7 +7879,6 @@ pub unsafe extern "C" fn zend_jit_pre_inc_obj_helper(
 
 /// zend_jit_pre_dec_obj_helper
 /// (zend_jit_helpers.c:3240-3311).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_pre_dec_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
@@ -8072,7 +7972,6 @@ pub unsafe extern "C" fn zend_jit_pre_dec_obj_helper(
 /// dereferenced unconditionally upstream (unlike
 /// the pre_ helpers); the typed-ref arm returns
 /// early, skipping nothing else.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_post_inc_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
@@ -8154,7 +8053,6 @@ pub unsafe extern "C" fn zend_jit_post_inc_obj_helper(
 
 /// zend_jit_post_dec_obj_helper
 /// (zend_jit_helpers.c:3377-3439).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_post_dec_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
@@ -8244,7 +8142,6 @@ pub unsafe extern "C" fn zend_jit_post_dec_obj_helper(
 /// CACHED_PTR(cache_slot + sizeof(void *) * 2) is
 /// ((void **)((char *)EX(run_time_cache) +
 /// cache_slot + 16))[0] (zend_execute.h:527-528).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_uninit_static_prop() {
     let execute_data = help603c_eg_current_execute_data();
     let opline = *((execute_data as *const u8).add(EX_OPLINE_OFFSET)
@@ -8273,7 +8170,6 @@ pub unsafe extern "C" fn zend_jit_uninit_static_prop() {
 /// func == &EG(trampoline) clears
 /// common.attributes (@48) and common.function_name
 /// (@8) in place, otherwise efree(func).
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_free_trampoline_helper(
     func: *mut zend_function,
 ) {
@@ -8302,7 +8198,6 @@ pub unsafe extern "C" fn zend_jit_free_trampoline_helper(
 /// throw_op->result.var, a byte offset.
 /// EG(current_execute_data) is re-read at the
 /// store, as upstream.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_exception_in_interrupt_handler_helper() {
     if help603c_eg_exception() {
         // We have to UNDEF result, because
@@ -8335,7 +8230,6 @@ pub unsafe extern "C" fn zend_jit_exception_in_interrupt_handler_helper() {
 /// (zend_types.h:804-806, shift 0);
 /// zend_mempcpy (zend_operators.h:305-312) is
 /// memcpy + advance.
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_rope_end(
     rope: *mut *mut zend_string,
     count: u32,

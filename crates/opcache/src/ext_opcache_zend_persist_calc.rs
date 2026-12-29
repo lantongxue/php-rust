@@ -1,4 +1,11 @@
+use crate::ext_opcache_zend_accelerator::accel_shared_globals;
+use crate::ext_opcache_zend_accelerator::accel_new_interned_string;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_memdup_size;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_register_xlat_entry;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_get_xlat_entry;
+use crate::ext_opcache_zend_shared_alloc::zend_accel_in_shm;
 extern "C" {
+    static mut accel_globals: zend_accel_globals;
 
 
 
@@ -6,18 +13,6 @@ extern "C" {
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_hash_rehash(ht: *mut HashTable);
     fn zend_extensions_op_array_persist_calc(op_array: *mut zend_op_array) -> size_t;
-    static mut accel_shared_globals: *mut zend_accel_shared_globals;
-    static mut accel_globals: zend_accel_globals;
-    fn accel_new_interned_string(str: *mut zend_string) -> *mut zend_string;
-    fn zend_shared_memdup_size(p: *mut ::core::ffi::c_void, size: size_t) -> ::core::ffi::c_int;
-    fn zend_accel_in_shm(ptr: *mut ::core::ffi::c_void) -> bool;
-    fn zend_shared_alloc_register_xlat_entry(
-        key: *const ::core::ffi::c_void,
-        value: *const ::core::ffi::c_void,
-    );
-    fn zend_shared_alloc_get_xlat_entry(
-        key: *const ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1926,7 +1921,6 @@ unsafe extern "C" fn zend_persist_class_constant_calc(mut zv: *mut zval) {
         zend_persist_type_calc(&raw mut (*c).type_0);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
@@ -3191,7 +3185,6 @@ unsafe extern "C" fn zend_accel_persist_class_table_calc(mut class_table: *mut H
         _p = _p.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_persist_warnings_calc(
     mut num_warnings: uint32_t,
     mut warnings: *mut *mut zend_error_info,
@@ -3375,7 +3368,6 @@ unsafe extern "C" fn zend_persist_early_bindings_calc(
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_script_persist_calc(
     mut new_persistent_script: *mut zend_persistent_script,
     mut for_shm: ::core::ffi::c_int,

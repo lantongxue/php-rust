@@ -1,4 +1,6 @@
+use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
 extern "C" {
+    fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
 
 
 
@@ -50,12 +52,6 @@ extern "C" {
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_accel_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
     #[link_name = "pcre2_code_free_8"]
     fn php_pcre2_code_free(_: *mut pcre2_code_8);
     #[link_name = "pcre2_get_error_message_8"]
@@ -309,14 +305,12 @@ pub const ACCEL_LOG_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ACCEL_LOG_WARNING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ACCEL_LOG_DEBUG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const ZEND_BLACKLIST_BLOCK_SIZE: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut accel_blacklist: zend_blacklist = _zend_blacklist {
     entries: ::core::ptr::null::<zend_blacklist_entry>() as *mut zend_blacklist_entry,
     size: 0,
     pos: 0,
     regexp_list: ::core::ptr::null::<zend_regexp_list>() as *mut zend_regexp_list,
 };
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_blacklist_init(mut blacklist: *mut zend_blacklist) {
     (*blacklist).pos = 0 as ::core::ffi::c_int;
     (*blacklist).size = ZEND_BLACKLIST_BLOCK_SIZE;
@@ -513,7 +507,6 @@ unsafe extern "C" fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_blacklist_shutdown(mut blacklist: *mut zend_blacklist) {
     if php_zend_type_core::ptr_is_absent((*blacklist).entries.is_null()) {
         return;
@@ -648,7 +641,6 @@ unsafe extern "C" fn zend_accel_blacklist_loadone(
         free(blacklist_path as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_blacklist_load(
     mut blacklist: *mut zend_blacklist,
     mut filename: *mut ::core::ffi::c_char,
@@ -691,7 +683,6 @@ pub unsafe extern "C" fn zend_accel_blacklist_load(
     }
     zend_accel_blacklist_update_regexp(blacklist);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_blacklist_is_blacklisted(
     mut blacklist: *mut zend_blacklist,
     mut verify_path: *mut ::core::ffi::c_char,
@@ -729,7 +720,6 @@ pub unsafe extern "C" fn zend_accel_blacklist_is_blacklisted(
     }
     return php_zend_type_core::value_is_nonzero(ret);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_blacklist_apply(
     mut blacklist: *mut zend_blacklist,
     mut func: blacklist_apply_func_arg_t,

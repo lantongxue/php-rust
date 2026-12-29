@@ -1,20 +1,20 @@
 extern "C" {
+    static mbfl_language_neutral: mbfl_language;
+    static mbfl_language_ukrainian: mbfl_language;
+    static mbfl_language_turkish: mbfl_language;
+    static mbfl_language_russian: mbfl_language;
+    static mbfl_language_german: mbfl_language;
+    static mbfl_language_english: mbfl_language;
+    static mbfl_language_armenian: mbfl_language;
+    static mbfl_language_uni: mbfl_language;
+    static mbfl_language_traditional_chinese: mbfl_language;
+    static mbfl_language_simplified_chinese: mbfl_language;
+    static mbfl_language_korean: mbfl_language;
+    static mbfl_language_japanese: mbfl_language;
     fn strcasecmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    static mbfl_language_japanese: mbfl_language;
-    static mbfl_language_korean: mbfl_language;
-    static mbfl_language_simplified_chinese: mbfl_language;
-    static mbfl_language_traditional_chinese: mbfl_language;
-    static mbfl_language_uni: mbfl_language;
-    static mbfl_language_russian: mbfl_language;
-    static mbfl_language_german: mbfl_language;
-    static mbfl_language_ukrainian: mbfl_language;
-    static mbfl_language_english: mbfl_language;
-    static mbfl_language_armenian: mbfl_language;
-    static mbfl_language_turkish: mbfl_language;
-    static mbfl_language_neutral: mbfl_language;
 }
 pub type mbfl_no_encoding = ::core::ffi::c_int;
 pub const mbfl_no_encoding_charset_max: mbfl_no_encoding = 82;
@@ -222,7 +222,6 @@ pub unsafe extern "C" fn mbfl_no2language(
     }
     return ::core::ptr::null::<mbfl_language>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_name2no_language(
     mut name: *const ::core::ffi::c_char,
 ) -> mbfl_no_language {
@@ -234,7 +233,6 @@ pub unsafe extern "C" fn mbfl_name2no_language(
         return (*language).no_language;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_no_language2name(
     mut no_language: mbfl_no_language,
 ) -> *const ::core::ffi::c_char {
