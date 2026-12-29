@@ -52,11 +52,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
         -> *mut ::core::ffi::c_char;
-    fn mempcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strcasecmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -109,8 +104,6 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_is_true(op: *const zval) -> bool;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

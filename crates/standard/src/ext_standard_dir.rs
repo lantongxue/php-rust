@@ -63,7 +63,6 @@ extern "C" {
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut basic_globals: php_basic_globals;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -110,58 +109,7 @@ extern "C" {
     );
     fn zend_argument_type_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn zend_parse_arg_long_slow(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
-    fn zend_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _emalloc_640() -> *mut ::core::ffi::c_void;
-    fn _emalloc_2560() -> *mut ::core::ffi::c_void;
-    fn _emalloc_128() -> *mut ::core::ffi::c_void;
-    fn _emalloc_160() -> *mut ::core::ffi::c_void;
-    fn _emalloc_8() -> *mut ::core::ffi::c_void;
-    fn _emalloc_16() -> *mut ::core::ffi::c_void;
-    fn _emalloc_40() -> *mut ::core::ffi::c_void;
-    fn _emalloc_3072() -> *mut ::core::ffi::c_void;
-    fn _emalloc_24() -> *mut ::core::ffi::c_void;
-    fn _emalloc_32() -> *mut ::core::ffi::c_void;
-    fn _emalloc_48() -> *mut ::core::ffi::c_void;
-    fn _emalloc_56() -> *mut ::core::ffi::c_void;
-    fn _emalloc_192() -> *mut ::core::ffi::c_void;
-    fn _emalloc_224() -> *mut ::core::ffi::c_void;
-    fn _emalloc_256() -> *mut ::core::ffi::c_void;
-    fn _emalloc_320() -> *mut ::core::ffi::c_void;
-    fn _emalloc_384() -> *mut ::core::ffi::c_void;
-    fn _emalloc_448() -> *mut ::core::ffi::c_void;
-    fn _emalloc_512() -> *mut ::core::ffi::c_void;
-    fn _emalloc_64() -> *mut ::core::ffi::c_void;
-    fn _emalloc_768() -> *mut ::core::ffi::c_void;
-    fn _emalloc_896() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1024() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1280() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1536() -> *mut ::core::ffi::c_void;
-    fn _emalloc_80() -> *mut ::core::ffi::c_void;
-    fn _emalloc_1792() -> *mut ::core::ffi::c_void;
-    fn _emalloc_96() -> *mut ::core::ffi::c_void;
-    fn _emalloc_2048() -> *mut ::core::ffi::c_void;
-    fn _emalloc_112() -> *mut ::core::ffi::c_void;
-    fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn chdir(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn getcwd(__buf: *mut ::core::ffi::c_char, __size: size_t) -> *mut ::core::ffi::c_char;
     fn chroot(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
@@ -171,7 +119,6 @@ extern "C" {
     fn zend_hash_next_index_insert_new(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
@@ -206,7 +153,6 @@ extern "C" {
     );
     fn php_le_stream_context() -> ::core::ffi::c_int;
     fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
     fn php_glob(

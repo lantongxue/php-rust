@@ -68,24 +68,8 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn zend_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

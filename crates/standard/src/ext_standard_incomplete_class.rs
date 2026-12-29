@@ -24,7 +24,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -37,7 +36,6 @@ extern "C" {
         ...
     );
     fn object_properties_init(object: *mut zend_object, class_type: *mut zend_class_entry);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_hash_str_update(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,
