@@ -390,7 +390,7 @@ unsafe fn _get_pos(
     pos: zend_long,
     mut buf: *mut evbuffer,
 ) -> ::core::ffi::c_int {
-    if pos < 0 as zend_long {
+    if !crate::event_core::nonnegative_valid(pos) {
         return FAILURE as ::core::ffi::c_int;
     }
     if evbuffer_ptr_set(buf, out_ptr, pos as size_t, EVBUFFER_PTR_SET)
@@ -671,7 +671,7 @@ pub unsafe extern "C" fn zim_EventBuffer_read(
     {
         return;
     }
-    if max_bytes < 0 as zend_long {
+    if !crate::event_core::nonnegative_valid(max_bytes) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -1041,7 +1041,7 @@ pub unsafe extern "C" fn zim_EventBuffer_copyout(
     {
         return;
     }
-    if max_bytes < 0 as zend_long {
+    if !crate::event_core::nonnegative_valid(max_bytes) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -1403,7 +1403,7 @@ pub unsafe extern "C" fn zim_EventBuffer_pullup(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    length = if size < 0 as zend_long {
+    length = if crate::event_core::negative_sentinel(size) {
         evbuffer_get_length((*b).buf)
     } else {
         size as size_t
@@ -1453,7 +1453,7 @@ pub unsafe extern "C" fn zim_EventBuffer_write(
     } else {
         ::core::ptr::null_mut::<php_event_buffer_t>()
     };
-    if howmuch < 0 as zend_long {
+    if crate::event_core::negative_sentinel(howmuch) {
         res = evbuffer_write((*b).buf, fd) as zend_long;
     } else {
         res = evbuffer_write_atmost((*b).buf, fd, howmuch as ssize_t) as zend_long;

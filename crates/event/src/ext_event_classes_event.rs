@@ -1530,7 +1530,7 @@ pub unsafe extern "C" fn zim_Event_signal(
     {
         return;
     }
-    if signum < 0 as zend_long || signum >= NSIG as zend_long {
+    if !crate::event_core::signum_valid(signum, NSIG as i64) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,

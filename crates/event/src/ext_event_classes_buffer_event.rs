@@ -1993,7 +1993,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_read(
     {
         return;
     }
-    if size < 0 as zend_long {
+    if !crate::event_core::nonnegative_valid(size) {
         return;
     }
     bev = if !zbevent.is_null() {
