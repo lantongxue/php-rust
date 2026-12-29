@@ -1,3 +1,109 @@
+use crate::ext_xdebug_base_base::xdebug_include_or_eval_handler;
+use crate::ext_xdebug_base_base::xdebug_base_minit;
+use crate::ext_xdebug_base_base::xdebug_base_post_startup;
+use crate::ext_xdebug_base_base::xdebug_base_rinit;
+use crate::ext_xdebug_base_base::xdebug_base_post_deactivate;
+use crate::ext_xdebug_base_base::xdebug_base_rshutdown;
+use crate::ext_xdebug_base_filter::xdebug_filter_register_constants;
+use crate::ext_xdebug_base_filter::zif_xdebug_set_filter;
+use crate::ext_xdebug_coverage_code_coverage::zif_xdebug_start_code_coverage;
+use crate::ext_xdebug_coverage_code_coverage::zif_xdebug_stop_code_coverage;
+use crate::ext_xdebug_coverage_code_coverage::zif_xdebug_get_code_coverage;
+use crate::ext_xdebug_coverage_code_coverage::zif_xdebug_get_function_count;
+use crate::ext_xdebug_coverage_code_coverage::zif_xdebug_code_coverage_started;
+use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_count_line_if_active;
+use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_init_oparray;
+use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_minit;
+use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_register_constants;
+use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_rinit;
+use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_post_deactivate;
+use crate::ext_xdebug_debugger_debugger::xdebug_init_debugger_globals;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_bailout_if_no_exec_requested;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_statement_call;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_zend_startup;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_zend_shutdown;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_minit;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_minfo;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_rinit;
+use crate::ext_xdebug_debugger_debugger::xdebug_debugger_post_deactivate;
+use crate::ext_xdebug_debugger_debugger::zif_xdebug_break;
+use crate::ext_xdebug_debugger_debugger::zif_xdebug_connect_to_client;
+use crate::ext_xdebug_debugger_debugger::zif_xdebug_is_debugger_active;
+use crate::ext_xdebug_debugger_debugger::zif_xdebug_notify;
+use crate::ext_xdebug_develop_develop::xdebug_init_develop_globals;
+use crate::ext_xdebug_develop_develop::xdebug_deinit_develop_globals;
+use crate::ext_xdebug_develop_develop::xdebug_develop_minit;
+use crate::ext_xdebug_develop_develop::xdebug_develop_rinit;
+use crate::ext_xdebug_develop_develop::xdebug_develop_rshutdown;
+use crate::ext_xdebug_develop_develop::xdebug_develop_post_deactivate;
+use crate::ext_xdebug_develop_monitor::zif_xdebug_start_function_monitor;
+use crate::ext_xdebug_develop_monitor::zif_xdebug_stop_function_monitor;
+use crate::ext_xdebug_develop_monitor::zif_xdebug_get_monitored_functions;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_var_dump;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_debug_zval;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_debug_zval_stdout;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_start_error_collection;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_stop_error_collection;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_memory_usage;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_peak_memory_usage;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_time_index;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_print_function_stack;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_call_class;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_call_function;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_call_line;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_call_file;
+use crate::ext_xdebug_develop_php_functions::zif_xdebug_get_collected_errors;
+use crate::ext_xdebug_develop_stack::zif_xdebug_get_stack_depth;
+use crate::ext_xdebug_develop_stack::zif_xdebug_get_function_stack;
+use crate::ext_xdebug_develop_superglobals::xdebug_superglobals_dump_tok;
+use crate::ext_xdebug_develop_superglobals::zif_xdebug_dump_superglobals;
+use crate::ext_xdebug_gcstats_gc_stats::zif_xdebug_get_gcstats_filename;
+use crate::ext_xdebug_gcstats_gc_stats::zif_xdebug_start_gcstats;
+use crate::ext_xdebug_gcstats_gc_stats::zif_xdebug_stop_gcstats;
+use crate::ext_xdebug_gcstats_gc_stats::zif_xdebug_get_gc_run_count;
+use crate::ext_xdebug_gcstats_gc_stats::zif_xdebug_get_gc_total_collected_roots;
+use crate::ext_xdebug_gcstats_gc_stats::xdebug_init_gc_stats_globals;
+use crate::ext_xdebug_gcstats_gc_stats::xdebug_gcstats_minit;
+use crate::ext_xdebug_gcstats_gc_stats::xdebug_gcstats_mshutdown;
+use crate::ext_xdebug_gcstats_gc_stats::xdebug_gcstats_rinit;
+use crate::ext_xdebug_gcstats_gc_stats::xdebug_gcstats_rshutdown;
+use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
+use crate::ext_xdebug_lib_arg::xdebug_explode;
+use crate::ext_xdebug_lib_headers::zif_xdebug_get_headers;
+use crate::ext_xdebug_lib_lib::xdebug_library_zend_startup;
+use crate::ext_xdebug_lib_lib::xdebug_library_zend_shutdown;
+use crate::ext_xdebug_lib_lib::xdebug_library_minit;
+use crate::ext_xdebug_lib_lib::xdebug_library_mshutdown;
+use crate::ext_xdebug_lib_lib::xdebug_library_rinit;
+use crate::ext_xdebug_lib_lib::xdebug_library_post_deactivate;
+use crate::ext_xdebug_lib_lib::xdebug_lib_set_mode;
+use crate::ext_xdebug_lib_lib::xdebug_lib_set_control_socket_granularity;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_start_with_request;
+use crate::ext_xdebug_lib_lib::xdebug_lib_set_start_with_request;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_start_upon_error;
+use crate::ext_xdebug_lib_lib::xdebug_lib_set_start_upon_error;
+use crate::ext_xdebug_lib_lib::xdebug_register_with_opcode_multi_handler;
+use crate::ext_xdebug_lib_llist::xdebug_llist_empty;
+use crate::ext_xdebug_lib_log::xdebug_lib_docs_base;
+use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use crate::ext_xdebug_lib_log::xdebug_print_info;
+use crate::ext_xdebug_lib_log::zif_xdebug_info;
+use crate::ext_xdebug_lib_timing::xdebug_nanotime_init;
+use crate::ext_xdebug_profiler_profiler::xdebug_init_profiler_globals;
+use crate::ext_xdebug_profiler_profiler::xdebug_profiler_minit;
+use crate::ext_xdebug_profiler_profiler::xdebug_profiler_mshutdown;
+use crate::ext_xdebug_profiler_profiler::xdebug_profiler_rinit;
+use crate::ext_xdebug_profiler_profiler::xdebug_profiler_post_deactivate;
+use crate::ext_xdebug_profiler_profiler::zif_xdebug_get_profiler_filename;
+use crate::ext_xdebug_tracing_tracing::zif_xdebug_start_trace;
+use crate::ext_xdebug_tracing_tracing::zif_xdebug_stop_trace;
+use crate::ext_xdebug_tracing_tracing::zif_xdebug_get_tracefile_name;
+use crate::ext_xdebug_tracing_tracing::xdebug_init_tracing_globals;
+use crate::ext_xdebug_tracing_tracing::xdebug_tracing_minit;
+use crate::ext_xdebug_tracing_tracing::xdebug_tracing_register_constants;
+use crate::ext_xdebug_tracing_tracing::xdebug_tracing_rinit;
+use crate::ext_xdebug_tracing_tracing::xdebug_tracing_post_deactivate;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -8,6 +114,9 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn xdebug_init_library_globals(xg: *mut xdebug_library_globals_t);
+    fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
+    fn xdebug_control_socket_dispatch();
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn memcpy(
@@ -130,276 +239,6 @@ extern "C" {
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn xdebug_llist_empty(l: *mut xdebug_llist, user: *mut ::core::ffi::c_void);
-    fn xdebug_include_or_eval_handler(
-        execute_data: *mut zend_execute_data,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_init_library_globals(xg: *mut xdebug_library_globals_t);
-    fn xdebug_library_zend_startup();
-    fn xdebug_library_zend_shutdown();
-    fn xdebug_library_minit();
-    fn xdebug_library_mshutdown();
-    fn xdebug_library_rinit();
-    fn xdebug_library_post_deactivate();
-    fn xdebug_lib_set_mode(mode: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn xdebug_lib_set_start_with_request(
-        value: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_lib_get_start_with_request() -> ::core::ffi::c_int;
-    fn xdebug_lib_set_start_upon_error(
-        value: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_lib_get_start_upon_error() -> ::core::ffi::c_int;
-    fn xdebug_lib_set_control_socket_granularity(
-        value: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_register_with_opcode_multi_handler(
-        opcode: ::core::ffi::c_int,
-        handler: user_opcode_handler_t,
-    );
-    fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
-    fn xdebug_coverage_count_line_if_active(
-        op_array: *mut zend_op_array,
-        file: *mut zend_string,
-        lineno: ::core::ffi::c_int,
-    );
-    fn xdebug_coverage_init_oparray(op_array: *mut zend_op_array);
-    fn xdebug_coverage_minit(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn xdebug_coverage_rinit();
-    fn xdebug_coverage_post_deactivate();
-    fn xdebug_coverage_register_constants(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn zif_xdebug_start_code_coverage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_stop_code_coverage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_code_coverage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_code_coverage_started(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_function_count(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn xdebug_init_debugger_globals(xg: *mut xdebug_debugger_globals_t);
-    fn xdebug_debugger_bailout_if_no_exec_requested() -> ::core::ffi::c_int;
-    fn xdebug_debugger_statement_call(
-        filename: *mut zend_string,
-        lineno: ::core::ffi::c_int,
-    );
-    fn xdebug_debugger_zend_startup();
-    fn xdebug_debugger_zend_shutdown();
-    fn xdebug_debugger_minit();
-    fn xdebug_debugger_minfo();
-    fn xdebug_debugger_rinit();
-    fn xdebug_debugger_post_deactivate();
-    fn zif_xdebug_break(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn xdebug_init_develop_globals(xg: *mut xdebug_develop_globals_t);
-    fn xdebug_deinit_develop_globals(xg: *mut xdebug_develop_globals_t);
-    fn xdebug_develop_minit(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn xdebug_develop_rinit();
-    fn xdebug_develop_post_deactivate();
-    fn xdebug_develop_rshutdown();
-    fn xdebug_init_gc_stats_globals(xg: *mut xdebug_gc_stats_globals_t);
-    fn xdebug_gcstats_minit();
-    fn xdebug_gcstats_mshutdown();
-    fn xdebug_gcstats_rinit();
-    fn xdebug_gcstats_rshutdown();
-    fn xdebug_init_profiler_globals(xg: *mut xdebug_profiler_globals_t);
-    fn xdebug_profiler_minit();
-    fn xdebug_profiler_mshutdown();
-    fn xdebug_profiler_rinit();
-    fn xdebug_profiler_post_deactivate();
-    fn zif_xdebug_get_profiler_filename(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn xdebug_init_tracing_globals(xg: *mut xdebug_tracing_globals_t);
-    fn xdebug_tracing_minit(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn xdebug_tracing_rinit();
-    fn xdebug_tracing_post_deactivate();
-    fn xdebug_tracing_register_constants(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn zif_xdebug_call_class(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_call_file(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_call_function(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_call_line(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_connect_to_client(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_debug_zval(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_debug_zval_stdout(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_dump_superglobals(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_collected_errors(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_function_stack(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_gc_run_count(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_gc_total_collected_roots(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_gcstats_filename(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_headers(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_monitored_functions(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_stack_depth(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_get_tracefile_name(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_info(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_xdebug_is_debugger_active(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_memory_usage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_notify(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_xdebug_peak_memory_usage(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_print_function_stack(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_set_filter(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_start_error_collection(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_start_function_monitor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_start_gcstats(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_start_trace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_stop_error_collection(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_stop_function_monitor(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_stop_gcstats(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_stop_trace(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_time_index(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_xdebug_var_dump(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn xdebug_base_minit(type_0: ::core::ffi::c_int, module_number: ::core::ffi::c_int);
-    fn xdebug_base_post_startup();
-    fn xdebug_base_rinit();
-    fn xdebug_base_post_deactivate();
-    fn xdebug_base_rshutdown();
-    fn xdebug_print_info();
-    fn xdebug_control_socket_dispatch();
-    fn xdebug_filter_register_constants(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn xdebug_superglobals_dump_tok(l: *mut xdebug_llist, str: *mut ::core::ffi::c_char);
-    fn xdebug_arg_ctor() -> *mut xdebug_arg;
-    fn xdebug_arg_dtor(arg: *mut xdebug_arg);
-    fn xdebug_explode(
-        delim: *const ::core::ffi::c_char,
-        str: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        limit: ::core::ffi::c_int,
-    );
-    fn xdebug_log_ex(
-        channel: ::core::ffi::c_int,
-        log_level: ::core::ffi::c_int,
-        error_code: *const ::core::ffi::c_char,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn xdebug_lib_docs_base() -> *mut ::core::ffi::c_char;
-    fn xdebug_nanotime_init(xg: *mut xdebug_base_globals_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1893,7 +1732,6 @@ unsafe fn xdebug_env_config() {
     }
     xdebug_arg_dtor(parts);
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_is_output_tty() -> ::core::ffi::c_int {
     if xdebug_globals.globals.base.output_is_tty == OUTPUT_NOT_CHECKED {
         xdebug_globals.globals.base.output_is_tty = isatty(STDOUT_FILENO);

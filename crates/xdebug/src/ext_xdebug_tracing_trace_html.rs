@@ -1,52 +1,29 @@
+use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
+use crate::ext_xdebug_lib_arg::xdebug_join;
+use crate::ext_xdebug_lib_arg::xdebug_explode;
+use crate::ext_xdebug_lib_file::xdebug_file_dtor;
+use crate::ext_xdebug_lib_file::xdebug_file_printf;
+use crate::ext_xdebug_lib_file::xdebug_file_flush;
+use crate::ext_xdebug_lib_file::xdebug_file_close;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_add_zstr;
+use crate::ext_xdebug_tracing_tracing::xdebug_trace_open_file;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_add_zstr(xs: *mut xdebug_str, str: *const zend_string);
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     fn xdebug_str_free(s: *mut xdebug_str);
-    fn xdebug_file_dtor(xf: *mut xdebug_file);
-    fn xdebug_file_flush(file: *mut xdebug_file) -> ::core::ffi::c_int;
-    fn xdebug_file_printf(
-        file: *mut xdebug_file,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn xdebug_file_close(file: *mut xdebug_file) -> ::core::ffi::c_int;
-    fn xdebug_trace_open_file(
-        fname: *mut ::core::ffi::c_char,
-        script_filename: *mut zend_string,
-        options: ::core::ffi::c_long,
-    ) -> *mut xdebug_file;
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_arg_ctor() -> *mut xdebug_arg;
-    fn xdebug_arg_dtor(arg: *mut xdebug_arg);
-    fn xdebug_join(
-        delim: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        begin: ::core::ffi::c_int,
-        end: ::core::ffi::c_int,
-    ) -> *mut xdebug_str;
-    fn xdebug_explode(
-        delim: *const ::core::ffi::c_char,
-        str: *const ::core::ffi::c_char,
-        args: *mut xdebug_arg,
-        limit: ::core::ffi::c_int,
-    );
+    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     fn xdebug_show_fname(
         t: xdebug_func,
         flags: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
+    static mut xdebug_globals: zend_xdebug_globals;
+    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
+    fn free(__ptr: *mut ::core::ffi::c_void);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -513,7 +490,6 @@ pub unsafe extern "C" fn xdebug_trace_html_function_entry(
     xdebug_file_flush((*context).trace_file);
     free(str.d as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub static mut xdebug_trace_handler_html: xdebug_trace_handler_t = {
     xdebug_trace_handler_t {
         init: Some(

@@ -1,3 +1,27 @@
+use crate::ext_xdebug_lib_file::xdebug_file_init;
+use crate::ext_xdebug_lib_file::xdebug_file_deinit;
+use crate::ext_xdebug_lib_file::xdebug_file_open;
+use crate::ext_xdebug_lib_file::xdebug_file_printf;
+use crate::ext_xdebug_lib_file::xdebug_file_flush;
+use crate::ext_xdebug_lib_file::xdebug_file_close;
+use crate::ext_xdebug_lib_file::xdebug_file_write;
+use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
+use crate::ext_xdebug_lib_lib::xdebug_lib_start_with_request;
+use crate::ext_xdebug_lib_lib::xdebug_lib_start_with_trigger;
+use crate::ext_xdebug_lib_lib::xdebug_call_original_opcode_handler_if_set;
+use crate::ext_xdebug_lib_lib::xdebug_lib_get_output_dir;
+use crate::ext_xdebug_lib_llist::xdebug_llist_alloc;
+use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use crate::ext_xdebug_lib_log::xdebug_log_diagnose_permissions;
+use crate::ext_xdebug_lib_str::xdebug_str_add;
+use crate::ext_xdebug_lib_str::xdebug_str_addl;
+use crate::ext_xdebug_lib_str::xdebug_str_addc;
+use crate::ext_xdebug_lib_str::xdebug_str_add_uint64;
+use crate::ext_xdebug_lib_str::xdebug_sprintf;
+use crate::ext_xdebug_lib_str::xdebug_str_destroy;
+use crate::ext_xdebug_lib_timing::xdebug_get_nanotime;
+use crate::ext_xdebug_lib_usefulstuff::xdebug_format_output_filename;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -7,6 +31,25 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn xdebug_show_fname(
+        t: xdebug_func,
+        flags: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
+    fn xdebug_hash_extended_find(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *mut *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    fn xdebug_hash_add_or_update(
+        h: *mut xdebug_hash,
+        str_key: *const ::core::ffi::c_char,
+        str_key_len: ::core::ffi::c_uint,
+        num_key: ::core::ffi::c_ulong,
+        p: *const ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
+    static mut xdebug_globals: zend_xdebug_globals;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -54,98 +97,11 @@ extern "C" {
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     static mut executor_globals: zend_executor_globals;
-    fn xdebug_llist_alloc(dtor: xdebug_llist_dtor) -> *mut xdebug_llist;
-    fn xdebug_llist_insert_next(
-        l: *mut xdebug_llist,
-        e: *mut xdebug_llist_element,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_alloc(
-        slots: ::core::ffi::c_int,
-        dtor: xdebug_hash_dtor_t,
-    ) -> *mut xdebug_hash;
-    fn xdebug_hash_add_or_update(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_destroy(h: *mut xdebug_hash);
-    fn xdebug_str_add(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addl(
-        xs: *mut xdebug_str,
-        str: *const ::core::ffi::c_char,
-        le: ::core::ffi::c_int,
-        f: ::core::ffi::c_int,
-    );
-    fn xdebug_str_addc(xs: *mut xdebug_str, letter: ::core::ffi::c_char);
-    fn xdebug_str_add_uint64(xs: *mut xdebug_str, num: uint64_t);
-    fn xdebug_str_destroy(s: *mut xdebug_str);
-    fn xdebug_sprintf(fmt: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn xdebug_lib_start_with_request(for_mode: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xdebug_lib_start_with_trigger(
-        for_mode: ::core::ffi::c_int,
-        found_trigger_value: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_call_original_opcode_handler_if_set(
-        opcode: ::core::ffi::c_int,
-        execute_data: *mut zend_execute_data,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_lib_get_output_dir() -> *mut ::core::ffi::c_char;
-    fn xdebug_format_output_filename(
-        filename: *mut *mut ::core::ffi::c_char,
-        format: *mut ::core::ffi::c_char,
-        script_name: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_file_init(xf: *mut xdebug_file);
-    fn xdebug_file_deinit(xf: *mut xdebug_file);
-    fn xdebug_file_open(
-        file: *mut xdebug_file,
-        filename: *const ::core::ffi::c_char,
-        extension: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_file_flush(file: *mut xdebug_file) -> ::core::ffi::c_int;
-    fn xdebug_file_printf(
-        file: *mut xdebug_file,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn xdebug_file_write(
-        ptr: *const ::core::ffi::c_void,
-        size: size_t,
-        nmemb: size_t,
-        file: *mut xdebug_file,
-    ) -> size_t;
-    fn xdebug_file_close(file: *mut xdebug_file) -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
-    fn xdebug_get_nanotime() -> uint64_t;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_header_op(
         op: sapi_header_op_enum,
         arg: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn xdebug_log_diagnose_permissions(
-        channel: ::core::ffi::c_int,
-        directory: *const ::core::ffi::c_char,
-        filename: *const ::core::ffi::c_char,
-    );
-    fn xdebug_show_fname(
-        t: xdebug_func,
-        flags: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -574,17 +530,13 @@ pub const XDEBUG_BUILT_IN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_MODE_PROFILING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
 pub const XDEBUG_FILE_TYPE_NULL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_init_profiler_globals(
     mut xg: *mut xdebug_profiler_globals_t,
 ) {
     (*xg).active = false;
 }
-#[no_mangle]
 pub extern "C" fn xdebug_profiler_minit() {}
-#[no_mangle]
 pub extern "C" fn xdebug_profiler_mshutdown() {}
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_rinit() {
     xdebug_file_init(&raw mut xdebug_globals.globals.profiler.profile_file);
     xdebug_globals.globals.profiler.profile_filename_refs = ::core::ptr::null_mut::<
@@ -605,15 +557,12 @@ unsafe fn deinit_if_active() {
     }
     xdebug_profiler_deinit();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_post_deactivate() {
     deinit_if_active();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_pcntl_exec_handler() {
     deinit_if_active();
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_exit_function_handler() {
     let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
         xdebug_globals.globals.base.stack,
@@ -632,7 +581,6 @@ pub unsafe extern "C" fn xdebug_profiler_exit_handler(
         execute_data,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_profiler_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
@@ -1356,14 +1304,12 @@ pub unsafe extern "C" fn xdebug_profiler_free_function_details(
         (*fse).profiler.filename = ::core::ptr::null_mut::<zend_string>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char {
     if !xdebug_globals.globals.profiler.active {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return xdebug_globals.globals.profiler.profile_file.name;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_profiler_filename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
