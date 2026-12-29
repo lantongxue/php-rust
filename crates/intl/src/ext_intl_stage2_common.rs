@@ -174,8 +174,8 @@ pub unsafe fn eg_has_oom() -> bool {
 pub unsafe fn zstr_len(s: *const zend_string) -> usize {
     *((s as *const u8).add(16) as *const usize)
 }
-pub unsafe fn zstr_val(s: *mut zend_string) -> *mut ::core::ffi::c_char {
-    (s as *mut u8).add(24) as *mut ::core::ffi::c_char
+pub fn zstr_val(s: *mut zend_string) -> *mut ::core::ffi::c_char {
+    (s as *mut u8).wrapping_add(24) as *mut ::core::ffi::c_char
 }
 pub unsafe fn zstr_set_len(s: *mut zend_string, len: usize) {
     *((s as *mut u8).add(16) as *mut usize) = len;

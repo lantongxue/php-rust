@@ -349,8 +349,8 @@ pub unsafe fn zend_object_alloc(
 pub unsafe fn fetch_intl_object(zv: *mut zval) -> *mut intl_object_layout {
     ((*zv).value.ptr as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout
 }
-pub unsafe fn zo_ptr(intern: *mut intl_object_layout) -> *mut ::core::ffi::c_void {
-    (intern as *mut u8).add(INTL_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void
+pub fn zo_ptr(intern: *mut intl_object_layout) -> *mut ::core::ffi::c_void {
+    (intern as *mut u8).wrapping_add(INTL_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void
 }
 pub fn err_ptr(intern: &mut intl_object_layout) -> *mut intl_error_layout {
     &raw mut (*intern).err
