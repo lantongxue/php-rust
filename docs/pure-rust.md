@@ -5467,3 +5467,37 @@ standard offset 2880。php-test
   全别名）、锚点型名义化、sys 声明去重隔离、
   src 依赖环拆解；standard offset 2240 起。
   php-test 不刷新。
+- 第 153 轮（2026-12-29 夜至 12-30，表型分片 Rust
+  ABI 四批）：b1 object handlers/create_object/
+  iterator/ini/hash-dtor 表型改 Rust fn，赋值 handler
+  约 920 处剥 extern，核心 std handler 34 名跨 src 环
+  保留 extern 并以 zend-helpers transmute_const 隔离
+  包装 539 处，`8a89a161` offset2280 35 过/5 跳
+  Rust 独有失败 0，构建 229s（推送 seg1 时运行时
+  重启断连，核远端未变后只续推、锁重取验 HELD）。
+  b2 stream wrapper/ops/filter/notifier、sapi post
+  entry、zend_stream、llist、xdebug llist/hash/
+  vector 表型改 Rust fn，`700a7709` offset2320
+  40/40 双边全过，构建 74s。b3 sapi/ps/random/dba/
+  mysqlnd/dom-obj-map/uri/conf/xdebug-handler 表型，
+  `26d63017` offset2360 40/40，variadic sapi_error/
+  log_va 保留 extern 登记。b4 glob/mbfl/fpm-event/
+  zend-extension/encode/mysqlnd-xetters/mysqli/
+  dom-html5/pdo 表型 + 内部 typedef 29 个改 Rust fn，
+  hash 算法表定义 229 处随波剥 extern，
+  `f3d1ae31` offset2400 双边同 39 过/1 失败 Rust
+  独有失败 0。首验失败与 sync 竞态假失败、check
+  增量假绿（validate build 才暴露 mbstring/xdebug/
+  mysqli/root 错误，改 buildloop 权威）均如实保留
+  逐波修复。度量拆分：extern "C" 12,017→9,964
+  （-2,053 ABI 内化，不降 unsafe 本身不冒充），
+  unsafe 27,395→27,825（+430 transmute_const 包装
+  字面量，隔离登记、后续 src 核心抽取后回收），
+  transmute 1,169→2,841（+1,672 同因），*mut
+  285,275→285,422，static mut 3,967、no_mangle
+  3,833、export_name 84，forbid 15+64、crate 96，
+  VPS 剩 11G target 5.1G。尚未真正纯 Rust。下一轮：
+  NominalVmOp 531 字段（VM opcode handler 表）分片、
+  剩余锚点型（zend_test/phpdbg globals、unnamed）、
+  sys 声明去重隔离、src 依赖环拆解回收包装；
+  standard offset 2440 起。php-test 不刷新。
